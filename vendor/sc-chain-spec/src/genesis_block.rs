@@ -111,21 +111,6 @@ impl<Block: BlockT, B: Backend<Block>, E: RuntimeVersionOf> GenesisBlockBuilder<
 
 }
 
-	/// Constructs a new instance of [`GenesisBlockBuilder`] using provided storage.
-	pub fn new_with_storage(
-		genesis_storage: Storage,
-		commit_genesis_state: bool,
-		backend: Arc<B>,
-		executor: E,
-	) -> sp_blockchain::Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<Block: BlockT, B: Backend<Block>, E: RuntimeVersionOf> BuildGenesisBlock<Block>

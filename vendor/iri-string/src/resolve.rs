@@ -121,109 +121,14 @@ impl<'a, S: Spec> FixedBaseResolver<'a, S> {
         }
     }
 
-    /// Returns the base.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use iri_string::resolve::FixedBaseResolver;
-    /// use iri_string::types::{IriAbsoluteStr, IriReferenceStr};
-    ///
-    /// let base = IriAbsoluteStr::new("http://example.com/base/")?;
-    /// let resolver = FixedBaseResolver::new(base);
-    ///
-    /// assert_eq!(resolver.base(), base);
-    /// # Ok::<_, iri_string::validate::Error>(())
-    /// ```
-    #[must_use]
-    pub fn base(&self) -> &'a RiAbsoluteStr<S> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Components getters.
 ///
 /// These getters are more efficient than calling through the result of `.base()`.
 impl<S: Spec> FixedBaseResolver<'_, S> {
-    /// Returns the scheme.
-    ///
-    /// The following colon is truncated.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::resolve::FixedBaseResolver;
-    /// use iri_string::types::IriAbsoluteStr;
-    ///
-    /// let base = IriAbsoluteStr::new("http://example.com/base/?query")?;
-    /// let resolver = FixedBaseResolver::new(base);
-    ///
-    /// assert_eq!(resolver.scheme_str(), "http");
-    /// assert_eq!(base.scheme_str(), "http");
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn scheme_str(&self) -> &str { unreachable!() 
 
 
-
-}
-
-    /// Returns the authority.
-    ///
-    /// The leading `//` is truncated.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::resolve::FixedBaseResolver;
-    /// use iri_string::types::IriAbsoluteStr;
-    ///
-    /// let base = IriAbsoluteStr::new("http://user:pass@example.com/base/?query")?;
-    /// let resolver = FixedBaseResolver::new(base);
-    ///
-    /// assert_eq!(resolver.authority_str(), Some("user:pass@example.com"));
-    /// assert_eq!(base.authority_str(), Some("user:pass@example.com"));
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn authority_str(&self) -> Option<&str> { unreachable!() 
-
-}
-
-    /// Returns the path.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::resolve::FixedBaseResolver;
-    /// use iri_string::types::IriAbsoluteStr;
-    ///
-    /// let base = IriAbsoluteStr::new("http://user:pass@example.com/base/?query")?;
-    /// let resolver = FixedBaseResolver::new(base);
-    ///
-    /// assert_eq!(resolver.path_str(), "/base/");
-    /// assert_eq!(base.path_str(), "/base/");
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn path_str(&self) -> &str { unreachable!() 
-
-}
 
     /// Returns the query.
     ///
@@ -259,29 +164,6 @@ impl<S: Spec> FixedBaseResolver<'_, S> {
 
 }
 
-    /// Returns the query in a raw string slice.
-    ///
-    /// The leading question mark (`?`) is truncated.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::resolve::FixedBaseResolver;
-    /// use iri_string::types::IriAbsoluteStr;
-    ///
-    /// let base = IriAbsoluteStr::new("http://user:pass@example.com/base/?query")?;
-    /// let resolver = FixedBaseResolver::new(base);
-    ///
-    /// assert_eq!(resolver.query_str(), Some("query"));
-    /// assert_eq!(base.query_str(), Some("query"));
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn query_str(&self) -> Option<&str> { unreachable!() 
-
-}
 }
 
 impl<'a, S: Spec> FixedBaseResolver<'a, S> {

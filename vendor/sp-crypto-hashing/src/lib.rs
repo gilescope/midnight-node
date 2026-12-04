@@ -35,10 +35,6 @@ fn blake2<const N: usize>(data: &[u8]) -> [u8; N] {
 		.expect("slice is always the necessary length")
 }
 
-/// Do a Blake2 512-bit hash and place result in `dest`.
-pub fn blake2_512_into(data: &[u8], dest: &mut [u8; 64]) { unreachable!() 
-
-}
 
 /// Do a Blake2 512-bit hash and return result.
 pub fn blake2_512(data: &[u8]) -> [u8; 64] {

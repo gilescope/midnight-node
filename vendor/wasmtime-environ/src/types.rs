@@ -186,14 +186,6 @@ impl TypeTrace for WasmValType {
 }
 
 impl WasmValType {
-    /// Is this a type that is represented as a `VMGcRef`?
-    #[inline]
-    pub fn is_vmgcref_type(&self) -> bool { unreachable!() 
-
-
-
-
-}
 
     /// Is this a type that is represented as a `VMGcRef` and is additionally
     /// not an `i31`?
@@ -222,26 +214,7 @@ impl WasmValType {
         }
     }
 
-    /// Attempt to build a `WasmValType` with the passed number of bits.
-    ///
-    /// Panics if the number of bits doesn't map to a WASM int type.
-    pub fn int_from_bits(bits: u8) -> Self { unreachable!() 
 
-
-
-
-
-}
-
-    /// Returns the contained reference type.
-    ///
-    /// Panics if the value type is not a vmgcref
-    pub fn unwrap_ref_type(&self) -> WasmRefType { unreachable!() 
-
-
-
-
-}
 }
 
 /// WebAssembly reference type -- equivalent of `wasmparser`'s RefType
@@ -281,11 +254,6 @@ impl WasmRefType {
         heap_type: WasmHeapType::Func,
     };
 
-    /// Is this a type that is represented as a `VMGcRef`?
-    #[inline]
-    pub fn is_vmgcref_type(&self) -> bool { unreachable!() 
-
-}
 
     /// Is this a type that is represented as a `VMGcRef` and is additionally
     /// not an `i31`?
@@ -366,10 +334,6 @@ impl fmt::Display for EngineOrModuleTypeIndex {
 }
 
 impl EngineOrModuleTypeIndex {
-    /// Is this an engine-level type index?
-    pub fn is_engine_type_index(self) -> bool { unreachable!() 
-
-}
 
     /// Get the underlying engine-level type index, if any.
     pub fn as_engine_type_index(self) -> Option<VMSharedTypeIndex> {
@@ -388,49 +352,11 @@ impl EngineOrModuleTypeIndex {
         }
     }
 
-    /// Is this an module-level type index?
-    pub fn is_module_type_index(self) -> bool { unreachable!() 
-
-}
-
-    /// Get the underlying module-level type index, if any.
-    pub fn as_module_type_index(self) -> Option<ModuleInternedTypeIndex> { unreachable!() 
 
 
 
 
-}
 
-    /// Get the underlying module-level type index, or panic.
-    #[track_caller]
-    pub fn unwrap_module_type_index(self) -> ModuleInternedTypeIndex { unreachable!() 
-
-
-
-
-}
-
-    /// Is this an recgroup-level type index?
-    pub fn is_rec_group_type_index(self) -> bool { unreachable!() 
-
-}
-
-    /// Get the underlying recgroup-level type index, if any.
-    pub fn as_rec_group_type_index(self) -> Option<RecGroupRelativeTypeIndex> { unreachable!() 
-
-
-
-
-}
-
-    /// Get the underlying module-level type index, or panic.
-    #[track_caller]
-    pub fn unwrap_rec_group_type_index(self) -> RecGroupRelativeTypeIndex { unreachable!() 
-
-
-
-
-}
 }
 
 /// WebAssembly heap type -- equivalent of `wasmparser`'s HeapType
@@ -573,11 +499,6 @@ impl WasmHeapType {
         self.is_vmgcref_type() && *self != Self::I31
     }
 
-    /// Is this heap type the top of its type hierarchy?
-    #[inline]
-    pub fn is_top(&self) -> bool { unreachable!() 
-
-}
 
     /// Get this type's top type.
     #[inline]
@@ -608,40 +529,7 @@ impl WasmHeapType {
         }
     }
 
-    /// Is this heap type the bottom of its type hierarchy?
-    #[inline]
-    pub fn is_bottom(&self) -> bool { unreachable!() 
 
-}
-
-    /// Get this type's bottom type.
-    #[inline]
-    pub fn bottom(&self) -> WasmHeapBottomType { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A top heap type.
@@ -758,11 +646,6 @@ impl WasmFuncType {
         &self.params
     }
 
-    /// How many `externref`s are in this function's params?
-    #[inline]
-    pub fn non_i31_gc_ref_params_count(&self) -> usize { unreachable!() 
-
-}
 
     /// Returns params types.
     #[inline]
@@ -770,11 +653,6 @@ impl WasmFuncType {
         &self.returns
     }
 
-    /// How many `externref`s are in this function's returns?
-    #[inline]
-    pub fn non_i31_gc_ref_returns_count(&self) -> usize { unreachable!() 
-
-}
 
     /// Is this function type compatible with trampoline usage in Wasmtime?
     pub fn is_trampoline_type(&self) -> bool {
@@ -835,14 +713,6 @@ impl WasmContType {
 
 }
 
-    /// Returns the (module interned) index to the underlying function type.
-    pub fn unwrap_module_type_index(self) -> ModuleInternedTypeIndex { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl TypeTrace for WasmContType {
@@ -1199,18 +1069,7 @@ impl WasmCompositeInnerType {
         matches!(self, Self::Cont(_))
     }
 
-    #[inline]
-    pub fn as_cont(&self) -> Option<&WasmContType> { unreachable!() 
 
-
-
-
-}
-
-    #[inline]
-    pub fn unwrap_cont(&self) -> &WasmContType { unreachable!() 
-
-}
 
     #[inline]
     pub fn is_exn(&self) -> bool {
@@ -1320,14 +1179,6 @@ impl WasmSubType {
         self.composite_type.inner.is_array() && !self.composite_type.shared
     }
 
-    #[inline]
-    pub fn as_array(&self) -> Option<&WasmArrayType> { unreachable!() 
-
-
-
-
-
-}
 
     #[inline]
     pub fn unwrap_array(&self) -> &WasmArrayType {
@@ -1340,14 +1191,6 @@ impl WasmSubType {
         self.composite_type.inner.is_struct() && !self.composite_type.shared
     }
 
-    #[inline]
-    pub fn as_struct(&self) -> Option<&WasmStructType> { unreachable!() 
-
-
-
-
-
-}
 
     #[inline]
     pub fn unwrap_struct(&self) -> &WasmStructType {
@@ -1360,34 +1203,13 @@ impl WasmSubType {
         self.composite_type.inner.is_cont() && !self.composite_type.shared
     }
 
-    #[inline]
-    pub fn as_cont(&self) -> Option<&WasmContType> { unreachable!() 
 
-
-
-
-
-}
-
-    #[inline]
-    pub fn unwrap_cont(&self) -> &WasmContType { unreachable!() 
-
-
-}
 
     #[inline]
     pub fn is_exn(&self) -> bool {
         self.composite_type.inner.is_exn() && !self.composite_type.shared
     }
 
-    #[inline]
-    pub fn as_exn(&self) -> Option<&WasmExnType> { unreachable!() 
-
-
-
-
-
-}
 
     #[inline]
     pub fn unwrap_exn(&self) -> &WasmExnType {
@@ -1695,45 +1517,10 @@ impl TypeTrace for EntityType {
 }
 
 impl EntityType {
-    /// Assert that this entity is a global
-    pub fn unwrap_global(&self) -> &Global { unreachable!() 
 
 
 
 
-}
-
-    /// Assert that this entity is a memory
-    pub fn unwrap_memory(&self) -> &Memory { unreachable!() 
-
-
-
-
-}
-
-    /// Assert that this entity is a tag
-    pub fn unwrap_tag(&self) -> &Tag { unreachable!() 
-
-
-
-
-}
-
-    /// Assert that this entity is a table
-    pub fn unwrap_table(&self) -> &Table { unreachable!() 
-
-
-
-
-}
-
-    /// Assert that this entity is a function
-    pub fn unwrap_func(&self) -> EngineOrModuleTypeIndex { unreachable!() 
-
-
-
-
-}
 }
 
 /// A WebAssembly global.
@@ -1795,73 +1582,12 @@ impl ConstExpr {
 
 }
 
-    /// Create a new const expression from a `wasmparser` const expression.
-    ///
-    /// Returns the new const expression as well as the escaping function
-    /// indices that appeared in `ref.func` instructions, if any.
-    pub fn from_wasmparser(
-        expr: wasmparser::ConstExpr<'_>,
-    ) -> WasmResult<(Self, SmallVec<[FuncIndex; 1]>)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Get the opcodes that make up this const expression.
     pub fn ops(&self) -> &[ConstOp] {
         &self.ops
     }
 
-    /// Is this ConstExpr a provably nonzero integer value?
-    ///
-    /// This must be conservative: if the expression *might* be zero,
-    /// it must return `false`. It is always allowed to return `false`
-    /// for some expression kind that we don't support. However, if it
-    /// returns `true`, the expression must be actually nonzero.
-    ///
-    /// We use this for certain table optimizations that rely on
-    /// knowing for sure that index 0 is not referenced.
-    pub fn provably_nonzero_i32(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// The subset of Wasm opcodes that are constant.
@@ -1904,53 +1630,6 @@ pub enum ConstOp {
 }
 
 impl ConstOp {
-    /// Convert a `wasmparser::Operator` to a `ConstOp`.
-    pub fn from_wasmparser(op: wasmparser::Operator<'_>, offset: usize) -> WasmResult<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// The type that can be used to index into [Memory] and [Table].
@@ -2122,39 +1801,7 @@ impl Memory {
         tunables.signals_based_traps && self.page_size_log2 >= host_page_size_log2
     }
 
-    /// Returns whether this memory is a candidate for bounds check elision
-    /// given the configuration and host page size.
-    ///
-    /// This function determines whether the given compilation configuration and
-    /// hos enables possible bounds check elision for this memory. Bounds checks
-    /// can only be elided if [`Memory::can_use_virtual_memory`] returns `true`
-    /// for example but there are additionally requirements on the index size of
-    /// this memory and the memory reservation in `tunables`.
-    ///
-    /// Currently the only case that supports bounds check elision is when all
-    /// of these apply:
-    ///
-    /// * When [`Memory::can_use_virtual_memory`] returns `true`.
-    /// * This is a 32-bit linear memory (e.g. not 64-bit)
-    /// * `tunables.memory_reservation` is in excess of 4GiB
-    ///
-    /// In this situation all computable addresses fall within the reserved
-    /// space (modulo static offsets factoring in guard pages) so bounds checks
-    /// may be elidable.
-    pub fn can_elide_bounds_check(&self, tunables: &Tunables, host_page_size_log2: u8) -> bool { unreachable!() 
 
-
-
-}
-
-    /// Returns the static size of this heap in bytes at runtime, if available.
-    ///
-    /// This is only computable when the minimum size equals the maximum size.
-    pub fn static_heap_size(&self) -> Option<u64> { unreachable!() 
-
-
-
-}
 
     /// Returns whether or not the base pointer of this memory is allowed to be
     /// relocated at runtime.

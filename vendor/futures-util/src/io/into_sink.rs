@@ -31,27 +31,6 @@ impl<W: AsyncWrite, Item: AsRef<[u8]>> IntoSink<W, Item> {
 
 }
 
-    /// If we have an outstanding block in `buffer` attempt to push it into the writer, does _not_
-    /// flush the writer after it succeeds in pushing the block into it.
-    fn poll_flush_buffer(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-    ) -> Poll<Result<(), io::Error>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<W: AsyncWrite, Item: AsRef<[u8]>> Sink<Item> for IntoSink<W, Item> {

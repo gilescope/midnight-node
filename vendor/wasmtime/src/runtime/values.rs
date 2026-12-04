@@ -133,20 +133,6 @@ impl Val {
         }
     }
 
-    /// Returns the corresponding [`ValType`] for this `Val`.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if this value is a GC reference that has since been
-    /// unrooted.
-    ///
-    /// # Panics
-    ///
-    /// Panics if this value is associated with a different store.
-    #[inline]
-    pub fn ty(&self, store: impl AsContext) -> Result<ValType> { unreachable!() 
-
-}
 
     #[inline]
     pub(crate) fn load_ty(&self, store: &StoreOpaque) -> Result<ValType> {
@@ -170,16 +156,6 @@ impl Val {
         })
     }
 
-    /// Does this value match the given type?
-    ///
-    /// Returns an error is an underlying `Rooted` has been unrooted.
-    ///
-    /// # Panics
-    ///
-    /// Panics if this value is not associated with the given store.
-    pub fn matches_ty(&self, store: impl AsContext, ty: &ValType) -> Result<bool> { unreachable!() 
-
-}
 
     pub(crate) fn _matches_ty(&self, store: &StoreOpaque, ty: &ValType) -> Result<bool> {
         assert!(self.comes_from_same_store(store));
@@ -344,9 +320,6 @@ impl Val {
         (V128(V128) v128 unwrap_v128 *e)
     }
 
-    /// Get this value's underlying reference, if any.
-    #[inline]
-    pub fn ref_(self) -> Option<Ref> { unreachable!() 
 
 
 
@@ -354,131 +327,7 @@ impl Val {
 
 
 
-}
 
-    /// Attempt to access the underlying `externref` value of this `Val`.
-    ///
-    /// If this is not an `externref`, then `None` is returned.
-    ///
-    /// If this is a null `externref`, then `Some(None)` is returned.
-    ///
-    /// If this is a non-null `externref`, then `Some(Some(..))` is returned.
-    #[inline]
-    pub fn externref(&self) -> Option<Option<&Rooted<ExternRef>>> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Returns the underlying `externref` value of this `Val`, panicking if it's the
-    /// wrong type.
-    ///
-    /// If this is a null `externref`, then `None` is returned.
-    ///
-    /// If this is a non-null `externref`, then `Some(..)` is returned.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `self` is not a (nullable) `externref`.
-    #[inline]
-    pub fn unwrap_externref(&self) -> Option<&Rooted<ExternRef>> { unreachable!() 
-
-}
-
-    /// Attempt to access the underlying `anyref` value of this `Val`.
-    ///
-    /// If this is not an `anyref`, then `None` is returned.
-    ///
-    /// If this is a null `anyref`, then `Some(None)` is returned.
-    ///
-    /// If this is a non-null `anyref`, then `Some(Some(..))` is returned.
-    #[inline]
-    pub fn anyref(&self) -> Option<Option<&Rooted<AnyRef>>> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Returns the underlying `anyref` value of this `Val`, panicking if it's the
-    /// wrong type.
-    ///
-    /// If this is a null `anyref`, then `None` is returned.
-    ///
-    /// If this is a non-null `anyref`, then `Some(..)` is returned.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `self` is not a (nullable) `anyref`.
-    #[inline]
-    pub fn unwrap_anyref(&self) -> Option<&Rooted<AnyRef>> { unreachable!() 
-
-}
-
-    /// Attempt to access the underlying `exnref` value of this `Val`.
-    ///
-    /// If this is not an `exnref`, then `None` is returned.
-    ///
-    /// If this is a null `exnref`, then `Some(None)` is returned.
-    ///
-    /// If this is a non-null `exnref`, then `Some(Some(..))` is returned.
-    #[inline]
-    pub fn exnref(&self) -> Option<Option<&Rooted<ExnRef>>> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Returns the underlying `exnref` value of this `Val`, panicking if it's the
-    /// wrong type.
-    ///
-    /// If this is a null `exnref`, then `None` is returned.
-    ///
-    /// If this is a non-null `exnref`, then `Some(..)` is returned.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `self` is not a (nullable) `exnref`.
-    #[inline]
-    pub fn unwrap_exnref(&self) -> Option<&Rooted<ExnRef>> { unreachable!() 
-
-}
-
-    /// Attempt to access the underlying `funcref` value of this `Val`.
-    ///
-    /// If this is not an `funcref`, then `None` is returned.
-    ///
-    /// If this is a null `funcref`, then `Some(None)` is returned.
-    ///
-    /// If this is a non-null `funcref`, then `Some(Some(..))` is returned.
-    #[inline]
-    pub fn funcref(&self) -> Option<Option<&Func>> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Returns the underlying `funcref` value of this `Val`, panicking if it's the
-    /// wrong type.
-    ///
-    /// If this is a null `funcref`, then `None` is returned.
-    ///
-    /// If this is a non-null `funcref`, then `Some(..)` is returned.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `self` is not a (nullable) `funcref`.
-    #[inline]
-    pub fn unwrap_funcref(&self) -> Option<&Func> { unreachable!() 
-
-}
 
     #[inline]
     pub(crate) fn comes_from_same_store(&self, store: &StoreOpaque) -> bool {
@@ -842,192 +691,21 @@ impl Ref {
         }
     }
 
-    /// Is this a non-null reference?
-    #[inline]
-    pub fn is_non_null(&self) -> bool { unreachable!() 
 
-}
 
-    /// Is this an `extern` reference?
-    #[inline]
-    pub fn is_extern(&self) -> bool { unreachable!() 
 
-}
 
-    /// Get the underlying `extern` reference, if any.
-    ///
-    /// Returns `None` if this `Ref` is not an `extern` reference, eg it is a
-    /// `func` reference.
-    ///
-    /// Returns `Some(None)` if this `Ref` is a null `extern` reference.
-    ///
-    /// Returns `Some(Some(_))` if this `Ref` is a non-null `extern` reference.
-    #[inline]
-    pub fn as_extern(&self) -> Option<Option<&Rooted<ExternRef>>> { unreachable!() 
 
 
 
 
-}
 
-    /// Get the underlying `extern` reference, panicking if this is a different
-    /// kind of reference.
-    ///
-    /// Returns `None` if this `Ref` is a null `extern` reference.
-    ///
-    /// Returns `Some(_)` if this `Ref` is a non-null `extern` reference.
-    #[inline]
-    pub fn unwrap_extern(&self) -> Option<&Rooted<ExternRef>> { unreachable!() 
 
 
-}
 
-    /// Is this an `any` reference?
-    #[inline]
-    pub fn is_any(&self) -> bool { unreachable!() 
 
-}
 
-    /// Get the underlying `any` reference, if any.
-    ///
-    /// Returns `None` if this `Ref` is not an `any` reference, eg it is a
-    /// `func` reference.
-    ///
-    /// Returns `Some(None)` if this `Ref` is a null `any` reference.
-    ///
-    /// Returns `Some(Some(_))` if this `Ref` is a non-null `any` reference.
-    #[inline]
-    pub fn as_any(&self) -> Option<Option<&Rooted<AnyRef>>> { unreachable!() 
 
-
-
-
-}
-
-    /// Get the underlying `any` reference, panicking if this is a different
-    /// kind of reference.
-    ///
-    /// Returns `None` if this `Ref` is a null `any` reference.
-    ///
-    /// Returns `Some(_)` if this `Ref` is a non-null `any` reference.
-    #[inline]
-    pub fn unwrap_any(&self) -> Option<&Rooted<AnyRef>> { unreachable!() 
-
-}
-
-    /// Is this an `exn` reference?
-    #[inline]
-    pub fn is_exn(&self) -> bool { unreachable!() 
-
-}
-
-    /// Get the underlying `exn` reference, if any.
-    ///
-    /// Returns `None` if this `Ref` is not an `exn` reference, eg it is a
-    /// `func` reference.
-    ///
-    /// Returns `Some(None)` if this `Ref` is a null `exn` reference.
-    ///
-    /// Returns `Some(Some(_))` if this `Ref` is a non-null `exn` reference.
-    #[inline]
-    pub fn as_exn(&self) -> Option<Option<&Rooted<ExnRef>>> { unreachable!() 
-
-
-
-
-}
-
-    /// Get the underlying `exn` reference, panicking if this is a different
-    /// kind of reference.
-    ///
-    /// Returns `None` if this `Ref` is a null `exn` reference.
-    ///
-    /// Returns `Some(_)` if this `Ref` is a non-null `exn` reference.
-    #[inline]
-    pub fn unwrap_exn(&self) -> Option<&Rooted<ExnRef>> { unreachable!() 
-
-}
-
-    /// Is this a `func` reference?
-    #[inline]
-    pub fn is_func(&self) -> bool { unreachable!() 
-
-}
-
-    /// Get the underlying `func` reference, if any.
-    ///
-    /// Returns `None` if this `Ref` is not an `func` reference, eg it is an
-    /// `extern` reference.
-    ///
-    /// Returns `Some(None)` if this `Ref` is a null `func` reference.
-    ///
-    /// Returns `Some(Some(_))` if this `Ref` is a non-null `func` reference.
-    #[inline]
-    pub fn as_func(&self) -> Option<Option<&Func>> { unreachable!() 
-
-
-
-
-}
-
-    /// Get the underlying `func` reference, panicking if this is a different
-    /// kind of reference.
-    ///
-    /// Returns `None` if this `Ref` is a null `func` reference.
-    ///
-    /// Returns `Some(_)` if this `Ref` is a non-null `func` reference.
-    #[inline]
-    pub fn unwrap_func(&self) -> Option<&Func> { unreachable!() 
-
-
-}
-
-    /// Get the type of this reference.
-    ///
-    /// # Errors
-    ///
-    /// Return an error if this reference has been unrooted.
-    ///
-    /// # Panics
-    ///
-    /// Panics if this reference is associated with a different store.
-    pub fn ty(&self, store: impl AsContext) -> Result<RefType> { unreachable!() 
-
-}
-
-    pub(crate) fn load_ty(&self, store: &StoreOpaque) -> Result<RefType> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Does this reference value match the given type?
-    ///
-    /// Returns an error if the underlying `Rooted` has been unrooted.
-    ///
-    /// # Panics
-    ///
-    /// Panics if this reference is not associated with the given store.
-    pub fn matches_ty(&self, store: impl AsContext, ty: &RefType) -> Result<bool> { unreachable!() 
-
-}
 
     pub(crate) fn _matches_ty(&self, store: &StoreOpaque, ty: &RefType) -> Result<bool> {
         assert!(self.comes_from_same_store(store));
@@ -1079,20 +757,6 @@ impl Ref {
         })
     }
 
-    pub(crate) fn ensure_matches_ty(&self, store: &StoreOpaque, ty: &RefType) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub(crate) fn comes_from_same_store(&self, store: &StoreOpaque) -> bool {
         match self {
@@ -1107,64 +771,6 @@ impl Ref {
         }
     }
 
-    pub(crate) fn into_table_element(
-        self,
-        store: &mut StoreOpaque,
-        ty: &RefType,
-    ) -> Result<TableElement> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

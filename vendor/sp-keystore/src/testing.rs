@@ -54,49 +54,7 @@ impl MemoryKeystore {
 
 }
 
-	fn public_keys<T: Pair>(&self, key_type: KeyTypeId) -> Vec<T::Public> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn generate_new<T: Pair>(
-		&self,
-		key_type: KeyTypeId,
-		seed: Option<&str>,
-	) -> Result<T::Public, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	fn sign<T: Pair>(
 		&self,
@@ -108,25 +66,7 @@ impl MemoryKeystore {
 
 }
 
-	fn vrf_sign<T: Pair + VrfSecret>(
-		&self,
-		key_type: KeyTypeId,
-		public: &T::Public,
-		data: &T::VrfSignData,
-	) -> Result<Option<T::VrfSignature>, Error> { unreachable!() 
 
-
-}
-
-	fn vrf_pre_output<T: Pair + VrfSecret>(
-		&self,
-		key_type: KeyTypeId,
-		public: &T::Public,
-		input: &T::VrfInput,
-	) -> Result<Option<T::VrfPreOutput>, Error> { unreachable!() 
-
-
-}
 
 	#[cfg(feature = "bls-experimental")]
 	fn generate_proof_of_possession<T: Pair + ProofOfPossessionGenerator>(

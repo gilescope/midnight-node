@@ -122,33 +122,9 @@ where
         &self.inner.u
     }
 
-    /// Returns a mutable reference to the underlying codec wrapped by
-    /// `Framed`.
-    ///
-    /// Note that care should be taken to not tamper with the underlying codec
-    /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn codec_mut(&mut self) -> &mut U { unreachable!() 
 
-}
 
-    /// Returns a reference to the read buffer.
-    pub fn read_buffer(&self) -> &BytesMut { unreachable!() 
 
-}
-
-    /// High-water mark for writes, in bytes
-    ///
-    /// See [`FramedWrite::send_high_water_mark`].
-    pub fn send_high_water_mark(&self) -> usize { unreachable!() 
-
-}
-
-    /// Sets high-water mark for writes, in bytes
-    ///
-    /// See [`FramedWrite::set_send_high_water_mark`].
-    pub fn set_send_high_water_mark(&mut self, hwm: usize) { unreachable!() 
-
-}
 }
 
 impl<T, U> Stream for Framed<T, U>

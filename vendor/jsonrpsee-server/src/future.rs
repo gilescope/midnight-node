@@ -84,15 +84,7 @@ impl ServerHandle {
 		self.0.send(()).map_err(|_| AlreadyStoppedError)
 	}
 
-	/// Wait for the server to stop.
-	pub async fn stopped(self) { unreachable!() 
 
-}
-
-	/// Check if the server has been stopped.
-	pub fn is_stopped(&self) -> bool { unreachable!() 
-
-}
 }
 
 /// Limits the number of connections.

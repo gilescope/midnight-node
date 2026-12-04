@@ -99,13 +99,6 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         CtOption::new(quo, exact)
     }
 
-    /// Computes self / rhs, assigning the quotient to `self` and returning the remainder.
-    #[must_use]
-    pub(crate) fn div_rem_assign<Rhs: Unsigned>(&mut self, rhs: NonZero<Rhs>) -> Rhs { unreachable!() 
-
-
-
-}
 
     /// Computes `self` % `rhs`.
     #[must_use]
@@ -205,28 +198,6 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         self.div_rem_vartime(rhs).0
     }
 
-    /// Perform checked division, returning a [`CtOption`] which `is_some`
-    /// only if the rhs != 0.
-    ///
-    /// ### Usage:
-    /// ```
-    /// use crypto_bigint::{U448, NonZero};
-    ///
-    /// let a = U448::from(8_u64);
-    /// let result = NonZero::new(U448::from(4_u64))
-    ///     .map(|b| a.div_rem(&b))
-    ///     .expect("Division by zero");
-    ///
-    /// assert_eq!(result.0, U448::from(2_u64));
-    ///
-    /// // Check division by zero
-    /// let zero = U448::from(0_u64);
-    /// assert!(a.checked_div(&zero).is_none().to_bool(), "should be None for division by zero");
-    /// ```
-    #[must_use]
-    pub fn checked_div<const RHS_LIMBS: usize>(&self, rhs: &Uint<RHS_LIMBS>) -> CtOption<Self> { unreachable!() 
-
-}
 
     /// This function exists, so that all operations are accounted for in the wrapping operations.
     ///
@@ -249,31 +220,6 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         self.rem_vartime(&nz_rhs)
     }
 
-    /// Perform checked reduction, returning a [`CtOption`] which `is_some`
-    /// only if the rhs != 0
-    ///
-    /// ### Usage:
-    /// ```
-    /// use crypto_bigint::{U448, NonZero};
-    ///
-    /// let a = U448::from(10_u64);
-    /// let remainder_option = NonZero::new(U448::from(3_u64))
-    ///     .map(|b| a.rem(&b));
-    ///
-    /// assert!(bool::from(remainder_option.is_some()));
-    ///
-    /// // Check reduction by zero
-    /// let zero = U448::from(0_u64);
-    ///
-    /// assert!(a.checked_rem(&zero).is_none().to_bool(), "should be None for reduction by zero");
-    /// ```
-    #[must_use]
-    pub fn checked_rem<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &Uint<RHS_LIMBS>,
-    ) -> CtOption<Uint<RHS_LIMBS>> { unreachable!() 
-
-}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> CheckedDiv<Uint<RHS_LIMBS>> for Uint<LIMBS> {

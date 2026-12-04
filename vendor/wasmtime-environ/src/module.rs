@@ -93,14 +93,6 @@ impl Default for MemoryInitialization {
 }
 
 impl MemoryInitialization {
-    /// Returns whether this initialization is of the form
-    /// `MemoryInitialization::Segmented`.
-    pub fn is_segmented(&self) -> bool { unreachable!() 
-
-
-
-
-}
 
     /// Performs the memory initialization steps for this set of initializers.
     ///
@@ -406,11 +398,6 @@ impl Module {
         }
     }
 
-    /// Test whether the given function index is for an imported function.
-    #[inline]
-    pub fn is_imported_function(&self, index: FuncIndex) -> bool { unreachable!() 
-
-}
 
     /// Convert a `DefinedTableIndex` into a `TableIndex`.
     #[inline]
@@ -431,11 +418,6 @@ impl Module {
         }
     }
 
-    /// Test whether the given table index is for an imported table.
-    #[inline]
-    pub fn is_imported_table(&self, index: TableIndex) -> bool { unreachable!() 
-
-}
 
     /// Convert a `DefinedMemoryIndex` into a `MemoryIndex`.
     #[inline]
@@ -456,33 +438,7 @@ impl Module {
         }
     }
 
-    /// Convert a `DefinedMemoryIndex` into an `OwnedMemoryIndex`. Returns None
-    /// if the index is an imported memory.
-    #[inline]
-    pub fn owned_memory_index(&self, memory: DefinedMemoryIndex) -> OwnedMemoryIndex { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Test whether the given memory index is for an imported memory.
-    #[inline]
-    pub fn is_imported_memory(&self, index: MemoryIndex) -> bool { unreachable!() 
-
-}
 
     /// Convert a `DefinedGlobalIndex` into a `GlobalIndex`.
     #[inline]
@@ -503,17 +459,7 @@ impl Module {
         }
     }
 
-    /// Test whether the given global index is for an imported global.
-    #[inline]
-    pub fn is_imported_global(&self, index: GlobalIndex) -> bool { unreachable!() 
 
-}
-
-    /// Test whether the given tag index is for an imported tag.
-    #[inline]
-    pub fn is_imported_tag(&self, index: TagIndex) -> bool { unreachable!() 
-
-}
 
     /// Convert a `DefinedTagIndex` into a `TagIndex`.
     #[inline]
@@ -560,22 +506,7 @@ impl Module {
         }
     }
 
-    /// Appends a new tag to this module with the given type information.
-    pub fn push_tag(&mut self, signature: impl Into<EngineOrModuleTypeIndex>) -> TagIndex { unreachable!() 
 
-
-}
-
-    /// Appends a new function to this module with the given type information,
-    /// used for functions that either don't escape or aren't certain whether
-    /// they escape yet.
-    pub fn push_function(&mut self, signature: impl Into<EngineOrModuleTypeIndex>) -> FuncIndex { unreachable!() 
-
-
-
-
-
-}
 
     /// Returns an iterator over all of the defined function indices in this
     /// module.
@@ -738,12 +669,6 @@ impl TypeTrace for FunctionType {
 }
 
 impl FunctionType {
-    /// Returns whether this function's type is one that "escapes" the current
-    /// module, meaning that the function is exported, used in `ref.func`, used
-    /// in a table, etc.
-    pub fn is_escaping(&self) -> bool { unreachable!() 
-
-}
 }
 
 /// Index into the funcref table within a VMContext for a function.

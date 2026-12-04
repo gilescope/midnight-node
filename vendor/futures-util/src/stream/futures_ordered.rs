@@ -157,18 +157,6 @@ impl<Fut: Future> FuturesOrdered<Fut> {
         self.in_progress_queue.push(wrapped);
     }
 
-    /// Pushes a future to the front of the queue.
-    ///
-    /// This function submits the given future to the internal set for managing.
-    /// This function will not call [`poll`](Future::poll) on the submitted
-    /// future. The caller must ensure that [`FuturesOrdered::poll_next`] is
-    /// called in order to receive task notifications. This future will be
-    /// the next future to be returned complete.
-    pub fn push_front(&mut self, future: Fut) { unreachable!() 
-
-
-
-}
 
     /// Clear the whole `FuturesOrdered` queue.
     ///

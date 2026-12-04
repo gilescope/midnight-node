@@ -277,25 +277,7 @@ impl EncodedLen {
 }
 }
 
-fn left_encode(len: usize) -> EncodedLen { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-fn right_encode(len: usize) -> EncodedLen { unreachable!() 
-
-
-
-
-
-}
 
 #[derive(Default, Clone)]
 struct Buffer([u64; WORDS]);
@@ -457,9 +439,6 @@ impl<P: Permutation> KeccakState<P> {
         self.offset = offset + l;
     }
 
-    fn finalize(mut self, output: &mut [u8]) { unreachable!() 
-
-}
 
     fn fill_block(&mut self) {
         self.keccak();

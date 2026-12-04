@@ -125,21 +125,7 @@ pub enum CallOrSubscription {
 }
 
 impl CallOrSubscription {
-	/// Extract the JSON-RPC response.
-	pub fn as_response(&self) -> &MethodResponse { unreachable!() 
 
-
-
-
-}
-
-	/// Extract the JSON-RPC response.
-	pub fn into_response(self) -> MethodResponse { unreachable!() 
-
-
-
-
-}
 }
 
 /// Callback wrapper that can be either sync or async.
@@ -267,10 +253,6 @@ impl Methods {
 		Ok(())
 	}
 
-	/// Returns the method callback.
-	pub fn method(&self, method_name: &str) -> Option<&MethodCallback> { unreachable!() 
-
-}
 
 	/// Returns the method callback along with its name. The returned name is same as the
 	/// `method_name`, but its lifetime bound is `'static`.
@@ -278,206 +260,16 @@ impl Methods {
 		self.callbacks.get_key_value(method_name).map(|(k, v)| (*k, v))
 	}
 
-	/// Helper to call a method on the `RPC module` without having to spin up a server.
-	///
-	/// The params must be serializable as JSON array, see [`ToRpcParams`] for further documentation.
-	///
-	/// Returns the decoded value of the `result field` in JSON-RPC response if successful.
-	///
-	/// # Examples
-	///
-	/// ```
-	/// #[tokio::main]
-	/// async fn main() {
-	///     use jsonrpsee::{RpcModule, IntoResponse};
-	///     use jsonrpsee::core::RpcResult;
-	///
-	///     let mut module = RpcModule::new(());
-	///     module.register_method::<RpcResult<u64>, _>("echo_call", |params, _, _| {
-	///         params.one::<u64>().map_err(Into::into)
-	///     }).unwrap();
-	///
-	///     let echo: u64 = module.call("echo_call", [1_u64]).await.unwrap();
-	///     assert_eq!(echo, 1);
-	/// }
-	/// ```
-	pub async fn call<Params: ToRpcParams, T: DeserializeOwned + Clone>(
-		&self,
-		method: &str,
-		params: Params,
-	) -> Result<T, MethodsError> { unreachable!() 
 
 
 
 
-
-
-
-}
-
-	/// Make a request (JSON-RPC method call or subscription) by using raw JSON.
-	///
-	/// Returns the raw JSON response to the call and a stream to receive notifications if the call was a subscription.
-	///
-	/// # Examples
-	///
-	/// ```
-	/// #[tokio::main]
-	/// async fn main() {
-	///     use jsonrpsee::{RpcModule, SubscriptionMessage};
-	///     use jsonrpsee::types::{response::Success, Response};
-	///     use futures_util::StreamExt;
-	///
-	///     let mut module = RpcModule::new(());
-	///     module.register_subscription("hi", "hi", "goodbye", |_, pending, _, _| async {
-	///         let sink = pending.accept().await?;
-	///
-	///         // see comment above.
-	///         sink.send("one answer".into()).await?;
-	///
-	///         Ok(())
-	///     }).unwrap();
-	///     let (resp, mut stream) = module.raw_json_request(r#"{"jsonrpc":"2.0","method":"hi","id":0}"#, 1).await.unwrap();
-	///     // If the response is an error converting it to `Success` will fail.
-	///     let resp: Success<u64> = serde_json::from_str::<Response<u64>>(&resp).unwrap().try_into().unwrap();
-	///     let sub_resp = stream.recv().await.unwrap();
-	///     assert_eq!(
-	///         format!(r#"{{"jsonrpc":"2.0","method":"hi","params":{{"subscription":{},"result":"one answer"}}}}"#, resp.result),
-	///         sub_resp
-	///     );
-	/// }
-	/// ```
-	pub async fn raw_json_request(
-		&self,
-		request: &str,
-		buf_size: usize,
-	) -> Result<(String, mpsc::Receiver<String>), serde_json::Error> { unreachable!() 
-
-
-
-
-
-}
-
-	/// Execute a callback.
-	async fn inner_call(
-		&self,
-		req: Request<'_>,
-		buf_size: usize,
-		subscription_permit: SubscriptionPermit,
-	) -> RawRpcResponse { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Helper to create a subscription on the `RPC module` without having to spin up a server.
-	///
-	/// The params must be serializable as JSON array, see [`ToRpcParams`] for further documentation.
-	///
-	/// Returns [`Subscription`] on success which can used to get results from the subscription.
-	///
-	/// # Examples
-	///
-	/// ```
-	/// #[tokio::main]
-	/// async fn main() {
-	///     use jsonrpsee::{RpcModule, SubscriptionMessage};
-	///     use jsonrpsee::core::{EmptyServerParams, RpcResult};
-	///
-	///     let mut module = RpcModule::new(());
-	///     module.register_subscription("hi", "hi", "goodbye", |_, pending, _, _| async move {
-	///         let sink = pending.accept().await?;
-	///         sink.send("one answer".into()).await?;
-	///         Ok(())
-	///     }).unwrap();
-	///
-	///     let mut sub = module.subscribe_unbounded("hi", EmptyServerParams::new()).await.unwrap();
-	///     // In this case we ignore the subscription ID,
-	///     let (sub_resp, _sub_id) = sub.next::<String>().await.unwrap().unwrap();
-	///     assert_eq!(&sub_resp, "one answer");
-	/// }
-	/// ```
-	pub async fn subscribe_unbounded(
-		&self,
-		sub_method: &str,
-		params: impl ToRpcParams,
-	) -> Result<Subscription, MethodsError> { unreachable!() 
-
-}
-
-	/// Similar to [`Methods::subscribe_unbounded`] but it's using a bounded channel and the buffer capacity must be
-	/// provided.
-	///
-	pub async fn subscribe(
-		&self,
-		sub_method: &str,
-		params: impl ToRpcParams,
-		buf_size: usize,
-	) -> Result<Subscription, MethodsError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Returns an `Iterator` with all the method names registered on this server.
 	pub fn method_names(&self) -> impl Iterator<Item = &'static str> + '_ {
 		self.callbacks.keys().copied()
 	}
 
-	/// Similar to [`Methods::extensions_mut`] but it's immutable.
-	pub fn extensions(&mut self) -> &Extensions { unreachable!() 
-
-}
 
 	/// Get a mutable reference to the extensions to add or remove data from
 	/// the extensions.
@@ -548,12 +340,6 @@ impl<Context> RpcModule<Context> {
 		Self { ctx, methods: Default::default() }
 	}
 
-	/// Transform a module into an `RpcModule<()>` (unit context).
-	pub fn remove_context(self) -> RpcModule<()> { unreachable!() 
-
-
-
-}
 }
 
 impl<Context> From<RpcModule<Context>> for Methods {
@@ -1052,6 +838,3 @@ impl<Context: Send + Sync + 'static> RpcModule<Context> {
 	}
 }
 
-fn mock_subscription_permit() -> SubscriptionPermit { unreachable!() 
-
-}

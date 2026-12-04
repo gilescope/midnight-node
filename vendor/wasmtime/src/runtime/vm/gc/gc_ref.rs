@@ -95,17 +95,6 @@ impl VMGcHeader {
         self.kind |= value;
     }
 
-    /// Set the 26-bit reserved value.
-    ///
-    /// # Safety
-    ///
-    /// The given `value` must only use the lower 26 bits; its upper 6 bits must
-    /// be unset.
-    pub unsafe fn unchecked_set_reserved_u26(&mut self, value: u32) { unreachable!() 
-
-
-
-}
 
     /// Get this object's specific concrete type.
     pub fn ty(&self) -> Option<VMSharedTypeIndex> {
@@ -262,43 +251,7 @@ impl VMGcRef {
         self.0.get()
     }
 
-    /// Creates a typed GC reference from `self`, checking that `self` actually
-    /// is a `T`.
-    ///
-    /// If this is not a GC reference to a `T`, then `Err(self)` is returned.
-    pub fn into_typed<T>(self, gc_heap: &impl GcHeap) -> Result<TypedGcRef<T>, Self>
-    where
-        T: GcHeapObject,
-    { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Creates a typed GC reference without actually checking that `self` is a
-    /// `T`.
-    ///
-    /// `self` should point to a `T` object. Failure to uphold this invariant is
-    /// memory safe, but will lead to general incorrectness such as panics or
-    /// wrong results.
-    pub fn into_typed_unchecked<T>(self) -> TypedGcRef<T>
-    where
-        T: GcHeapObject,
-    { unreachable!() 
-
-
-
-
-
-}
 
     /// Is this GC reference pointing to a `T`?
     pub fn is_typed<T>(&self, gc_heap: &impl GcHeap) -> bool
@@ -311,31 +264,6 @@ impl VMGcRef {
         T::is(gc_heap.header(&self))
     }
 
-    /// Borrow `self` as a typed GC reference, checking that `self` actually is
-    /// a `T`.
-    #[inline]
-    pub fn as_typed<T>(&self, gc_heap: &impl GcHeap) -> Option<&TypedGcRef<T>>
-    where
-        T: GcHeapObject,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Creates a typed GC reference without actually checking that `self` is a
     /// `T`.
@@ -380,22 +308,7 @@ impl VMGcRef {
         (val & Self::I31_REF_DISCRIMINANT) != 0
     }
 
-    /// Get the underlying `i31`, if any.
-    #[inline]
-    pub fn as_i31(&self) -> Option<I31> { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Get the underlying `i31`, panicking if this is not an `i31`.
-    #[inline]
-    pub fn unwrap_i31(&self) -> I31 { unreachable!() 
-
-}
 
     /// Is this `VMGcRef` a `VMExternRef`?
     #[inline]
@@ -460,25 +373,7 @@ where
 
 }
 
-    /// Explicitly drop this GC reference, running any GC barriers as necessary.
-    pub fn drop(self, gc_store: &mut GcStore) { unreachable!() 
 
-}
-
-    /// Copy this GC reference without running the GC's clone barriers.
-    ///
-    /// Prefer calling `clone(&mut GcStore)` instead! This is mostly an internal
-    /// escape hatch for collector implementations.
-    ///
-    /// Failure to run GC barriers when they would otherwise be necessary can
-    /// lead to leaks, panics, and wrong results. It cannot lead to memory
-    /// unsafety, however.
-    pub fn unchecked_copy(&self) -> Self { unreachable!() 
-
-
-
-
-}
 }
 
 impl<T> TypedGcRef<T> {

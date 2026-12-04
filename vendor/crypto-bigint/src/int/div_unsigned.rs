@@ -132,149 +132,14 @@ impl<const LIMBS: usize> Int<LIMBS> {
 
 /// Checked div-floor operations
 impl<const LIMBS: usize> Int<LIMBS> {
-    /// Perform floored division and mod:
-    /// given `n` and `d`, computes `q` and `r` s.t. `n = qd + r` and `q = ⌊n/d⌋`.
-    /// Note: this operation rounds **down**, not towards zero.
-    ///
-    /// Example:
-    /// ```
-    /// use crypto_bigint::{I128, U128};
-    ///
-    /// let three = U128::from(3u32).to_nz().unwrap();
-    /// assert_eq!(
-    ///     I128::from(8).div_rem_floor_unsigned(&three),
-    ///     (I128::from(2), U128::from(2u32))
-    /// );
-    /// assert_eq!(
-    ///     I128::from(-8).div_rem_floor_unsigned(&three),
-    ///     (I128::from(-3), U128::ONE)
-    /// );
-    /// ```
-    #[must_use]
-    pub fn div_rem_floor_unsigned<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &NonZero<Uint<RHS_LIMBS>>,
-    ) -> (Self, Uint<RHS_LIMBS>) { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Perform checked division.
-    /// Note: this operation rounds down.
-    ///
-    /// Example:
-    /// ```
-    /// use crypto_bigint::{I128, U128};
-    /// assert_eq!(
-    ///     I128::from(8).div_floor_unsigned(&U128::from(3u32).to_nz().unwrap()),
-    ///     I128::from(2)
-    /// );
-    /// assert_eq!(
-    ///     I128::from(-8).div_floor_unsigned(&U128::from(3u32).to_nz().unwrap()),
-    ///     I128::from(-3)
-    /// );
-    /// ```
-    #[must_use]
-    pub fn div_floor_unsigned<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &NonZero<Uint<RHS_LIMBS>>,
-    ) -> Self { unreachable!() 
-
-
-}
-
-    /// Compute `self % rhs` and return the result contained in the interval `[0, rhs)`.
-    ///
-    /// Example:
-    /// ```
-    /// use crypto_bigint::{I128, U128};
-    /// assert_eq!(
-    ///     I128::from(8).normalized_rem(&U128::from(3u32).to_nz().unwrap()),
-    ///     U128::from(2u32)
-    /// );
-    /// assert_eq!(
-    ///     I128::from(-8).normalized_rem(&U128::from(3u32).to_nz().unwrap()),
-    ///     U128::ONE
-    /// );
-    /// ```
-    #[must_use]
-    pub fn normalized_rem<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &NonZero<Uint<RHS_LIMBS>>,
-    ) -> Uint<RHS_LIMBS> { unreachable!() 
-
-
-}
 }
 
 /// Vartime checked div-floor operations
 impl<const LIMBS: usize> Int<LIMBS> {
-    /// Variable time equivalent of [`Self::div_rem_floor_unsigned`].
-    ///
-    /// This is variable only with respect to `rhs`.
-    ///
-    /// When used with a fixed `rhs`, this function is constant-time with respect
-    /// to `self`.
-    #[must_use]
-    pub fn div_rem_floor_unsigned_vartime<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &NonZero<Uint<RHS_LIMBS>>,
-    ) -> (Self, Uint<RHS_LIMBS>) { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Variable time equivalent of [`Self::div_floor_unsigned`].
-    ///
-    /// This is variable only with respect to `rhs`.
-    ///
-    /// When used with a fixed `rhs`, this function is constant-time with respect
-    /// to `self`.
-    #[must_use]
-    pub fn div_floor_unsigned_vartime<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &NonZero<Uint<RHS_LIMBS>>,
-    ) -> Self { unreachable!() 
-
-
-}
-
-    /// Variable time equivalent of [`Self::normalized_rem`].
-    ///
-    /// This is variable only with respect to `rhs`.
-    ///
-    /// When used with a fixed `rhs`, this function is constant-time with respect
-    /// to `self`.
-    #[must_use]
-    pub fn normalized_rem_vartime<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &NonZero<Uint<RHS_LIMBS>>,
-    ) -> Uint<RHS_LIMBS> { unreachable!() 
-
-
-}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> Div<&NonZero<Uint<RHS_LIMBS>>> for &Int<LIMBS> {

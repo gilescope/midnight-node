@@ -13,47 +13,6 @@ const ORDER_AS_FE: Field = Field::new(
 );
 
 impl ECMultContext {
-    pub fn verify_raw(
-        &self,
-        sigr: &Scalar,
-        sigs: &Scalar,
-        pubkey: &Affine,
-        message: &Scalar,
-    ) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub fn recover_raw(
         &self,
@@ -104,39 +63,4 @@ impl ECMultContext {
 }
 
 impl ECMultGenContext {
-    pub fn sign_raw(
-        &self,
-        seckey: &Scalar,
-        message: &Scalar,
-        nonce: &Scalar,
-    ) -> Result<(Scalar, Scalar, u8), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

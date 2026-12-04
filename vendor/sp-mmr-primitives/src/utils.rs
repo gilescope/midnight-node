@@ -100,10 +100,6 @@ impl NodesUtils {
 		(pos + peaks.len() as u64) >> 1
 	}
 
-	/// Translate a `LeafIndex` to its _leaf_ `NodeIndex`.
-	pub fn leaf_index_to_leaf_node_index(leaf_index: NodeIndex) -> LeafIndex { unreachable!() 
-
-}
 
 	/// Starting from any node position get position of rightmost leaf; this is the leaf
 	/// responsible for the addition of node `pos`.

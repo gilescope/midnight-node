@@ -57,39 +57,8 @@ impl UriTemplateString {
 
 }
 
-    /// Creates a new string without any validation.
-    ///
-    /// This does not validate the given string at any time.
-    ///
-    /// Intended for internal use.
-    ///
-    /// # Safety
-    ///
-    /// The given string must be syntactically valid as `Self` type.
-    /// If not, any use of the returned value or the call of this
-    /// function itself may result in undefined behavior.
-    #[inline]
-    #[must_use]
-    pub(super) unsafe fn new_always_unchecked(s: alloc::string::String) -> Self { unreachable!() 
 
 
-
-
-
-
-
-}
-
-    /// Checks if the given string content is valid as `Self`.
-    pub(super) fn validate(s: &str) -> Result<(), Error> { unreachable!() 
-
-}
-
-    /// Shrinks the capacity of the inner buffer to match its length.
-    #[inline]
-    pub fn shrink_to_fit(&mut self) { unreachable!() 
-
-}
 
     /// Returns the internal buffer capacity in bytes.
     #[inline]
@@ -107,12 +76,6 @@ impl UriTemplateString {
 
 }
 
-    /// Appends the template string.
-    #[inline]
-    pub fn append(&mut self, other: &UriTemplateStr) { unreachable!() 
-
-
-}
 }
 
 impl AsRef<str> for UriTemplateString {

@@ -62,9 +62,6 @@ pub struct ReplayFilter {
 }
 
 impl ReplayFilter {
-	fn new_with_key(key: [u8; 32]) -> Self { unreachable!() 
-
-}
 
 	pub fn new(rng: &mut (impl Rng + CryptoRng)) -> Self { unreachable!() 
 
@@ -92,21 +89,6 @@ impl ReplayFilter {
 
 }
 
-	pub fn contains(&self, tag: ReplayTag) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

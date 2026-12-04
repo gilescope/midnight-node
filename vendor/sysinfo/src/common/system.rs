@@ -121,41 +121,7 @@ impl System {
         }
     }
 
-    /// Refreshes all system and processes information.
-    ///
-    /// It is the same as calling `system.refresh_specifics(RefreshKind::everything())`.
-    ///
-    /// Don't forget to take a look at [`ProcessRefreshKind::everything`] method to see what it
-    /// will update for processes more in details.
-    ///
-    /// It will remove dead processes. If you want to keep dead processes, use
-    /// [`System::refresh_processes_specifics`] directly.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// let mut s = System::new();
-    /// s.refresh_all();
-    /// ```
-    pub fn refresh_all(&mut self) { unreachable!() 
 
-}
-
-    /// Refreshes RAM and SWAP usage.
-    ///
-    /// It is the same as calling `system.refresh_memory_specifics(MemoryRefreshKind::everything())`.
-    ///
-    /// If you don't want to refresh both, take a look at [`System::refresh_memory_specifics`].
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// let mut s = System::new();
-    /// s.refresh_memory();
-    /// ```
-    pub fn refresh_memory(&mut self) { unreachable!() 
-
-}
 
     /// Refreshes system memory specific information.
     ///
@@ -169,91 +135,9 @@ impl System {
         self.inner.refresh_memory_specifics(refresh_kind)
     }
 
-    /// Refreshes CPUs usage.
-    ///
-    /// ⚠️ Please note that the result will very likely be inaccurate at the first call.
-    /// You need to call this method at least twice (with a bit of time between each call, like
-    /// 200 ms, take a look at [`MINIMUM_CPU_UPDATE_INTERVAL`] for more information)
-    /// to get accurate value as it uses previous results to compute the next value.
-    ///
-    /// Calling this method is the same as calling
-    /// `system.refresh_cpu_specifics(CpuRefreshKind::nothing().with_cpu_usage())`.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// let mut s = System::new_all();
-    /// // Wait a bit because CPU usage is based on diff.
-    /// std::thread::sleep(sysinfo::MINIMUM_CPU_UPDATE_INTERVAL);
-    /// // Refresh CPUs again.
-    /// s.refresh_cpu_usage();
-    /// ```
-    ///
-    /// [`MINIMUM_CPU_UPDATE_INTERVAL`]: crate::MINIMUM_CPU_UPDATE_INTERVAL
-    pub fn refresh_cpu_usage(&mut self) { unreachable!() 
 
-}
 
-    /// Refreshes CPUs frequency information.
-    ///
-    /// Calling this method is the same as calling
-    /// `system.refresh_cpu_specifics(CpuRefreshKind::nothing().with_frequency())`.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// let mut s = System::new_all();
-    /// s.refresh_cpu_frequency();
-    /// ```
-    pub fn refresh_cpu_frequency(&mut self) { unreachable!() 
 
-}
-
-    /// Refreshes the list of CPU.
-    ///
-    /// Normally, this should almost never be needed as it's pretty rare for a computer
-    /// to add a CPU while running, but it's possible on some computers which shutdown
-    /// CPU if the load is low enough.
-    ///
-    /// The `refresh_kind` argument tells what information you want to be retrieved
-    /// for each CPU.
-    ///
-    /// ```no_run
-    /// use sysinfo::{CpuRefreshKind, System};
-    ///
-    /// let mut s = System::new_all();
-    /// // We already have the list of CPU filled, but we want to recompute it
-    /// // in case new CPUs were added.
-    /// s.refresh_cpu_list(CpuRefreshKind::everything());
-    /// ```
-    pub fn refresh_cpu_list(&mut self, refresh_kind: CpuRefreshKind) { unreachable!() 
-
-}
-
-    /// Refreshes all information related to CPUs information. It does not refresh the CPU list.
-    /// If you want to refresh the CPU list, use [`System::refresh_cpu_list`] instead.
-    ///
-    /// If you only want the CPU usage, use [`System::refresh_cpu_usage`] instead.
-    ///
-    /// ⚠️ Please note that the result will be inaccurate at the first call.
-    /// You need to call this method at least twice (with a bit of time between each call, like
-    /// 200 ms, take a look at [`MINIMUM_CPU_UPDATE_INTERVAL`] for more information)
-    /// to get accurate value as it uses previous results to compute the next value.
-    ///
-    /// Calling this method is the same as calling
-    /// `system.refresh_cpu_specifics(CpuRefreshKind::everything())`.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// let mut s = System::new_all();
-    /// s.refresh_cpu_all();
-    /// ```
-    ///
-    /// [`MINIMUM_CPU_UPDATE_INTERVAL`]: crate::MINIMUM_CPU_UPDATE_INTERVAL
-    pub fn refresh_cpu_all(&mut self) { unreachable!() 
-
-}
 
     /// Refreshes CPUs specific information. It does not refresh the CPU list.
     /// If you want to refresh the CPU list, use [`System::refresh_cpu_list`] instead.
@@ -268,60 +152,6 @@ impl System {
         self.inner.refresh_cpu_specifics(refresh_kind)
     }
 
-    /// Gets all processes and updates their information, along with all the tasks each process has.
-    ///
-    /// It does the same as:
-    ///
-    /// ```no_run
-    /// # use sysinfo::{ProcessesToUpdate, ProcessRefreshKind, System, UpdateKind};
-    /// # let mut system = System::new();
-    /// system.refresh_processes_specifics(
-    ///     ProcessesToUpdate::All,
-    ///     true,
-    ///     ProcessRefreshKind::nothing()
-    ///         .with_memory()
-    ///         .with_cpu()
-    ///         .with_disk_usage()
-    ///         .with_exe(UpdateKind::OnlyIfNotSet)
-    /// );
-    /// ```
-    ///
-    /// ⚠️ `remove_dead_processes` works as follows: if an updated process is dead, then it is
-    /// removed. So if you refresh pids 1, 2 and 3. If 2 and 7 are dead, only 2 will be removed
-    /// since 7 is not part of the update.
-    ///
-    /// ⚠️ On Linux, `sysinfo` keeps the `stat` files open by default. You can change this behaviour
-    /// by using [`set_open_files_limit`][crate::set_open_files_limit].
-    ///
-    /// ⚠️ On Linux, if you dont need the tasks of each process, you can use
-    /// `refresh_processes_specifics` with `ProcessRefreshKind::everything().without_tasks()`.
-    /// Refreshing all processes and their tasks can be quite expensive. For more information
-    /// see [`ProcessRefreshKind`].
-    ///
-    /// Example:
-    ///
-    /// ```no_run
-    /// use sysinfo::{ProcessesToUpdate, System};
-    ///
-    /// let mut s = System::new_all();
-    /// s.refresh_processes(ProcessesToUpdate::All, true);
-    /// ```
-    pub fn refresh_processes(
-        &mut self,
-        processes_to_update: ProcessesToUpdate<'_>,
-        remove_dead_processes: bool,
-    ) -> usize { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Gets all processes and updates the specified information.
     ///
@@ -410,19 +240,6 @@ impl System {
 
 }
 
-    /// Returns the process corresponding to the given `pid` or `None` if no such process exists.
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("{:?}", process.name());
-    /// }
-    /// ```
-    pub fn process(&self, pid: Pid) -> Option<&Process> { unreachable!() 
-
-}
 
     /// Returns an iterator of process containing the given `name`.
     ///
@@ -481,49 +298,7 @@ impl System {
             .filter(move |val: &&Process| val.name() == name)
     }
 
-    /// Returns "global" CPUs usage (aka the addition of all the CPUs).
-    ///
-    /// To have up-to-date information, you need to call [`System::refresh_cpu_specifics`] or
-    /// [`System::refresh_specifics`] with `cpu` enabled.
-    ///
-    /// ```no_run
-    /// use sysinfo::{CpuRefreshKind, RefreshKind, System};
-    ///
-    /// let mut s = System::new_with_specifics(
-    ///     RefreshKind::nothing().with_cpu(CpuRefreshKind::everything()),
-    /// );
-    /// // Wait a bit because CPU usage is based on diff.
-    /// std::thread::sleep(sysinfo::MINIMUM_CPU_UPDATE_INTERVAL);
-    /// // Refresh CPUs again to get actual value.
-    /// s.refresh_cpu_usage();
-    /// println!("{}%", s.global_cpu_usage());
-    /// ```
-    pub fn global_cpu_usage(&self) -> f32 { unreachable!() 
 
-}
-
-    /// Returns the list of the CPUs.
-    ///
-    /// By default, the list of CPUs is empty until you call [`System::refresh_cpu_specifics`] or
-    /// [`System::refresh_specifics`] with `cpu` enabled.
-    ///
-    /// ```no_run
-    /// use sysinfo::{CpuRefreshKind, RefreshKind, System};
-    ///
-    /// let mut s = System::new_with_specifics(
-    ///     RefreshKind::nothing().with_cpu(CpuRefreshKind::everything()),
-    /// );
-    /// // Wait a bit because CPU usage is based on diff.
-    /// std::thread::sleep(sysinfo::MINIMUM_CPU_UPDATE_INTERVAL);
-    /// // Refresh CPUs again to get actual value.
-    /// s.refresh_cpu_usage();
-    /// for cpu in s.cpus() {
-    ///     println!("{}%", cpu.cpu_usage());
-    /// }
-    /// ```
-    pub fn cpus(&self) -> &[Cpu] { unreachable!() 
-
-}
 
     /// Returns the RAM size in bytes.
     ///
@@ -540,41 +315,7 @@ impl System {
         self.inner.total_memory()
     }
 
-    /// Returns the amount of free RAM in bytes.
-    ///
-    /// Generally, "free" memory refers to unallocated memory whereas "available" memory refers to
-    /// memory that is available for (re)use.
-    ///
-    /// Side note: Windows doesn't report "free" memory so this method returns the same value
-    /// as [`available_memory`](System::available_memory).
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// let s = System::new_all();
-    /// println!("{} bytes", s.free_memory());
-    /// ```
-    pub fn free_memory(&self) -> u64 { unreachable!() 
 
-}
-
-    /// Returns the amount of available RAM in bytes.
-    ///
-    /// Generally, "free" memory refers to unallocated memory whereas "available" memory refers to
-    /// memory that is available for (re)use.
-    ///
-    /// ⚠️ Windows and FreeBSD don't report "available" memory so [`System::free_memory`]
-    /// returns the same value as this method.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// let s = System::new_all();
-    /// println!("{} bytes", s.available_memory());
-    /// ```
-    pub fn available_memory(&self) -> u64 { unreachable!() 
-
-}
 
     /// Returns the amount of used RAM in bytes.
     ///
@@ -588,105 +329,12 @@ impl System {
         self.inner.used_memory()
     }
 
-    /// Returns the SWAP size in bytes.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// let s = System::new_all();
-    /// println!("{} bytes", s.total_swap());
-    /// ```
-    pub fn total_swap(&self) -> u64 { unreachable!() 
 
-}
 
-    /// Returns the amount of free SWAP in bytes.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// let s = System::new_all();
-    /// println!("{} bytes", s.free_swap());
-    /// ```
-    pub fn free_swap(&self) -> u64 { unreachable!() 
 
-}
 
-    /// Returns the amount of used SWAP in bytes.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// let s = System::new_all();
-    /// println!("{} bytes", s.used_swap());
-    /// ```
-    pub fn used_swap(&self) -> u64 { unreachable!() 
 
-}
 
-    /// Retrieves the limits for the root cgroup (if any), otherwise it returns `None`.
-    ///
-    /// This information is computed every time the method is called.
-    ///
-    /// ⚠️ This method is only implemented for Linux. It always returns `None` for all other
-    /// systems.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// let s = System::new_all();
-    /// println!("limits: {:?}", s.cgroup_limits());
-    /// ```
-    pub fn cgroup_limits(&self) -> Option<CGroupLimits> { unreachable!() 
-
-}
-
-    /// Returns system uptime (in seconds).
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// println!("System running since {} seconds", System::uptime());
-    /// ```
-    pub fn uptime() -> u64 { unreachable!() 
-
-}
-
-    /// Returns the time (in seconds) when the system booted since UNIX epoch.
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// println!("System booted at {} seconds", System::boot_time());
-    /// ```
-    pub fn boot_time() -> u64 { unreachable!() 
-
-}
-
-    /// Returns the system load average value.
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ⚠️ This is currently not working on **Windows**.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// let load_avg = System::load_average();
-    /// println!(
-    ///     "one minute: {}%, five minutes: {}%, fifteen minutes: {}%",
-    ///     load_avg.one,
-    ///     load_avg.five,
-    ///     load_avg.fifteen,
-    /// );
-    /// ```
-    pub fn load_average() -> LoadAvg { unreachable!() 
-
-}
 
     /// Returns the system name.
     ///
@@ -708,142 +356,6 @@ impl System {
 
 }
 
-    /// Returns the system's kernel version.
-    ///
-    /// | example platform | value of `System::kernel_version()` |
-    /// |---|---|
-    /// | linux laptop | "6.8.0-48-generic" |
-    /// | android phone | "6.1.84-android14-11" |
-    /// | apple laptop | "24.1.0" |
-    /// | windows server | "20348" |
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// println!("kernel version: {:?}", System::kernel_version());
-    /// ```
-    pub fn kernel_version() -> Option<String> { unreachable!() 
-
-}
-
-    /// Returns the system version (e.g. for macOS this will return 15.1 rather than the kernel
-    /// version).
-    ///
-    /// | example platform | value of `System::os_version()` |
-    /// |---|---|
-    /// | linux laptop | "24.04" |
-    /// | android phone | "15" |
-    /// | apple laptop | "15.1.1" |
-    /// | windows server | "10 (20348)" |
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// println!("OS version: {:?}", System::os_version());
-    /// ```
-    pub fn os_version() -> Option<String> { unreachable!() 
-
-}
-
-    /// Returns the system long os version.
-    ///
-    /// | example platform | value of `System::long_os_version()` |
-    /// |---|---|
-    /// | linux laptop | "Linux (Ubuntu 24.04)" |
-    /// | android phone | "Android 15 on Pixel 9 Pro" |
-    /// | apple laptop | "macOS 15.1.1 Sequoia" |
-    /// | windows server | "Windows Server 2022 Datacenter" |
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// println!("Long OS Version: {:?}", System::long_os_version());
-    /// ```
-    pub fn long_os_version() -> Option<String> { unreachable!() 
-
-}
-
-    /// Returns the distribution id as defined by os-release,
-    /// or [`std::env::consts::OS`].
-    ///
-    /// See also
-    /// - <https://www.freedesktop.org/software/systemd/man/os-release.html#ID=>
-    /// - <https://doc.rust-lang.org/std/env/consts/constant.OS.html>
-    ///
-    /// | example platform | value of `System::distribution_id()` |
-    /// |---|---|
-    /// | linux laptop | "ubuntu" |
-    /// | android phone | "android" |
-    /// | apple laptop | "macos" |
-    /// | windows server | "windows" |
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// println!("Distribution ID: {:?}", System::distribution_id());
-    /// ```
-    pub fn distribution_id() -> String { unreachable!() 
-
-}
-
-    /// Returns the distribution ids of operating systems that are closely
-    /// related to the local operating system in regards to packaging and
-    /// programming interfaces, for example listing one or more OS identifiers
-    /// the local OS is a derivative from.
-    ///
-    /// See also
-    /// - <https://www.freedesktop.org/software/systemd/man/latest/os-release.html#ID_LIKE=>
-    ///
-    /// | example platform | value of `System::distribution_id_like()` |
-    /// |---|---|
-    /// | android phone | [] |
-    /// | archlinux laptop | [] |
-    /// | centos server | ["rhel", "fedora"] |
-    /// | ubuntu laptop | ["debian"] |
-    /// | windows laptop | [] |
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// println!("Distribution ID_LIKE: {:?}", System::distribution_id_like());
-    /// ```
-    pub fn distribution_id_like() -> Vec<String> { unreachable!() 
-
-}
-
-    /// Provides kernel version following this string format:
-    ///
-    /// | Platform | Result |
-    /// |-|-|
-    /// | Windows | Windows OS Build 20348.2227 |
-    /// | Linux | Linux 6.12.13-200.fc41.x86_64 |
-    /// | Android | Android 612.13-200 |
-    /// | MacOS | Darwin 21.6.0 |
-    /// | FreeBSD | FreeBSD 199506 |
-    ///
-    /// If any of the information is not available, it will be replaced with "unknown".
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// println!("Kernel long version: {}", System::kernel_long_version());
-    /// ```
-    ///
-    /// [distribution_id]: System::distribution_id
-    /// [kernel_version]: System::kernel_version
-    pub fn kernel_long_version() -> String { unreachable!() 
 
 
 
@@ -853,66 +365,6 @@ impl System {
 
 
 
-
-}
-
-    /// Returns the system hostname based off DNS.
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// println!("Hostname: {:?}", System::host_name());
-    /// ```
-    pub fn host_name() -> Option<String> { unreachable!() 
-
-}
-
-    /// Returns the CPU architecture (eg. x86, amd64, aarch64, ...).
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// println!("CPU Architecture: {:?}", System::cpu_arch());
-    /// ```
-    pub fn cpu_arch() -> String { unreachable!() 
-
-}
-
-    /// Returns the number of physical cores on the CPU or `None` if it couldn't get it.
-    ///
-    /// In case there are multiple CPUs, it will combine the physical core count of all the CPUs.
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// let s = System::new();
-    /// println!("{:?}", System::physical_core_count());
-    /// ```
-    pub fn physical_core_count() -> Option<usize> { unreachable!() 
-
-}
-
-    /// Returns the (default) maximum number of open files for a process.
-    ///
-    /// Returns `None` if it failed retrieving the information or if the current system is not
-    /// supported.
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// println!("Max open files: {:?}", System::open_files_limit());
-    /// ```
-    pub fn open_files_limit() -> Option<usize> { unreachable!() 
-
-}
 }
 
 /// This type allows to retrieve motherboard-related information.
@@ -965,22 +417,6 @@ impl Motherboard {
 
 }
 
-    /// Returns the motherboard vendor name.
-    ///
-    /// This corresponds to the name of the motherboard's manufacturer (e.g. "LENOVO").
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::Motherboard;
-    ///
-    /// if let Some(m) = Motherboard::new() {
-    ///     println!("Motherboard vendor: {:?}", m.vendor_name());
-    /// }
-    /// ```
-    pub fn vendor_name(&self) -> Option<String> { unreachable!() 
-
-}
 
     /// Returns the motherboard version.
     ///
@@ -1001,43 +437,7 @@ impl Motherboard {
 
 }
 
-    /// Returns the motherboard serial number.
-    ///
-    /// This corresponds to the serial number assigned by the motherboard's
-    /// manufacturer (e.g. "W1KS427111E").
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::Motherboard;
-    ///
-    /// if let Some(m) = Motherboard::new() {
-    ///     println!("Motherboard serial number: {:?}", m.serial_number());
-    /// }
-    /// ```
-    pub fn serial_number(&self) -> Option<String> { unreachable!() 
 
-}
-
-    /// Returns the motherboard asset tag.
-    ///
-    /// This corresponds to the identifier assigned by the motherboard's
-    /// manufacturer to track the physical device for inventory purposes.
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ⚠️ Not supported on macOS/iOS.
-    ///
-    /// ```no_run
-    /// use sysinfo::Motherboard;
-    ///
-    /// if let Some(m) = Motherboard::new() {
-    ///     println!("Motherboard asset tag: {:?}", m.asset_tag());
-    /// }
-    /// ```
-    pub fn asset_tag(&self) -> Option<String> { unreachable!() 
-
-}
 }
 
 /// This type allows to retrieve product-related information.
@@ -1068,74 +468,9 @@ impl Product {
 
 }
 
-    /// Returns the product family identifier.
-    ///
-    /// This corresponds to the product family assigned by the hardware
-    /// manufacturer (e.g. "T440p").
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::Product;
-    ///
-    /// println!("Product family: {:?}", Product::family());
-    /// ```
-    pub fn family() -> Option<String> { unreachable!() 
 
-}
 
-    /// Returns the product serial number.
-    ///
-    /// This corresponds to the serial identifier assigned by the hardware
-    /// manufacturer (e.g. "W1KS427111E").
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::Product;
-    ///
-    /// println!("Product serial: {:?}", Product::serial_number());
-    /// ```
-    pub fn serial_number() -> Option<String> { unreachable!() 
 
-}
-
-    /// Returns the product Stock Keeping Unit (SKU).
-    ///
-    /// This corresponds to the Stock Keeping Unit assigned by the hardware
-    /// manufacturer (e.g. "LENOVO_MT_20AN") which identifies a specific
-    /// model or configuration.
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ⚠️ Not supported on macOS/iOS.
-    ///
-    /// ```no_run
-    /// use sysinfo::Product;
-    ///
-    /// println!("Product sku: {:?}", Product::stock_keeping_unit());
-    /// ```
-    #[doc(alias = "sku")]
-    pub fn stock_keeping_unit() -> Option<String> { unreachable!() 
-
-}
-
-    /// Returns the product UUID.
-    ///
-    /// This corresponds to the unique identifier assigned by the hardware
-    /// manufacturer (e.g. "407488fe-960a-43b5-a265-8fd0e9200b8f") which uniquely
-    /// identifies the physical system.
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::Product;
-    ///
-    /// println!("Product UUID: {:?}", Product::uuid());
-    /// ```
-    pub fn uuid() -> Option<String> { unreachable!() 
-
-}
 
     /// Returns the product version.
     ///
@@ -1154,21 +489,6 @@ impl Product {
 
 }
 
-    /// Returns the product vendor name.
-    ///
-    /// This corresponds to the vendor name assigned by the hardware
-    /// manufacturer (e.g. "LENOVO").
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::Product;
-    ///
-    /// println!("Vendor name: {:?}", Product::vendor_name());
-    /// ```
-    pub fn vendor_name() -> Option<String> { unreachable!() 
-
-}
 }
 
 /// A struct representing system load average value.
@@ -1513,117 +833,9 @@ pub struct Process {
 }
 
 impl Process {
-    /// Sends [`Signal::Kill`] to the process (which is the only signal supported on all supported
-    /// platforms by this crate).
-    ///
-    /// Returns `true` if the signal was sent successfully. If you want to wait for this process
-    /// to end, you can use [`Process::wait`] or directly [`Process::kill_and_wait`].
-    ///
-    /// ⚠️ Even if this function returns `true`, it doesn't necessarily mean that the process will
-    /// be killed. It just means that the signal was sent successfully.
-    ///
-    /// ⚠️ Please note that some processes might not be "killable", like if they run with higher
-    /// levels than the current process for example.
-    ///
-    /// If you want to use another signal, take a look at [`Process::kill_with`].
-    ///
-    /// To get the list of the supported signals on this system, use
-    /// [`SUPPORTED_SIGNALS`][crate::SUPPORTED_SIGNALS].
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     process.kill();
-    /// }
-    /// ```
-    pub fn kill(&self) -> bool { unreachable!() 
-
-}
-
-    /// Sends the given `signal` to the process. If the signal doesn't exist on this platform,
-    /// it'll do nothing and will return `None`. Otherwise it'll return `Some(bool)`. The boolean
-    /// value will depend on whether or not the signal was sent successfully.
-    ///
-    /// If you just want to kill the process, use [`Process::kill`] directly. If you want to wait
-    /// for this process to end, you can use [`Process::wait`] or [`Process::kill_with_and_wait`].
-    ///
-    /// ⚠️ Please note that some processes might not be "killable", like if they run with higher
-    /// levels than the current process for example.
-    ///
-    /// To get the list of the supported signals on this system, use
-    /// [`SUPPORTED_SIGNALS`][crate::SUPPORTED_SIGNALS].
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, Signal, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     if process.kill_with(Signal::Kill).is_none() {
-    ///         println!("This signal isn't supported on this platform");
-    ///     }
-    /// }
-    /// ```
-    pub fn kill_with(&self, signal: Signal) -> Option<bool> { unreachable!() 
-
-}
-
-    /// Sends [`Signal::Kill`] to the process then waits for its termination.
-    ///
-    /// Internally, this method is calling [`Process::kill`] then [`Process::wait`].
-    ///
-    /// ⚠️ Please note that some processes might not be "killable", like if they run with higher
-    /// levels than the current process for example. In this case, this method could enter an
-    /// infinite loop.
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     if let Err(error) = process.kill_and_wait() {
-    ///         println!("`kill_and_wait` failed: {error:?}");
-    ///     }
-    /// }
-    /// ```
-    pub fn kill_and_wait(&self) -> Result<Option<ExitStatus>, KillError> { unreachable!() 
-
-}
-
-    /// Sends the given `signal` to the process.then waits for its termination.
-    ///
-    /// Internally, this method is calling [`Process::kill_with`] then [`Process::wait`].
-    ///
-    /// ⚠️ Please note that some processes might not be "killable", like if they run with higher
-    /// levels than the current process for example. In this case, this method could enter an
-    /// infinite loop.
-    ///
-    /// To get the list of the supported signals on this system, use
-    /// [`SUPPORTED_SIGNALS`][crate::SUPPORTED_SIGNALS].
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     if let Err(error) = process.kill_and_wait() {
-    ///         println!("`kill_and_wait` failed: {error:?}");
-    ///     }
-    /// }
-    /// ```
-    pub fn kill_with_and_wait(&self, signal: Signal) -> Result<Option<ExitStatus>, KillError> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-}
 
     /// Waits for process termination and returns its [`ExitStatus`] if it could be retrieved,
     /// returns `None` otherwise. It means that as long as the process is alive, this method will
@@ -1677,50 +889,7 @@ impl Process {
 
 }
 
-    /// Returns the command line.
-    ///
-    ///  **⚠️ Important ⚠️**
-    ///
-    /// On **Windows**, you might need to use `administrator` privileges when running your program
-    /// to have access to this information.
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("{:?}", process.cmd());
-    /// }
-    /// ```
-    pub fn cmd(&self) -> &[OsString] { unreachable!() 
 
-}
-
-    /// Returns the path to the process.
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("{:?}", process.exe());
-    /// }
-    /// ```
-    ///
-    /// ### Implementation notes
-    ///
-    /// On Linux, this method will return an empty path if there
-    /// was an error trying to read `/proc/<pid>/exe`. This can
-    /// happen, for example, if the permission levels or UID namespaces
-    /// between the caller and target processes are different.
-    ///
-    /// It is also the case that `cmd[0]` is _not_ usually a correct
-    /// replacement for this.
-    /// A process [may change its `cmd[0]` value](https://man7.org/linux/man-pages/man5/proc.5.html)
-    /// freely, making this an untrustworthy source of information.
-    pub fn exe(&self) -> Option<&Path> { unreachable!() 
-
-}
 
     /// Returns the PID of the process.
     ///
@@ -1736,382 +905,6 @@ impl Process {
         self.inner.pid()
     }
 
-    /// Retrieves the limits for the process cgroup (if any), otherwise it returns `None`.
-    ///
-    /// This information is computed every time the method is called.
-    ///
-    /// ⚠️ This method is only implemented for Linux. It always returns `None` for all other
-    /// systems.
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("limits: {:?}", process.cgroup_limits());
-    /// }
-    /// ```
-    pub fn cgroup_limits(&self) -> Option<CGroupLimits> { unreachable!() 
-
-}
-
-    /// Returns the environment variables of the process.
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("{:?}", process.environ());
-    /// }
-    /// ```
-    pub fn environ(&self) -> &[OsString] { unreachable!() 
-
-}
-
-    /// Returns the current working directory.
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("{:?}", process.cwd());
-    /// }
-    /// ```
-    pub fn cwd(&self) -> Option<&Path> { unreachable!() 
-
-}
-
-    /// Returns the path of the root directory.
-    ///
-    /// ⚠️ Not implemented in NetBSD.
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("{:?}", process.root());
-    /// }
-    /// ```
-    pub fn root(&self) -> Option<&Path> { unreachable!() 
-
-}
-
-    /// Returns the memory usage (in bytes).
-    ///
-    /// This method returns the [size of the resident set], that is, the amount of memory that the
-    /// process allocated and which is currently mapped in physical RAM. It does not include memory
-    /// that is swapped out, or, in some operating systems, that has been allocated but never used.
-    ///
-    /// Thus, it represents exactly the amount of physical RAM that the process is using at the
-    /// present time, but it might not be a good indicator of the total memory that the process will
-    /// be using over its lifetime. For that purpose, you can try and use
-    /// [`virtual_memory`](Process::virtual_memory).
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("{} bytes", process.memory());
-    /// }
-    /// ```
-    ///
-    /// [size of the resident set]: https://en.wikipedia.org/wiki/Resident_set_size
-    pub fn memory(&self) -> u64 { unreachable!() 
-
-}
-
-    /// Returns the virtual memory usage (in bytes).
-    ///
-    /// This method returns the [size of virtual memory], that is, the amount of memory that the
-    /// process can access, whether it is currently mapped in physical RAM or not. It includes
-    /// physical RAM, allocated but not used regions, swapped-out regions, and even memory
-    /// associated with [memory-mapped files](https://en.wikipedia.org/wiki/Memory-mapped_file).
-    ///
-    /// This value has limitations though. Depending on the operating system and type of process,
-    /// this value might be a good indicator of the total memory that the process will be using over
-    /// its lifetime. However, for example, in the version 14 of macOS this value is in the order of
-    /// the hundreds of gigabytes for every process, and thus not very informative. Moreover, if a
-    /// process maps into memory a very large file, this value will increase accordingly, even if
-    /// the process is not actively using the memory.
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("{} bytes", process.virtual_memory());
-    /// }
-    /// ```
-    ///
-    /// [size of virtual memory]: https://en.wikipedia.org/wiki/Virtual_memory
-    pub fn virtual_memory(&self) -> u64 { unreachable!() 
-
-}
-
-    /// Returns the parent PID.
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("{:?}", process.parent());
-    /// }
-    /// ```
-    pub fn parent(&self) -> Option<Pid> { unreachable!() 
-
-}
-
-    /// Returns the status of the process.
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("{:?}", process.status());
-    /// }
-    /// ```
-    pub fn status(&self) -> ProcessStatus { unreachable!() 
-
-}
-
-    /// Returns the time where the process was started (in seconds) from epoch.
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("Started at {} seconds", process.start_time());
-    /// }
-    /// ```
-    pub fn start_time(&self) -> u64 { unreachable!() 
-
-}
-
-    /// Returns for how much time the process has been running (in seconds).
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("Running since {} seconds", process.run_time());
-    /// }
-    /// ```
-    pub fn run_time(&self) -> u64 { unreachable!() 
-
-}
-
-    /// Returns the total CPU usage (in %). Notice that it might be bigger than
-    /// 100 if run on a multi-core machine.
-    ///
-    /// If you want a value between 0% and 100%, divide the returned value by
-    /// the number of CPUs.
-    ///
-    /// ⚠️ To start to have accurate CPU usage, a process needs to be refreshed
-    /// **twice** because CPU usage computation is based on time diff (process
-    /// time on a given time period divided by total system time on the same
-    /// time period).
-    ///
-    /// ⚠️ If you want accurate CPU usage number, better leave a bit of time
-    /// between two calls of this method (take a look at
-    /// [`MINIMUM_CPU_UPDATE_INTERVAL`][crate::MINIMUM_CPU_UPDATE_INTERVAL] for
-    /// more information).
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, ProcessesToUpdate, ProcessRefreshKind, System};
-    ///
-    /// let mut s = System::new_all();
-    /// // Wait a bit because CPU usage is based on diff.
-    /// std::thread::sleep(sysinfo::MINIMUM_CPU_UPDATE_INTERVAL);
-    /// // Refresh CPU usage to get actual value.
-    /// s.refresh_processes_specifics(
-    ///     ProcessesToUpdate::All,
-    ///     true,
-    ///     ProcessRefreshKind::nothing().with_cpu()
-    /// );
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("{}%", process.cpu_usage());
-    /// }
-    /// ```
-    pub fn cpu_usage(&self) -> f32 { unreachable!() 
-
-}
-
-    /// Returns the total accumulated CPU usage (in CPU-milliseconds). Note
-    /// that it might be bigger than the total clock run time of a process if
-    /// run on a multi-core machine.
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("{}", process.accumulated_cpu_time());
-    /// }
-    /// ```
-    pub fn accumulated_cpu_time(&self) -> u64 { unreachable!() 
-
-}
-
-    /// Returns number of bytes read and written to disk.
-    ///
-    /// ⚠️ On Windows, this method actually returns **ALL** I/O read and
-    /// written bytes.
-    ///
-    /// ⚠️ Files might be cached in memory by your OS, meaning that reading/writing them might not
-    /// increase the `read_bytes`/`written_bytes` values. You can find more information about it
-    /// in the `proc_pid_io` manual (`man proc_pid_io` on unix platforms).
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let s = System::new_all();
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     let disk_usage = process.disk_usage();
-    ///     println!("read bytes   : new/total => {}/{}",
-    ///         disk_usage.read_bytes,
-    ///         disk_usage.total_read_bytes,
-    ///     );
-    ///     println!("written bytes: new/total => {}/{}",
-    ///         disk_usage.written_bytes,
-    ///         disk_usage.total_written_bytes,
-    ///     );
-    /// }
-    /// ```
-    pub fn disk_usage(&self) -> DiskUsage { unreachable!() 
-
-}
-
-    /// Returns the ID of the owner user of this process or `None` if this
-    /// information couldn't be retrieved. If you want to get the [`User`] from
-    /// it, take a look at [`Users::get_user_by_id`].
-    ///
-    /// [`User`]: crate::User
-    /// [`Users::get_user_by_id`]: crate::Users::get_user_by_id
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let mut s = System::new_all();
-    ///
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("User id for process 1337: {:?}", process.user_id());
-    /// }
-    /// ```
-    pub fn user_id(&self) -> Option<&Uid> { unreachable!() 
-
-}
-
-    /// Returns the user ID of the effective owner of this process or `None` if
-    /// this information couldn't be retrieved. If you want to get the [`User`]
-    /// from it, take a look at [`Users::get_user_by_id`].
-    ///
-    /// If you run something with `sudo`, the real user ID of the launched
-    /// process will be the ID of the user you are logged in as but effective
-    /// user ID will be `0` (i-e root).
-    ///
-    /// ⚠️ It always returns `None` on Windows.
-    ///
-    /// [`User`]: crate::User
-    /// [`Users::get_user_by_id`]: crate::Users::get_user_by_id
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let mut s = System::new_all();
-    ///
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("User id for process 1337: {:?}", process.effective_user_id());
-    /// }
-    /// ```
-    pub fn effective_user_id(&self) -> Option<&Uid> { unreachable!() 
-
-}
-
-    /// Returns the process group ID of the process.
-    ///
-    /// ⚠️ It always returns `None` on Windows.
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let mut s = System::new_all();
-    ///
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("Group ID for process 1337: {:?}", process.group_id());
-    /// }
-    /// ```
-    pub fn group_id(&self) -> Option<Gid> { unreachable!() 
-
-}
-
-    /// Returns the effective group ID of the process.
-    ///
-    /// If you run something with `sudo`, the real group ID of the launched
-    /// process will be the primary group ID you are logged in as but effective
-    /// group ID will be `0` (i-e root).
-    ///
-    /// ⚠️ It always returns `None` on Windows.
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let mut s = System::new_all();
-    ///
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("User id for process 1337: {:?}", process.effective_group_id());
-    /// }
-    /// ```
-    pub fn effective_group_id(&self) -> Option<Gid> { unreachable!() 
-
-}
-
-    /// Returns the session ID for the current process or `None` if it couldn't
-    /// be retrieved.
-    ///
-    /// ⚠️ This information is computed every time this method is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let mut s = System::new_all();
-    ///
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     println!("Session ID for process 1337: {:?}", process.session_id());
-    /// }
-    /// ```
-    pub fn session_id(&self) -> Option<Pid> { unreachable!() 
-
-}
-
-    /// Tasks run by this process. If there are none, returns `None`.
-    ///
-    /// ⚠️ This method always returns `None` on other platforms than Linux.
-    ///
-    /// ```no_run
-    /// use sysinfo::{Pid, System};
-    ///
-    /// let mut s = System::new_all();
-    ///
-    /// if let Some(process) = s.process(Pid::from(1337)) {
-    ///     if let Some(tasks) = process.tasks() {
-    ///         println!("Listing tasks for process {:?}", process.pid());
-    ///         for task_pid in tasks {
-    ///             if let Some(task) = s.process(*task_pid) {
-    ///                 println!("Task {:?}: {:?}", task.pid(), task.name());
-    ///             }
-    ///         }
-    ///     }
-    /// }
-    /// ```
-    pub fn tasks(&self) -> Option<&HashSet<Pid>> { unreachable!() 
 
 
 
@@ -2123,25 +916,6 @@ impl Process {
 
 
 
-}
-
-    /// If the process is a thread, it'll return `Some` with the kind of thread it is. Returns
-    /// `None` otherwise.
-    ///
-    /// ⚠️ This method always returns `None` on other platforms than Linux.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// let s = System::new_all();
-    ///
-    /// for (_, process) in s.processes() {
-    ///     if let Some(thread_kind) = process.thread_kind() {
-    ///         println!("Process {:?} is a {thread_kind:?} thread", process.pid());
-    ///     }
-    /// }
-    /// ```
-    pub fn thread_kind(&self) -> Option<ThreadKind> { unreachable!() 
 
 
 
@@ -2149,80 +923,10 @@ impl Process {
 
 
 
-}
 
-    /// Returns `true` if the process doesn't exist anymore but was not yet removed from
-    /// the processes list because the `remove_dead_processes` argument was set to `false`
-    /// in methods like [`System::refresh_processes`].
-    ///
-    /// ```no_run
-    /// use sysinfo::{ProcessesToUpdate, System};
-    ///
-    /// let mut s = System::new_all();
-    /// // We set the `remove_dead_processes` to `false`.
-    /// s.refresh_processes(ProcessesToUpdate::All, false);
-    ///
-    /// for (_, process) in s.processes() {
-    ///     println!(
-    ///         "Process {:?} {}",
-    ///         process.pid(),
-    ///         if process.exists() { "exists" } else { "doesn't exist" },
-    ///     );
-    /// }
-    /// ```
-    pub fn exists(&self) -> bool { unreachable!() 
 
-}
 
-    /// Returns the number of open files in the current process.
-    ///
-    /// Returns `None` if it failed retrieving the information or if the current system is not
-    /// supported.
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ⚠️ Not implemented on NetBSD.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// let s = System::new_all();
-    ///
-    /// for (_, process) in s.processes() {
-    ///     println!(
-    ///         "Process {:?} {:?}",
-    ///         process.pid(),
-    ///         process.open_files(),
-    ///     );
-    /// }
-    /// ```
-    pub fn open_files(&self) -> Option<usize> { unreachable!() 
 
-}
-
-    /// Returns the maximum number of open files for the current process.
-    ///
-    /// Returns `None` if it failed retrieving the information or if the current system is not
-    /// supported.
-    ///
-    /// **Important**: this information is computed every time this function is called.
-    ///
-    /// ```no_run
-    /// use sysinfo::System;
-    ///
-    /// let s = System::new_all();
-    ///
-    /// for (_, process) in s.processes() {
-    ///     println!(
-    ///         "Process {:?} {:?}",
-    ///         process.pid(),
-    ///         process.open_files_limit(),
-    ///     );
-    /// }
-    /// ```
-    pub fn open_files_limit(&self) -> Option<usize> { unreachable!() 
-
-}
 }
 
 macro_rules! pid_decl {
@@ -2442,21 +1146,6 @@ impl Default for ProcessRefreshKind {
 }
 
 impl ProcessRefreshKind {
-    /// Creates a new `ProcessRefreshKind` with every refresh set to `false`, except for `tasks`.
-    /// By default, we want to list all processes and tasks are considered processes on their own
-    /// in linux so we still fetch them by default. However, the processes information are not
-    /// refreshed.
-    /// ```
-    /// use sysinfo::{ProcessRefreshKind, UpdateKind};
-    ///
-    /// let r = ProcessRefreshKind::nothing();
-    ///
-    /// assert_eq!(r.cpu(), false);
-    /// assert_eq!(r.user(), UpdateKind::Never);
-    /// ```
-    pub fn nothing() -> Self { unreachable!() 
-
-}
 
     /// Creates a new `ProcessRefreshKind` with every refresh set to `true` or
     /// [`UpdateKind::OnlyIfNotSet`].
@@ -2619,19 +1308,6 @@ pub struct MemoryRefreshKind {
 }
 
 impl MemoryRefreshKind {
-    /// Creates a new `MemoryRefreshKind` with every refresh set to `false`.
-    ///
-    /// ```
-    /// use sysinfo::MemoryRefreshKind;
-    ///
-    /// let r = MemoryRefreshKind::nothing();
-    ///
-    /// assert_eq!(r.ram(), false);
-    /// assert_eq!(r.swap(), false);
-    /// ```
-    pub fn nothing() -> Self { unreachable!() 
-
-}
 
     /// Creates a new `MemoryRefreshKind` with every refresh set to `true`.
     ///
@@ -2679,20 +1355,6 @@ pub struct RefreshKind {
 }
 
 impl RefreshKind {
-    /// Creates a new `RefreshKind` with every refresh set to `false`/`None`.
-    ///
-    /// ```
-    /// use sysinfo::RefreshKind;
-    ///
-    /// let r = RefreshKind::nothing();
-    ///
-    /// assert_eq!(r.processes().is_some(), false);
-    /// assert_eq!(r.memory().is_some(), false);
-    /// assert_eq!(r.cpu().is_some(), false);
-    /// ```
-    pub fn nothing() -> Self { unreachable!() 
-
-}
 
     /// Creates a new `RefreshKind` with every refresh set to `true`/`Some(...)`.
     ///
@@ -2805,30 +1467,6 @@ pub struct Cpu {
 }
 
 impl Cpu {
-    /// Returns this CPU's usage.
-    ///
-    /// Note: You'll need to refresh it at least twice (diff between the first and the second is
-    /// how CPU usage is computed) at first if you want to have a non-zero value.
-    ///
-    /// ```no_run
-    /// use sysinfo::{System, RefreshKind, CpuRefreshKind};
-    ///
-    /// let mut s = System::new_with_specifics(
-    ///     RefreshKind::nothing().with_cpu(CpuRefreshKind::everything()),
-    /// );
-    ///
-    /// // Wait a bit because CPU usage is based on diff.
-    /// std::thread::sleep(sysinfo::MINIMUM_CPU_UPDATE_INTERVAL);
-    /// // Refresh CPUs again to get actual value.
-    /// s.refresh_cpu_all();
-    ///
-    /// for cpu in s.cpus() {
-    ///     println!("{}%", cpu.cpu_usage());
-    /// }
-    /// ```
-    pub fn cpu_usage(&self) -> f32 { unreachable!() 
-
-}
 
     /// Returns this CPU's name.
     ///
@@ -2846,53 +1484,8 @@ impl Cpu {
 
 }
 
-    /// Returns the CPU's vendor id.
-    ///
-    /// ```no_run
-    /// use sysinfo::{System, RefreshKind, CpuRefreshKind};
-    ///
-    /// let s = System::new_with_specifics(
-    ///     RefreshKind::nothing().with_cpu(CpuRefreshKind::everything()),
-    /// );
-    /// for cpu in s.cpus() {
-    ///     println!("{}", cpu.vendor_id());
-    /// }
-    /// ```
-    pub fn vendor_id(&self) -> &str { unreachable!() 
 
-}
 
-    /// Returns the CPU's brand.
-    ///
-    /// ```no_run
-    /// use sysinfo::{System, RefreshKind, CpuRefreshKind};
-    ///
-    /// let s = System::new_with_specifics(
-    ///     RefreshKind::nothing().with_cpu(CpuRefreshKind::everything()),
-    /// );
-    /// for cpu in s.cpus() {
-    ///     println!("{}", cpu.brand());
-    /// }
-    /// ```
-    pub fn brand(&self) -> &str { unreachable!() 
-
-}
-
-    /// Returns the CPU's frequency (in MHz).
-    ///
-    /// ```no_run
-    /// use sysinfo::{System, RefreshKind, CpuRefreshKind};
-    ///
-    /// let s = System::new_with_specifics(
-    ///     RefreshKind::nothing().with_cpu(CpuRefreshKind::everything()),
-    /// );
-    /// for cpu in s.cpus() {
-    ///     println!("{}", cpu.frequency());
-    /// }
-    /// ```
-    pub fn frequency(&self) -> u64 { unreachable!() 
-
-}
 }
 
 #[cfg(test)]

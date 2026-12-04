@@ -118,10 +118,6 @@ impl Zeroize for MontgomeryPoint {
 }
 
 impl MontgomeryPoint {
-    /// Fixed-base scalar multiplication (i.e. multiplication by the base point).
-    pub fn mul_base(scalar: &Scalar) -> Self { unreachable!() 
-
-}
 
     /// Multiply this point by `clamp_integer(bytes)`. For a description of clamping, see
     /// [`clamp_integer`].
@@ -139,17 +135,6 @@ impl MontgomeryPoint {
         s * self
     }
 
-    /// Multiply the basepoint by `clamp_integer(bytes)`. For a description of clamping, see
-    /// [`clamp_integer`].
-    pub fn mul_base_clamped(bytes: [u8; 32]) -> Self { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Given `self` \\( = u\_0(P) \\), and a big-endian bit representation of an integer
     /// \\(n\\), return \\( u\_0(\[n\]P) \\). This is constant time in the length of `bits`.
@@ -198,82 +183,8 @@ impl MontgomeryPoint {
         self.0
     }
 
-    /// Attempt to convert to an `EdwardsPoint`, using the supplied
-    /// choice of sign for the `EdwardsPoint`.
-    ///
-    /// # Inputs
-    ///
-    /// * `sign`: a `u8` donating the desired sign of the resulting
-    ///   `EdwardsPoint`.  `0` denotes positive and `1` negative.
-    ///
-    /// # Return
-    ///
-    /// * `Some(EdwardsPoint)` if `self` is the \\(u\\)-coordinate of a
-    /// point on (the Montgomery form of) Curve25519;
-    ///
-    /// * `None` if `self` is the \\(u\\)-coordinate of a point on the
-    /// twist of (the Montgomery form of) Curve25519;
-    ///
-    pub fn to_edwards(&self, sign: u8) -> Option<EdwardsPoint> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
-/// Perform the Elligator2 mapping to a Montgomery point.
-///
-/// See <https://tools.ietf.org/html/draft-irtf-cfrg-hash-to-curve-10#section-6.7.1>
-//
-// TODO Determine how much of the hash-to-group API should be exposed after the CFRG
-//      draft gets into a more polished/accepted state.
-#[allow(unused)]
-pub(crate) fn elligator_encode(r_0: &FieldElement) -> MontgomeryPoint { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// A `ProjectivePoint` holds a point on the projective line
 /// \\( \mathbb P(\mathbb F\_p) \\), which we identify with the Kummer

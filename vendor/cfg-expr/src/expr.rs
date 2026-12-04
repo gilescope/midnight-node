@@ -377,31 +377,6 @@ impl TargetMatcher for target_lexicon::Triple {
 }
 
 impl TargetPredicate {
-    /// Returns true of the predicate matches the specified target
-    ///
-    /// Note that when matching against a [`target_lexicon::Triple`], the
-    /// `has_target_atomic` and `panic` predicates will _always_ return `false`.
-    ///
-    /// ```
-    /// use cfg_expr::{targets::*, expr::TargetPredicate as tp};
-    /// let win = get_builtin_target_by_triple("x86_64-pc-windows-msvc").unwrap();
-    ///
-    /// assert!(
-    ///     tp::Arch(Arch::x86_64).matches(win) &&
-    ///     tp::Endian(Endian::little).matches(win) &&
-    ///     tp::Env(Env::msvc).matches(win) &&
-    ///     tp::Family(Family::windows).matches(win) &&
-    ///     tp::Os(Os::windows).matches(win) &&
-    ///     tp::PointerWidth(64).matches(win) &&
-    ///     tp::Vendor(Vendor::pc).matches(win)
-    /// );
-    /// ```
-    pub fn matches<T>(&self, target: &T) -> bool
-    where
-        T: TargetMatcher,
-    { unreachable!() 
-
-}
 }
 
 #[derive(Clone, Debug)]

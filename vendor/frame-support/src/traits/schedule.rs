@@ -96,49 +96,10 @@ pub enum LookupError {
 }
 
 impl<T: Decode, H> MaybeHashed<T, H> {
-	pub fn as_value(&self) -> Option<&T> { unreachable!() 
 
 
 
 
-}
-
-	pub fn as_hash(&self) -> Option<&H> { unreachable!() 
-
-
-
-
-}
-
-	pub fn ensure_requested<P: PreimageProvider<H>>(&self) { unreachable!() 
-
-
-
-
-}
-
-	pub fn ensure_unrequested<P: PreimageProvider<H>>(&self) { unreachable!() 
-
-
-
-
-}
-
-	pub fn resolved<P: PreimageProvider<H>>(self) -> (Self, Option<H>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 pub mod v3 {

@@ -120,13 +120,6 @@ where
 
 }
 
-    /// Aborts this transaction or savepoint.
-    pub async fn rollback(mut self) -> Result<(), Error> { unreachable!() 
-
-
-
-
-}
 }
 
 // NOTE: fails to compile due to lack of lazy normalization
@@ -274,29 +267,5 @@ where
 }
 }
 
-pub fn begin_ansi_transaction_sql(depth: usize) -> Cow<'static, str> { unreachable!() 
 
 
-
-
-
-}
-
-pub fn commit_ansi_transaction_sql(depth: usize) -> Cow<'static, str> { unreachable!() 
-
-
-
-
-
-}
-
-pub fn rollback_ansi_transaction_sql(depth: usize) -> Cow<'static, str> { unreachable!() 
-
-
-
-
-
-
-
-
-}

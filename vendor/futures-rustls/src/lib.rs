@@ -244,38 +244,8 @@ impl<IO> StartHandshake<IO>
 where
     IO: AsyncRead + AsyncWrite + Unpin,
 {
-    pub fn client_hello(&self) -> rustls::server::ClientHello<'_> { unreachable!() 
-
-}
-
-    pub fn into_stream(self, config: Arc<ServerConfig>) -> Accept<IO> { unreachable!() 
-
-}
-
-    pub fn into_stream_with<F>(self, config: Arc<ServerConfig>, f: F) -> Accept<IO>
-    where
-        F: FnOnce(&mut ServerConnection),
-    { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Future returned from `TlsConnector::connect` which will resolve
@@ -293,17 +263,9 @@ pub struct FallibleConnect<IO>(MidHandshake<client::TlsStream<IO>>);
 pub struct FallibleAccept<IO>(MidHandshake<server::TlsStream<IO>>);
 
 impl<IO> Connect<IO> {
-    #[inline]
-    pub fn into_fallible(self) -> FallibleConnect<IO> { unreachable!() 
-
-}
 }
 
 impl<IO> Accept<IO> {
-    #[inline]
-    pub fn into_fallible(self) -> FallibleAccept<IO> { unreachable!() 
-
-}
 }
 
 impl<IO: AsyncRead + AsyncWrite + Unpin> Future for Connect<IO> {

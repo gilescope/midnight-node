@@ -108,15 +108,6 @@ pub fn term_supports_ansi_color() -> bool { unreachable!()
 
 }
 
-/// Check [COLORTERM] for truecolor support
-///
-/// [COLORTERM]: https://github.com/termstandard/colors
-#[inline]
-pub fn truecolor() -> bool { unreachable!() 
-
-
-
-}
 
 /// Report whether this is running in CI
 ///

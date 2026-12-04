@@ -325,16 +325,6 @@ impl ConditionallySelectable for G1Projective {
 
 // Internal serializations methods.
 impl G1Affine {
-    /// Serializes this element into compressed form.
-    fn to_compressed(&self) -> [u8; COMPRESSED_SIZE] { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Serializes this element into uncompressed form.
     fn to_uncompressed(&self) -> [u8; UNCOMPRESSED_SIZE] {
@@ -541,15 +531,6 @@ impl G1Projective {
         G1Affine::from_compressed(bytes).map(Into::into)
     }
 
-    /// Attempts to deserialize an uncompressed element, not checking if the
-    /// element is in the correct subgroup.
-    ///
-    /// **This is dangerous to call unless you trust the bytes you are reading;
-    /// otherwise, API invariants may be broken.** Please consider using
-    /// `from_compressed()` instead.
-    fn from_compressed_unchecked(bytes: &[u8; COMPRESSED_SIZE]) -> CtOption<Self> { unreachable!() 
-
-}
 }
 
 impl G1Projective {
@@ -562,12 +543,6 @@ impl G1Projective {
         G1Projective(out)
     }
 
-    /// Returns true if this point is on the curve. This should always return
-    /// true unless an "unchecked" API was used.
-    pub fn is_on_curve(&self) -> Choice { unreachable!() 
-
-
-}
 
     fn multiply(&self, scalar: &Fq) -> G1Projective { unreachable!() 
 
@@ -580,15 +555,6 @@ impl G1Projective {
 
 }
 
-    fn from_raw_unchecked(x: Fp, y: Fp, z: Fp) -> Self { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Returns the x coordinate.
     pub fn x(&self) -> Fp {

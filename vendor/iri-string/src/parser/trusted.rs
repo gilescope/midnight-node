@@ -14,17 +14,6 @@ use crate::parser::str::{find_split2, find_split3, find_split4_hole, find_split_
 use crate::spec::Spec;
 use crate::types::RiReferenceStr;
 
-/// Eats a `scheme` and a following colon, and returns the rest and the scheme.
-///
-/// Returns `(rest, scheme)`.
-///
-/// This should be called at the head of an absolute IRIs/URIs.
-#[must_use]
-fn scheme_colon(i: &str) -> (&str, &str) { unreachable!() 
-
-
-
-}
 
 /// Eats a `scheme` and a following colon if available, and returns the rest and the scheme.
 ///
@@ -328,101 +317,6 @@ pub(crate) fn decompose_iri_reference<S: Spec>(
 
 
 
-/// Returns `Ok(_)` if the string is normalized.
-///
-/// If this function returns `true`, normalization input and output will be identical.
-///
-/// In this function, "normalized" means that any of the normalization below
-/// won't change the input on normalization:
-///
-/// * syntax-based normalization,
-/// * case normalization,
-/// * percent-encoding normalization, and
-/// * path segment normalizaiton.
-///
-/// Note that scheme-based normalization is not considered.
-#[must_use]
-pub(crate) fn is_normalized<S: Spec>(i: &str, mode: NormalizednessCheckMode) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Decodes two hexdigits into a byte.
 ///

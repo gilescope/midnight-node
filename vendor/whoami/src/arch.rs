@@ -111,38 +111,4 @@ impl Display for Arch {
 }
 
 impl Arch {
-    /// Get the width of this architecture.
-    pub fn width(&self) -> Result<Width> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

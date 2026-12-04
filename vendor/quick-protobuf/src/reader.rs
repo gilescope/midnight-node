@@ -560,10 +560,6 @@ impl BytesReader {
         self.start == self.end
     }
 
-    /// Advance inner cursor to the end
-    pub fn read_to_end(&mut self) { unreachable!() 
-
-}
 }
 
 /// A struct to read protobuf data
@@ -666,10 +662,6 @@ impl Reader {
 
 }
 
-    /// Gets the buffer used internally
-    pub fn buffer(&self) -> &[u8] { unreachable!() 
-
-}
 }
 
 /// Deserialize a `MessageRead from a `&[u8]`

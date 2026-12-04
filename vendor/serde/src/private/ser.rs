@@ -7,11 +7,6 @@ use self::content::{
     Content, ContentSerializer, SerializeStructVariantAsMapValue, SerializeTupleVariantAsMapValue,
 };
 
-/// Used to check that serde(getter) attributes return the expected type.
-/// Not public API.
-pub fn constrain<T: ?Sized>(t: &T) -> &T { unreachable!() 
-
-}
 
 /// Not public API.
 pub fn serialize_tagged_newtype<S, T>(
@@ -82,12 +77,6 @@ impl<S> TaggedSerializer<S>
 where
     S: Serializer,
 {
-    fn bad_type(self, what: Unsupported) -> S::Error { unreachable!() 
-
-
-
-
-}
 }
 
 #[cfg_attr(not(no_diagnostic_namespace), diagnostic::do_not_recommend)]

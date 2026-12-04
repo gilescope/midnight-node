@@ -29,169 +29,13 @@ pub use crate::put_back_n_impl::put_back_n;
 pub use crate::rciter_impl::rciter;
 pub use crate::zip_eq_impl::zip_eq;
 
-/// Iterate `iterable` with a particular value inserted between each element.
-///
-/// [`IntoIterator`] enabled version of [`Iterator::intersperse`].
-///
-/// ```
-/// use itertools::intersperse;
-///
-/// itertools::assert_equal(intersperse(0..3, 8), vec![0, 8, 1, 8, 2]);
-/// ```
-pub fn intersperse<I>(iterable: I, element: I::Item) -> Intersperse<I::IntoIter>
-where
-    I: IntoIterator,
-    <I as IntoIterator>::Item: Clone,
-{ unreachable!() 
 
-}
 
-/// Iterate `iterable` with a particular value created by a function inserted
-/// between each element.
-///
-/// [`IntoIterator`] enabled version of [`Iterator::intersperse_with`].
-///
-/// ```
-/// use itertools::intersperse_with;
-///
-/// let mut i = 10;
-/// itertools::assert_equal(intersperse_with(0..3, || { i -= 1; i }), vec![0, 9, 1, 8, 2]);
-/// assert_eq!(i, 8);
-/// ```
-pub fn intersperse_with<I, F>(iterable: I, element: F) -> IntersperseWith<I::IntoIter, F>
-where
-    I: IntoIterator,
-    F: FnMut() -> I::Item,
-{ unreachable!() 
 
-}
 
-/// Iterate `iterable` with a running index.
-///
-/// [`IntoIterator`] enabled version of [`Iterator::enumerate`].
-///
-/// ```
-/// use itertools::enumerate;
-///
-/// for (i, elt) in enumerate(&[1, 2, 3]) {
-///     /* loop body */
-///     # let _ = (i, elt);
-/// }
-/// ```
-pub fn enumerate<I>(iterable: I) -> iter::Enumerate<I::IntoIter>
-where
-    I: IntoIterator,
-{ unreachable!() 
 
-}
 
-/// Iterate `iterable` in reverse.
-///
-/// [`IntoIterator`] enabled version of [`Iterator::rev`].
-///
-/// ```
-/// use itertools::rev;
-///
-/// for elt in rev(&[1, 2, 3]) {
-///     /* loop body */
-///     # let _ = elt;
-/// }
-/// ```
-pub fn rev<I>(iterable: I) -> iter::Rev<I::IntoIter>
-where
-    I: IntoIterator,
-    I::IntoIter: DoubleEndedIterator,
-{ unreachable!() 
 
-}
-
-/// Converts the arguments to iterators and zips them.
-///
-/// [`IntoIterator`] enabled version of [`Iterator::zip`].
-///
-/// ## Example
-///
-/// ```
-/// use itertools::zip;
-///
-/// let mut result: Vec<(i32, char)> = Vec::new();
-///
-/// for (a, b) in zip(&[1, 2, 3, 4, 5], &['a', 'b', 'c']) {
-///     result.push((*a, *b));
-/// }
-/// assert_eq!(result, vec![(1, 'a'),(2, 'b'),(3, 'c')]);
-/// ```
-#[deprecated(
-    note = "Use [std::iter::zip](https://doc.rust-lang.org/std/iter/fn.zip.html) instead",
-    since = "0.10.4"
-)]
-pub fn zip<I, J>(i: I, j: J) -> Zip<I::IntoIter, J::IntoIter>
-where
-    I: IntoIterator,
-    J: IntoIterator,
-{ unreachable!() 
-
-}
-
-/// Takes two iterables and creates a new iterator over both in sequence.
-///
-/// [`IntoIterator`] enabled version of [`Iterator::chain`].
-///
-/// ## Example
-/// ```
-/// use itertools::chain;
-///
-/// let mut result:Vec<i32> = Vec::new();
-///
-/// for element in chain(&[1, 2, 3], &[4]) {
-///     result.push(*element);
-/// }
-/// assert_eq!(result, vec![1, 2, 3, 4]);
-/// ```
-pub fn chain<I, J>(
-    i: I,
-    j: J,
-) -> iter::Chain<<I as IntoIterator>::IntoIter, <J as IntoIterator>::IntoIter>
-where
-    I: IntoIterator,
-    J: IntoIterator<Item = I::Item>,
-{ unreachable!() 
-
-}
-
-/// Create an iterator that clones each element from `&T` to `T`.
-///
-/// [`IntoIterator`] enabled version of [`Iterator::cloned`].
-///
-/// ```
-/// use itertools::cloned;
-///
-/// assert_eq!(cloned(b"abc").next(), Some(b'a'));
-/// ```
-pub fn cloned<'a, I, T>(iterable: I) -> iter::Cloned<I::IntoIter>
-where
-    I: IntoIterator<Item = &'a T>,
-    T: Clone + 'a,
-{ unreachable!() 
-
-}
-
-/// Perform a fold operation over the iterable.
-///
-/// [`IntoIterator`] enabled version of [`Iterator::fold`].
-///
-/// ```
-/// use itertools::fold;
-///
-/// assert_eq!(fold(&[1., 2., 3.], 0., |a, &b| f32::max(a, b)), 3.);
-/// ```
-pub fn fold<I, B, F>(iterable: I, init: B, f: F) -> B
-where
-    I: IntoIterator,
-    F: FnMut(B, I::Item) -> B,
-{ unreachable!() 
-
-}
 
 /// Test whether the predicate holds for all elements in the iterable.
 ///
@@ -210,39 +54,7 @@ where
 
 }
 
-/// Test whether the predicate holds for any elements in the iterable.
-///
-/// [`IntoIterator`] enabled version of [`Iterator::any`].
-///
-/// ```
-/// use itertools::any;
-///
-/// assert!(any(&[0, -1, 2], |elt| *elt > 0));
-/// ```
-pub fn any<I, F>(iterable: I, f: F) -> bool
-where
-    I: IntoIterator,
-    F: FnMut(I::Item) -> bool,
-{ unreachable!() 
 
-}
-
-/// Return the maximum value of the iterable.
-///
-/// [`IntoIterator`] enabled version of [`Iterator::max`].
-///
-/// ```
-/// use itertools::max;
-///
-/// assert_eq!(max(0..10), Some(9));
-/// ```
-pub fn max<I>(iterable: I) -> Option<I::Item>
-where
-    I: IntoIterator,
-    I::Item: Ord,
-{ unreachable!() 
-
-}
 
 /// Return the minimum value of the iterable.
 ///

@@ -80,27 +80,13 @@ impl FieldElementImpl {
         self.value.to_bytes()
     }
 
-    pub fn normalize_weak(&self) -> Self { unreachable!() 
-
-}
 
     pub fn normalize(&self) -> Self {
         Self::new_normalized(&self.value.normalize())
     }
 
-    pub fn normalizes_to_zero(&self) -> Choice { unreachable!() 
-
-}
-
-    pub fn is_zero(&self) -> Choice { unreachable!() 
 
 
-}
-
-    pub fn is_odd(&self) -> Choice { unreachable!() 
-
-
-}
 
     pub fn negate(&self, magnitude: u32) -> Self {
         debug_assert!(self.magnitude <= magnitude);
@@ -115,11 +101,6 @@ impl FieldElementImpl {
 
 }
 
-    pub fn mul_single(&self, rhs: u32) -> Self { unreachable!() 
-
-
-
-}
 
     /// Returns self * rhs mod p
     pub fn mul(&self, rhs: &Self) -> Self { unreachable!() 
@@ -128,11 +109,6 @@ impl FieldElementImpl {
 
 }
 
-    /// Returns self * self mod p
-    pub fn square(&self) -> Self { unreachable!() 
-
-
-}
 }
 
 impl Default for FieldElementImpl {

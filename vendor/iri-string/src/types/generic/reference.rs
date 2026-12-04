@@ -103,59 +103,7 @@ define_custom_string_owned! {
 }
 
 impl<S: Spec> RiReferenceStr<S> {
-    /// Returns the string as [`&RiStr`][`RiStr`], if it is valid as an IRI.
-    ///
-    /// If it is not an IRI, then [`&RiRelativeStr`][`RiRelativeStr`] is returned as `Err(_)`.
-    ///
-    /// [`RiRelativeStr`]: struct.RiRelativeStr.html
-    /// [`RiStr`]: struct.RiStr.html
-    pub fn to_iri(&self) -> Result<&RiStr<S>, &RiRelativeStr<S>> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns the string as [`&RiRelativeStr`][`RiRelativeStr`], if it is valid as an IRI.
-    ///
-    /// If it is not an IRI, then [`&RiStr`][`RiStr`] is returned as `Err(_)`.
-    ///
-    /// [`RiRelativeStr`]: struct.RiRelativeStr.html
-    /// [`RiStr`]: struct.RiStr.html
-    pub fn to_relative_iri(&self) -> Result<&RiRelativeStr<S>, &RiStr<S>> { unreachable!() 
-
-
-
-
-}
 
     /// Returns resolved IRI against the given base IRI.
     ///
@@ -193,138 +141,12 @@ impl<S: Spec> RiReferenceStr<S> {
         FixedBaseResolver::new(base).resolve(self.as_ref())
     }
 
-    /// Returns the proxy to the IRI with password masking feature.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// # #[cfg(feature = "alloc")] {
-    /// use iri_string::format::ToDedicatedString;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let iri = IriReferenceStr::new("http://user:password@example.com/path?query")?;
-    /// let masked = iri.mask_password();
-    /// assert_eq!(masked.to_dedicated_string(), "http://user:@example.com/path?query");
-    ///
-    /// assert_eq!(
-    ///     masked.replace_password("${password}").to_string(),
-    ///     "http://user:${password}@example.com/path?query"
-    /// );
-    /// # }
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn mask_password(&self) -> PasswordMasked<'_, Self> { unreachable!() 
-
-}
 }
 
 /// Components getters.
 impl<S: Spec> RiReferenceStr<S> {
-    /// Returns the scheme.
-    ///
-    /// The following colon is truncated.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let iri = IriReferenceStr::new("http://example.com/pathpath?queryquery#fragfrag")?;
-    /// assert_eq!(iri.scheme_str(), Some("http"));
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let iri = IriReferenceStr::new("foo/bar:baz")?;
-    /// assert_eq!(iri.scheme_str(), None);
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn scheme_str(&self) -> Option<&str> { unreachable!() 
 
-}
 
-    /// Returns the authority.
-    ///
-    /// The leading `//` is truncated.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let iri = IriReferenceStr::new("http://example.com/pathpath?queryquery#fragfrag")?;
-    /// assert_eq!(iri.authority_str(), Some("example.com"));
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let iri = IriReferenceStr::new("urn:uuid:10db315b-fcd1-4428-aca8-15babc9a2da2")?;
-    /// assert_eq!(iri.authority_str(), None);
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let iri = IriReferenceStr::new("foo/bar:baz")?;
-    /// assert_eq!(iri.authority_str(), None);
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn authority_str(&self) -> Option<&str> { unreachable!() 
-
-}
-
-    /// Returns the path.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let iri = IriReferenceStr::new("http://example.com/pathpath?queryquery#fragfrag")?;
-    /// assert_eq!(iri.path_str(), "/pathpath");
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let iri = IriReferenceStr::new("urn:uuid:10db315b-fcd1-4428-aca8-15babc9a2da2")?;
-    /// assert_eq!(iri.path_str(), "uuid:10db315b-fcd1-4428-aca8-15babc9a2da2");
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let iri = IriReferenceStr::new("foo/bar:baz")?;
-    /// assert_eq!(iri.path_str(), "foo/bar:baz");
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn path_str(&self) -> &str { unreachable!() 
-
-}
 
     /// Returns the query.
     ///
@@ -376,43 +198,6 @@ impl<S: Spec> RiReferenceStr<S> {
 
 }
 
-    /// Returns the query as a raw string slice.
-    ///
-    /// The leading question mark (`?`) is truncated.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let iri = IriReferenceStr::new("http://example.com/pathpath?queryquery#fragfrag")?;
-    /// assert_eq!(iri.query_str(), Some("queryquery"));
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let iri = IriReferenceStr::new("urn:uuid:10db315b-fcd1-4428-aca8-15babc9a2da2")?;
-    /// assert_eq!(iri.query_str(), None);
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let iri = IriReferenceStr::new("foo/bar:baz?")?;
-    /// assert_eq!(iri.query_str(), Some(""));
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn query_str(&self) -> Option<&str> { unreachable!() 
-
-}
 
     /// Returns the fragment part if exists.
     ///
@@ -486,94 +271,7 @@ impl<S: Spec> RiReferenceStr<S> {
 
 }
 
-    /// Returns the fragment part as a raw string slice if exists.
-    ///
-    /// A leading `#` character is truncated if the fragment part exists.
-    ///
-    /// # Examples
-    ///
-    /// If the IRI has a fragment part, `Some(_)` is returned.
-    ///
-    /// ```
-    /// # use iri_string::{spec::IriSpec, types::IriReferenceStr, validate::Error};
-    /// let iri = IriReferenceStr::new("foo://bar/baz?qux=quux#corge")?;
-    /// assert_eq!(iri.fragment_str(), Some("corge"));
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// ```
-    /// # use iri_string::{spec::IriSpec, types::IriReferenceStr, validate::Error};
-    /// let iri = IriReferenceStr::new("#foo")?;
-    /// assert_eq!(iri.fragment_str(), Some("foo"));
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// When the fragment part exists but is empty string, `Some(_)` is returned.
-    ///
-    /// ```
-    /// # use iri_string::{spec::IriSpec, types::IriReferenceStr, validate::Error};
-    /// let iri = IriReferenceStr::new("foo://bar/baz?qux=quux#")?;
-    /// assert_eq!(iri.fragment_str(), Some(""));
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// ```
-    /// # use iri_string::{spec::IriSpec, types::IriReferenceStr, validate::Error};
-    /// let iri = IriReferenceStr::new("#")?;
-    /// assert_eq!(iri.fragment_str(), Some(""));
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// If the IRI has no fragment, `None` is returned.
-    ///
-    /// ```
-    /// # use iri_string::{spec::IriSpec, types::IriReferenceStr, validate::Error};
-    /// let iri = IriReferenceStr::new("foo://bar/baz?qux=quux")?;
-    /// assert_eq!(iri.fragment(), None);
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// ```
-    /// # use iri_string::{spec::IriSpec, types::IriReferenceStr, validate::Error};
-    /// let iri = IriReferenceStr::new("")?;
-    /// assert_eq!(iri.fragment(), None);
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[must_use]
-    pub fn fragment_str(&self) -> Option<&str> { unreachable!() 
 
-}
-
-    /// Returns the authority components.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let iri = IriReferenceStr::new("http://user:pass@example.com:8080/pathpath?queryquery")?;
-    /// let authority = iri.authority_components()
-    ///     .expect("authority is available");
-    /// assert_eq!(authority.userinfo(), Some("user:pass"));
-    /// assert_eq!(authority.host(), "example.com");
-    /// assert_eq!(authority.port(), Some("8080"));
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let iri = IriReferenceStr::new("foo//bar:baz")?;
-    /// assert_eq!(iri.authority_str(), None);
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn authority_components(&self) -> Option<AuthorityComponents<'_>> { unreachable!() 
-
-}
 }
 
 #[cfg(feature = "alloc")]

@@ -535,102 +535,15 @@ pub struct Model {
 }
 
 impl Model {
-    /// The minimum value of `k` needed for this circuit
-    pub fn k(&self) -> u8 { unreachable!() 
 
-}
-
-    /// The number of rows needed by this circuit, not counting custom gates and lookups
-    pub fn rows(&self) -> usize { unreachable!() 
-
-}
 }
 
 impl IrSource {
-    /// v2 (zk-stdlib v2) key generation. Not the default; use `Zkir::keygen` for v1.
-    pub async fn v2_keygen(
-        &self,
-        params: &impl ParamsProverProvider,
-    ) -> Result<(ProverKey<Self>, VerifierKey), anyhow::Error> { unreachable!() 
 
 
 
 
 
-}
-
-    /// Retrieves a model representation of this circuit.
-    pub fn model(&self) -> Model { unreachable!() 
-
-
-
-}
-
-    /// Attempts to load from a tagged source, accepting both
-    /// `ir-source[v2-generic]` (current, with version field) and `ir-source[v2]`
-    /// (legacy, no version field).
-    pub fn load_from_tagged<R: Read + Seek>(mut reader: R) -> io::Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Writes out with tag, preserving v0's old tag structure.
-    pub fn serialize_to_tagged<W: Write>(&self, writer: W) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Writes out a prover key with tag, preserving v0's old tag structure.
-    pub fn serialize_prover_key_to_tagged<W: Write>(
-        version: IrMinorVersion,
-        pk: &ProverKey<Self>,
-        writer: W,
-    ) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Writes out a stdlib-v1 prover key with tag, preserving v0's old tag structure.
-    pub fn serialize_stdlib_v1_prover_key_to_tagged<W: Write>(
-        version: IrMinorVersion,
-        pk: &transient_crypto_old::proofs::ProverKey<Self>,
-        writer: W,
-    ) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Attempts to parse an arbitrary input as IR.
     pub fn load<R: Read>(reader: R) -> io::Result<Self> { unreachable!() 
@@ -669,29 +582,6 @@ impl IrSource {
 
 }
 
-    /// Intended for testing only. This method enables fully controlling the inputs passed to
-    /// proving, to test malicious prover behavior.
-    pub async fn prove_unchecked<R: Rng + CryptoRng>(
-        &self,
-        rng: R,
-        params: &impl ParamsProverProvider,
-        pk: ProverKey<IrSource>,
-        preproc: super::ir_vm::Preprocessed,
-    ) -> Result<Proof> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(feature = "proptest")]

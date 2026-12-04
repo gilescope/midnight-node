@@ -1512,16 +1512,6 @@ impl<'a> HdrName<'a> {
         Ok(f(hdr))
     }
 
-    pub fn from_static<F, U>(hdr: &'static str, f: F) -> U
-    where
-        F: FnOnce(HdrName<'_>) -> U,
-    { unreachable!() 
-
-
-
-
-
-}
 }
 
 #[doc(hidden)]

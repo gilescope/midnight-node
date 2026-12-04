@@ -76,17 +76,6 @@ impl<DB: Database> AsMut<DB::Connection> for PoolConnection<DB> {
 }
 
 impl<DB: Database> PoolConnection<DB> {
-    /// Close this connection, allowing the pool to open a replacement.
-    ///
-    /// Equivalent to calling [`.detach()`] then [`.close()`], but the connection permit is retained
-    /// for the duration so that the pool may not exceed `max_connections`.
-    ///
-    /// [`.detach()`]: PoolConnection::detach
-    /// [`.close()`]: Connection::close
-    pub async fn close(mut self) -> Result<(), Error> { unreachable!() 
-
-
-}
 
     /// Close this connection on-drop, instead of returning it to the pool.
     ///
@@ -98,30 +87,7 @@ impl<DB: Database> PoolConnection<DB> {
         self.close_on_drop = true;
     }
 
-    /// Detach this connection from the pool, allowing it to open a replacement.
-    ///
-    /// Note that if your application uses a single shared pool, this
-    /// effectively lets the application exceed the [`max_connections`] setting.
-    ///
-    /// If [`min_connections`] is nonzero, a task will be spawned to replace this connection.
-    ///
-    /// If you want the pool to treat this connection as permanently checked-out,
-    /// use [`.leak()`][Self::leak] instead.
-    ///
-    /// [`max_connections`]: crate::pool::PoolOptions::max_connections
-    /// [`min_connections`]: crate::pool::PoolOptions::min_connections
-    pub fn detach(mut self) -> DB::Connection { unreachable!() 
 
-}
-
-    /// Detach this connection from the pool, treating it as permanently checked-out.
-    ///
-    /// This effectively will reduce the maximum capacity of the pool by 1 every time it is used.
-    ///
-    /// If you don't want to impact the pool's capacity, use [`.detach()`][Self::detach] instead.
-    pub fn leak(mut self) -> DB::Connection { unreachable!() 
-
-}
 
     
 

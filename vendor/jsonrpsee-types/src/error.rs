@@ -56,15 +56,7 @@ impl<'a> ErrorObject<'a> {
 		self.code.code()
 	}
 
-	/// Return the message
-	pub fn message(&self) -> &str { unreachable!() 
 
-}
-
-	/// Return the data associated with this error, if any
-	pub fn data(&self) -> Option<&RawValue> { unreachable!() 
-
-}
 
 	/// Create a new `ErrorObjectOwned` with optional data.
 	pub fn owned<S: Serialize>(code: i32, message: impl Into<String>, data: Option<S>) -> ErrorObject<'static> {
@@ -86,14 +78,6 @@ impl<'a> ErrorObject<'a> {
 		}
 	}
 
-	/// Borrow the current [`ErrorObject`].
-	pub fn borrow(&'a self) -> ErrorObject<'a> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<'a> PartialEq for ErrorObject<'a> {

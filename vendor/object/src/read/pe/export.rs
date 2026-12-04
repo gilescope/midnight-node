@@ -21,18 +21,7 @@ pub enum ExportTarget<'data> {
 }
 
 impl<'data> ExportTarget<'data> {
-    /// Returns true if the target is an address.
-    pub fn is_address(&self) -> bool { unreachable!() 
 
-
-
-
-}
-
-    /// Returns true if the export is forwarded to another DLL.
-    pub fn is_forward(&self) -> bool { unreachable!() 
-
-}
 }
 
 /// An export from a PE file.
@@ -144,46 +133,11 @@ impl<'data> ExportTable<'data> {
 
 }
 
-    /// Parse the export directory given its section data.
-    pub fn parse_directory(data: &'data [u8]) -> Result<&'data pe::ImageExportDirectory> { unreachable!() 
 
 
-}
 
-    /// Returns the header of the export table.
-    pub fn directory(&self) -> &'data pe::ImageExportDirectory { unreachable!() 
 
-}
 
-    /// Returns the base value of ordinals.
-    ///
-    /// Adding this to an address index will give an ordinal.
-    pub fn ordinal_base(&self) -> u32 { unreachable!() 
-
-}
-
-    /// Returns the unparsed address table.
-    ///
-    /// An address table entry may be a local address, or the address of a forwarded export entry.
-    /// See [`Self::is_forward`] and [`Self::target_from_address`].
-    pub fn addresses(&self) -> &'data [U32Bytes<LE>] { unreachable!() 
-
-}
-
-    /// Returns the unparsed name pointer table.
-    ///
-    /// A name pointer table entry can be used with [`Self::name_from_pointer`].
-    pub fn name_pointers(&self) -> &'data [U32Bytes<LE>] { unreachable!() 
-
-}
-
-    /// Returns the unparsed ordinal table.
-    ///
-    /// An ordinal table entry is a 0-based index into the address table.
-    /// See [`Self::address_by_index`] and [`Self::target_by_index`].
-    pub fn name_ordinals(&self) -> &'data [U16Bytes<LE>] { unreachable!() 
-
-}
 
     /// Returns an iterator for the entries in the name pointer table and ordinal table.
     ///
@@ -198,53 +152,6 @@ impl<'data> ExportTable<'data> {
             .zip(self.name_ordinals.iter().map(|x| x.get(LE)))
     }
 
-    /// Returns the export address table entry at the given address index.
-    ///
-    /// This may be a local address, or the address of a forwarded export entry.
-    /// See [`Self::is_forward`] and [`Self::target_from_address`].
-    ///
-    /// `index` is a 0-based index into the export address table.
-    pub fn address_by_index(&self, index: u32) -> Result<u32> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Returns the export address table entry at the given ordinal.
-    ///
-    /// This may be a local address, or the address of a forwarded export entry.
-    /// See [`Self::is_forward`] and [`Self::target_from_address`].
-    pub fn address_by_ordinal(&self, ordinal: u32) -> Result<u32> { unreachable!() 
-
-}
-
-    /// Returns the target of the export at the given address index.
-    ///
-    /// `index` is a 0-based index into the export address table.
-    pub fn target_by_index(&self, index: u32) -> Result<ExportTarget<'data>> { unreachable!() 
-
-}
-
-    /// Returns the target of the export at the given ordinal.
-    pub fn target_by_ordinal(&self, ordinal: u32) -> Result<ExportTarget<'data>> { unreachable!() 
-
-}
-
-    /// Convert an export address table entry into a target.
-    pub fn target_from_address(&self, address: u32) -> Result<ExportTarget<'data>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -256,79 +163,3 @@ impl<'data> ExportTable<'data> {
 
 }
 
-    fn forward_offset(&self, address: u32) -> Option<usize> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Return true if the export address table entry is a forward.
-    pub fn is_forward(&self, address: u32) -> bool { unreachable!() 
-
-}
-
-    /// Return the forward string if the export address table entry is a forward.
-    pub fn forward_string(&self, address: u32) -> Result<Option<&'data [u8]>> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Convert an export name pointer table entry into a name.
-    pub fn name_from_pointer(&self, name_pointer: u32) -> Result<&'data [u8]> { unreachable!() 
-
-
-
-
-}
-
-    /// Returns the parsed exports in this table.
-    pub fn exports(&self) -> Result<Vec<Export<'data>>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-fn parse_ordinal(digits: &[u8]) -> Option<u32> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}

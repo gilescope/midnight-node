@@ -72,21 +72,6 @@ impl TestPersistentOffchainDB {
 		Self { persistent: Arc::new(RwLock::new(InMemOffchainStorage::default())) }
 	}
 
-	/// Apply a set of off-chain changes directly to the test backend
-	pub fn apply_offchain_changes(
-		&mut self,
-		changes: impl Iterator<Item = ((Vec<u8>, Vec<u8>), OffchainOverlayedChange)>,
-	) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
 	/// Retrieve a key from the test backend.
 	pub fn get(&self, key: &[u8]) -> Option<Vec<u8>> { unreachable!() 
@@ -138,47 +123,8 @@ pub struct OffchainState {
 }
 
 impl OffchainState {
-	/// Asserts that pending request has been submitted and fills it's response.
-	pub fn fulfill_pending_request(
-		&mut self,
-		id: u16,
-		expected: PendingRequest,
-		response: impl Into<Vec<u8>>,
-		response_headers: impl IntoIterator<Item = (String, String)>,
-	) { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-}
-
-	fn fulfill_expected(&mut self, id: u16) { unreachable!() 
-
-
-
-
-
-}
-
-	/// Add expected HTTP request.
-	///
-	/// This method can be used to initialize expected HTTP requests and their responses
-	/// before running the actual code that utilizes them (for instance before calling into
-	/// runtime). Expected request has to be fulfilled before this struct is dropped,
-	/// the `response` and `response_headers` fields will be used to return results to the callers.
-	/// Requests are expected to be performed in the insertion order.
-	pub fn expect_request(&mut self, expected: PendingRequest) { unreachable!() 
-
-
-
-
-}
 }
 
 impl Drop for OffchainState {
@@ -202,14 +148,6 @@ impl TestOffchainExt {
 
 }
 
-	/// Create new `TestOffchainExt` and a reference to the internal state.
-	pub fn with_offchain_db(
-		offchain_db: TestPersistentOffchainDB,
-	) -> (Self, Arc<RwLock<OffchainState>>) { unreachable!() 
-
-
-
-}
 }
 
 impl offchain::Externalities for TestOffchainExt {

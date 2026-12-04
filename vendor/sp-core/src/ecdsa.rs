@@ -77,25 +77,6 @@ pub type Public = GenericPublic<EcdsaTag>;
 pub type KeccakPublic = GenericPublic<EcdsaKeccakTag>;
 
 impl<TAG> GenericPublic<TAG> {
-	/// Create a new instance from the given full public key.
-	///
-	/// This will convert the full public key into the compressed format.
-	pub fn from_full(full: &[u8]) -> Result<Self, ()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<TAG> PartialEq<[u8; 33]> for GenericPublic<TAG> {
@@ -190,10 +171,6 @@ impl Signature {
 }
 
 impl KeccakSignature {
-	/// Recover the public key from this signature and a message.
-	pub fn recover<M: AsRef<[u8]>>(&self, message: M) -> Option<KeccakPublic> { unreachable!() 
-
-}
 }
 
 impl Recover for Signature {
@@ -425,9 +402,6 @@ where
 		sig.recover(message).map(|actual| actual == *public).unwrap_or_default()
 	}
 
-	fn to_raw_vec(&self) -> Vec<u8> { unreachable!() 
-
-}
 }
 
 #[cfg(feature = "std")]

@@ -104,77 +104,12 @@ impl Diagnostic {
 
 }
 
-    /// Create a new diagnostic message that points to the `span`
-    pub fn spanned(span: Span, level: Level, message: String) -> Self { unreachable!() 
 
 
 
 
 
 
-
-
-}
-
-    /// Add another error message to self such that it will be emitted right after
-    /// the main message.
-    pub fn span_error(self, span: Span, msg: String) -> Self { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Attach a "help" note to your main message, the note will have it's own span on nightly.
-    ///
-    /// # Span
-    ///
-    /// The span is ignored on stable, the note effectively inherits its parent's (main message) span
-    pub fn span_help(self, span: Span, msg: String) -> Self { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Attach a "help" note to your main message.
-    pub fn help(mut self, msg: String) -> Self { unreachable!() 
-
-
-}
-
-    /// Attach a note to your main message, the note will have it's own span on nightly.
-    ///
-    /// # Span
-    ///
-    /// The span is ignored on stable, the note effectively inherits its parent's (main message) span
-    pub fn span_note(self, span: Span, msg: String) -> Self { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Attach a note to your main message
-    pub fn note(mut self, msg: String) -> Self { unreachable!() 
-
-
-}
-
-    /// The message of main warning/error (no notes attached)
-    #[must_use]
-    pub fn message(&self) -> &str { unreachable!() 
-
-}
 
     /// Abort the proc-macro's execution and display the diagnostic.
     ///
@@ -200,19 +135,7 @@ impl Diagnostic {
 /// **NOT PUBLIC API! NOTHING TO SEE HERE!!!**
 #[doc(hidden)]
 impl Diagnostic {
-    pub fn span_suggestion(self, span: Span, suggestion: &str, msg: String) -> Self { unreachable!() 
 
-
-
-
-}
-
-    pub fn suggestion(self, suggestion: &str, msg: String) -> Self { unreachable!() 
-
-
-
-
-}
 }
 
 impl ToTokens for Diagnostic {

@@ -36,108 +36,11 @@ impl SignedEnvelope {
 
 }
 
-    /// Verify this [`SignedEnvelope`] against the provided domain-separation string.
-    #[must_use]
-    pub fn verify(&self, domain_separation: String) -> bool { unreachable!() 
 
 
 
 }
 
-    /// Extract the payload and signing key of this [`SignedEnvelope`].
-    ///
-    /// You must provide the correct domain-separation string and expected payload type in order to get the payload.
-    /// This guards against accidental mis-use of the payload where the signature was created for a different purpose or payload type.
-    ///
-    /// It is the caller's responsibility to check that the signing key is what
-    /// is expected. For example, checking that the signing key is from a
-    /// certain peer.
-    pub fn payload_and_signing_key(
-        &self,
-        domain_separation: String,
-        expected_payload_type: &[u8],
-    ) -> Result<(&[u8], &PublicKey), ReadPayloadError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Encode this [`SignedEnvelope`] using the protobuf encoding specified in the RFC.
-    pub fn into_protobuf_encoding(self) -> Vec<u8> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Decode a [`SignedEnvelope`] using the protobuf encoding specified in the RFC.
-    pub fn from_protobuf_encoding(bytes: &[u8]) -> Result<Self, DecodingError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-fn signature_payload(domain_separation: String, payload_type: &[u8], payload: &[u8]) -> Vec<u8> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Errors that occur whilst decoding a [`SignedEnvelope`] from its byte representation.
 #[derive(thiserror::Error, Debug)]

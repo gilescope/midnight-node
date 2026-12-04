@@ -49,82 +49,8 @@ impl<T> Once<T> {
         Self::INIT
     }
 
-    fn force_get<'a>(&'a self) -> &'a T { unreachable!() 
 
 
-
-
-}
-
-    /// Performs an initialization routine once and only once. The given closure
-    /// will be executed if this is the first time `call_once` has been called,
-    /// and otherwise the routine will *not* be invoked.
-    ///
-    /// This method will block the calling thread if another initialization
-    /// routine is currently running.
-    ///
-    /// When this function returns, it is guaranteed that some initialization
-    /// has run and completed (it may not be the closure specified). The
-    /// returned pointer will point to the result from the closure that was
-    /// run.
-    pub fn call_once<'a, F>(&'a self, builder: F) -> &'a T
-    where
-        F: FnOnce() -> T,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns a pointer iff the `Once` was previously initialized
-    pub fn r#try<'a>(&'a self) -> Option<&'a T> { unreachable!() 
-
-
-
-
-}
 
     /// Like try, but will spin if the `Once` is in the process of being
     /// initialized

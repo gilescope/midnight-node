@@ -126,113 +126,6 @@ impl WideScalar {
         ]))
     }
 
-    /// Multiplies `a` by `b` (without modulo reduction) divide the result by `2^shift`
-    /// (rounding to the nearest integer).
-    /// Variable time in respect to `shift`.
-    pub(crate) fn mul_shift_vartime(a: &Scalar, b: &Scalar, shift: usize) -> Scalar { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub(super) fn reduce_impl(&self, modulus_minus_one: bool) -> Scalar { unreachable!() 
 
@@ -412,25 +305,9 @@ impl WideScalar {
         self.reduce_impl(false)
     }
 
-    pub(super) fn reduce_nonzero(&self) -> Scalar { unreachable!() 
-
-}
 }
 
-/// Add a to the number defined by (c0,c1,c2). c2 must never overflow.
-fn sumadd(a: u32, c0: u32, c1: u32, c2: u32) -> (u32, u32, u32) { unreachable!() 
 
-
-
-
-}
-
-/// Add a to the number defined by (c0,c1). c1 must never overflow.
-fn sumadd_fast(a: u32, c0: u32, c1: u32) -> (u32, u32) { unreachable!() 
-
-
-
-}
 
 /// Add a*b to the number defined by (c0,c1,c2). c2 must never overflow.
 fn muladd(a: u32, b: u32, c0: u32, c1: u32, c2: u32) -> (u32, u32, u32) { unreachable!() 

@@ -21,17 +21,6 @@ pub enum Either<L, R> {
 }
 
 impl<L, R> Either<L, R> {
-    /// This function is part of the generated code from `pin-project-lite`,
-    /// for a more in depth explanation and the rest of the generated code refer
-    /// to the [`proj`] module.
-    pub(crate) fn project(self: Pin<&mut Self>) -> EitherProj<L, R> { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl<L> Either<L, L> {

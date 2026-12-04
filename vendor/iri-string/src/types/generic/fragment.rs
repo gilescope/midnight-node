@@ -72,35 +72,4 @@ define_custom_string_owned! {
 }
 
 impl<S: Spec> RiFragmentStr<S> {
-    /// Creates a new `&RiFragmentStr` from the fragment part prefixed by `#`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::types::IriFragmentStr;
-    /// assert!(IriFragmentStr::from_prefixed("#").is_ok());
-    /// assert!(IriFragmentStr::from_prefixed("#foo").is_ok());
-    /// assert!(IriFragmentStr::from_prefixed("#foo/bar").is_ok());
-    /// assert!(IriFragmentStr::from_prefixed("#/foo/bar").is_ok());
-    /// assert!(IriFragmentStr::from_prefixed("#//foo/bar").is_ok());
-    /// assert!(IriFragmentStr::from_prefixed("#https://user:pass@example.com:8080").is_ok());
-    /// assert!(IriFragmentStr::from_prefixed("#https://example.com/").is_ok());
-    ///
-    /// // `<` and `>` cannot directly appear in an IRI.
-    /// assert!(IriFragmentStr::from_prefixed("#<not allowed>").is_err());
-    /// // Broken percent encoding cannot appear in an IRI.
-    /// assert!(IriFragmentStr::new("#%").is_err());
-    /// assert!(IriFragmentStr::new("#%GG").is_err());
-    /// // `#` prefix is expected.
-    /// assert!(IriFragmentStr::from_prefixed("").is_err());
-    /// assert!(IriFragmentStr::from_prefixed("foo").is_err());
-    /// // Hash sign `#` cannot appear in an IRI fragment.
-    /// assert!(IriFragmentStr::from_prefixed("##hash").is_err());
-    /// ```
-    pub fn from_prefixed(s: &str) -> Result<&Self, Error> { unreachable!() 
-
-
-
-
-}
 }

@@ -206,46 +206,6 @@ pub fn try_lock<T: Deref<Target = File>>(
     })
 }
 
-/// First attempt to claim an [`Exclusive`] lock and then fallback to a
-/// [`Shared`] lock for a byte range of a file. This is not currently an
-/// atomic operation.
-///
-/// When successful, the [`FileGuard`] may be inspected for the lock type
-/// obtained using [`.lock_type()`], [`.is_shared()`], or [`.is_exclusive()`].
-///
-/// The byte range does not need to exist in the underlying file.
-///
-/// [`Exclusive`]: enum.Lock.html#variant.Exclusive
-/// [`Shared`]: enum.Lock.html#variant.Shared
-/// [`FileGuard`]: struct.FileGuard.html
-/// [`.lock_type()`]: struct.FileGuard.html#method.lock_type
-/// [`.is_shared()`]: struct.FileGuard.html#method.is_shared
-/// [`.is_exclusive()`]: struct.FileGuard.html#method.is_exclusive
-pub fn lock_any<T: Deref<Target = File>>(
-    file: T,
-    offset: usize,
-    len: usize,
-) -> io::Result<FileGuard<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// An RAII implementation of a "scoped lock" of a file. When this structure
 /// is dropped (falls out of scope), the lock will be unlocked.
@@ -281,43 +241,10 @@ impl<T> FileGuard<T>
 where
     T: Deref<Target = File>,
 {
-    /// Gets the [`Lock`] type currently held.
-    ///
-    /// [`Lock`]: enum.Lock.html
-    #[inline]
-    pub fn lock_type(&self) -> Lock { unreachable!() 
 
-}
 
-    /// Test if the currently held [`Lock`] type is [`Shared`].
-    ///
-    /// [`Lock`]: enum.Lock.html
-    /// [`Shared`]: enum.Lock.html#variant.Shared
-    #[inline]
-    pub fn is_shared(&self) -> bool { unreachable!() 
 
-}
 
-    /// Test if the currently held [`Lock`] type is [`Exclusive`].
-    ///
-    /// [`Lock`]: enum.Lock.html
-    /// [`Exclusive`]: enum.Lock.html#variant.Exclusive
-    #[inline]
-    pub fn is_exclusive(&self) -> bool { unreachable!() 
-
-}
-
-    /// Gets the byte range of the held lock.
-    #[inline]
-    pub fn range(&self) -> Range<usize> { unreachable!() 
-
-}
-
-    /// Gets the byte offset of the held lock.
-    #[inline]
-    pub fn offset(&self) -> usize { unreachable!() 
-
-}
 
     /// Gets the byte length of the held lock.
     #[inline]
@@ -331,26 +258,6 @@ where
 
 }
 
-    /// Safely exchanges an [`Exclusive`] [`Lock`] for a [`Shared`] one.
-    ///
-    /// If the currently held lock is already [`Shared`], no change is made and
-    /// the method succeeds. This exchange safely ensures no lock is released
-    /// during operation. That is, no waiting [`Exclusive`] lock attempts may
-    /// obtain the lock during the downgrade. Other [`Shared`] locks waiting
-    /// will be granted a lock as a result, however.
-    ///
-    /// [`Lock`]: enum.Lock.html
-    /// [`Exclusive`]: enum.Lock.html#variant.Exclusive
-    /// [`Shared`]: enum.Lock.html#variant.Shared
-    pub fn downgrade(&mut self) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<T> Deref for FileGuard<T>

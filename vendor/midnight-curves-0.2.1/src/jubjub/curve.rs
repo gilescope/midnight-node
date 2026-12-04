@@ -282,11 +282,6 @@ impl JubjubAffineNiels {
 
 }
 
-    /// Multiplies this point by the specific little-endian bit pattern in the
-    /// given byte array, ignoring the highest four bits.
-    pub fn multiply_bits(&self, by: &[u8; 32]) -> JubjubExtended { unreachable!() 
-
-}
 }
 
 impl<'b> Mul<&'b Fr> for &JubjubAffineNiels {
@@ -366,11 +361,6 @@ impl ExtendedNielsPoint {
         acc
     }
 
-    /// Multiplies this point by the specific little-endian bit pattern in the
-    /// given byte array, ignoring the highest four bits.
-    pub fn multiply_bits(&self, by: &[u8; 32]) -> JubjubExtended { unreachable!() 
-
-}
 }
 
 impl<'b> Mul<&'b Fr> for &ExtendedNielsPoint {
@@ -409,36 +399,10 @@ impl JubjubAffine {
         }
     }
 
-    /// Determines if this point is the identity.
-    pub fn is_identity(&self) -> Choice { unreachable!() 
-
-}
-
-    /// Multiplies this point by the cofactor, producing an
-    /// `ExtendedPoint`
-    pub fn mul_by_cofactor(&self) -> JubjubExtended { unreachable!() 
-
-}
-
-    /// Determines if this point is of small order.
-    pub fn is_small_order(&self) -> Choice { unreachable!() 
-
-}
-
-    /// Determines if this point is torsion free and so is
-    /// in the prime order subgroup.
-    pub fn is_torsion_free(&self) -> Choice { unreachable!() 
-
-}
-
-    /// Determines if this point is prime order, or in other words that
-    /// the smallest scalar multiplied by this point that produces the
-    /// identity is `r`. This is equivalent to checking that the point
-    /// is both torsion free and not the identity.
-    pub fn is_prime_order(&self) -> Choice { unreachable!() 
 
 
-}
+
+
 
     /// Converts this element into its byte representation.
     pub fn to_bytes(&self) -> [u8; 32] {
@@ -459,25 +423,6 @@ impl JubjubAffine {
         Self::from_bytes_inner(b, 1.into())
     }
 
-    /// Attempts to interpret a byte representation of an affine point, failing
-    /// if the element is not on the curve.
-    ///
-    /// Most non-canonical encodings will also cause a failure. However, this
-    /// API preserves (for use in consensus-critical protocols) a bug in the
-    /// parsing code that caused two non-canonical encodings to be
-    /// **silently** accepted:
-    ///
-    /// - (0, 1), which is the identity;
-    /// - (0, -1), which is a point of order two.
-    ///
-    /// Each of these has a single non-canonical encoding in which the value of
-    /// the sign bit is 1.
-    ///
-    /// See [ZIP 216](https://zips.z.cash/zip-0216) for a more detailed description of the
-    /// bug, as well as its fix.
-    pub fn from_bytes_pre_zip216_compatibility(b: [u8; 32]) -> CtOption<Self> { unreachable!() 
-
-}
 
     fn from_bytes_inner(mut b: [u8; 32], zip_216_enabled: Choice) -> CtOption<Self> {
         // Grab the sign bit from the representation
@@ -523,97 +468,6 @@ impl JubjubAffine {
         })
     }
 
-    /// Attempts to interpret a batch of byte representations of affine points.
-    ///
-    /// Returns None for each element if it is not on the curve, or is
-    /// non-canonical according to ZIP 216.
-    pub fn batch_from_bytes(items: impl Iterator<Item = [u8; 32]>) -> Vec<CtOption<Self>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns the `u`-coordinate of this point.
     pub fn get_u(&self) -> Base {
@@ -636,21 +490,7 @@ impl JubjubAffine {
         }
     }
 
-    /// Performs a pre-processing step that produces an `AffineNielsPoint`
-    /// for use in multiple additions.
-    pub fn to_niels(&self) -> JubjubAffineNiels { unreachable!() 
 
-
-
-
-
-}
-
-    /// Constructs an AffinePoint given `u` and `v` without checking
-    /// that the point is on the curve.
-    pub fn from_raw_unchecked(u: Base, v: Base) -> JubjubAffine { unreachable!() 
-
-}
 
     /// This is only for debugging purposes and not
     /// exposed in the public API. Checks that this
@@ -684,14 +524,6 @@ impl JubjubExtended {
         self.u.ct_eq(&Base::ZERO) & self.v.ct_eq(&self.z)
     }
 
-    /// Determines if this point is of small order.
-    pub fn is_small_order(&self) -> Choice { unreachable!() 
-
-
-
-
-
-}
 
     /// Determines if this point is torsion free and so is contained
     /// in the prime order subgroup.
@@ -699,13 +531,6 @@ impl JubjubExtended {
         self.multiply(&FR_MODULUS_BYTES).is_identity()
     }
 
-    /// Determines if this point is prime order, or in other words that
-    /// the smallest scalar multiplied by this point that produces the
-    /// identity is `r`. This is equivalent to checking that the point
-    /// is both torsion free and not the identity.
-    pub fn is_prime_order(&self) -> Choice { unreachable!() 
-
-}
 
     /// Multiplies this element by the cofactor `8`.
     pub fn mul_by_cofactor(&self) -> JubjubExtended {
@@ -821,30 +646,6 @@ impl JubjubExtended {
         self.to_niels().multiply(by)
     }
 
-    /// Converts a batch of projective elements into affine elements.
-    ///
-    /// This function will panic if `p.len() != q.len()`.
-    ///
-    /// This costs 5 multiplications per element, and a field inversion.
-    fn batch_normalize(p: &[Self], q: &mut [JubjubAffine]) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// This is only for debugging purposes and not
     /// exposed in the public API. Checks that this
@@ -1165,17 +966,6 @@ impl ConditionallySelectable for JubjubSubgroup {
 }
 
 impl JubjubSubgroup {
-    /// Constructs an AffinePoint given `u` and `v` without checking that the
-    /// point is on the curve or in the prime-order subgroup.
-    ///
-    /// This should only be used for hard-coding constants (e.g. fixed
-    /// generators); in all other cases, use [`JubjubSubgroup::from_bytes`]
-    /// instead.
-    ///
-    /// [`JubjubSubgroup::from_bytes`]: JubjubSubgroup#impl-GroupEncoding
-    pub fn from_raw_unchecked(u: Base, v: Base) -> Self { unreachable!() 
-
-}
 }
 
 impl<T> Sum<T> for JubjubSubgroup

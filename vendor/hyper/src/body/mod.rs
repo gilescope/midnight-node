@@ -41,10 +41,3 @@ mod incoming;
 ))]
 mod length;
 
-fn _assert_send_sync() { unreachable!() 
-
-
-
-
-
-}

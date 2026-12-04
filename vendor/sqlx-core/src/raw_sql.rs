@@ -137,31 +137,7 @@ impl<'q, DB: Database> Execute<'q, DB> for RawSql<'q> {
 }
 
 impl<'q> RawSql<'q> {
-    /// Execute the SQL string and return the total number of rows affected.
-    #[inline]
-    pub async fn execute<'e, E>(
-        self,
-        executor: E,
-    ) -> crate::Result<<E::Database as Database>::QueryResult>
-    where
-        'q: 'e,
-        E: Executor<'e>,
-    { unreachable!() 
 
-}
-
-    /// Execute the SQL string. Returns a stream which gives the number of rows affected for each statement in the string.
-    #[inline]
-    pub fn execute_many<'e, E>(
-        self,
-        executor: E,
-    ) -> BoxStream<'e, crate::Result<<E::Database as Database>::QueryResult>>
-    where
-        'q: 'e,
-        E: Executor<'e>,
-    { unreachable!() 
-
-}
 
     /// Execute the SQL string and return the generated results as a stream.
     ///
@@ -178,92 +154,7 @@ impl<'q> RawSql<'q> {
 
 }
 
-    /// Execute the SQL string and return the generated results as a stream.
-    ///
-    /// For each query in the stream, any generated rows are returned first,
-    /// then the `QueryResult` with the number of rows affected.
-    #[inline]
-    pub fn fetch_many<'e, E>(
-        self,
-        executor: E,
-    ) -> BoxStream<
-        'e,
-        Result<
-            Either<<E::Database as Database>::QueryResult, <E::Database as Database>::Row>,
-            Error,
-        >,
-    >
-    where
-        'q: 'e,
-        E: Executor<'e>,
-    { unreachable!() 
 
-}
 
-    /// Execute the SQL string and return all the resulting rows collected into a [`Vec`].
-    ///
-    /// ### Note: beware result set size.
-    /// This will attempt to collect the full result set of the query into memory.
-    ///
-    /// To avoid exhausting available memory, ensure the result set has a known upper bound,
-    /// e.g. using `LIMIT`.
-    #[inline]
-    pub async fn fetch_all<'e, E>(
-        self,
-        executor: E,
-    ) -> crate::Result<Vec<<E::Database as Database>::Row>>
-    where
-        'q: 'e,
-        E: Executor<'e>,
-    { unreachable!() 
 
-}
-
-    /// Execute the SQL string, returning the first row or [`Error::RowNotFound`] otherwise.
-    ///
-    /// ### Note: for best performance, ensure the query returns at most one row.
-    /// Depending on the driver implementation, if your query can return more than one row,
-    /// it may lead to wasted CPU time and bandwidth on the database server.
-    ///
-    /// Even when the driver implementation takes this into account, ensuring the query returns
-    /// at most one row can result in a more optimal query plan.
-    ///
-    /// If your query has a `WHERE` clause filtering a unique column by a single value, you're good.
-    ///
-    /// Otherwise, you might want to add `LIMIT 1` to your query.
-    #[inline]
-    pub async fn fetch_one<'e, E>(
-        self,
-        executor: E,
-    ) -> crate::Result<<E::Database as Database>::Row>
-    where
-        'q: 'e,
-        E: Executor<'e>,
-    { unreachable!() 
-
-}
-
-    /// Execute the SQL string, returning the first row or [`None`] otherwise.
-    ///
-    /// ### Note: for best performance, ensure the query returns at most one row.
-    /// Depending on the driver implementation, if your query can return more than one row,
-    /// it may lead to wasted CPU time and bandwidth on the database server.
-    ///
-    /// Even when the driver implementation takes this into account, ensuring the query returns
-    /// at most one row can result in a more optimal query plan.
-    ///
-    /// If your query has a `WHERE` clause filtering a unique column by a single value, you're good.
-    ///
-    /// Otherwise, you might want to add `LIMIT 1` to your query.
-    #[inline]
-    pub async fn fetch_optional<'e, E>(
-        self,
-        executor: E,
-    ) -> crate::Result<<E::Database as Database>::Row>
-    where
-        'q: 'e,
-        E: Executor<'e>,
-    { unreachable!() 
-
-}
 }

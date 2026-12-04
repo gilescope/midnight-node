@@ -188,15 +188,7 @@ impl Footprint {
 		Self { count: items as u64, size: len as u64 }
 	}
 
-	/// Construct a footprint with one item, and size equal to the encoded size of `e`.
-	pub fn from_encodable(e: impl Encode) -> Self { unreachable!() 
 
-}
-
-	/// Construct a footprint with one item, and size equal to the max encoded length of `E`.
-	pub fn from_mel<E: MaxEncodedLen>() -> Self { unreachable!() 
-
-}
 }
 
 /// A storage price that increases linearly with the number of elements and their size.

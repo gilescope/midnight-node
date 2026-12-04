@@ -80,10 +80,6 @@ impl<T, P> Punctuated<T, P> {
         self.iter().next()
     }
 
-    /// Mutably borrows the first element in this sequence.
-    pub fn first_mut(&mut self) -> Option<&mut T> { unreachable!() 
-
-}
 
     /// Borrows the last element in this sequence.
     pub fn last(&self) -> Option<&T> {
@@ -214,17 +210,6 @@ impl<T, P> Punctuated<T, P> {
         }
     }
 
-    /// Removes the trailing punctuation from this punctuated sequence, or
-    /// `None` if there isn't any.
-    pub fn pop_punct(&mut self) -> Option<P> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Determines whether this punctuated sequence ends with a trailing
     /// punctuation.
@@ -1027,14 +1012,6 @@ impl<T, P> Pair<T, P> {
 
 }
 
-    /// Produces this punctuated pair as a tuple of syntax tree node and
-    /// optional following punctuation.
-    pub fn into_tuple(self) -> (T, Option<P>) { unreachable!() 
-
-
-
-
-}
 }
 
 #[cfg(feature = "clone-impls")]

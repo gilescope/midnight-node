@@ -28,19 +28,7 @@ pub struct HttpsConnector<T> {
 }
 
 impl<T> HttpsConnector<T> {
-    /// Creates a [`crate::HttpsConnectorBuilder`] to configure a `HttpsConnector`.
-    ///
-    /// This is the same as [`crate::HttpsConnectorBuilder::new()`].
-    pub fn builder() -> builder::ConnectorBuilder<builder::WantsTlsConfig> { unreachable!() 
 
-}
-
-    /// Force the use of HTTPS when connecting.
-    ///
-    /// If a URL is not `https` when connecting, an error is returned.
-    pub fn enforce_https(&mut self) { unreachable!() 
-
-}
 }
 
 impl<T> Service<Uri> for HttpsConnector<T>

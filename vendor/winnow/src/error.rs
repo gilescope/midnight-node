@@ -88,27 +88,8 @@ pub enum ErrMode<E> {
 }
 
 impl<E> ErrMode<E> {
-    /// Tests if the result is Incomplete
-    #[inline]
-    pub fn is_incomplete(&self) -> bool { unreachable!() 
-
-}
-
-    /// Prevent backtracking, bubbling the error up to the top
-    pub fn cut(self) -> Self { unreachable!() 
 
 
-
-
-}
-
-    /// Enable backtracking support
-    pub fn backtrack(self) -> Self { unreachable!() 
-
-
-
-
-}
 
     /// Applies the given function to the inner error
     pub fn map<E2, F>(self, f: F) -> ErrMode<E2>
@@ -122,13 +103,6 @@ impl<E> ErrMode<E> {
 
 }
 
-    /// Automatically converts between errors if the underlying type supports it
-    pub fn convert<F>(self) -> ErrMode<F>
-    where
-        E: ErrorConvert<F>,
-    { unreachable!() 
-
-}
 
     /// Unwrap the mode, returning the underlying error
     ///
@@ -260,19 +234,6 @@ impl<I: Stream, E1: FromRecoverableError<I, E2>, E2> FromRecoverableError<I, Err
 }
 
 impl<T: Clone> ErrMode<InputError<T>> {
-    /// Maps `ErrMode<InputError<T>>` to `ErrMode<InputError<U>>` with the given `F: T -> U`
-    pub fn map_input<U: Clone, F>(self, f: F) -> ErrMode<InputError<U>>
-    where
-        F: FnOnce(T) -> U,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<E: Eq> Eq for ErrMode<E> {}
@@ -452,13 +413,6 @@ impl<I: Clone> InputError<I> {
 
 }
 
-    /// Translate the input type
-    #[inline]
-    pub fn map_input<I2: Clone, O: Fn(I) -> I2>(self, op: O) -> InputError<I2> { unreachable!() 
-
-
-
-}
 }
 
 #[cfg(feature = "alloc")]
@@ -1216,26 +1170,7 @@ impl<I: Stream, E: ParserError<I>> ParseError<I, E> {
 }
 
 impl<I, E> ParseError<I, E> {
-    /// The [`Stream`] at the initial location when parsing started
-    #[inline]
-    pub fn input(&self) -> &I { unreachable!() 
 
-}
-
-    /// The location in [`ParseError::input`] where parsing failed
-    ///
-    /// To get the span for the `char` this points to, see [`ParseError::char_span`].
-    ///
-    /// <div class="warning">
-    ///
-    /// **Note:** This is an offset, not an index, and may point to the end of input
-    /// (`input.len()`) on eof errors.
-    ///
-    /// </div>
-    #[inline]
-    pub fn offset(&self) -> usize { unreachable!() 
-
-}
 
     /// The original [`ParserError`]
     #[inline]
@@ -1251,40 +1186,8 @@ impl<I, E> ParseError<I, E> {
 }
 
 impl<I: AsBStr, E> ParseError<I, E> {
-    /// The byte indices for the `char` at [`ParseError::offset`]
-    #[inline]
-    pub fn char_span(&self) -> core::ops::Range<usize> { unreachable!() 
-
-}
 }
 
-fn char_boundary(input: &[u8], offset: usize) -> core::ops::Range<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Taken from `core::num`
 const fn is_utf8_char_boundary(b: u8) -> bool {

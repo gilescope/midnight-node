@@ -205,7 +205,6 @@ impl PgCube {
     }
 }
 
-fn read_vec(bytes: &mut &[u8]) -> Result<Vec<f64>, String> { unreachable!() 
 
 
 
@@ -213,111 +212,11 @@ fn read_vec(bytes: &mut &[u8]) -> Result<Vec<f64>, String> { unreachable!()
 
 
 
-
-
-
-
-
-
-
-}
-
-fn read_cube(header: &Header, mut bytes: &[u8]) -> Result<Vec<Vec<f64>>, String> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn parse_float_from_str(s: &str, error_msg: &str) -> Result<f64, Error> { unreachable!() 
-
-}
-
-fn parse_point(str: &str) -> Result<PgCube, Error> { unreachable!() 
-
-
-
-
-}
-
-fn parse_zero_volume(content: &str) -> Result<PgCube, Error> { unreachable!() 
-
-
-
-
-
-}
-
-fn parse_one_dimensional_interval(point_vecs: Vec<&str>) -> Result<PgCube, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn parse_multidimensional_interval(point_vecs: Vec<&str>) -> Result<PgCube, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn remove_parentheses(s: &str) -> String { unreachable!() 
-
-}
 
 impl Header {
     const PACKED_WIDTH: usize = mem::size_of::<u32>();
 
-    fn encoded_size(&self) -> usize { unreachable!() 
 
-}
-
-    fn data_size(&self) -> usize { unreachable!() 
-
-
-
-
-
-}
 
     fn try_write(&self, buff: &mut PgArgumentBuffer) -> Result<(), String> { unreachable!() 
 
@@ -341,31 +240,6 @@ impl Header {
 
 }
 
-    fn try_read(buf: &mut &[u8]) -> Result<Self, String> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl DecodeError {

@@ -165,19 +165,7 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         out
     }
 
-    /// Computes self / rhs, returns the quotient, remainder.
-    pub fn div_rem(&self, rhs: &NonZero<Self>) -> (Self, Self) { unreachable!() 
 
-
-
-}
-
-    /// Computes self % rhs, returns the remainder.
-    pub fn rem(&self, rhs: &NonZero<Self>) -> Self { unreachable!() 
-
-
-
-}
 
     /// Wrapped division is just normal division i.e. `self` / `rhs`
     /// There’s no way wrapping could ever happen.
@@ -190,14 +178,6 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         q
     }
 
-    /// Perform checked division, returning a [`CtOption`] which `is_some`
-    /// only if the rhs != 0
-    pub fn checked_div(&self, rhs: &Self) -> CtOption<Self> { unreachable!() 
-
-
-
-
-}
 
     /// Wrapped (modular) remainder calculation is just `self` % `rhs`.
     /// There’s no way wrapping could ever happen.
@@ -210,11 +190,6 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         r
     }
 
-    /// Perform checked reduction, returning a [`CtOption`] which `is_some`
-    /// only if the rhs != 0
-    pub fn checked_rem(&self, rhs: &Self) -> CtOption<Self> { unreachable!() 
-
-}
 }
 
 //

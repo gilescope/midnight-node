@@ -45,16 +45,6 @@ impl<S: Socket> BufferedSocket<S> {
         }
     }
 
-    pub async fn read_buffered(&mut self, len: usize) -> Result<BytesMut, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Retryable read operation.
     ///
@@ -80,9 +70,6 @@ impl<S: Socket> BufferedSocket<S> {
         }
     }
 
-    pub fn write_buffer(&self) -> &WriteBuffer { unreachable!() 
-
-}
 
     pub fn write_buffer_mut(&mut self) -> &mut WriteBuffer {
         &mut self.write_buf
@@ -95,12 +82,6 @@ impl<S: Socket> BufferedSocket<S> {
 
 }
 
-    pub async fn read_with<'de, T, C>(&mut self, byte_len: usize, context: C) -> Result<T, Error>
-    where
-        T: ProtocolDecode<'de, C>,
-    { unreachable!() 
-
-}
 
     #[inline(always)]
     pub fn write<'en, T>(&mut self, value: T) -> Result<(), Error>
@@ -139,11 +120,6 @@ impl<S: Socket> BufferedSocket<S> {
         self.socket.shutdown().await
     }
 
-    pub fn shrink_buffers(&mut self) { unreachable!() 
-
-
-
-}
 
     pub fn into_inner(self) -> S { unreachable!() 
 
@@ -171,56 +147,9 @@ impl WriteBuffer {
         &mut self.buf
     }
 
-    pub fn init_remaining_mut(&mut self) -> &mut [u8] { unreachable!() 
 
 
 
-}
-
-    pub fn put_slice(&mut self, slice: &[u8]) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub fn advance(&mut self, amt: usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Read into the buffer from `source`, returning the number of bytes read.
-    ///
-    /// The buffer is automatically advanced by the number of bytes read.
-    pub async fn read_from(&mut self, mut source: impl AsyncRead + Unpin) -> io::Result<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub fn is_empty(&self) -> bool {
         self.bytes_flushed >= self.bytes_written
@@ -238,21 +167,6 @@ impl WriteBuffer {
 
 }
 
-    pub fn shrink(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     fn consume(&mut self, amt: usize) {
         let new_bytes_flushed = self

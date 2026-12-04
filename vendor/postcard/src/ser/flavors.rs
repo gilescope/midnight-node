@@ -524,15 +524,6 @@ impl<B> Cobs<B>
 where
     B: Flavor + IndexMut<usize, Output = u8>,
 {
-    /// Create a new Cobs modifier Flavor. If there is insufficient space
-    /// to push the leading header byte, the method will return an Error
-    pub fn try_new(mut bee: B) -> Result<Self> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<B> Flavor for Cobs<B>

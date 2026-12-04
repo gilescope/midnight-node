@@ -28,44 +28,8 @@ impl AllowMethods {
         Self(AllowMethodsInner::Const(Some(WILDCARD)))
     }
 
-    /// Set a single allowed method
-    ///
-    /// See [`CorsLayer::allow_methods`] for more details.
-    ///
-    /// [`CorsLayer::allow_methods`]: super::CorsLayer::allow_methods
-    pub fn exact(method: Method) -> Self { unreachable!() 
 
 
-
-}
-
-    /// Set multiple allowed methods
-    ///
-    /// See [`CorsLayer::allow_methods`] for more details.
-    ///
-    /// [`CorsLayer::allow_methods`]: super::CorsLayer::allow_methods
-    pub fn list<I>(methods: I) -> Self
-    where
-        I: IntoIterator<Item = Method>,
-    { unreachable!() 
-
-
-
-
-
-}
-
-    /// Allow any method, by mirroring the preflight [`Access-Control-Request-Method`][mdn]
-    /// header.
-    ///
-    /// See [`CorsLayer::allow_methods`] for more details.
-    ///
-    /// [`CorsLayer::allow_methods`]: super::CorsLayer::allow_methods
-    ///
-    /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Request-Method
-    pub fn mirror_request() -> Self { unreachable!() 
-
-}
 
     #[allow(clippy::borrow_interior_mutable_const)]
     pub(super) fn is_wildcard(&self) -> bool {

@@ -141,29 +141,7 @@ impl Default for Pretty {
 }
 
 impl Pretty {
-    fn style_for(level: &Level) -> Style { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    /// Sets whether the event's source code location is displayed.
-    ///
-    /// This defaults to `true`.
-    #[deprecated(
-        since = "0.3.6",
-        note = "all formatters now support configurable source locations. Use `Format::with_source_location` instead."
-    )]
-    pub fn with_source_location(self, display_location: bool) -> Self { unreachable!() 
-
-
-
-
-}
 }
 
 impl<C, N, T> FormatEvent<C, N> for Format<Pretty, T>
@@ -371,17 +349,6 @@ impl PrettyFields {
 
 }
 
-    /// Enable ANSI encoding for formatted fields.
-    #[deprecated(
-        since = "0.3.3",
-        note = "Use `fmt::Subscriber::with_ansi` or `fmt::Layer::with_ansi` instead."
-    )]
-    pub fn with_ansi(self, ansi: bool) -> Self { unreachable!() 
-
-
-
-
-}
 }
 
 impl<'a> MakeVisitor<Writer<'a>> for PrettyFields {
@@ -414,27 +381,8 @@ impl<'a> PrettyVisitor<'a> {
 
 }
 
-    pub(crate) fn with_style(self, style: Style) -> Self { unreachable!() 
-
-}
-
-    fn write_padded(&mut self, value: &impl fmt::Debug) { unreachable!() 
 
 
-
-
-
-
-
-}
-
-    fn bold(&self) -> Style { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl field::Visit for PrettyVisitor<'_> {

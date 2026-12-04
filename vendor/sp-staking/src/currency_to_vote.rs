@@ -63,9 +63,6 @@ pub trait CurrencyToVote<B> {
 pub struct U128CurrencyToVote;
 
 impl U128CurrencyToVote {
-	fn factor(issuance: u128) -> u128 { unreachable!() 
-
-}
 }
 
 impl CurrencyToVote<u128> for U128CurrencyToVote {

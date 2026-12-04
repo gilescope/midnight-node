@@ -77,15 +77,6 @@ impl Diagnostic {
         }
     }
 
-    /// Immediately trigger a panic from this `Diagnostic`
-    #[allow(unconditional_recursion)]
-    pub fn panic(&self) -> ! { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl From<Error> for Diagnostic {

@@ -57,23 +57,7 @@ impl<InnerTrans> TransportTimeout<InnerTrans> {
         }
     }
 
-    /// Wraps around a `Transport` to add timeouts to the outgoing connections.
-    pub fn with_outgoing_timeout(trans: InnerTrans, timeout: Duration) -> Self { unreachable!() 
 
-
-
-
-
-}
-
-    /// Wraps around a `Transport` to add timeouts to the ingoing connections.
-    pub fn with_ingoing_timeout(trans: InnerTrans, timeout: Duration) -> Self { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<InnerTrans> Transport for TransportTimeout<InnerTrans>

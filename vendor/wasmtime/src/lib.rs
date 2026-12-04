@@ -423,10 +423,6 @@ pub use wasmparser;
 
 fn _assert_send_and_sync<T: Send + Sync>() {}
 
-fn _assertions_lib() { unreachable!() 
-
-
-}
 
 #[cfg(feature = "runtime")]
 #[doc(hidden)]

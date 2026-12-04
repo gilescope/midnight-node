@@ -189,49 +189,8 @@ pub mod event {
         (event.events as libc::c_int & libc::EPOLLPRI) != 0
     }
 
-    pub fn is_aio(_: &Event) -> bool { unreachable!() 
 
 
-}
-
-    pub fn is_lio(_: &Event) -> bool { unreachable!() 
-
-
-}
-
-    pub fn debug_details(f: &mut fmt::Formatter<'_>, event: &Event) -> fmt::Result { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 // No special requirement from the implementation around waking.

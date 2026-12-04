@@ -130,50 +130,7 @@ impl ProjectivePoint {
         self.z = ((yz_pairs * &yy_p_bzz3) + &(xx3 * &xy_pairs)).normalize_weak();
     }
 
-    /// Returns `self + other`.
-    #[inline]
-    fn add_mixed(&self, other: &AffinePoint) -> ProjectivePoint { unreachable!() 
 
-
-
-}
-
-    /// Assign `self + other` to `self`.
-    fn add_assign_mixed(&mut self, other: &AffinePoint) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Doubles this point.
     #[inline]
@@ -216,25 +173,13 @@ impl ProjectivePoint {
         self.y = ((yy_m_bzz9 * &yy_p_bzz3) + &t).normalize_weak();
     }
 
-    /// Returns `self - other`.
-    fn sub(&self, other: &ProjectivePoint) -> ProjectivePoint { unreachable!() 
-
-}
 
     /// Assign `self - other` to `self`.
     fn sub_assign(&mut self, other: &ProjectivePoint) {
         self.add_assign(&other.neg());
     }
 
-    /// Returns `self - other`.
-    fn sub_mixed(&self, other: &AffinePoint) -> ProjectivePoint { unreachable!() 
 
-}
-
-    /// Assign `self - other` to `self`.
-    fn sub_assign_mixed(&mut self, other: &AffinePoint) { unreachable!() 
-
-}
 
     /// Calculates SECP256k1 endomorphism: `self * lambda`.
     #[must_use]
@@ -246,24 +191,6 @@ impl ProjectivePoint {
         }
     }
 
-    /// Check whether `self` is equal to an affine point.
-    ///
-    /// This is a lot faster than first converting `self` to an `AffinePoint` and then doing the
-    /// comparison. It is a little bit faster than converting `other` to a `ProjectivePoint` first.
-    #[must_use]
-    pub fn eq_affine(&self, other: &AffinePoint) -> Choice { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl Double for ProjectivePoint {
@@ -364,57 +291,7 @@ impl BatchNormalize<[ProjectivePoint]> for ProjectivePoint {
 }
 }
 
-fn batch_normalize(
-    points: &[ProjectivePoint],
-    zs: &mut [FieldElement],
-    scratch: &mut [FieldElement],
-    out: &mut [AffinePoint],
-) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn batch_normalize_vartime(
-    points: &[ProjectivePoint],
-    zs: &mut [FieldElement],
-    scratch: &mut [FieldElement],
-    out: &mut [AffinePoint],
-) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl From<&AffinePoint> for ProjectivePoint {
     fn from(p: &AffinePoint) -> Self { unreachable!() 

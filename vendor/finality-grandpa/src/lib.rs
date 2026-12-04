@@ -397,26 +397,9 @@ impl CommitValidationResult {
 		self.valid
 	}
 
-	/// Returns the number of precommits in the commit.
-	pub fn num_precommits(&self) -> usize { unreachable!() 
 
-}
 
-	/// Returns the number of duplicate precommits in the commit.
-	pub fn num_duplicated_precommits(&self) -> usize { unreachable!() 
 
-}
-
-	/// Returns the number of equivocated precommits in the commit.
-	pub fn num_equivocations(&self) -> usize { unreachable!() 
-
-}
-
-	/// Returns the number of invalid voters in the commit, i.e. votes from
-	/// identities that are not part of the voter set.
-	pub fn num_invalid_voters(&self) -> usize { unreachable!() 
-
-}
 }
 
 /// Validates a GRANDPA commit message.
@@ -553,14 +536,6 @@ impl<H, N, S, Id> HistoricalVotes<H, N, S, Id> {
 		HistoricalVotes { seen: Vec::new(), prevote_idx: None, precommit_idx: None }
 	}
 
-	/// Create a new HistoricalVotes initialized from the parameters.
-	pub fn new_with(
-		seen: Vec<SignedMessage<H, N, S, Id>>,
-		prevote_idx: Option<u64>,
-		precommit_idx: Option<u64>,
-	) -> Self { unreachable!() 
-
-}
 
 	/// Push a vote into the list. The value of `self` before this call
 	/// is considered to be a prefix of the value post-call.
@@ -573,17 +548,7 @@ impl<H, N, S, Id> HistoricalVotes<H, N, S, Id> {
 		&self.seen
 	}
 
-	/// Return the number of messages seen before prevoting.
-	/// None in case we didn't prevote yet.
-	pub fn prevote_idx(&self) -> Option<u64> { unreachable!() 
 
-}
-
-	/// Return the number of messages seen before precommiting.
-	/// None in case we didn't precommit yet.
-	pub fn precommit_idx(&self) -> Option<u64> { unreachable!() 
-
-}
 
 	/// Set the number of messages seen before prevoting.
 	pub fn set_prevoted_idx(&mut self) {

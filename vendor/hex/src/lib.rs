@@ -338,49 +338,7 @@ fn generate_iter(len: usize) -> impl Iterator<Item = (usize, usize)> {
 }
 
 // the inverse of `val`.
-#[inline]
-#[must_use]
-fn byte2hex(byte: u8, table: &[u8; 16]) -> (u8, u8) { unreachable!() 
 
-
-
-
-}
-
-/// Encodes some bytes into a mutable slice of bytes.
-///
-/// The output buffer, has to be able to hold at least `input.len() * 2` bytes,
-/// otherwise this function will return an error.
-///
-/// # Example
-///
-/// ```
-/// # use hex::FromHexError;
-/// # fn main() -> Result<(), FromHexError> {
-/// let mut bytes = [0u8; 4 * 2];
-///
-/// hex::encode_to_slice(b"kiwi", &mut bytes)?;
-/// assert_eq!(&bytes, b"6b697769");
-/// # Ok(())
-/// # }
-/// ```
-pub fn encode_to_slice<T: AsRef<[u8]>>(input: T, output: &mut [u8]) -> Result<(), FromHexError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod test {

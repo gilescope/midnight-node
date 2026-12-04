@@ -35,9 +35,6 @@ pub struct TrieStream {
 
 impl TrieStream {
 	// useful for debugging but not used otherwise
-	pub fn as_raw(&self) -> &[u8] { unreachable!() 
-
-}
 }
 
 fn branch_node_bit_mask(has_children: impl Iterator<Item = bool>) -> (u8, u8) {

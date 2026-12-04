@@ -67,20 +67,8 @@ where
 }
 
 impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> XcoffSection<'data, 'file, Xcoff, R> {
-    /// Get the XCOFF file containing this section.
-    pub fn xcoff_file(&self) -> &'file XcoffFile<'data, Xcoff, R> { unreachable!() 
 
-}
 
-    /// Get the raw XCOFF section header.
-    pub fn xcoff_section(&self) -> &'data Xcoff::SectionHeader { unreachable!() 
-
-}
-
-    /// Get the raw XCOFF relocation entries for this section.
-    pub fn xcoff_relocations(&self) -> Result<&'data [Xcoff::Rel]> { unreachable!() 
-
-}
 
     fn bytes(&self) -> Result<&'data [u8]> {
         self.section
@@ -275,14 +263,6 @@ where
 
 }
 
-    /// Return the section header at the given index.
-    ///
-    /// The index is 1-based.
-    pub fn section(&self, index: SectionIndex) -> read::Result<&'data Xcoff::SectionHeader> { unreachable!() 
-
-
-
-}
 }
 
 /// A trait for generic access to [`xcoff::SectionHeader32`] and [`xcoff::SectionHeader64`].

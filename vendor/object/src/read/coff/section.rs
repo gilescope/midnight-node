@@ -64,52 +64,8 @@ impl<'data> SectionTable<'data> {
 
 }
 
-    /// Return the section header at the given index.
-    ///
-    /// The index is 1-based.
-    pub fn section(&self, index: SectionIndex) -> read::Result<&'data pe::ImageSectionHeader> { unreachable!() 
 
 
-
-}
-
-    /// Return the section header with the given name.
-    ///
-    /// The returned index is 1-based.
-    ///
-    /// Ignores sections with invalid names.
-    pub fn section_by_name<R: ReadRef<'data>>(
-        &self,
-        strings: StringTable<'data, R>,
-        name: &[u8],
-    ) -> Option<(SectionIndex, &'data pe::ImageSectionHeader)> { unreachable!() 
-
-
-}
-
-    /// Compute the maximum file offset used by sections.
-    ///
-    /// This will usually match the end of file, unless the PE file has a
-    /// [data overlay](https://security.stackexchange.com/questions/77336/how-is-the-file-overlay-read-by-an-exe-virus)
-    pub fn max_section_file_offset(&self) -> u64 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// An iterator for the loadable sections in a [`CoffBigFile`](super::CoffBigFile).
@@ -162,21 +118,8 @@ pub struct CoffSegment<
 }
 
 impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> CoffSegment<'data, 'file, R, Coff> {
-    /// Get the COFF file containing this segment.
-    pub fn coff_file(&self) -> &'file CoffFile<'data, R, Coff> { unreachable!() 
-
-}
-
-    /// Get the raw COFF section header.
-    pub fn coff_section(&self) -> &'data pe::ImageSectionHeader { unreachable!() 
-
-}
-
-    fn bytes(&self) -> Result<&'data [u8]> { unreachable!() 
 
 
-
-}
 }
 
 impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> read::private::Sealed
@@ -296,20 +239,8 @@ pub struct CoffSection<
 }
 
 impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> CoffSection<'data, 'file, R, Coff> {
-    /// Get the COFF file containing this section.
-    pub fn coff_file(&self) -> &'file CoffFile<'data, R, Coff> { unreachable!() 
 
-}
 
-    /// Get the raw COFF section header.
-    pub fn coff_section(&self) -> &'data pe::ImageSectionHeader { unreachable!() 
-
-}
-
-    /// Get the raw COFF relocations for this section.
-    pub fn coff_relocations(&self) -> Result<&'data [pe::ImageRelocation]> { unreachable!() 
-
-}
 
     fn bytes(&self) -> Result<&'data [u8]> {
         self.section
@@ -529,69 +460,8 @@ impl pe::ImageSectionHeader {
         }
     }
 
-    /// Return the section data in a COFF file.
-    ///
-    /// Returns `Ok(&[])` if the section has no data.
-    /// Returns `Err` for invalid values.
-    pub fn coff_data<'data, R: ReadRef<'data>>(&self, data: R) -> result::Result<&'data [u8], ()> { unreachable!() 
 
 
-
-
-
-}
-
-    /// Return the section alignment in bytes.
-    ///
-    /// This is only valid for sections in a COFF file.
-    pub fn coff_alignment(&self) -> u64 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Read the relocations in a COFF file.
-    ///
-    /// `data` must be the entire file data.
-    pub fn coff_relocations<'data, R: ReadRef<'data>>(
-        &self,
-        data: R,
-    ) -> read::Result<&'data [pe::ImageRelocation]> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

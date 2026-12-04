@@ -90,57 +90,6 @@ where
         Self(T::from(0))
     }
 
-    /// Construct a bitset with the half-open range `[lo, hi)` inserted.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use cranelift_bitset::ScalarBitSet;
-    ///
-    /// let bitset = ScalarBitSet::<u64>::from_range(3, 6);
-    ///
-    /// assert_eq!(bitset.len(), 3);
-    ///
-    /// assert!(bitset.contains(3));
-    /// assert!(bitset.contains(4));
-    /// assert!(bitset.contains(5));
-    /// ```
-    ///
-    /// # Panics
-    ///
-    /// Panics if `lo > hi` or if `hi > Self::capacity()`.
-    ///
-    /// ```should_panic
-    /// use cranelift_bitset::ScalarBitSet;
-    ///
-    /// // The lower bound may not be larger than the upper bound.
-    /// let bitset = ScalarBitSet::<u64>::from_range(6, 3);
-    /// ```
-    ///
-    /// ```should_panic
-    /// use cranelift_bitset::ScalarBitSet;
-    ///
-    /// // The bounds must fit within the backing scalar type.
-    /// let bitset = ScalarBitSet::<u64>::from_range(3, 69);
-    /// ```
-    #[inline]
-    pub fn from_range(lo: u8, hi: u8) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// The maximum number of bits that can be stored in this bitset.
     ///
@@ -376,32 +325,6 @@ where
         Some(min)
     }
 
-    /// Remove and return the largest value in the bitset.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use cranelift_bitset::ScalarBitSet;
-    ///
-    /// let mut bitset = ScalarBitSet::<u64>::new();
-    ///
-    /// bitset.insert(0);
-    /// bitset.insert(24);
-    /// bitset.insert(13);
-    /// bitset.insert(36);
-    ///
-    /// assert_eq!(bitset.pop_max(), Some(36));
-    /// assert_eq!(bitset.pop_max(), Some(24));
-    /// assert_eq!(bitset.pop_max(), Some(13));
-    /// assert_eq!(bitset.pop_max(), Some(0));
-    /// assert_eq!(bitset.pop_max(), None);
-    /// ```
-    #[inline]
-    pub fn pop_max(&mut self) -> Option<u8> { unreachable!() 
-
-
-
-}
 
     /// Return the smallest number contained in this bitset or `None` if this
     /// bitset is empty.
@@ -432,35 +355,6 @@ where
         }
     }
 
-    /// Return the largest number contained in the bitset or None if this bitset
-    /// is empty
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use cranelift_bitset::ScalarBitSet;
-    ///
-    /// let mut bitset = ScalarBitSet::<u64>::new();
-    ///
-    /// // When the bitset is empty, `max` returns `None`.
-    /// assert_eq!(bitset.max(), None);
-    ///
-    /// bitset.insert(0);
-    /// bitset.insert(36);
-    /// bitset.insert(49);
-    ///
-    /// // When the bitset is not empty, it returns the smallest element.
-    /// assert_eq!(bitset.max(), Some(49));
-    /// ```
-    #[inline]
-    pub fn max(&self) -> Option<u8> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Iterate over the items in this set.
     ///

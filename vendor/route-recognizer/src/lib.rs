@@ -194,20 +194,12 @@ impl<T> Match<T> {
         &self.handler
     }
 
-    /// Get a mutable handle to the handler.
-    pub fn handler_mut(&mut self) -> &mut T { unreachable!() 
-
-}
 
     /// Get a handle to the params.
     pub fn params(&self) -> &Params { unreachable!() 
 
 }
 
-    /// Get a mutable handle to the params.
-    pub fn params_mut(&mut self) -> &mut Params { unreachable!() 
-
-}
 }
 
 /// Recognizes URL patterns with support for dynamic and wildcard segments.

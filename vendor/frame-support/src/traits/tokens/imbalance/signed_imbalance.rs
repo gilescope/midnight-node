@@ -42,13 +42,6 @@ impl<
 
 }
 
-	/// Drop `Self` if and only if it is equal to zero. Return `Err` with `Self` if not.
-	pub fn drop_zero(self) -> Result<(), Self> { unreachable!() 
-
-
-
-
-}
 
 	/// Consume `self` and an `other` to return a new instance that combines
 	/// both.

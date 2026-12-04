@@ -194,14 +194,6 @@ impl ProcMacroType {
         }
     }
 
-    /// Gets the [`Attribute`] representation of this proc macro type
-    pub fn to_attr(&self) -> Attribute { unreachable!() 
-
-
-
-
-
-}
 }
 
 /// Should be implemented by structs that will be passed to `#[with_custom_parsing(..)]`. Such

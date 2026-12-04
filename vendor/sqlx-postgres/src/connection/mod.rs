@@ -76,10 +76,6 @@ pub struct PgConnectionInner {
 }
 
 impl PgConnection {
-    /// the version number of the server in `libpq` format
-    pub fn server_version_num(&self) -> Option<u32> { unreachable!() 
-
-}
 
     // will return when the connection is ready for another query
     pub(crate) async fn wait_until_ready(&mut self) -> Result<(), Error> {
@@ -131,12 +127,6 @@ impl PgConnection {
         Ok(())
     }
 
-    pub(crate) fn in_transaction(&self) -> bool { unreachable!() 
-
-
-
-
-}
 }
 
 impl Debug for PgConnection {

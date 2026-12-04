@@ -98,10 +98,6 @@ where
 pub type StackSync<T> = Stack<T, ArcTK>;
 
 impl<T> StackSync<T> {
-    #[must_use]
-    pub fn new_sync() -> StackSync<T> { unreachable!() 
-
-}
 }
 
 impl<T> Stack<T> {
@@ -115,10 +111,6 @@ impl<T, P> Stack<T, P>
 where
     P: SharedPointerKind,
 {
-    #[must_use]
-    pub fn new_with_ptr_kind() -> Stack<T, P> { unreachable!() 
-
-}
 
     #[must_use]
     pub fn peek(&self) -> Option<&T> { unreachable!() 
@@ -132,9 +124,6 @@ where
 
 }
 
-    pub fn pop_mut(&mut self) -> bool { unreachable!() 
-
-}
 
     #[must_use]
     pub fn push(&self, v: T) -> Stack<T, P> { unreachable!() 
@@ -145,15 +134,7 @@ where
 
 }
 
-    pub fn push_mut(&mut self, v: T) { unreachable!() 
 
-}
-
-    #[must_use]
-    #[inline]
-    pub fn size(&self) -> usize { unreachable!() 
-
-}
 
     #[must_use]
     #[inline]

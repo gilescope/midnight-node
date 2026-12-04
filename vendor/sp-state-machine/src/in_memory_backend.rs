@@ -80,12 +80,6 @@ where
 		self.apply_transaction(root, transaction);
 	}
 
-	/// Merge trie nodes into this backend.
-	pub fn update_backend(&self, root: H::Out, changes: PrefixedMemoryDB<H>) -> Self { unreachable!() 
-
-
-
-}
 
 	/// Apply the given transaction to this backend and set the root to the given value.
 	pub fn apply_transaction(&mut self, root: H::Out, transaction: PrefixedMemoryDB<H>) {

@@ -227,42 +227,8 @@ impl<'a, W: Write> Encoder<'a, W> {
         Self::with_writer(writer)
     }
 
-    /// Creates an encoder that uses the provided context to compress a stream.
-    pub fn with_context(
-        writer: W,
-        context: &'a mut zstd_safe::CCtx<'static>,
-    ) -> Self { unreachable!() 
 
 
-}
-
-    /// Creates a new encoder, using an existing prepared `EncoderDictionary`.
-    ///
-    /// (Provides better compression ratio for small files,
-    /// but requires the dictionary to be present during decompression.)
-    pub fn with_prepared_dictionary<'b>(
-        writer: W,
-        dictionary: &'a EncoderDictionary<'b>,
-    ) -> io::Result<Self>
-    where
-        'b: 'a,
-    { unreachable!() 
-
-
-}
-
-    /// Creates a new encoder, using a ref prefix
-    pub fn with_ref_prefix<'b>(
-        writer: W,
-        level: i32,
-        ref_prefix: &'b [u8],
-    ) -> io::Result<Self>
-    where
-        'b: 'a,
-    { unreachable!() 
-
-
-}
 
     /// Returns a wrapper around `self` that will finish the stream on drop.
     pub fn auto_finish(self) -> AutoFinishEncoder<'a, W> {
@@ -272,17 +238,6 @@ impl<'a, W: Write> Encoder<'a, W> {
         }
     }
 
-    /// Returns an encoder that will finish the stream on drop.
-    ///
-    /// Calls the given callback with the result from `finish()`. This runs during drop so it's
-    /// important that the provided callback doesn't panic. It is not called if the wrapped
-    /// writer panicked.
-    pub fn on_finish<F: FnMut(io::Result<W>)>(
-        self,
-        f: F,
-    ) -> AutoFinishEncoder<'a, W, F> { unreachable!() 
-
-}
 
     /// Acquires a reference to the underlying writer.
     pub fn get_ref(&self) -> &W { unreachable!() 
@@ -331,18 +286,7 @@ impl<'a, W: Write> Encoder<'a, W> {
         }
     }
 
-    /// Attempts to finish the stream.
-    ///
-    /// You *need* to finish the stream when you're done writing, either with
-    /// this method or with [`finish(self)`](#method.finish).
-    pub fn do_finish(&mut self) -> io::Result<()> { unreachable!() 
 
-}
-
-    /// Return a recommendation for the size of data to write at once.
-    pub fn recommended_input_size() -> usize { unreachable!() 
-
-}
 
     crate::encoder_common!(writer);
 }
@@ -363,61 +307,12 @@ impl<W: Write> Decoder<'static, W> {
 
 }
 
-    /// Creates a new decoder, using an existing dictionary.
-    ///
-    /// (Provides better compression ratio for small files,
-    /// but requires the dictionary to be present during decompression.)
-    pub fn with_dictionary(writer: W, dictionary: &[u8]) -> io::Result<Self> { unreachable!() 
-
-
-}
 }
 
 impl<'a, W: Write> Decoder<'a, W> {
-    /// Creates a new decoder around the given prepared zio writer.
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// fn wrap<W: std::io::Write>(writer: W) -> zstd::stream::write::Decoder<'static, W> {
-    ///   let decoder = zstd::stream::raw::Decoder::new().unwrap();
-    ///   let writer = zstd::stream::zio::Writer::new(writer, decoder);
-    ///   zstd::stream::write::Decoder::with_writer(writer)
-    /// }
-    /// ```
-    pub fn with_writer(writer: zio::Writer<W, raw::Decoder<'a>>) -> Self { unreachable!() 
-
-}
-
-    /// Creates a new decoder around the given `Write` and raw decoder.
-    pub fn with_decoder(writer: W, decoder: raw::Decoder<'a>) -> Self { unreachable!() 
 
 
-}
 
-    /// Creates a decoder that uses the provided context to decompress a stream.
-    pub fn with_context(
-        writer: W,
-        context: &'a mut zstd_safe::DCtx<'static>,
-    ) -> Self { unreachable!() 
-
-
-}
-
-    /// Creates a new decoder, using an existing prepared `DecoderDictionary`.
-    ///
-    /// (Provides better compression ratio for small files,
-    /// but requires the dictionary to be present during decompression.)
-    pub fn with_prepared_dictionary<'b>(
-        writer: W,
-        dictionary: &'a DecoderDictionary<'b>,
-    ) -> io::Result<Self>
-    where
-        'b: 'a,
-    { unreachable!() 
-
-
-}
 
     /// Acquires a reference to the underlying writer.
     pub fn get_ref(&self) -> &W { unreachable!() 
@@ -452,41 +347,9 @@ impl<'a, W: Write> Decoder<'a, W> {
 
 }
 
-    /// Attempts to finish the stream.
-    ///
-    /// Same as [`finish(self)`](#method.finish), but does not consume `self`.
-    ///
-    /// `write` on this object will fail after `do_finish` has succeeded.
-    pub fn do_finish(&mut self) -> io::Result<()> { unreachable!() 
 
 
 
-}
-
-    /// Return a recommendation for the size of data to write at once.
-    pub fn recommended_input_size() -> usize { unreachable!() 
-
-}
-
-    /// Returns a wrapper around `self` that will flush the stream on drop.
-    pub fn auto_flush(self) -> AutoFlushDecoder<'a, W> { unreachable!() 
-
-
-
-
-}
-
-    /// Returns a decoder that will flush the stream on drop.
-    ///
-    /// Calls the given callback with the result from `flush()`. This runs during drop so it's
-    /// important that the provided callback doesn't panic. It is not called if the wrapped
-    /// writer panicked.
-    pub fn on_flush<F: FnMut(io::Result<()>)>(
-        self,
-        f: F,
-    ) -> AutoFlushDecoder<'a, W, F> { unreachable!() 
-
-}
 
     crate::decoder_common!(writer);
 }
@@ -501,11 +364,3 @@ impl<W: Write> Write for Decoder<'_, W> {
 }
 }
 
-fn _assert_traits() { unreachable!() 
-
-
-
-
-
-
-}

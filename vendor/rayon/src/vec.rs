@@ -197,19 +197,6 @@ impl<T: Send> DrainProducer<'_, T> {
 
 }
 
-    /// Creates a draining producer, which *moves* items from the tail of the vector.
-    ///
-    /// Unsafe because we're moving from beyond `vec.len()`, so the caller must ensure
-    /// that data is initialized and not read after the borrow is released.
-    unsafe fn from_vec(vec: &mut Vec<T>, len: usize) -> DrainProducer<'_, T> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<'data, T: 'data + Send> Producer for DrainProducer<'data, T> {

@@ -118,28 +118,6 @@ impl<B: BlockT> StateStrategy<B> {
 		}
 	}
 
-	/// Create a new instance with a custom state sync provider.
-	///
-	/// Note: In most cases, users should use [`StateStrategy::new`].
-	/// This method is intended for custom sync strategies and advanced use cases.
-	pub fn new_with_provider(
-		state_sync_provider: Box<dyn StateSyncProvider<B>>,
-		initial_peers: impl Iterator<Item = (PeerId, NumberFor<B>)>,
-		protocol_name: ProtocolName,
-	) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Notify that a new peer has connected.
 	pub fn add_peer(&mut self, peer_id: PeerId, _best_hash: B::Hash, best_number: NumberFor<B>) {

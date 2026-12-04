@@ -79,30 +79,9 @@ pub struct LoadCommandData<'data, E: Endian> {
 }
 
 impl<'data, E: Endian> LoadCommandData<'data, E> {
-    /// Return the `cmd` field of the [`macho::LoadCommand`].
-    ///
-    /// This is one of the `LC_` constants.
-    pub fn cmd(&self) -> u32 { unreachable!() 
-
-}
-
-    /// Return the `cmdsize` field of the [`macho::LoadCommand`].
-    pub fn cmdsize(&self) -> u32 { unreachable!() 
-
-}
-
-    /// Parse the data as the given type.
-    #[inline]
-    pub fn data<T: Pod>(&self) -> Result<&'data T> { unreachable!() 
 
 
 
-}
-
-    /// Raw bytes of this [`macho::LoadCommand`] structure.
-    pub fn raw_data(&self) -> &'data [u8] { unreachable!() 
-
-}
 
     /// Parse a load command string value.
     ///
@@ -114,72 +93,6 @@ impl<'data, E: Endian> LoadCommandData<'data, E> {
 
 }
 
-    /// Parse the command data according to the `cmd` field.
-    pub fn variant(&self) -> Result<LoadCommandVariant<'data, E>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Try to parse this command as a [`macho::SegmentCommand32`].
     ///
@@ -194,46 +107,9 @@ impl<'data, E: Endian> LoadCommandData<'data, E> {
         }
     }
 
-    /// Try to parse this command as a [`macho::SymtabCommand`].
-    pub fn symtab(self) -> Result<Option<&'data macho::SymtabCommand<E>>> { unreachable!() 
 
 
 
-
-
-}
-
-    /// Try to parse this command as a [`macho::DysymtabCommand`].
-    pub fn dysymtab(self) -> Result<Option<&'data macho::DysymtabCommand<E>>> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Try to parse this command as a [`macho::DylibCommand`].
-    pub fn dylib(self) -> Result<Option<&'data macho::DylibCommand<E>>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Try to parse this command as a [`macho::UuidCommand`].
-    pub fn uuid(self) -> Result<Option<&'data macho::UuidCommand<E>>> { unreachable!() 
-
-
-
-
-
-}
 
     /// Try to parse this command as a [`macho::SegmentCommand64`].
     pub fn segment_64(self) -> Result<Option<(&'data macho::SegmentCommand64<E>, &'data [u8])>> {
@@ -246,32 +122,8 @@ impl<'data, E: Endian> LoadCommandData<'data, E> {
         }
     }
 
-    /// Try to parse this command as a [`macho::DyldInfoCommand`].
-    pub fn dyld_info(self) -> Result<Option<&'data macho::DyldInfoCommand<E>>> { unreachable!() 
 
 
-
-
-
-}
-
-    /// Try to parse this command as an [`macho::EntryPointCommand`].
-    pub fn entry_point(self) -> Result<Option<&'data macho::EntryPointCommand<E>>> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Try to parse this command as a [`macho::BuildVersionCommand`].
-    pub fn build_version(self) -> Result<Option<&'data macho::BuildVersionCommand<E>>> { unreachable!() 
-
-
-
-
-
-}
 }
 
 /// A [`macho::LoadCommand`] that has been interpreted according to its `cmd` field.

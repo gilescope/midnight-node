@@ -157,10 +157,6 @@ impl AccessFs {
         }
     }
 
-    /// Gets the access rights legitimate for non-directory files.
-    pub fn from_file(abi: ABI) -> BitFlags<Self> { unreachable!() 
-
-}
 }
 
 #[test]

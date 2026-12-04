@@ -14,18 +14,6 @@ pub enum Entry<'a, K, V, S = RandomState> {
 }
 
 impl<'a, K: Eq + Hash, V, S: BuildHasher> Entry<'a, K, V, S> {
-    /// Apply a function to the stored value if it exists.
-    pub fn and_modify(self, f: impl FnOnce(&mut V)) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Get the key of the entry.
     pub fn key(&self) -> &K { unreachable!() 
@@ -35,13 +23,6 @@ impl<'a, K: Eq + Hash, V, S: BuildHasher> Entry<'a, K, V, S> {
 
 }
 
-    /// Into the key of the entry.
-    pub fn into_key(self) -> K { unreachable!() 
-
-
-
-
-}
 
     /// Return a mutable reference to the element if it exists,
     /// otherwise insert the default and return a mutable reference to that.
@@ -55,33 +36,8 @@ impl<'a, K: Eq + Hash, V, S: BuildHasher> Entry<'a, K, V, S> {
 
 }
 
-    /// Return a mutable reference to the element if it exists,
-    /// otherwise a provided value and return a mutable reference to that.
-    pub fn or_insert(self, value: V) -> RefMut<'a, K, V, S> { unreachable!() 
 
 
-
-
-}
-
-    /// Return a mutable reference to the element if it exists,
-    /// otherwise insert the result of a provided function and return a mutable reference to that.
-    pub fn or_insert_with(self, value: impl FnOnce() -> V) -> RefMut<'a, K, V, S> { unreachable!() 
-
-
-
-
-}
-
-    pub fn or_try_insert_with<E>(
-        self,
-        value: impl FnOnce() -> Result<V, E>,
-    ) -> Result<RefMut<'a, K, V, S>, E> { unreachable!() 
-
-
-
-
-}
 
     /// Sets the value of the entry, and returns a reference to the inserted value.
     pub fn insert(self, value: V) -> RefMut<'a, K, V, S> { unreachable!() 
@@ -94,24 +50,6 @@ impl<'a, K: Eq + Hash, V, S: BuildHasher> Entry<'a, K, V, S> {
 
 }
 
-    /// Sets the value of the entry, and returns an OccupiedEntry.
-    ///
-    /// If you are not interested in the occupied entry,
-    /// consider [`insert`] as it doesn't need to clone the key.
-    ///
-    /// [`insert`]: Entry::insert
-    pub fn insert_entry(self, value: V) -> OccupiedEntry<'a, K, V, S>
-    where
-        K: Clone,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 pub struct VacantEntry<'a, K, V, S = RandomState> {
@@ -147,25 +85,7 @@ impl<'a, K: Eq + Hash, V, S: BuildHasher> VacantEntry<'a, K, V, S> {
 
 }
 
-    /// Sets the value of the entry with the VacantEntry’s key, and returns an OccupiedEntry.
-    pub fn insert_entry(mut self, value: V) -> OccupiedEntry<'a, K, V, S>
-    where
-        K: Clone,
-    { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-    pub fn into_key(self) -> K { unreachable!() 
-
-}
 
     pub fn key(&self) -> &K { unreachable!() 
 
@@ -206,9 +126,6 @@ impl<'a, K: Eq + Hash, V, S: BuildHasher> OccupiedEntry<'a, K, V, S> {
 
 }
 
-    pub fn into_key(self) -> K { unreachable!() 
-
-}
 
     pub fn key(&self) -> &K { unreachable!() 
 
@@ -219,19 +136,7 @@ impl<'a, K: Eq + Hash, V, S: BuildHasher> OccupiedEntry<'a, K, V, S> {
 
 }
 
-    pub fn remove_entry(mut self) -> (K, V) { unreachable!() 
 
-
-
-}
-
-    pub fn replace_entry(mut self, value: V) -> (K, V) { unreachable!() 
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

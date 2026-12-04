@@ -173,14 +173,6 @@ pub(crate) unsafe fn mremap_fixed(
     }
 }
 
-/// # Safety
-///
-/// `mlock` operates on raw pointers and may round out to the nearest page
-/// boundaries.
-#[inline]
-pub(crate) unsafe fn mlock(addr: *mut c::c_void, length: usize) -> io::Result<()> { unreachable!() 
-
-}
 
 /// # Safety
 ///
@@ -204,14 +196,6 @@ pub(crate) unsafe fn mlock_with(
 
 }
 
-/// # Safety
-///
-/// `munlock` operates on raw pointers and may round out to the nearest page
-/// boundaries.
-#[inline]
-pub(crate) unsafe fn munlock(addr: *mut c::c_void, length: usize) -> io::Result<()> { unreachable!() 
-
-}
 
 #[cfg(linux_kernel)]
 pub(crate) unsafe fn userfaultfd(flags: UserfaultfdFlags) -> io::Result<OwnedFd> { unreachable!() 

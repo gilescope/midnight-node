@@ -51,27 +51,6 @@ pub struct SignedCommitmentWitness<TBlockNumber, TSignatureAccumulator> {
 impl<TBlockNumber, TSignatureAccumulator>
 	SignedCommitmentWitness<TBlockNumber, TSignatureAccumulator>
 {
-	/// Convert [SignedCommitment] into [SignedCommitmentWitness].
-	///
-	/// This takes a [SignedCommitment], which contains full signatures
-	/// and converts it into a witness form, which does not contain full signatures,
-	/// only a bit vector indicating which validators have signed the original [SignedCommitment]
-	/// and a merkle root of all signatures.
-	///
-	/// Returns the full list of signatures along with the witness.
-	pub fn from_signed<TSignatureAggregator, TSignature>(
-		signed: SignedCommitment<TBlockNumber, TSignature>,
-		aggregator: TSignatureAggregator,
-	) -> (Self, Vec<Option<TSignature>>)
-	where
-		TSignatureAggregator: FnOnce(&[Option<TSignature>]) -> TSignatureAccumulator,
-	{ unreachable!() 
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

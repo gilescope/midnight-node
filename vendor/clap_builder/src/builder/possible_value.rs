@@ -119,43 +119,7 @@ impl PossibleValue {
 
 }
 
-    /// Sets a *hidden* alias for this argument value.
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// # use clap_builder as clap;
-    /// # use clap::builder::PossibleValue;
-    /// PossibleValue::new("slow")
-    ///     .alias("not-fast")
-    /// # ;
-    /// ```
-    #[must_use]
-    pub fn alias(mut self, name: impl IntoResettable<Str>) -> Self { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Sets multiple *hidden* aliases for this argument value.
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// # use clap_builder as clap;
-    /// # use clap::builder::PossibleValue;
-    /// PossibleValue::new("slow")
-    ///     .aliases(["not-fast", "snake-like"])
-    /// # ;
-    /// ```
-    #[must_use]
-    pub fn aliases(mut self, names: impl IntoIterator<Item = impl Into<Str>>) -> Self { unreachable!() 
-
-
-}
 }
 
 /// Reflection

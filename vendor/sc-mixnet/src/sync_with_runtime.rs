@@ -87,9 +87,6 @@ use sp_runtime::traits::Block;
 
 
 
-/// Modify `external_addresses` such that there is at least one address and the final component of
-/// each address matches `peer_id`.
-fn fixup_external_addresses(external_addresses: &mut Vec<Multiaddr>, peer_id: &PeerId) { unreachable!() 
 
 
 
@@ -120,7 +117,6 @@ fn fixup_external_addresses(external_addresses: &mut Vec<Multiaddr>, peer_id: &P
 
 
 
-}
 
 
 
@@ -147,53 +143,6 @@ fn fixup_external_addresses(external_addresses: &mut Vec<Multiaddr>, peer_id: &P
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-pub fn sync_with_runtime<B, A>(mixnet: &mut Mixnet<Vec<Multiaddr>>, api: ApiRef<A>, hash: B::Hash)
-where
-	B: Block,
-	A: MixnetApi<B>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

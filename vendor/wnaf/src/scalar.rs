@@ -29,24 +29,6 @@ impl<F: PrimeField + WnafSize, W: WindowSize> WnafScalar<F, W> {
 
 }
 
-    /// Computes the wNAF representation directly from raw little-endian bytes.
-    ///
-    /// `bytes` is interpreted as a little-endian unsigned integer (trailing zero bytes may be
-    /// omitted), and the resulting [`WnafScalar`] evaluates to that integer times the base.
-    ///
-    /// Because the number of wNAF digits, and therefore the number of doublings, is proportional
-    /// to `bytes.len() * 8`, passing a slice shorter than the field's canonical representation is
-    /// faster.
-    ///
-    /// # Panics
-    /// If `bytes*8+1 > S::USIZE`.
-    #[inline]
-    #[must_use]
-    pub fn from_le_bytes(bytes: &[u8]) -> Self { unreachable!() 
-
-
-
-}
 
     /// Initialize wNAF representation directly from raw little-endian bytes, for an already
     /// allocated [`WnafScalar`].

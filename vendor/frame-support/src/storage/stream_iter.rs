@@ -159,17 +159,6 @@ impl<T> ScaleContainerStreamIter<T> {
 
 }
 
-	/// Creates a new instance of the stream iterator.
-	///
-	/// - `key`: Storage key of the container in the state.
-	///
-	/// Returns an error if the length of the container fails to decode.
-	pub fn new_try(key: Vec<u8>) -> Result<Self, codec::Error> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<T: codec::Decode> core::iter::Iterator for ScaleContainerStreamIter<T> {
@@ -256,108 +245,10 @@ impl StorageInput {
 
 }
 
-	/// Fill the internal buffer from the state.
-	fn fill_buffer(&mut self) -> Result<(), codec::Error> { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Returns if the value to read exists in the state.
-	fn exists(&self) -> bool { unreachable!() 
-
-}
-
-	/// Reads directly into the given slice `into`.
-	///
-	/// Should be used when `into.len() > self.buffer.capacity()` to reduce the number of reads from
-	/// the state.
-	#[inline(never)]
-	fn read_big_item(&mut self, into: &mut [u8]) -> Result<(), codec::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Ensures that the expected total length of the value did not change.
-	///
-	/// On error ensures that further reading is prohibited.
-	fn ensure_total_length_did_not_change(
-		&mut self,
-		length_minus_offset: u32,
-	) -> Result<(), codec::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-	/// Ensure that we are stop reading from this value in the state.
-	///
-	/// Should be used when there happened an unrecoverable error while reading.
-	fn stop_reading(&mut self) { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl codec::Input for StorageInput {

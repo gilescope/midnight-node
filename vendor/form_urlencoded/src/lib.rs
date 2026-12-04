@@ -93,10 +93,6 @@ fn replace_plus(input: &[u8]) -> Cow<'_, [u8]> {
 }
 
 impl<'a> Parse<'a> {
-    /// Return a new iterator that yields pairs of `String` instead of pairs of `Cow<str>`.
-    pub fn into_owned(self) -> ParseIntoOwned<'a> { unreachable!() 
-
-}
 }
 
 /// Like `Parse`, but yields pairs of `String` instead of pairs of `Cow<str>`.
@@ -114,13 +110,6 @@ impl Iterator for ParseIntoOwned<'_> {
 }
 }
 
-/// The [`application/x-www-form-urlencoded` byte serializer](
-/// https://url.spec.whatwg.org/#concept-urlencoded-byte-serializer).
-///
-/// Return an iterator of `&str` slices.
-pub fn byte_serialize(input: &[u8]) -> ByteSerialize<'_> { unreachable!() 
-
-}
 
 /// Return value of `byte_serialize()`.
 #[derive(Debug)]
@@ -214,26 +203,6 @@ impl<'a, T: Target> Serializer<'a, T> {
 
 }
 
-    /// Create a new `application/x-www-form-urlencoded` serializer
-    /// for a suffix of the given target.
-    ///
-    /// If that suffix is non-empty,
-    /// its content is assumed to already be in `application/x-www-form-urlencoded` syntax.
-    pub fn for_suffix(mut target: T, start_position: usize) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Remove any existing name/value pair.
     ///
@@ -243,91 +212,10 @@ impl<'a, T: Target> Serializer<'a, T> {
 
 }
 
-    /// Set the character encoding to be used for names and values before percent-encoding.
-    pub fn encoding_override(&mut self, new: EncodingOverride<'a>) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Serialize and append a name/value pair.
-    ///
-    /// Panics if called after `.finish()`.
-    pub fn append_pair(&mut self, name: &str, value: &str) -> &mut Self { unreachable!() 
 
 
 
 
-
-
-
-
-}
-
-    /// Serialize and append a name of parameter without any value.
-    ///
-    /// Panics if called after `.finish()`.
-    pub fn append_key_only(&mut self, name: &str) -> &mut Self { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Serialize and append a number of name/value pairs.
-    ///
-    /// This simply calls `append_pair` repeatedly.
-    /// This can be more convenient, so the user doesn’t need to introduce a block
-    /// to limit the scope of `Serializer`’s borrow of its string.
-    ///
-    /// Panics if called after `.finish()`.
-    pub fn extend_pairs<I, K, V>(&mut self, iter: I) -> &mut Self
-    where
-        I: IntoIterator,
-        I::Item: Borrow<(K, V)>,
-        K: AsRef<str>,
-        V: AsRef<str>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Serialize and append a number of names without values.
-    ///
-    /// This simply calls `append_key_only` repeatedly.
-    /// This can be more convenient, so the user doesn’t need to introduce a block
-    /// to limit the scope of `Serializer`’s borrow of its string.
-    ///
-    /// Panics if called after `.finish()`.
-    pub fn extend_keys_only<I, K>(&mut self, iter: I) -> &mut Self
-    where
-        I: IntoIterator,
-        I::Item: Borrow<K>,
-        K: AsRef<str>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// If this serializer was constructed with a string, take and return that string.
     ///
@@ -362,28 +250,7 @@ fn string<T: Target>(target: &mut Option<T>) -> &mut String { unreachable!()
 
 }
 
-fn append_pair(
-    string: &mut String,
-    start_position: usize,
-    encoding: EncodingOverride<'_>,
-    name: &str,
-    value: &str,
-) { unreachable!() 
 
-
-
-
-}
-
-fn append_key_only(
-    string: &mut String,
-    start_position: usize,
-    encoding: EncodingOverride,
-    name: &str,
-) { unreachable!() 
-
-
-}
 
 
 

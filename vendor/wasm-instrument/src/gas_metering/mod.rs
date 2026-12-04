@@ -403,8 +403,6 @@ impl Counter {
 
 }
 
-	/// Open a new control block. The cursor is the position of the first instruction in the block.
-	fn begin_control_block(&mut self, cursor: usize, is_loop: bool) { unreachable!() 
 
 
 
@@ -413,9 +411,6 @@ impl Counter {
 
 }
 
-	/// Close the last control block. The cursor is the position of the final (pseudo-)instruction
-	/// in the block.
-	fn finalize_control_block(&mut self, cursor: usize) -> Result<(), ()> { unreachable!() 
 
 
 
@@ -445,12 +440,7 @@ impl Counter {
 
 
 
-}
 
-	/// Finalize the current active metered block.
-	///
-	/// Finalized blocks have final cost which will not change later.
-	fn finalize_metered_block(&mut self, cursor: usize) -> Result<(), ()> { unreachable!() 
 
 
 
@@ -482,13 +472,7 @@ impl Counter {
 
 
 
-}
 
-	/// Handle a branch instruction in the program. The cursor is the index of the branch
-	/// instruction in the program. The indices are the stack positions of the target control
-	/// blocks. Recall that the index is 0 for a `return` and relatively indexed from the top of
-	/// the stack by the label of `br`, `br_if`, and `br_table` instructions.
-	fn branch(&mut self, cursor: usize, indices: &[usize]) -> Result<(), ()> { unreachable!() 
 
 
 
@@ -507,26 +491,15 @@ impl Counter {
 
 
 
-}
 
-	/// Returns the stack index of the active control block. Returns None if stack is empty.
-	fn active_control_block_index(&self) -> Option<usize> { unreachable!() 
 
-}
 
-	/// Get a reference to the currently active metered block.
-	fn active_metered_block(&mut self) -> Result<&mut MeteredBlock, ()> { unreachable!() 
 
 
-}
 
-	/// Increment the cost of the current block by the specified value.
-	fn increment(&mut self, val: u32) -> Result<(), ()> { unreachable!() 
 
 
 
-}
-}
 
 
 
@@ -567,106 +540,6 @@ impl Counter {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-fn inject_counter<R: Rules>(
-	instructions: &mut elements::Instructions,
-	gas_function_cost: u64,
-	locals_count: u32,
-	rules: &R,
-	gas_func: u32,
-) -> Result<(), ()> { unreachable!() 
-
-
-}
 
 // Then insert metering calls into a sequence of instructions given the block locations and costs.
 

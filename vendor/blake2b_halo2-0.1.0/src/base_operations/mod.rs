@@ -215,19 +215,3 @@ fn range_check_for_limb<F: PrimeField>(
     });
 }
 
-/// Fills the [t_range] table with values in the range [0,255]
-pub(crate) fn populate_lookup_table<F: PrimeField>(
-    layouter: &mut impl Layouter<F>,
-    t_range: TableColumn,
-) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}

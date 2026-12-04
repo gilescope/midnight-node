@@ -310,9 +310,6 @@ pub fn removed_by_x9(class: BidiClass) -> bool { unreachable!()
 }
 
 // For use as a predicate for `position` / `rposition`
-pub fn not_removed_by_x9(class: &BidiClass) -> bool { unreachable!() 
-
-}
 
 #[cfg(test)]
 mod tests {

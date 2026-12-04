@@ -41,32 +41,13 @@ impl<C> NonZeroScalar<C>
 where
     C: CurveArithmetic,
 {
-    /// Generate a random `NonZeroScalar`.
-    pub fn random(mut rng: &mut impl CryptoRngCore) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Create a [`NonZeroScalar`] from a scalar.
     pub fn new(scalar: Scalar<C>) -> CtOption<Self> { unreachable!() 
 
 }
 
-    /// Decode a [`NonZeroScalar`] from a big endian-serialized field element.
-    pub fn from_repr(repr: FieldBytes<C>) -> CtOption<Self> { unreachable!() 
 
-}
-
-    /// Create a [`NonZeroScalar`] from a `C::Uint`.
-    pub fn from_uint(uint: C::Uint) -> CtOption<Self> { unreachable!() 
-
-}
 }
 
 impl<C> AsRef<Scalar<C>> for NonZeroScalar<C>

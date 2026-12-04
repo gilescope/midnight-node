@@ -185,24 +185,6 @@ impl IpNet {
         }
     }
 
-    /// Creates a new IP network address from an `IpAddr` and netmask.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv6Addr;
-    /// use ipnet::{IpNet, PrefixLenError};
-    ///
-    /// let net = IpNet::with_netmask(Ipv6Addr::LOCALHOST.into(), Ipv6Addr::from(0xffff_ffff_ffff_0000_0000_0000_0000_0000).into());
-    /// assert!(net.is_ok());
-    ///
-    /// let bad_prefix_len = IpNet::with_netmask(Ipv6Addr::LOCALHOST.into(), Ipv6Addr::from(0xffff_ffff_ffff_0000_0001_0000_0000_0000).into());
-    /// assert_eq!(bad_prefix_len, Err(PrefixLenError));
-    /// ```
-    pub fn with_netmask(ip: IpAddr, netmask: IpAddr) -> Result<IpNet, PrefixLenError> { unreachable!() 
-
-
-}
 
     /// Returns a copy of the network with the address truncated to the
     /// prefix length.
@@ -237,84 +219,10 @@ impl IpNet {
         }
     }
 
-    /// Returns the prefix length.
-    pub fn prefix_len(&self) -> u8 { unreachable!() 
 
 
 
-
-}
-
-    /// Returns the maximum valid prefix length.
-    pub fn max_prefix_len(&self) -> u8 { unreachable!() 
-
-
-
-
-}
-
-    /// Returns the network mask.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use std::net::IpAddr;
-    /// # use ipnet::IpNet;
-    /// #
-    /// let net: IpNet = "10.1.0.0/20".parse().unwrap();
-    /// assert_eq!(Ok(net.netmask()), "255.255.240.0".parse());
-    ///
-    /// let net: IpNet = "fd00::/24".parse().unwrap();
-    /// assert_eq!(Ok(net.netmask()), "ffff:ff00::".parse());
-    /// ```
-    pub fn netmask(&self) -> IpAddr { unreachable!() 
-
-
-
-
-}
-
-    /// Returns the host mask.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use std::net::IpAddr;
-    /// # use ipnet::IpNet;
-    /// #
-    /// let net: IpNet = "10.1.0.0/20".parse().unwrap();
-    /// assert_eq!(Ok(net.hostmask()), "0.0.15.255".parse());
-    ///
-    /// let net: IpNet = "fd00::/24".parse().unwrap();
-    /// assert_eq!(Ok(net.hostmask()), "::ff:ffff:ffff:ffff:ffff:ffff:ffff".parse());
-    /// ```
-    pub fn hostmask(&self) -> IpAddr { unreachable!() 
-
-
-
-
-}
     
-    /// Returns the network address.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use std::net::IpAddr;
-    /// # use ipnet::IpNet;
-    /// #
-    /// let net: IpNet = "172.16.123.123/16".parse().unwrap();
-    /// assert_eq!(Ok(net.network()), "172.16.0.0".parse());
-    ///
-    /// let net: IpNet = "fd00:1234:5678::/24".parse().unwrap();
-    /// assert_eq!(Ok(net.network()), "fd00:1200::".parse());
-    /// ```
-    pub fn network(&self) -> IpAddr { unreachable!() 
-
-
-
-
-}    
     
     /// Returns the broadcast address.
     ///
@@ -337,62 +245,7 @@ impl IpNet {
 
 }
     
-    /// Returns the `IpNet` that contains this one.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use ipnet::IpNet;
-    /// #
-    /// let n1: IpNet = "172.16.1.0/24".parse().unwrap();
-    /// let n2: IpNet = "172.16.0.0/23".parse().unwrap();
-    /// let n3: IpNet = "172.16.0.0/0".parse().unwrap();
-    ///
-    /// assert_eq!(n1.supernet().unwrap(), n2);
-    /// assert_eq!(n3.supernet(), None);
-    ///
-    /// let n1: IpNet = "fd00:ff00::/24".parse().unwrap();
-    /// let n2: IpNet = "fd00:fe00::/23".parse().unwrap();
-    /// let n3: IpNet = "fd00:fe00::/0".parse().unwrap();
-    ///
-    /// assert_eq!(n1.supernet().unwrap(), n2);
-    /// assert_eq!(n3.supernet(), None);
-    /// ```
-    pub fn supernet(&self) -> Option<IpNet> { unreachable!() 
 
-
-
-
-}
-
-    /// Returns `true` if this network and the given network are 
-    /// children of the same supernet.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use ipnet::IpNet;
-    /// #
-    /// let n4_1: IpNet = "10.1.0.0/24".parse().unwrap();
-    /// let n4_2: IpNet = "10.1.1.0/24".parse().unwrap();
-    /// let n4_3: IpNet = "10.1.2.0/24".parse().unwrap();
-    /// let n6_1: IpNet = "fd00::/18".parse().unwrap();
-    /// let n6_2: IpNet = "fd00:4000::/18".parse().unwrap();
-    /// let n6_3: IpNet = "fd00:8000::/18".parse().unwrap();
-    ///
-    /// assert!( n4_1.is_sibling(&n4_2));
-    /// assert!(!n4_2.is_sibling(&n4_3));
-    /// assert!( n6_1.is_sibling(&n6_2));
-    /// assert!(!n6_2.is_sibling(&n6_3));
-    /// assert!(!n4_1.is_sibling(&n6_2));
-    /// ```
-    pub fn is_sibling(&self, other: &IpNet) -> bool { unreachable!() 
-
-
-
-
-
-}
 
     /// Return an `Iterator` over the host addresses in this network.
     ///
@@ -429,48 +282,6 @@ impl IpNet {
 
 }
     
-    /// Returns an `Iterator` over the subnets of this network with the
-    /// given prefix length.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use ipnet::{IpNet, PrefixLenError};
-    /// #
-    /// let net: IpNet = "10.0.0.0/24".parse().unwrap();
-    /// assert_eq!(net.subnets(26).unwrap().collect::<Vec<IpNet>>(), vec![
-    ///     "10.0.0.0/26".parse::<IpNet>().unwrap(),
-    ///     "10.0.0.64/26".parse().unwrap(),
-    ///     "10.0.0.128/26".parse().unwrap(),
-    ///     "10.0.0.192/26".parse().unwrap(),
-    /// ]);
-    ///
-    /// let net: IpNet = "fd00::/16".parse().unwrap();
-    /// assert_eq!(net.subnets(18).unwrap().collect::<Vec<IpNet>>(), vec![
-    ///     "fd00::/18".parse::<IpNet>().unwrap(),
-    ///     "fd00:4000::/18".parse().unwrap(),
-    ///     "fd00:8000::/18".parse().unwrap(),
-    ///     "fd00:c000::/18".parse().unwrap(),
-    /// ]);
-    ///
-    /// let net: IpNet = "10.0.0.0/24".parse().unwrap();
-    /// assert_eq!(net.subnets(23), Err(PrefixLenError));
-    ///
-    /// let net: IpNet = "10.0.0.0/24".parse().unwrap();
-    /// assert_eq!(net.subnets(33), Err(PrefixLenError));
-    ///
-    /// let net: IpNet = "fd00::/16".parse().unwrap();
-    /// assert_eq!(net.subnets(15), Err(PrefixLenError));
-    ///
-    /// let net: IpNet = "fd00::/16".parse().unwrap();
-    /// assert_eq!(net.subnets(129), Err(PrefixLenError));
-    /// ```
-    pub fn subnets(&self, new_prefix_len: u8) -> Result<IpSubnets, PrefixLenError> { unreachable!() 
-
-
-
-
-}
 
     /// Test if a network address contains either another network
     /// address or an IP address.
@@ -659,24 +470,6 @@ impl Ipv4Net {
         Ipv4Net { addr: ip, prefix_len: prefix_len }
     }
 
-    /// Creates a new IPv4 network address from an `Ipv4Addr` and netmask.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv4Addr;
-    /// use ipnet::{Ipv4Net, PrefixLenError};
-    ///
-    /// let net = Ipv4Net::with_netmask(Ipv4Addr::new(10, 1, 1, 0), Ipv4Addr::new(255, 255, 255, 0));
-    /// assert!(net.is_ok());
-    ///
-    /// let bad_prefix_len = Ipv4Net::with_netmask(Ipv4Addr::new(10, 1, 1, 0), Ipv4Addr::new(255, 255, 0, 1));
-    /// assert_eq!(bad_prefix_len, Err(PrefixLenError));
-    /// ```
-    pub fn with_netmask(ip: Ipv4Addr, netmask: Ipv4Addr) -> Result<Ipv4Net, PrefixLenError> { unreachable!() 
-
-
-}
 
     /// Returns a copy of the network with the address truncated to the
     /// prefix length.
@@ -713,39 +506,11 @@ impl Ipv4Net {
         32
     }
     
-    /// Returns the network mask.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use std::net::Ipv4Addr;
-    /// # use ipnet::Ipv4Net;
-    /// #
-    /// let net: Ipv4Net = "10.1.0.0/20".parse().unwrap();
-    /// assert_eq!(Ok(net.netmask()), "255.255.240.0".parse());
-    /// ```
-    pub fn netmask(&self) -> Ipv4Addr { unreachable!() 
-
-}
 
     fn netmask_u32(&self) -> u32 {
         u32::max_value().checked_shl(32 - self.prefix_len as u32).unwrap_or(0)
     }
 
-    /// Returns the host mask.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use std::net::Ipv4Addr;
-    /// # use ipnet::Ipv4Net;
-    /// #
-    /// let net: Ipv4Net = "10.1.0.0/20".parse().unwrap();
-    /// assert_eq!(Ok(net.hostmask()), "0.0.15.255".parse());
-    /// ```
-    pub fn hostmask(&self) -> Ipv4Addr { unreachable!() 
-
-}
 
     fn hostmask_u32(&self) -> u32 {
         u32::max_value().checked_shr(self.prefix_len as u32).unwrap_or(0)
@@ -781,44 +546,7 @@ impl Ipv4Net {
         Ipv4Addr::from(u32::from(self.addr) | self.hostmask_u32())
     }
 
-    /// Returns the `Ipv4Net` that contains this one.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use ipnet::Ipv4Net;
-    /// #
-    /// let n1: Ipv4Net = "172.16.1.0/24".parse().unwrap();
-    /// let n2: Ipv4Net = "172.16.0.0/23".parse().unwrap();
-    /// let n3: Ipv4Net = "172.16.0.0/0".parse().unwrap();
-    ///
-    /// assert_eq!(n1.supernet().unwrap(), n2);
-    /// assert_eq!(n3.supernet(), None);
-    /// ```
-    pub fn supernet(&self) -> Option<Ipv4Net> { unreachable!() 
 
-}
-
-    /// Returns `true` if this network and the given network are 
-    /// children of the same supernet.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use ipnet::Ipv4Net;
-    /// #
-    /// let n1: Ipv4Net = "10.1.0.0/24".parse().unwrap();
-    /// let n2: Ipv4Net = "10.1.1.0/24".parse().unwrap();
-    /// let n3: Ipv4Net = "10.1.2.0/24".parse().unwrap();
-    ///
-    /// assert!(n1.is_sibling(&n2));
-    /// assert!(!n2.is_sibling(&n3));
-    /// ```
-    pub fn is_sibling(&self, other: &Ipv4Net) -> bool { unreachable!() 
-
-
-
-}
     
     /// Return an `Iterator` over the host addresses in this network.
     ///
@@ -856,47 +584,6 @@ impl Ipv4Net {
 
 }
 
-    /// Returns an `Iterator` over the subnets of this network with the
-    /// given prefix length.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use ipnet::{Ipv4Net, PrefixLenError};
-    /// #
-    /// let net: Ipv4Net = "10.0.0.0/24".parse().unwrap();
-    /// assert_eq!(net.subnets(26).unwrap().collect::<Vec<Ipv4Net>>(), vec![
-    ///     "10.0.0.0/26".parse::<Ipv4Net>().unwrap(),
-    ///     "10.0.0.64/26".parse().unwrap(),
-    ///     "10.0.0.128/26".parse().unwrap(),
-    ///     "10.0.0.192/26".parse().unwrap(),
-    /// ]);
-    ///
-    /// let net: Ipv4Net = "10.0.0.0/30".parse().unwrap();
-    /// assert_eq!(net.subnets(32).unwrap().collect::<Vec<Ipv4Net>>(), vec![
-    ///     "10.0.0.0/32".parse::<Ipv4Net>().unwrap(),
-    ///     "10.0.0.1/32".parse().unwrap(),
-    ///     "10.0.0.2/32".parse().unwrap(),
-    ///     "10.0.0.3/32".parse().unwrap(),
-    /// ]);
-    ///
-    /// let net: Ipv4Net = "10.0.0.0/24".parse().unwrap();
-    /// assert_eq!(net.subnets(23), Err(PrefixLenError));
-    ///
-    /// let net: Ipv4Net = "10.0.0.0/24".parse().unwrap();
-    /// assert_eq!(net.subnets(33), Err(PrefixLenError));
-    /// ```
-    pub fn subnets(&self, new_prefix_len: u8) -> Result<Ipv4Subnets, PrefixLenError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Test if a network address contains either another network
     /// address or an IP address.
@@ -1047,24 +734,6 @@ impl Ipv6Net {
         Ipv6Net { addr: ip, prefix_len: prefix_len }
     }
 
-    /// Creates a new IPv6 network address from an `Ipv6Addr` and netmask.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv6Addr;
-    /// use ipnet::{Ipv6Net, PrefixLenError};
-    ///
-    /// let net = Ipv6Net::with_netmask(Ipv6Addr::new(0xfd, 0, 0, 0, 0, 0, 0, 0), Ipv6Addr::from(0xffff_ff00_0000_0000_0000_0000_0000_0000));
-    /// assert!(net.is_ok());
-    ///
-    /// let bad_prefix_len = Ipv6Net::with_netmask(Ipv6Addr::new(0xfd, 0, 0, 0, 0, 0, 0, 0), Ipv6Addr::from(0xffff_ff00_0000_0000_0001_0000_0000_0000));
-    /// assert_eq!(bad_prefix_len, Err(PrefixLenError));
-    /// ```
-    pub fn with_netmask(ip: Ipv6Addr, netmask: Ipv6Addr) -> Result<Ipv6Net, PrefixLenError> { unreachable!() 
-
-
-}
 
     /// Returns a copy of the network with the address truncated to the
     /// prefix length.
@@ -1101,39 +770,11 @@ impl Ipv6Net {
         128
     }
 
-    /// Returns the network mask.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use std::net::Ipv6Addr;
-    /// # use ipnet::Ipv6Net;
-    /// #
-    /// let net: Ipv6Net = "fd00::/24".parse().unwrap();
-    /// assert_eq!(Ok(net.netmask()), "ffff:ff00::".parse());
-    /// ```
-    pub fn netmask(&self) -> Ipv6Addr { unreachable!() 
-
-}
 
     fn netmask_u128(&self) -> u128 {
         u128::max_value().checked_shl((128 - self.prefix_len) as u32).unwrap_or(u128::min_value())
     }
 
-    /// Returns the host mask.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use std::net::Ipv6Addr;
-    /// # use ipnet::Ipv6Net;
-    /// #
-    /// let net: Ipv6Net = "fd00::/24".parse().unwrap();
-    /// assert_eq!(Ok(net.hostmask()), "::ff:ffff:ffff:ffff:ffff:ffff:ffff".parse());
-    /// ```
-    pub fn hostmask(&self) -> Ipv6Addr { unreachable!() 
-
-}
 
     fn hostmask_u128(&self) -> u128 {
         u128::max_value().checked_shr(self.prefix_len as u32).unwrap_or(u128::min_value())
@@ -1172,45 +813,7 @@ impl Ipv6Net {
         (u128::from(self.addr) | self.hostmask_u128()).into()
     }
 
-    /// Returns the `Ipv6Net` that contains this one.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use std::str::FromStr;
-    /// # use ipnet::Ipv6Net;
-    /// #
-    /// let n1: Ipv6Net = "fd00:ff00::/24".parse().unwrap();
-    /// let n2: Ipv6Net = "fd00:fe00::/23".parse().unwrap();
-    /// let n3: Ipv6Net = "fd00:fe00::/0".parse().unwrap();
-    ///
-    /// assert_eq!(n1.supernet().unwrap(), n2);
-    /// assert_eq!(n3.supernet(), None);
-    /// ```
-    pub fn supernet(&self) -> Option<Ipv6Net> { unreachable!() 
 
-}
-
-    /// Returns `true` if this network and the given network are 
-    /// children of the same supernet.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use ipnet::Ipv6Net;
-    /// #
-    /// let n1: Ipv6Net = "fd00::/18".parse().unwrap();
-    /// let n2: Ipv6Net = "fd00:4000::/18".parse().unwrap();
-    /// let n3: Ipv6Net = "fd00:8000::/18".parse().unwrap();
-    ///
-    /// assert!(n1.is_sibling(&n2));
-    /// assert!(!n2.is_sibling(&n3));
-    /// ```
-    pub fn is_sibling(&self, other: &Ipv6Net) -> bool { unreachable!() 
-
-
-
-}
     
     /// Return an `Iterator` over the host addresses in this network.
     ///
@@ -1232,47 +835,6 @@ impl Ipv6Net {
 
 }
 
-    /// Returns an `Iterator` over the subnets of this network with the
-    /// given prefix length.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use ipnet::{Ipv6Net, PrefixLenError};
-    /// #
-    /// let net: Ipv6Net = "fd00::/16".parse().unwrap();
-    /// assert_eq!(net.subnets(18).unwrap().collect::<Vec<Ipv6Net>>(), vec![
-    ///     "fd00::/18".parse::<Ipv6Net>().unwrap(),
-    ///     "fd00:4000::/18".parse().unwrap(),
-    ///     "fd00:8000::/18".parse().unwrap(),
-    ///     "fd00:c000::/18".parse().unwrap(),
-    /// ]);
-    ///
-    /// let net: Ipv6Net = "fd00::/126".parse().unwrap();
-    /// assert_eq!(net.subnets(128).unwrap().collect::<Vec<Ipv6Net>>(), vec![
-    ///     "fd00::/128".parse::<Ipv6Net>().unwrap(),
-    ///     "fd00::1/128".parse().unwrap(),
-    ///     "fd00::2/128".parse().unwrap(),
-    ///     "fd00::3/128".parse().unwrap(),
-    /// ]);
-    ///
-    /// let net: Ipv6Net = "fd00::/16".parse().unwrap();
-    /// assert_eq!(net.subnets(15), Err(PrefixLenError));
-    ///
-    /// let net: Ipv6Net = "fd00::/16".parse().unwrap();
-    /// assert_eq!(net.subnets(129), Err(PrefixLenError));
-    /// ```
-    pub fn subnets(&self, new_prefix_len: u8) -> Result<Ipv6Subnets, PrefixLenError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Test if a network address contains either another network
     /// address or an IP address.
@@ -1701,34 +1263,6 @@ impl FusedIterator for Ipv4Subnets {}
 impl FusedIterator for Ipv6Subnets {}
 
 // Generic function for merging a vector of intervals.
-fn merge_intervals<T: Copy + Ord>(mut intervals: Vec<(T, T)>) -> Vec<(T, T)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

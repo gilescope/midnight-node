@@ -337,10 +337,6 @@ pub(crate) fn strip_leading_zeroes(mut bytes: &[u8]) -> &[u8] { unreachable!()
 
 }
 
-/// Does the given integer need a leading zero?
-fn needs_leading_zero(bytes: &[u8]) -> bool { unreachable!() 
-
-}
 
 #[cfg(test)]
 mod tests {

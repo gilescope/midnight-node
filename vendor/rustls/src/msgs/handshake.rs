@@ -2233,17 +2233,6 @@ wrapped_payload!(
 );
 
 impl DistinguishedName {
-    /// Create a [`DistinguishedName`] after prepending its outer SEQUENCE encoding.
-    ///
-    /// This can be decoded using [x509-parser's FromDer trait](https://docs.rs/x509-parser/latest/x509_parser/prelude/trait.FromDer.html).
-    ///
-    /// ```ignore
-    /// use x509_parser::prelude::FromDer;
-    /// println!("{}", x509_parser::x509::X509Name::from_der(dn.as_ref())?.1);
-    /// ```
-    pub fn in_sequence(bytes: &[u8]) -> Self { unreachable!() 
-
-}
 }
 
 /// RFC8446: `DistinguishedName authorities<3..2^16-1>;` however,
@@ -2548,12 +2537,6 @@ impl<'a> Codec<'a> for CompressedCertificatePayload<'a> {
 }
 
 impl CompressedCertificatePayload<'_> {
-    fn into_owned(self) -> CompressedCertificatePayload<'static> { unreachable!() 
-
-
-
-
-}
 
     pub(crate) fn as_borrowed(&self) -> CompressedCertificatePayload<'_> {
         CompressedCertificatePayload {
@@ -2650,34 +2633,6 @@ impl HandshakePayload<'_> {
         }
     }
 
-    fn into_owned(self) -> HandshakePayload<'static> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[derive(Debug)]
@@ -2847,9 +2802,6 @@ impl<'a> HandshakeMessagePayload<'a> {
         Self(HandshakePayload::MessageHash(Payload::new(hash.to_vec())))
     }
 
-    pub(crate) fn into_owned(self) -> HandshakeMessagePayload<'static> { unreachable!() 
-
-}
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -2916,26 +2868,7 @@ pub struct EchConfigContents {
 }
 
 impl EchConfigContents {
-    /// Returns true if there is more than one extension of a given
-    /// type.
-    pub(crate) fn has_duplicate_extension(&self) -> bool { unreachable!() 
 
-
-
-
-
-}
-
-    /// Returns true if there is at least one mandatory unsupported extension.
-    pub(crate) fn has_unknown_mandatory_extension(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl Codec<'_> for EchConfigContents {

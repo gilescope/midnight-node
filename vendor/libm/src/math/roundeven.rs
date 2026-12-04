@@ -30,7 +30,3 @@ pub fn roundevenf128(x: f128) -> f128 { unreachable!()
 
 }
 
-#[inline]
-pub fn roundeven_impl<F: Float>(x: F) -> F { unreachable!() 
-
-}

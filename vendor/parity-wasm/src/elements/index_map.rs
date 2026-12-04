@@ -28,11 +28,6 @@ pub struct IndexMap<T> {
 }
 
 impl<T> IndexMap<T> {
-	/// Create an empty `IndexMap`, preallocating enough space to store
-	/// `capacity` entries without needing to reallocate the underlying memory.
-	pub fn with_capacity(capacity: usize) -> IndexMap<T> { unreachable!() 
-
-}
 
 	/// Clear the map.
 	pub fn clear(&mut self) { unreachable!() 
@@ -48,13 +43,6 @@ impl<T> IndexMap<T> {
 
 }
 
-	/// Does the map contain an entry for the specified index?
-	pub fn contains_key(&self, idx: u32) -> bool { unreachable!() 
-
-
-
-
-}
 
 	/// Insert a name into our map, returning the existing value if present.
 	///
@@ -135,47 +123,6 @@ impl<T> IndexMap<T> {
 
 }
 
-	/// Custom deserialization routine.
-	///
-	/// We will allocate an underlying array no larger than `max_entry_space` to
-	/// hold the data, so the maximum index must be less than `max_entry_space`.
-	/// This prevents mallicious *.wasm files from having a single entry with
-	/// the index `u32::MAX`, which would consume far too much memory.
-	///
-	/// The `deserialize_value` function will be passed the index of the value
-	/// being deserialized, and must deserialize the value.
-	pub fn deserialize_with<R, F>(
-		max_entry_space: usize,
-		deserialize_value: &F,
-		rdr: &mut R,
-	) -> Result<IndexMap<T>, Error>
-	where
-		R: io::Read,
-		F: Fn(u32, &mut R) -> Result<T, Error>,
-	{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T: Clone> Clone for IndexMap<T> {

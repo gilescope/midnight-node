@@ -49,12 +49,6 @@ impl<'db, 'cache, L: TrieLayout> TrieDBBuilder<'db, 'cache, L> {
 		Self { db, root, cache: None, recorder: None }
 	}
 
-	/// Use the given `cache` for the db.
-	#[inline]
-	pub fn with_cache(mut self, cache: &'cache mut dyn TrieCache<L::Codec>) -> Self { unreachable!() 
-
-
-}
 
 	/// Use the given optional `cache` for the db.
 	#[inline]
@@ -67,12 +61,6 @@ impl<'db, 'cache, L: TrieLayout> TrieDBBuilder<'db, 'cache, L> {
 		self
 	}
 
-	/// Use the given `recorder` to record trie accesses.
-	#[inline]
-	pub fn with_recorder(mut self, recorder: &'cache mut dyn TrieRecorder<TrieHash<L>>) -> Self { unreachable!() 
-
-
-}
 
 	/// Use the given optional `recorder` to record trie accesses.
 	#[inline]
@@ -133,38 +121,10 @@ impl<'db, 'cache, L> TrieDB<'db, 'cache, L>
 where
 	L: TrieLayout,
 {
-	/// Get the backing database.
-	pub fn db(&'db self) -> &'db dyn HashDBRef<L::Hash, DBValue> { unreachable!() 
 
-}
 
-	/// Create `TrieDBDoubleEndedIterator` from `TrieDB`.
-	pub fn into_double_ended_iter(
-		&'db self,
-	) -> Result<TrieDBDoubleEndedIterator<'db, 'cache, L>, TrieHash<L>, CError<L>> { unreachable!() 
 
-}
 
-	/// Create `TrieDBNodeDoubleEndedIterator` from `TrieDB`.
-	pub fn into_node_double_ended_iter(
-		&'db self,
-	) -> Result<TrieDBNodeDoubleEndedIterator<'db, 'cache, L>, TrieHash<L>, CError<L>> { unreachable!() 
-
-}
-
-	/// create `TrieDBKeyDoubleEndedIterator` from `TrieDB`.
-	pub fn into_key_double_ended_iter(
-		&'db self,
-	) -> Result<TrieDBKeyDoubleEndedIterator<'db, 'cache, L>, TrieHash<L>, CError<L>> { unreachable!() 
-
-}
-
-	/// create `FatDBDoubleEndedIterator` from `TrieDB`.
-	pub fn into_fat_double_ended_iter(
-		&'db self,
-	) -> Result<FatDBDoubleEndedIterator<'db, 'cache, L>, TrieHash<L>, CError<L>> { unreachable!() 
-
-}
 
 	/// Given some node-describing data `node`, and node key return the actual node RLP.
 	/// This could be a simple identity operation in the case that the node is sufficiently small,
@@ -497,17 +457,6 @@ impl<'a, 'cache, L: TrieLayout> TrieDBDoubleEndedIterator<'a, 'cache, L> {
 
 }
 
-	/// Create a new iterator, but limited to a given prefix.
-	pub fn new_prefixed(
-		db: &'a TrieDB<'a, 'cache, L>,
-		prefix: &[u8],
-	) -> Result<Self, TrieHash<L>, CError<L>> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<L: TrieLayout> TrieDoubleEndedIterator<L> for TrieDBDoubleEndedIterator<'_, '_, L> {}
@@ -518,34 +467,13 @@ impl<'a, 'cache, L: TrieLayout> TrieDBIterator<'a, 'cache, L> {
 		Ok(Self { db, raw_iter: TrieDBRawIterator::new(db)? })
 	}
 
-	/// Create a new iterator, but limited to a given prefix.
-	pub fn new_prefixed(
-		db: &'a TrieDB<'a, 'cache, L>,
-		prefix: &[u8],
-	) -> Result<Self, TrieHash<L>, CError<L>> { unreachable!() 
 
-}
-
-	/// Create a new iterator, but limited to a given prefix.
-	/// It then do a seek operation from prefixed context (using `seek` lose
-	/// prefix context by default).
-	pub fn new_prefixed_then_seek(
-		db: &'a TrieDB<'a, 'cache, L>,
-		prefix: &[u8],
-		start_at: &[u8],
-	) -> Result<Self, TrieHash<L>, CError<L>> { unreachable!() 
-
-}
 
 	/// Restore an iterator from a raw iterator.
 	pub fn from_raw(db: &'a TrieDB<'a, 'cache, L>, raw_iter: TrieDBRawIterator<L>) -> Self { unreachable!() 
 
 }
 
-	/// Convert the iterator to a raw iterator.
-	pub fn into_raw(self) -> TrieDBRawIterator<L> { unreachable!() 
-
-}
 }
 
 impl<'a, 'cache, L: TrieLayout> TrieIterator<L> for TrieDBIterator<'a, 'cache, L> {
@@ -590,34 +518,13 @@ impl<'a, 'cache, L: TrieLayout> TrieDBKeyIterator<'a, 'cache, L> {
 		Ok(Self { db, raw_iter: TrieDBRawIterator::new(db)? })
 	}
 
-	/// Create a new iterator, but limited to a given prefix.
-	pub fn new_prefixed(
-		db: &'a TrieDB<'a, 'cache, L>,
-		prefix: &[u8],
-	) -> Result<Self, TrieHash<L>, CError<L>> { unreachable!() 
 
-}
-
-	/// Create a new iterator, but limited to a given prefix.
-	/// It then do a seek operation from prefixed context (using `seek` lose
-	/// prefix context by default).
-	pub fn new_prefixed_then_seek(
-		db: &'a TrieDB<'a, 'cache, L>,
-		prefix: &[u8],
-		start_at: &[u8],
-	) -> Result<TrieDBKeyIterator<'a, 'cache, L>, TrieHash<L>, CError<L>> { unreachable!() 
-
-}
 
 	/// Restore an iterator from a raw iterator.
 	pub fn from_raw(db: &'a TrieDB<'a, 'cache, L>, raw_iter: TrieDBRawIterator<L>) -> Self { unreachable!() 
 
 }
 
-	/// Convert the iterator to a raw iterator.
-	pub fn into_raw(self) -> TrieDBRawIterator<L> { unreachable!() 
-
-}
 }
 
 impl<'a, 'cache, L: TrieLayout> TrieIterator<L> for TrieDBKeyIterator<'a, 'cache, L> {

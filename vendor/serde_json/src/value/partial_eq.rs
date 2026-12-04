@@ -24,9 +24,6 @@ fn eq_bool(value: &Value, other: bool) -> bool { unreachable!()
 
 }
 
-fn eq_str(value: &Value, other: &str) -> bool { unreachable!() 
-
-}
 
 impl PartialEq<str> for Value {
     fn eq(&self, other: &str) -> bool { unreachable!() 

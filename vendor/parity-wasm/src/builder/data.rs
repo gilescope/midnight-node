@@ -25,21 +25,7 @@ impl Default for DataSegmentBuilder {
 }
 
 impl<F> DataSegmentBuilder<F> {
-	/// New data segment builder inside the chain context
-	pub fn with_callback(callback: F) -> Self { unreachable!() 
 
-
-
-
-
-
-}
-
-	/// Set offset initialization instruction. `End` instruction will be added automatically.
-	pub fn offset(mut self, instruction: elements::Instruction) -> Self { unreachable!() 
-
-
-}
 
 	/// Set the bytes value of the segment
 	pub fn value(mut self, value: Vec<u8>) -> Self { unreachable!() 

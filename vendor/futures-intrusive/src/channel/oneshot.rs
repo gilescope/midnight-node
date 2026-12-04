@@ -187,25 +187,7 @@ impl<MutexType: RawMutex, T> GenericOneshotChannel<MutexType, T> {
 
 }
 
-    /// Closes the channel.
-    ///
-    /// This will notify waiters about closure, by fulfilling pending `Future`s
-    /// with `None`.
-    /// `send(value)` attempts which follow this call will fail with a
-    /// [`ChannelSendError`].
-    pub fn close(&self) -> CloseStatus { unreachable!() 
 
-}
-
-    /// Returns a future that gets fulfilled when a value is written to the channel
-    /// or the channel is closed.
-    pub fn receive(&self) -> ChannelReceiveFuture<MutexType, T> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<MutexType: RawMutex, T> ChannelReceiveAccess<T>

@@ -92,10 +92,6 @@ impl<C> Tid<C> {
         }
     }
 
-    /// Returns true if the local thread ID was accessed while unwinding.
-    pub(crate) fn is_poisoned(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl<C> fmt::Debug for Tid<C> {

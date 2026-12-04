@@ -130,10 +130,6 @@ impl TraitPair for Pair {
 }
 
 impl Pair {
-	/// Get the seed for this key.
-	pub fn seed(&self) -> Seed { unreachable!() 
-
-}
 
 	/// Exactly as `from_string` except that if no matches are found then, the the first 32
 	/// characters are taken (padded with spaces as necessary) and used as the MiniSecretKey.

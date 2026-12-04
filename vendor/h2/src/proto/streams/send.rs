@@ -71,11 +71,6 @@ impl Send {
         Ok(stream_id)
     }
 
-    pub fn reserve_local(&mut self) -> Result<StreamId, UserError> { unreachable!() 
-
-
-
-}
 
     fn check_headers(fields: &http::HeaderMap) -> Result<(), UserError> {
         // 8.1.2.2. Connection-Specific Header Fields
@@ -96,31 +91,6 @@ impl Send {
         Ok(())
     }
 
-    pub fn send_push_promise<B>(
-        &mut self,
-        frame: frame::PushPromise,
-        buffer: &mut Buffer<Frame<B>>,
-        stream: &mut store::Ptr,
-        task: &mut Option<Waker>,
-    ) -> Result<(), UserError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub fn send_headers<B>(
         &mut self,
@@ -167,37 +137,6 @@ impl Send {
         Ok(())
     }
 
-    /// Send interim informational headers (1xx responses) without changing stream state.
-    /// This allows multiple interim informational responses to be sent before the final response.
-    pub fn send_interim_informational_headers<B>(
-        &mut self,
-        frame: frame::Headers,
-        buffer: &mut Buffer<Frame<B>>,
-        stream: &mut store::Ptr,
-        _counts: &mut Counts,
-        task: &mut Option<Waker>,
-    ) -> Result<(), UserError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Send an explicit RST_STREAM frame
     pub fn send_reset<B>(
@@ -621,7 +560,4 @@ impl Send {
         }
     }
 
-    pub(crate) fn is_extended_connect_protocol_enabled(&self) -> bool { unreachable!() 
-
-}
 }

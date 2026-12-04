@@ -163,12 +163,6 @@ impl Tagged for SigningKey {
 tag_enforcement_test!(SigningKey);
 
 impl SigningKey {
-    /// Samples a new secret key from secure randomness
-    pub fn sample<R: Rng + CryptoRng>(mut rng: R) -> Self { unreachable!() 
-
-
-
-}
 
     /// Returns the corresponding verifying public key
     pub fn verifying_key(&self) -> VerifyingKey { unreachable!() 

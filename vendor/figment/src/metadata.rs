@@ -246,41 +246,6 @@ impl Source {
         }
     }
 
-    /// Returns the location to the source code if `self` is `Source::Code`.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use std::panic::Location;
-    ///
-    /// use figment::Source;
-    ///
-    /// let location = Location::caller();
-    /// let source = Source::Code(location);
-    /// assert_eq!(source.code_location(), Some(location));
-    /// ```
-    pub fn code_location(&self) -> Option<&'static Location<'static>> { unreachable!() 
-
-
-
-
-}
-    /// Returns the custom source location if `self` is `Source::Custom`.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use figment::Source;
-    ///
-    /// let source = Source::Custom("ftp://foo".into());
-    /// assert_eq!(source.custom(), Some("ftp://foo"));
-    /// ```
-    pub fn custom(&self) -> Option<&str> { unreachable!() 
-
-
-
-
-}
 }
 
 /// Displays the source. Location and custom sources are displayed directly.

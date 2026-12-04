@@ -29,36 +29,8 @@ pub mod util {
         }).is_ok()
     }
 
-    #[inline]
-    fn is_alphabetic(c: char) -> bool { unreachable!() 
 
 
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    fn is_numeric(c: char) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    pub fn is_alphanumeric(c: char) -> bool { unreachable!() 
-
-}
 }
 
 pub mod general_category {
@@ -111,10 +83,6 @@ pub mod general_category {
         ('\u{1fbf0}', '\u{1fbf9}')
     ];
 
-    #[inline]
-    pub fn N(c: char) -> bool { unreachable!() 
-
-}
 
 }
 
@@ -356,10 +324,6 @@ pub mod derived_property {
         '\u{3134a}'), ('\u{31350}', '\u{33479}')
     ];
 
-    #[inline]
-    pub fn Alphabetic(c: char) -> bool { unreachable!() 
-
-}
 
     const InCB_Extend_table: &[(char, char)] = &[
         ('\u{300}', '\u{36f}'), ('\u{483}', '\u{489}'), ('\u{591}', '\u{5bd}'), ('\u{5bf}',
@@ -1359,47 +1323,7 @@ pub mod word {
         WC_ZWJ,
     }
 
-    fn bsearch_range_value_table(c: char, r: &[(char, char, WordCat)], default_lower: u32, default_upper: u32) -> (u32, u32, WordCat) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub fn word_category(c: char) -> (u32, u32, WordCat) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     const word_cat_lookup: &[u16] = &[
         0, 14, 23, 23, 23, 23, 25, 31, 37, 37, 39, 44, 56, 67, 79, 83, 93, 104, 111, 121, 143, 162,
@@ -1960,47 +1884,7 @@ pub mod emoji {
         EC_Extended_Pictographic,
     }
 
-    fn bsearch_range_value_table(c: char, r: &[(char, char, EmojiCat)], default_lower: u32, default_upper: u32) -> (u32, u32, EmojiCat) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub fn emoji_category(c: char) -> (u32, u32, EmojiCat) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     const emoji_cat_lookup: &[u8] = &[
         0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
@@ -2178,47 +2062,7 @@ pub mod sentence {
         SC_Upper,
     }
 
-    fn bsearch_range_value_table(c: char, r: &[(char, char, SentenceCat)], default_lower: u32, default_upper: u32) -> (u32, u32, SentenceCat) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub fn sentence_category(c: char) -> (u32, u32, SentenceCat) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     const sentence_cat_lookup: &[u16] = &[
         0, 19, 31, 154, 247, 314, 323, 334, 376, 410, 529, 580, 589, 600, 613, 619, 630, 644, 651,

@@ -85,30 +85,6 @@ impl UninitSlice {
 
 }
 
-    /// Write a single byte at the specified offset.
-    ///
-    /// # Panics
-    ///
-    /// The function panics if `index` is out of bounds.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use bytes::buf::UninitSlice;
-    ///
-    /// let mut data = [b'f', b'o', b'o'];
-    /// let slice = unsafe { UninitSlice::from_raw_parts_mut(data.as_mut_ptr(), 3) };
-    ///
-    /// slice.write_byte(0, b'b');
-    ///
-    /// assert_eq!(b"boo", &data[..]);
-    /// ```
-    #[inline]
-    pub fn write_byte(&mut self, index: usize, byte: u8) { unreachable!() 
-
-
-
-}
 
     /// Copies bytes from `src` into `self`.
     ///

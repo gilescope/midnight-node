@@ -29,10 +29,6 @@ impl<'a> Drop for Fuse<'a> {
 }
 
 impl<'a> Fuse<'a> {
-    #[inline]
-    fn panicked(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl<I> PanicFuse<I> {

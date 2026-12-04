@@ -45,53 +45,16 @@ impl Context {
 
 }
 
-    /// Copy context with new precision value
-    pub fn with_precision(&self, precision: NonZeroU64) -> Self { unreachable!() 
 
 
 
 
-}
-
-    /// Copy context with new precision value
-    pub fn with_prec<T: ToPrimitive>(&self, precision: T) -> Option<Self> { unreachable!() 
-
-
-
-
-}
-
-    /// Copy context with new rounding mode
-    pub fn with_rounding_mode(&self, mode: RoundingMode) -> Self { unreachable!() 
-
-
-
-
-}
-
-    /// Rounding mode 'Down' for truncating results when
-    /// proper rounding is not necessary
-    pub(crate) fn new_truncating(prec: u64) -> Self { unreachable!() 
-
-
-
-
-}
-
-    /// Return maximum precision
-    pub fn precision(&self) -> NonZeroU64 { unreachable!() 
-
-}
 
     /// Return rounding mode
     pub fn rounding_mode(&self) -> RoundingMode { unreachable!() 
 
 }
 
-    /// Round decimal to precision in this context, using rounding-mode
-    pub fn round_decimal(&self, n: BigDecimal) -> BigDecimal { unreachable!() 
-
-}
 
     /// Round decimal to precision in this context, using rounding-mode
     pub fn round_decimal_ref<'a, D: Into<BigDecimalRef<'a>>>(&self, n: D) -> BigDecimal { unreachable!() 
@@ -99,24 +62,7 @@ impl Context {
 
 }
 
-    /// Round the bigint to the context's precision, returning it along with
-    /// the scale indicating how man digits were removed
-    #[allow(dead_code)]
-    pub(crate) fn round_bigint(
-        self, n: num_bigint::BigInt
-    ) -> WithScale<num_bigint::BigInt> { unreachable!() 
 
-}
-
-    /// Round the biguint to the context's precision, returning it along with
-    /// the scale indicating how man digits were removed
-    #[allow(dead_code)]
-    pub(crate) fn round_biguint(
-        self, n: num_bigint::BigUint
-    ) -> WithScale<num_bigint::BigUint> { unreachable!() 
-
-
-}
 
     /// Round digits x and y with the rounding mode
     #[allow(dead_code)]
@@ -124,18 +70,6 @@ impl Context {
 
 }
 
-    /// Round digits x and y with the rounding mode
-    #[allow(dead_code)]
-    pub(crate) fn round_pair_with_carry(
-        &self,
-        sign: Sign,
-        x: u8,
-        y: u8,
-        trailing_zeros: bool,
-        carry: &mut u8,
-    ) -> u8 { unreachable!() 
-
-}
 
     /// Multiply two decimals, returning product rounded to this Context's precision
     ///
@@ -195,26 +129,7 @@ impl stdlib::default::Default for Context {
 }
 
 impl Context {
-    /// Add two big digit references
-    pub fn add_refs<'a, 'b, A, B>(&self, a: A, b: B) -> BigDecimal
-    where
-        A: Into<BigDecimalRef<'a>>,
-        B: Into<BigDecimalRef<'b>>,
-    { unreachable!() 
 
-
-
-}
-
-    /// Add two decimal refs, storing value in dest
-    pub fn add_refs_into<'a, 'b, A, B>(&self, a: A, b: B, dest: &mut BigDecimal)
-    where
-        A: Into<BigDecimalRef<'a>>,
-        B: Into<BigDecimalRef<'b>>,
-    { unreachable!() 
-
-
-}
 }
 
 

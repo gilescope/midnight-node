@@ -106,14 +106,6 @@ impl<F: ff::Field> CubicExtField<F> {
         }
     }
 
-    #[inline]
-    pub fn double(&self) -> Self { unreachable!() 
-
-
-
-
-
-}
 
     #[inline]
     pub fn add(&self, other: &Self) -> Self { unreachable!() 
@@ -124,23 +116,7 @@ impl<F: ff::Field> CubicExtField<F> {
 
 }
 
-    #[inline]
-    pub fn sub(&self, other: &Self) -> Self { unreachable!() 
 
-
-
-
-
-}
-
-    #[inline]
-    pub fn neg(&self) -> Self { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<F: ff::Field> CubicExtField<F>
@@ -153,19 +129,8 @@ where
 
 }
 
-    pub fn mul_assign(&mut self, rhs: &Self) { unreachable!() 
-
-}
-
-    pub fn square(el: &Self) -> Self { unreachable!() 
 
 
-
-}
-
-    pub fn square_assign(&mut self) { unreachable!() 
-
-}
 }
 
 impl<F: ExtField> ff::Field for CubicExtField<F>

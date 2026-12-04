@@ -104,22 +104,7 @@ impl Config {
         })
     }
 
-    /// Set the noise prologue.
-    pub fn with_prologue(mut self, prologue: Vec<u8>) -> Self { unreachable!() 
 
-
-}
-
-    /// Set WebTransport certhashes extension.
-    ///
-    /// In case of initiator, these certhashes will be used to validate the ones reported by
-    /// responder.
-    ///
-    /// In case of responder, these certhashes will be reported to initiator.
-    pub fn with_webtransport_certhashes(mut self, certhashes: HashSet<Multihash<64>>) -> Self { unreachable!() 
-
-
-}
 
     fn into_responder<S: AsyncRead + AsyncWrite>(self, socket: S) -> Result<State<S>, Error> {
         let session = noise_params_into_builder(

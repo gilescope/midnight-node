@@ -79,65 +79,15 @@ where
         })
     }
 
-    /// Returns the endianness.
-    pub fn endian(&self) -> Elf::Endian { unreachable!() 
 
-}
 
-    /// Returns the raw data.
-    pub fn data(&self) -> R { unreachable!() 
 
-}
 
-    /// Returns the raw ELF file header.
-    #[deprecated(note = "Use `elf_header` instead")]
-    pub fn raw_header(&self) -> &'data Elf { unreachable!() 
 
-}
 
-    /// Returns the raw ELF segments.
-    #[deprecated(note = "Use `elf_program_headers` instead")]
-    pub fn raw_segments(&self) -> &'data [Elf::ProgramHeader] { unreachable!() 
 
-}
 
-    /// Get the raw ELF file header.
-    pub fn elf_header(&self) -> &'data Elf { unreachable!() 
 
-}
-
-    /// Get the raw ELF program headers.
-    ///
-    /// Returns an empty slice if the file has no program headers.
-    pub fn elf_program_headers(&self) -> &'data [Elf::ProgramHeader] { unreachable!() 
-
-}
-
-    /// Get the ELF section table.
-    ///
-    /// Returns an empty section table if the file has no section headers.
-    pub fn elf_section_table(&self) -> &SectionTable<'data, Elf, R> { unreachable!() 
-
-}
-
-    /// Get the ELF symbol table.
-    ///
-    /// Returns an empty symbol table if the file has no symbol table.
-    pub fn elf_symbol_table(&self) -> &SymbolTable<'data, Elf, R> { unreachable!() 
-
-}
-
-    /// Get the ELF dynamic symbol table.
-    ///
-    /// Returns an empty symbol table if the file has no dynamic symbol table.
-    pub fn elf_dynamic_symbol_table(&self) -> &SymbolTable<'data, Elf, R> { unreachable!() 
-
-}
-
-    /// Get a mapping for linked relocation sections.
-    pub fn elf_relocation_sections(&self) -> &RelocationSections { unreachable!() 
-
-}
 
     fn raw_section_by_name<'file>(
         &'file self,

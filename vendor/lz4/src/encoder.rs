@@ -47,47 +47,13 @@ impl EncoderBuilder {
 
 }
 
-    pub fn block_size(&mut self, block_size: BlockSize) -> &mut Self { unreachable!() 
 
 
-}
-
-    pub fn block_mode(&mut self, block_mode: BlockMode) -> &mut Self { unreachable!() 
 
 
-}
-
-    pub fn block_checksum(&mut self, block_checksum: BlockChecksum) -> &mut Self { unreachable!() 
 
 
-}
 
-    pub fn checksum(&mut self, checksum: ContentChecksum) -> &mut Self { unreachable!() 
-
-
-}
-
-    pub fn level(&mut self, level: u32) -> &mut Self { unreachable!() 
-
-
-}
-
-    pub fn auto_flush(&mut self, auto_flush: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Favor decompression speed over compression ratio. Requires compression
-    /// level >=10.
-    pub fn favor_dec_speed(&mut self, favor_dec_speed: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    pub fn content_size(&mut self, content_size: u64) -> &mut Self { unreachable!() 
-
-
-}
 
     pub fn build<W: Write>(&self, w: W) -> Result<Encoder<W>> { unreachable!() 
 
@@ -146,10 +112,6 @@ impl<W: Write> Encoder<W> {
 
 
 
-    /// Immutable writer reference.
-    pub fn writer(&self) -> &W { unreachable!() 
-
-}
 
     /// This function is used to flag that this session of compression is done
     /// with. The stream is finished up (final bytes are written), and then the

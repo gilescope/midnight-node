@@ -102,10 +102,6 @@ where
         ReseedingRng(BlockRng::new(ReseedingCore::new(rng, threshold, reseeder)))
     }
 
-    /// Reseed the internal PRNG.
-    pub fn reseed(&mut self) -> Result<(), Error> { unreachable!() 
-
-}
 }
 
 // TODO: this should be implemented for any type where the inner type

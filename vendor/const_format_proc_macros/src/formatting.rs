@@ -87,15 +87,6 @@ impl FormattingFlags {
         Ident::new(name, Span::mixed_site())
     }
 
-    #[allow(dead_code)]
-    pub(crate) fn len_method_name(self) -> Ident { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl ToTokens for FormattingFlags {

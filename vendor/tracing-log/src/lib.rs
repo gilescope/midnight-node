@@ -154,11 +154,6 @@ mod interest_cache;
 )]
 pub use crate::interest_cache::InterestCacheConfig;
 
-/// Format a log record as a trace event in the current span.
-pub fn format_trace(record: &log::Record<'_>) -> io::Result<()> { unreachable!() 
-
-
-}
 
 // XXX(eliza): this is factored out so that we don't have to deal with the pub
 // function `format_trace`'s `Result` return type...maybe we should get rid of

@@ -18,19 +18,7 @@ impl<'de, F> Deserializer<'de, F>
 where
     F: Flavor<'de> + 'de,
 {
-    /// Obtain a Deserializer from a slice of bytes
-    pub fn from_flavor(flavor: F) -> Self { unreachable!() 
 
-
-
-
-}
-
-    /// Return the remaining (unused) bytes in the Deserializer along with any
-    /// additional data provided by the [`Flavor`]
-    pub fn finalize(self) -> Result<F::Remainder> { unreachable!() 
-
-}
 }
 
 impl<'de> Deserializer<'de, Slice<'de>> {
@@ -62,24 +50,6 @@ impl<'de, F: Flavor<'de>> Deserializer<'de, F> {
         self.try_take_varint_u64().map(|u| u as usize)
     }
 
-    #[inline]
-    fn try_take_varint_u16(&mut self) -> Result<u16> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[inline]
     fn try_take_varint_u32(&mut self) -> Result<u32> {
@@ -585,9 +555,6 @@ impl<'de, F: Flavor<'de>> serde::de::EnumAccess<'de> for &mut Deserializer<'de, 
     }
 }
 
-fn de_zig_zag_i16(n: u16) -> i16 { unreachable!() 
-
-}
 
 fn de_zig_zag_i32(n: u32) -> i32 {
     ((n >> 1) as i32) ^ (-((n & 0b1) as i32))
@@ -597,6 +564,3 @@ fn de_zig_zag_i64(n: u64) -> i64 {
     ((n >> 1) as i64) ^ (-((n & 0b1) as i64))
 }
 
-fn de_zig_zag_i128(n: u128) -> i128 { unreachable!() 
-
-}

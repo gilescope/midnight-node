@@ -22,18 +22,7 @@ impl<T> FromStd<T> {
 
 }
 
-    /// Returns a mutable reference to the wrapped value.
-    #[inline]
-    pub fn inner_mut(&mut self) -> &mut T { unreachable!() 
 
-}
-
-    /// Wraps a mutable reference to IO type.
-    #[inline]
-    pub fn new_mut(inner: &mut T) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Wraps a boxed IO type.
     #[cfg(feature = "alloc")]
@@ -149,18 +138,7 @@ impl<T> ToStd<T> {
 
 }
 
-    /// Returns a mutable reference to the wrapped value.
-    #[inline]
-    pub fn inner_mut(&mut self) -> &mut T { unreachable!() 
 
-}
-
-    /// Wraps a mutable reference to IO type.
-    #[inline]
-    pub fn new_mut(inner: &mut T) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Wraps a boxed IO type.
     #[cfg(feature = "alloc")]

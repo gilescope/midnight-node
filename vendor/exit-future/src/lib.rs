@@ -40,10 +40,6 @@ impl Exit {
 pub struct Signal(oneshot::Sender<()>);
 
 impl Signal {
-    /// Fire the signal manually.
-    pub fn fire(self) -> Result<(), ()> { unreachable!() 
-
-}
 }
 
 /// Create a signal and exit pair. `Exit` is a future that resolves when the `Signal` object is

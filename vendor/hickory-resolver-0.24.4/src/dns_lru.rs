@@ -221,51 +221,6 @@ impl DnsLru {
         lookup
     }
 
-    /// inserts a record based on the name and type.
-    ///
-    /// # Arguments
-    ///
-    /// * `original_query` - is used for matching the records that should be returned
-    /// * `records` - the records will be partitioned by type and name for storage in the cache
-    /// * `now` - current time for use in associating TTLs
-    ///
-    /// # Return
-    ///
-    /// This should always return some records, but will be None if there are no records or the original_query matches none
-    pub fn insert_records(
-        &self,
-        original_query: Query,
-        records: impl Iterator<Item = Record>,
-        now: Instant,
-    ) -> Option<Lookup> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Generally for inserting a set of records that have already been cached, but with a different Query.
     pub(crate) fn duplicate(&self, query: Query, lookup: Lookup, ttl: u32, now: Instant) -> Lookup {

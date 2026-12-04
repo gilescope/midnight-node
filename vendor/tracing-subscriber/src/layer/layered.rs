@@ -67,23 +67,7 @@ where
     L: Layer<S>,
     S: Subscriber,
 {
-    /// Returns `true` if this [`Subscriber`] is the same type as `T`.
-    pub fn is<T: Any>(&self) -> bool { unreachable!() 
 
-}
-
-    /// Returns some reference to this [`Subscriber`] value if it is of type `T`,
-    /// or `None` if it isn't.
-    pub fn downcast_ref<T: Any>(&self) -> Option<&T> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 impl<L, S> Subscriber for Layered<L, S>

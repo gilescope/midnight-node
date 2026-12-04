@@ -22,41 +22,6 @@ impl RootCertStore {
         Self { roots: Vec::new() }
     }
 
-    /// Parse the given DER-encoded certificates and add all that can be parsed
-    /// in a best-effort fashion.
-    ///
-    /// This is because large collections of root certificates often
-    /// include ancient or syntactically invalid certificates.
-    ///
-    /// Returns the number of certificates added, and the number that were ignored.
-    pub fn add_parsable_certificates<'a>(
-        &mut self,
-        der_certs: impl IntoIterator<Item = CertificateDer<'a>>,
-    ) -> (usize, usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Add a single DER-encoded certificate to the store.
     ///
@@ -76,19 +41,6 @@ impl RootCertStore {
         Ok(())
     }
 
-    /// Return the DER encoded [`DistinguishedName`] of each trust anchor subject in the root
-    /// cert store.
-    ///
-    /// Each [`DistinguishedName`] will be a DER-encoded X.500 distinguished name, per
-    /// [RFC 5280 A.1], including the outer `SEQUENCE`.
-    ///
-    /// [RFC 5280 A.1]: https://www.rfc-editor.org/rfc/rfc5280#appendix-A.1
-    pub fn subjects(&self) -> Vec<DistinguishedName> { unreachable!() 
-
-
-
-
-}
 
     /// Return true if there are no certificates.
     pub fn is_empty(&self) -> bool {

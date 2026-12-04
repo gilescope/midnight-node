@@ -188,76 +188,7 @@ pub struct WasmBacktrace {
 }
 
 impl WasmBacktrace {
-    /// Captures a trace of the WebAssembly frames on the stack for the
-    /// provided store.
-    ///
-    /// This will return a [`WasmBacktrace`] which holds captured
-    /// [`FrameInfo`]s for each frame of WebAssembly on the call stack of the
-    /// current thread. If no WebAssembly is on the stack then the returned
-    /// backtrace will have no frames in it.
-    ///
-    /// Note that this function will respect the [`Config::wasm_backtrace`]
-    /// configuration option and will return an empty backtrace if that is
-    /// disabled. To always capture a backtrace use the
-    /// [`WasmBacktrace::force_capture`] method.
-    ///
-    /// Also note that this function will only capture frames from the
-    /// specified `store` on the stack, ignoring frames from other stores if
-    /// present.
-    ///
-    /// [`Config::wasm_backtrace`]: crate::Config::wasm_backtrace
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use wasmtime::*;
-    /// # fn main() -> Result<()> {
-    /// let engine = Engine::default();
-    /// let module = Module::new(
-    ///     &engine,
-    ///     r#"
-    ///         (module
-    ///             (import "" "" (func $host))
-    ///             (func $foo (export "f") call $bar)
-    ///             (func $bar call $host)
-    ///         )
-    ///     "#,
-    /// )?;
-    ///
-    /// let mut store = Store::new(&engine, ());
-    /// let func = Func::wrap(&mut store, |cx: Caller<'_, ()>| {
-    ///     let trace = WasmBacktrace::capture(&cx);
-    ///     println!("{trace:?}");
-    /// });
-    /// let instance = Instance::new(&mut store, &module, &[func.into()])?;
-    /// let func = instance.get_typed_func::<(), ()>(&mut store, "f")?;
-    /// func.call(&mut store, ())?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn capture(store: impl AsContext) -> WasmBacktrace { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Unconditionally captures a trace of the WebAssembly frames on the stack
-    /// for the provided store.
-    ///
-    /// Same as [`WasmBacktrace::capture`] except that it disregards the
-    /// [`Config::wasm_backtrace`](crate::Config::wasm_backtrace) setting and
-    /// always captures a backtrace.
-    pub fn force_capture(store: impl AsContext) -> WasmBacktrace { unreachable!() 
-
-
-}
 
     fn from_captured(
         store: &StoreOpaque,
@@ -338,11 +269,6 @@ impl WasmBacktrace {
         }
     }
 
-    /// Returns a list of function frames in WebAssembly this backtrace
-    /// represents.
-    pub fn frames(&self) -> &[FrameInfo] { unreachable!() 
-
-}
 }
 
 impl fmt::Display for WasmBacktrace {
@@ -549,22 +475,6 @@ impl FrameInfo {
         Some(self.instr?.file_offset()? as usize)
     }
 
-    /// Returns the offset from the original wasm module's function to this
-    /// frame's program counter.
-    ///
-    /// The offset here is the offset from the beginning of the defining
-    /// function of this frame (within the wasm module) to the instruction this
-    /// frame points to.
-    ///
-    /// Note that `None` may be returned if the original module was not
-    /// compiled with mapping information to yield this information. This is
-    /// controlled by the
-    /// [`Config::generate_address_map`](crate::Config::generate_address_map)
-    /// configuration option.
-    pub fn func_offset(&self) -> Option<usize> { unreachable!() 
-
-
-}
 
     /// Returns the debug symbols found, if any, for this function frame.
     ///

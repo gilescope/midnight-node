@@ -50,21 +50,6 @@ impl StorageProof {
 		StorageProof { trie_nodes: BTreeSet::from_iter(trie_nodes) }
 	}
 
-	/// Constructs a storage proof from a subset of encoded trie nodes in a storage backend.
-	///
-	/// Returns an error if the provided subset of encoded trie nodes contains duplicates.
-	pub fn new_with_duplicate_nodes_check(
-		trie_nodes: impl IntoIterator<Item = Vec<u8>>,
-	) -> Result<Self, StorageProofError> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 	/// Returns a new empty proof.
 	///
@@ -96,20 +81,12 @@ impl StorageProof {
 		self.trie_nodes.iter()
 	}
 
-	/// Convert into plain node vector.
-	pub fn into_nodes(self) -> BTreeSet<Vec<u8>> { unreachable!() 
-
-}
 
 	/// Creates a [`MemoryDB`](crate::MemoryDB) from `Self`.
 	pub fn into_memory_db<H: Hasher>(self) -> crate::MemoryDB<H> {
 		self.into()
 	}
 
-	/// Creates a [`MemoryDB`](crate::MemoryDB) from `Self` reference.
-	pub fn to_memory_db<H: Hasher>(&self) -> crate::MemoryDB<H> { unreachable!() 
-
-}
 
 	/// Merges multiple storage proofs covering potentially different sets of keys into one proof
 	/// covering all keys. The merged proof output may be smaller than the aggregate size of the
@@ -134,25 +111,7 @@ impl StorageProof {
 		crate::encode_compact::<Layout<H>, crate::MemoryDB<H>>(&db, &root)
 	}
 
-	/// Encode as a compact proof with default trie layout.
-	pub fn to_compact_proof<H: Hasher>(
-		&self,
-		root: H::Out,
-	) -> Result<CompactProof, crate::CompactProofError<H::Out, crate::Error<H::Out>>> { unreachable!() 
 
-
-}
-
-	/// Returns the estimated encoded size of the compact proof.
-	///
-	/// Running this operation is a slow operation (build the whole compact proof) and should only
-	/// be in non sensitive path.
-	///
-	/// Return `None` on error.
-	pub fn encoded_compact_size<H: Hasher>(self, root: H::Out) -> Option<usize> { unreachable!() 
-
-
-}
 }
 
 impl<H: Hasher> From<StorageProof> for crate::MemoryDB<H> {
@@ -183,51 +142,7 @@ impl CompactProof {
 		self.encoded_nodes.iter().map(Vec::as_slice)
 	}
 
-	/// Decode to a full storage_proof.
-	///
-	/// The decoded root is always checked against `expected_root`.
-	pub fn to_storage_proof<H: Hasher>(
-		&self,
-		expected_root: &H::Out,
-	) -> Result<(StorageProof, H::Out), crate::CompactProofError<H::Out, crate::Error<H::Out>>> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Convert self into a [`MemoryDB`](crate::MemoryDB).
-	///
-	/// `expected_root` is the expected root of this compact proof. The decoded root is always
-	/// checked against it.
-	///
-	/// Returns the memory db and the root of the trie.
-	pub fn to_memory_db<H: Hasher>(
-		&self,
-		expected_root: &H::Out,
-	) -> Result<(crate::MemoryDB<H>, H::Out), crate::CompactProofError<H::Out, crate::Error<H::Out>>>
-	{ unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

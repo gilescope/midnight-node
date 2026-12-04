@@ -242,61 +242,10 @@ impl StoreLimitsBuilder {
         self
     }
 
-    /// The maximum number of elements in a table.
-    ///
-    /// Growing a table beyond this limit will fail. This limit is applied to
-    /// each table individually, so if a wasm module has multiple tables then
-    /// they're all allowed to reach up to the `limit` specified.
-    ///
-    /// By default, table elements will not be limited.
-    pub fn table_elements(mut self, limit: usize) -> Self { unreachable!() 
 
 
-}
-
-    /// The maximum number of instances that can be created for a [`Store`](crate::Store).
-    ///
-    /// Module instantiation will fail if this limit is exceeded.
-    ///
-    /// This value defaults to 10,000.
-    pub fn instances(mut self, limit: usize) -> Self { unreachable!() 
 
 
-}
-
-    /// The maximum number of tables that can be created for a [`Store`](crate::Store).
-    ///
-    /// Module instantiation will fail if this limit is exceeded.
-    ///
-    /// This value defaults to 10,000.
-    pub fn tables(mut self, tables: usize) -> Self { unreachable!() 
-
-
-}
-
-    /// The maximum number of linear memories that can be created for a [`Store`](crate::Store).
-    ///
-    /// Instantiation will fail with an error if this limit is exceeded.
-    ///
-    /// This value defaults to 10,000.
-    pub fn memories(mut self, memories: usize) -> Self { unreachable!() 
-
-
-}
-
-    /// Indicates that a trap should be raised whenever a growth operation
-    /// would fail.
-    ///
-    /// This operation will force `memory.grow` and `table.grow` instructions
-    /// to raise a trap on failure instead of returning -1. This is not
-    /// necessarily spec-compliant, but it can be quite handy when debugging a
-    /// module that fails to allocate memory and might behave oddly as a result.
-    ///
-    /// This value defaults to `false`.
-    pub fn trap_on_grow_failure(mut self, trap: bool) -> Self { unreachable!() 
-
-
-}
 
     /// Consumes this builder and returns the [`StoreLimits`].
     pub fn build(self) -> StoreLimits {

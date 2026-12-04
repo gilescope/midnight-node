@@ -20,10 +20,6 @@ impl Func {
 		self.0
 	}
 
-	/// Function signature type reference (mutable).
-	pub fn type_ref_mut(&mut self) -> &mut u32 { unreachable!() 
-
-}
 }
 
 impl Serialize for Func {
@@ -60,10 +56,6 @@ impl Local {
 
 }
 
-	/// Type of the locals.
-	pub fn value_type(&self) -> ValueType { unreachable!() 
-
-}
 }
 
 impl Deserialize for Local {
@@ -104,27 +96,9 @@ impl FuncBody {
 
 }
 
-	/// Locals declared in function body.
-	pub fn locals(&self) -> &[Local] { unreachable!() 
 
-}
 
-	/// Instruction list of the function body. Minimal instruction list
-	///
-	/// is just `&[Instruction::End]`
-	pub fn code(&self) -> &Instructions { unreachable!() 
 
-}
-
-	/// Locals declared in function body (mutable).
-	pub fn locals_mut(&mut self) -> &mut Vec<Local> { unreachable!() 
-
-}
-
-	/// Instruction list of the function body (mutable).
-	pub fn code_mut(&mut self) -> &mut Instructions { unreachable!() 
-
-}
 }
 
 impl Deserialize for FuncBody {

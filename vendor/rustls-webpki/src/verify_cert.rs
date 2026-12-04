@@ -211,22 +211,8 @@ impl<'p> VerifiedPath<'p> {
         }
     }
 
-    /// Yields a (double-ended) iterator over the intermediate certificates in this path.
-    pub fn intermediate_certificates(&'p self) -> IntermediateIterator<'p> { unreachable!() 
 
 
-
-}
-
-    /// Yields the end-entity certificate for this path.
-    pub fn end_entity(&self) -> &'p EndEntityCert<'p> { unreachable!() 
-
-}
-
-    /// Yields the trust anchor for this path.
-    pub fn anchor(&self) -> &'p TrustAnchor<'p> { unreachable!() 
-
-}
 }
 
 /// Iterator over a path's intermediate certificates.

@@ -85,26 +85,7 @@ where
     /// This provides the equivalent of 96-bits of symmetric security.
     pub const MIN_SIZE: usize = 24;
 
-    /// Create a new secret key from a scalar value.
-    ///
-    /// # Returns
-    ///
-    /// This will return a none if the scalar is all-zero.
-    pub fn from_scalar(scalar: impl Into<ScalarValue<C>>) -> CtOption<Self> { unreachable!() 
 
-
-}
-
-    /// Borrow the inner secret [`ScalarValue`] value.
-    ///
-    /// <div class="warning">
-    /// <b>Security Warning</b>
-    ///
-    /// This value is key material. Please treat it with the care it deserves!
-    /// </div>
-    pub fn as_scalar_value(&self) -> &ScalarValue<C> { unreachable!() 
-
-}
 
     /// Get the secret [`NonZeroScalar`] value for this key.
     ///
@@ -356,11 +337,6 @@ where
 
 }
 
-    /// Deprecated: Generate a random [`SecretKey`].
-    #[deprecated(since = "0.14.0", note = "use the `Generate` trait instead")]
-    pub fn random<R: CryptoRng + ?Sized>(rng: &mut R) -> Self { unreachable!() 
-
-}
 }
 
 impl<C> ConstantTimeEq for SecretKey<C>

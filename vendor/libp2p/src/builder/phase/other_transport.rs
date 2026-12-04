@@ -218,17 +218,6 @@ impl<Provider, T: AuthenticatedMultiplexedTransport>
 impl<Provider, T: AuthenticatedMultiplexedTransport>
     SwarmBuilder<Provider, OtherTransportPhase<T>>
 {
-    pub fn with_behaviour<B, R: TryIntoBehaviour<B>>(
-        self,
-        constructor: impl FnOnce(&libp2p_identity::Keypair) -> R,
-    ) -> Result<SwarmBuilder<Provider, SwarmPhase<T, B>>, R::Error> { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 pub trait TryIntoTransport<T>: private::Sealed<Self::Error> {

@@ -55,50 +55,5 @@ impl<N: NonceSequence> core::fmt::Debug for SealingKey<N> {
 }
 
 impl<N: NonceSequence> SealingKey<N> {
-    /// Encrypts and signs (“seals”) data in place, appending the tag to the
-    /// resulting ciphertext.
-    ///
-    /// `key.seal_in_place_append_tag(aad, in_out)` is equivalent to:
-    ///
-    /// ```skip
-    /// key.seal_in_place_separate_tag(aad, in_out.as_mut())
-    ///     .map(|tag| in_out.extend(tag.as_ref()))
-    /// ```
-    #[inline]
-    pub fn seal_in_place_append_tag<A, InOut>(
-        &mut self,
-        aad: Aad<A>,
-        in_out: &mut InOut,
-    ) -> Result<(), error::Unspecified>
-    where
-        A: AsRef<[u8]>,
-        InOut: AsMut<[u8]> + for<'in_out> Extend<&'in_out u8>,
-    { unreachable!() 
 
-
-}
-
-    /// Encrypts and signs (“seals”) data in place.
-    ///
-    /// `aad` is the additional authenticated data (AAD), if any. This is
-    /// authenticated but not encrypted. The type `A` could be a byte slice
-    /// `&[u8]`, a byte array `[u8; N]` for some constant `N`, `Vec<u8>`, etc.
-    /// If there is no AAD then use `Aad::empty()`.
-    ///
-    /// The plaintext is given as the input value of `in_out`. `seal_in_place()`
-    /// will overwrite the plaintext with the ciphertext and return the tag.
-    /// For most protocols, the caller must append the tag to the ciphertext.
-    /// The tag will be `self.algorithm.tag_len()` bytes long.
-    #[inline]
-    pub fn seal_in_place_separate_tag<A>(
-        &mut self,
-        aad: Aad<A>,
-        in_out: &mut [u8],
-    ) -> Result<Tag, error::Unspecified>
-    where
-        A: AsRef<[u8]>,
-    { unreachable!() 
-
-
-}
 }

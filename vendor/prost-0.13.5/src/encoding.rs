@@ -816,14 +816,6 @@ pub mod message {
         )
     }
 
-    pub fn encode_repeated<M>(tag: u32, messages: &[M], buf: &mut impl BufMut)
-    where
-        M: Message,
-    { unreachable!() 
-
-
-
-}
 
     pub fn merge_repeated<M>(
         wire_type: WireType,
@@ -902,31 +894,7 @@ pub mod group {
 
 }
 
-    pub fn encode_repeated<M>(tag: u32, messages: &[M], buf: &mut impl BufMut)
-    where
-        M: Message,
-    { unreachable!() 
 
-
-
-}
-
-    pub fn merge_repeated<M>(
-        tag: u32,
-        wire_type: WireType,
-        messages: &mut Vec<M>,
-        buf: &mut impl Buf,
-        ctx: DecodeContext,
-    ) -> Result<(), DecodeError>
-    where
-        M: Message + Default,
-    { unreachable!() 
-
-
-
-
-
-}
 
     #[inline]
     pub fn encoded_len<M>(tag: u32, msg: &M) -> usize
@@ -936,13 +904,6 @@ pub mod group {
 
 }
 
-    #[inline]
-    pub fn encoded_len_repeated<M>(tag: u32, messages: &[M]) -> usize
-    where
-        M: Message,
-    { unreachable!() 
-
-}
 }
 
 /// Rust doesn't have a `Map` trait, so macros are currently the best way to be

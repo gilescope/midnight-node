@@ -207,20 +207,6 @@ pub enum CallHook {
 }
 
 impl CallHook {
-    /// Indicates the VM is entering host code (exiting WebAssembly code)
-    pub fn entering_host(&self) -> bool { unreachable!() 
-
-
-
-
-}
-    /// Indicates the VM is exiting host code (entering WebAssembly code)
-    pub fn exiting_host(&self) -> bool { unreachable!() 
-
-
-
-
-}
 }
 
 /// Internal contents of a `Store<T>` that live on the heap.
@@ -676,40 +662,6 @@ impl<T> Store<T> {
         self.inner.flush_fiber_stack();
     }
 
-    /// Consumes this [`Store`], destroying it, and returns the underlying data.
-    pub fn into_data(mut self) -> T { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Configures the [`ResourceLimiter`] used to limit resource creation
     /// within this [`Store`].
@@ -803,10 +755,6 @@ impl<T> Store<T> {
 
 }
 
-    /// Returns the [`Engine`] that this store is associated with.
-    pub fn engine(&self) -> &Engine { unreachable!() 
-
-}
 
     /// Perform garbage collection.
     ///
@@ -827,71 +775,8 @@ impl<T> Store<T> {
 
 }
 
-    /// Returns the amount fuel in this [`Store`]. When fuel is enabled, it must
-    /// be configured via [`Store::set_fuel`].
-    ///
-    /// # Errors
-    ///
-    /// This function will return an error if fuel consumption is not enabled
-    /// via [`Config::consume_fuel`](crate::Config::consume_fuel).
-    pub fn get_fuel(&self) -> Result<u64> { unreachable!() 
 
-}
 
-    /// Set the fuel to this [`Store`] for wasm to consume while executing.
-    ///
-    /// For this method to work fuel consumption must be enabled via
-    /// [`Config::consume_fuel`](crate::Config::consume_fuel). By default a
-    /// [`Store`] starts with 0 fuel for wasm to execute with (meaning it will
-    /// immediately trap). This function must be called for the store to have
-    /// some fuel to allow WebAssembly to execute.
-    ///
-    /// Most WebAssembly instructions consume 1 unit of fuel. Some
-    /// instructions, such as `nop`, `drop`, `block`, and `loop`, consume 0
-    /// units, as any execution cost associated with them involves other
-    /// instructions which do consume fuel.
-    ///
-    /// Note that when fuel is entirely consumed it will cause wasm to trap.
-    ///
-    /// # Errors
-    ///
-    /// This function will return an error if fuel consumption is not enabled via
-    /// [`Config::consume_fuel`](crate::Config::consume_fuel).
-    pub fn set_fuel(&mut self, fuel: u64) -> Result<()> { unreachable!() 
-
-}
-
-    /// Configures a [`Store`] to yield execution of async WebAssembly code
-    /// periodically.
-    ///
-    /// When a [`Store`] is configured to consume fuel with
-    /// [`Config::consume_fuel`](crate::Config::consume_fuel) this method will
-    /// configure WebAssembly to be suspended and control will be yielded back to the
-    /// caller every `interval` units of fuel consumed. This is only suitable with use of
-    /// a store associated with an [async config](crate::Config::async_support) because
-    /// only then are futures used and yields are possible.
-    ///
-    /// The purpose of this behavior is to ensure that futures which represent
-    /// execution of WebAssembly do not execute too long inside their
-    /// `Future::poll` method. This allows for some form of cooperative
-    /// multitasking where WebAssembly will voluntarily yield control
-    /// periodically (based on fuel consumption) back to the running thread.
-    ///
-    /// Note that futures returned by this crate will automatically flag
-    /// themselves to get re-polled if a yield happens. This means that
-    /// WebAssembly will continue to execute, just after giving the host an
-    /// opportunity to do something else.
-    ///
-    /// The `interval` parameter indicates how much fuel should be
-    /// consumed between yields of an async future. When fuel runs out wasm will trap.
-    ///
-    /// # Error
-    ///
-    /// This method will error if it is not called on a store associated with an [async
-    /// config](crate::Config::async_support).
-    pub fn fuel_async_yield_interval(&mut self, interval: Option<u64>) -> Result<()> { unreachable!() 
-
-}
 
     /// Sets the epoch deadline to a certain number of ticks in the future.
     ///
@@ -992,14 +877,7 @@ impl<T> Store<T> {
 }
 
 impl<'a, T> StoreContext<'a, T> {
-    pub(crate) fn async_support(&self) -> bool { unreachable!() 
 
-}
-
-    /// Returns the underlying [`Engine`] this store is connected to.
-    pub fn engine(&self) -> &Engine { unreachable!() 
-
-}
 
     /// Access the underlying data owned by this `Store`.
     ///
@@ -1008,12 +886,6 @@ impl<'a, T> StoreContext<'a, T> {
         self.0.data()
     }
 
-    /// Returns the remaining fuel in this store.
-    ///
-    /// For more information see [`Store::get_fuel`].
-    pub fn get_fuel(&self) -> Result<u64> { unreachable!() 
-
-}
 }
 
 impl<'a, T> StoreContextMut<'a, T> {
@@ -1046,26 +918,8 @@ impl<'a, T> StoreContextMut<'a, T> {
 
 }
 
-    /// Returns remaining fuel in this store.
-    ///
-    /// For more information see [`Store::get_fuel`]
-    pub fn get_fuel(&self) -> Result<u64> { unreachable!() 
 
-}
 
-    /// Set the amount of fuel in this store.
-    ///
-    /// For more information see [`Store::set_fuel`]
-    pub fn set_fuel(&mut self, fuel: u64) -> Result<()> { unreachable!() 
-
-}
-
-    /// Configures this `Store` to periodically yield while executing futures.
-    ///
-    /// For more information see [`Store::fuel_async_yield_interval`]
-    pub fn fuel_async_yield_interval(&mut self, interval: Option<u64>) -> Result<()> { unreachable!() 
-
-}
 
     /// Sets the epoch deadline to a certain number of ticks in the future.
     ///
@@ -1239,15 +1093,7 @@ impl StoreOpaque {
         &self.engine
     }
 
-    #[inline]
-    pub fn store_data(&self) -> &StoreData { unreachable!() 
 
-}
-
-    #[inline]
-    pub fn store_data_mut(&mut self) -> &mut StoreData { unreachable!() 
-
-}
 
     #[inline]
     pub(crate) fn modules(&self) -> &ModuleRegistry {
@@ -1271,25 +1117,7 @@ impl StoreOpaque {
         &self.host_globals
     }
 
-    pub(crate) fn host_globals_mut(
-        &mut self,
-    ) -> &mut PrimaryMap<DefinedGlobalIndex, StoreBox<VMHostGlobalContext>> { unreachable!() 
 
-}
-
-    pub fn module_for_instance(&self, instance: StoreInstanceId) -> Option<&'_ Module> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Accessor from `InstanceId` to `&vm::Instance`.
     ///
@@ -1416,10 +1244,6 @@ impl StoreOpaque {
         &self.vm_store_context
     }
 
-    #[inline]
-    pub fn vm_store_context_mut(&mut self) -> &mut VMStoreContext { unreachable!() 
-
-}
 
     #[inline(never)]
     pub(crate) fn allocate_gc_heap(&mut self) -> Result<()> {
@@ -1738,14 +1562,6 @@ impl StoreOpaque {
         self.gc_host_alloc_types.insert(ty);
     }
 
-    pub fn get_fuel(&self) -> Result<u64> { unreachable!() 
-
-
-
-
-
-
-}
 
     fn refuel(&mut self) -> bool {
         let injected_fuel = unsafe { &mut *self.vm_store_context.fuel_consumed.get() };
@@ -1756,38 +1572,7 @@ impl StoreOpaque {
         )
     }
 
-    pub fn set_fuel(&mut self, fuel: u64) -> Result<()> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub fn fuel_async_yield_interval(&mut self, interval: Option<u64>) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[inline]
     pub fn signal_handler(&self) -> Option<*const SignalHandler> {
@@ -1810,10 +1595,6 @@ impl StoreOpaque {
         self.traitobj.as_raw().unwrap()
     }
 
-    #[inline]
-    pub fn traitobj_mut(&mut self) -> &mut dyn vm::VMStore { unreachable!() 
-
-}
 
     /// Takes the cached `Vec<Val>` stored internally across hostcalls to get
     /// used as part of calling the host in a `Func::new` method invocation.
@@ -1832,21 +1613,7 @@ impl StoreOpaque {
         }
     }
 
-    /// Same as `take_hostcall_val_storage`, but for the direction of the host
-    /// calling wasm.
-    #[inline]
-    pub fn take_wasm_val_raw_storage(&mut self) -> Vec<ValRaw> { unreachable!() 
 
-}
-
-    /// Same as `save_hostcall_val_storage`, but for the direction of the host
-    /// calling wasm.
-    #[inline]
-    pub fn save_wasm_val_raw_storage(&mut self, storage: Vec<ValRaw>) { unreachable!() 
-
-
-
-}
 
     /// Translates a WebAssembly fault at the native `pc` and native `addr` to a
     /// WebAssembly-relative fault.

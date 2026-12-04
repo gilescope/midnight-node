@@ -59,13 +59,7 @@ impl CharacterClass {
         Ascii(u64::max_value(), u64::max_value(), true)
     }
 
-    pub fn valid(string: &str) -> Self { unreachable!() 
 
-}
-
-    pub fn invalid(string: &str) -> Self { unreachable!() 
-
-}
 
     pub fn valid_char(char: char) -> Self {
         let val = char as u32 - 1;

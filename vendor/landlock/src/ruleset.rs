@@ -1023,21 +1023,6 @@ impl RulesetCreated {
         Ok(body()?)
     }
 
-    /// Creates a new `RulesetCreated` instance by duplicating the underlying file descriptor.
-    /// Rule modification will affect both `RulesetCreated` instances simultaneously.
-    ///
-    /// On error, returns [`std::io::Error`].
-    pub fn try_clone(&self) -> std::io::Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl From<RulesetCreated> for Option<OwnedFd> {

@@ -10,14 +10,6 @@ pub struct DropGuard {
 }
 
 impl DropGuard {
-    /// Returns stored cancellation token and removes this drop guard instance
-    /// (i.e. it will no longer cancel token). Other guards for this token
-    /// are not affected.
-    pub fn disarm(mut self) -> CancellationToken { unreachable!() 
-
-
-
-}
 }
 
 impl Drop for DropGuard {

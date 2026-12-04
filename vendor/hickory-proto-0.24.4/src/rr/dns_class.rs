@@ -66,25 +66,6 @@ impl FromStr for DNSClass {
 }
 
 impl DNSClass {
-    /// Convert from `u16` to `DNSClass`
-    ///
-    /// ```
-    /// use hickory_proto::rr::dns_class::DNSClass;
-    ///
-    /// let var = DNSClass::from_u16(1).unwrap();
-    /// assert_eq!(DNSClass::IN, var);
-    /// ```
-    #[deprecated(note = "use u16::into instead, this is now infallible")]
-    pub fn from_u16(value: u16) -> ProtoResult<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Return the OPT version from value
     pub fn for_opt(value: u16) -> Self {

@@ -143,13 +143,6 @@ impl Quoter {
 
 }
 
-    /// Set whether to allow [nul bytes](quoting_warning#nul-bytes).  By default they are not
-    /// allowed and will result in an error of [`QuoteError::Nul`].
-    #[inline]
-    pub fn allow_nul(mut self, allow: bool) -> Self { unreachable!() 
-
-
-}
 
     /// Convenience function that consumes an iterable of words and turns it into a single string,
     /// quoting words when necessary. Consecutive words will be separated by a single space.
@@ -159,19 +152,6 @@ impl Quoter {
 
 }
 
-    /// Given a single word, return a string suitable to encode it as a shell argument.
-    pub fn quote<'a>(&self, in_str: &'a str) -> Result<Cow<'a, str>, QuoteError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl From<bytes::Quoter> for Quoter {
@@ -202,45 +182,8 @@ pub fn join<'a, I: IntoIterator<Item = &'a str>>(words: I) -> String { unreachab
 
 }
 
-/// Convenience function that consumes an iterable of words and turns it into a single string,
-/// quoting words when necessary. Consecutive words will be separated by a single space.
-///
-/// Uses default settings.  The only error that can be returned is [`QuoteError::Nul`].
-///
-/// Equivalent to [`Quoter::new().join(words)`](Quoter).
-///
-/// The bytes equivalent is [bytes::try_join].
-pub fn try_join<'a, I: IntoIterator<Item = &'a str>>(words: I) -> Result<String, QuoteError> { unreachable!() 
 
-}
 
-/// Given a single word, return a string suitable to encode it as a shell argument.
-///
-/// Uses default settings except that nul bytes are passed through, which [may be
-/// dangerous](quoting_warning#nul-bytes), leading to this function being deprecated.
-///
-/// Equivalent to [`Quoter::new().allow_nul(true).quote(in_str).unwrap()`](Quoter).
-///
-/// (That configuration never returns `Err`, so this function does not panic.)
-///
-/// The bytes equivalent is [bytes::quote].
-#[deprecated(since = "1.3.0", note = "replace with `try_quote(str)?` to avoid nul byte danger")]
-pub fn quote(in_str: &str) -> Cow<str> { unreachable!() 
-
-}
-
-/// Given a single word, return a string suitable to encode it as a shell argument.
-///
-/// Uses default settings.  The only error that can be returned is [`QuoteError::Nul`].
-///
-/// Equivalent to [`Quoter::new().quote(in_str)`](Quoter).
-///
-/// (That configuration never returns `Err`, so this function does not panic.)
-///
-/// The bytes equivalent is [bytes::try_quote].
-pub fn try_quote(in_str: &str) -> Result<Cow<str>, QuoteError> { unreachable!() 
-
-}
 
 #[cfg(test)]
 static SPLIT_TEST_ITEMS: &'static [(&'static str, Option<&'static [&'static str]>)] = &[

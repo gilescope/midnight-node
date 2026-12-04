@@ -93,60 +93,6 @@ pub struct Predicate {
 
 
 
-pub fn parse_predicate(range: &str) -> Result<Predicate, String> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 pub fn parse(ranges: &str) -> Result<VersionReq, String> { unreachable!() 
 

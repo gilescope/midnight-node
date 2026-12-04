@@ -128,7 +128,4 @@ impl<F: PrimeField> AssignedBlake2bWord<F> {
 
 }
 
-    pub(crate) fn cell(&self) -> Cell { unreachable!() 
-
-}
 }

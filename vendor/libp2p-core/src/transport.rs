@@ -396,17 +396,6 @@ impl<TUpgr, TErr> TransportEvent<TUpgr, TErr> {
         }
     }
 
-    /// Returns `true` if this is an [`Incoming`](TransportEvent::Incoming) transport event.
-    pub fn is_upgrade(&self) -> bool { unreachable!() 
-
-}
-
-    /// Try to turn this transport event into the upgrade parts of the
-    /// incoming connection.
-    ///
-    /// Returns `None` if the event is not actually an incoming connection,
-    /// otherwise the upgrade and the remote address.
-    pub fn into_incoming(self) -> Option<(TUpgr, Multiaddr)> { unreachable!() 
 
 
 
@@ -414,61 +403,6 @@ impl<TUpgr, TErr> TransportEvent<TUpgr, TErr> {
 
 
 
-
-
-
-}
-
-    /// Returns `true` if this is a [`TransportEvent::NewAddress`].
-    pub fn is_new_address(&self) -> bool { unreachable!() 
-
-}
-
-    /// Try to turn this transport event into the new `Multiaddr`.
-    ///
-    /// Returns `None` if the event is not actually a [`TransportEvent::NewAddress`],
-    /// otherwise the address.
-    pub fn into_new_address(self) -> Option<Multiaddr> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Returns `true` if this is an [`TransportEvent::AddressExpired`].
-    pub fn is_address_expired(&self) -> bool { unreachable!() 
-
-}
-
-    /// Try to turn this transport event into the expire `Multiaddr`.
-    ///
-    /// Returns `None` if the event is not actually a [`TransportEvent::AddressExpired`],
-    /// otherwise the address.
-    pub fn into_address_expired(self) -> Option<Multiaddr> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Returns `true` if this is an [`TransportEvent::ListenerError`] transport event.
-    pub fn is_listener_error(&self) -> bool { unreachable!() 
-
-}
-
-    /// Try to turn this transport event into the listener error.
-    ///
-    /// Returns `None` if the event is not actually a [`TransportEvent::ListenerError`]`,
-    /// otherwise the error.
-    pub fn into_listener_error(self) -> Option<TErr> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<TUpgr, TErr: fmt::Debug> fmt::Debug for TransportEvent<TUpgr, TErr> {

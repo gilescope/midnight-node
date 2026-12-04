@@ -41,24 +41,8 @@ impl Tag {
 
 }
 
-    /// Returns the underlying type of this `tag`.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `store` does not own this tag.
-    pub fn ty(&self, store: impl AsContext) -> TagType { unreachable!() 
-
-}
-
-    pub(crate) fn _ty(&self, store: &StoreOpaque) -> TagType { unreachable!() 
-
-}
-
-    pub(crate) fn wasmtime_ty<'a>(&self, store: &'a StoreOpaque) -> &'a wasmtime_environ::Tag { unreachable!() 
 
 
-
-}
 
     pub(crate) fn vmimport(&self, store: &StoreOpaque) -> crate::runtime::vm::VMTagImport {
         let instance = &store[self.instance];

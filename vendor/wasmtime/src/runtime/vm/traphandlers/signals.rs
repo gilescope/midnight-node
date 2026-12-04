@@ -38,27 +38,3 @@ pub fn init_traps(macos_use_mach_ports: bool) {
     }
 }
 
-/// De-initializes platform-specific state for trap handling.
-///
-/// # Panics
-///
-/// This function will also panic if the `std` feature is disabled and it's
-/// called concurrently.
-///
-/// # Aborts
-///
-/// This may abort the process on some platforms where trap handling state
-/// cannot be unloaded.
-///
-/// # Unsafety
-///
-/// This is not safe to be called unless all wasm code is unloaded. This is not
-/// safe to be called on some platforms, like Unix, when other libraries
-/// installed their own signal handlers after `init_traps` was called.
-///
-/// There's more reasons for unsafety here than those articulated above,
-/// generally this can only be called "if you know what you're doing".
-pub unsafe fn deinit_traps() { unreachable!() 
-
-
-}

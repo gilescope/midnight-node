@@ -395,12 +395,6 @@ impl<BS: BlockSizes> BlockBuffer<BS, Eager> {
 
 }
 
-    /// Pad message with 0x80, zeros and 128-bit message length using
-    /// big-endian byte order.
-    #[inline]
-    pub fn len128_padding_be(&mut self, data_len: u128, compress: impl FnMut(&Array<u8, BS>)) { unreachable!() 
-
-}
 }
 
 #[cfg(feature = "zeroize")]

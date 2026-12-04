@@ -40,50 +40,22 @@ impl<P> NonIdentity<P>
 where
     P: ConditionallySelectable + ConstantTimeEq + Default + GroupEncoding,
 {
-    /// Decode a [`NonIdentity`] from its encoding.
-    pub fn from_repr(repr: &P::Repr) -> CtOption<Self> { unreachable!() 
-
-}
 }
 
 impl<P: Copy> NonIdentity<P> {
-    /// Return wrapped point.
-    pub fn to_point(self) -> P { unreachable!() 
-
-}
 }
 
 impl<P> NonIdentity<P>
 where
     P: ConditionallySelectable + ConstantTimeEq + Curve + Default,
 {
-    /// Generate a random `NonIdentity<ProjectivePoint>`.
-    pub fn random(mut rng: impl CryptoRng + RngCore) -> Self { unreachable!() 
 
-
-
-
-
-}
-
-    /// Converts this element into its affine representation.
-    pub fn to_affine(self) -> NonIdentity<P::AffineRepr> { unreachable!() 
-
-
-
-}
 }
 
 impl<P> NonIdentity<P>
 where
     P: PrimeCurveAffine,
 {
-    /// Converts this element to its curve representation.
-    pub fn to_curve(self) -> NonIdentity<P::Curve> { unreachable!() 
-
-
-
-}
 }
 
 impl<P> AsRef<P> for NonIdentity<P> {

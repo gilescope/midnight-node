@@ -88,16 +88,6 @@ where
 
 }
 
-    /// Prevent shutdown of the underlying IO object at the end of service the request,
-    /// instead run `into_parts`. This is a convenience wrapper over `poll_without_shutdown`.
-    pub async fn without_shutdown(self) -> crate::Result<Parts<T>> { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 /// A builder to configure an HTTP connection.
@@ -120,19 +110,6 @@ pub struct Builder {
     h1_max_buf_size: Option<usize>,
 }
 
-/// Returns a handshake future over some IO.
-///
-/// This is a shortcut for `Builder::new().handshake(io)`.
-/// See [`client::conn`](crate::client::conn) for more.
-pub async fn handshake<T, B>(io: T) -> crate::Result<(SendRequest<B>, Connection<T, B>)>
-where
-    T: Read + Write + Unpin,
-    B: Body + 'static,
-    B::Data: Send,
-    B::Error: Into<Box<dyn StdError + Send + Sync>>,
-{ unreachable!() 
-
-}
 
 // ===== impl SendRequest
 
@@ -162,10 +139,6 @@ impl<B> SendRequest<B> {
         self.dispatch.is_ready()
     }
 
-    /// Checks if the connection side has been closed.
-    pub fn is_closed(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl<B> SendRequest<B>
@@ -428,39 +401,7 @@ impl Builder {
         self
     }
 
-    /// Set whether to support preserving original header cases.
-    ///
-    /// Currently, this will record the original cases received, and store them
-    /// in a private extension on the `Response`. It will also look for and use
-    /// such an extension in any provided `Request`.
-    ///
-    /// Since the relevant extension is still private, there is no way to
-    /// interact with the original cases. The only effect this can have now is
-    /// to forward the cases in a proxy-like fashion.
-    ///
-    /// Default is false.
-    pub fn preserve_header_case(&mut self, enabled: bool) -> &mut Builder { unreachable!() 
 
-
-}
-
-    /// Set the maximum number of headers.
-    ///
-    /// When a response is received, the parser will reserve a buffer to store headers for optimal
-    /// performance.
-    ///
-    /// If client receives more headers than the buffer size, the error "message header too large"
-    /// is returned.
-    ///
-    /// Note that headers is allocated on the stack by default, which has higher performance. After
-    /// setting this value, headers will be allocated in heap memory, that is, heap memory
-    /// allocation will occur for each response, and there will be a performance drop of about 5%.
-    ///
-    /// Default is 100.
-    pub fn max_headers(&mut self, val: usize) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Set whether to support preserving original header order.
     ///
@@ -475,36 +416,7 @@ impl Builder {
 
 }
 
-    /// Sets the exact size of the read buffer to *always* use.
-    ///
-    /// Note that setting this option unsets the `max_buf_size` option.
-    ///
-    /// Default is an adaptive read buffer.
-    pub fn read_buf_exact_size(&mut self, sz: Option<usize>) -> &mut Builder { unreachable!() 
 
-
-
-}
-
-    /// Set the maximum buffer size for the connection.
-    ///
-    /// Default is ~400kb.
-    ///
-    /// Note that setting this option unsets the `read_exact_buf_size` option.
-    ///
-    /// # Panics
-    ///
-    /// The minimum value allowed is 8192. This method panics if the passed `max` is less than the minimum.
-    pub fn max_buf_size(&mut self, max: usize) -> &mut Self { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Constructs a connection with the configured options and IO.
     /// See [`client::conn`](crate::client::conn) for more.

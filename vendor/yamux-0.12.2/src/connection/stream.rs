@@ -146,23 +146,12 @@ impl Stream {
         }
     }
 
-    /// Get this stream's identifier.
-    pub fn id(&self) -> StreamId { unreachable!() 
 
-}
-
-    pub fn is_write_closed(&self) -> bool { unreachable!() 
-
-}
 
     pub fn is_closed(&self) -> bool {
         matches!(self.shared().state(), State::Closed)
     }
 
-    /// Whether we are still waiting for the remote to acknowledge this stream.
-    pub fn is_pending_ack(&self) -> bool { unreachable!() 
-
-}
 
     /// Set the flag that should be set on the next outbound frame header.
     pub(crate) fn set_flag(&mut self, flag: Flag) {

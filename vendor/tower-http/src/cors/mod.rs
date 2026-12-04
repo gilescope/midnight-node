@@ -139,39 +139,7 @@ impl CorsLayer {
             .expose_headers(Any)
     }
 
-    /// A very permissive configuration:
-    ///
-    /// - **Credentials allowed.**
-    /// - The method received in `Access-Control-Request-Method` is sent back
-    ///   as an allowed method.
-    /// - The origin of the preflight request is sent back as an allowed origin.
-    /// - The header names received in `Access-Control-Request-Headers` are sent
-    ///   back as allowed headers.
-    /// - No headers are currently exposed, but this may change in the future.
-    pub fn very_permissive() -> Self { unreachable!() 
 
-
-
-
-
-}
-
-    /// Set the [`Access-Control-Allow-Credentials`][mdn] header.
-    ///
-    /// ```
-    /// use tower_http::cors::CorsLayer;
-    ///
-    /// let layer = CorsLayer::new().allow_credentials(true);
-    /// ```
-    ///
-    /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Credentials
-    pub fn allow_credentials<T>(mut self, allow_credentials: T) -> Self
-    where
-        T: Into<AllowCredentials>,
-    { unreachable!() 
-
-
-}
 
     /// Set the value of the [`Access-Control-Allow-Headers`][mdn] header.
     ///
@@ -205,52 +173,6 @@ impl CorsLayer {
         self
     }
 
-    /// Set the value of the [`Access-Control-Max-Age`][mdn] header.
-    ///
-    /// ```
-    /// use std::time::Duration;
-    /// use tower_http::cors::CorsLayer;
-    ///
-    /// let layer = CorsLayer::new().max_age(Duration::from_secs(60) * 10);
-    /// ```
-    ///
-    /// By default the header will not be set which disables caching and will
-    /// require a preflight call for all requests.
-    ///
-    /// Note that each browser has a maximum internal value that takes
-    /// precedence when the Access-Control-Max-Age is greater. For more details
-    /// see [mdn].
-    ///
-    /// If you need more flexibility, you can use supply a function which can
-    /// dynamically decide the max-age based on the origin and other parts of
-    /// each preflight request:
-    ///
-    /// ```
-    /// # struct MyServerConfig { cors_max_age: Duration }
-    /// use std::time::Duration;
-    ///
-    /// use http::{request::Parts as RequestParts, HeaderValue};
-    /// use tower_http::cors::{CorsLayer, MaxAge};
-    ///
-    /// let layer = CorsLayer::new().max_age(MaxAge::dynamic(
-    ///     |_origin: &HeaderValue, parts: &RequestParts| -> Duration {
-    ///         // Let's say you want to be able to reload your config at
-    ///         // runtime and have another middleware that always inserts
-    ///         // the current config into the request extensions
-    ///         let config = parts.extensions.get::<MyServerConfig>().unwrap();
-    ///         config.cors_max_age
-    ///     },
-    /// ));
-    /// ```
-    ///
-    /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Max-Age
-    pub fn max_age<T>(mut self, max_age: T) -> Self
-    where
-        T: Into<MaxAge>,
-    { unreachable!() 
-
-
-}
 
     /// Set the value of the [`Access-Control-Allow-Methods`][mdn] header.
     ///
@@ -413,40 +335,7 @@ impl CorsLayer {
         self
     }
 
-    /// Set the value of the [`Access-Control-Allow-Private-Network`][wicg] header.
-    ///
-    /// ```
-    /// use tower_http::cors::CorsLayer;
-    ///
-    /// let layer = CorsLayer::new().allow_private_network(true);
-    /// ```
-    ///
-    /// [wicg]: https://wicg.github.io/private-network-access/
-    pub fn allow_private_network<T>(mut self, allow_private_network: T) -> Self
-    where
-        T: Into<AllowPrivateNetwork>,
-    { unreachable!() 
 
-
-}
-
-    /// Set the value(s) of the [`Vary`][mdn] header.
-    ///
-    /// In contrast to the other headers, this one has a non-empty default of
-    /// [`preflight_request_headers()`].
-    ///
-    /// You only need to set this is you want to remove some of these defaults,
-    /// or if you use a closure for one of the other headers and want to add a
-    /// vary header accordingly.
-    ///
-    /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Vary
-    pub fn vary<T>(mut self, headers: T) -> Self
-    where
-        T: Into<Vary>,
-    { unreachable!() 
-
-
-}
 }
 
 /// Represents a wildcard value (`*`) used with some CORS headers such as
@@ -455,12 +344,6 @@ impl CorsLayer {
 #[must_use]
 pub struct Any;
 
-/// Represents a wildcard value (`*`) used with some CORS headers such as
-/// [`CorsLayer::allow_methods`].
-#[deprecated = "Use Any as a unit struct literal instead"]
-pub fn any() -> Any { unreachable!() 
-
-}
 
 
 
@@ -523,118 +406,17 @@ impl<S> Cors<S> {
 
 }
 
-    /// A permissive configuration.
-    ///
-    /// See [`CorsLayer::permissive`] for more details.
-    pub fn permissive(inner: S) -> Self { unreachable!() 
 
-
-
-
-}
-
-    /// A very permissive configuration.
-    ///
-    /// See [`CorsLayer::very_permissive`] for more details.
-    pub fn very_permissive(inner: S) -> Self { unreachable!() 
-
-
-
-
-}
 
     define_inner_service_accessors!();
 
-    /// Returns a new [`Layer`] that wraps services with a [`Cors`] middleware.
-    ///
-    /// [`Layer`]: tower_layer::Layer
-    pub fn layer() -> CorsLayer { unreachable!() 
 
-}
 
-    /// Set the [`Access-Control-Allow-Credentials`][mdn] header.
-    ///
-    /// See [`CorsLayer::allow_credentials`] for more details.
-    ///
-    /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Credentials
-    pub fn allow_credentials<T>(self, allow_credentials: T) -> Self
-    where
-        T: Into<AllowCredentials>,
-    { unreachable!() 
 
-}
 
-    /// Set the value of the [`Access-Control-Allow-Headers`][mdn] header.
-    ///
-    /// See [`CorsLayer::allow_headers`] for more details.
-    ///
-    /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Headers
-    pub fn allow_headers<T>(self, headers: T) -> Self
-    where
-        T: Into<AllowHeaders>,
-    { unreachable!() 
 
-}
 
-    /// Set the value of the [`Access-Control-Max-Age`][mdn] header.
-    ///
-    /// See [`CorsLayer::max_age`] for more details.
-    ///
-    /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Max-Age
-    pub fn max_age<T>(self, max_age: T) -> Self
-    where
-        T: Into<MaxAge>,
-    { unreachable!() 
 
-}
-
-    /// Set the value of the [`Access-Control-Allow-Methods`][mdn] header.
-    ///
-    /// See [`CorsLayer::allow_methods`] for more details.
-    ///
-    /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Methods
-    pub fn allow_methods<T>(self, methods: T) -> Self
-    where
-        T: Into<AllowMethods>,
-    { unreachable!() 
-
-}
-
-    /// Set the value of the [`Access-Control-Allow-Origin`][mdn] header.
-    ///
-    /// See [`CorsLayer::allow_origin`] for more details.
-    ///
-    /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Origin
-    pub fn allow_origin<T>(self, origin: T) -> Self
-    where
-        T: Into<AllowOrigin>,
-    { unreachable!() 
-
-}
-
-    /// Set the value of the [`Access-Control-Expose-Headers`][mdn] header.
-    ///
-    /// See [`CorsLayer::expose_headers`] for more details.
-    ///
-    /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Expose-Headers
-    pub fn expose_headers<T>(self, headers: T) -> Self
-    where
-        T: Into<ExposeHeaders>,
-    { unreachable!() 
-
-}
-
-    /// Set the value of the [`Access-Control-Allow-Private-Network`][wicg] header.
-    ///
-    /// See [`CorsLayer::allow_private_network`] for more details.
-    ///
-    /// [wicg]: https://wicg.github.io/private-network-access/
-    pub fn allow_private_network<T>(self, allow_private_network: T) -> Self
-    where
-        T: Into<AllowPrivateNetwork>,
-    { unreachable!() 
-
-}
 
     
 

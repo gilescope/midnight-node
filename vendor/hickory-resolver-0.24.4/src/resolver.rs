@@ -89,17 +89,6 @@ impl Resolver {
 
 }
 
-    /// Constructs a new Resolver with default config and default options.
-    ///
-    /// See [`ResolverConfig::default`] and [`ResolverOpts::default`] for more information.
-    ///
-    /// # Returns
-    ///
-    /// A new `Resolver` or an error if there was an error with the configuration.
-    #[allow(clippy::should_implement_trait)]
-    pub fn default() -> io::Result<Self> { unreachable!() 
-
-}
 
     /// Constructs a new Resolver with the system configuration.
     ///
@@ -115,35 +104,8 @@ impl Resolver {
         Self::new(config, options)
     }
 
-    /// Flushes/Removes all entries from the cache
-    pub fn clear_cache(&self) { unreachable!() 
-
-}
-
-    /// Generic lookup for any RecordType
-    ///
-    /// *WARNING* This interface may change in the future, please use [`Self::lookup_ip`] or another variant for more stable interfaces.
-    ///
-    /// # Arguments
-    ///
-    /// * `name` - name of the record to lookup, if name is not a valid domain name, an error will be returned
-    /// * `record_type` - type of record to lookup
-    pub fn lookup<N: IntoName>(&self, name: N, record_type: RecordType) -> ResolveResult<Lookup> { unreachable!() 
 
 
-}
-
-    /// Performs a dual-stack DNS lookup for the IP for the given hostname.
-    ///
-    /// See the configuration and options parameters for controlling the way in which A(Ipv4) and AAAA(Ipv6) lookups will be performed. For the least expensive query a fully-qualified-domain-name, FQDN, which ends in a final `.`, e.g. `www.example.com.`, will only issue one query. Anything else will always incur the cost of querying the `ResolverConfig::domain` and `ResolverConfig::search`.
-    ///
-    /// # Arguments
-    ///
-    /// * `host` - string hostname, if this is an invalid hostname, an error will be returned.
-    pub fn lookup_ip<N: IntoName + TryParseIp>(&self, host: N) -> ResolveResult<LookupIp> { unreachable!() 
-
-
-}
 
     lookup_fn!(reverse_lookup, lookup::ReverseLookup, IpAddr);
     lookup_fn!(ipv4_lookup, lookup::Ipv4Lookup);

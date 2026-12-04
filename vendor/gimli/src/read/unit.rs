@@ -19,61 +19,13 @@ use crate::read::{
 };
 
 impl<T: ReaderOffset> DebugTypesOffset<T> {
-    /// Convert an offset to be relative to the start of the given unit,
-    /// instead of relative to the start of the .debug_types section.
-    /// Returns `None` if the offset is not within the unit entries.
-    pub fn to_unit_offset<R>(&self, unit: &UnitHeader<R>) -> Option<UnitOffset<T>>
-    where
-        R: Reader<Offset = T>,
-    { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl<T: ReaderOffset> DebugInfoOffset<T> {
-    /// Convert an offset to be relative to the start of the given unit,
-    /// instead of relative to the start of the .debug_info section.
-    /// Returns `None` if the offset is not within this unit entries.
-    pub fn to_unit_offset<R>(&self, unit: &UnitHeader<R>) -> Option<UnitOffset<T>>
-    where
-        R: Reader<Offset = T>,
-    { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl<T: ReaderOffset> UnitOffset<T> {
-    /// Convert an offset to be relative to the start of the .debug_info section,
-    /// instead of relative to the start of the given unit. Returns None if the
-    /// provided unit lives in the .debug_types section.
-    pub fn to_debug_info_offset<R>(&self, unit: &UnitHeader<R>) -> Option<DebugInfoOffset<T>>
-    where
-        R: Reader<Offset = T>,
-    { unreachable!() 
 
-
-}
-
-    /// Convert an offset to be relative to the start of the .debug_types section,
-    /// instead of relative to the start of the given unit. Returns None if the
-    /// provided unit lives in the .debug_info section.
-    pub fn to_debug_types_offset<R>(&self, unit: &UnitHeader<R>) -> Option<DebugTypesOffset<T>>
-    where
-        R: Reader<Offset = T>,
-    { unreachable!() 
-
-
-}
 }
 
 /// The `DebugInfo` struct represents the DWARF debugging information found in
@@ -131,28 +83,9 @@ impl<R: Reader> DebugInfo<R> {
         }
     }
 
-    /// Get the UnitHeader located at offset from this .debug_info section.
-    ///
-    ///
-    pub fn header_from_offset(&self, offset: DebugInfoOffset<R::Offset>) -> Result<UnitHeader<R>> { unreachable!() 
-
-
-
-}
 }
 
 impl<T> DebugInfo<T> {
-    /// Create a `DebugInfo` section that references the data in `self`.
-    ///
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// Used by `DwarfSections::borrow`.
-    pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugInfo<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-}
 }
 
 impl<R> Section<R> for DebugInfo<R> {
@@ -226,13 +159,6 @@ fn parse_debug_abbrev_offset<R: Reader>(
 
 }
 
-/// Parse the `debug_info_offset` in the arange header.
-pub(crate) fn parse_debug_info_offset<R: Reader>(
-    input: &mut R,
-    format: Format,
-) -> Result<DebugInfoOffset<R::Offset>> { unreachable!() 
-
-}
 
 /// This enum specifies the type of the unit and any type
 /// specific data carried in the header (e.g. the type
@@ -284,17 +210,6 @@ where
 {
     // TODO: This will be used by the DWARF writing code once it
     // supports unit types other than simple compilation units.
-    #[allow(unused)]
-    pub(crate) fn dw_ut(&self) -> constants::DwUt { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 /// The common fields for the headers of compilation units and
@@ -345,42 +260,8 @@ where
     R: Reader<Offset = Offset>,
     Offset: ReaderOffset,
 {
-    /// Get the offset of this unit within its section.
-    pub fn offset(&self) -> UnitSectionOffset<Offset> { unreachable!() 
-
-}
-
-    /// Return the serialized size of the common unit header for the given
-    /// DWARF format.
-    pub fn size_of_header(&self) -> usize { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Get the length of the debugging info for this compilation unit, not
-    /// including the byte length of the encoded length itself.
-    pub fn unit_length(&self) -> Offset { unreachable!() 
-
-}
 
     /// Get the length of the debugging info for this compilation unit,
     /// including the byte length of the encoded length itself.
@@ -434,23 +315,6 @@ where
         relative_to_entries_buf < self.entries_buf.len()
     }
 
-    /// Get the underlying bytes for the supplied range.
-    pub fn range(&self, idx: Range<UnitOffset<Offset>>) -> Result<R> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Get the underlying bytes for the supplied range.
     pub fn range_from(&self, idx: RangeFrom<UnitOffset<Offset>>) -> Result<R> {
@@ -463,16 +327,6 @@ where
         Ok(input)
     }
 
-    /// Get the underlying bytes for the supplied range.
-    pub fn range_to(&self, idx: RangeTo<UnitOffset<Offset>>) -> Result<R> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Read the `DebuggingInformationEntry` at the given offset.
     pub fn entry<'me, 'abbrev>(
@@ -499,36 +353,7 @@ where
         }
     }
 
-    /// Navigate this compilation unit's `DebuggingInformationEntry`s
-    /// starting at the given offset.
-    pub fn entries_at_offset<'me, 'abbrev>(
-        &'me self,
-        abbreviations: &'abbrev Abbreviations,
-        offset: UnitOffset<Offset>,
-    ) -> Result<EntriesCursor<'abbrev, 'me, R>> { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-    /// Navigate this unit's `DebuggingInformationEntry`s as a tree
-    /// starting at the given offset.
-    pub fn entries_tree<'me, 'abbrev>(
-        &'me self,
-        abbreviations: &'abbrev Abbreviations,
-        offset: Option<UnitOffset<Offset>>,
-    ) -> Result<EntriesTree<'abbrev, 'me, R>> { unreachable!() 
-
-
-
-
-
-}
 
     /// Read the raw data that defines the Debugging Information Entries.
     pub fn entries_raw<'me, 'abbrev>(
@@ -677,15 +502,7 @@ where
 
 }
 
-    /// Get this entry's code.
-    pub fn code(&self) -> u64 { unreachable!() 
 
-}
-
-    /// Get this entry's offset.
-    pub fn offset(&self) -> UnitOffset<Offset> { unreachable!() 
-
-}
 
     /// Get this entry's `DW_TAG_whatever` tag.
     ///
@@ -857,12 +674,6 @@ where
         Ok(None)
     }
 
-    /// Find the first attribute in this entry which has the given name,
-    /// and return its raw value. Returns `Ok(None)` if no attribute is found.
-    pub fn attr_value_raw(&self, name: constants::DwAt) -> Result<Option<AttributeValue<R>>> { unreachable!() 
-
-
-}
 
     /// Find the first attribute in this entry which has the given name,
     /// and return its normalized value.  Returns `Ok(None)` if no
@@ -885,19 +696,6 @@ where
         }
     }
 
-    /// Use the `DW_AT_sibling` attribute to find the input buffer for the
-    /// next sibling. Returns `None` if the attribute is missing or invalid.
-    fn sibling(&self) -> Option<R> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Parse an entry. Returns `Ok(None)` for null entries.
     #[inline(always)]
@@ -1119,10 +917,6 @@ impl<R: Reader> Attribute<R> {
         self.name
     }
 
-    /// Get this attribute's raw value.
-    pub fn raw_value(&self) -> AttributeValue<R> { unreachable!() 
-
-}
 
     /// Get this attribute's normalized value.
     ///
@@ -1739,11 +1533,6 @@ impl<R: Reader> Attribute<R> {
 
 }
 
-    /// Try to convert this attribute's value to a signed integer.
-    #[inline]
-    pub fn sdata_value(&self) -> Option<i64> { unreachable!() 
-
-}
 
     /// Try to convert this attribute's value to an offset.
     #[inline]
@@ -1761,38 +1550,7 @@ impl<R: Reader> Attribute<R> {
 
 }
 
-    /// Try to return this attribute's value as a string slice.
-    ///
-    /// If this attribute's value is either an inline `DW_FORM_string` string,
-    /// or a `DW_FORM_strp` reference to an offset into the `.debug_str`
-    /// section, return the attribute's string value as `Some`. Other attribute
-    /// value forms are returned as `None`.
-    ///
-    /// Warning: this function does not handle all possible string forms.
-    /// Use `Dwarf::attr_string` instead.
-    #[inline]
-    pub fn string_value(&self, debug_str: &DebugStr<R>) -> Option<R> { unreachable!() 
 
-}
-
-    /// Try to return this attribute's value as a string slice.
-    ///
-    /// If this attribute's value is either an inline `DW_FORM_string` string,
-    /// or a `DW_FORM_strp` reference to an offset into the `.debug_str`
-    /// section, or a `DW_FORM_strp_sup` reference to an offset into a supplementary
-    /// object file, return the attribute's string value as `Some`. Other attribute
-    /// value forms are returned as `None`.
-    ///
-    /// Warning: this function does not handle all possible string forms.
-    /// Use `Dwarf::attr_string` instead.
-    #[inline]
-    pub fn string_value_sup(
-        &self,
-        debug_str: &DebugStr<R>,
-        debug_str_sup: Option<&DebugStr<R>>,
-    ) -> Option<R> { unreachable!() 
-
-}
 }
 
 impl<R, Offset> AttributeValue<R, Offset>
@@ -1839,24 +1597,6 @@ where
         })
     }
 
-    /// Try to convert this attribute's value to a signed integer.
-    pub fn sdata_value(&self) -> Option<i64> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Try to convert this attribute's value to an offset.
     pub fn offset_value(&self) -> Option<R::Offset> {
@@ -1882,47 +1622,7 @@ where
         })
     }
 
-    /// Try to return this attribute's value as a string slice.
-    ///
-    /// If this attribute's value is either an inline `DW_FORM_string` string,
-    /// or a `DW_FORM_strp` reference to an offset into the `.debug_str`
-    /// section, return the attribute's string value as `Some`. Other attribute
-    /// value forms are returned as `None`.
-    ///
-    /// Warning: this function does not handle all possible string forms.
-    /// Use `Dwarf::attr_string` instead.
-    pub fn string_value(&self, debug_str: &DebugStr<R>) -> Option<R> { unreachable!() 
 
-
-
-
-
-}
-
-    /// Try to return this attribute's value as a string slice.
-    ///
-    /// If this attribute's value is either an inline `DW_FORM_string` string,
-    /// or a `DW_FORM_strp` reference to an offset into the `.debug_str`
-    /// section, or a `DW_FORM_strp_sup` reference to an offset into a supplementary
-    /// object file, return the attribute's string value as `Some`. Other attribute
-    /// value forms are returned as `None`.
-    ///
-    /// Warning: this function does not handle all possible string forms.
-    /// Use `Dwarf::attr_string` instead.
-    pub fn string_value_sup(
-        &self,
-        debug_str: &DebugStr<R>,
-        debug_str_sup: Option<&DebugStr<R>>,
-    ) -> Option<R> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 fn length_u8_value<R: Reader>(input: &mut R) -> Result<R> { unreachable!() 
@@ -2652,155 +2352,6 @@ impl<'abbrev, 'unit, R: Reader> EntriesCursor<'abbrev, 'unit, R> {
         }
     }
 
-    /// Move the cursor to the next sibling DIE of the current one.
-    ///
-    /// Returns `Ok(Some(entry))` when the cursor has been moved to
-    /// the next sibling, `Ok(None)` when there is no next sibling.
-    ///
-    /// The depth of the cursor is never changed if this method returns `Ok`.
-    /// Once `Ok(None)` is returned, this method will continue to return
-    /// `Ok(None)` until either `next_entry` or `next_dfs` is called.
-    ///
-    /// Here is an example that iterates over all of the direct children of the
-    /// root entry:
-    ///
-    /// ```
-    /// # use gimli::{DebugAbbrev, DebugInfo, LittleEndian};
-    /// # let info_buf = [
-    /// #     // Comilation unit header
-    /// #
-    /// #     // 32-bit unit length = 25
-    /// #     0x19, 0x00, 0x00, 0x00,
-    /// #     // Version 4
-    /// #     0x04, 0x00,
-    /// #     // debug_abbrev_offset
-    /// #     0x00, 0x00, 0x00, 0x00,
-    /// #     // Address size
-    /// #     0x04,
-    /// #
-    /// #     // DIEs
-    /// #
-    /// #     // Abbreviation code
-    /// #     0x01,
-    /// #     // Attribute of form DW_FORM_string = "foo\0"
-    /// #     0x66, 0x6f, 0x6f, 0x00,
-    /// #
-    /// #       // Children
-    /// #
-    /// #       // Abbreviation code
-    /// #       0x01,
-    /// #       // Attribute of form DW_FORM_string = "foo\0"
-    /// #       0x66, 0x6f, 0x6f, 0x00,
-    /// #
-    /// #         // Children
-    /// #
-    /// #         // Abbreviation code
-    /// #         0x01,
-    /// #         // Attribute of form DW_FORM_string = "foo\0"
-    /// #         0x66, 0x6f, 0x6f, 0x00,
-    /// #
-    /// #           // Children
-    /// #
-    /// #           // End of children
-    /// #           0x00,
-    /// #
-    /// #         // End of children
-    /// #         0x00,
-    /// #
-    /// #       // End of children
-    /// #       0x00,
-    /// # ];
-    /// # let debug_info = DebugInfo::new(&info_buf, LittleEndian);
-    /// #
-    /// # let get_some_unit = || debug_info.units().next().unwrap().unwrap();
-    ///
-    /// # let abbrev_buf = [
-    /// #     // Code
-    /// #     0x01,
-    /// #     // DW_TAG_subprogram
-    /// #     0x2e,
-    /// #     // DW_CHILDREN_yes
-    /// #     0x01,
-    /// #     // Begin attributes
-    /// #       // Attribute name = DW_AT_name
-    /// #       0x03,
-    /// #       // Attribute form = DW_FORM_string
-    /// #       0x08,
-    /// #     // End attributes
-    /// #     0x00,
-    /// #     0x00,
-    /// #     // Null terminator
-    /// #     0x00
-    /// # ];
-    /// # let debug_abbrev = DebugAbbrev::new(&abbrev_buf, LittleEndian);
-    /// #
-    /// let unit = get_some_unit();
-    /// # let get_abbrevs_for_unit = |_| unit.abbreviations(&debug_abbrev).unwrap();
-    /// let abbrevs = get_abbrevs_for_unit(&unit);
-    ///
-    /// let mut cursor = unit.entries(&abbrevs);
-    ///
-    /// // Move the cursor to the root.
-    /// assert!(cursor.next_dfs().unwrap().is_some());
-    ///
-    /// // Move the cursor to the root's first child.
-    /// assert!(cursor.next_dfs().unwrap().is_some());
-    ///
-    /// // Iterate the root's children.
-    /// loop {
-    ///     {
-    ///         let current = cursor.current().expect("Should be at an entry");
-    ///         println!("{:?} is a child of the root", current);
-    ///     }
-    ///
-    ///     if cursor.next_sibling().expect("Should parse next sibling").is_none() {
-    ///         break;
-    ///     }
-    /// }
-    /// ```
-    pub fn next_sibling(
-        &mut self,
-    ) -> Result<Option<&DebuggingInformationEntry<'abbrev, 'unit, R>>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// The state information for a tree view of the Debugging Information Entries.
@@ -2869,17 +2420,6 @@ impl<'abbrev, 'unit, R: Reader> EntriesTree<'abbrev, 'unit, R> {
 
 }
 
-    /// Returns the root node of the tree.
-    pub fn root<'me>(&'me mut self) -> Result<EntriesTreeNode<'abbrev, 'unit, 'me, R>> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Move the cursor to the next entry at the specified depth.
     ///
@@ -2996,13 +2536,6 @@ impl<'abbrev, 'unit, 'tree, R: Reader> EntriesTreeNode<'abbrev, 'unit, 'tree, R>
 
 }
 
-    /// Create an iterator for the children of the current entry.
-    ///
-    /// The current entry can no longer be accessed after creating the
-    /// iterator.
-    pub fn children(self) -> EntriesTreeIter<'abbrev, 'unit, 'tree, R> { unreachable!() 
-
-}
 }
 
 /// An iterator that allows traversal of the children of an
@@ -3086,17 +2619,6 @@ where
 }
 
 impl<T> DebugTypes<T> {
-    /// Create a `DebugTypes` section that references the data in `self`.
-    ///
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// Used by `DwarfSections::borrow`.
-    pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugTypes<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-}
 }
 
 impl<R> Section<R> for DebugTypes<R> {
@@ -3118,29 +2640,6 @@ impl<R> From<R> for DebugTypes<R> {
 }
 
 impl<R: Reader> DebugTypes<R> {
-    /// Iterate the type-units in this `.debug_types` section.
-    ///
-    /// ```
-    /// use gimli::{DebugTypes, LittleEndian};
-    ///
-    /// # let buf = [];
-    /// # let read_debug_types_section_somehow = || &buf;
-    /// let debug_types = DebugTypes::new(read_debug_types_section_somehow(), LittleEndian);
-    ///
-    /// let mut iter = debug_types.units();
-    /// while let Some(unit) = iter.next().unwrap() {
-    ///     println!("unit's length is {}", unit.unit_length());
-    /// }
-    /// ```
-    ///
-    /// Can be [used with
-    /// `FallibleIterator`](./index.html#using-with-fallibleiterator).
-    pub fn units(&self) -> DebugTypesUnitHeadersIter<R> { unreachable!() 
-
-
-
-
-}
 }
 
 /// An iterator over the type-units of this `.debug_types` section.

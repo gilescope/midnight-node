@@ -119,9 +119,6 @@ impl<K: PartialEq + Eq, V> FlatMap<K, V> {
         self.keys.iter()
     }
 
-    pub(crate) fn values(&self) -> std::slice::Iter<'_, V> { unreachable!() 
-
-}
 
     pub(crate) fn iter(&self) -> Iter<'_, K, V> {
         Iter {
@@ -164,16 +161,6 @@ impl<'a, K: 'a, V: 'a> Entry<'a, K, V> {
         }
     }
 
-    pub(crate) fn or_insert_with<F: FnOnce() -> V>(self, default: F) -> &'a mut V { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 pub(crate) struct VacantEntry<'a, K, V> {

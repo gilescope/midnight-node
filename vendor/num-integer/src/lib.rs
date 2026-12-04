@@ -388,26 +388,6 @@ pub struct ExtendedGcd<A> {
     pub y: A,
 }
 
-/// Simultaneous integer division and modulus
-#[inline]
-pub fn div_rem<T: Integer>(x: T, y: T) -> (T, T) { unreachable!() 
-
-}
-/// Floored integer division
-#[inline]
-pub fn div_floor<T: Integer>(x: T, y: T) -> T { unreachable!() 
-
-}
-/// Floored integer modulus
-#[inline]
-pub fn mod_floor<T: Integer>(x: T, y: T) -> T { unreachable!() 
-
-}
-/// Simultaneous floored integer division and modulus
-#[inline]
-pub fn div_mod_floor<T: Integer>(x: T, y: T) -> (T, T) { unreachable!() 
-
-}
 /// Ceiled integer division
 #[inline]
 pub fn div_ceil<T: Integer>(x: T, y: T) -> T { unreachable!() 
@@ -1118,67 +1098,8 @@ where
 }
 }
 
-/// Calculate r * a / b, avoiding overflows and fractions.
-///
-/// Assumes that b divides r * a evenly.
-fn multiply_and_divide<T: Integer + Clone>(r: T, a: T, b: T) -> T { unreachable!() 
 
 
-
-}
-
-/// Calculate the binomial coefficient.
-///
-/// Note that this might overflow, depending on `T`. For the primitive integer
-/// types, the following n are the largest ones possible such that there will
-/// be no overflow for any k:
-///
-/// type | n
-/// -----|---
-/// u8   | 10
-/// i8   |  9
-/// u16  | 18
-/// i16  | 17
-/// u32  | 34
-/// i32  | 33
-/// u64  | 67
-/// i64  | 66
-///
-/// For larger n, consider using a bigint type for `T`.
-pub fn binomial<T: Integer + Clone>(mut n: T, k: T) -> T { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Calculate the multinomial coefficient.
-pub fn multinomial<T: Integer + Clone>(k: &[T]) -> T
-where
-    for<'a> T: Add<&'a T, Output = T>,
-{ unreachable!() 
-
-
-
-
-
-
-
-}
 
 #[test]
 fn test_lcm_overflow() {

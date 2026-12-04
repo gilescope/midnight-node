@@ -16,136 +16,18 @@ pub enum EitherOrBoth<A, B = A> {
 }
 
 impl<A, B> EitherOrBoth<A, B> {
-    /// If `Left`, or `Both`, return true. Otherwise, return false.
-    pub fn has_left(&self) -> bool { unreachable!() 
-
-}
-
-    /// If `Right`, or `Both`, return true, otherwise, return false.
-    pub fn has_right(&self) -> bool { unreachable!() 
-
-}
-
-    /// If `Left`, return true. Otherwise, return false.
-    /// Exclusive version of [`has_left`](EitherOrBoth::has_left).
-    pub fn is_left(&self) -> bool { unreachable!() 
-
-}
-
-    /// If `Right`, return true. Otherwise, return false.
-    /// Exclusive version of [`has_right`](EitherOrBoth::has_right).
-    pub fn is_right(&self) -> bool { unreachable!() 
-
-}
-
-    /// If `Both`, return true. Otherwise, return false.
-    pub fn is_both(&self) -> bool { unreachable!() 
-
-}
-
-    /// If `Left`, or `Both`, return `Some` with the left value. Otherwise, return `None`.
-    pub fn left(self) -> Option<A> { unreachable!() 
 
 
 
 
-}
-
-    /// If `Right`, or `Both`, return `Some` with the right value. Otherwise, return `None`.
-    pub fn right(self) -> Option<B> { unreachable!() 
 
 
 
 
-}
-
-    /// Return tuple of options corresponding to the left and right value respectively
-    ///
-    /// If `Left` return `(Some(..), None)`, if `Right` return `(None,Some(..))`, else return
-    /// `(Some(..),Some(..))`
-    pub fn left_and_right(self) -> (Option<A>, Option<B>) { unreachable!() 
-
-}
-
-    /// If `Left`, return `Some` with the left value. If `Right` or `Both`, return `None`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// // On the `Left` variant.
-    /// # use itertools::{EitherOrBoth, EitherOrBoth::{Left, Right, Both}};
-    /// let x: EitherOrBoth<_, ()> = Left("bonjour");
-    /// assert_eq!(x.just_left(), Some("bonjour"));
-    ///
-    /// // On the `Right` variant.
-    /// let x: EitherOrBoth<(), _> = Right("hola");
-    /// assert_eq!(x.just_left(), None);
-    ///
-    /// // On the `Both` variant.
-    /// let x = Both("bonjour", "hola");
-    /// assert_eq!(x.just_left(), None);
-    /// ```
-    pub fn just_left(self) -> Option<A> { unreachable!() 
 
 
 
 
-}
-
-    /// If `Right`, return `Some` with the right value. If `Left` or `Both`, return `None`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// // On the `Left` variant.
-    /// # use itertools::{EitherOrBoth::{Left, Right, Both}, EitherOrBoth};
-    /// let x: EitherOrBoth<_, ()> = Left("auf wiedersehen");
-    /// assert_eq!(x.just_left(), Some("auf wiedersehen"));
-    ///
-    /// // On the `Right` variant.
-    /// let x: EitherOrBoth<(), _> = Right("adios");
-    /// assert_eq!(x.just_left(), None);
-    ///
-    /// // On the `Both` variant.
-    /// let x = Both("auf wiedersehen", "adios");
-    /// assert_eq!(x.just_left(), None);
-    /// ```
-    pub fn just_right(self) -> Option<B> { unreachable!() 
-
-
-
-
-}
-
-    /// If `Both`, return `Some` containing the left and right values. Otherwise, return `None`.
-    pub fn both(self) -> Option<(A, B)> { unreachable!() 
-
-
-
-
-}
-
-    /// If `Left` or `Both`, return the left value. Otherwise, convert the right value and return it.
-    pub fn into_left(self) -> A
-    where
-        B: Into<A>,
-    { unreachable!() 
-
-
-
-
-}
-
-    /// If `Right` or `Both`, return the right value. Otherwise, convert the left value and return it.
-    pub fn into_right(self) -> B
-    where
-        A: Into<B>,
-    { unreachable!() 
-
-
-
-
-}
 
     /// Converts from `&EitherOrBoth<A, B>` to `EitherOrBoth<&A, &B>`.
     pub fn as_ref(&self) -> EitherOrBoth<&A, &B> { unreachable!() 
@@ -165,132 +47,14 @@ impl<A, B> EitherOrBoth<A, B> {
 
 }
 
-    /// Converts from `&EitherOrBoth<A, B>` to `EitherOrBoth<&_, &_>` using the [`Deref`] trait.
-    pub fn as_deref(&self) -> EitherOrBoth<&A::Target, &B::Target>
-    where
-        A: Deref,
-        B: Deref,
-    { unreachable!() 
 
 
 
 
 
-}
-
-    /// Converts from `&mut EitherOrBoth<A, B>` to `EitherOrBoth<&mut _, &mut _>` using the [`DerefMut`] trait.
-    pub fn as_deref_mut(&mut self) -> EitherOrBoth<&mut A::Target, &mut B::Target>
-    where
-        A: DerefMut,
-        B: DerefMut,
-    { unreachable!() 
 
 
 
-
-
-}
-
-    /// Convert `EitherOrBoth<A, B>` to `EitherOrBoth<B, A>`.
-    pub fn flip(self) -> EitherOrBoth<B, A> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Apply the function `f` on the value `a` in `Left(a)` or `Both(a, b)` variants. If it is
-    /// present rewrapping the result in `self`'s original variant.
-    pub fn map_left<F, M>(self, f: F) -> EitherOrBoth<M, B>
-    where
-        F: FnOnce(A) -> M,
-    { unreachable!() 
-
-
-
-
-
-}
-
-    /// Apply the function `f` on the value `b` in `Right(b)` or `Both(a, b)` variants.
-    /// If it is present rewrapping the result in `self`'s original variant.
-    pub fn map_right<F, M>(self, f: F) -> EitherOrBoth<A, M>
-    where
-        F: FnOnce(B) -> M,
-    { unreachable!() 
-
-
-
-
-
-}
-
-    /// Apply the functions `f` and `g` on the value `a` and `b` respectively;
-    /// found in `Left(a)`, `Right(b)`, or `Both(a, b)` variants.
-    /// The Result is rewrapped `self`'s original variant.
-    pub fn map_any<F, L, G, R>(self, f: F, g: G) -> EitherOrBoth<L, R>
-    where
-        F: FnOnce(A) -> L,
-        G: FnOnce(B) -> R,
-    { unreachable!() 
-
-
-
-
-
-}
-
-    /// Apply the function `f` on the value `a` in `Left(a)` or `Both(a, _)` variants if it is
-    /// present.
-    pub fn left_and_then<F, L>(self, f: F) -> EitherOrBoth<L, B>
-    where
-        F: FnOnce(A) -> EitherOrBoth<L, B>,
-    { unreachable!() 
-
-
-
-
-}
-
-    /// Apply the function `f` on the value `b`
-    /// in `Right(b)` or `Both(_, b)` variants if it is present.
-    pub fn right_and_then<F, R>(self, f: F) -> EitherOrBoth<A, R>
-    where
-        F: FnOnce(B) -> EitherOrBoth<A, R>,
-    { unreachable!() 
-
-
-
-
-}
-
-    /// Returns a tuple consisting of the `l` and `r` in `Both(l, r)`, if present.
-    /// Otherwise, returns the wrapped value for the present element, and the supplied
-    /// value for the other. The first (`l`) argument is used for a missing `Left`
-    /// value. The second (`r`) argument is used for a missing `Right` value.
-    ///
-    /// Arguments passed to `or` are eagerly evaluated; if you are passing
-    /// the result of a function call, it is recommended to use [`or_else`],
-    /// which is lazily evaluated.
-    ///
-    /// [`or_else`]: EitherOrBoth::or_else
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use itertools::EitherOrBoth;
-    /// assert_eq!(EitherOrBoth::Both("tree", 1).or("stone", 5), ("tree", 1));
-    /// assert_eq!(EitherOrBoth::Left("tree").or("stone", 5), ("tree", 5));
-    /// assert_eq!(EitherOrBoth::Right(1).or("stone", 5), ("stone", 1));
-    /// ```
-    pub fn or(self, l: A, r: B) -> (A, B) { unreachable!() 
-
-
-
-
-
-}
 
     /// Returns a tuple consisting of the `l` and `r` in `Both(l, r)`, if present.
     /// Otherwise, returns the wrapped value for the present element, and the [`default`](Default::default)
@@ -329,169 +93,15 @@ impl<A, B> EitherOrBoth<A, B> {
 
 }
 
-    /// Returns a mutable reference to the left value. If the left value is not present,
-    /// it is replaced with `val`.
-    pub fn left_or_insert(&mut self, val: A) -> &mut A { unreachable!() 
 
-}
 
-    /// Returns a mutable reference to the right value. If the right value is not present,
-    /// it is replaced with `val`.
-    pub fn right_or_insert(&mut self, val: B) -> &mut B { unreachable!() 
 
-}
 
-    /// If the left value is not present, replace it the value computed by the closure `f`.
-    /// Returns a mutable reference to the now-present left value.
-    pub fn left_or_insert_with<F>(&mut self, f: F) -> &mut A
-    where
-        F: FnOnce() -> A,
-    { unreachable!() 
 
 
-
-
-}
-
-    /// If the right value is not present, replace it the value computed by the closure `f`.
-    /// Returns a mutable reference to the now-present right value.
-    pub fn right_or_insert_with<F>(&mut self, f: F) -> &mut B
-    where
-        F: FnOnce() -> B,
-    { unreachable!() 
-
-
-
-
-}
-
-    /// Sets the `left` value of this instance, and returns a mutable reference to it.
-    /// Does not affect the `right` value.
-    ///
-    /// # Examples
-    /// ```
-    /// # use itertools::{EitherOrBoth, EitherOrBoth::{Left, Right, Both}};
-    ///
-    /// // Overwriting a pre-existing value.
-    /// let mut either: EitherOrBoth<_, ()> = Left(0_u32);
-    /// assert_eq!(*either.insert_left(69), 69);
-    ///
-    /// // Inserting a second value.
-    /// let mut either = Right("no");
-    /// assert_eq!(*either.insert_left("yes"), "yes");
-    /// assert_eq!(either, Both("yes", "no"));
-    /// ```
-    pub fn insert_left(&mut self, val: A) -> &mut A { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Sets the `right` value of this instance, and returns a mutable reference to it.
-    /// Does not affect the `left` value.
-    ///
-    /// # Examples
-    /// ```
-    /// # use itertools::{EitherOrBoth, EitherOrBoth::{Left, Both}};
-    /// // Overwriting a pre-existing value.
-    /// let mut either: EitherOrBoth<_, ()> = Left(0_u32);
-    /// assert_eq!(*either.insert_left(69), 69);
-    ///
-    /// // Inserting a second value.
-    /// let mut either = Left("what's");
-    /// assert_eq!(*either.insert_right(9 + 10), 21 - 2);
-    /// assert_eq!(either, Both("what's", 9+10));
-    /// ```
-    pub fn insert_right(&mut self, val: B) -> &mut B { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Set `self` to `Both(..)`, containing the specified left and right values,
-    /// and returns a mutable reference to those values.
-    pub fn insert_both(&mut self, left: A, right: B) -> (&mut A, &mut B) { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T> EitherOrBoth<T, T> {
-    /// Return either value of left, right, or apply a function `f` to both values if both are present.
-    /// The input function has to return the same type as both Right and Left carry.
-    ///
-    /// This function can be used to preferrably extract the left resp. right value,
-    /// but fall back to the other (i.e. right resp. left) if the preferred one is not present.
-    ///
-    /// # Examples
-    /// ```
-    /// # use itertools::EitherOrBoth;
-    /// assert_eq!(EitherOrBoth::Both(3, 7).reduce(u32::max), 7);
-    /// assert_eq!(EitherOrBoth::Left(3).reduce(u32::max), 3);
-    /// assert_eq!(EitherOrBoth::Right(7).reduce(u32::max), 7);
-    ///
-    /// // Extract the left value if present, fall back to the right otherwise.
-    /// assert_eq!(EitherOrBoth::Left("left").reduce(|l, _r| l), "left");
-    /// assert_eq!(EitherOrBoth::Right("right").reduce(|l, _r| l), "right");
-    /// assert_eq!(EitherOrBoth::Both("left", "right").reduce(|l, _r| l), "left");
-    /// ```
-    pub fn reduce<F>(self, f: F) -> T
-    where
-        F: FnOnce(T, T) -> T,
-    { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<A, B> From<EitherOrBoth<A, B>> for Option<Either<A, B>> {

@@ -104,56 +104,12 @@ pub enum PublicKeyFormat {
 }
 
 impl PublicKey {
-    pub fn from_secret_key_with_context(
-        seckey: &SecretKey,
-        context: &ECMultGenContext,
-    ) -> PublicKey { unreachable!() 
-
-
-
-
-
-}
 
     #[cfg(any(feature = "static-context", feature = "lazy-static-context"))]
     pub fn from_secret_key(seckey: &SecretKey) -> PublicKey { unreachable!() 
 
 }
 
-    pub fn parse_slice(p: &[u8], format: Option<PublicKeyFormat>) -> Result<PublicKey, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub fn parse(p: &[u8; util::FULL_PUBLIC_KEY_SIZE]) -> Result<PublicKey, Error> { unreachable!() 
 
@@ -189,29 +145,6 @@ impl PublicKey {
 
 }
 
-    pub fn parse_compressed(
-        p: &[u8; util::COMPRESSED_PUBLIC_KEY_SIZE],
-    ) -> Result<PublicKey, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub fn serialize(&self) -> [u8; util::FULL_PUBLIC_KEY_SIZE] {
         use util::TAG_PUBKEY_FULL;
@@ -250,46 +183,12 @@ impl PublicKey {
         ret
     }
 
-    pub fn tweak_add_assign_with_context(
-        &mut self,
-        tweak: &SecretKey,
-        context: &ECMultContext,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[cfg(any(feature = "static-context", feature = "lazy-static-context"))]
     pub fn tweak_add_assign(&mut self, tweak: &SecretKey) -> Result<(), Error> { unreachable!() 
 
 }
 
-    pub fn tweak_mul_assign_with_context(
-        &mut self,
-        tweak: &SecretKey,
-        context: &ECMultContext,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[cfg(any(feature = "static-context", feature = "lazy-static-context"))]
     pub fn tweak_mul_assign(&mut self, tweak: &SecretKey) -> Result<(), Error> { unreachable!() 
@@ -418,60 +317,19 @@ impl SecretKey {
 
 }
 
-    pub fn parse_slice(p: &[u8]) -> Result<SecretKey, Error> { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    pub fn random<R: Rng>(rng: &mut R) -> SecretKey { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     pub fn serialize(&self) -> [u8; util::SECRET_KEY_SIZE] { unreachable!() 
 
 }
 
-    pub fn tweak_add_assign(&mut self, tweak: &SecretKey) -> Result<(), Error> { unreachable!() 
 
 
-
-
-
-
-}
-
-    pub fn tweak_mul_assign(&mut self, tweak: &SecretKey) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-}
-
-    pub fn inv(&self) -> Self { unreachable!() 
-
-}
 
     pub fn clear(&mut self) { unreachable!() 
 
 }
 
-    pub fn is_zero(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl Default for SecretKey {
@@ -536,22 +394,6 @@ impl Signature {
         Signature { r, s }
     }
 
-    /// Parse a standard SECP256K1 signature. The signature is required to be
-    /// within 0 and curve order. Returns error if it overflows.
-    pub fn parse_standard(p: &[u8; util::SIGNATURE_SIZE]) -> Result<Signature, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Parse a possibly overflowing signature slice. See also
     /// `parse_overflowing`.
@@ -568,76 +410,9 @@ impl Signature {
         Ok(Self::parse_overflowing(&a))
     }
 
-    /// Parse a standard signature slice. See also `parse_standard`.
-    pub fn parse_standard_slice(p: &[u8]) -> Result<Signature, Error> { unreachable!() 
 
 
 
-
-
-
-
-}
-
-    /// Parse a DER-encoded byte slice to a signature.
-    pub fn parse_der(p: &[u8]) -> Result<Signature, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Converts a "lax DER"-encoded byte slice to a signature. This is basically
-    /// only useful for validating signatures in the Bitcoin blockchain from before
-    /// 2016. It should never be used in new applications. This library does not
-    /// support serializing to this "format"
-    pub fn parse_der_lax(p: &[u8]) -> Result<Signature, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Normalizes a signature to a "low S" form. In ECDSA, signatures are
-    /// of the form (r, s) where r and s are numbers lying in some finite
-    /// field. The verification equation will pass for (r, s) iff it passes
-    /// for (r, -s), so it is possible to ``modify'' signatures in transit
-    /// by flipping the sign of s. This does not constitute a forgery since
-    /// the signed message still cannot be changed, but for some applications,
-    /// changing even the signature itself can be a problem. Such applications
-    /// require a "strong signature". It is believed that ECDSA is a strong
-    /// signature except for this ambiguity in the sign of s, so to accommodate
-    /// these applications libsecp256k1 will only accept signatures for which
-    /// s is in the lower half of the field range. This eliminates the
-    /// ambiguity.
-    ///
-    /// However, for some systems, signatures with high s-values are considered
-    /// valid. (For example, parsing the historic Bitcoin blockchain requires
-    /// this.) For these applications we provide this normalization function,
-    /// which ensures that the s value lies in the lower half of its range.
-    pub fn normalize_s(&mut self) { unreachable!() 
-
-
-
-}
 
     /// Serialize a signature to a standard byte representation. This is the
     /// reverse of `parse_standard`.
@@ -698,15 +473,6 @@ impl Message {
         Message(m)
     }
 
-    pub fn parse_slice(p: &[u8]) -> Result<Message, Error> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     pub fn serialize(&self) -> [u8; util::MESSAGE_SIZE] { unreachable!() 
 
@@ -723,14 +489,6 @@ impl RecoveryId {
         }
     }
 
-    /// Parse recovery ID as Ethereum RPC format, starting with 27.
-    pub fn parse_rpc(p: u8) -> Result<RecoveryId, Error> { unreachable!() 
-
-
-
-
-
-}
 
     pub fn serialize(&self) -> u8 { unreachable!() 
 
@@ -750,18 +508,6 @@ impl Into<i32> for RecoveryId {
 }
 
 impl<D: Digest + Default> SharedSecret<D> {
-    pub fn new_with_context(
-        pubkey: &PublicKey,
-        seckey: &SecretKey,
-        context: &ECMultContext,
-    ) -> Result<SharedSecret<D>, Error> { unreachable!() 
-
-
-
-
-
-
-}
 
     #[cfg(any(feature = "static-context", feature = "lazy-static-context"))]
     pub fn new(pubkey: &PublicKey, seckey: &SecretKey) -> Result<SharedSecret<D>, Error> { unreachable!() 
@@ -775,15 +521,6 @@ impl<D: Digest> AsRef<[u8]> for SharedSecret<D> {
 }
 }
 
-/// Check signature is a valid message signed by public key, using the given context.
-pub fn verify_with_context(
-    message: &Message,
-    signature: &Signature,
-    pubkey: &PublicKey,
-    context: &ECMultContext,
-) -> bool { unreachable!() 
-
-}
 
 #[cfg(any(feature = "static-context", feature = "lazy-static-context"))]
 /// Check signature is a valid message signed by public key.

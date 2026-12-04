@@ -237,24 +237,6 @@ where
 	T: BitStore,
 	O: BitOrder,
 {
-	/// Gets the base element address of the referent region.
-	///
-	/// # Parameters
-	///
-	/// - `&self`
-	///
-	/// # Returns
-	///
-	/// The address of the starting element of the memory region. This address
-	/// is weakly typed so that it can be cast by call sites to the most useful
-	/// access type.
-	pub(crate) fn address(&self) -> Address<M, T> { unreachable!() 
-
-
-
-
-
-}
 
 	/// Overwrites the data pointer with a new address. This method does not
 	/// perform safety checks on the new pointer.
@@ -277,25 +259,6 @@ where
 
 }
 
-	/// Gets the starting bit index of the referent region.
-	///
-	/// # Parameters
-	///
-	/// - `&self`
-	///
-	/// # Returns
-	///
-	/// A [`BitIdx`] of the first live bit in the element at the
-	/// [`self.address()`] address.
-	///
-	/// [`BitIdx`]: crate::index::BitIdx
-	/// [`self.address()`]: Self::address
-	pub(crate) fn head(&self) -> BitIdx<T::Mem> { unreachable!() 
-
-
-
-
-}
 
 	/// Writes a new `head` value into the pointer, with no other effects.
 	///
@@ -357,24 +320,6 @@ where
 
 }
 
-	/// Gets the three logical components of the pointer.
-	///
-	/// The encoding is not public API, and direct field access is never
-	/// supported.
-	///
-	/// # Parameters
-	///
-	/// - `&self`
-	///
-	/// # Returns
-	///
-	/// - `.0`: The base address of the referent memory region.
-	/// - `.1`: The index of the first live bit in the first element of the
-	///   region.
-	/// - `.2`: The number of live bits in the region.
-	pub(crate) fn raw_parts(&self) -> (Address<M, T>, BitIdx<T::Mem>, usize) { unreachable!() 
-
-}
 }
 
 /// Virtual fields.
@@ -384,41 +329,7 @@ where
 	T: BitStore,
 	O: BitOrder,
 {
-	/// Computes the number of elements, starting at [`self.address()`], that
-	/// the region touches.
-	///
-	/// # Parameters
-	///
-	/// - `&self`
-	///
-	/// # Returns
-	///
-	/// The count of all elements, starting at [`self.address()`], that contain
-	/// live bits included in the referent region.
-	///
-	/// [`self.address()`]: Self::address
-	pub(crate) fn elements(&self) -> usize { unreachable!() 
 
-}
-
-	/// Computes the tail index for the first dead bit after the live bits.
-	///
-	/// # Parameters
-	///
-	/// - `&self`
-	///
-	/// # Returns
-	///
-	/// A `BitEnd` that is the index of the first dead bit after the last live
-	/// bit in the last element. This will almost always be in the range `1 ..=
-	/// T::Mem::BITS`.
-	///
-	/// It will be zero only when `self` is empty.
-	pub(crate) fn tail(&self) -> BitEnd<T::Mem> { unreachable!() 
-
-
-
-}
 }
 
 /// Conversions.
@@ -443,75 +354,8 @@ where
 
 }
 
-	/// Reäligns a bit-span to a different base memory type.
-	///
-	/// ## Original
-	///
-	/// [`slice::align_to`](https://doc.rust-lang.org/std/primitive.slice.html#method.align_to)
-	///
-	/// ## Safety
-	///
-	/// `U` must have the same type family as `T`. It is illegal to use this
-	/// method to cast away alias safeties such as an atomic or `Cell` wrapper.
-	pub(crate) unsafe fn align_to<U>(self) -> (Self, BitSpan<M, U, O>, Self)
-	where U: BitStore { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Casts a mutable bit-slice pointer into its structural representation.
-	pub(crate) fn from_bitslice_ptr_mut(raw: *mut BitSlice<T, O>) -> Self { unreachable!() 
-
-
-
-
-
-
-
-}
-
-	/// Converts the span descriptor into a raw `BitSlice` pointer.
-	///
-	/// This is a noöp.
-	pub(crate) fn into_bitslice_ptr(self) -> *const BitSlice<T, O> { unreachable!() 
-
-
-}
 
 	/// Converts the span descriptor into a shared `BitSlice` reference.
 	///
@@ -533,32 +377,8 @@ where
 
 }
 
-	/// Produces a bit-pointer range to either end of the span.
-	///
-	/// This is **not** a noöp: all three logical fields are decoded in order to
-	/// construct the range.
-	pub(crate) fn to_bitptr_range(self) -> BitPtrRange<M, T, O> { unreachable!() 
 
 
-
-}
-
-	/// Converts the span descriptor into an `Address<>` generic pointer.
-	///
-	/// This is a noöp.
-	pub(crate) fn to_bitslice_addr(self) -> Address<M, BitSlice<T, O>> { unreachable!() 
-
-
-
-}
-
-	/// Converts the span descriptor into a `Reference<>` generic handle.
-	///
-	/// This is a noöp.
-	pub(crate) fn to_bitslice<'a>(self) -> Reference<'a, M, BitSlice<T, O>>
-	where Address<M, BitSlice<T, O>>: Referential<'a> { unreachable!() 
-
-}
 }
 
 /// Conversions.
@@ -567,20 +387,6 @@ where
 	T: BitStore,
 	O: BitOrder,
 {
-	/// Creates a `Const` span descriptor from a `const` bit-slice pointer.
-	pub(crate) fn from_bitslice_ptr(raw: *const BitSlice<T, O>) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Conversions.
@@ -589,12 +395,6 @@ where
 	T: BitStore,
 	O: BitOrder,
 {
-	/// Converts the span descriptor into a raw mutable `BitSlice` pointer.
-	///
-	/// This is a noöp.
-	pub(crate) fn into_bitslice_ptr_mut(self) -> *mut BitSlice<T, O> { unreachable!() 
-
-}
 
 	/// Converts the span descriptor into an exclusive `BitSlice` reference.
 	///
@@ -624,58 +424,6 @@ where
 
 }
 
-	/// Renders the pointer structure into a formatter for use during
-	/// higher-level type [`Debug`] implementations.
-	///
-	/// # Parameters
-	///
-	/// - `&self`
-	/// - `fmt`: The formatter into which the pointer is rendered.
-	/// - `name`: The suffix of the structure rendering its pointer. The `Bit`
-	///   prefix is applied to the object type name in this format.
-	/// - `fields`: Any additional fields in the object’s debug info to be
-	///   rendered.
-	///
-	/// # Returns
-	///
-	/// The result of formatting the pointer into the receiver.
-	///
-	/// # Behavior
-	///
-	/// This function writes `Bit{name}<{ord}, {type}> {{ {fields } }}` into the
-	/// `fmt` formatter, where `{fields}` includes the address, head index, and
-	/// bit length of the pointer, as well as any additional fields provided by
-	/// the caller.
-	///
-	/// Higher types in the crate should use this function to drive their
-	/// [`Debug`] implementations, and then use [`BitSlice`]’s list formatters
-	/// to display their buffer contents.
-	///
-	/// [`BitSlice`]: crate::slice::BitSlice
-	/// [`Debug`]: core::fmt::Debug
-	pub(crate) fn render<'a>(
-		&'a self,
-		fmt: &'a mut Formatter,
-		name: &'a str,
-		fields: impl IntoIterator<Item = &'a (&'a str, &'a dyn Debug)>,
-	) -> fmt::Result { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(not(tarpaulin_include))]

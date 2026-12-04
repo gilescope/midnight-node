@@ -57,55 +57,16 @@ impl Scalar {
 
 }
 
-    /// Tries to deserialize from big endian bytes
-    ///
-    /// **Security warning:** this function is not constant time!
-    /// Passing secret data is not recommended.
-    ///
-    /// # Errors
-    ///
-    /// Returns error when the value is above the curve order.
-    pub fn from_be_bytes(value: [u8; 32]) -> Result<Self, OutOfRangeError> { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Tries to deserialize from little endian bytes
-    ///
-    /// **Security warning:** this function is not constant time!
-    /// Passing secret data is not recommended.
-    ///
-    /// # Errors
-    ///
-    /// Returns error when the value is above the curve order.
-    pub fn from_le_bytes(mut value: [u8; 32]) -> Result<Self, OutOfRangeError> { unreachable!() 
-
-
-}
 
     /// Serializes to big endian bytes
     pub fn to_be_bytes(self) -> [u8; 32] { self.0 }
 
-    /// Serializes to little endian bytes
-    pub fn to_le_bytes(self) -> [u8; 32] { unreachable!() 
-
-
-
-}
 
     // returns a reference to internal bytes
     // non-public to not leak the internal representation
     pub(crate) fn as_be_bytes(&self) -> &[u8; 32] { &self.0 }
 
-    pub(crate) fn as_c_ptr(&self) -> *const u8 { unreachable!() 
-
-
-
-}
 }
 
 impl<I> ops::Index<I> for Scalar

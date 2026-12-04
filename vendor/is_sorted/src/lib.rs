@@ -151,14 +151,6 @@ pub trait IsSorted: Iterator {
 impl<I: Iterator> IsSorted for I {}
 
 // This function dispatch to the appropriate `is_sorted_by` implementation.
-#[inline]
-fn is_sorted_by_impl<I, F>(iter: &mut I, compare: F) -> bool
-where
-    I: Iterator,
-    F: FnMut(&I::Item, &I::Item) -> Option<Ordering>,
-{ unreachable!() 
-
-}
 
 // This trait is used to provide specialized implementations of `is_sorted_by`
 // for different (Iterator,Cmp) pairs:
@@ -189,29 +181,6 @@ where
 }
 }
 
-/// Scalar `is_sorted_by` implementation.
-///
-/// It just forwards to `Iterator::all`.
-#[inline]
-fn is_sorted_by_scalar_impl<I, F>(iter: &mut I, mut compare: F) -> bool
-where
-    I: Iterator,
-    F: FnMut(&I::Item, &I::Item) -> Option<Ordering>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Scalar `is_sorted_by` implementation for slices.
 ///
@@ -245,16 +214,6 @@ where
 
 // This function dispatch to the appropriate `is_sorted_until_by`
 // implementation.
-#[inline]
-fn is_sorted_until_by_impl<I, F>(
-    iter: I, compare: F,
-) -> (Option<(I::Item, I::Item)>, I)
-where
-    I: Iterator,
-    F: FnMut(&I::Item, &I::Item) -> Option<Ordering>,
-{ unreachable!() 
-
-}
 
 // This trait is used to provide specialized implementations of
 // `is_sorted_until_by` for different (Iterator,Cmp) pairs:
@@ -291,33 +250,6 @@ where
 }
 }
 
-/// Scalar `is_sorted_until_by` implementation.
-#[inline]
-fn is_sorted_until_by_scalar_impl<I, F>(
-    mut iter: I, mut compare: F,
-) -> (Option<(I::Item, I::Item)>, I)
-where
-    I: Iterator,
-    F: FnMut(&I::Item, &I::Item) -> Option<Ordering>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Scalar `is_sorted_until_by` implementation for slices.
 ///
@@ -351,22 +283,6 @@ where
 
 }
 
-pub fn is_sorted_until_by<T, F>(slice: &[T], f: F) -> usize
-where
-    for<'r, 's> F: FnMut(&'r &T, &'s &T) -> Option<Ordering>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(feature = "unstable")]
 impl<'a, T, F> IsSortedBy<F> for slice::Iter<'a, T>

@@ -158,10 +158,6 @@ impl Error {
         Self(syn::Error::new(span, message.into()))
     }
 
-    #[allow(dead_code)]
-    pub fn macro_debug<Message: Into<String>>(span: proc_macro2::Span, message: Message) -> Self { unreachable!() 
-
-}
 
     pub fn unit_struct_not_supported(input: &syn::DeriveInput) -> Self {
         Self::new(

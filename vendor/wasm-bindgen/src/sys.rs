@@ -136,22 +136,7 @@ impl<T: JsGeneric> JsOption<T> {
 
 }
 
-    /// Wraps a value in a `JsOption<T>`.
-    #[inline]
-    pub fn wrap(val: T) -> Self { unreachable!() 
 
-}
-
-    /// Creates a `JsOption<T>` from an `Option<T>`.
-    ///
-    /// Returns `JsOption::wrap(val)` if `Some(val)`, otherwise `JsOption::new()`.
-    #[inline]
-    pub fn from_option(opt: Option<T>) -> Self { unreachable!() 
-
-
-
-
-}
 
     /// Tests whether this `JsOption<T>` is empty (`null` or `undefined`).
     #[inline]
@@ -173,18 +158,6 @@ impl<T: JsGeneric> JsOption<T> {
 
 }
 
-    /// Converts this `JsOption<T>` into an `Option<T>`, consuming `self`.
-    ///
-    /// Returns `None` if the value is `null` or `undefined`, otherwise returns
-    /// `Some(T)` with the contained value.
-    #[inline]
-    pub fn into_option(self) -> Option<T> { unreachable!() 
-
-
-
-
-
-}
 
     /// Returns the contained value, consuming `self`.
     ///
@@ -196,43 +169,8 @@ impl<T: JsGeneric> JsOption<T> {
 
 }
 
-    /// Returns the contained value, consuming `self`.
-    ///
-    /// # Panics
-    ///
-    /// Panics if the value is `null` or `undefined`, with a panic message
-    /// including the passed message.
-    #[inline]
-    pub fn expect(self, msg: &str) -> T { unreachable!() 
 
 
-
-
-}
-
-    /// Returns the contained value or a default.
-    ///
-    /// Returns the contained value if not `null` or `undefined`, otherwise
-    /// returns the default value of `T`.
-    #[inline]
-    pub fn unwrap_or_default(self) -> T
-    where
-        T: Default,
-    { unreachable!() 
-
-}
-
-    /// Returns the contained value or computes it from a closure.
-    ///
-    /// Returns the contained value if not `null` or `undefined`, otherwise
-    /// calls `f` and returns the result.
-    #[inline]
-    pub fn unwrap_or_else<F>(self, f: F) -> T
-    where
-        F: FnOnce() -> T,
-    { unreachable!() 
-
-}
 }
 
 impl<T: JsGeneric> Default for JsOption<T> {

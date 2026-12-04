@@ -62,20 +62,7 @@ impl StatusInRangeAsFailures {
 
 }
 
-    /// Creates a new `StatusInRangeAsFailures` that classifies client and server responses as
-    /// failures.
-    ///
-    /// This is a convenience for `StatusInRangeAsFailures::new(400..=599)`.
-    pub fn new_for_client_and_server_errors() -> Self { unreachable!() 
 
-}
-
-    /// Convert this `StatusInRangeAsFailures` into a [`MakeClassifier`].
-    ///
-    /// [`MakeClassifier`]: super::MakeClassifier
-    pub fn into_make_classifier(self) -> SharedClassifier<Self> { unreachable!() 
-
-}
 }
 
 impl ClassifyResponse for StatusInRangeAsFailures {

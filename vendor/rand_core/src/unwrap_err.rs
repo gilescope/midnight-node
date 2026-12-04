@@ -48,9 +48,6 @@ impl<R: TryRng> TryRng for UnwrapErr<R> {
 }
 }
 
-fn panic_msg(err: impl core::error::Error) -> Infallible { unreachable!() 
-
-}
 
 impl<R: TryCryptoRng> TryCryptoRng for UnwrapErr<R> {}
 

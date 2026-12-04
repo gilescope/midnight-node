@@ -103,14 +103,6 @@ where
         }
     }
 
-    /// Compute a [`PublicKey`] from a secret [`NonZeroScalar`] value
-    /// (i.e. a secret key represented as a raw scalar value)
-    pub fn from_secret_scalar(scalar: &NonZeroScalar<C>) -> Self { unreachable!() 
-
-
-
-
-}
 
     /// Decode [`PublicKey`] (compressed or uncompressed) from the
     /// `Elliptic-Curve-Point-to-Octet-String` encoding described in
@@ -160,10 +152,6 @@ where
         self.point.into()
     }
 
-    /// Convert this [`PublicKey`] to a [`NonIdentity`] of the inner [`AffinePoint`]
-    pub fn to_nonidentity(&self) -> NonIdentity<AffinePoint<C>> { unreachable!() 
-
-}
 }
 
 impl<C> AsRef<AffinePoint<C>> for PublicKey<C>

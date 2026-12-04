@@ -67,21 +67,7 @@ impl Header {
 
 }
 
-    /// True if the [`Tag`] of this header has its constructed bit set.
-    #[must_use]
-    pub fn is_constructed(&self) -> bool { unreachable!() 
 
-}
-
-    /// Copy of header with adjusted length.
-    #[must_use]
-    pub fn with_length(&self, length: Length) -> Self { unreachable!() 
-
-
-
-
-
-}
 
     /// Peek forward in the reader, attempting to decode a [`Header`] at the current position.
     ///

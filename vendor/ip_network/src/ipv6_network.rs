@@ -71,91 +71,9 @@ impl Ipv6Network {
         })
     }
 
-    /// Constructs new `Ipv6Network` based on [`Ipv6Addr`] and `netmask` with truncating host bits
-    /// from given `network_address`.
-    ///
-    /// Returns error if netmask is bigger than 128.
-    ///
-    /// [`Ipv6Addr`]: https://doc.rust-lang.org/std/net/struct.Ipv6Addr.html
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv6Addr;
-    /// use ip_network::Ipv6Network;
-    ///
-    /// let ip = Ipv6Addr::new(0x2001, 0xdb8, 0, 0, 0, 1, 0, 0);
-    /// let ip_network = Ipv6Network::new_truncate(ip, 32)?;
-    /// assert_eq!(ip_network.network_address(), Ipv6Addr::new(0x2001, 0xdb8, 0, 0, 0, 0, 0, 0));
-    /// assert_eq!(ip_network.netmask(), 32);
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    pub fn new_truncate(network_address: Ipv6Addr, netmask: u8) -> Result<Self, IpNetworkError> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-}
-
-    /// Returns network IP address (first address in range).
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv6Addr;
-    /// use ip_network::Ipv6Network;
-    ///
-    /// let ip = Ipv6Addr::new(0x2001, 0xdb8, 0, 0, 0, 0, 0, 0);
-    /// let ip_network = Ipv6Network::new(ip, 32)?;
-    /// assert_eq!(ip_network.network_address(), ip);
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    #[inline]
-    pub fn network_address(&self) -> Ipv6Addr { unreachable!() 
-
-}
-
-    /// Returns last IP address in range. Similar as `broadcast_address` for IPv4.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv6Addr;
-    /// use ip_network::Ipv6Network;
-    ///
-    /// let ip = Ipv6Addr::new(0x2001, 0xdb8, 0, 0, 0, 0, 0, 0);
-    /// let ip_network = Ipv6Network::new(ip, 32)?;
-    /// assert_eq!(ip_network.last_address(), Ipv6Addr::new(0x2001, 0xdb8, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff));
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    pub fn last_address(&self) -> Ipv6Addr { unreachable!() 
-
-}
-
-    /// Returns network mask.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv6Addr;
-    /// use ip_network::Ipv6Network;
-    ///
-    /// let ip = Ipv6Addr::new(0x2001, 0xdb8, 0, 0, 0, 0, 0, 0);
-    /// let ip_network = Ipv6Network::new(ip, 32)?;
-    /// assert_eq!(ip_network.netmask(), 32);
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    #[inline]
-    pub fn netmask(&self) -> u8 { unreachable!() 
-
-}
 
     /// Returns [`true`] if given [`IPv6Addr`] is inside this network.
     ///
@@ -178,89 +96,9 @@ impl Ipv6Network {
         truncated_ip == u128::from(self.network_address)
     }
 
-    /// Returns network with smaller netmask by one. If netmask is already zero, `None` will be returned.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv6Addr;
-    /// use ip_network::Ipv6Network;
-    ///
-    /// let network = Ipv6Network::new(Ipv6Addr::new(0x2001, 0xdb8, 0, 0, 0, 0, 0, 0), 32)?;
-    /// assert_eq!(network.supernet(), Some(Ipv6Network::new(Ipv6Addr::new(0x2001, 0xdb8, 0, 0, 0, 0, 0, 0), 31)?));
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    pub fn supernet(&self) -> Option<Self> { unreachable!() 
 
 
 
-
-
-}
-
-    /// Returns `Ipv6NetworkIterator` over networks with netmask bigger one.
-    /// If netmask is already 128, empty iterator will be returned.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv6Addr;
-    /// use ip_network::Ipv6Network;
-    ///
-    /// let ip_network = Ipv6Network::new(Ipv6Addr::new(0x2001, 0xdb8, 0, 0, 0, 0, 0, 0), 32)?;
-    /// let mut iterator = ip_network.subnets();
-    /// assert_eq!(iterator.next().unwrap(), Ipv6Network::new(Ipv6Addr::new(0x2001, 0xdb8, 0, 0, 0, 0, 0, 0), 33)?);
-    /// assert_eq!(iterator.last().unwrap(), Ipv6Network::new(Ipv6Addr::new(0x2001, 0xdb8, 0x8000, 0, 0, 0, 0, 0), 33)?);
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    pub fn subnets(&self) -> iterator::Ipv6NetworkIterator { unreachable!() 
-
-
-}
-
-    /// Returns `Ipv6NetworkIterator` over networks with defined netmask. Because [`len()`] method
-    /// returns `usize` and number of networks can be bigger than `usize`, you can use `real_len()` method
-    /// to get exact number of networks.
-    ///
-    /// [`len()`]: https://doc.rust-lang.org/std/iter/trait.ExactSizeIterator.html#method.len
-    ///
-    /// # Panics
-    ///
-    /// This method panics when prefix is bigger than 128 or when prefix is lower or equal than netmask.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv6Addr;
-    /// use ip_network::Ipv6Network;
-    ///
-    /// let network = Ipv6Network::new(Ipv6Addr::new(0x2001, 0xdb8, 0, 0, 0, 0, 0, 0), 32)?;
-    /// let mut iterator = network.subnets_with_prefix(33);
-    /// assert_eq!(2, iterator.real_len());
-    /// assert_eq!(iterator.next().unwrap(), Ipv6Network::new(Ipv6Addr::new(0x2001, 0xdb8, 0, 0, 0, 0, 0, 0), 33)?);
-    /// assert_eq!(iterator.last().unwrap(), Ipv6Network::new(Ipv6Addr::new(0x2001, 0xdb8, 0x8000, 0, 0, 0, 0, 0), 33)?);
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    pub fn subnets_with_prefix(&self, prefix: u8) -> iterator::Ipv6NetworkIterator { unreachable!() 
-
-}
-
-    /// Returns [`true`] for the default route network (::/0), that contains all IPv6 addresses.
-    ///
-    /// [`true`]: https://doc.rust-lang.org/std/primitive.bool.html
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv6Addr;
-    /// use ip_network::Ipv6Network;
-    ///
-    /// assert!(Ipv6Network::new(Ipv6Addr::new(0, 0, 0, 0, 0, 0, 0, 0), 0)?.is_default_route());
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    pub fn is_default_route(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns [`true`] for the special 'unspecified' network (::/128).
     ///
@@ -505,86 +343,7 @@ impl Ipv6Network {
         }
     }
 
-    /// Converts string in format X:X::X/Y (CIDR notation) to `Ipv6Network`, but truncating host bits.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv6Addr;
-    /// use ip_network::Ipv6Network;
-    ///
-    /// let ip_network = Ipv6Network::from_str_truncate("2001:db8::1/32")?;
-    /// assert_eq!(ip_network.network_address(), Ipv6Addr::new(0x2001, 0xdb8, 0, 0, 0, 0, 0, 0));
-    /// assert_eq!(ip_network.netmask(), 32);
-    /// # Ok::<(), ip_network::IpNetworkParseError>(())
-    /// ```
-    pub fn from_str_truncate(s: &str) -> Result<Self, IpNetworkParseError> { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-    /// Return an iterator of the collapsed Ipv6Networks.
-    ///
-    /// Implementation of this method was inspired by Python [`ipaddress.collapse_addresses`]
-    ///
-    /// [`ipaddress.collapse_addresses`]: https://docs.python.org/3/library/ipaddress.html#ipaddress.collapse_addresses
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv6Addr;
-    /// use ip_network::Ipv6Network;
-    /// use std::str::FromStr;
-    ///
-    /// let collapsed = Ipv6Network::collapse_addresses(&[
-    ///     Ipv6Network::from_str("2001::/120")?,
-    ///     Ipv6Network::from_str("2001::/96")?,
-    /// ]);
-    ///
-    /// assert_eq!(Ipv6Network::from_str("2001::/96")?, collapsed[0]);
-    /// # Ok::<(), ip_network::IpNetworkParseError>(())
-    /// ```
-    pub fn collapse_addresses(addresses: &[Self]) -> Vec<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl fmt::Display for Ipv6Network {

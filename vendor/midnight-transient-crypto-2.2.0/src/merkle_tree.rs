@@ -203,19 +203,6 @@ pub fn leaf_hash<T: BinaryHashRepr + ?Sized>(value: &T) -> HashOutput { unreacha
 }
 
 impl<T: BinaryHashRepr> MerklePath<T> {
-    /// The tree root that matches a Merkle path.
-    pub fn root(&self) -> MerkleTreeDigest { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// One entry in the Merkle path.
@@ -922,13 +909,6 @@ impl<A: Storable<D>, D: DB> MerkleTreeNode<A, D> {
         }
     }
 
-    /// Inserts a hash value at a specific index, returning the resulting tree.
-    /// `index` *must* be within range of the tree height.
-    #[deprecated = "This version panics rather than throwing errors. Prefer `try_update_hash`."]
-    pub fn update_hash(&self, index: u64, new_leaf: HashOutput, new_aux: A) -> Sp<Self, D> { unreachable!() 
-
-
-}
 
     /// Inserts a hash value at a specific index, returning the resulting tree.
     /// `index` *must* be within range of the tree height.
@@ -1025,13 +1005,6 @@ impl<A: Storable<D>, D: DB> MerkleTree<A, D> {
         MerkleTree(Sp::new(Stub { height }))
     }
 
-    /// Inserts a hash value at a specific index, returning the resulting tree.
-    /// `index` *must* be within range of the tree height.
-    #[deprecated = "This version panics rather than throwing errors. Prefer `try_update_hash`."]
-    pub fn update_hash(&self, index: u64, new_leaf: HashOutput, aux: A) -> Self { unreachable!() 
-
-
-}
 
     /// Inserts a hash value at a specific index, returning the resulting tree.
     /// `index` *must* be within range of the tree height.
@@ -1162,33 +1135,8 @@ impl<A: Storable<D>, D: DB> MerkleTree<A, D> {
         )
     }
 
-    /// Generate an iterator over leaves, including indices, hashes, and auxiliary data
-    /// Does a linear search for a given leaf.
-    ///
-    /// `O(2^height)` worst-case behavior, this should only be used for small trees.
-    ///
-    /// May panic if the Merkle tree has not been rehashed.
-    pub fn find_path_for_leaf<T: BinaryHashRepr>(&self, leaf: T) -> Option<MerklePath<T>> { unreachable!() 
 
-}
 
-    /// Acts as [`find_path_for_leaf`], but limits search to a specified range.
-    pub fn find_path_for_leaf_within_range<T: BinaryHashRepr>(
-        &self,
-        leaf: T,
-        range: impl RangeBounds<u64>,
-    ) -> Option<MerklePath<T>> { unreachable!() 
-
-}
-
-    /// Acts as [`find_path_for_leaf_within_range`], but takes the leaf to be pre-hashed.
-    pub fn find_path_for_hashed_leaf_within_range(
-        &self,
-        leaf_hash: HashOutput,
-        range: impl RangeBounds<u64>,
-    ) -> Option<MerklePath<HashOutput>> { unreachable!() 
-
-}
 
     
 

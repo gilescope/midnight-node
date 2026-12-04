@@ -110,90 +110,12 @@ impl SOA {
 
 }
 
-    /// Increments the serial number by one
-    pub fn increment_serial(&mut self) { unreachable!() 
 
-}
 
-    /// ```text
-    /// MNAME           The <domain-name> of the name server that was the
-    ///                 original or primary source of data for this zone.
-    /// ```
-    ///
-    /// # Return value
-    ///
-    /// The `domain-name` of the name server that was the original or primary source of data for
-    /// this zone, i.e. the Primary Name Server.
-    pub fn mname(&self) -> &Name { unreachable!() 
 
-}
 
-    /// ```text
-    /// RNAME           A <domain-name> which specifies the mailbox of the
-    ///                 person responsible for this zone.
-    /// ```
-    ///
-    /// # Return value
-    ///
-    /// A `domain-name` which specifies the mailbox of the person responsible for this zone, i.e.
-    /// the responsible name.
-    pub fn rname(&self) -> &Name { unreachable!() 
 
-}
 
-    /// ```text
-    /// SERIAL          The unsigned 32 bit version number of the original copy
-    ///                 of the zone.  Zone transfers preserve this value.  This
-    ///                 value wraps and should be compared using sequence space
-    ///                 arithmetic.
-    /// ```
-    ///
-    /// # Return value
-    ///
-    /// The unsigned 32 bit version number of the original copy of the zone. Zone transfers
-    /// preserve this value. This value wraps and should be compared using sequence space arithmetic.
-    pub fn serial(&self) -> u32 { unreachable!() 
-
-}
-
-    /// ```text
-    /// REFRESH         A 32 bit time interval before the zone should be
-    ///                 refreshed.
-    /// ```
-    ///
-    /// # Return value
-    ///
-    /// A 32 bit time interval before the zone should be refreshed, in seconds.
-    pub fn refresh(&self) -> i32 { unreachable!() 
-
-}
-
-    /// ```text
-    /// RETRY           A 32 bit time interval that should elapse before a
-    ///                 failed refresh should be retried.
-    /// ```
-    ///
-    /// # Return value
-    ///
-    /// A 32 bit time interval that should elapse before a failed refresh should be retried,
-    /// in seconds.
-    pub fn retry(&self) -> i32 { unreachable!() 
-
-}
-
-    /// ```text
-    /// EXPIRE          A 32 bit time value that specifies the upper limit on
-    ///                 the time interval that can elapse before the zone is no
-    ///                 longer authoritative.
-    /// ```
-    ///
-    /// # Return value
-    ///
-    /// A 32 bit time value that specifies the upper limit on the time interval that can elapse
-    /// before the zone is no longer authoritative, in seconds
-    pub fn expire(&self) -> i32 { unreachable!() 
-
-}
 
     /// ```text
     /// MINIMUM         The unsigned 32 bit minimum TTL field that should be

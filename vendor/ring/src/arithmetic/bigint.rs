@@ -410,9 +410,6 @@ impl<M, E> AsRef<Elem<M, E>> for One<M, E> {
 }
 
 impl<M: PublicModulus, E> One<M, E> {
-    pub fn clone_into(&self, out: Storage<M>) -> Self { unreachable!() 
-
-}
 }
 
 /// Calculates base**exponent (mod m).

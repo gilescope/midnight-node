@@ -301,38 +301,7 @@ pub trait DB: Default + Sync + Send + Debug + DummyArbitrary + 'static {
     );
 }
 
-/// A dubious default implementation of `DB::batch_update`.
-///
-/// Note: this implementation is super slow in the case of `DB`s which
-/// use expensive write transactions behind the scenes.
-pub fn dubious_batch_update<D: DB, I>(db: &mut D, iter: I)
-where
-    I: Iterator<Item = (ArenaHash<D::Hasher>, Update<D::Hasher>)>,
-{ unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-/// A dubious default implementation of `DB::batch_get_nodes`.
-///
-/// Note: this implementation is probably slow for `DB`s which use a
-/// separate transaction for each read.
-#[allow(clippy::type_complexity)]
-pub fn dubious_batch_get_nodes<D: DB, I>(
-    db: &D,
-    keys: I,
-) -> Vec<(ArenaHash<D::Hasher>, Option<OnDiskObject<D::Hasher>>)>
-where
-    I: Iterator<Item = ArenaHash<D::Hasher>>,
-{ unreachable!() 
-
-}
 
 #[derive(Clone, Debug)]
 /// An in-memory database

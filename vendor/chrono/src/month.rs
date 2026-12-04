@@ -164,28 +164,6 @@ impl Month {
         }
     }
 
-    /// Get the length in days of the month
-    ///
-    /// Yields `None` if `year` is out of range for `NaiveDate`.
-    pub fn num_days(&self, year: i32) -> Option<u8> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl TryFrom<u8> for Month {

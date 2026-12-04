@@ -115,66 +115,7 @@ where
 		self.0.len() == 1
 	}
 
-	fn flush_value(
-		&mut self,
-		callback: &mut impl ProcessEncodedNode<TrieHash<T>>,
-		target_depth: usize,
-		(k2, v2): &(impl AsRef<[u8]>, impl AsRef<[u8]>),
-	) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn flush_branch(
-		&mut self,
-		callback: &mut impl ProcessEncodedNode<TrieHash<T>>,
-		ref_branch: impl AsRef<[u8]> + Ord,
-		new_depth: usize,
-		is_last: bool,
-	) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	#[inline(always)]
 	fn standard_extension(

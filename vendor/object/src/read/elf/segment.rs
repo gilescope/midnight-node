@@ -67,21 +67,8 @@ where
 }
 
 impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> ElfSegment<'data, 'file, Elf, R> {
-    /// Get the ELF file containing this segment.
-    pub fn elf_file(&self) -> &'file ElfFile<'data, Elf, R> { unreachable!() 
-
-}
-
-    /// Get the raw ELF program header for the segment.
-    pub fn elf_program_header(&self) -> &'data Elf::ProgramHeader { unreachable!() 
-
-}
-
-    fn bytes(&self) -> read::Result<&'data [u8]> { unreachable!() 
 
 
-
-}
 }
 
 impl<'data, 'file, Elf, R> read::private::Sealed for ElfSegment<'data, 'file, Elf, R>

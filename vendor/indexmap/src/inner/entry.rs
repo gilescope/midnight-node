@@ -32,30 +32,7 @@ pub struct OccupiedEntry<'a, K, V> {
 }
 
 impl<'a, K, V> OccupiedEntry<'a, K, V> {
-    /// Constructor for `RawEntryMut::from_hash`
-    pub(crate) fn from_hash<F>(
-        map: &'a mut Core<K, V>,
-        hash: HashValue,
-        mut is_match: F,
-    ) -> Result<Self, &'a mut Core<K, V>>
-    where
-        F: FnMut(&K) -> bool,
-    { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-    pub(crate) fn into_core(self) -> &'a mut Core<K, V> { unreachable!() 
-
-}
 
     pub(crate) fn get_bucket(&self) -> &Bucket<K, V> {
         &self.map.entries[self.index]
@@ -131,90 +108,6 @@ impl<'a, K, V> OccupiedEntry<'a, K, V> {
 
 }
 
-    /// Remove the key, value pair stored in the map for this entry, and return the value.
-    ///
-    /// Like [`Vec::remove`][alloc::vec::Vec::remove], the pair is removed by shifting all of the
-    /// elements that follow it, preserving their relative order.
-    /// **This perturbs the index of all of those elements!**
-    ///
-    /// Computes in **O(n)** time (average).
-    pub fn shift_remove(self) -> V { unreachable!() 
-
-}
-
-    /// Remove and return the key, value pair stored in the map for this entry
-    ///
-    /// **NOTE:** This is equivalent to [`.swap_remove_entry()`][Self::swap_remove_entry],
-    /// replacing this entry's position with the last element, and it is deprecated in favor of
-    /// calling that explicitly. If you need to preserve the relative order of the keys in the map,
-    /// use [`.shift_remove_entry()`][Self::shift_remove_entry] instead.
-    #[deprecated(note = "`remove_entry` disrupts the map order -- \
-        use `swap_remove_entry` or `shift_remove_entry` for explicit behavior.")]
-    pub fn remove_entry(self) -> (K, V) { unreachable!() 
-
-}
-
-    /// Remove and return the key, value pair stored in the map for this entry
-    ///
-    /// Like [`Vec::swap_remove`][alloc::vec::Vec::swap_remove], the pair is removed by swapping it
-    /// with the last element of the map and popping it off.
-    /// **This perturbs the position of what used to be the last element!**
-    ///
-    /// Computes in **O(1)** time (average).
-    pub fn swap_remove_entry(mut self) -> (K, V) { unreachable!() 
-
-
-}
-
-    /// Remove and return the key, value pair stored in the map for this entry
-    ///
-    /// Like [`Vec::remove`][alloc::vec::Vec::remove], the pair is removed by shifting all of the
-    /// elements that follow it, preserving their relative order.
-    /// **This perturbs the index of all of those elements!**
-    ///
-    /// Computes in **O(n)** time (average).
-    pub fn shift_remove_entry(mut self) -> (K, V) { unreachable!() 
-
-
-}
-
-    fn remove_index(&mut self) { unreachable!() 
-
-
-
-}
-
-    /// Moves the position of the entry to a new index
-    /// by shifting all other entries in-between.
-    ///
-    /// This is equivalent to [`IndexMap::move_index`][`crate::IndexMap::move_index`]
-    /// coming `from` the current [`.index()`][Self::index].
-    ///
-    /// * If `self.index() < to`, the other pairs will shift down while the targeted pair moves up.
-    /// * If `self.index() > to`, the other pairs will shift up while the targeted pair moves down.
-    ///
-    /// ***Panics*** if `to` is out of bounds.
-    ///
-    /// Computes in **O(n)** time (average).
-    #[track_caller]
-    pub fn move_index(self, to: usize) { unreachable!() 
-
-
-
-
-
-}
-
-    /// Swaps the position of entry with another.
-    ///
-    /// This is equivalent to [`IndexMap::swap_indices`][`crate::IndexMap::swap_indices`]
-    /// with the current [`.index()`][Self::index] as one of the two being swapped.
-    ///
-    /// ***Panics*** if the `other` index is out of bounds.
-    ///
-    /// Computes in **O(1)** time (average).
-    #[track_caller]
-    pub fn swap_indices(self, other: usize) { unreachable!() 
 
 
 
@@ -222,15 +115,6 @@ impl<'a, K, V> OccupiedEntry<'a, K, V> {
 
 
 
-
-
-}
-
-    fn update_index(self, to: usize) { unreachable!() 
-
-
-
-}
 }
 
 impl<'a, K, V> From<IndexedEntry<'a, K, V>> for OccupiedEntry<'a, K, V> {
@@ -265,14 +149,7 @@ impl<'a, K, V> VacantEntry<'a, K, V> {
 
 }
 
-    pub(crate) fn key_mut(&mut self) -> &mut K { unreachable!() 
 
-}
-
-    /// Takes ownership of the key, leaving the entry vacant.
-    pub fn into_key(self) -> K { unreachable!() 
-
-}
 
     /// Inserts the entry's key and the given value into the map, and returns a mutable reference
     /// to the value.
@@ -283,116 +160,9 @@ impl<'a, K, V> VacantEntry<'a, K, V> {
         map.insert_unique(hash, key, value).value_mut()
     }
 
-    /// Inserts the entry's key and the given value into the map, and returns an `OccupiedEntry`.
-    ///
-    /// Computes in **O(1)** time (amortized average).
-    pub fn insert_entry(self, value: V) -> OccupiedEntry<'a, K, V> { unreachable!() 
 
 
 
 
 
-
-
-
-
-}
-
-    /// Inserts the entry's key and the given value into the map at its ordered
-    /// position among sorted keys, and returns the new index and a mutable
-    /// reference to the value.
-    ///
-    /// If the existing keys are **not** already sorted, then the insertion
-    /// index is unspecified (like [`slice::binary_search`]), but the key-value
-    /// pair is inserted at that position regardless.
-    ///
-    /// Computes in **O(n)** time (average).
-    pub fn insert_sorted(self, value: V) -> (usize, &'a mut V)
-    where
-        K: Ord,
-    { unreachable!() 
-
-
-
-}
-
-    /// Inserts the entry's key and the given value into the map at its ordered
-    /// position among keys sorted by `cmp`, and returns the new index and a
-    /// mutable reference to the value.
-    ///
-    /// If the existing keys are **not** already sorted, then the insertion
-    /// index is unspecified (like [`slice::binary_search`]), but the key-value
-    /// pair is inserted at that position regardless.
-    ///
-    /// Computes in **O(n)** time (average).
-    pub fn insert_sorted_by<F>(self, value: V, mut cmp: F) -> (usize, &'a mut V)
-    where
-        F: FnMut(&K, &V, &K, &V) -> Ordering,
-    { unreachable!() 
-
-
-
-}
-
-    /// Inserts the entry's key and the given value into the map at its ordered
-    /// position using a sort-key extraction function, and returns the new index
-    /// and a mutable reference to the value.
-    ///
-    /// If the existing keys are **not** already sorted, then the insertion
-    /// index is unspecified (like [`slice::binary_search`]), but the key-value
-    /// pair is inserted at that position regardless.
-    ///
-    /// Computes in **O(n)** time (average).
-    pub fn insert_sorted_by_key<B, F>(self, value: V, mut sort_key: F) -> (usize, &'a mut V)
-    where
-        B: Ord,
-        F: FnMut(&K, &V) -> B,
-    { unreachable!() 
-
-
-
-
-}
-
-    /// Inserts the entry's key and the given value into the map at the given index,
-    /// shifting others to the right, and returns a mutable reference to the value.
-    ///
-    /// ***Panics*** if `index` is out of bounds.
-    ///
-    /// Computes in **O(n)** time (average).
-    #[track_caller]
-    pub fn shift_insert(self, index: usize, value: V) -> &'a mut V { unreachable!() 
-
-
-
-}
-
-    /// Replaces the key at the given index with this entry's key, returning the
-    /// old key and an `OccupiedEntry` for that index.
-    ///
-    /// ***Panics*** if `index` is out of bounds.
-    ///
-    /// Computes in **O(1)** time (average).
-    #[track_caller]
-    pub fn replace_index(self, index: usize) -> (K, OccupiedEntry<'a, K, V>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

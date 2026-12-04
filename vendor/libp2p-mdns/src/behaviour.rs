@@ -197,28 +197,12 @@ where
         })
     }
 
-    /// Returns true if the given `PeerId` is in the list of nodes discovered through mDNS.
-    #[deprecated(note = "Use `discovered_nodes` iterator instead.")]
-    pub fn has_node(&self, peer_id: &PeerId) -> bool { unreachable!() 
-
-}
 
     /// Returns the list of nodes that we have discovered through mDNS and that are not expired.
     pub fn discovered_nodes(&self) -> impl ExactSizeIterator<Item = &PeerId> {
         self.discovered_nodes.iter().map(|(p, _, _)| p)
     }
 
-    /// Expires a node before the ttl.
-    #[deprecated(note = "Unused API. Will be removed in the next release.")]
-    pub fn expire_node(&mut self, peer_id: &PeerId) { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<P> NetworkBehaviour for Behaviour<P>

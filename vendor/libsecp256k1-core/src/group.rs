@@ -90,13 +90,6 @@ impl Affine {
         }
     }
 
-    /// Set a group element equal to the point with given X and Y
-    /// coordinates.
-    pub fn set_xy(&mut self, x: &Field, y: &Field) { unreachable!() 
-
-
-
-}
 
     /// Set a group element (affine) equal to the point with the given
     /// X coordinate and a Y coordinate that is a quadratic residue
@@ -134,20 +127,6 @@ impl Affine {
         self.infinity
     }
 
-    /// Check whether a group element is valid (i.e., on the curve).
-    pub fn is_valid_var(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub fn neg_in_place(&mut self, other: &Affine) {
         *self = *other;
@@ -161,26 +140,7 @@ impl Affine {
         ret
     }
 
-    /// Set a group element equal to another which is given in
-    /// jacobian coordinates.
-    pub fn set_gej(&mut self, a: &Jacobian) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-    pub fn from_gej(a: &Jacobian) -> Self { unreachable!() 
-
-
-
-}
 
     pub fn set_gej_var(&mut self, a: &Jacobian) {
         let mut a = *a;
@@ -283,21 +243,7 @@ impl Jacobian {
         self.z.set_int(1);
     }
 
-    pub fn from_ge(a: &Affine) -> Self { unreachable!() 
 
-
-
-}
-
-    /// Compare the X coordinate of a group element (jacobian).
-    pub fn eq_x_var(&self, x: &Field) -> bool { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Set r equal to the inverse of a (i.e., mirrored around the X
     /// axis).
@@ -321,23 +267,7 @@ impl Jacobian {
         self.infinity
     }
 
-    /// Check whether a group element's y coordinate is a quadratic residue.
-    pub fn has_quad_y_var(&self) -> bool { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Set r equal to the double of a. If rzr is not-NULL, r->z =
-    /// a->z * *rzr (where infinity means an implicit z = 0). a may
-    /// not be zero. Constant time.
-    pub fn double_nonzero_in_place(&mut self, a: &Jacobian, rzr: Option<&mut Field>) { unreachable!() 
-
-
-}
 
     /// Set r equal to the double of a. If rzr is not-NULL, r->z =
     /// a->z * *rzr (where infinity means an implicit z = 0).
@@ -452,80 +382,7 @@ impl Jacobian {
         ret
     }
 
-    /// Set r equal to the sum of a and b (with b given in affine
-    /// coordinates, and not infinity).
-    pub fn add_ge_in_place(&mut self, a: &Jacobian, b: &Affine) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub fn add_ge(&self, b: &Affine) -> Jacobian { unreachable!() 
-
-
-
-}
 
     /// Set r equal to the sum of a and b (with b given in affine
     /// coordinates). This is more efficient than
@@ -671,16 +528,6 @@ impl Jacobian {
 
 }
 
-    /// Rescale a jacobian point by b which must be
-    /// non-zero. Constant-time.
-    pub fn rescale(&mut self, s: &Field) { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl From<AffineStorage> for Affine {
@@ -704,10 +551,4 @@ impl AffineStorage {
         Self { x, y }
     }
 
-    /// If flag is true, set *r equal to *a; otherwise leave
-    /// it. Constant-time.
-    pub fn cmov(&mut self, a: &AffineStorage, flag: bool) { unreachable!() 
-
-
-}
 }

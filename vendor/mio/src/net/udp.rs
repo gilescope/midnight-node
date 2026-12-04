@@ -548,11 +548,6 @@ impl UdpSocket {
 
 }
 
-    /// Get the value of the `IPV6_V6ONLY` option on this socket.
-    #[allow(clippy::trivially_copy_pass_by_ref)]
-    pub fn only_v6(&self) -> io::Result<bool> { unreachable!() 
-
-}
 
     /// Get the value of the `SO_ERROR` option on this socket.
     ///

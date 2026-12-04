@@ -114,11 +114,6 @@ pub enum AddressSize {
 }
 
 impl AddressSize {
-    /// The size in bytes of an address value.
-    #[inline]
-    pub fn bytes(self) -> u8 { unreachable!() 
-
-}
 }
 
 /// A binary file format.
@@ -135,18 +130,6 @@ pub enum BinaryFormat {
 }
 
 impl BinaryFormat {
-    /// The target's native binary format for relocatable object files.
-    ///
-    /// Defaults to `Elf` for unknown platforms.
-    pub fn native_object() -> BinaryFormat { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 /// The kind of a section.
@@ -247,12 +230,6 @@ pub enum SectionKind {
 }
 
 impl SectionKind {
-    /// Return true if this section contains zerofill data.
-    pub fn is_bss(self) -> bool { unreachable!() 
-
-
-
-}
 }
 
 /// The selection kind for a COMDAT section group.

@@ -269,55 +269,6 @@ impl Num for BigUint {
     }
 }
 
-fn high_bits_to_u64(v: &BigUint) -> u64 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl ToPrimitive for BigUint {
     #[inline]

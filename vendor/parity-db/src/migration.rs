@@ -168,35 +168,8 @@ pub fn clear_column(path: &Path, column: ColId) -> Result<()> { unreachable!()
 
 }
 
-fn move_column(c: ColId, from: &Path, to: &Path) -> Result<()> { unreachable!() 
-
-}
-
-fn copy_column(c: ColId, from: &Path, to: &Path) -> Result<()> { unreachable!() 
-
-}
-
-fn deplace_column(c: ColId, from: &Path, to: &Path, copy: bool) -> Result<()> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod test {

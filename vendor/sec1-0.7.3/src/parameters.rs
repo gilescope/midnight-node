@@ -48,12 +48,6 @@ impl EncodeValue for EcParameters {
 }
 
 impl EcParameters {
-    /// Obtain the `namedCurve` OID.
-    pub fn named_curve(self) -> Option<ObjectIdentifier> { unreachable!() 
-
-
-
-}
 }
 
 impl<'a> From<&'a EcParameters> for AnyRef<'a> {

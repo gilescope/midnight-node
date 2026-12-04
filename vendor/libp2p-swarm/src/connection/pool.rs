@@ -874,40 +874,16 @@ impl ConnectionCounters {
         }
     }
 
-    /// The total number of connections, both pending and established.
-    pub fn num_connections(&self) -> u32 { unreachable!() 
-
-}
 
     /// The total number of pending connections, both incoming and outgoing.
     pub fn num_pending(&self) -> u32 {
         self.pending_incoming + self.pending_outgoing
     }
 
-    /// The number of incoming connections being established.
-    pub fn num_pending_incoming(&self) -> u32 { unreachable!() 
 
-}
 
-    /// The number of outgoing connections being established.
-    pub fn num_pending_outgoing(&self) -> u32 { unreachable!() 
 
-}
 
-    /// The number of established incoming connections.
-    pub fn num_established_incoming(&self) -> u32 { unreachable!() 
-
-}
-
-    /// The number of established outgoing connections.
-    pub fn num_established_outgoing(&self) -> u32 { unreachable!() 
-
-}
-
-    /// The total number of established connections.
-    pub fn num_established(&self) -> u32 { unreachable!() 
-
-}
 
     fn inc_pending(&mut self, endpoint: &PendingPoint) {
         match endpoint {

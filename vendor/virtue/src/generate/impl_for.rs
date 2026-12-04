@@ -53,33 +53,6 @@ impl<'a, P: Parent> ImplFor<'a, P> {
         self
     }
 
-    /// Make the new lifetimes added by `Generator::impl_for_with_lifetimes` depend on the existing lifetimes from the original derive.
-    ///
-    /// See [`impl_for_with_lifetimes`] for more information.
-    ///
-    /// Calling this method in any other context has no effect.
-    ///
-    /// [`impl_for_with_lifetimes`]: struct.Generator.html#method.impl_for_with_lifetimes
-    pub fn new_lifetimes_depend_on_existing(mut self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Add generic parameters to the trait implementation.
     ///```
@@ -129,53 +102,8 @@ impl<'a, P: Parent> ImplFor<'a, P> {
         self
     }
 
-    /// Add a outer attribute to the trait implementation
-    pub fn impl_outer_attr(&mut self, attr: impl AsRef<str>) -> Result { unreachable!() 
 
 
-
-
-
-
-
-}
-
-    /// Add a inner attribute to the trait implementation
-    pub fn impl_inner_attr(&mut self, attr: impl AsRef<str>) -> Result { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Add a const to the trait implementation
-    /// ```
-    /// # use virtue::prelude::Generator;
-    /// # let mut generator = Generator::with_name("Bar");
-    /// generator.impl_for("Foo")
-    ///          .generate_const("BAR", "u8")
-    ///          .with_value(|b| {
-    ///             b.push_parsed("5")?;
-    ///             Ok(())
-    ///          })?;
-    /// # generator.assert_eq("impl Foo for Bar { const BAR : u8 = 5 ; }");
-    /// # Ok::<_, virtue::Error>(())
-    /// ```
-    ///
-    /// Generates:
-    /// ```ignore
-    /// impl Foo for <struct or enum> {
-    ///     const BAR: u8 = 5;
-    /// }
-    pub fn generate_const(&mut self, name: impl Into<String>, ty: impl Into<String>) -> GenConst { unreachable!() 
-
-}
 
     /// Add a function to the trait implementation.
     ///
@@ -192,26 +120,6 @@ impl<'a, P: Parent> ImplFor<'a, P> {
         FnBuilder::new(self, name)
     }
 
-    /// Add a type to the impl
-    ///
-    /// `generator.impl_for("Foo").impl_type("Bar", "u8")` results in code like:
-    ///
-    /// ```ignore
-    /// impl Foo for <struct or enum> {
-    ///     type Bar = u8;
-    /// }
-    /// ```
-    pub fn impl_type(&mut self, name: impl AsRef<str>, value: impl AsRef<str>) -> Result { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     ///
     /// Modify the generic constraints of a type.

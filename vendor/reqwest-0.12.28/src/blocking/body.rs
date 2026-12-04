@@ -63,25 +63,6 @@ impl Body {
 
 }
 
-    /// Create a `Body` from a `Read` where the size is known in advance
-    /// but the data should not be fully loaded into memory. This will
-    /// set the `Content-Length` header and stream from the `Read`.
-    ///
-    /// ```rust
-    /// # use std::fs::File;
-    /// # use reqwest::blocking::Body;
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let file = File::open("a_large_file.txt")?;
-    /// let file_size = file.metadata()?.len();
-    /// let body = Body::sized(file, file_size);
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn sized<R: Read + Send + 'static>(reader: R, len: u64) -> Body { unreachable!() 
-
-
-
-}
 
     /// Returns the body as a byte slice if the body is already buffered in
     /// memory. For streamed requests this method returns `None`.
@@ -92,27 +73,6 @@ impl Body {
 
 }
 
-    /// Converts streamed requests to their buffered equivalent and
-    /// returns a reference to the buffer. If the request is already
-    /// buffered, this has no effect.
-    ///
-    /// Be aware that for large requests this method is expensive
-    /// and may cause your program to run out of memory.
-    pub fn buffer(&mut self) -> Result<&[u8], crate::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[cfg(feature = "multipart")]
     pub(crate) fn len(&self) -> Option<u64> { unreachable!() 
@@ -147,9 +107,6 @@ impl Body {
         }
     }
 
-    pub(crate) fn try_clone(&self) -> Option<Body> { unreachable!() 
-
-}
 }
 
 enum Kind {
@@ -158,12 +115,6 @@ enum Kind {
 }
 
 impl Kind {
-    fn try_clone(&self) -> Option<Kind> { unreachable!() 
-
-
-
-
-}
 }
 
 impl From<Vec<u8>> for Body {

@@ -386,22 +386,6 @@ impl Fp {
         (borrow as u8) & 1 == 1
     }
 
-    /// Returns whether or not this element is strictly lexicographically
-    /// larger than its negation.
-    pub fn lexicographically_largest(&self) -> Choice { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl Field for Fp {
@@ -579,24 +563,6 @@ impl SerdeObject for Fp {
 }
 
 impl Fp {
-    fn from_uniform_bytes_inner(bytes: &[u8]) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl FromUniformBytes<48> for Fp {

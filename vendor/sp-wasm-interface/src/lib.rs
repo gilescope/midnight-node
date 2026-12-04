@@ -105,23 +105,7 @@ pub enum Value {
 }
 
 impl Value {
-	/// Returns the type of this value.
-	pub fn value_type(&self) -> ValueType { unreachable!() 
 
-
-
-
-
-
-}
-
-	/// Return `Self` as `i32`.
-	pub fn as_i32(&self) -> Option<i32> { unreachable!() 
-
-
-
-
-}
 }
 
 /// Provides `Sealed` trait to prevent implementing trait `PointerType` and `WasmTy` outside of this
@@ -171,23 +155,7 @@ impl<T: PointerType> Pointer<T> {
 		Self { ptr, _marker: Default::default() }
 	}
 
-	/// Calculate the offset from this pointer.
-	///
-	/// `offset` is in units of `T`. So, `3` means `3 * mem::size_of::<T>()` as offset to the
-	/// pointer.
-	///
-	/// Returns an `Option` to respect that the pointer could probably overflow.
-	pub fn offset(self, offset: u32) -> Option<Self> { unreachable!() 
 
-
-
-
-}
-
-	/// Create a null pointer.
-	pub fn null() -> Self { unreachable!() 
-
-}
 
 	/// Cast this pointer of type `T` to a pointer of type `R`.
 	pub fn cast<R: PointerType>(self) -> Pointer<R> { unreachable!() 
@@ -256,10 +224,6 @@ impl Signature {
 
 }
 
-	/// Create a new instance of `Signature` with the given `args` and without any return value.
-	pub fn new_with_args<T: Into<Cow<'static, [ValueType]>>>(args: T) -> Self { unreachable!() 
-
-}
 }
 
 /// A trait that requires `RefUnwindSafe` when `feature = std`.

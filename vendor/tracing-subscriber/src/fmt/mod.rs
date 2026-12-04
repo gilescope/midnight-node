@@ -504,18 +504,6 @@ where
 
 }
 
-    /// Install this Subscriber as the global default.
-    ///
-    /// If the `tracing-log` feature is enabled, this will also install
-    /// the LogTracer to convert `Log` records into `tracing` `Event`s.
-    ///
-    /// # Panics
-    /// Panics if the initialization was unsuccessful, likely because a
-    /// global subscriber was already installed by another call to `try_init`.
-    pub fn init(self) { unreachable!() 
-
-
-}
 }
 
 impl<N, E, F, W> From<SubscriberBuilder<N, E, F, W>> for tracing_core::Dispatch
@@ -535,34 +523,7 @@ impl<N, L, T, F, W> SubscriberBuilder<N, format::Format<L, T>, F, W>
 where
     N: for<'writer> FormatFields<'writer> + 'static,
 {
-    /// Use the given [`timer`] for log message timestamps.
-    ///
-    /// See the [`time` module] for the provided timer implementations.
-    ///
-    /// Note that using the `"time`"" feature flag enables the
-    /// additional time formatters [`UtcTime`] and [`LocalTime`], which use the
-    /// [`time` crate] to provide more sophisticated timestamp formatting
-    /// options.
-    ///
-    /// [`timer`]: time::FormatTime
-    /// [`time` module]: mod@time
-    /// [`UtcTime`]: time::UtcTime
-    /// [`LocalTime`]: time::LocalTime
-    /// [`time` crate]: https://docs.rs/time/0.3
-    pub fn with_timer<T2>(self, timer: T2) -> SubscriberBuilder<N, format::Format<L, T2>, F, W> { unreachable!() 
 
-
-
-
-}
-
-    /// Do not emit timestamps with log messages.
-    pub fn without_time(self) -> SubscriberBuilder<N, format::Format<L, ()>, F, W> { unreachable!() 
-
-
-
-
-}
 
     /// Configures how synthesized events are emitted at points in the [span
     /// lifecycle][lifecycle].
@@ -612,27 +573,6 @@ where
         }
     }
 
-    /// Sets whether or not the formatter emits ANSI terminal escape codes
-    /// for colors and other text formatting.
-    ///
-    /// Enabling ANSI escapes (calling `with_ansi(true)`) requires the "ansi"
-    /// crate feature flag. Calling `with_ansi(true)` without the "ansi"
-    /// feature flag enabled will panic if debug assertions are enabled, or
-    /// print a warning otherwise.
-    ///
-    /// This method itself is still available without the feature flag. This
-    /// is to allow ANSI escape codes to be explicitly *disabled* without
-    /// having to opt-in to the dependencies required to emit ANSI formatting.
-    /// This way, code which constructs a formatter that should never emit
-    /// ANSI escape codes can ensure that they are not used, regardless of
-    /// whether or not other crates in the dependency graph enable the "ansi"
-    /// feature flag.
-    pub fn with_ansi(self, ansi: bool) -> SubscriberBuilder<N, format::Format<L, T>, F, W> { unreachable!() 
-
-
-
-
-}
 
     /// Sets whether to write errors from [`FormatEvent`] to the writer.
     /// Defaults to true.
@@ -655,96 +595,12 @@ where
         }
     }
 
-    /// Sets whether or not an event's target is displayed.
-    pub fn with_target(
-        self,
-        display_target: bool,
-    ) -> SubscriberBuilder<N, format::Format<L, T>, F, W> { unreachable!() 
 
 
 
 
-}
-
-    /// Sets whether or not an event's [source code file path][file] is
-    /// displayed.
-    ///
-    /// [file]: tracing_core::Metadata::file
-    pub fn with_file(
-        self,
-        display_filename: bool,
-    ) -> SubscriberBuilder<N, format::Format<L, T>, F, W> { unreachable!() 
 
 
-
-
-}
-
-    /// Sets whether or not an event's [source code line number][line] is
-    /// displayed.
-    ///
-    /// [line]: tracing_core::Metadata::line
-    pub fn with_line_number(
-        self,
-        display_line_number: bool,
-    ) -> SubscriberBuilder<N, format::Format<L, T>, F, W> { unreachable!() 
-
-
-
-
-}
-
-    /// Sets whether or not an event's level is displayed.
-    pub fn with_level(
-        self,
-        display_level: bool,
-    ) -> SubscriberBuilder<N, format::Format<L, T>, F, W> { unreachable!() 
-
-
-
-
-}
-
-    /// Sets whether or not the [name] of the current thread is displayed
-    /// when formatting events.
-    ///
-    /// [name]: std::thread#naming-threads
-    pub fn with_thread_names(
-        self,
-        display_thread_names: bool,
-    ) -> SubscriberBuilder<N, format::Format<L, T>, F, W> { unreachable!() 
-
-
-
-
-}
-
-    /// Sets whether or not the [thread ID] of the current thread is displayed
-    /// when formatting events.
-    ///
-    /// [thread ID]: std::thread::ThreadId
-    pub fn with_thread_ids(
-        self,
-        display_thread_ids: bool,
-    ) -> SubscriberBuilder<N, format::Format<L, T>, F, W> { unreachable!() 
-
-
-
-
-}
-
-    /// Sets the subscriber being built to use a less verbose formatter.
-    ///
-    /// See [`format::Compact`].
-    pub fn compact(self) -> SubscriberBuilder<N, format::Format<format::Compact, T>, F, W>
-    where
-        N: for<'writer> FormatFields<'writer> + 'static,
-    { unreachable!() 
-
-
-
-
-}
 
     /// Sets the subscriber being built to use an [excessively pretty, human-readable formatter](crate::fmt::format::Pretty).
     #[cfg(feature = "ansi")]
@@ -855,35 +711,6 @@ where
 }
 
 impl<N, E, F, W> SubscriberBuilder<N, E, F, W> {
-    /// Sets the field formatter that the subscriber being built will use to record
-    /// fields.
-    ///
-    /// For example:
-    /// ```rust
-    /// use tracing_subscriber::fmt::format;
-    /// use tracing_subscriber::prelude::*;
-    ///
-    /// let formatter =
-    ///     // Construct a custom formatter for `Debug` fields
-    ///     format::debug_fn(|writer, field, value| write!(writer, "{}: {:?}", field, value))
-    ///         // Use the `tracing_subscriber::MakeFmtExt` trait to wrap the
-    ///         // formatter so that a delimiter is added between fields.
-    ///         .delimited(", ");
-    ///
-    /// let subscriber = tracing_subscriber::fmt()
-    ///     .fmt_fields(formatter)
-    ///     .finish();
-    /// # drop(subscriber)
-    /// ```
-    pub fn fmt_fields<N2>(self, fmt_fields: N2) -> SubscriberBuilder<N2, E, F, W>
-    where
-        N2: for<'writer> FormatFields<'writer> + 'static,
-    { unreachable!() 
-
-
-
-
-}
 
     /// Sets the [`EnvFilter`] that the subscriber will use to determine if
     /// a span or event is enabled.
@@ -949,45 +776,6 @@ impl<N, E, F, W> SubscriberBuilder<N, E, F, W> {
         }
     }
 
-    /// Sets the maximum [verbosity level] that will be enabled by the
-    /// subscriber.
-    ///
-    /// If the max level has already been set, or a [`EnvFilter`] was added by
-    /// [`with_env_filter`], this replaces that configuration with the new
-    /// maximum level.
-    ///
-    /// # Examples
-    ///
-    /// Enable up to the `DEBUG` verbosity level:
-    /// ```rust
-    /// use tracing_subscriber::fmt;
-    /// use tracing::Level;
-    ///
-    /// fmt()
-    ///     .with_max_level(Level::DEBUG)
-    ///     .init();
-    /// ```
-    /// This subscriber won't record any spans or events!
-    /// ```rust
-    /// use tracing_subscriber::{fmt, filter::LevelFilter};
-    ///
-    /// let subscriber = fmt()
-    ///     .with_max_level(LevelFilter::OFF)
-    ///     .finish();
-    /// ```
-    /// [verbosity level]: tracing_core::Level
-    /// [`EnvFilter`]: struct@crate::filter::EnvFilter
-    /// [`with_env_filter`]: fn@Self::with_env_filter
-    pub fn with_max_level(
-        self,
-        filter: impl Into<LevelFilter>,
-    ) -> SubscriberBuilder<N, E, LevelFilter, W> { unreachable!() 
-
-
-
-
-
-}
 
     /// Sets the [event formatter][`FormatEvent`] that the subscriber being built
     /// will use to format events that occur.
@@ -1076,81 +864,8 @@ impl<N, E, F, W> SubscriberBuilder<N, E, F, W> {
 
 }
 
-    /// Updates the event formatter by applying a function to the existing event formatter.
-    ///
-    /// This sets the event formatter that the subscriber being built will use to record fields.
-    ///
-    /// # Examples
-    ///
-    /// Updating an event formatter:
-    ///
-    /// ```rust
-    /// let subscriber = tracing_subscriber::fmt()
-    ///     .map_event_format(|e| e.compact())
-    ///     .finish();
-    /// ```
-    pub fn map_event_format<E2>(self, f: impl FnOnce(E) -> E2) -> SubscriberBuilder<N, E2, F, W>
-    where
-        E2: FormatEvent<Registry, N> + 'static,
-        N: for<'writer> FormatFields<'writer> + 'static,
-        W: for<'writer> MakeWriter<'writer> + 'static,
-    { unreachable!() 
 
 
-
-
-}
-
-    /// Updates the field formatter by applying a function to the existing field formatter.
-    ///
-    /// This sets the field formatter that the subscriber being built will use to record fields.
-    ///
-    /// # Examples
-    ///
-    /// Updating a field formatter:
-    ///
-    /// ```rust
-    /// use tracing_subscriber::field::MakeExt;
-    /// let subscriber = tracing_subscriber::fmt()
-    ///     .map_fmt_fields(|f| f.debug_alt())
-    ///     .finish();
-    /// ```
-    pub fn map_fmt_fields<N2>(self, f: impl FnOnce(N) -> N2) -> SubscriberBuilder<N2, E, F, W>
-    where
-        N2: for<'writer> FormatFields<'writer> + 'static,
-    { unreachable!() 
-
-
-
-
-}
-
-    /// Updates the [`MakeWriter`] by applying a function to the existing [`MakeWriter`].
-    ///
-    /// This sets the [`MakeWriter`] that the subscriber being built will use to write events.
-    ///
-    /// # Examples
-    ///
-    /// Redirect output to stderr if level is <= WARN:
-    ///
-    /// ```rust
-    /// use tracing::Level;
-    /// use tracing_subscriber::fmt::{self, writer::MakeWriterExt};
-    ///
-    /// let stderr = std::io::stderr.with_max_level(Level::WARN);
-    /// let layer = tracing_subscriber::fmt()
-    ///     .map_writer(move |w| stderr.or_else(w))
-    ///     .finish();
-    /// ```
-    pub fn map_writer<W2>(self, f: impl FnOnce(W) -> W2) -> SubscriberBuilder<N, E, F, W2>
-    where
-        W2: for<'writer> MakeWriter<'writer> + 'static,
-    { unreachable!() 
-
-
-
-
-}
 }
 
 /// Install a global tracing subscriber that listens for events and
@@ -1217,32 +932,6 @@ pub fn try_init() -> Result<(), Box<dyn Error + Send + Sync + 'static>> { unreac
 
 }
 
-/// Install a global tracing subscriber that listens for events and
-/// filters based on the value of the [`RUST_LOG` environment variable].
-///
-/// The configuration of the subscriber initialized by this function
-/// depends on what [feature flags](crate#feature-flags) are enabled.
-///
-/// If the `tracing-log` feature is enabled, this will also install
-/// the LogTracer to convert `Log` records into `tracing` `Event`s.
-///
-/// If the `env-filter` feature is enabled, this is shorthand for
-///
-/// ```rust
-/// # use tracing_subscriber::EnvFilter;
-/// tracing_subscriber::fmt()
-///     .with_env_filter(EnvFilter::from_default_env())
-///     .init();
-/// ```
-///
-/// # Panics
-/// Panics if the initialization was unsuccessful, likely because a
-/// global subscriber was already installed by another call to `try_init`.
-///
-/// [`RUST_LOG` environment variable]: crate::filter::EnvFilter::DEFAULT_ENV
-pub fn init() { unreachable!() 
-
-}
 
 #[cfg(test)]
 mod test {

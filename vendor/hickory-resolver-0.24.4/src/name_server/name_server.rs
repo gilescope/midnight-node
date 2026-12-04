@@ -61,22 +61,6 @@ where
         }
     }
 
-    #[doc(hidden)]
-    pub fn from_conn(
-        config: NameServerConfig,
-        options: ResolverOpts,
-        client: P::Conn,
-        connection_provider: P,
-    ) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     #[cfg(test)]
     #[allow(dead_code)]
@@ -161,10 +145,6 @@ where
         }
     }
 
-    /// Specifies that this NameServer will treat negative responses as permanent failures and will not retry
-    pub fn trust_nx_responses(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl<P> DnsHandle for NameServer<P>

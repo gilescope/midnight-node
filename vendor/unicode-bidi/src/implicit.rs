@@ -495,83 +495,6 @@ struct BracketPair {
     /// The index of the run (in the run sequence) that the closing bracket is in.
     end_run: usize,
 }
-/// 3.1.3 Identifying Bracket Pairs
-///
-/// Returns all paired brackets in the source, as indices into the
-/// text source.
-///
-/// <https://www.unicode.org/reports/tr9/#BD16>
-fn identify_bracket_pairs<'a, T: TextSource<'a> + ?Sized, D: BidiDataSource>(
-    text: &'a T,
-    data_source: &D,
-    run_sequence: &IsolatingRunSequence,
-    original_classes: &[BidiClass],
-    bracket_pairs: &mut BracketPairVec,
-) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// 3.3.6 Resolving Implicit Levels
 ///
@@ -597,10 +520,3 @@ pub fn resolve_levels(processing_classes: &[BidiClass], levels: &mut [Level]) ->
 
 }
 
-/// Neutral or Isolate formatting character (B, S, WS, ON, FSI, LRI, RLI, PDI)
-///
-/// <http://www.unicode.org/reports/tr9/#NI>
-#[allow(non_snake_case)]
-fn is_NI(class: BidiClass) -> bool { unreachable!() 
-
-}

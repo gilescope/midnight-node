@@ -322,12 +322,6 @@ impl Rng {
         Rng::with_seed(self.gen_u64())
     }
 
-    /// Generates a random `char` in ranges a-z and A-Z.
-    #[inline]
-    pub fn alphabetic(&mut self) -> char { unreachable!() 
-
-
-}
 
     /// Generates a random `char` in ranges a-z, A-Z and 0-9.
     #[inline]
@@ -342,53 +336,7 @@ impl Rng {
 
 }
 
-    /// Generates a random digit in the given `base`.
-    ///
-    /// Digits are represented by `char`s in ranges 0-9 and a-z.
-    ///
-    /// Panics if the base is zero or greater than 36.
-    #[inline]
-    pub fn digit(&mut self, base: u32) -> char { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Generates a random `f32` in range `0..=1`.
-    #[inline]
-    pub fn f32_inclusive(&mut self) -> f32 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Generates a random `f32` in range `0..1`.
     ///
@@ -404,13 +352,6 @@ impl Rng {
 
 }
 
-    /// Generates a random `f64` in range `0..=1`.
-    #[inline]
-    pub fn f64_inclusive(&mut self) -> f64 { unreachable!() 
-
-
-
-}
 
     /// Generates a random `f64` in range `0..1`.
     ///
@@ -529,12 +470,6 @@ impl Rng {
         "Generates a random `isize` in the given range."
     );
 
-    /// Generates a random `char` in range a-z.
-    #[inline]
-    pub fn lowercase(&mut self) -> char { unreachable!() 
-
-
-}
 
     /// Initializes this generator with the given seed.
     #[inline]
@@ -542,11 +477,6 @@ impl Rng {
         self.0 = seed;
     }
 
-    /// Gives back **current** seed that is being held by this generator.
-    #[inline]
-    pub fn get_seed(&self) -> u64 { unreachable!() 
-
-}
 
     /// Choose an item from an iterator at random.
     ///
@@ -571,37 +501,7 @@ impl Rng {
         iter.nth(index)
     }
 
-    /// Shuffles a slice randomly.
-    #[inline]
-    pub fn shuffle<T>(&mut self, slice: &mut [T]) { unreachable!() 
 
-
-
-}
-
-    /// Fill a byte slice with random data.
-    #[inline]
-    pub fn fill(&mut self, slice: &mut [u8]) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     rng_integer!(
         u8,
@@ -668,12 +568,6 @@ impl Rng {
         "Generates a random `usize` in the given range."
     );
 
-    /// Generates a random `char` in range A-Z.
-    #[inline]
-    pub fn uppercase(&mut self) -> char { unreachable!() 
-
-
-}
 
     /// Generates a random `char` in the given range.
     ///

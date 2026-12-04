@@ -20,29 +20,7 @@ impl<'a, K, V> Entry<'a, K, V> {
 
 }
 
-    /// Sets the value of the entry (after inserting if vacant), and returns an `OccupiedEntry`.
-    ///
-    /// Computes in **O(1)** time (amortized average).
-    pub fn insert_entry(self, value: V) -> OccupiedEntry<'a, K, V> { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    /// Inserts the given default value in the entry if it is vacant and returns a mutable
-    /// reference to it. Otherwise a mutable reference to an already existent value is returned.
-    ///
-    /// Computes in **O(1)** time (amortized average).
-    pub fn or_insert(self, default: V) -> &'a mut V { unreachable!() 
-
-
-
-
-}
 
     /// Inserts the result of the `call` function in the entry if it is vacant and returns a mutable
     /// reference to it. Otherwise a mutable reference to an already existent value is returned.
@@ -58,23 +36,6 @@ impl<'a, K, V> Entry<'a, K, V> {
         }
     }
 
-    /// Inserts the result of the `call` function with a reference to the entry's key if it is
-    /// vacant, and returns a mutable reference to the new value. Otherwise a mutable reference to
-    /// an already existent value is returned.
-    ///
-    /// Computes in **O(1)** time (amortized average).
-    pub fn or_insert_with_key<F>(self, call: F) -> &'a mut V
-    where
-        F: FnOnce(&K) -> V,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Gets a reference to the entry's key, either within the map if occupied,
     /// or else the new key that was used to find the entry.
@@ -85,16 +46,6 @@ impl<'a, K, V> Entry<'a, K, V> {
 
 }
 
-    /// Modifies the entry if it is occupied.
-    pub fn and_modify<F>(mut self, f: F) -> Self
-    where
-        F: FnOnce(&mut V),
-    { unreachable!() 
-
-
-
-
-}
 
     /// Inserts a default-constructed value in the entry if it is vacant and returns a mutable
     /// reference to it. Otherwise a mutable reference to an already existent value is returned.
@@ -162,30 +113,15 @@ impl<'a, K, V> IndexedEntry<'a, K, V> {
 
 }
 
-    pub(crate) fn into_core(self) -> &'a mut Core<K, V> { unreachable!() 
 
-}
 
-    fn get_bucket(&self) -> &Bucket<K, V> { unreachable!() 
 
-}
-
-    fn get_bucket_mut(&mut self) -> &mut Bucket<K, V> { unreachable!() 
-
-}
-
-    fn into_bucket(self) -> &'a mut Bucket<K, V> { unreachable!() 
-
-}
 
     /// Gets a reference to the entry's key in the map.
     pub fn key(&self) -> &K { unreachable!() 
 
 }
 
-    pub(super) fn key_mut(&mut self) -> &mut K { unreachable!() 
-
-}
 
     /// Gets a reference to the entry's value in the map.
     pub fn get(&self) -> &V { unreachable!() 
@@ -211,27 +147,7 @@ impl<'a, K, V> IndexedEntry<'a, K, V> {
 
 }
 
-    /// Remove and return the key, value pair stored in the map for this entry
-    ///
-    /// Like [`Vec::swap_remove`][alloc::vec::Vec::swap_remove], the pair is removed by swapping it
-    /// with the last element of the map and popping it off.
-    /// **This perturbs the position of what used to be the last element!**
-    ///
-    /// Computes in **O(1)** time (average).
-    pub fn swap_remove_entry(self) -> (K, V) { unreachable!() 
 
-}
-
-    /// Remove and return the key, value pair stored in the map for this entry
-    ///
-    /// Like [`Vec::remove`][alloc::vec::Vec::remove], the pair is removed by shifting all of the
-    /// elements that follow it, preserving their relative order.
-    /// **This perturbs the index of all of those elements!**
-    ///
-    /// Computes in **O(n)** time (average).
-    pub fn shift_remove_entry(self) -> (K, V) { unreachable!() 
-
-}
 
     /// Remove the key, value pair stored in the map for this entry, and return the value.
     ///
@@ -244,46 +160,8 @@ impl<'a, K, V> IndexedEntry<'a, K, V> {
 
 }
 
-    /// Remove the key, value pair stored in the map for this entry, and return the value.
-    ///
-    /// Like [`Vec::remove`][alloc::vec::Vec::remove], the pair is removed by shifting all of the
-    /// elements that follow it, preserving their relative order.
-    /// **This perturbs the index of all of those elements!**
-    ///
-    /// Computes in **O(n)** time (average).
-    pub fn shift_remove(self) -> V { unreachable!() 
 
-}
 
-    /// Moves the position of the entry to a new index
-    /// by shifting all other entries in-between.
-    ///
-    /// This is equivalent to [`IndexMap::move_index`][`crate::IndexMap::move_index`]
-    /// coming `from` the current [`.index()`][Self::index].
-    ///
-    /// * If `self.index() < to`, the other pairs will shift down while the targeted pair moves up.
-    /// * If `self.index() > to`, the other pairs will shift up while the targeted pair moves down.
-    ///
-    /// ***Panics*** if `to` is out of bounds.
-    ///
-    /// Computes in **O(n)** time (average).
-    #[track_caller]
-    pub fn move_index(self, to: usize) { unreachable!() 
-
-}
-
-    /// Swaps the position of entry with another.
-    ///
-    /// This is equivalent to [`IndexMap::swap_indices`][`crate::IndexMap::swap_indices`]
-    /// with the current [`.index()`][Self::index] as one of the two being swapped.
-    ///
-    /// ***Panics*** if the `other` index is out of bounds.
-    ///
-    /// Computes in **O(1)** time (average).
-    #[track_caller]
-    pub fn swap_indices(self, other: usize) { unreachable!() 
-
-}
 }
 
 impl<K: fmt::Debug, V: fmt::Debug> fmt::Debug for IndexedEntry<'_, K, V> {

@@ -78,24 +78,7 @@ impl InactivityCheck {
 
 }
 
-	pub(crate) fn is_inactive(&mut self) -> bool { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-	pub(crate) fn mark_as_active(&mut self) { unreachable!() 
-
-
-
-}
 }
 
 

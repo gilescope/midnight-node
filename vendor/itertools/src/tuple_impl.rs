@@ -84,17 +84,6 @@ where
     buf: T::Buffer,
 }
 
-/// Create a new tuples iterator.
-pub fn tuples<I, T>(iter: I) -> Tuples<I, T>
-where
-    I: Iterator<Item = T::Item>,
-    T: HomogeneousTuple,
-{ unreachable!() 
-
-
-
-
-}
 
 impl<I, T> Iterator for Tuples<I, T>
 where
@@ -124,11 +113,6 @@ where
 }
 }
 
-/// `(n + a) / d` avoiding overflow when possible, returns `None` if it overflows.
-fn add_then_div(n: usize, a: usize, d: usize) -> Option<usize> { unreachable!() 
-
-
-}
 
 impl<I, T> ExactSizeIterator for Tuples<I, T>
 where
@@ -142,19 +126,6 @@ where
     I: Iterator<Item = T::Item>,
     T: HomogeneousTuple,
 {
-    /// Return a buffer with the produced items that was not enough to be grouped in a tuple.
-    ///
-    /// ```
-    /// use itertools::Itertools;
-    ///
-    /// let mut iter = (0..5).tuples();
-    /// assert_eq!(Some((0, 1, 2)), iter.next());
-    /// assert_eq!(None, iter.next());
-    /// itertools::assert_equal(vec![3, 4], iter.into_buffer());
-    /// ```
-    pub fn into_buffer(self) -> TupleBuffer<T> { unreachable!() 
-
-}
 }
 
 /// An iterator over all contiguous windows that produces tuples of a specific size.
@@ -172,15 +143,6 @@ where
     last: Option<T>,
 }
 
-/// Create a new tuple windows iterator.
-pub fn tuple_windows<I, T>(iter: I) -> TupleWindows<I, T>
-where
-    I: Iterator<Item = T::Item>,
-    T: HomogeneousTuple,
-    T::Item: Clone,
-{ unreachable!() 
-
-}
 
 impl<I, T> Iterator for TupleWindows<I, T>
 where
@@ -253,17 +215,6 @@ where
     len: usize,
 }
 
-pub fn circular_tuple_windows<I, T>(iter: I) -> CircularTupleWindows<I, T>
-where
-    I: Iterator<Item = T::Item> + Clone + ExactSizeIterator,
-    T: TupleCollect + Clone,
-    T::Item: Clone,
-{ unreachable!() 
-
-
-
-
-}
 
 impl<I, T> Iterator for CircularTupleWindows<I, T>
 where

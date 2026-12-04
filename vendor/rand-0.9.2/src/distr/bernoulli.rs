@@ -117,37 +117,7 @@ impl Bernoulli {
 
 }
 
-    /// Construct a new `Bernoulli` with the probability of success of
-    /// `numerator`-in-`denominator`. I.e. `new_ratio(2, 3)` will return
-    /// a `Bernoulli` with a 2-in-3 chance, or about 67%, of returning `true`.
-    ///
-    /// return `true`. If `numerator == 0` it will always return `false`.
-    /// For `numerator > denominator` and `denominator == 0`, this returns an
-    /// error. Otherwise, for `numerator == denominator`, samples are always
-    /// true; for `numerator == 0` samples are always false.
-    #[inline]
-    pub fn from_ratio(numerator: u32, denominator: u32) -> Result<Bernoulli, BernoulliError> { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    /// Returns the probability (`p`) of the distribution.
-    ///
-    /// This value may differ slightly from the input due to loss of precision.
-    pub fn p(&self) -> f64 { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl Distribution<bool> for Bernoulli {

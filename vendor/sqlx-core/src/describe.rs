@@ -30,12 +30,6 @@ impl<DB: Database> Describe<DB> {
         &self.columns
     }
 
-    /// Gets the column information at `index`.
-    ///
-    /// Panics if `index` is out of bounds.
-    pub fn column(&self, index: usize) -> &DB::Column { unreachable!() 
-
-}
 
     /// Gets the available information for parameters in this statement.
     ///

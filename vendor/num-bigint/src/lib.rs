@@ -183,15 +183,7 @@ impl<T> TryFromBigIntError<T> {
         TryFromBigIntError { original }
     }
 
-    fn __description(&self) -> &str { unreachable!() 
 
-}
-
-    /// Extract the original value, if available. The value will be available
-    /// if the type before conversion was either [`BigInt`] or [`BigUint`].
-    pub fn into_original(self) -> T { unreachable!() 
-
-}
 }
 
 #[cfg(feature = "std")]

@@ -130,27 +130,12 @@ impl Server {
 		Server { handle, listen_addrs, rpc_runtime: Some(rpc_runtime) }
 	}
 
-	/// Returns the `jsonrpsee::server::ServerHandle` for this Server. Can be used to stop the
-	/// server.
-	pub fn handle(&self) -> &ServerHandle { unreachable!() 
-
-}
 
 	/// The listen address for the running RPC service.
 	pub fn listen_addrs(&self) -> &[SocketAddr] {
 		&self.listen_addrs
 	}
 
-	/// Returns the spawn handle for tasks on the dedicated RPC runtime.
-	pub fn spawn_handle(&self) -> Arc<dyn sp_core::traits::SpawnNamed> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl Drop for Server {

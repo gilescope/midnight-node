@@ -473,11 +473,6 @@ impl LengthDelimitedCodec {
 
 }
 
-    /// Creates a new length delimited codec builder with default configuration
-    /// values.
-    pub fn builder() -> Builder { unreachable!() 
-
-}
 
     /// Returns the current max frame setting
     ///
@@ -734,56 +729,7 @@ impl Builder {
         self
     }
 
-    /// Read the length field as a little endian integer
-    ///
-    /// The default setting is big endian.
-    ///
-    /// This configuration option applies to both encoding and decoding.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use tokio::io::AsyncRead;
-    /// use tokio_util::codec::LengthDelimitedCodec;
-    ///
-    /// # fn bind_read<T: AsyncRead>(io: T) {
-    /// LengthDelimitedCodec::builder()
-    ///     .little_endian()
-    ///     .new_read(io);
-    /// # }
-    /// # pub fn main() {}
-    /// ```
-    pub fn little_endian(&mut self) -> &mut Self { unreachable!() 
 
-
-}
-
-    /// Read the length field as a native endian integer
-    ///
-    /// The default setting is big endian.
-    ///
-    /// This configuration option applies to both encoding and decoding.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use tokio::io::AsyncRead;
-    /// use tokio_util::codec::LengthDelimitedCodec;
-    ///
-    /// # fn bind_read<T: AsyncRead>(io: T) {
-    /// LengthDelimitedCodec::builder()
-    ///     .native_endian()
-    ///     .new_read(io);
-    /// # }
-    /// # pub fn main() {}
-    /// ```
-    pub fn native_endian(&mut self) -> &mut Self { unreachable!() 
-
-
-
-
-
-}
 
     /// Sets the max frame length in bytes
     ///
@@ -816,41 +762,6 @@ impl Builder {
         self
     }
 
-    /// Sets the unsigned integer type used to represent the length field.
-    ///
-    /// The default type is [`u32`]. The max type is [`u64`] (or [`usize`] on
-    /// 64-bit targets).
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use tokio::io::AsyncRead;
-    /// use tokio_util::codec::LengthDelimitedCodec;
-    ///
-    /// # fn bind_read<T: AsyncRead>(io: T) {
-    /// LengthDelimitedCodec::builder()
-    ///     .length_field_type::<u32>()
-    ///     .new_read(io);
-    /// # }
-    /// # pub fn main() {}
-    /// ```
-    ///
-    /// Unlike [`Builder::length_field_length`], this does not fail at runtime
-    /// and instead produces a compile error:
-    ///
-    /// ```compile_fail
-    /// # use tokio::io::AsyncRead;
-    /// # use tokio_util::codec::LengthDelimitedCodec;
-    /// # fn bind_read<T: AsyncRead>(io: T) {
-    /// LengthDelimitedCodec::builder()
-    ///     .length_field_type::<u128>()
-    ///     .new_read(io);
-    /// # }
-    /// # pub fn main() {}
-    /// ```
-    pub fn length_field_type<T: builder::LengthFieldType>(&mut self) -> &mut Self { unreachable!() 
-
-}
 
     /// Sets the number of bytes used to represent the length field
     ///
@@ -877,27 +788,6 @@ impl Builder {
         self
     }
 
-    /// Sets the number of bytes in the header before the length field
-    ///
-    /// This configuration option only applies to decoding.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use tokio::io::AsyncRead;
-    /// use tokio_util::codec::LengthDelimitedCodec;
-    ///
-    /// # fn bind_read<T: AsyncRead>(io: T) {
-    /// LengthDelimitedCodec::builder()
-    ///     .length_field_offset(1)
-    ///     .new_read(io);
-    /// # }
-    /// # pub fn main() {}
-    /// ```
-    pub fn length_field_offset(&mut self, val: usize) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Delta between the payload length specified in the header and the real
     /// payload length
@@ -995,48 +885,7 @@ impl Builder {
         FramedRead::new(upstream, self.new_codec())
     }
 
-    /// Create a configured length delimited `FramedWrite`
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use tokio::io::AsyncWrite;
-    /// # use tokio_util::codec::LengthDelimitedCodec;
-    /// # fn write_frame<T: AsyncWrite>(io: T) {
-    /// LengthDelimitedCodec::builder()
-    ///     .length_field_type::<u16>()
-    ///     .new_write(io);
-    /// # }
-    /// # pub fn main() {}
-    /// ```
-    pub fn new_write<T>(&self, inner: T) -> FramedWrite<T, LengthDelimitedCodec>
-    where
-        T: AsyncWrite,
-    { unreachable!() 
 
-}
-
-    /// Create a configured length delimited `Framed`
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use tokio::io::{AsyncRead, AsyncWrite};
-    /// # use tokio_util::codec::LengthDelimitedCodec;
-    /// # fn write_frame<T: AsyncRead + AsyncWrite>(io: T) {
-    /// # let _ =
-    /// LengthDelimitedCodec::builder()
-    ///     .length_field_type::<u16>()
-    ///     .new_framed(io);
-    /// # }
-    /// # pub fn main() {}
-    /// ```
-    pub fn new_framed<T>(&self, inner: T) -> Framed<T, LengthDelimitedCodec>
-    where
-        T: AsyncRead + AsyncWrite,
-    { unreachable!() 
-
-}
 
     fn num_head_bytes(&self) -> usize {
         let num = self.length_field_offset + self.length_field_len;

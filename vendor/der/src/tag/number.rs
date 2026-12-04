@@ -33,32 +33,8 @@ impl TagNumber {
         Self(value)
     }
 
-    /// Create an `APPLICATION` tag with this tag number.
-    #[must_use]
-    pub fn application(self, constructed: bool) -> Tag { unreachable!() 
 
 
-
-
-}
-
-    /// Create a `CONTEXT-SPECIFIC` tag with this tag number.
-    #[must_use]
-    pub fn context_specific(self, constructed: bool) -> Tag { unreachable!() 
-
-
-
-
-}
-
-    /// Create a `PRIVATE` tag with this tag number.
-    #[must_use]
-    pub fn private(self, constructed: bool) -> Tag { unreachable!() 
-
-
-
-
-}
 
     /// Get the inner value.
     #[must_use]

@@ -219,14 +219,6 @@ pub enum Judgement {
 }
 
 impl Judgement {
-	pub fn matches_intent(&self, j: Self) -> bool { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 pub mod identity {
@@ -242,13 +234,6 @@ pub mod identity {
 	}
 
 	impl Social {
-		pub fn eq_platform(&self, other: &Social) -> bool { unreachable!() 
-
-
-
-
-
-}
 	}
 }
 
@@ -289,9 +274,6 @@ impl<Params: Encode, RuntimeCall: Decode> Callback<Params, RuntimeCall> {
 	pub const fn from_parts(pallet_index: u8, call_index: u8) -> Self {
 		Self { pallet_index, call_index, phantom: PhantomData }
 	}
-	pub fn curry(&self, args: Params) -> Result<RuntimeCall, codec::Error> { unreachable!() 
-
-}
 }
 
 /// A provider of wondrous magic: give it a `Statement` and it will tell you if it's true, with

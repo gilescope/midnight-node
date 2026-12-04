@@ -164,48 +164,8 @@ impl Decoder<'static> {
 }
 
 impl<'a> Decoder<'a> {
-    /// Creates a new decoder which employs the provided context for deserialization.
-    ///
-    /// The context's session is reset first: anything left over from a frame
-    /// that a previous user of the context did not finish is discarded.
-    /// Parameters and dictionary are kept.
-    pub fn with_context(context: &'a mut zstd_safe::DCtx<'static>) -> Self { unreachable!() 
 
 
-
-
-
-
-
-}
-
-    /// Creates a new decoder, using an existing `DecoderDictionary`.
-    pub fn with_prepared_dictionary<'b>(
-        dictionary: &'a DecoderDictionary<'b>,
-    ) -> io::Result<Self>
-    where
-        'b: 'a,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Creates a new decoder, using a ref prefix
-    pub fn with_ref_prefix<'b>(ref_prefix: &'b [u8]) -> io::Result<Self>
-    where
-        'b: 'a,
-    { unreachable!() 
-
-
-
-
-
-}
 
     /// Sets a decompression parameter for this decoder.
     pub fn set_parameter(&mut self, parameter: DParameter) -> io::Result<()> { unreachable!() 
@@ -307,58 +267,8 @@ impl Encoder<'static> {
 }
 
 impl<'a> Encoder<'a> {
-    /// Creates a new encoder that uses the provided context for serialization.
-    ///
-    /// The context's session is reset first: anything left over from a frame
-    /// that a previous user of the context did not finish is discarded, and
-    /// so is the pledged source size (set it on the encoder instead).
-    /// Parameters and dictionary are kept.
-    pub fn with_context(context: &'a mut zstd_safe::CCtx<'static>) -> Self { unreachable!() 
 
 
-
-
-
-
-
-}
-
-    /// Creates a new encoder using an existing `EncoderDictionary`.
-    pub fn with_prepared_dictionary<'b>(
-        dictionary: &'a EncoderDictionary<'b>,
-    ) -> io::Result<Self>
-    where
-        'b: 'a,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Creates a new encoder initialized with the given ref prefix.
-    pub fn with_ref_prefix<'b>(
-        level: i32,
-        ref_prefix: &'b [u8],
-    ) -> io::Result<Self>
-    where
-        'b: 'a,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Sets a compression parameter for this encoder.
     pub fn set_parameter(&mut self, parameter: CParameter) -> io::Result<()> { unreachable!() 

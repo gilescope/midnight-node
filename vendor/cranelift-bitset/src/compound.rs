@@ -360,29 +360,6 @@ impl<T: ScalarBitSetStorage> CompoundBitSet<T> {
 
 
 
-    /// Get the largest value in this set, or `None` if this set is empty.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use cranelift_bitset::CompoundBitSet;
-    ///
-    /// let mut bitset = CompoundBitSet::new();
-    ///
-    /// // Returns `None` if the bitset is empty.
-    /// assert!(bitset.max().is_none());
-    ///
-    /// bitset.insert(123);
-    /// bitset.insert(987);
-    /// bitset.insert(999);
-    ///
-    /// // Otherwise, it returns the largest value in the set.
-    /// assert_eq!(bitset.max(), Some(999));
-    /// ```
-    #[inline]
-    pub fn max(&self) -> Option<usize> { unreachable!() 
-
-}
 
     /// Removes and returns the largest value in this set.
     ///

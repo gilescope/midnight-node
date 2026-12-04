@@ -271,10 +271,6 @@ impl OffenceSeverity {
 		Self(Perbill::from_percent(100))
 	}
 
-	/// Returns the minimum severity.
-	pub fn min_severity() -> Self { unreachable!() 
-
-}
 }
 
 impl Default for OffenceSeverity {

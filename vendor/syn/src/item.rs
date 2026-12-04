@@ -851,9 +851,6 @@ ast_struct! {
 }
 
 impl Receiver {
-    pub fn lifetime(&self) -> Option<&Lifetime> { unreachable!() 
-
-}
 }
 
 ast_struct! {

@@ -27,33 +27,7 @@ impl fmt::Debug for I31 {
 impl I31 {
     const DISCRIMINANT: u32 = VMGcRef::I31_REF_DISCRIMINANT;
 
-    /// Construct a new `I31` from the given unsigned value.
-    ///
-    /// Returns `None` if the value does not fit in the bottom 31 bits.
-    #[inline]
-    pub fn new_u32(value: u32) -> Option<Self> { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    /// Construct a new `I31` from the given signed value.
-    ///
-    /// Returns `None` if the value does not fit in the bottom 31 bits.
-    #[inline]
-    pub fn new_i32(value: i32) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Construct a new `I31` from the given unsigned value.
     ///
@@ -79,9 +53,4 @@ impl I31 {
         self.0 >> 1
     }
 
-    /// Get this `I31`'s value as ansigned integer.
-    #[inline]
-    pub fn get_i32(&self) -> i32 { unreachable!() 
-
-}
 }

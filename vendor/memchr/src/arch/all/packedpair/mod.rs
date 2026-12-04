@@ -46,20 +46,6 @@ impl Finder {
 
 }
 
-    /// Create a new prefilter using the pair given.
-    ///
-    /// If the prefilter could not be constructed, then `None` is returned.
-    ///
-    /// This constructor permits callers to control precisely which pair of
-    /// bytes is used as a predicate.
-    #[inline]
-    pub fn with_pair(needle: &[u8], pair: Pair) -> Option<Finder> { unreachable!() 
-
-
-
-
-
-}
 
     /// Run this finder on the given haystack as a prefilter.
     ///
@@ -150,88 +136,7 @@ impl Pair {
 
 }
 
-    /// Create a new pair of offsets from the given needle and ranker.
-    ///
-    /// This permits the caller to choose a background frequency distribution
-    /// with which bytes are selected. The idea is to select a pair of bytes
-    /// that is believed to strongly predict a match in the haystack. This
-    /// usually means selecting bytes that occur rarely in a haystack.
-    ///
-    /// If a pair could not be created (for example, if the needle is too
-    /// short), then `None` is returned.
-    #[inline]
-    pub fn with_ranker<R: HeuristicFrequencyRank>(
-        needle: &[u8],
-        ranker: R,
-    ) -> Option<Pair> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Create a new pair using the offsets given for the needle given.
-    ///
-    /// This bypasses any sort of heuristic process for choosing the offsets
-    /// and permits the caller to choose the offsets themselves.
-    ///
-    /// Indices are limited to valid `u8` values so that a `Pair` uses less
-    /// memory. It is not possible to create a `Pair` with offsets bigger than
-    /// `u8::MAX`. It's likely that such a thing is not needed, but if it is,
-    /// it's suggested to build your own bespoke algorithm because you're
-    /// likely working on a very niche case. (File an issue if this suggestion
-    /// does not make sense to you.)
-    ///
-    /// If a pair could not be created (for example, if the needle is too
-    /// short), then `None` is returned.
-    #[inline]
-    pub fn with_indices(
-        needle: &[u8],
-        index1: u8,
-        index2: u8,
-    ) -> Option<Pair> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns the first offset of the pair.
     #[inline]

@@ -176,12 +176,6 @@ impl siginfo_t {
         unsafe { self._sifields._rt.si_sigval }
     }
 
-    #[inline]
-    pub unsafe fn si_int(&self) -> c_int { unreachable!() 
-
-
-
-}
 
     #[inline]
     pub const unsafe fn si_ptr(&self) -> *mut c_void {

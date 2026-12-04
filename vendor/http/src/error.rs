@@ -47,10 +47,6 @@ impl fmt::Display for Error {
 }
 
 impl Error {
-    /// Return true if the underlying error has the same type as T.
-    pub fn is<T: error::Error + 'static>(&self) -> bool { unreachable!() 
-
-}
 
     /// Return a reference to the lower level, inner error.
     pub fn get_ref(&self) -> &(dyn error::Error + 'static) {

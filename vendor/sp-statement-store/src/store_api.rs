@@ -94,18 +94,6 @@ pub enum OptimizedTopicFilter {
 }
 
 impl OptimizedTopicFilter {
-	/// Check if the statement matches the filter.
-	pub fn matches(&self, statement: &Statement) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 // Convert TopicFilter to CheckedTopicFilter.
@@ -164,16 +152,6 @@ pub enum RejectionReason {
 }
 
 impl RejectionReason {
-	/// Returns a short string label suitable for use in metrics.
-	pub fn label(&self) -> &'static str { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 /// Reason why a statement failed validation.
@@ -197,15 +175,6 @@ pub enum InvalidReason {
 }
 
 impl InvalidReason {
-	/// Returns a short string label suitable for use in metrics.
-	pub fn label(&self) -> &'static str { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 /// Statement submission outcome

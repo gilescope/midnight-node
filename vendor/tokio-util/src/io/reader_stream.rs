@@ -73,19 +73,6 @@ impl<R: AsyncRead> ReaderStream<R> {
 
 }
 
-    /// Convert an [`AsyncRead`] into a [`Stream`] with item type
-    /// `Result<Bytes, std::io::Error>`,
-    /// with a specific read buffer initial capacity.
-    ///
-    /// [`AsyncRead`]: tokio::io::AsyncRead
-    /// [`Stream`]: futures_core::Stream
-    pub fn with_capacity(reader: R, capacity: usize) -> Self { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<R: AsyncRead> Stream for ReaderStream<R> {

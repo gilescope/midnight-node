@@ -38,43 +38,6 @@ pub(crate) struct XorConfig {
 }
 
 impl XorConfig {
-    /// Method that populates the lookup table. Must be called only once in the user circuit.
-    pub(crate) fn populate_xor_lookup_table<F: PrimeField>(
-        &self,
-        layouter: &mut impl Layouter<F>,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     
 

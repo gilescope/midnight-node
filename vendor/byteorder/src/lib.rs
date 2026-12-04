@@ -90,81 +90,10 @@ fn extend_sign(val: u64, nbytes: usize) -> i64 {
     (val << shift) as i64 >> shift
 }
 
-#[inline]
-fn extend_sign128(val: u128, nbytes: usize) -> i128 { unreachable!() 
-
-
-}
-
-#[inline]
-fn unextend_sign(val: i64, nbytes: usize) -> u64 { unreachable!() 
-
-
-}
-
-#[inline]
-fn unextend_sign128(val: i128, nbytes: usize) -> u128 { unreachable!() 
-
-
-}
-
-#[inline]
-fn pack_size(n: u64) -> usize { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-#[inline]
-fn pack_size128(n: u128) -> usize { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 mod private {
     /// Sealed stops crates other than byteorder from implementing any traits

@@ -1,81 +1,9 @@
 use super::{varint_encode_u128, varint_encode_u16, varint_encode_u32, varint_encode_u64};
 use crate::{config::Endianness, enc::write::Writer, error::EncodeError};
 
-pub fn varint_encode_i16<W: Writer>(
-    writer: &mut W,
-    endian: Endianness,
-    val: i16,
-) -> Result<(), EncodeError> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-}
-
-pub fn varint_encode_i32<W: Writer>(
-    writer: &mut W,
-    endian: Endianness,
-    val: i32,
-) -> Result<(), EncodeError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-pub fn varint_encode_i64<W: Writer>(
-    writer: &mut W,
-    endian: Endianness,
-    val: i64,
-) -> Result<(), EncodeError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-pub fn varint_encode_i128<W: Writer>(
-    writer: &mut W,
-    endian: Endianness,
-    val: i128,
-) -> Result<(), EncodeError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 
 

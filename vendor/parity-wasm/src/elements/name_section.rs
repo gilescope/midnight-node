@@ -37,30 +37,10 @@ impl NameSection {
 
 }
 
-	/// Module name subsection of this section (mutable).
-	pub fn module_mut(&mut self) -> &mut Option<ModuleNameSubsection> { unreachable!() 
 
-}
 
-	/// Functions name subsection of this section.
-	pub fn functions(&self) -> Option<&FunctionNameSubsection> { unreachable!() 
 
-}
 
-	/// Functions name subsection of this section (mutable).
-	pub fn functions_mut(&mut self) -> &mut Option<FunctionNameSubsection> { unreachable!() 
-
-}
-
-	/// Local name subsection of this section.
-	pub fn locals(&self) -> Option<&LocalNameSubsection> { unreachable!() 
-
-}
-
-	/// Local name subsection of this section (mutable).
-	pub fn locals_mut(&mut self) -> &mut Option<LocalNameSubsection> { unreachable!() 
-
-}
 }
 
 impl NameSection {
@@ -163,10 +143,6 @@ impl ModuleNameSubsection {
 
 }
 
-	/// The name of this module (mutable).
-	pub fn name_mut(&mut self) -> &mut String { unreachable!() 
-
-}
 }
 
 impl Serialize for ModuleNameSubsection {
@@ -193,15 +169,7 @@ pub struct FunctionNameSubsection {
 }
 
 impl FunctionNameSubsection {
-	/// A map from function indices to names.
-	pub fn names(&self) -> &NameMap { unreachable!() 
 
-}
-
-	/// A map from function indices to names (mutable).
-	pub fn names_mut(&mut self) -> &mut NameMap { unreachable!() 
-
-}
 
 	/// Deserialize names, making sure that all names correspond to functions.
 	pub fn deserialize<R: io::Read>(
@@ -228,16 +196,7 @@ pub struct LocalNameSubsection {
 }
 
 impl LocalNameSubsection {
-	/// A map from function indices to a map from variables indices to names.
-	pub fn local_names(&self) -> &IndexMap<NameMap> { unreachable!() 
 
-}
-
-	/// A map from function indices to a map from variables indices to names
-	/// (mutable).
-	pub fn local_names_mut(&mut self) -> &mut IndexMap<NameMap> { unreachable!() 
-
-}
 
 	/// Deserialize names, making sure that all names correspond to local
 	/// variables.

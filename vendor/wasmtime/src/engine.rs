@@ -161,39 +161,6 @@ impl Engine {
         self.inner.features
     }
 
-    pub(crate) fn run_maybe_parallel<
-        A: Send,
-        B: Send,
-        E: Send,
-        F: Fn(A) -> Result<B, E> + Send + Sync,
-    >(
-        &self,
-        input: Vec<A>,
-        f: F,
-    ) -> Result<Vec<B>, E> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[cfg(any(feature = "cranelift", feature = "winch"))]
     pub(crate) fn run_maybe_parallel_mut<
@@ -229,12 +196,6 @@ impl Engine {
 
 }
 
-    /// Take a weak reference to this engine.
-    pub fn weak(&self) -> EngineWeak { unreachable!() 
-
-
-
-}
 
     #[inline]
     pub(crate) fn tunables(&self) -> &Tunables {
@@ -254,25 +215,6 @@ impl Engine {
 
 }
 
-    /// Detects whether the bytes provided are a precompiled object produced by
-    /// Wasmtime.
-    ///
-    /// This function will inspect the header of `bytes` to determine if it
-    /// looks like a precompiled core wasm module or a precompiled component.
-    /// This does not validate the full structure or guarantee that
-    /// deserialization will succeed, instead it helps higher-levels of the
-    /// stack make a decision about what to do next when presented with the
-    /// `bytes` as an input module.
-    ///
-    /// If the `bytes` looks like a precompiled object previously produced by
-    /// [`Module::serialize`](crate::Module::serialize),
-    /// [`Component::serialize`](crate::component::Component::serialize),
-    /// [`Engine::precompile_module`], or [`Engine::precompile_component`], then
-    /// this will return `Some(...)` indicating so. Otherwise `None` is
-    /// returned.
-    pub fn detect_precompiled(bytes: &[u8]) -> Option<Precompiled> { unreachable!() 
-
-}
 
     /// Like [`Engine::detect_precompiled`], but performs the detection on a file.
     #[cfg(feature = "std")]
@@ -607,16 +549,6 @@ impl Engine {
         }
     }
 
-    /// Returns whether this [`Engine`] is configured to execute with Pulley,
-    /// Wasmtime's interpreter.
-    ///
-    /// Note that Pulley is the default for host platforms that do not have a
-    /// Cranelift backend to support them. For example at the time of this
-    /// writing 32-bit x86 is not supported in Cranelift so the
-    /// `i686-unknown-linux-gnu` target would by default return `true` here.
-    pub fn is_pulley(&self) -> bool { unreachable!() 
-
-}
 }
 
 #[cfg(any(feature = "cranelift", feature = "winch"))]
@@ -937,9 +869,4 @@ pub struct EngineWeak {
 }
 
 impl EngineWeak {
-    /// Upgrade this weak reference into an [`Engine`]. Returns `None` if
-    /// strong references (the [`Engine`] type itself) no longer exist.
-    pub fn upgrade(&self) -> Option<Engine> { unreachable!() 
-
-}
 }

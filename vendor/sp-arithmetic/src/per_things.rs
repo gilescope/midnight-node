@@ -512,25 +512,6 @@ impl Rounding {
 	}
 }
 
-/// Saturating reciprocal multiplication. Compute `x / self`, saturating at the numeric
-/// bounds instead of overflowing.
-fn saturating_reciprocal_mul<N, P>(x: N, part: P::Inner, rounding: Rounding) -> N
-where
-	N: Clone
-		+ UniqueSaturatedInto<P::Inner>
-		+ ops::Div<N, Output = N>
-		+ ops::Mul<N, Output = N>
-		+ ops::Add<N, Output = N>
-		+ ops::Rem<N, Output = N>
-		+ Saturating
-		+ Unsigned,
-	P: PerThing,
-	P::Inner: Into<N>,
-{ unreachable!() 
-
-
-
-}
 
 /// Overflow-prune multiplication. Accurately multiply a value by `self` without overflowing.
 fn overflow_prune_mul<N, P>(x: N, part: P::Inner, rounding: Rounding) -> N

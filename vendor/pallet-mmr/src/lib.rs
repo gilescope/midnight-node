@@ -466,8 +466,4 @@ impl<T: Config<I>, I: 'static> Pallet<T, I> {
 		NumberOfLeaves::<T, I>::get()
 	}
 
-	/// Returns the hash of a node in the MMR, if one exists.
-	pub fn mmr_peak(node_index: NodeIndex) -> Option<HashOf<T, I>> { unreachable!() 
-
-}
 }

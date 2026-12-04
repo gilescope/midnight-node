@@ -42,19 +42,6 @@ impl<St: Stream + Unpin> StreamFuture<St> {
         self.stream.as_mut()
     }
 
-    /// Acquires a pinned mutable reference to the underlying stream that this
-    /// combinator is pulling from.
-    ///
-    /// Note that care must be taken to avoid tampering with the state of the
-    /// stream which may otherwise confuse this combinator.
-    ///
-    /// This method returns an `Option` to account for the fact that `StreamFuture`'s
-    /// implementation of `Future::poll` consumes the underlying stream during polling
-    /// in order to return it to the caller of `Future::poll` if the stream yielded
-    /// an element.
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> Option<Pin<&mut St>> { unreachable!() 
-
-}
 
     /// Consumes this combinator, returning the underlying stream.
     ///

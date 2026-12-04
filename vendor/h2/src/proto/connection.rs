@@ -157,24 +157,8 @@ where
         self.inner.settings.send_settings(settings)
     }
 
-    /// Send a new SETTINGS frame with extended CONNECT protocol enabled.
-    pub(crate) fn set_enable_connect_protocol(&mut self) -> Result<(), UserError> { unreachable!() 
 
 
-
-}
-
-    /// Returns the maximum number of concurrent streams that may be initiated
-    /// by this peer.
-    pub(crate) fn max_send_streams(&self) -> usize { unreachable!() 
-
-}
-
-    /// Returns the maximum number of concurrent streams that may be initiated
-    /// by the remote peer.
-    pub(crate) fn max_recv_streams(&self) -> usize { unreachable!() 
-
-}
 
     #[cfg(feature = "unstable")]
     pub fn num_wired_streams(&self) -> usize { unreachable!() 
@@ -244,10 +228,6 @@ where
         }
     }
 
-    /// Checks if there are any streams
-    pub fn has_streams(&self) -> bool { unreachable!() 
-
-}
 
     /// Checks if there are any streams or references left
     pub fn has_streams_or_other_references(&self) -> bool {

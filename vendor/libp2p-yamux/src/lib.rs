@@ -250,91 +250,15 @@ impl Default for Config012 {
 pub struct WindowUpdateMode(yamux012::WindowUpdateMode);
 
 impl WindowUpdateMode {
-    /// The window update mode whereby the remote is given
-    /// new credit via a window update whenever the current
-    /// receive window is exhausted when data is received,
-    /// i.e. this mode cannot exert back-pressure from application
-    /// code that is slow to read from a substream.
-    ///
-    /// > **Note**: The receive buffer may overflow with this
-    /// > strategy if the receiver is too slow in reading the
-    /// > data from the buffer. The maximum receive buffer
-    /// > size must be tuned appropriately for the desired
-    /// > throughput and level of tolerance for (temporarily)
-    /// > slow receivers.
-    #[deprecated(note = "Use `WindowUpdateMode::on_read` instead.")]
-    pub fn on_receive() -> Self { unreachable!() 
 
-
-}
-
-    /// The window update mode whereby the remote is given new
-    /// credit only when the current receive window is exhausted
-    /// when data is read from the substream's receive buffer,
-    /// i.e. application code that is slow to read from a substream
-    /// exerts back-pressure on the remote.
-    ///
-    /// > **Note**: If the receive window of a substream on
-    /// > both peers is exhausted and both peers are blocked on
-    /// > sending data before reading from the stream, a deadlock
-    /// > occurs. To avoid this situation, reading from a substream
-    /// > should never be blocked on writing to the same substream.
-    ///
-    /// > **Note**: With this strategy, there is usually no point in the
-    /// > receive buffer being larger than the window size.
-    pub fn on_read() -> Self { unreachable!() 
-
-}
 }
 
 impl Config {
-    /// Creates a new `YamuxConfig` in client mode, regardless of whether
-    /// it will be used for an inbound or outbound upgrade.
-    #[deprecated(note = "Will be removed with the next breaking release.")]
-    pub fn client() -> Self { unreachable!() 
 
 
 
 
-}
 
-    /// Creates a new `YamuxConfig` in server mode, regardless of whether
-    /// it will be used for an inbound or outbound upgrade.
-    #[deprecated(note = "Will be removed with the next breaking release.")]
-    pub fn server() -> Self { unreachable!() 
-
-
-
-
-}
-
-    /// Sets the size (in bytes) of the receive window per substream.
-    #[deprecated(
-        note = "Will be replaced in the next breaking release with a connection receive window size limit."
-    )]
-    pub fn set_receive_window_size(&mut self, num_bytes: u32) -> &mut Self { unreachable!() 
-
-}
-
-    /// Sets the maximum size (in bytes) of the receive buffer per substream.
-    #[deprecated(note = "Will be removed with the next breaking release.")]
-    pub fn set_max_buffer_size(&mut self, num_bytes: usize) -> &mut Self { unreachable!() 
-
-}
-
-    /// Sets the maximum number of concurrent substreams.
-    pub fn set_max_num_streams(&mut self, num_streams: usize) -> &mut Self { unreachable!() 
-
-}
-
-    /// Sets the window update mode that determines when the remote
-    /// is given new credit for sending more data.
-    #[deprecated(
-        note = "`WindowUpdate::OnRead` is the default. `WindowUpdate::OnReceive` breaks backpressure, is thus not recommended, and will be removed in the next breaking release. Thus this method becomes obsolete and will be removed with the next breaking release."
-    )]
-    pub fn set_window_update_mode(&mut self, mode: WindowUpdateMode) -> &mut Self { unreachable!() 
-
-}
 
     
 

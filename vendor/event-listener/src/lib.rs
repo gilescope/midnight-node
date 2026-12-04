@@ -250,25 +250,6 @@ impl<T> Event<T> {
 
 }
 
-    /// Tell whether any listeners are currently notified.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use event_listener::{Event, Listener};
-    ///
-    /// let event = Event::new();
-    /// let listener = event.listen();
-    /// assert!(!event.is_notified());
-    ///
-    /// event.notify(1);
-    /// assert!(event.is_notified());
-    /// ```
-    #[inline]
-    pub fn is_notified(&self) -> bool { unreachable!() 
-
-
-}
 
     /// Returns a guard listening for a notification.
     ///
@@ -456,12 +437,6 @@ impl<T> Event<T> {
         inner.notify(notify)
     }
 
-    /// Return a reference to the inner state if it has been initialized.
-    #[inline]
-    fn try_inner(&self) -> Option<&Inner<T>> { unreachable!() 
-
-
-}
 
     /// Returns a raw, initialized pointer to the inner state.
     ///
@@ -571,160 +546,8 @@ impl Event<()> {
 
 }
 
-    /// Notifies a number of active listeners without emitting a `SeqCst` fence.
-    ///
-    /// The number is allowed to be zero or exceed the current number of listeners.
-    ///
-    /// In contrast to [`Event::notify_additional()`], this method only makes sure *at least* `n`
-    /// listeners among the active ones are notified.
-    ///
-    /// Unlike [`Event::notify()`], this method does not emit a `SeqCst` fence.
-    ///
-    /// This method only works for untagged events. In other cases, it is recommended to instead
-    /// use [`Event::notify()`] like so:
-    ///
-    /// ```
-    /// use event_listener::{IntoNotification, Event};
-    /// let event = Event::new();
-    ///
-    /// // Old way:
-    /// event.notify_relaxed(1);
-    ///
-    /// // New way:
-    /// event.notify(1.relaxed());
-    /// ```
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use event_listener::{Event, IntoNotification};
-    /// use std::sync::atomic::{self, Ordering};
-    ///
-    /// let event = Event::new();
-    ///
-    /// // This notification gets lost because there are no listeners.
-    /// event.notify_relaxed(1);
-    ///
-    /// let listener1 = event.listen();
-    /// let listener2 = event.listen();
-    /// let listener3 = event.listen();
-    ///
-    /// // We should emit a fence manually when using relaxed notifications.
-    /// atomic::fence(Ordering::SeqCst);
-    ///
-    /// // Notifies two listeners.
-    /// //
-    /// // Listener queueing is fair, which means `listener1` and `listener2`
-    /// // get notified here since they start listening before `listener3`.
-    /// event.notify_relaxed(2);
-    /// ```
-    #[inline]
-    pub fn notify_relaxed(&self, n: usize) -> usize { unreachable!() 
 
-}
 
-    /// Notifies a number of active and still unnotified listeners.
-    ///
-    /// The number is allowed to be zero or exceed the current number of listeners.
-    ///
-    /// In contrast to [`Event::notify()`], this method will notify `n` *additional* listeners that
-    /// were previously unnotified.
-    ///
-    /// This method emits a `SeqCst` fence before notifying listeners.
-    ///
-    /// This method only works for untagged events. In other cases, it is recommended to instead
-    /// use [`Event::notify()`] like so:
-    ///
-    /// ```
-    /// use event_listener::{IntoNotification, Event};
-    /// let event = Event::new();
-    ///
-    /// // Old way:
-    /// event.notify_additional(1);
-    ///
-    /// // New way:
-    /// event.notify(1.additional());
-    /// ```
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use event_listener::Event;
-    ///
-    /// let event = Event::new();
-    ///
-    /// // This notification gets lost because there are no listeners.
-    /// event.notify_additional(1);
-    ///
-    /// let listener1 = event.listen();
-    /// let listener2 = event.listen();
-    /// let listener3 = event.listen();
-    ///
-    /// // Notifies two listeners.
-    /// //
-    /// // Listener queueing is fair, which means `listener1` and `listener2`
-    /// // get notified here since they start listening before `listener3`.
-    /// event.notify_additional(1);
-    /// event.notify_additional(1);
-    /// ```
-    #[inline]
-    pub fn notify_additional(&self, n: usize) -> usize { unreachable!() 
-
-}
-
-    /// Notifies a number of active and still unnotified listeners without emitting a `SeqCst`
-    /// fence.
-    ///
-    /// The number is allowed to be zero or exceed the current number of listeners.
-    ///
-    /// In contrast to [`Event::notify()`], this method will notify `n` *additional* listeners that
-    /// were previously unnotified.
-    ///
-    /// Unlike [`Event::notify_additional()`], this method does not emit a `SeqCst` fence.
-    ///
-    /// This method only works for untagged events. In other cases, it is recommended to instead
-    /// use [`Event::notify()`] like so:
-    ///
-    /// ```
-    /// use event_listener::{IntoNotification, Event};
-    /// let event = Event::new();
-    ///
-    /// // Old way:
-    /// event.notify_additional_relaxed(1);
-    ///
-    /// // New way:
-    /// event.notify(1.additional().relaxed());
-    /// ```
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use event_listener::Event;
-    /// use std::sync::atomic::{self, Ordering};
-    ///
-    /// let event = Event::new();
-    ///
-    /// // This notification gets lost because there are no listeners.
-    /// event.notify(1);
-    ///
-    /// let listener1 = event.listen();
-    /// let listener2 = event.listen();
-    /// let listener3 = event.listen();
-    ///
-    /// // We should emit a fence manually when using relaxed notifications.
-    /// atomic::fence(Ordering::SeqCst);
-    ///
-    /// // Notifies two listeners.
-    /// //
-    /// // Listener queueing is fair, which means `listener1` and `listener2`
-    /// // get notified here since they start listening before `listener3`.
-    /// event.notify_additional_relaxed(1);
-    /// event.notify_additional_relaxed(1);
-    /// ```
-    #[inline]
-    pub fn notify_additional_relaxed(&self, n: usize) -> usize { unreachable!() 
-
-}
 }
 
 impl<T> Drop for Event<T> {
@@ -1445,19 +1268,6 @@ mod sync {
     pub(super) use loom::{cell, thread_local};
 }
 
-fn __test_send_and_sync() { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[doc(hidden)]
 mod __sealed {
@@ -1514,16 +1324,6 @@ pub mod __private {
 
 }
 
-        /// Start listening on this `StackSlot`.
-        #[inline]
-        #[doc(hidden)]
-        pub fn listen(mut self: Pin<&mut Self>) -> StackListener<'ev, '_, T> { unreachable!() 
-
-
-
-
-
-}
     }
 
     /// A stack-based `EventListener`.

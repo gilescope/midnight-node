@@ -122,23 +122,7 @@ impl Table {
 
 }
 
-    fn _new(store: &mut StoreOpaque, ty: TableType, init: Ref) -> Result<Table> { unreachable!() 
 
-
-
-
-
-}
-
-    /// Returns the underlying type of this table, including its element type as
-    /// well as the maximum/minimum lower bounds.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `store` does not own this table.
-    pub fn ty(&self, store: impl AsContext) -> TableType { unreachable!() 
-
-}
 
     fn _ty(&self, store: &StoreOpaque) -> TableType {
         TableType::from_wasmtime_table(store.engine(), self.wasmtime_ty(store))
@@ -239,14 +223,6 @@ impl Table {
 
 }
 
-    /// Returns the current size of this table.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `store` does not own this table.
-    pub fn size(&self, store: impl AsContext) -> u64 { unreachable!() 
-
-}
 
     pub(crate) fn internal_size(&self, store: &StoreOpaque) -> u64 {
         // unwrap here should be ok because the runtime should always guarantee
@@ -254,47 +230,6 @@ impl Table {
         u64::try_from(store[self.instance].table(self.index).current_elements).unwrap()
     }
 
-    /// Grows the size of this table by `delta` more elements, initialization
-    /// all new elements to `init`.
-    ///
-    /// Returns the previous size of this table if successful.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if the table cannot be grown by `delta`, for example
-    /// if it would cause the table to exceed its maximum size. Also returns an
-    /// error if `init` is not of the right type or if `init` does not belong to
-    /// `store`.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `store` does not own this table.
-    ///
-    /// This function will panic when used with a [`Store`](`crate::Store`)
-    /// which has a [`ResourceLimiterAsync`](`crate::ResourceLimiterAsync`)
-    /// (see also: [`Store::limiter_async`](`crate::Store::limiter_async`)).
-    /// When using an async resource limiter, use [`Table::grow_async`]
-    /// instead.
-    pub fn grow(&self, mut store: impl AsContextMut, delta: u64, init: Ref) -> Result<u64> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Async variant of [`Table::grow`]. Required when using a
     /// [`ResourceLimiterAsync`](`crate::ResourceLimiterAsync`).
@@ -320,44 +255,6 @@ impl Table {
 
 }
 
-    /// Copy `len` elements from `src_table[src_index..]` into
-    /// `dst_table[dst_index..]`.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if the range is out of bounds of either the source or
-    /// destination tables, or if the source table's element type does not match
-    /// the destination table's element type.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `store` does not own either `dst_table` or `src_table`.
-    pub fn copy(
-        mut store: impl AsContextMut,
-        dst_table: &Table,
-        dst_index: u64,
-        src_table: &Table,
-        src_index: u64,
-        len: u64,
-    ) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Copies the elements of `src_table` to `dst_table`.
     ///
@@ -439,32 +336,6 @@ impl Table {
         }
     }
 
-    /// Fill `table[dst..(dst + len)]` with the given value.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if
-    ///
-    /// * `val` is not of the same type as this table's
-    ///   element type,
-    ///
-    /// * the region to be filled is out of bounds, or
-    ///
-    /// * `val` comes from a different `Store` from this table.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `store` does not own either `dst_table` or `src_table`.
-    pub fn fill(&self, mut store: impl AsContextMut, dst: u64, val: Ref, len: u64) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     #[cfg(feature = "gc")]
     pub(crate) fn trace_roots(

@@ -486,11 +486,6 @@ impl<K, V, S> HashMap<K, V, S> {
 }
 
 impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
-    /// Returns a reference to the underlying allocator.
-    #[inline]
-    pub fn allocator(&self) -> &A { unreachable!() 
-
-}
 
     /// Creates an empty `HashMap` which will use the given hash builder to hash
     /// keys. It will be allocated with the given allocator.
@@ -989,61 +984,7 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
 
 }
 
-    /// Creates a consuming iterator visiting all the keys in arbitrary order.
-    /// The map cannot be used after calling this.
-    /// The iterator element type is `K`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use hashbrown::HashMap;
-    ///
-    /// let mut map = HashMap::new();
-    /// map.insert("a", 1);
-    /// map.insert("b", 2);
-    /// map.insert("c", 3);
-    ///
-    /// let mut vec: Vec<&str> = map.into_keys().collect();
-    ///
-    /// // The `IntoKeys` iterator produces keys in arbitrary order, so the
-    /// // keys must be sorted to test them against a sorted array.
-    /// vec.sort_unstable();
-    /// assert_eq!(vec, ["a", "b", "c"]);
-    /// ```
-    #[inline]
-    pub fn into_keys(self) -> IntoKeys<K, V, A> { unreachable!() 
 
-
-
-}
-
-    /// Creates a consuming iterator visiting all the values in arbitrary order.
-    /// The map cannot be used after calling this.
-    /// The iterator element type is `V`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use hashbrown::HashMap;
-    ///
-    /// let mut map = HashMap::new();
-    /// map.insert("a", 1);
-    /// map.insert("b", 2);
-    /// map.insert("c", 3);
-    ///
-    /// let mut vec: Vec<i32> = map.into_values().collect();
-    ///
-    /// // The `IntoValues` iterator produces values in arbitrary order, so
-    /// // the values must be sorted to test them against a sorted array.
-    /// vec.sort_unstable();
-    /// assert_eq!(vec, [1, 2, 3]);
-    /// ```
-    #[inline]
-    pub fn into_values(self) -> IntoValues<K, V, A> { unreachable!() 
-
-
-
-}
 }
 
 impl<K, V, S, A> HashMap<K, V, S, A>
@@ -1325,42 +1266,6 @@ where
         }
     }
 
-    /// Returns the key-value pair corresponding to the supplied key, with a mutable reference to value.
-    ///
-    /// The supplied key may be any borrowed form of the map's key type, but
-    /// [`Hash`] and [`Eq`] on the borrowed form *must* match those for
-    /// the key type.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use hashbrown::HashMap;
-    ///
-    /// let mut map = HashMap::new();
-    /// map.insert(1, "a");
-    /// let (k, v) = map.get_key_value_mut(&1).unwrap();
-    /// assert_eq!(k, &1);
-    /// assert_eq!(v, &mut "a");
-    /// *v = "b";
-    /// assert_eq!(map.get_key_value_mut(&1), Some((&1, &mut "b")));
-    /// assert_eq!(map.get_key_value_mut(&2), None);
-    /// ```
-    #[inline]
-    pub fn get_key_value_mut<Q>(&mut self, k: &Q) -> Option<(&K, &mut V)>
-    where
-        Q: Hash + Equivalent<K> + ?Sized,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns `true` if the map contains a value for the specified key.
     ///
@@ -1428,357 +1333,16 @@ where
         }
     }
 
-    /// Attempts to get mutable references to `N` values in the map at once.
-    ///
-    /// Returns an array of length `N` with the results of each query. For soundness, at most one
-    /// mutable reference will be returned to any value. `None` will be used if the key is missing.
-    ///
-    /// # Panics
-    ///
-    /// Panics if any keys are overlapping.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use hashbrown::HashMap;
-    ///
-    /// let mut libraries = HashMap::new();
-    /// libraries.insert("Bodleian Library".to_string(), 1602);
-    /// libraries.insert("Athenæum".to_string(), 1807);
-    /// libraries.insert("Herzogin-Anna-Amalia-Bibliothek".to_string(), 1691);
-    /// libraries.insert("Library of Congress".to_string(), 1800);
-    ///
-    /// // Get Athenæum and Bodleian Library
-    /// let [Some(a), Some(b)] = libraries.get_disjoint_mut([
-    ///     "Athenæum",
-    ///     "Bodleian Library",
-    /// ]) else { panic!() };
-    ///
-    /// // Assert values of Athenæum and Library of Congress
-    /// let got = libraries.get_disjoint_mut([
-    ///     "Athenæum",
-    ///     "Library of Congress",
-    /// ]);
-    /// assert_eq!(
-    ///     got,
-    ///     [
-    ///         Some(&mut 1807),
-    ///         Some(&mut 1800),
-    ///     ],
-    /// );
-    ///
-    /// // Missing keys result in None
-    /// let got = libraries.get_disjoint_mut([
-    ///     "Athenæum",
-    ///     "New York Public Library",
-    /// ]);
-    /// assert_eq!(
-    ///     got,
-    ///     [
-    ///         Some(&mut 1807),
-    ///         None
-    ///     ]
-    /// );
-    /// ```
-    ///
-    /// ```should_panic
-    /// use hashbrown::HashMap;
-    ///
-    /// let mut libraries = HashMap::new();
-    /// libraries.insert("Athenæum".to_string(), 1807);
-    ///
-    /// // Duplicate keys panic!
-    /// let got = libraries.get_disjoint_mut([
-    ///     "Athenæum",
-    ///     "Athenæum",
-    /// ]);
-    /// ```
-    pub fn get_disjoint_mut<Q, const N: usize>(&mut self, ks: [&Q; N]) -> [Option<&'_ mut V>; N]
-    where
-        Q: Hash + Equivalent<K> + ?Sized,
-    { unreachable!() 
-
-
-}
-
-    /// Attempts to get mutable references to `N` values in the map at once.
-    #[deprecated(note = "use `get_disjoint_mut` instead")]
-    pub fn get_many_mut<Q, const N: usize>(&mut self, ks: [&Q; N]) -> [Option<&'_ mut V>; N]
-    where
-        Q: Hash + Equivalent<K> + ?Sized,
-    { unreachable!() 
-
-}
-
-    /// Attempts to get mutable references to `N` values in the map at once, without validating that
-    /// the values are unique.
-    ///
-    /// Returns an array of length `N` with the results of each query. `None` will be used if
-    /// the key is missing.
-    ///
-    /// For a safe alternative see [`get_disjoint_mut`](`HashMap::get_disjoint_mut`).
-    ///
-    /// # Safety
-    ///
-    /// Calling this method with overlapping keys is *[undefined behavior]* even if the resulting
-    /// references are not used.
-    ///
-    /// [undefined behavior]: https://doc.rust-lang.org/reference/behavior-considered-undefined.html
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use hashbrown::HashMap;
-    ///
-    /// let mut libraries = HashMap::new();
-    /// libraries.insert("Bodleian Library".to_string(), 1602);
-    /// libraries.insert("Athenæum".to_string(), 1807);
-    /// libraries.insert("Herzogin-Anna-Amalia-Bibliothek".to_string(), 1691);
-    /// libraries.insert("Library of Congress".to_string(), 1800);
-    ///
-    /// // SAFETY: The keys do not overlap.
-    /// let [Some(a), Some(b)] = (unsafe { libraries.get_disjoint_unchecked_mut([
-    ///     "Athenæum",
-    ///     "Bodleian Library",
-    /// ]) }) else { panic!() };
-    ///
-    /// // SAFETY: The keys do not overlap.
-    /// let got = unsafe { libraries.get_disjoint_unchecked_mut([
-    ///     "Athenæum",
-    ///     "Library of Congress",
-    /// ]) };
-    /// assert_eq!(
-    ///     got,
-    ///     [
-    ///         Some(&mut 1807),
-    ///         Some(&mut 1800),
-    ///     ],
-    /// );
-    ///
-    /// // SAFETY: The keys do not overlap.
-    /// let got = unsafe { libraries.get_disjoint_unchecked_mut([
-    ///     "Athenæum",
-    ///     "New York Public Library",
-    /// ]) };
-    /// // Missing keys result in None
-    /// assert_eq!(got, [Some(&mut 1807), None]);
-    /// ```
-    pub unsafe fn get_disjoint_unchecked_mut<Q, const N: usize>(
-        &mut self,
-        ks: [&Q; N],
-    ) -> [Option<&'_ mut V>; N]
-    where
-        Q: Hash + Equivalent<K> + ?Sized,
-    { unreachable!() 
-
-
-
-
-}
-
-    /// Attempts to get mutable references to `N` values in the map at once, without validating that
-    /// the values are unique.
-    #[deprecated(note = "use `get_disjoint_unchecked_mut` instead")]
-    pub unsafe fn get_many_unchecked_mut<Q, const N: usize>(
-        &mut self,
-        ks: [&Q; N],
-    ) -> [Option<&'_ mut V>; N]
-    where
-        Q: Hash + Equivalent<K> + ?Sized,
-    { unreachable!() 
-
-}
-
-    /// Attempts to get mutable references to `N` values in the map at once, with immutable
-    /// references to the corresponding keys.
-    ///
-    /// Returns an array of length `N` with the results of each query. For soundness, at most one
-    /// mutable reference will be returned to any value. `None` will be used if the key is missing.
-    ///
-    /// # Panics
-    ///
-    /// Panics if any keys are overlapping.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use hashbrown::HashMap;
-    ///
-    /// let mut libraries = HashMap::new();
-    /// libraries.insert("Bodleian Library".to_string(), 1602);
-    /// libraries.insert("Athenæum".to_string(), 1807);
-    /// libraries.insert("Herzogin-Anna-Amalia-Bibliothek".to_string(), 1691);
-    /// libraries.insert("Library of Congress".to_string(), 1800);
-    ///
-    /// let got = libraries.get_disjoint_key_value_mut([
-    ///     "Bodleian Library",
-    ///     "Herzogin-Anna-Amalia-Bibliothek",
-    /// ]);
-    /// assert_eq!(
-    ///     got,
-    ///     [
-    ///         Some((&"Bodleian Library".to_string(), &mut 1602)),
-    ///         Some((&"Herzogin-Anna-Amalia-Bibliothek".to_string(), &mut 1691)),
-    ///     ],
-    /// );
-    /// // Missing keys result in None
-    /// let got = libraries.get_disjoint_key_value_mut([
-    ///     "Bodleian Library",
-    ///     "Gewandhaus",
-    /// ]);
-    /// assert_eq!(got, [Some((&"Bodleian Library".to_string(), &mut 1602)), None]);
-    /// ```
-    ///
-    /// ```should_panic
-    /// use hashbrown::HashMap;
-    ///
-    /// let mut libraries = HashMap::new();
-    /// libraries.insert("Bodleian Library".to_string(), 1602);
-    /// libraries.insert("Herzogin-Anna-Amalia-Bibliothek".to_string(), 1691);
-    ///
-    /// // Duplicate keys result in panic!
-    /// let got = libraries.get_disjoint_key_value_mut([
-    ///     "Bodleian Library",
-    ///     "Herzogin-Anna-Amalia-Bibliothek",
-    ///     "Herzogin-Anna-Amalia-Bibliothek",
-    /// ]);
-    /// ```
-    pub fn get_disjoint_key_value_mut<Q, const N: usize>(
-        &mut self,
-        ks: [&Q; N],
-    ) -> [Option<(&'_ K, &'_ mut V)>; N]
-    where
-        Q: Hash + Equivalent<K> + ?Sized,
-    { unreachable!() 
-
-
-}
-
-    /// Attempts to get mutable references to `N` values in the map at once, with immutable
-    /// references to the corresponding keys.
-    #[deprecated(note = "use `get_disjoint_key_value_mut` instead")]
-    pub fn get_many_key_value_mut<Q, const N: usize>(
-        &mut self,
-        ks: [&Q; N],
-    ) -> [Option<(&'_ K, &'_ mut V)>; N]
-    where
-        Q: Hash + Equivalent<K> + ?Sized,
-    { unreachable!() 
-
-}
-
-    /// Attempts to get mutable references to `N` values in the map at once, with immutable
-    /// references to the corresponding keys, without validating that the values are unique.
-    ///
-    /// Returns an array of length `N` with the results of each query. `None` will be returned if
-    /// any of the keys are missing.
-    ///
-    /// For a safe alternative see [`get_disjoint_key_value_mut`](`HashMap::get_disjoint_key_value_mut`).
-    ///
-    /// # Safety
-    ///
-    /// Calling this method with overlapping keys is *[undefined behavior]* even if the resulting
-    /// references are not used.
-    ///
-    /// [undefined behavior]: https://doc.rust-lang.org/reference/behavior-considered-undefined.html
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use hashbrown::HashMap;
-    ///
-    /// let mut libraries = HashMap::new();
-    /// libraries.insert("Bodleian Library".to_string(), 1602);
-    /// libraries.insert("Athenæum".to_string(), 1807);
-    /// libraries.insert("Herzogin-Anna-Amalia-Bibliothek".to_string(), 1691);
-    /// libraries.insert("Library of Congress".to_string(), 1800);
-    ///
-    /// let got = libraries.get_disjoint_key_value_mut([
-    ///     "Bodleian Library",
-    ///     "Herzogin-Anna-Amalia-Bibliothek",
-    /// ]);
-    /// assert_eq!(
-    ///     got,
-    ///     [
-    ///         Some((&"Bodleian Library".to_string(), &mut 1602)),
-    ///         Some((&"Herzogin-Anna-Amalia-Bibliothek".to_string(), &mut 1691)),
-    ///     ],
-    /// );
-    /// // Missing keys result in None
-    /// let got = libraries.get_disjoint_key_value_mut([
-    ///     "Bodleian Library",
-    ///     "Gewandhaus",
-    /// ]);
-    /// assert_eq!(
-    ///     got,
-    ///     [
-    ///         Some((&"Bodleian Library".to_string(), &mut 1602)),
-    ///         None,
-    ///     ],
-    /// );
-    /// ```
-    pub unsafe fn get_disjoint_key_value_unchecked_mut<Q, const N: usize>(
-        &mut self,
-        ks: [&Q; N],
-    ) -> [Option<(&'_ K, &'_ mut V)>; N]
-    where
-        Q: Hash + Equivalent<K> + ?Sized,
-    { unreachable!() 
-
-
-
-
-}
-
-    /// Attempts to get mutable references to `N` values in the map at once, with immutable
-    /// references to the corresponding keys, without validating that the values are unique.
-    #[deprecated(note = "use `get_disjoint_key_value_unchecked_mut` instead")]
-    pub unsafe fn get_many_key_value_unchecked_mut<Q, const N: usize>(
-        &mut self,
-        ks: [&Q; N],
-    ) -> [Option<(&'_ K, &'_ mut V)>; N]
-    where
-        Q: Hash + Equivalent<K> + ?Sized,
-    { unreachable!() 
-
-}
-
-    fn get_disjoint_mut_inner<Q, const N: usize>(
-        &mut self,
-        ks: [&Q; N],
-    ) -> [Option<&'_ mut (K, V)>; N]
-    where
-        Q: Hash + Equivalent<K> + ?Sized,
-    { unreachable!() 
-
-
-
-}
-
-    unsafe fn get_disjoint_unchecked_mut_inner<Q, const N: usize>(
-        &mut self,
-        ks: [&Q; N],
-    ) -> [Option<&'_ mut (K, V)>; N]
-    where
-        Q: Hash + Equivalent<K> + ?Sized,
-    { unreachable!() 
 
 
 
 
 
-}
-
-    fn build_hashes_inner<Q, const N: usize>(&self, ks: [&Q; N]) -> [u64; N]
-    where
-        Q: Hash + Equivalent<K> + ?Sized,
-    { unreachable!() 
 
 
 
 
 
-}
 
     /// Inserts a key-value pair into the map.
     ///
@@ -1997,15 +1561,6 @@ where
         self.table.remove_entry(hash, equivalent_key(k))
     }
 
-    /// Returns the total amount of memory allocated internally by the hash
-    /// set, in bytes.
-    ///
-    /// The returned number is informational only. It is intended to be
-    /// primarily used for memory profiling.
-    #[inline]
-    pub fn allocation_size(&self) -> usize { unreachable!() 
-
-}
 }
 
 impl<K, V, S, A> PartialEq for HashMap<K, V, S, A>
@@ -3721,13 +3276,6 @@ impl<'a, K, V, S, A: Allocator> Entry<'a, K, V, S, A> {
 
 }
 
-    /// Converts the `Entry` into a mutable reference to the underlying map.
-    pub fn into_map(self) -> &'a mut HashMap<K, V, S, A> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<'a, K, V: Default, S, A: Allocator> Entry<'a, K, V, S, A> {
@@ -4153,10 +3701,6 @@ impl<'a, K, V, S, A: Allocator> OccupiedEntry<'a, K, V, S, A> {
 
 }
 
-    /// Converts the `OccupiedEntry` into a mutable reference to the underlying map.
-    pub fn into_map(self) -> &'a mut HashMap<K, V, S, A> { unreachable!() 
-
-}
 }
 
 impl<'a, K, V, S, A: Allocator> VacantEntry<'a, K, V, S, A> {
@@ -4260,10 +3804,6 @@ impl<'a, K, V, S, A: Allocator> VacantEntry<'a, K, V, S, A> {
 
 }
 
-    /// Converts the `VacantEntry` into a mutable reference to the underlying map.
-    pub fn into_map(self) -> &'a mut HashMap<K, V, S, A> { unreachable!() 
-
-}
 }
 
 impl<'a, 'b, K, Q: ?Sized, V, S, A: Allocator> EntryRef<'a, 'b, K, Q, V, S, A> {
@@ -4451,13 +3991,6 @@ impl<'a, 'b, K, Q: ?Sized, V, S, A: Allocator> EntryRef<'a, 'b, K, Q, V, S, A> {
 
 }
 
-    /// Converts the `EntryRef` into a mutable reference to the underlying map.
-    pub fn into_map(self) -> &'a mut HashMap<K, V, S, A> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<'a, 'b, K, Q: ?Sized, V: Default, S, A: Allocator> EntryRef<'a, 'b, K, Q, V, S, A> {
@@ -4796,10 +4329,6 @@ impl<'map, 'key, K, Q: ?Sized, V, S, A: Allocator> VacantEntryRef<'map, 'key, K,
 
 }
 
-    /// Converts the `VacantEntryRef` into a mutable reference to the underlying map.
-    pub fn into_map(self) -> &'map mut HashMap<K, V, S, A> { unreachable!() 
-
-}
 }
 
 impl<K, V, S, A> FromIterator<(K, V)> for HashMap<K, V, S, A>
@@ -5024,48 +4553,6 @@ where
 }
 }
 
-#[expect(dead_code)]
-fn assert_covariance() { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod test_map {

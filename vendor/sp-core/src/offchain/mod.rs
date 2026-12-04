@@ -261,10 +261,6 @@ impl Timestamp {
 
 }
 
-	/// Decrease the timestamp by given `Duration`
-	pub fn sub(&self, duration: Duration) -> Timestamp { unreachable!() 
-
-}
 
 	/// Returns a saturated difference (Duration) between two Timestamps.
 	pub fn diff(&self, other: &Self) -> Duration {

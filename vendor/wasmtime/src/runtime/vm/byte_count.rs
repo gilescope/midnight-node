@@ -65,11 +65,6 @@ impl HostAlignedByteCount {
         Self::new_rounded_up(bytes)
     }
 
-    /// Returns the host page size.
-    pub fn host_page_size() -> HostAlignedByteCount { unreachable!() 
-
-
-}
 
     /// Returns true if the page count is zero.
     #[inline]
@@ -159,15 +154,6 @@ impl HostAlignedByteCount {
             .ok_or_else(|| ByteCountOutOfBounds(ByteCountOutOfBoundsKind::Rem))
     }
 
-    /// Unchecked multiplication by a scalar value.
-    ///
-    /// ## Safety
-    ///
-    /// The result must not overflow.
-    #[inline]
-    pub unsafe fn unchecked_mul(self, n: usize) -> Self { unreachable!() 
-
-}
 }
 
 impl PartialEq<usize> for HostAlignedByteCount {

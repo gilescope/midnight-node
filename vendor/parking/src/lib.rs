@@ -175,29 +175,6 @@ impl Parker {
 
 }
 
-    /// Notifies the parker.
-    ///
-    /// Returns `true` if this call is the first to notify the parker, or `false` if the parker
-    /// was already notified.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::thread;
-    /// use std::time::Duration;
-    /// use parking::Parker;
-    ///
-    /// let p = Parker::new();
-    ///
-    /// assert_eq!(p.unpark(), true);
-    /// assert_eq!(p.unpark(), false);
-    ///
-    /// // Wakes up immediately.
-    /// p.park();
-    /// ```
-    pub fn unpark(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns a handle for unparking.
     ///
@@ -267,40 +244,7 @@ impl Unparker {
         self.inner.unpark()
     }
 
-    /// Indicates whether this unparker will unpark the associated parker.
-    ///
-    /// This can be used to avoid unnecessary work before calling `unpark()`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use parking::Parker;
-    ///
-    /// let p = Parker::new();
-    /// let u = p.unparker();
-    ///
-    /// assert!(u.will_unpark(&p));
-    /// ```
-    pub fn will_unpark(&self, parker: &Parker) -> bool { unreachable!() 
 
-}
-
-    /// Indicates whether two unparkers will unpark the same parker.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use parking::Parker;
-    ///
-    /// let p = Parker::new();
-    /// let u1 = p.unparker();
-    /// let u2 = p.unparker();
-    ///
-    /// assert!(u1.same_parker(&u2));
-    /// ```
-    pub fn same_parker(&self, other: &Unparker) -> bool { unreachable!() 
-
-}
 }
 
 impl fmt::Debug for Unparker {

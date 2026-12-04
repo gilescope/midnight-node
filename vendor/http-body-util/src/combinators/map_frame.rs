@@ -36,10 +36,6 @@ impl<B, F> MapFrame<B, F> {
 
 }
 
-    /// Get a pinned mutable reference to the inner body
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut B> { unreachable!() 
-
-}
 
     /// Consume `self`, returning the inner body
     pub fn into_inner(self) -> B { unreachable!() 

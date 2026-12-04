@@ -617,108 +617,10 @@ impl Builder {
         })
     }
 
-    /// Get header on this response builder.
-    ///
-    /// When builder has error returns None.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use http::Response;
-    /// # use http::header::HeaderValue;
-    /// let res = Response::builder()
-    ///     .header("Accept", "text/html")
-    ///     .header("X-Custom-Foo", "bar");
-    /// let headers = res.headers_ref().unwrap();
-    /// assert_eq!( headers["Accept"], "text/html" );
-    /// assert_eq!( headers["X-Custom-Foo"], "bar" );
-    /// ```
-    pub fn headers_ref(&self) -> Option<&HeaderMap<HeaderValue>> { unreachable!() 
-
-}
-
-    /// Get header on this response builder.
-    /// when builder has error returns None
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use http::*;
-    /// # use http::header::HeaderValue;
-    /// # use http::response::Builder;
-    /// let mut res = Response::builder();
-    /// {
-    ///   let headers = res.headers_mut().unwrap();
-    ///   headers.insert("Accept", HeaderValue::from_static("text/html"));
-    ///   headers.insert("X-Custom-Foo", HeaderValue::from_static("bar"));
-    /// }
-    /// let headers = res.headers_ref().unwrap();
-    /// assert_eq!( headers["Accept"], "text/html" );
-    /// assert_eq!( headers["X-Custom-Foo"], "bar" );
-    /// ```
-    pub fn headers_mut(&mut self) -> Option<&mut HeaderMap<HeaderValue>> { unreachable!() 
-
-}
-
-    /// Adds an extension to this builder
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use http::*;
-    ///
-    /// let response = Response::builder()
-    ///     .extension("My Extension")
-    ///     .body(())
-    ///     .unwrap();
-    ///
-    /// assert_eq!(response.extensions().get::<&'static str>(),
-    ///            Some(&"My Extension"));
-    /// ```
-    pub fn extension<T>(self, extension: T) -> Builder
-    where
-        T: Clone + Any + Send + Sync + 'static,
-    { unreachable!() 
 
 
 
 
-}
-
-    /// Get a reference to the extensions for this response builder.
-    ///
-    /// If the builder has an error, this returns `None`.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use http::Response;
-    /// let res = Response::builder().extension("My Extension").extension(5u32);
-    /// let extensions = res.extensions_ref().unwrap();
-    /// assert_eq!(extensions.get::<&'static str>(), Some(&"My Extension"));
-    /// assert_eq!(extensions.get::<u32>(), Some(&5u32));
-    /// ```
-    pub fn extensions_ref(&self) -> Option<&Extensions> { unreachable!() 
-
-}
-
-    /// Get a mutable reference to the extensions for this response builder.
-    ///
-    /// If the builder has an error, this returns `None`.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use http::Response;
-    /// let mut res = Response::builder().extension("My Extension");
-    /// let mut extensions = res.extensions_mut().unwrap();
-    /// assert_eq!(extensions.get::<&'static str>(), Some(&"My Extension"));
-    /// extensions.insert(5u32);
-    /// assert_eq!(extensions.get::<u32>(), Some(&5u32));
-    /// ```
-    pub fn extensions_mut(&mut self) -> Option<&mut Extensions> { unreachable!() 
-
-}
 
     /// "Consumes" this builder, using the provided `body` to return a
     /// constructed `Response`.

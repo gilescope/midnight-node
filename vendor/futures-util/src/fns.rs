@@ -119,9 +119,6 @@ where
 
 }
 }
-pub(crate) fn chain_fn<F, G>(f: F, g: G) -> ChainFn<F, G> { unreachable!() 
-
-}
 
 #[derive(Default)]
 pub struct MergeResultFn;

@@ -97,14 +97,6 @@ where
 
 }
 
-    /// Adds `witness_version` to the encoder (as first byte of encoded data).
-    ///
-    /// Note, caller to guarantee that witness version is within valid range (0-16).
-    #[inline]
-    pub fn with_witness_version(mut self, witness_version: Fe32) -> Self { unreachable!() 
-
-
-}
 
     /// Returns an iterator that yields the bech32 encoded address as field ASCII characters.
     #[inline]
@@ -113,22 +105,7 @@ where
 
 }
 
-    /// Returns an iterator that yields the bech32 encoded address as field ASCII characters, as
-    /// byte values.
-    #[inline]
-    pub fn bytes(self) -> ByteIter<'hrp, I, Ck> { unreachable!() 
 
-
-}
-
-    /// Returns an iterator that yields the field elements that go into the checksum, as well as the checksum at the end.
-    ///
-    /// Each field element yielded has been input into the checksum algorithm (including the HRP as it is fed into the algorithm).
-    #[inline]
-    pub fn fes(self) -> Fe32Iter<'hrp, I, Ck> { unreachable!() 
-
-
-}
 }
 
 /// Iterator adaptor that just prepends a single character to a field element stream.

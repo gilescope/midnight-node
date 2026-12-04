@@ -600,32 +600,6 @@ impl<T> HeaderMap<T> {
         self.entries.len() + self.extra_values.len()
     }
 
-    /// Returns the number of keys stored in the map.
-    ///
-    /// This number will be less than or equal to `len()` as each key may have
-    /// more than one associated value.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use http::HeaderMap;
-    /// # use http::header::{ACCEPT, HOST};
-    /// let mut map = HeaderMap::new();
-    ///
-    /// assert_eq!(0, map.keys_len());
-    ///
-    /// map.insert(ACCEPT, "text/plain".parse().unwrap());
-    /// map.insert(HOST, "localhost".parse().unwrap());
-    ///
-    /// assert_eq!(2, map.keys_len());
-    ///
-    /// map.insert(ACCEPT, "text/html".parse().unwrap());
-    ///
-    /// assert_eq!(2, map.keys_len());
-    /// ```
-    pub fn keys_len(&self) -> usize { unreachable!() 
-
-}
 
     /// Returns true if the map contains no elements.
     ///
@@ -928,35 +902,6 @@ impl<T> HeaderMap<T> {
         }
     }
 
-    /// An iterator visiting all key-value pairs, with mutable value references.
-    ///
-    /// The iterator order is arbitrary, but consistent across platforms for the
-    /// same crate version. Each key will be yielded once per associated value,
-    /// so if a key has 3 associated values, it will be yielded 3 times.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use http::HeaderMap;
-    /// # use http::header::{CONTENT_LENGTH, HOST};
-    /// let mut map = HeaderMap::default();
-    ///
-    /// map.insert(HOST, "hello".to_string());
-    /// map.append(HOST, "goodbye".to_string());
-    /// map.insert(CONTENT_LENGTH, "123".to_string());
-    ///
-    /// for (key, value) in map.iter_mut() {
-    ///     value.push_str("-boop");
-    /// }
-    /// ```
-    pub fn iter_mut(&mut self) -> IterMut<'_, T> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// An iterator visiting all keys.
     ///
@@ -985,55 +930,7 @@ impl<T> HeaderMap<T> {
         }
     }
 
-    /// An iterator visiting all values.
-    ///
-    /// The iteration order is arbitrary, but consistent across platforms for
-    /// the same crate version.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use http::HeaderMap;
-    /// # use http::header::{CONTENT_LENGTH, HOST};
-    /// let mut map = HeaderMap::new();
-    ///
-    /// map.insert(HOST, "hello".parse().unwrap());
-    /// map.append(HOST, "goodbye".parse().unwrap());
-    /// map.insert(CONTENT_LENGTH, "123".parse().unwrap());
-    ///
-    /// for value in map.values() {
-    ///     println!("{:?}", value);
-    /// }
-    /// ```
-    pub fn values(&self) -> Values<'_, T> { unreachable!() 
 
-}
-
-    /// An iterator visiting all values mutably.
-    ///
-    /// The iteration order is arbitrary, but consistent across platforms for
-    /// the same crate version.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use http::HeaderMap;
-    /// # use http::header::{CONTENT_LENGTH, HOST};
-    /// let mut map = HeaderMap::default();
-    ///
-    /// map.insert(HOST, "hello".to_string());
-    /// map.append(HOST, "goodbye".to_string());
-    /// map.insert(CONTENT_LENGTH, "123".to_string());
-    ///
-    /// for value in map.values_mut() {
-    ///     value.push_str("-boop");
-    /// }
-    /// ```
-    pub fn values_mut(&mut self) -> ValuesMut<'_, T> { unreachable!() 
-
-
-
-}
 
     /// Clears the map, returning all entries as an iterator.
     ///
@@ -1172,34 +1069,6 @@ impl<T> HeaderMap<T> {
         key.try_entry(self).expect("size overflows MAX_SIZE")
     }
 
-    /// Gets the given key's corresponding entry in the map for in-place
-    /// manipulation.
-    ///
-    /// # Errors
-    ///
-    /// This method differs from `entry` by allowing types that may not be
-    /// valid `HeaderName`s to passed as the key (such as `String`). If they
-    /// do not parse as a valid `HeaderName`, this returns an
-    /// `InvalidHeaderName` error.
-    ///
-    /// If reserving space goes over the maximum, this will also return an
-    /// error. However, to prevent breaking changes to the return type, the
-    /// error will still say `InvalidHeaderName`, unlike other `try_*` methods
-    /// which return a `MaxSizeReached` error.
-    pub fn try_entry<K>(&mut self, key: K) -> Result<Entry<'_, T>, InvalidHeaderName>
-    where
-        K: AsHeaderName,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     fn try_entry2<K>(&mut self, key: K) -> Result<Entry<'_, T>, MaxSizeReached>
     where
@@ -1358,29 +1227,6 @@ impl<T> HeaderMap<T> {
         mem::replace(&mut entry.value, value)
     }
 
-    fn insert_occupied_mult(&mut self, index: usize, value: T) -> ValueDrain<'_, T> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Inserts a key-value pair into the map.
     ///
@@ -1941,24 +1787,6 @@ fn remove_extra_value<T>(
     extra
 }
 
-fn drain_all_extra_values<T>(
-    raw_links: RawLinks<T>,
-    extra_values: &mut Vec<ExtraValue<T>>,
-    mut head: usize,
-) -> Vec<T> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl<'a, T> IntoIterator for &'a HeaderMap<T> {
     type Item = (&'a HeaderName, &'a T);
@@ -2354,37 +2182,6 @@ unsafe impl<'a, T: Sync> Send for Iter<'a, T> {}
 // ===== impl IterMut =====
 
 impl<'a, T> IterMut<'a, T> {
-    fn next_unsafe(&mut self) -> Option<(&'a HeaderName, *mut T)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, T> Iterator for IterMut<'a, T> {
@@ -2741,21 +2538,6 @@ impl<'a, T> VacantEntry<'a, T> {
 
 }
 
-    /// Take ownership of the key
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use http::header::{HeaderMap, Entry};
-    /// let mut map = HeaderMap::new();
-    ///
-    /// if let Entry::Vacant(v) = map.entry("x-hello") {
-    ///     assert_eq!(v.into_key().as_str(), "x-hello");
-    /// }
-    /// ```
-    pub fn into_key(self) -> HeaderName { unreachable!() 
-
-}
 
     /// Insert the value into the entry.
     ///
@@ -3262,31 +3044,6 @@ impl<'a, T> OccupiedEntry<'a, T> {
         self.map.insert_occupied(self.index, value)
     }
 
-    /// Sets the value of the entry.
-    ///
-    /// This function does the same as `insert` except it returns an iterator
-    /// that yields all values previously associated with the key.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use http::header::{HeaderMap, Entry, HOST};
-    /// let mut map = HeaderMap::new();
-    /// map.insert(HOST, "world".parse().unwrap());
-    /// map.append(HOST, "world2".parse().unwrap());
-    ///
-    /// if let Entry::Occupied(mut e) = map.entry("host") {
-    ///     let mut prev = e.insert_mult("earth".parse().unwrap());
-    ///     assert_eq!("world", prev.next().unwrap());
-    ///     assert_eq!("world2", prev.next().unwrap());
-    ///     assert!(prev.next().is_none());
-    /// }
-    ///
-    /// assert_eq!("earth", map["host"]);
-    /// ```
-    pub fn insert_mult(&mut self, value: T) -> ValueDrain<'_, T> { unreachable!() 
-
-}
 
     /// Insert the value into the entry.
     ///
@@ -3338,58 +3095,7 @@ impl<'a, T> OccupiedEntry<'a, T> {
 
 }
 
-    /// Remove the entry from the map.
-    ///
-    /// The key and all values associated with the entry are removed and the
-    /// first one is returned. See `remove_entry_mult` for an API that returns
-    /// all values.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use http::header::{HeaderMap, Entry, HOST};
-    /// let mut map = HeaderMap::new();
-    /// map.insert(HOST, "world".parse().unwrap());
-    ///
-    /// if let Entry::Occupied(e) = map.entry("host") {
-    ///     let (key, mut prev) = e.remove_entry();
-    ///     assert_eq!("host", key.as_str());
-    ///     assert_eq!("world", prev);
-    /// }
-    ///
-    /// assert!(!map.contains_key("host"));
-    /// ```
-    pub fn remove_entry(self) -> (HeaderName, T) { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    /// Remove the entry from the map.
-    ///
-    /// The key and all values associated with the entry are removed and
-    /// returned.
-    pub fn remove_entry_mult(self) -> (HeaderName, ValueDrain<'a, T>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns an iterator visiting all values associated with the entry.
     ///

@@ -101,10 +101,6 @@ struct SkipAnyFolder<'f, C> {
     count: &'f AtomicUsize,
 }
 
-fn checked_decrement(u: &AtomicUsize) -> bool { unreachable!() 
-
-
-}
 
 impl<'f, T, C> Folder<T> for SkipAnyFolder<'f, C>
 where

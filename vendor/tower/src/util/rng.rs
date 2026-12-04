@@ -91,10 +91,6 @@ impl Default for HasherRng {
 }
 
 impl<H> HasherRng<H> {
-    /// Create a new [`HasherRng`] with the provided hasher.
-    pub fn with_hasher(hasher: H) -> Self { unreachable!() 
-
-}
 }
 
 impl<H> Rng for HasherRng<H>

@@ -31,22 +31,6 @@ pub struct Error {
 }
 
 impl Error {
-	/// Chain error message with description.
-	///
-	/// When compiled with `chain-error` feature, the description is chained, otherwise the
-	/// description is ditched.
-	pub fn chain(self, desc: impl Into<Cow<'static, str>>) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Display error with indentation.
 	#[cfg(feature = "chain-error")]

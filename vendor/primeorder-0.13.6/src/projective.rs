@@ -58,49 +58,16 @@ where
         z: C::FieldElement::ONE,
     };
 
-    /// Returns the affine representation of this point, or `None` if it is the identity.
-    pub fn to_affine(&self) -> AffinePoint<C> { unreachable!() 
 
 
-
-}
-
-    pub(super) fn to_affine_internal(self, zinv: C::FieldElement) -> AffinePoint<C> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Returns `-self`.
-    pub fn neg(&self) -> Self { unreachable!() 
-
-
-
-
-
-}
 
     /// Returns `self + other`.
     pub fn add(&self, other: &Self) -> Self { unreachable!() 
 
 }
 
-    /// Returns `self + other`.
-    fn add_mixed(&self, other: &AffinePoint<C>) -> Self { unreachable!() 
 
-}
 
-    /// Returns `self - other`.
-    pub fn sub(&self, other: &Self) -> Self { unreachable!() 
-
-}
-
-    /// Returns `self - other`.
-    fn sub_mixed(&self, other: &AffinePoint<C>) -> Self { unreachable!() 
-
-}
 
     /// Returns `[k] self`.
     fn mul(&self, k: &Scalar<C>) -> Self
@@ -378,39 +345,6 @@ where
 }
 }
 
-/// Generic implementation of batch normalization.
-fn batch_normalize_generic<C, P, Z, O>(points: &P, zs: &mut Z, out: &mut O)
-where
-    C: PrimeCurveParams,
-    C::FieldElement: BatchInvert<Z>,
-    C::ProjectivePoint: Double,
-    P: AsRef<[ProjectivePoint<C>]> + ?Sized,
-    Z: AsMut<[C::FieldElement]> + ?Sized,
-    O: AsMut<[AffinePoint<C>]> + ?Sized,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl<C> LinearCombination for ProjectivePoint<C>
 where

@@ -54,23 +54,6 @@ impl<T> UniqueArc<T> {
 
 }
 
-    /// Construct an uninitialized arc
-    #[inline]
-    pub fn new_uninit() -> UniqueArc<MaybeUninit<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Gets the inner value of the unique arc
     pub fn into_inner(this: Self) -> T { unreachable!() 
@@ -89,39 +72,8 @@ impl<T> UniqueArc<T> {
 }
 
 impl<T: ?Sized> UniqueArc<T> {
-    /// Convert to a shareable `Arc<T>` once we're done mutating it
-    #[inline]
-    pub fn shareable(self) -> Arc<T> { unreachable!() 
-
-}
-
-    /// Creates a new [`UniqueArc`] from the given [`Arc`].
-    ///
-    /// An unchecked alternative to `Arc::try_unique()`
-    ///
-    /// # Safety
-    ///
-    /// The given `Arc` must have a reference count of exactly one
-    ///
-    pub(crate) unsafe fn from_arc(arc: Arc<T>) -> Self { unreachable!() 
 
 
-}
-
-    /// Creates a new `&mut `[`UniqueArc`] from the given `&mut `[`Arc`].
-    ///
-    /// An unchecked alternative to `Arc::try_as_unique()`
-    ///
-    /// # Safety
-    ///
-    /// The given `Arc` must have a reference count of exactly one
-    pub(crate) unsafe fn from_arc_ref(arc: &mut Arc<T>) -> &mut Self { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<T> UniqueArc<MaybeUninit<T>> {
@@ -144,74 +96,14 @@ impl<T> UniqueArc<MaybeUninit<T>> {
 
 }
 
-    /// Convert to an initialized Arc.
-    ///
-    /// # Safety
-    ///
-    /// This function is equivalent to `MaybeUninit::assume_init` and has the
-    /// same safety requirements. You are responsible for ensuring that the `T`
-    /// has actually been initialized before calling this method.
-    #[inline]
-    pub unsafe fn assume_init(this: Self) -> UniqueArc<T> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<T> UniqueArc<[MaybeUninit<T>]> {
-    /// Create an Arc contains an array `[MaybeUninit<T>]` of `len`.
-    pub fn new_uninit_slice(len: usize) -> Self { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-    /// # Safety
-    ///
-    /// Must initialize all fields before calling this function.
-    #[inline]
-    pub unsafe fn assume_init_slice(Self(this): Self) -> UniqueArc<[T]> { unreachable!() 
-
-}
 }
 
 impl<H, T> UniqueArc<HeaderSlice<H, [MaybeUninit<T>]>> {
-    /// Creates an Arc for a HeaderSlice using the given header struct and allocated space
-    /// for an unitialized slice of length `len`.
-    #[inline]
-    pub fn from_header_and_uninit_slice(header: H, len: usize) -> Self { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// # Safety
-    ///
-    /// Must initialize all fields before calling this function.
-    #[inline]
-    pub unsafe fn assume_init_slice_with_header(self) -> UniqueArc<HeaderSlice<H, [T]>> { unreachable!() 
-
-}
 }
 
 impl<T: ?Sized> TryFrom<Arc<T>> for UniqueArc<T> {

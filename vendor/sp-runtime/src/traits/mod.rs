@@ -1649,10 +1649,6 @@ impl<Inner> From<Inner> for FakeDispatchable<Inner> {
 }
 }
 impl<Inner> FakeDispatchable<Inner> {
-	/// Take `self` and return the underlying inner value.
-	pub fn deconstruct(self) -> Inner { unreachable!() 
-
-}
 }
 impl<Inner> AsRef<Inner> for FakeDispatchable<Inner> {
 	fn as_ref(&self) -> &Inner { unreachable!() 
@@ -2027,10 +2023,6 @@ impl<'a> TrailingZeroInput<'a> {
 
 }
 
-	/// Create a new instance which only contains zeroes as input.
-	pub fn zeroes() -> Self { unreachable!() 
-
-}
 }
 
 impl<'a> codec::Input for TrailingZeroInput<'a> {

@@ -256,15 +256,6 @@ impl Params {
         self
     }
 
-    /// At most `SALTBYTES` (16). Shorter salts are padded with null bytes. An empty salt is
-    /// equivalent to having no salt at all.
-    #[inline]
-    pub fn salt(&mut self, salt: &[u8]) -> &mut Self { unreachable!() 
-
-
-
-
-}
 
     /// At most `PERSONALBYTES` (16). Shorter personalizations are padded with null bytes. An empty
     /// personalization is equivalent to having no personalization at all.
@@ -280,63 +271,12 @@ impl Params {
         self
     }
 
-    /// From 0 (meaning unlimited) to 255. The default is 1 (meaning sequential).
-    #[inline]
-    pub fn fanout(&mut self, fanout: u8) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// From 0 (meaning BLAKE2X B2 hashes), through 1 (the default, meaning sequential) to 255 (meaning unlimited).
-    #[inline]
-    pub fn max_depth(&mut self, depth: u8) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// From 0 (the default, meaning unlimited or sequential) to `2^32 - 1`.
-    #[inline]
-    pub fn max_leaf_length(&mut self, length: u32) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// From 0 (the default, meaning first, leftmost, leaf, or sequential) to `2^64 - 1`.
-    #[inline]
-    pub fn node_offset(&mut self, offset: u64) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// From 0 (the default, meaning leaf or sequential) to 255.
-    #[inline]
-    pub fn node_depth(&mut self, depth: u8) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// From 0 (the default, meaning sequential) to `OUTBYTES` (64).
-    #[inline]
-    pub fn inner_hash_length(&mut self, length: usize) -> &mut Self { unreachable!() 
-
-
-
-}
-
-    /// Indicates the rightmost node in a row. This can also be changed on the
-    /// `State` object, potentially after hashing has begun. See
-    /// [`State::set_last_node`].
-    ///
-    /// [`State::set_last_node`]: struct.State.html#method.set_last_node
-    #[inline]
-    pub fn last_node(&mut self, last_node: bool) -> &mut Self { unreachable!() 
 
 
 
 
 
 
-}
 }
 
 impl Default for Params {
@@ -495,22 +435,6 @@ impl State {
         }
     }
 
-    /// Set a flag indicating that this is the last node of its level in a tree hash. This is
-    /// equivalent to [`Params::last_node`], except that it can be set at any time before calling
-    /// `finalize`. That allows callers to begin hashing a node without knowing ahead of time
-    /// whether it's the last in its level. For more details about the intended use of this flag
-    /// [the BLAKE2 spec].
-    ///
-    /// [`Params::last_node`]: struct.Params.html#method.last_node
-    /// [the BLAKE2 spec]: https://blake2.net/blake2.pdf
-    pub fn set_last_node(&mut self, last_node: bool) -> &mut Self { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Return the total number of bytes input so far.
     ///
@@ -599,22 +523,8 @@ impl Hash {
         &self.bytes
     }
 
-    /// Convert the hash to a lowercase hexadecimal
-    /// [`ArrayString`](https://docs.rs/arrayvec/0.7/arrayvec/struct.ArrayString.html).
-    pub fn to_hex(&self) -> HexString { unreachable!() 
-
-}
 }
 
-fn bytes_to_hex(bytes: &[u8]) -> HexString { unreachable!() 
-
-
-
-
-
-
-
-}
 
 impl From<[u8; OUTBYTES]> for Hash {
     fn from(bytes: [u8; OUTBYTES]) -> Self { unreachable!() 
@@ -679,11 +589,5 @@ fn paint_test_input(buf: &mut [u8]) {
 pub mod benchmarks {
     use super::*;
 
-    pub fn force_portable(params: &mut Params) { unreachable!() 
 
-}
-
-    pub fn force_portable_blake2bp(params: &mut blake2bp::Params) { unreachable!() 
-
-}
 }

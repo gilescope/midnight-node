@@ -303,26 +303,6 @@ impl InlineString {
         }
     }
 
-    /// Returns the underlying byte buffer, encoded as UTF-8. Trailing bytes are
-    /// zeroed.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use inlinable_string::InlineString;
-    ///
-    /// let s = InlineString::from("hello");
-    /// let bytes = s.into_bytes();
-    /// assert_eq!(&bytes[0..5], [104, 101, 108, 108, 111]);
-    /// ```
-    #[inline]
-    pub fn into_bytes(mut self) -> [u8; INLINE_STRING_CAPACITY] { unreachable!() 
-
-
-
-
-
-}
 
     /// Pushes the given string onto this string buffer.
     ///

@@ -18,15 +18,7 @@ impl<T> CapacityError<T> {
         }
     }
 
-    /// Extract the overflowing element
-    pub fn element(self) -> T { unreachable!() 
 
-}
-
-    /// Convert into a `CapacityError` that does not carry an element.
-    pub fn simplify(self) -> CapacityError { unreachable!() 
-
-}
 }
 
 const CAPERROR: &'static str = "insufficient capacity";

@@ -57,9 +57,6 @@ impl<'topology, X> RequestBuilder<'topology, X> {
 
 }
 
-	pub fn destination_index(&self) -> MixnodeIndex { unreachable!() 
-
-}
 
 	
 
@@ -91,36 +88,4 @@ impl<'topology, X> RequestBuilder<'topology, X> {
 
 
 
-	pub fn build_surb(
-		&self,
-		surb: &mut Surb,
-		payload_encryption_keys: &mut SurbPayloadEncryptionKeys,
-		rng: &mut (impl Rng + CryptoRng),
-		id: &SurbId,
-		num_hops: usize,
-	) -> Result<RouteMetrics, TopologyErr> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

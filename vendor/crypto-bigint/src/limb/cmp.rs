@@ -4,21 +4,7 @@ use crate::{Choice, CtAssign, CtEq, CtGt, CtLt, Limb, word};
 use core::cmp::Ordering;
 
 impl Limb {
-    /// Is this limb an odd number?
-    #[inline]
-    #[must_use]
-    pub fn is_odd(self) -> Choice { unreachable!() 
 
-}
-
-    /// Perform a comparison of the inner value in variable-time.
-    ///
-    /// Note that the [`PartialOrd`] and [`Ord`] impls wrap constant-time
-    /// comparisons using the `subtle` crate.
-    #[must_use]
-    pub fn cmp_vartime(self, other: Self) -> Ordering { unreachable!() 
-
-}
 
     /// Performs an equality check in variable-time.
     #[must_use]

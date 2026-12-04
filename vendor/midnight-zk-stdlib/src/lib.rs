@@ -296,14 +296,6 @@ impl ZkStdLibArch {
         }
     }
 
-    /// Reads the ZkStdArchitecture from a buffer where a MidnightVK was
-    /// serialized. This enables the reader to know the architecture without
-    /// the need of deserializing the full verifying key.
-    pub fn read_from_serialized_vk<R: io::Read>(reader: &mut R) -> io::Result<Self> { unreachable!() 
-
-
-
-}
 }
 
 #[derive(Debug, Clone)]
@@ -748,201 +740,21 @@ impl ZkStdLib {
 }
 
 impl ZkStdLib {
-    /// Native EccChip.
-    pub fn jubjub(&self) -> &EccChip<C> { unreachable!() 
 
-}
 
-    /// Gadget for performing in-circuit big-unsigned integer operations.
-    pub fn biguint(&self) -> &BigUintGadget<F, NG> { unreachable!() 
 
-}
 
-    /// Gadget for performing map and non-map checks
-    pub fn map_gadget(&self) -> &MapGadget<F, NG, PoseidonChip<F>> { unreachable!() 
 
 
 
-}
 
-    /// Chip for performing in-circuit operations over the Secp256k1 curve, its
-    /// scalar field or its base field.
-    pub fn secp256k1(&self) -> &Secp256k1Chip { unreachable!() 
 
 
 
 
-}
 
-    /// Chip for performing in-circuit operations over the P256 curve, its
-    /// scalar field or its base field.
-    pub fn p256(&self) -> &P256Chip { unreachable!() 
 
 
-
-
-}
-
-    /// Chip for performing in-circuit operations over the BLS12-381 curve, its
-    /// scalar field or its base field.
-    pub fn bls12_381(&self) -> &Bls12381Chip { unreachable!() 
-
-
-
-
-}
-
-    /// Chip for performing in-circuit operations over Curve25519.
-    pub fn curve25519(&self) -> &Curve25519Chip { unreachable!() 
-
-
-
-
-}
-
-    /// Chip for performing in-circuit base64 decoding.
-    pub fn base64(&self) -> &Base64Chip<F> { unreachable!() 
-
-
-
-
-}
-
-    /// Gadget for column-free parsing helpers (fetch_bytes, date_to_int, etc.).
-    /// Always available (no arch flag needed).
-    pub fn parser(&self) -> &ParserGadget<F, NG> { unreachable!() 
-
-}
-
-    /// Chip for various scanning functions based on lookups. This includes
-    /// automaton-based parsing ([`ScannerChip::parse`]) and substring checks
-    /// ([`ScannerChip::check_subsequence`], [`ScannerChip::check_bytes`]).
-    ///
-    /// Returns the scanner chip for automaton-based parsing and substring
-    /// checks. The static automaton table is loaded automatically when
-    /// `parse` is called with a `Static(..)` variant.
-    pub fn scanner(&self) -> &ScannerChip<F> { unreachable!() 
-
-
-}
-
-    /// Chip for performing in-circuit verification of proofs
-    /// (generated with Poseidon as the Fiat-Shamir transcript hash).
-    pub fn verifier(&self) -> &VerifierGadget<BlstrsEmulation> { unreachable!() 
-
-
-
-
-}
-
-    /// Assert that a given assigned bit is true.
-    ///
-    /// ```
-    /// # midnight_zk_stdlib::run_test_stdlib!(chip, layouter, 13, {
-    /// let input: AssignedBit<F> = chip.assign_fixed(layouter, true)?;
-    /// chip.assert_true(layouter, &input)?;
-    /// # });
-    /// ```
-    pub fn assert_true(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &AssignedBit<F>,
-    ) -> Result<(), Error> { unreachable!() 
-
-}
-
-    /// Assert that a given assigned bit is false
-    pub fn assert_false(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &AssignedBit<F>,
-    ) -> Result<(), Error> { unreachable!() 
-
-}
-
-    /// Returns `1` iff `x < y`.
-    ///
-    /// ```
-    /// # midnight_zk_stdlib::run_test_stdlib!(chip, layouter, 13, {
-    /// let x: AssignedNative<F> = chip.assign_fixed(layouter, F::from(127))?;
-    /// let y: AssignedNative<F> = chip.assign_fixed(layouter, F::from(212))?;
-    /// let condition = chip.lower_than(layouter, &x, &y, 8)?;
-    ///
-    /// chip.assert_true(layouter, &condition)?;
-    /// # });
-    /// ```
-    ///
-    /// # Unsatisfiable Circuit
-    ///
-    /// If `x` or `y` are not in the range `[0, 2^n)`.
-    ///
-    /// ```should_panic
-    /// # midnight_zk_stdlib::run_test_stdlib!(chip, layouter, 13, {
-    /// let x: AssignedNative<F> = chip.assign_fixed(layouter, F::from(127))?;
-    /// let y: AssignedNative<F> = chip.assign_fixed(layouter, F::from(212))?;
-    /// let _condition = chip.lower_than(layouter, &x, &y, 7)?;
-    /// # });
-    /// ```
-    ///
-    /// Setting `n > (F::NUM_BITS - 1) / 2` will result in a compile-time
-    /// error.
-    pub fn lower_than(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        x: &AssignedNative<F>,
-        y: &AssignedNative<F>,
-        n: u32,
-    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
-
-
-
-}
-
-    /// Poseidon hash from a slice of native values into a native value.
-    ///
-    /// ```
-    /// # midnight_zk_stdlib::run_test_stdlib!(chip, layouter, 13, {
-    /// let x: AssignedNative<F> = chip.assign_fixed(layouter, F::from(127))?;
-    /// let y: AssignedNative<F> = chip.assign_fixed(layouter, F::from(212))?;
-    ///
-    /// let _hash = chip.poseidon(layouter, &[x, y])?;
-    /// # });
-    /// ```
-    pub fn poseidon(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &[AssignedNative<F>],
-    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
-
-
-
-
-}
-
-    /// Poseidon hash over a payload whose element count can vary between
-    /// proofs.
-    ///
-    /// Unlike [`poseidon`](Self::poseidon), which takes a plain slice whose
-    /// length is structurally fixed in the circuit (the same for every proof),
-    /// this variant takes an [`AssignedVector`]: a specialized structure for
-    /// carrying data of varying length, up to a maximum capacity of `M`
-    /// elements.
-    ///
-    /// `M` must be a multiple of 2 (the Poseidon absorption rate).
-    pub fn poseidon_varlen<const M: usize>(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &AssignedVector<F, AssignedNative<F>, M, RATE>,
-    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Hashes a slice of assigned values into `(x, y)` coordinates which are
     /// guaranteed to be in the curve `C`. For usage, see [HashToCurveGadget].
@@ -957,125 +769,12 @@ impl ZkStdLib {
 
 }
 
-    /// SHA2-256.
-    /// Takes as input a slice of assigned bytes and returns the assigned
-    /// input/output in bytes.
-    /// We assume the field uses little endian encoding.
-    /// ```
-    /// # midnight_zk_stdlib::run_test_stdlib!(chip, layouter, 13, {
-    /// let input = chip.assign_many(
-    ///     layouter,
-    ///     &[
-    ///         Value::known(13),
-    ///         Value::known(226),
-    ///         Value::known(119),
-    ///         Value::known(5),
-    ///     ],
-    /// )?;
-    ///
-    /// let _hash = chip.sha2_256(layouter, &input)?;
-    /// # });
-    /// ```
-    pub fn sha2_256(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &[AssignedByte<F>], // F -> decompose_bytes -> hash
-    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
-
-
-
-
-
-}
-
-    /// SHA-256 hash over a payload whose byte count can vary between proofs.
-    ///
-    /// Unlike [`sha2_256`](Self::sha2_256), which takes a plain slice whose
-    /// length is structurally fixed in the circuit (the same for every proof),
-    /// this variant takes an [`AssignedVector`]: a specialized structure for
-    /// carrying data of varying length, up to a maximum capacity of `M` bytes.
-    ///
-    /// `M` must be a multiple of 64 (the SHA-256 block size).
-    pub fn sha2_256_varlen<const M: usize>(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &AssignedVector<F, AssignedByte<F>, M, 64>,
-    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
 
 
 
 
 
 
-
-
-
-}
-
-    /// SHA2-512 hash.
-    pub fn sha2_512(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &[AssignedByte<F>], // F -> decompose_bytes -> hash
-    ) -> Result<[AssignedByte<F>; 64], Error> { unreachable!() 
-
-
-
-
-
-}
-
-    /// SHA3-256 hash (third-party implementation).
-    pub fn sha3_256(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<Fq>; 32], Error> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Keccak-256 hash (third-party implementation).
-    pub fn keccak_256(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<Fq>; 32], Error> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Blake2b hash with a 256-bit output, unkeyed (third-party
-    /// implementation).
-    pub fn blake2b_256(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
-
-
-
-}
-
-    /// Blake2b hash with a 512-bit output, unkeyed (third-party
-    /// implementation).
-    pub fn blake2b_512(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 64], Error> { unreachable!() 
-
-
-
-}
 }
 
 impl<T> AssignmentInstructions<F, T> for ZkStdLib
@@ -1496,12 +1195,6 @@ pub struct MidnightCircuit<'a, R: Relation> {
 }
 
 impl<'a, R: Relation> MidnightCircuit<'a, R> {
-    /// A MidnightCircuit with unknown instance-witness for the given relation.
-    /// `k` is the log2 of the circuit size (i.e. the circuit has `2^k` rows).
-    /// If `k` is `None`, the optimal value is computed automatically.
-    pub fn from_relation(relation: &'a R, k: Option<u32>) -> Self { unreachable!() 
-
-}
 
     /// Creates a new MidnightCircuit for the given relation.
     /// `k` is the log2 of the circuit size (i.e. the circuit has `2^k` rows).
@@ -1523,10 +1216,6 @@ impl<'a, R: Relation> MidnightCircuit<'a, R> {
 
 }
 
-    /// Returns the log2 of the circuit size.
-    pub fn k(&self) -> u32 { unreachable!() 
-
-}
 
     /// Takes the circuit error stashed during synthesis, if any.
     pub fn take_error(&self) -> Option<R::Error> { unreachable!() 
@@ -1594,17 +1283,7 @@ impl MidnightVK {
         })
     }
 
-    /// The size of the domain associated to this verifying key.
-    pub fn k(&self) -> u8 { unreachable!() 
 
-}
-
-    /// The underlying midnight-proofs verifying key.
-    pub fn vk(
-        &self,
-    ) -> &VerifyingKey<midnight_curves::Fq, KZGCommitmentScheme<midnight_curves::Bls12>> { unreachable!() 
-
-}
 }
 
 /// A proving key of a Midnight circuit.
@@ -1663,17 +1342,7 @@ impl<Rel: Relation> MidnightPK<Rel> {
 
 }
 
-    /// The size of the domain associated to this proving key.
-    pub fn k(&self) -> u8 { unreachable!() 
 
-}
-
-    /// The underlying midnight-proofs proving key.
-    pub fn pk(
-        &self,
-    ) -> &ProvingKey<midnight_curves::Fq, KZGCommitmentScheme<midnight_curves::Bls12>> { unreachable!() 
-
-}
 }
 
 /// Helper trait, used to abstract the circuit developer from Halo2's
@@ -1929,80 +1598,8 @@ impl<R: Relation> Circuit<F> for MidnightCircuit<'_, R> {
 }
 }
 
-/// Generates a verifying key for a `MidnightCircuit<R>` circuit.
-///
-/// The log2 of the circuit size (`k`) is derived from the SRS parameters.
-/// For optimal performance, downsize the SRS to the circuit's optimal `k`
-/// beforehand (see [optimal_k]). Otherwise, the circuit will use the full
-/// size of the SRS, which may be unnecessarily large.
-pub fn setup_vk<R: Relation>(
-    params: &ParamsKZG<midnight_curves::Bls12>,
-    relation: &R,
-) -> MidnightVK { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Generates a proving key for a `MidnightCircuit<R>` circuit.
-pub fn setup_pk<R: Relation>(relation: &R, vk: &MidnightVK) -> MidnightPK<R> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Produces a proof of relation `R` for the given instance (using the given
-/// proving key and witness).
-pub fn prove<R: Relation, H: TranscriptHash>(
-    params: &ParamsKZG<midnight_curves::Bls12>,
-    pk: &MidnightPK<R>,
-    relation: &R,
-    instance: &R::Instance,
-    witness: R::Witness,
-    rng: impl RngCore + CryptoRng,
-) -> Result<Vec<u8>, R::Error>
-where
-    G1Projective: Hashable<H>,
-    F: Hashable<H> + Sampleable<H>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Verifies the given proof of relation `R` with respect to the given instance.
 /// Returns `Ok(())` if the proof is valid.
@@ -2031,109 +1628,5 @@ where
     )?)
 }
 
-/// Verifies a batch of proofs with respect to their corresponding vk.
-/// This method does not need to know the `Relation` the proofs are associated
-/// to and, indeed, it can verify proofs from different `Relation`s.
-/// For that, this function does not take `instance`s, but public inputs
-/// in raw format (`Vec<F>`).
-///
-/// Returns `Ok(())` if all proofs are valid.
-pub fn batch_verify<H: TranscriptHash + Send + Sync>(
-    params_verifier: &ParamsVerifierKZG<midnight_curves::Bls12>,
-    vks: &[MidnightVK],
-    pis: &[Vec<F>],
-    proofs: &[Vec<u8>],
-) -> Result<(), Error>
-where
-    G1Projective: Hashable<H>,
-    F: Hashable<H> + Sampleable<H>,
-{ unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Cost model of the given relation for the given `k`.
-/// `k` is the log2 of the circuit size. If `None`, the optimal value is
-/// computed automatically.
-pub fn cost_model<R: Relation>(relation: &R, k: Option<u32>) -> CircuitModel { unreachable!() 
-
-
-}
-
-/// Finds the optimal `k` (log2 of the circuit size) for the given relation.
-/// Tries different values of `k` (9..=25) and picks the smallest one where
-/// the circuit fits. The pow2range table uses `max_bit_len = k - 1`.
-pub fn optimal_k<R: Relation>(relation: &R) -> u32 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

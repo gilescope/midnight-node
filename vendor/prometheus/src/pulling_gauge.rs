@@ -53,16 +53,6 @@ impl PullingGauge {
 
 }
 
-    fn metric(&self) -> Metric { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 impl Collector for PullingGauge {

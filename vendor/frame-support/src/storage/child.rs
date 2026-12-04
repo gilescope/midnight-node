@@ -47,191 +47,20 @@ pub fn get<T: Decode + Sized>(child_info: &ChildInfo, key: &[u8]) -> Option<T> {
 
 }
 
-/// Return the value of the item in storage under `key`, or the type's default if there is no
-/// explicit entry.
-pub fn get_or_default<T: Decode + Sized + Default>(child_info: &ChildInfo, key: &[u8]) -> T { unreachable!() 
 
-}
 
-/// Return the value of the item in storage under `key`, or `default_value` if there is no
-/// explicit entry.
-pub fn get_or<T: Decode + Sized>(child_info: &ChildInfo, key: &[u8], default_value: T) -> T { unreachable!() 
 
-}
 
-/// Return the value of the item in storage under `key`, or `default_value()` if there is no
-/// explicit entry.
-pub fn get_or_else<T: Decode + Sized, F: FnOnce() -> T>(
-	child_info: &ChildInfo,
-	key: &[u8],
-	default_value: F,
-) -> T { unreachable!() 
 
-}
 
-/// Put `value` in storage under `key`.
-pub fn put<T: Encode>(child_info: &ChildInfo, key: &[u8], value: &T) { unreachable!() 
 
 
 
 
 
-}
 
-/// Remove `key` from storage, returning its value if it had an explicit entry or `None` otherwise.
-pub fn take<T: Decode + Sized>(child_info: &ChildInfo, key: &[u8]) -> Option<T> { unreachable!() 
 
 
-
-
-
-}
-
-/// Remove `key` from storage, returning its value, or, if there was no explicit entry in storage,
-/// the default for its type.
-pub fn take_or_default<T: Codec + Sized + Default>(child_info: &ChildInfo, key: &[u8]) -> T { unreachable!() 
-
-}
-
-/// Return the value of the item in storage under `key`, or `default_value` if there is no
-/// explicit entry. Ensure there is no explicit entry on return.
-pub fn take_or<T: Codec + Sized>(child_info: &ChildInfo, key: &[u8], default_value: T) -> T { unreachable!() 
-
-}
-
-/// Return the value of the item in storage under `key`, or `default_value()` if there is no
-/// explicit entry. Ensure there is no explicit entry on return.
-pub fn take_or_else<T: Codec + Sized, F: FnOnce() -> T>(
-	child_info: &ChildInfo,
-	key: &[u8],
-	default_value: F,
-) -> T { unreachable!() 
-
-}
-
-/// Check to see if `key` has an explicit entry in storage.
-pub fn exists(child_info: &ChildInfo, key: &[u8]) -> bool { unreachable!() 
-
-
-
-
-
-}
-
-/// Remove all `storage_key` key/values
-///
-/// Deletes all keys from the overlay and up to `limit` keys from the backend if
-/// it is set to `Some`. No limit is applied when `limit` is set to `None`.
-///
-/// The limit can be used to partially delete a child trie in case it is too large
-/// to delete in one go (block).
-///
-/// # Note
-///
-/// Please note that keys that are residing in the overlay for that child trie when
-/// issuing this call are all deleted without counting towards the `limit`. Only keys
-/// written during the current block are part of the overlay. Deleting with a `limit`
-/// mostly makes sense with an empty overlay for that child trie.
-///
-/// Calling this function multiple times per block for the same `storage_key` does
-/// not make much sense because it is not cumulative when called inside the same block.
-/// Use this function to distribute the deletion of a single child trie across multiple
-/// blocks.
-#[deprecated = "Use `clear_storage` instead"]
-pub fn kill_storage(child_info: &ChildInfo, limit: Option<u32>) -> KillStorageResult { unreachable!() 
-
-
-
-
-
-}
-
-/// Partially clear the child storage of each key-value pair.
-///
-/// # Limit
-///
-/// A *limit* should always be provided through `maybe_limit`. This is one fewer than the
-/// maximum number of backend iterations which may be done by this operation and as such
-/// represents the maximum number of backend deletions which may happen. A *limit* of zero
-/// implies that no keys will be deleted, though there may be a single iteration done.
-///
-/// The limit can be used to partially delete storage items in case it is too large or costly
-/// to delete all in a single operation.
-///
-/// # Cursor
-///
-/// A *cursor* may be passed in to this operation with `maybe_cursor`. `None` should only be
-/// passed once (in the initial call) for any attempt to clear storage. In general, subsequent calls
-/// operating on the same prefix should pass `Some` and this value should be equal to the
-/// previous call result's `maybe_cursor` field. The only exception to this is when you can
-/// guarantee that the subsequent call is in a new block; in this case the previous call's result
-/// cursor need not be passed in and a `None` may be passed instead. This exception may be useful
-/// then making this call solely from a block-hook such as `on_initialize`.
-
-/// Returns [`MultiRemovalResults`] to inform about the result. Once the resultant `maybe_cursor`
-/// field is `None`, then no further items remain to be deleted.
-///
-/// NOTE: After the initial call for any given child storage, it is important that no keys further
-/// keys are inserted. If so, then they may or may not be deleted by subsequent calls.
-///
-/// # Note
-///
-/// Please note that keys which are residing in the overlay for the child are deleted without
-/// counting towards the `limit`.
-pub fn clear_storage(
-	child_info: &ChildInfo,
-	maybe_limit: Option<u32>,
-	_maybe_cursor: Option<&[u8]>,
-) -> MultiRemovalResults { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Ensure `key` has no explicit entry in storage.
-pub fn kill(child_info: &ChildInfo, key: &[u8]) { unreachable!() 
-
-
-
-
-
-}
-
-/// Get a Vec of bytes from storage.
-pub fn get_raw(child_info: &ChildInfo, key: &[u8]) -> Option<Vec<u8>> { unreachable!() 
-
-
-
-}
-
-/// Put a raw byte slice into storage.
-pub fn put_raw(child_info: &ChildInfo, key: &[u8], value: &[u8]) { unreachable!() 
-
-
-
-
-
-}
-
-/// Calculate current child root value.
-pub fn root(child_info: &ChildInfo, version: StateVersion) -> Vec<u8> { unreachable!() 
-
-
-
-
-
-}
 
 /// Return the length in bytes of the value without reading it. `None` if it does not exist.
 pub fn len(child_info: &ChildInfo, key: &[u8]) -> Option<u32> { unreachable!() 

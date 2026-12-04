@@ -66,28 +66,7 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         self.floor_sqrt_vartime()
     }
 
-    /// Perform checked sqrt, returning a [`CtOption`] which `is_some`
-    /// only if the square root is exact.
-    #[must_use]
-    pub fn checked_sqrt(&self) -> CtOption<Self> { unreachable!() 
 
-
-
-}
-
-    /// Perform checked sqrt, returning an [`Option`] which `is_some`
-    /// only if the square root is exact.
-    ///
-    /// Variable time with respect to `self`.
-    #[must_use]
-    pub fn checked_sqrt_vartime(&self) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Assigns `floor(√(self))` to `self` and returns a [`Choice`] indicating
     /// whether the square root is exact.
@@ -129,21 +108,7 @@ impl<const LIMBS: usize> NonZero<Uint<LIMBS>> {
         NonZero::new_unchecked(self.as_ref().floor_sqrt_vartime())
     }
 
-    /// Perform checked sqrt, returning a [`CtOption`] which `is_some`
-    /// only if the square root is exact.
-    #[must_use]
-    pub fn checked_sqrt(&self) -> CtOption<Self> { unreachable!() 
 
-}
-
-    /// Perform checked sqrt, returning an [`Option`] which `is_some`
-    /// only if the square root is exact.
-    #[must_use]
-    pub fn checked_sqrt_vartime(&self) -> Option<Self> { unreachable!() 
-
-
-
-}
 }
 
 impl<const LIMBS: usize> CheckedSquareRoot for Uint<LIMBS> {

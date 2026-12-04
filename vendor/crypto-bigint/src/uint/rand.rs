@@ -18,39 +18,6 @@ impl<const LIMBS: usize> Random for Uint<LIMBS> {
 }
 }
 
-/// Fill the given limbs slice with random bits.
-///
-/// NOTE: Assumes that the limbs in the given slice are zeroed!
-///
-/// When combined with a platform-independent "4-byte sequential" `rng`, this function is
-/// platform-independent. We consider an RNG "`X`-byte sequential" whenever
-/// `rng.fill_bytes(&mut bytes[..i]); rng.fill_bytes(&mut bytes[i..])` constructs the same `bytes`,
-/// as long as `i` is a multiple of `X`.
-/// Note that the `TryRng` trait does _not_ require this behaviour from `rng`.
-#[allow(clippy::integer_division_remainder_used, reason = "public parameter")]
-pub(crate) fn random_bits_core<T, R: TryRng + ?Sized>(
-    rng: &mut R,
-    x: &mut T,
-    n_bits: u32,
-) -> Result<(), R::Error>
-where
-    T: Encoding,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl<const LIMBS: usize> RandomBits for Uint<LIMBS> {
     fn try_random_bits<R: TryRng + ?Sized>(
@@ -100,24 +67,6 @@ impl<const LIMBS: usize> RandomMod for Uint<LIMBS> {
 }
 }
 
-/// Generic implementation of `random_mod_vartime` which can be shared with `BoxedUint`.
-// TODO(tarcieri): obtain `n_bits` via a trait like `Integer`
-pub(super) fn random_mod_vartime_core<T, R: TryRng + ?Sized>(
-    rng: &mut R,
-    x: &mut T,
-    modulus: &NonZero<T>,
-    n_bits: u32,
-) -> Result<(), R::Error>
-where
-    T: Encoding + CtLt,
-{ unreachable!() 
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

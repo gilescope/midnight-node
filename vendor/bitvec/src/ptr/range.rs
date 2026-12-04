@@ -72,18 +72,7 @@ where
 		end:   BitPtr::DANGLING,
 	};
 
-	/// Explicitly converts a `Range<BitPtr>` into a `BitPtrRange`.
-	#[inline]
-	pub fn from_range(Range { start, end }: Range<BitPtr<M, T, O>>) -> Self { unreachable!() 
 
-}
-
-	/// Explicitly converts a `BitPtrRange` into a `Range<BitPtr>`.
-	#[inline]
-	pub fn into_range(self) -> Range<BitPtr<M, T, O>> { unreachable!() 
-
-
-}
 
 	/// Tests if the range is empty (the distance between bit-pointers is `0`).
 	///
@@ -114,90 +103,9 @@ where
 
 }
 
-	/// Tests if a given bit-pointer is contained within the range.
-	///
-	/// Bit-pointer ordering is defined when the types have the same exact
-	/// `BitOrder` type parameter and the same `BitStore::Mem` associated type
-	/// (but are free to differ in alias condition!). Inclusion in a range
-	/// occurs when the bit-pointer is not strictly less than the range start,
-	/// and is strictly less than the range end.
-	///
-	/// ## Original
-	///
-	/// [`Range::contains`](core::ops::Range::contains)
-	///
-	/// ## Examples
-	///
-	/// ```rust
-	/// use bitvec::prelude::*;
-	/// use bitvec::ptr::BitPtrRange;
-	/// use core::cell::Cell;
-	///
-	/// let data = 0u16;
-	/// let bp = BitPtr::<_, _, Lsb0>::from_ref(&data);
-	///
-	/// let mut range = BitPtrRange::from_range(bp .. bp.wrapping_add(16));
-	/// range.nth(2);
-	/// range.nth_back(2);
-	///
-	/// assert!(bp < range.start);
-	/// assert!(!range.contains(&bp));
-	///
-	/// let mid = bp.wrapping_add(8);
-	///
-	/// let same_mem = mid.cast::<Cell<u16>>();
-	/// assert!(range.contains(&mid));
-	/// ```
-	///
-	/// Casting to a different `BitStore` type whose `Mem` parameter differs
-	/// from the range always results in a `false` response, even if the pointer
-	/// being tested is numerically within the range.
-	#[inline]
-	pub fn contains<M2, T2>(&self, pointer: &BitPtr<M2, T2, O>) -> bool
-	where
-		M2: Mutability,
-		T2: BitStore,
-	{ unreachable!() 
 
 
 
-}
-
-	/// Converts the range into a span descriptor over all live bits.
-	///
-	/// The produced bit-span does *not* include the bit addressed by `.end`.
-	///
-	/// ## Safety
-	///
-	/// The `.start` and `.end` bit-pointers must both be derived from the same
-	/// provenance region. `BitSpan` draws its provenance from the `.start`
-	/// element pointer, and incorrectly extending it beyond the source
-	/// provenance is undefined behavior.
-	pub(crate) unsafe fn into_bitspan(self) -> BitSpan<M, T, O> { unreachable!() 
-
-}
-
-	/// Snapshots `.start`, then increments it.
-	///
-	/// This method is only safe to call when the range is non-empty.
-	#[inline]
-	fn take_front(&mut self) -> BitPtr<M, T, O> { unreachable!() 
-
-
-
-}
-
-	/// Decrements `.end`, then returns it.
-	///
-	/// The bit-pointer returned by this method is always to an alive bit.
-	///
-	/// This method is only safe to call when the range is non-empty.
-	#[inline]
-	fn take_back(&mut self) -> BitPtr<M, T, O> { unreachable!() 
-
-
-
-}
 }
 
 #[cfg(not(tarpaulin_include))]

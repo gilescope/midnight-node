@@ -92,11 +92,6 @@ impl<T> Odd<T> {
         self.0
     }
 
-    /// All odd integers are definitionally non-zero, so we can convert into
-    /// the equivalent [`NonZero`] type.
-    pub fn into_nz(self) -> NonZero<T> { unreachable!() 
-
-}
 }
 
 impl<T: ?Sized> Odd<T> {

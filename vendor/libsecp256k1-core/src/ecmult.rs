@@ -309,21 +309,6 @@ fn table_get_ge(r: &mut Affine, pre: &[Affine], n: i32, w: usize) {
     }
 }
 
-fn table_get_ge_const(r: &mut Affine, pre: &[Affine], n: i32, w: usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 fn table_get_ge_storage(r: &mut Affine, pre: &[AffineStorage], n: i32, w: usize) {
     debug_assert!(n & 1 == 1);
@@ -391,64 +376,6 @@ pub fn ecmult_wnaf(wnaf: &mut [i32], a: &Scalar, w: usize) -> i32 {
     last_set_bit + 1
 }
 
-pub fn ecmult_wnaf_const(wnaf: &mut [i32], a: &Scalar, w: usize) -> i32 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl ECMultContext {
     pub fn ecmult(&self, r: &mut Jacobian, a: &Jacobian, na: &Scalar, ng: &Scalar) {
@@ -488,96 +415,7 @@ impl ECMultContext {
         }
     }
 
-    pub fn ecmult_const(&self, r: &mut Jacobian, a: &Affine, scalar: &Scalar) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl ECMultGenContext {
-    pub fn ecmult_gen(&self, r: &mut Jacobian, gn: &Scalar) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

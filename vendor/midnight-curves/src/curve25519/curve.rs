@@ -219,16 +219,6 @@ impl Curve25519Subgroup {
 
 }
 
-    /// Returns Some(point) if the point is in the prime-order subgroup, None
-    /// otherwise.
-    pub fn from_edwards(point: EdwardsPoint) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl_edwards_curve_ops!(Curve25519Subgroup);

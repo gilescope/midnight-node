@@ -164,41 +164,6 @@ impl Searcher {
 
 }
 
-    /// Creates a new searcher that always uses the Two-Way algorithm. This is
-    /// typically used when vector algorithms are unavailable or inappropriate.
-    /// (For example, when the needle is "too long.")
-    ///
-    /// If a prefilter is given, then the searcher returned will be accelerated
-    /// by the prefilter.
-    #[inline]
-    fn twoway(
-        needle: &[u8],
-        rabinkarp: rabinkarp::Finder,
-        prestrat: Option<Prefilter>,
-    ) -> Searcher { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Searches the given haystack for the given needle. The needle given
     /// should be the same as the needle that this finder was initialized
@@ -277,80 +242,9 @@ type SearcherKindFn = unsafe fn(
     needle: &[u8],
 ) -> Option<usize>;
 
-/// Reads from the `empty` field of `SearcherKind` to handle the case of
-/// searching for the empty needle. Works on all platforms.
-///
-/// # Safety
-///
-/// Callers must ensure that the `searcher.kind.empty` union field is set.
-unsafe fn searcher_kind_empty(
-    _searcher: &Searcher,
-    _prestate: &mut PrefilterState,
-    _haystack: &[u8],
-    _needle: &[u8],
-) -> Option<usize> { unreachable!() 
-
-}
-
-/// Reads from the `one_byte` field of `SearcherKind` to handle the case of
-/// searching for a single byte needle. Works on all platforms.
-///
-/// # Safety
-///
-/// Callers must ensure that the `searcher.kind.one_byte` union field is set.
-unsafe fn searcher_kind_one_byte(
-    searcher: &Searcher,
-    _prestate: &mut PrefilterState,
-    haystack: &[u8],
-    _needle: &[u8],
-) -> Option<usize> { unreachable!() 
-
-
-}
-
-/// Reads from the `two_way` field of `SearcherKind` to handle the case of
-/// searching for an arbitrary needle without prefilter acceleration. Works on
-/// all platforms.
-///
-/// # Safety
-///
-/// Callers must ensure that the `searcher.kind.two_way` union field is set.
-unsafe fn searcher_kind_two_way(
-    searcher: &Searcher,
-    _prestate: &mut PrefilterState,
-    haystack: &[u8],
-    needle: &[u8],
-) -> Option<usize> { unreachable!() 
 
 
 
-
-
-}
-
-/// Reads from the `two_way_with_prefilter` field of `SearcherKind` to handle
-/// the case of searching for an arbitrary needle with prefilter acceleration.
-/// Works on all platforms.
-///
-/// # Safety
-///
-/// Callers must ensure that the `searcher.kind.two_way_with_prefilter` union
-/// field is set.
-unsafe fn searcher_kind_two_way_with_prefilter(
-    searcher: &Searcher,
-    prestate: &mut PrefilterState,
-    haystack: &[u8],
-    needle: &[u8],
-) -> Option<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 /// Reads from the `sse2` field of `SearcherKind` to execute the x86_64 SSE2
 /// vectorized substring search implementation.
@@ -486,32 +380,6 @@ impl SearcherRev {
 
 }
 
-    /// Searches the given haystack for the last occurrence of the given
-    /// needle. The needle given should be the same as the needle that this
-    /// finder was initialized with.
-    #[inline]
-    pub(crate) fn rfind(
-        &self,
-        haystack: &[u8],
-        needle: &[u8],
-    ) -> Option<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Prefilter controls whether heuristics are used to accelerate searching.
@@ -557,10 +425,6 @@ impl Default for PrefilterConfig {
 }
 
 impl PrefilterConfig {
-    /// Returns true when this prefilter is set to the `None` variant.
-    fn is_none(&self) -> bool { unreachable!() 
-
-}
 }
 
 /// The implementation of a prefilter.
@@ -609,36 +473,6 @@ struct Prefilter {
 }
 
 impl Prefilter {
-    /// Return a "fallback" prefilter, but only if it is believed to be
-    /// effective.
-    #[inline]
-    fn fallback<R: HeuristicFrequencyRank>(
-        ranker: R,
-        pair: Pair,
-        needle: &[u8],
-    ) -> Option<Prefilter> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Return a prefilter using a x86_64 SSE2 vector algorithm.
     #[cfg(all(target_arch = "x86_64", target_feature = "sse2"))]
@@ -776,18 +610,6 @@ union PrefilterKind {
 type PrefilterKindFn =
     unsafe fn(strat: &Prefilter, haystack: &[u8]) -> Option<usize>;
 
-/// Reads from the `fallback` field of `PrefilterKind` to execute the fallback
-/// prefilter. Works on all platforms.
-///
-/// # Safety
-///
-/// Callers must ensure that the `strat.kind.fallback` union field is set.
-unsafe fn prefilter_kind_fallback(
-    strat: &Prefilter,
-    haystack: &[u8],
-) -> Option<usize> { unreachable!() 
-
-}
 
 /// Reads from the `sse2` field of `PrefilterKind` to execute the x86_64 SSE2
 /// prefilter.
@@ -939,20 +761,7 @@ impl PrefilterState {
 
 }
 
-    /// Returns true if the prefilter this state represents should no longer
-    /// be used.
-    #[inline]
-    fn is_inert(&self) -> bool { unreachable!() 
 
-}
-
-    /// Returns the total number of times the prefilter has been used.
-    #[inline]
-    fn skips(&self) -> u32 { unreachable!() 
-
-
-
-}
 }
 
 /// A combination of prefilter effectiveness state and the prefilter itself.
@@ -980,51 +789,3 @@ impl<'a> Pre<'a> {
 }
 }
 
-/// Returns true if the needle has the right characteristics for a vector
-/// algorithm to handle the entirety of substring search.
-///
-/// Vector algorithms can be used for prefilters for other substring search
-/// algorithms (like Two-Way), but they can also be used for substring search
-/// on their own. When used for substring search, vector algorithms will
-/// quickly identify candidate match positions (just like in the prefilter
-/// case), but instead of returning the candidate position they will try to
-/// confirm the match themselves. Confirmation happens via `memcmp`. This
-/// works well for short needles, but can break down when many false candidate
-/// positions are generated for large needles. Thus, we only permit vector
-/// algorithms to own substring search when the needle is of a certain length.
-#[inline]
-fn do_packed_search(needle: &[u8]) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

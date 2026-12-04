@@ -175,42 +175,6 @@ impl Header {
         }
     }
 
-    /// Construct a new header based off the request header. This copies over the RD (recursion-desired)
-    ///   and CD (checking-disabled), as well as the op_code and id of the request.
-    ///
-    /// See <https://datatracker.ietf.org/doc/html/rfc6895#section-2>
-    ///
-    /// ```text
-    /// The AA, TC, RD, RA, and CD bits are each theoretically meaningful
-    ///    only in queries or only in responses, depending on the bit.  The AD
-    ///    bit was only meaningful in responses but is expected to have a
-    ///    separate but related meaning in queries (see Section 5.7 of
-    ///    [RFC6840]).  Only the RD and CD bits are expected to be copied from
-    ///    the query to the response; however, some DNS implementations copy all
-    ///    the query header as the initial value of the response header.  Thus,
-    ///    any attempt to use a "query" bit with a different meaning in a
-    ///    response or to define a query meaning for a "response" bit may be
-    ///    dangerous, given the existing implementation.  Meanings for these
-    ///    bits may only be assigned by a Standards Action.
-    /// ```
-    pub fn response_from_request(header: &Self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Length of the header, always 12 bytes
     #[inline(always)]
@@ -236,11 +200,6 @@ impl Header {
         self
     }
 
-    /// From the server is specifies that it is an authoritative response.
-    pub fn set_authoritative(&mut self, authoritative: bool) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Specifies that the records were too large for the payload.
     ///
@@ -256,23 +215,8 @@ impl Header {
         self
     }
 
-    /// Specifies that recursion is available from this or the remote resolver
-    pub fn set_recursion_available(&mut self, recursion_available: bool) -> &mut Self { unreachable!() 
 
 
-}
-
-    /// Specifies that the data is authentic, i.e. the resolver believes all data to be valid through DNSSEC
-    pub fn set_authentic_data(&mut self, authentic_data: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Used during recursive resolution to specified if a resolver should or should not validate DNSSEC signatures
-    pub fn set_checking_disabled(&mut self, checking_disabled: bool) -> &mut Self { unreachable!() 
-
-
-}
 
     /// A method to get all header flags (useful for Display purposes)
     pub fn flags(&self) -> Flags {
@@ -286,11 +230,6 @@ impl Header {
         }
     }
 
-    /// The low response code (original response codes before EDNS extensions)
-    pub fn set_response_code(&mut self, response_code: ResponseCode) -> &mut Self { unreachable!() 
-
-
-}
 
     /// This combines the high and low response code values to form the complete ResponseCode from the EDNS record.
     ///   The existing high order bits will be overwritten (if set), and `high_response_code` will be merge with
@@ -353,19 +292,6 @@ impl Header {
         self.op_code
     }
 
-    /// ```text
-    /// AA              Authoritative Answer - this bit is valid in responses,
-    ///                 and specifies that the responding name server is an
-    ///                 authority for the domain name in question section.
-    ///
-    ///                 Note that the contents of the answer section may have
-    ///                 multiple owner names because of aliases.  The AA bit
-    ///                 corresponds to the name which matches the query name, or
-    ///                 the first owner name in the answer section.
-    /// ```
-    pub fn authoritative(&self) -> bool { unreachable!() 
-
-}
 
     /// ```text
     /// TC              TrunCation - specifies that this message was truncated
@@ -376,63 +302,9 @@ impl Header {
         self.truncation
     }
 
-    /// ```text
-    /// RD              Recursion Desired - this bit may be set in a query and
-    ///                 is copied into the response.  If RD is set, it directs
-    ///                 the name server to pursue the query recursively.
-    ///                 Recursive query support is optional.
-    /// ```
-    pub fn recursion_desired(&self) -> bool { unreachable!() 
 
-}
 
-    /// ```text
-    /// RA              Recursion Available - this be is set or cleared in a
-    ///                 response, and denotes whether recursive query support is
-    ///                 available in the name server.
-    /// ```
-    pub fn recursion_available(&self) -> bool { unreachable!() 
 
-}
-
-    /// [RFC 4035, DNSSEC Resource Records, March 2005](https://tools.ietf.org/html/rfc4035#section-3.1.6)
-    ///
-    /// ```text
-    ///
-    /// 3.1.6.  The AD and CD Bits in an Authoritative Response
-    ///
-    ///   The CD and AD bits are designed for use in communication between
-    ///   security-aware resolvers and security-aware recursive name servers.
-    ///   These bits are for the most part not relevant to query processing by
-    ///   security-aware authoritative name servers.
-    ///
-    ///   A security-aware name server does not perform signature validation
-    ///   for authoritative data during query processing, even when the CD bit
-    ///   is clear.  A security-aware name server SHOULD clear the CD bit when
-    ///   composing an authoritative response.
-    ///
-    ///   A security-aware name server MUST NOT set the AD bit in a response
-    ///   unless the name server considers all RRsets in the Answer and
-    ///   Authority sections of the response to be authentic.  A security-aware
-    ///   name server's local policy MAY consider data from an authoritative
-    ///   zone to be authentic without further validation.  However, the name
-    ///   server MUST NOT do so unless the name server obtained the
-    ///   authoritative zone via secure means (such as a secure zone transfer
-    ///   mechanism) and MUST NOT do so unless this behavior has been
-    ///   configured explicitly.
-    ///
-    ///   A security-aware name server that supports recursion MUST follow the
-    ///   rules for the CD and AD bits given in Section 3.2 when generating a
-    ///   response that involves data obtained via recursion.
-    /// ```
-    pub fn authentic_data(&self) -> bool { unreachable!() 
-
-}
-
-    /// see `is_authentic_data()`
-    pub fn checking_disabled(&self) -> bool { unreachable!() 
-
-}
 
     /// ```text
     /// RCODE           Response code - this 4 bit field is set as part of

@@ -1232,14 +1232,6 @@ impl Encoding {
         (self.0[513] & 0x7) as usize
     }
 
-    /// Minimum number of input and output blocks when encoding
-    fn block_len(&self) -> (usize, usize) { unreachable!() 
-
-
-
-
-
-}
 
     fn wrap(&self) -> Option<(usize, &[u8])> {
         if self.0.len() <= 515 {
@@ -1284,19 +1276,6 @@ impl Encoding {
         }
     }
 
-    /// Returns the minimum alignment when chunking a long input
-    ///
-    /// See [`encode_len`] for context.
-    ///
-    /// [`encode_len`]: struct.Encoding.html#method.encode_len
-    #[must_use]
-    pub fn encode_align(&self) -> usize { unreachable!() 
-
-
-
-
-
-}
 
     /// Encodes `input` in `output`
     ///
@@ -1329,33 +1308,6 @@ impl Encoding {
         }
     }
 
-    /// Encodes `input` in `output` and returns it as a `&str`
-    ///
-    /// It is guaranteed that `output` and the return value only differ by their type. They both
-    /// point to the same range of memory (pointer and length).
-    ///
-    /// # Panics
-    ///
-    /// Panics if the `output` length does not match the result of [`encode_len`] for the `input`
-    /// length.
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// use data_encoding::BASE64;
-    /// # let mut buffer = vec![0; 100];
-    /// let input = b"Hello world";
-    /// let output = &mut buffer[0 .. BASE64.encode_len(input.len())];
-    /// assert_eq!(BASE64.encode_mut_str(input, output), "SGVsbG8gd29ybGQ=");
-    /// ```
-    ///
-    /// [`encode_len`]: struct.Encoding.html#method.encode_len
-    pub fn encode_mut_str<'a>(&self, input: &[u8], output: &'a mut [u8]) -> &'a str { unreachable!() 
-
-
-
-
-}
 
     /// Appends the encoding of `input` to `output`
     ///
@@ -1387,59 +1339,8 @@ impl Encoding {
 
 }
 
-    /// Writes the encoding of `input` to `output`
-    ///
-    /// This allocates a buffer of 1024 bytes on the stack. If you want to control the buffer size
-    /// and location, use [`Encoding::encode_write_buffer()`] instead.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error when writing to the output fails.
-    pub fn encode_write(
-        &self, input: &[u8], output: &mut impl core::fmt::Write,
-    ) -> core::fmt::Result { unreachable!() 
-
-}
-
-    /// Writes the encoding of `input` to `output` using a temporary `buffer`
-    ///
-    /// # Panics
-    ///
-    /// Panics if the buffer is shorter than 510 bytes.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error when writing to the output fails.
-    pub fn encode_write_buffer(
-        &self, input: &[u8], output: &mut impl core::fmt::Write, buffer: &mut [u8],
-    ) -> core::fmt::Result { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-}
-
-    /// Returns an object to display the encoding of `input`
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// use data_encoding::BASE64;
-    /// assert_eq!(
-    ///     format!("Payload: {}", BASE64.encode_display(b"Hello world")),
-    ///     "Payload: SGVsbG8gd29ybGQ=",
-    /// );
-    /// ```
-    #[must_use]
-    pub fn encode_display<'a>(&'a self, input: &'a [u8]) -> Display<'a> { unreachable!() 
-
-}
 
     /// Returns encoded `input`
     ///
@@ -1594,41 +1495,7 @@ impl Encoding {
         Ok(output)
     }
 
-    /// Returns the bit-width
-    #[must_use]
-    pub fn bit_width(&self) -> usize { unreachable!() 
 
-}
-
-    /// Returns whether the encoding is canonical
-    ///
-    /// An encoding is not canonical if one of the following conditions holds:
-    ///
-    /// - trailing bits are not checked
-    /// - padding is used
-    /// - characters are ignored
-    /// - characters are translated
-    #[must_use]
-    pub fn is_canonical(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns the encoding specification
     #[allow(clippy::missing_panics_doc)] // no panic

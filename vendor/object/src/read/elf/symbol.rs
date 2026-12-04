@@ -94,17 +94,7 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SymbolTable<'data, Elf, R> {
         self.section
     }
 
-    /// Return the section index of the shndx table.
-    #[inline]
-    pub fn shndx_section(&self) -> SectionIndex { unreachable!() 
 
-}
-
-    /// Return the section index of the linked string table.
-    #[inline]
-    pub fn string_section(&self) -> SectionIndex { unreachable!() 
-
-}
 
     /// Return the string table used for the symbol names.
     #[inline]
@@ -112,11 +102,6 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SymbolTable<'data, Elf, R> {
         self.strings
     }
 
-    /// Return the symbol table.
-    #[inline]
-    pub fn symbols(&self) -> &'data [Elf::Sym] { unreachable!() 
-
-}
 
     /// Iterate over the symbols.
     ///
@@ -149,54 +134,9 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SymbolTable<'data, Elf, R> {
 
 }
 
-    /// Get the symbol at the given index.
-    ///
-    /// Returns an error for null entry at index 0.
-    pub fn symbol(&self, index: SymbolIndex) -> read::Result<&'data Elf::Sym> { unreachable!() 
 
 
 
-
-
-
-}
-
-    /// Return the extended section index for the given symbol if present.
-    #[inline]
-    pub fn shndx(&self, endian: Elf::Endian, index: SymbolIndex) -> Option<u32> { unreachable!() 
-
-}
-
-    /// Return the section index for the given symbol.
-    ///
-    /// This uses the extended section index if present.
-    pub fn symbol_section(
-        &self,
-        endian: Elf::Endian,
-        symbol: &Elf::Sym,
-        index: SymbolIndex,
-    ) -> read::Result<Option<SectionIndex>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Return the symbol name for the given symbol.
-    pub fn symbol_name(&self, endian: Elf::Endian, symbol: &Elf::Sym) -> read::Result<&'data [u8]> { unreachable!() 
-
-}
 
     /// Construct a map from addresses to a user-defined map entry.
     pub fn map<Entry: SymbolMapEntry, F: Fn(&'data Elf::Sym) -> Option<Entry>>(
@@ -342,22 +282,8 @@ where
 }
 
 impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> ElfSymbol<'data, 'file, Elf, R> {
-    /// Get the endianness of the ELF file.
-    pub fn endian(&self) -> Elf::Endian { unreachable!() 
 
-}
 
-    /// Return a reference to the raw symbol structure.
-    #[inline]
-    #[deprecated(note = "Use `elf_symbol` instead")]
-    pub fn raw_symbol(&self) -> &'data Elf::Sym { unreachable!() 
-
-}
-
-    /// Get the raw ELF symbol structure.
-    pub fn elf_symbol(&self) -> &'data Elf::Sym { unreachable!() 
-
-}
 }
 
 impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> read::private::Sealed

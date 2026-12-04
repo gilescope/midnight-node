@@ -55,18 +55,7 @@ impl<Block: BlockT> BlockId<Block> {
 		BlockId::Number(number)
 	}
 
-	/// Check if this block ID refers to the pre-genesis state.
-	pub fn is_pre_genesis(&self) -> bool { unreachable!() 
 
-
-
-
-}
-
-	/// Create a block ID for a pre-genesis state.
-	pub fn pre_genesis() -> Self { unreachable!() 
-
-}
 }
 
 impl<Block: BlockT> Copy for BlockId<Block> {}

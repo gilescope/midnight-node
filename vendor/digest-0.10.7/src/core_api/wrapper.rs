@@ -72,12 +72,6 @@ where
 
 }
 
-    /// Decompose wrapper into inner parts.
-    #[inline]
-    pub fn decompose(self) -> (T, Buffer<T>) { unreachable!() 
-
-
-}
 }
 
 impl<T> KeySizeUser for CoreWrapper<T>

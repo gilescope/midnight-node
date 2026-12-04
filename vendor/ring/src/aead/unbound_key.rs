@@ -43,11 +43,6 @@ impl UnboundKey {
         })
     }
 
-    /// The key's AEAD algorithm.
-    #[inline]
-    pub fn algorithm(&self) -> &'static Algorithm { unreachable!() 
-
-}
 
     #[inline]
     pub(super) fn into_inner(self) -> LessSafeKey {

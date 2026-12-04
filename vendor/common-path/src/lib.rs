@@ -35,35 +35,6 @@ extern crate rand;
 
 use std::path::{Path, PathBuf};
 
-/// Find the common prefix, if any, between any number of paths
-///
-/// # Example
-///
-/// ```rust
-/// # extern crate common_path;
-/// use std::path::{PathBuf, Path};
-/// use common_path::common_path_all;
-///
-/// # fn main() {
-/// let baz = Path::new("/foo/bar/baz");
-/// let quux = Path::new("/foo/bar/quux");
-/// let foo = Path::new("/foo/bar/foo");
-/// let prefix = common_path_all(vec![baz, quux, foo]).unwrap();
-/// assert_eq!(prefix, Path::new("/foo/bar").to_path_buf());
-/// # }
-/// ```
-pub fn common_path_all<'a>(paths: impl IntoIterator<Item = &'a Path>) -> Option<PathBuf> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Find the common prefix, if any, between 2 paths
 ///

@@ -59,18 +59,6 @@ pub struct MergeBy<I: Iterator, J: Iterator, F> {
     cmp_fn: F,
 }
 
-/// Create a `MergeBy` iterator.
-pub fn merge_by_new<I, J, F>(a: I, b: J, cmp: F) -> MergeBy<I::IntoIter, J::IntoIter, F>
-where
-    I: IntoIterator,
-    J: IntoIterator<Item = I::Item>,
-{ unreachable!() 
-
-
-
-
-
-}
 
 /// Return an iterator adaptor that merge-joins items from the two base iterators in ascending order.
 ///

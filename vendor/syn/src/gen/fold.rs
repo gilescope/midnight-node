@@ -3285,12 +3285,6 @@ where
         output: f.fold_return_type(node.output),
     }
 }
-pub fn fold_span<F>(f: &mut F, node: proc_macro2::Span) -> proc_macro2::Span
-where
-    F: Fold + ?Sized,
-{ unreachable!() 
-
-}
 #[cfg(feature = "full")]
 #[cfg_attr(docsrs, doc(cfg(feature = "full")))]
 pub fn fold_static_mutability<F>(

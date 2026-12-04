@@ -46,38 +46,6 @@ where
     E: Endian,
     R: ReadRef<'data>,
 {
-    /// Return the suffixes of the subcache files given the data of the main cache file.
-    ///
-    /// Each of these should be appended to the path of the main cache file.
-    pub fn subcache_suffixes(data: R) -> Result<Vec<String>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Parse the raw dyld shared cache data.
     ///
@@ -153,39 +121,10 @@ where
 
 }
 
-    /// Get the architecture type of the file.
-    pub fn architecture(&self) -> Architecture { unreachable!() 
-
-}
-
-    /// Get the endianness of the file.
-    #[inline]
-    pub fn endianness(&self) -> Endianness { unreachable!() 
 
 
 
 
-
-}
-
-    /// Get the data of the main cache file.
-    #[inline]
-    pub fn data(&self) -> R { unreachable!() 
-
-}
-
-    /// Return true if the file is little endian, false if it is big endian.
-    pub fn is_little_endian(&self) -> bool { unreachable!() 
-
-}
-
-    /// Iterate over the images in this cache.
-    pub fn images<'cache>(&'cache self) -> DyldCacheImageIterator<'data, 'cache, E, R> { unreachable!() 
-
-
-
-
-}
 
     /// Return all the mappings in this cache.
     pub fn mappings<'cache>(
@@ -197,16 +136,6 @@ where
             .flat_map(move |file| file.mappings(endian))
     }
 
-    /// Find the address in a mapping and return the cache or subcache data it was found in,
-    /// together with the translated file offset.
-    pub fn data_and_offset_for_address(&self, address: u64) -> Option<(R, u64)> { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 /// The data for one file in the cache.
@@ -225,30 +154,7 @@ where
     E: Endian,
     R: ReadRef<'data>,
 {
-    /// Return an iterator for the mappings.
-    fn mappings(&self, endian: E) -> DyldCacheMappingIterator<'data, E, R> { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-    /// Find the file offset an address in the mappings.
-    fn address_to_file_offset(&self, endian: E, address: u64) -> Option<u64> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 /// An iterator over all the images (dylibs) in the dyld shared cache.
@@ -294,32 +200,9 @@ where
     E: Endian,
     R: ReadRef<'data>,
 {
-    /// Return the raw data structure for this image.
-    pub fn info(&self) -> &'data macho::DyldCacheImageInfo<E> { unreachable!() 
-
-}
-
-    /// The file system path of this image.
-    pub fn path(&self) -> Result<&'data str> { unreachable!() 
 
 
 
-
-}
-
-    /// The subcache data which contains the Mach-O header for this image,
-    /// together with the file offset at which this image starts.
-    pub fn image_data_and_offset(&self) -> Result<(R, u64)> { unreachable!() 
-
-
-
-
-}
-
-    /// Parse this image into an Object.
-    pub fn parse_object(&self) -> Result<File<'data, R>> { unreachable!() 
-
-}
 }
 
 /// The array of mappings for a single dyld cache file.
@@ -421,115 +304,12 @@ where
     E: Endian,
     R: ReadRef<'data>,
 {
-    /// The mapping address
-    pub fn address(&self) -> u64 { unreachable!() 
 
 
 
 
-}
 
-    /// The mapping size
-    pub fn size(&self) -> u64 { unreachable!() 
 
-
-
-
-}
-
-    /// The mapping file offset
-    pub fn file_offset(&self) -> u64 { unreachable!() 
-
-
-
-
-}
-
-    /// The mapping maximum protection
-    pub fn max_prot(&self) -> u32 { unreachable!() 
-
-
-
-
-}
-
-    /// The mapping initial protection
-    pub fn init_prot(&self) -> u32 { unreachable!() 
-
-
-
-
-}
-
-    /// The mapping data
-    pub fn data(&self) -> Result<&'data [u8]> { unreachable!() 
-
-
-
-}
-
-    /// Relocations for the mapping
-    pub fn relocations(&self) -> Result<DyldCacheRelocationIterator<'data, E, R>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// The slide info for a dyld cache mapping, including variable length arrays.
@@ -944,205 +724,14 @@ impl<E: Endian> macho::DyldCacheHeader<E> {
 
 }
 
-    /// Returns (arch, endian) based on the magic string.
-    pub fn parse_magic(&self) -> Result<(Architecture, E)> { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Return the mapping information table.
-    pub fn mappings<'data, R: ReadRef<'data>>(
-        &self,
-        endian: E,
-        data: R,
-    ) -> Result<DyldCacheMappingSlice<'data, E>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Return the information about subcaches, if present.
-    ///
-    /// Returns `None` for dyld caches produced before dyld-940 (macOS 12).
-    pub fn subcaches<'data, R: ReadRef<'data>>(
-        &self,
-        endian: E,
-        data: R,
-    ) -> Result<Option<DyldSubCacheSlice<'data, E>>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Return the UUID for the .symbols subcache, if present.
-    pub fn symbols_subcache_uuid(&self, endian: E) -> Option<[u8; 16]> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Return the image information table.
-    pub fn images<'data, R: ReadRef<'data>>(
-        &self,
-        endian: E,
-        data: R,
-    ) -> Result<&'data [macho::DyldCacheImageInfo<E>]> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<E: Endian> macho::DyldCacheImageInfo<E> {
-    /// The file system path of this image.
-    ///
-    /// `data` should be the main cache file, not the subcache containing the image.
-    pub fn path<'data, R: ReadRef<'data>>(&self, endian: E, data: R) -> Result<&'data [u8]> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<E: Endian> macho::DyldCacheMappingAndSlideInfo<E> {
-    /// Return the (optional) array of slide information structs
-    pub fn slide<'data, R: ReadRef<'data>>(
-        &self,
-        endian: E,
-        data: R,
-    ) -> Result<DyldCacheSlideInfo<'data, E>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

@@ -33,10 +33,6 @@ impl<St: TryStream> TryChunks<St> {
 
 }
 
-    fn take(self: Pin<&mut Self>) -> Vec<St::Ok> { unreachable!() 
-
-
-}
 
     delegate_access_inner!(stream, St, (. .));
 }

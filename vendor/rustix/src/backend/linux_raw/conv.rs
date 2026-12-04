@@ -175,23 +175,8 @@ pub(super) unsafe fn raw_fd<'a, Num: ArgNumber>(fd: RawFd) -> ArgReg<'a, Num> { 
 
 }
 
-/// Deliberately pass `-1` to a file-descriptor argument, for system calls
-/// like `mmap` where this indicates the argument is omitted.
-#[inline]
-pub(super) fn no_fd<'a, Num: ArgNumber>() -> ArgReg<'a, Num> { unreachable!() 
-
-}
-
-#[inline]
-pub(super) fn slice_just_addr<T: Sized, Num: ArgNumber>(v: &[T]) -> ArgReg<'_, Num> { unreachable!() 
 
 
-}
-
-#[inline]
-pub(super) fn slice_just_addr_mut<T: Sized, Num: ArgNumber>(v: &mut [T]) -> ArgReg<'_, Num> { unreachable!() 
-
-}
 
 #[inline]
 pub(super) fn slice<T: Sized, Num0: ArgNumber, Num1: ArgNumber>(
@@ -213,10 +198,6 @@ pub(super) fn by_ref<T: Sized, Num: ArgNumber>(t: &T) -> ArgReg<'_, Num> { unrea
 
 }
 
-#[inline]
-pub(super) fn by_mut<T: Sized, Num: ArgNumber>(t: &mut T) -> ArgReg<'_, Num> { unreachable!() 
-
-}
 
 /// Convert an optional mutable reference into a `usize` for passing to a
 /// syscall.
@@ -230,17 +211,6 @@ pub(super) fn opt_mut<T: Sized, Num: ArgNumber>(t: Option<&mut T>) -> ArgReg<'_,
 
 }
 
-/// Convert an optional immutable reference into a `usize` for passing to a
-/// syscall.
-#[inline]
-pub(super) fn opt_ref<T: Sized, Num: ArgNumber>(t: Option<&T>) -> ArgReg<'_, Num> { unreachable!() 
-
-
-
-
-
-
-}
 
 /// Convert a `c_int` into an `ArgReg`.
 ///
@@ -963,43 +933,7 @@ pub(super) unsafe fn ret_usize_infallible(raw: RetReg<R0>) -> usize { unreachabl
 
 }
 
-/// Convert a `c_int` returned from a syscall that effectively always
-/// returns a `c_int`.
-///
-/// # Safety
-///
-/// This function must only be used with return values from infallible
-/// syscalls.
-#[inline]
-pub(super) unsafe fn ret_c_int_infallible(raw: RetReg<R0>) -> c::c_int { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-/// Convert a `c_uint` returned from a syscall that effectively always
-/// returns a `c_uint`.
-///
-/// # Safety
-///
-/// This function must only be used with return values from infallible
-/// syscalls.
-#[inline]
-pub(super) unsafe fn ret_c_uint_infallible(raw: RetReg<R0>) -> c::c_uint { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 /// Convert a `usize` returned from a syscall that effectively returns an
 /// `OwnedFd` on success.
@@ -1029,9 +963,3 @@ pub(super) unsafe fn ret_discarded_fd(raw: RetReg<R0>) -> io::Result<()> { unrea
 
 }
 
-/// Convert a `usize` returned from a syscall that effectively returns a
-/// `*mut c_void` on success.
-#[inline]
-pub(super) fn ret_void_star(raw: RetReg<R0>) -> io::Result<*mut c::c_void> { unreachable!() 
-
-}

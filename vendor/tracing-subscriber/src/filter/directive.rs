@@ -144,13 +144,6 @@ impl DirectiveSet<StaticDirective> {
         }
     }
 
-    /// Same as `enabled` above, but skips `Directive`'s with fields.
-    pub(crate) fn target_enabled(&self, target: &str, level: &Level) -> bool { unreachable!() 
-
-
-
-
-}
 
     pub(crate) fn directives_for_target<'a>(
         &'a self,
@@ -405,11 +398,6 @@ impl ParseError {
         }
     }
 
-    pub(crate) fn msg(s: &'static str) -> Self { unreachable!() 
-
-
-
-}
 }
 
 impl fmt::Display for ParseError {

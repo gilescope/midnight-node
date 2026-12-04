@@ -48,10 +48,6 @@ impl TransactionType {
 		matches!(self, Self::Host)
 	}
 
-	/// Is `self` set to [`Self::Runtime`].
-	pub fn is_runtime(self) -> bool { unreachable!() 
-
-}
 }
 
 /// Marker trait for types that should be registered as [`Externalities`](crate::Externalities)
@@ -275,10 +271,6 @@ impl Extensions {
 		self.extensions.insert(type_id, Box::new(ext));
 	}
 
-	/// Returns `true` if an extension for the given `type_id` is already registered.
-	pub fn is_registered(&self, type_id: TypeId) -> bool { unreachable!() 
-
-}
 
 	/// Register extension `extension` using the given `type_id`.
 	pub fn register_with_type_id(

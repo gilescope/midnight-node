@@ -637,20 +637,6 @@ impl Uri {
         self.authority().and_then(|a| a.port())
     }
 
-    /// Get the port of this `Uri` as a `u16`.
-    ///
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use http::{Uri, uri::Port};
-    /// let uri: Uri = "http://example.org:80/hello/world".parse().unwrap();
-    ///
-    /// assert_eq!(uri.port_u16(), Some(80));
-    /// ```
-    pub fn port_u16(&self) -> Option<u16> { unreachable!() 
-
-}
 
     /// Get the query string of this `Uri`, starting after the `?`.
     ///

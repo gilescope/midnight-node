@@ -38,10 +38,6 @@ where
 
 }
 
-    /// Check if `k` is a valid key in the map.
-    pub fn is_valid(&self, k: K) -> bool { unreachable!() 
-
-}
 
     /// Get the element at `k` if it exists.
     pub fn get(&self, k: K) -> Option<&V> { unreachable!() 
@@ -63,35 +59,15 @@ where
 
 }
 
-    /// Iterate over all the keys in this map.
-    pub fn keys(&self) -> Keys<K> { unreachable!() 
 
-}
 
-    /// Iterate over all the values in this map.
-    pub fn values(&self) -> slice::Iter<'_, V> { unreachable!() 
-
-}
-
-    /// Iterate over all the values in this map, mutable edition.
-    pub fn values_mut(&mut self) -> slice::IterMut<'_, V> { unreachable!() 
-
-}
 
     /// Iterate over all the keys and values in this map.
     pub fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
 
 }
 
-    /// Iterate over all the keys and values in this map, mutable edition.
-    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> { unreachable!() 
 
-}
-
-    /// Returns the last element that was inserted in the map.
-    pub fn last(&self) -> Option<&V> { unreachable!() 
-
-}
 }
 
 /// Immutable indexing into a `BoxedSlice`.

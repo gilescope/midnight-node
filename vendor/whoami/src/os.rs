@@ -86,10 +86,6 @@ pub(crate) trait Target: Sized {
 }
 
 // This is only used on some platforms
-#[allow(dead_code)]
-fn err_missing_record() -> Error { unreachable!() 
-
-}
 
 // This is only used on some platforms
 #[allow(dead_code)]
@@ -104,33 +100,3 @@ fn err_empty_record() -> Error {
 }
 
 // This is only used on some platforms
-#[allow(dead_code)]
-fn unix_lang() -> Result<String> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

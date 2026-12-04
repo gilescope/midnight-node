@@ -111,14 +111,6 @@ impl<T> TypeDefVariant<T>
 where
     T: Form,
 {
-    /// Returns the variants of a variant type
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn variants(&self) -> &[Variant<T>] { unreachable!() 
-
-}
 }
 
 /// A struct enum variant with either named (struct) or unnamed (tuple struct)
@@ -211,14 +203,6 @@ where
 
 }
 
-    /// Returns the fields of the struct variant.
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn fields(&self) -> &[Field<T>] { unreachable!() 
-
-}
 
     /// Returns the index of the variant.
     #[deprecated(
@@ -229,12 +213,4 @@ where
 
 }
 
-    /// Returns the documentation of the variant.
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn docs(&self) -> &[T::String] { unreachable!() 
-
-}
 }

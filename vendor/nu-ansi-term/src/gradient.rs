@@ -61,28 +61,6 @@ impl Gradient {
 }
 }
 
-#[allow(dead_code)]
-pub fn build_all_gradient_text(text: &str, foreground: Gradient, background: Gradient) -> String { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TargetGround {

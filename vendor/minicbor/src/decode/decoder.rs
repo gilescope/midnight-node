@@ -33,27 +33,8 @@ impl<'b> Decoder<'b> {
 
 }
 
-    /// Set the current decode position.
-    pub fn set_position(&mut self, pos: usize) { unreachable!() 
-
-}
-
-    /// Get a reference to the input bytes.
-    pub fn input(&self) -> &'b [u8] { unreachable!() 
-
-}
-
-    /// Get a decoding probe to look ahead what is coming next.
-    ///
-    /// This will not affect the decoding state of `self` and after the
-    /// returned `Probe` has been dropped, decoding can continue from
-    /// its current position as if `probe` was never called.
-    pub fn probe<'a>(&'a mut self) -> Probe<'a, 'b> { unreachable!() 
 
 
-
-
-}
 
     /// Decode a `bool` value.
     pub fn bool(&mut self) -> Result<bool, Error> { unreachable!() 
@@ -183,25 +164,6 @@ impl<'b> Decoder<'b> {
 
 }
 
-    /// Decode a CBOR integer.
-    ///
-    /// See [`Int`] for details regarding the value range of CBOR integers.
-    pub fn int(&mut self) -> Result<Int, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Decode a half float (`f16`) and return it in an `f32`.
     ///
@@ -252,82 +214,9 @@ impl<'b> Decoder<'b> {
 
 }
 
-    /// Decode a byte slice.
-    ///
-    /// This only decodes byte slices of definite lengths.
-    /// See [`Decoder::bytes_iter`] for indefinite byte slice support.
-    pub fn bytes(&mut self) -> Result<&'b [u8], Error> { unreachable!() 
 
 
 
-
-
-
-
-
-
-}
-
-    /// Iterate over byte slices.
-    ///
-    /// This supports indefinite byte slices by returing a byte slice on each
-    /// iterator step. If a single definite slice is decoded the iterator will
-    /// only yield one item.
-    pub fn bytes_iter(&mut self) -> Result<BytesIter<'_, 'b>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Decode a string slice.
-    ///
-    /// This only decodes string slices of definite lengths.
-    /// See [`Decoder::str_iter`] for indefinite string slice support.
-    pub fn str(&mut self) -> Result<&'b str, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Iterate over string slices.
-    ///
-    /// This supports indefinite string slices by returing a string slice on
-    /// each iterator step. If a single definite slice is decoded the iterator
-    /// will only yield one item.
-    pub fn str_iter(&mut self) -> Result<StrIter<'_, 'b>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Begin decoding an array.
     ///
@@ -348,18 +237,6 @@ impl<'b> Decoder<'b> {
 
 }
 
-    /// Iterate over all array elements.
-    ///
-    /// This supports indefinite and definite length arrays and uses the
-    /// [`Decode`] trait to decode each element. Consequently *only
-    /// homogenous arrays are supported by this method*.
-    pub fn array_iter<T>(&mut self) -> Result<ArrayIter<'_, 'b, T>, Error>
-    where
-        T: Decode<'b, ()>
-    { unreachable!() 
-
-
-}
 
     /// Iterate over all array elements.
     ///
@@ -393,33 +270,7 @@ impl<'b> Decoder<'b> {
 
 }
 
-    /// Iterate over all map entries.
-    ///
-    /// This supports indefinite and definite length maps and uses the
-    /// [`Decode`] trait to decode each key and value. Consequently *only
-    /// homogenous maps are supported by this method*.
-    pub fn map_iter<K, V>(&mut self) -> Result<MapIter<'_, 'b, K, V>, Error>
-    where
-        K: Decode<'b, ()>,
-        V: Decode<'b, ()>
-    { unreachable!() 
 
-
-}
-
-    /// Iterate over all map entries.
-    ///
-    /// This supports indefinite and definite length maps and uses the
-    /// [`Decode`] trait to decode each key and value. Consequently *only
-    /// homogenous maps are supported by this method*.
-    pub fn map_iter_with<'a, C, K, V>(&'a mut self, ctx: &'a mut C) -> Result<MapIterWithCtx<'a, 'b, C, K, V>, Error>
-    where
-        K: Decode<'b, C>,
-        V: Decode<'b, C>
-    { unreachable!() 
-
-
-}
 
     /// Decode a CBOR tag.
     pub fn tag(&mut self) -> Result<Tag, Error> { unreachable!() 
@@ -433,44 +284,9 @@ impl<'b> Decoder<'b> {
 
 }
 
-    /// Decode a CBOR null value.
-    pub fn null(&mut self) -> Result<(), Error> { unreachable!() 
 
 
 
-
-
-
-
-}
-
-    /// Decode a CBOR undefined value.
-    pub fn undefined(&mut self) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Decode a CBOR simple value.
-    pub fn simple(&mut self) -> Result<u8, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Inspect the CBOR type at the current position.
-    pub fn datatype(&self) -> Result<Type, Error> { unreachable!() 
-
-}
 
     /// Iterate over a series of CBOR tokens.
     #[cfg(feature = "half")]
@@ -648,19 +464,6 @@ impl<'b> Decoder<'b> {
 
 }
 
-    /// Decode a `u64` value beginning with `b`.
-    pub(crate) fn unsigned(&mut self, b: u8, p: usize) -> Result<u64, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Get the byte at the current position.
     fn current(&self) -> Result<u8, Error> { unreachable!() 
@@ -686,23 +489,7 @@ impl<'b> Decoder<'b> {
 
 }
 
-    /// Consume and return *n* bytes starting at the current position.
-    fn read_slice(&mut self, n: usize) -> Result<&'b [u8], Error> { unreachable!() 
 
-
-
-
-
-}
-
-    /// Consume and return *N* bytes starting at the current position.
-    fn read_array<const N: usize>(&mut self) -> Result<[u8; N], Error> { unreachable!() 
-
-
-
-
-
-}
 
     /// Map the given byte to a [`Type`].
     fn type_of(&self, n: u8) -> Result<Type, Error> { unreachable!() 
@@ -1012,17 +799,6 @@ impl<T> State<T>
 where
     usize: TryFrom<T>
 {
-    fn into_size_hint(self) -> (usize, Option<usize>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A decoding probe to to look ahead what comes next.
@@ -1066,13 +842,4 @@ pub(crate) fn info_of(b: u8) -> u8 { unreachable!()
 
 }
 
-fn u64_to_usize(n: u64, pos: usize) -> Result<usize, Error> { unreachable!() 
 
-}
-
-fn try_as<A, B>(val: A, msg: &'static str, pos: usize) -> Result<B, Error>
-where
-    A: TryInto<B> + Into<u64> + Copy
-{ unreachable!() 
-
-}

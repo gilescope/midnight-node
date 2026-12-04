@@ -400,21 +400,6 @@ impl Fp {
         });
         (borrow as u8) & 1 == 1
     }
-    #[doc = r" Returns whether or not this element is strictly lexicographically"]
-    #[doc = r" larger than its negation."]
-    pub fn lexicographically_largest(&self) -> Choice { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 impl ff::Field for Fp {
     const ZERO: Self = Self::zero();

@@ -109,42 +109,7 @@ where
         }
     }
 
-    /// Construct a NameServerPool from a set of name server configs
-    pub fn from_config(
-        name_servers: NameServerConfigGroup,
-        options: ResolverOpts,
-        conn_provider: P,
-    ) -> Self { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    #[doc(hidden)]
-    pub fn from_nameservers(
-        options: ResolverOpts,
-        datagram_conns: Vec<NameServer<P>>,
-        stream_conns: Vec<NameServer<P>>,
-    ) -> Self { unreachable!() 
-
-
-
-
-
-}
 
     #[cfg(test)]
     #[allow(dead_code)]

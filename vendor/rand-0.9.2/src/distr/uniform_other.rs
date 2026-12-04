@@ -41,13 +41,6 @@ const CHAR_SURROGATE_START: u32 = 0xD800;
 /// UTF-16 surrogate range size
 const CHAR_SURROGATE_LEN: u32 = 0xE000 - CHAR_SURROGATE_START;
 
-/// Convert `char` to compressed `u32`
-fn char_to_comp_u32(c: char) -> u32 { unreachable!() 
-
-
-
-
-}
 
 impl UniformSampler for UniformChar {
     type X = char;

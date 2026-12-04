@@ -14,9 +14,6 @@ impl SafeVec {
 
 }
 
-    pub fn inner_mut(&mut self) -> &mut Vec<u8> { unreachable!() 
-
-}
 }
 
 impl Drop for SafeVec {

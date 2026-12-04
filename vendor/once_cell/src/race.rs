@@ -111,50 +111,8 @@ impl OnceNonZeroUsize {
 
 }
 
-    /// Gets the contents of the cell, initializing it with `f` if the cell was
-    /// empty.
-    ///
-    /// If several threads concurrently run `get_or_init`, more than one `f` can
-    /// be called. However, all threads will return the same value, produced by
-    /// some `f`.
-    pub fn get_or_init<F>(&self, f: F) -> NonZeroUsize
-    where
-        F: FnOnce() -> NonZeroUsize,
-    { unreachable!() 
 
 
-
-
-
-}
-
-    /// Gets the contents of the cell, initializing it with `f` if
-    /// the cell was empty. If the cell was empty and `f` failed, an
-    /// error is returned.
-    ///
-    /// If several threads concurrently run `get_or_init`, more than one `f` can
-    /// be called. However, all threads will return the same value, produced by
-    /// some `f`.
-    pub fn get_or_try_init<F, E>(&self, f: F) -> Result<NonZeroUsize, E>
-    where
-        F: FnOnce() -> Result<NonZeroUsize, E>,
-    { unreachable!() 
-
-
-
-
-}
-
-    #[cold]
-    #[inline(never)]
-    fn init<E>(&self, f: impl FnOnce() -> Result<NonZeroUsize, E>) -> Result<NonZeroUsize, E> { unreachable!() 
-
-
-
-
-
-
-}
 
     #[inline(always)]
     fn compare_exchange(&self, val: NonZeroUsize) -> Result<usize, usize> {
@@ -190,42 +148,9 @@ impl OnceBool {
 
 }
 
-    /// Gets the contents of the cell, initializing it with `f` if the cell was
-    /// empty.
-    ///
-    /// If several threads concurrently run `get_or_init`, more than one `f` can
-    /// be called. However, all threads will return the same value, produced by
-    /// some `f`.
-    pub fn get_or_init<F>(&self, f: F) -> bool
-    where
-        F: FnOnce() -> bool,
-    { unreachable!() 
 
-}
 
-    /// Gets the contents of the cell, initializing it with `f` if
-    /// the cell was empty. If the cell was empty and `f` failed, an
-    /// error is returned.
-    ///
-    /// If several threads concurrently run `get_or_init`, more than one `f` can
-    /// be called. However, all threads will return the same value, produced by
-    /// some `f`.
-    pub fn get_or_try_init<F, E>(&self, f: F) -> Result<bool, E>
-    where
-        F: FnOnce() -> Result<bool, E>,
-    { unreachable!() 
 
-}
-
-    #[inline]
-    fn from_usize(value: NonZeroUsize) -> bool { unreachable!() 
-
-}
-
-    #[inline]
-    fn to_usize(value: bool) -> NonZeroUsize { unreachable!() 
-
-}
 }
 
 /// A thread-safe cell which can be written to only once.
@@ -272,49 +197,8 @@ impl<'a, T> OnceRef<'a, T> {
 
 }
 
-    /// Gets the contents of the cell, initializing it with `f` if the cell was
-    /// empty.
-    ///
-    /// If several threads concurrently run `get_or_init`, more than one `f` can
-    /// be called. However, all threads will return the same value, produced by
-    /// some `f`.
-    pub fn get_or_init<F>(&self, f: F) -> &'a T
-    where
-        F: FnOnce() -> &'a T,
-    { unreachable!() 
 
 
-
-
-
-}
-
-    /// Gets the contents of the cell, initializing it with `f` if
-    /// the cell was empty. If the cell was empty and `f` failed, an
-    /// error is returned.
-    ///
-    /// If several threads concurrently run `get_or_init`, more than one `f` can
-    /// be called. However, all threads will return the same value, produced by
-    /// some `f`.
-    pub fn get_or_try_init<F, E>(&self, f: F) -> Result<&'a T, E>
-    where
-        F: FnOnce() -> Result<&'a T, E>,
-    { unreachable!() 
-
-
-
-
-}
-
-    #[cold]
-    #[inline(never)]
-    fn init<E>(&self, f: impl FnOnce() -> Result<&'a T, E>) -> Result<&'a T, E> { unreachable!() 
-
-
-
-
-
-}
 
     #[inline(always)]
     fn compare_exchange(&self, value: &'a T) -> Result<(), *const T> {

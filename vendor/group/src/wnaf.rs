@@ -290,53 +290,10 @@ impl<G: Group + memuse::DynamicUsage> memuse::DynamicUsage for Wnaf<(), Vec<G>, 
 }
 
 impl<G: WnafGroup> Wnaf<(), Vec<G>, Vec<i64>> {
-    /// Given a base and a number of scalars, compute a window table and return a `Wnaf` object that
-    /// can perform exponentiations with `.scalar(..)`.
-    pub fn base(&mut self, base: G, num_scalars: usize) -> Wnaf<usize, &[G], &mut Vec<i64>> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Given a scalar, compute its wNAF representation and return a `Wnaf` object that can perform
-    /// exponentiations with `.base(..)`.
-    pub fn scalar(&mut self, scalar: &<G as Group>::Scalar) -> Wnaf<usize, &mut Vec<G>, &[i64]> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, G: Group> Wnaf<usize, &'a [G], &'a mut Vec<i64>> {
-    /// Constructs new space for the scalar representation while borrowing
-    /// the computed window table, for sending the window table across threads.
-    pub fn shared(&self) -> Wnaf<usize, &'a [G], Vec<i64>> { unreachable!() 
-
-
-
-
-
-}
 }
 
 #[cfg(feature = "wnaf-memuse")]
@@ -352,16 +309,6 @@ impl<G: Group> memuse::DynamicUsage for Wnaf<usize, &[G], Vec<i64>> {
 }
 
 impl<'a, G: Group> Wnaf<usize, &'a mut Vec<G>, &'a [i64]> {
-    /// Constructs new space for the window table while borrowing
-    /// the computed scalar representation, for sending the scalar representation
-    /// across threads.
-    pub fn shared(&self) -> Wnaf<usize, Vec<G>, &'a [i64]> { unreachable!() 
-
-
-
-
-
-}
 }
 
 #[cfg(feature = "wnaf-memuse")]
@@ -377,25 +324,9 @@ impl<G: Group + memuse::DynamicUsage> memuse::DynamicUsage for Wnaf<usize, Vec<G
 }
 
 impl<B, S: AsRef<[i64]>> Wnaf<usize, B, S> {
-    /// Performs exponentiation given a base.
-    pub fn base<G: Group>(&mut self, base: G) -> G
-    where
-        B: AsMut<Vec<G>>,
-    { unreachable!() 
-
-
-}
 }
 
 impl<B, S: AsMut<Vec<i64>>> Wnaf<usize, B, S> {
-    /// Performs exponentiation given a scalar.
-    pub fn scalar<G: Group>(&mut self, scalar: &<G as Group>::Scalar) -> G
-    where
-        B: AsRef<[G]>,
-    { unreachable!() 
-
-
-}
 }
 
 /// A "w-ary non-adjacent form" scalar, that uses precomputation to improve the speed of

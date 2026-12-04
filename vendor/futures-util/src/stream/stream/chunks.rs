@@ -32,10 +32,6 @@ impl<St: Stream> Chunks<St> {
 
 }
 
-    fn take(self: Pin<&mut Self>) -> Vec<St::Item> { unreachable!() 
-
-
-}
 
     delegate_access_inner!(stream, St, (.));
 }

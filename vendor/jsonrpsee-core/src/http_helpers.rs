@@ -210,13 +210,6 @@ pub fn read_header_value(headers: &http::header::HeaderMap, header_name: http::h
 	}
 }
 
-/// Returns an iterator of all values for a given a header name
-pub fn read_header_values<'a>(
-	headers: &'a http::header::HeaderMap,
-	header_name: &str,
-) -> http::header::GetAll<'a, http::header::HeaderValue> { unreachable!() 
-
-}
 
 #[cfg(test)]
 mod tests {

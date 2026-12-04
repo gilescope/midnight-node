@@ -617,16 +617,6 @@ impl Sign {
         }
     }
 
-    /// Returns either `+1` or `-1`
-    pub fn signum<I>(self) -> I
-    where
-        I: Signed,
-    { unreachable!() 
-
-
-
-
-}
 }
 
 // At least for primitive types this function does not incur runtime costs, since it is only called

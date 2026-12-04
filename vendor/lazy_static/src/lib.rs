@@ -181,28 +181,3 @@ pub trait LazyStatic {
     fn initialize(lazy: &Self);
 }
 
-/// Takes a shared reference to a lazy static and initializes
-/// it if it has not been already.
-///
-/// This can be used to control the initialization point of a lazy static.
-///
-/// Example:
-///
-/// ```rust
-/// use lazy_static::lazy_static;
-///
-/// lazy_static! {
-///     static ref BUFFER: Vec<u8> = (0..255).collect();
-/// }
-///
-/// fn main() {
-///     lazy_static::initialize(&BUFFER);
-///
-///     // ...
-///     work_with_initialized_data(&BUFFER);
-/// }
-/// # fn work_with_initialized_data(_: &[u8]) {}
-/// ```
-pub fn initialize<T: LazyStatic>(lazy: &T) { unreachable!() 
-
-}

@@ -11,16 +11,6 @@ impl WinconBytes {
 
 }
 
-    /// Strip the next segment of data
-    pub fn extract_next<'s>(&'s mut self, bytes: &'s [u8]) -> WinconBytesIter<'s> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 /// See [`WinconBytes`]
@@ -40,29 +30,6 @@ impl Iterator for WinconBytesIter<'_> {
 }
 }
 
-#[inline]
-fn next_bytes(
-    bytes: &mut &[u8],
-    parser: &mut anstyle_parse::Parser,
-    capture: &mut WinconCapture,
-) -> Option<(anstyle::Style, String)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[derive(Default, Clone, Debug, PartialEq, Eq)]
 struct WinconCapture {
@@ -284,19 +251,6 @@ enum ColorTarget {
     Underline,
 }
 
-fn to_ansi_color(digit: u16) -> Option<anstyle::AnsiColor> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod test {

@@ -52,20 +52,6 @@ impl<A, B> ArcUnion<A, B> {
 
 }
 
-    /// Returns true if the two values are pointer-equal.
-    #[inline]
-    pub fn ptr_eq(this: &Self, other: &Self) -> bool { unreachable!() 
-
-}
-
-    /// Reference count.
-    #[inline]
-    pub fn strong_count(this: &Self) -> usize { unreachable!() 
-
-}
-
-    /// Returns an enum representing a borrow of either A or B.
-    pub fn borrow(&self) -> ArcUnionBorrow<'_, A, B> { unreachable!() 
 
 
 
@@ -74,48 +60,6 @@ impl<A, B> ArcUnion<A, B> {
 
 
 
-
-}
-
-    /// Creates an `ArcUnion` from an instance of the first type.
-    #[inline]
-    pub fn from_first(other: Arc<A>) -> Self { unreachable!() 
-
-}
-
-    /// Creates an `ArcUnion` from an instance of the second type.
-    #[inline]
-    pub fn from_second(other: Arc<B>) -> Self { unreachable!() 
-
-}
-
-    /// Returns true if this `ArcUnion` contains the first type.
-    #[inline]
-    pub fn is_first(&self) -> bool { unreachable!() 
-
-}
-
-    /// Returns true if this `ArcUnion` contains the second type.
-    #[inline]
-    pub fn is_second(&self) -> bool { unreachable!() 
-
-}
-
-    /// Returns a borrow of the first type if applicable, otherwise `None`.
-    pub fn as_first(&self) -> Option<ArcBorrow<'_, A>> { unreachable!() 
-
-
-
-
-}
-
-    /// Returns a borrow of the second type if applicable, otherwise None.
-    pub fn as_second(&self) -> Option<ArcBorrow<'_, B>> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<A, B> Clone for ArcUnion<A, B> {
@@ -147,19 +91,4 @@ impl<A: fmt::Debug, B: fmt::Debug> fmt::Debug for ArcUnion<A, B> {
 }
 
 impl<'a, A, B> ArcUnionBorrow<'a, A, B> {
-    /// The reference count of this `Arc`.
-    ///
-    /// The number does not include borrowed pointers,
-    /// or temporary `Arc` pointers created with functions like
-    /// [`ArcBorrow::with_arc`].
-    ///
-    /// The function is called `strong_count` to mirror `std::sync::Arc::strong_count`,
-    /// however `triomphe::Arc` does not support weak references.
-    #[inline]
-    pub fn strong_count(this: &Self) -> usize { unreachable!() 
-
-
-
-
-}
 }

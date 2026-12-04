@@ -151,21 +151,7 @@ pub struct ClientHello<'a> {
 }
 
 impl<'a> ClientHello<'a> {
-    /// Get the server name indicator.
-    ///
-    /// Returns `None` if the client did not supply a SNI.
-    pub fn server_name(&self) -> Option<&str> { unreachable!() 
 
-
-
-}
-
-    /// Get the compatible signature schemes.
-    ///
-    /// Returns standard-specified default if the client omitted this extension.
-    pub fn signature_schemes(&self) -> &[SignatureScheme] { unreachable!() 
-
-}
 
     /// Get the ALPN protocol identifiers submitted by the client.
     ///
@@ -192,54 +178,10 @@ impl<'a> ClientHello<'a> {
         })
     }
 
-    /// Get cipher suites.
-    pub fn cipher_suites(&self) -> &[CipherSuite] { unreachable!() 
 
-}
 
-    /// Get the server certificate types offered in the ClientHello.
-    ///
-    /// Returns `None` if the client did not include a certificate type extension.
-    pub fn server_cert_types(&self) -> Option<&'a [CertificateType]> { unreachable!() 
 
-}
 
-    /// Get the client certificate types offered in the ClientHello.
-    ///
-    /// Returns `None` if the client did not include a certificate type extension.
-    pub fn client_cert_types(&self) -> Option<&'a [CertificateType]> { unreachable!() 
-
-}
-
-    /// Get the [certificate_authorities] extension sent by the client.
-    ///
-    /// Returns `None` if the client did not send this extension.
-    ///
-    /// [certificate_authorities]: https://datatracker.ietf.org/doc/html/rfc8446#section-4.2.4
-    pub fn certificate_authorities(&self) -> Option<&'a [DistinguishedName]> { unreachable!() 
-
-}
-
-    /// Get the [`named_groups`] extension sent by the client.
-    ///
-    /// This means different things in different versions of TLS:
-    ///
-    /// Originally it was introduced as the "[`elliptic_curves`]" extension for TLS1.2.
-    /// It described the elliptic curves supported by a client for all purposes: key
-    /// exchange, signature verification (for server authentication), and signing (for
-    /// client auth).  Later [RFC7919] extended this to include FFDHE "named groups",
-    /// but FFDHE groups in this context only relate to key exchange.
-    ///
-    /// In TLS1.3 it was renamed to "[`named_groups`]" and now describes all types
-    /// of key exchange mechanisms, and does not relate at all to elliptic curves
-    /// used for signatures.
-    ///
-    /// [`elliptic_curves`]: https://datatracker.ietf.org/doc/html/rfc4492#section-5.1.1
-    /// [RFC7919]: https://datatracker.ietf.org/doc/html/rfc7919#section-2
-    /// [`named_groups`]:https://datatracker.ietf.org/doc/html/rfc8446#section-4.2.7
-    pub fn named_groups(&self) -> Option<&'a [NamedGroup]> { unreachable!() 
-
-}
 }
 
 /// Common configuration for a set of server sessions.
@@ -518,31 +460,6 @@ impl ServerConfig {
 
 }
 
-    /// Create a builder for a server configuration with no default implementation details.
-    ///
-    /// This API must be used by `no_std` users.
-    ///
-    /// You must provide a specific [`TimeProvider`].
-    ///
-    /// You must provide a specific [`CryptoProvider`].
-    ///
-    /// This will use the provider's configured ciphersuites. You must additionally choose
-    /// which protocol versions to enable, using `with_protocol_versions` or
-    /// `with_safe_default_protocol_versions` and handling the `Result` in case a protocol
-    /// version is not supported by the provider's ciphersuites.
-    ///
-    /// For more information, see the [`ConfigBuilder`] documentation.
-    pub fn builder_with_details(
-        provider: Arc<CryptoProvider>,
-        time_provider: Arc<dyn TimeProvider>,
-    ) -> ConfigBuilder<Self, WantsVersions> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Return `true` if connections made with this `ServerConfig` will
     /// operate in FIPS mode.
@@ -562,10 +479,6 @@ impl ServerConfig {
         }
     }
 
-    /// Return the crypto provider used to construct this client configuration.
-    pub fn crypto_provider(&self) -> &Arc<CryptoProvider> { unreachable!() 
-
-}
 
     /// We support a given TLS version if it's quoted in the configured
     /// versions *and* at least one ciphersuite for this version is
@@ -967,30 +880,7 @@ impl UnbufferedServerConnection {
 
 }
 
-    /// Extract secrets, so they can be used when configuring kTLS, for example.
-    /// Should be used with care as it exposes secret key material.
-    #[deprecated = "dangerous_extract_secrets() does not support session tickets or \
-                    key updates, use dangerous_into_kernel_connection() instead"]
-    pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> { unreachable!() 
 
-}
-
-    /// Extract secrets and an [`KernelConnection`] object.
-    ///
-    /// This allows you use rustls to manage keys and then manage encryption and
-    /// decryption yourself (e.g. for kTLS).
-    ///
-    /// Should be used with care as it exposes secret key material.
-    ///
-    /// See the [`crate::kernel`] documentations for details on prerequisites
-    /// for calling this method.
-    pub fn dangerous_into_kernel_connection(
-        self,
-    ) -> Result<(ExtractedSecrets, KernelConnection<ServerConnectionData>), Error> { unreachable!() 
-
-
-
-}
 }
 
 impl Deref for UnbufferedServerConnection {
@@ -1008,13 +898,7 @@ impl DerefMut for UnbufferedServerConnection {
 }
 
 impl UnbufferedConnectionCommon<ServerConnectionData> {
-    pub(crate) fn pop_early_data(&mut self) -> Option<Vec<u8>> { unreachable!() 
 
-}
-
-    pub(crate) fn peek_early_data(&self) -> Option<&[u8]> { unreachable!() 
-
-}
 }
 
 /// Represents a `ClientHello` message received through the [`Acceptor`].
@@ -1027,29 +911,6 @@ pub struct Accepted {
 }
 
 impl Accepted {
-    /// Get the [`ClientHello`] for this connection.
-    pub fn client_hello(&self) -> ClientHello<'_> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Convert the [`Accepted`] into a [`ServerConnection`].
     ///
@@ -1087,15 +948,6 @@ impl Accepted {
 
 }
 
-    fn client_hello_payload<'a>(message: &'a Message<'_>) -> &'a ClientHelloPayload { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl Debug for Accepted {

@@ -113,10 +113,6 @@ pub trait Inspect<AccountId>: Sized {
 pub struct Dust<A, T: Inspect<A>>(pub T::Balance);
 
 impl<A, T: Balanced<A>> Dust<A, T> {
-	/// Convert `Dust` into an instance of `Credit`.
-	pub fn into_credit(self) -> Credit<A, T> { unreachable!() 
-
-}
 }
 
 /// A fungible token class where the balance can be set arbitrarily.

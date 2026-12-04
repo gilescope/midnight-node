@@ -70,17 +70,6 @@ impl<T, U, E> BoxService<T, U, E> {
 
 }
 
-    /// Returns a [`Layer`] for wrapping a [`Service`] in a [`BoxService`]
-    /// middleware.
-    ///
-    /// [`Layer`]: crate::Layer
-    pub fn layer<S>() -> LayerFn<fn(S) -> Self>
-    where
-        S: Service<T, Response = U, Error = E> + Send + 'static,
-        S::Future: Send + 'static,
-    { unreachable!() 
-
-}
 }
 
 impl<T, U, E> Service<T> for BoxService<T, U, E> {

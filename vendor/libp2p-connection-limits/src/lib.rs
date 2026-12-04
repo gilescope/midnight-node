@@ -80,11 +80,6 @@ impl Behaviour {
         }
     }
 
-    /// Returns a mutable reference to [`ConnectionLimits`].
-    /// > **Note**: A new limit will not be enforced against existing connections.
-    pub fn limits_mut(&mut self) -> &mut ConnectionLimits { unreachable!() 
-
-}
 }
 
 fn check_limit(limit: Option<u32>, current: usize, kind: Kind) -> Result<(), ConnectionDenied> {
@@ -106,9 +101,6 @@ pub struct Exceeded {
 }
 
 impl Exceeded {
-    pub fn limit(&self) -> u32 { unreachable!() 
-
-}
 }
 
 impl fmt::Display for Exceeded {
@@ -158,17 +150,7 @@ pub struct ConnectionLimits {
 }
 
 impl ConnectionLimits {
-    /// Configures the maximum number of concurrently incoming connections being established.
-    pub fn with_max_pending_incoming(mut self, limit: Option<u32>) -> Self { unreachable!() 
 
-
-}
-
-    /// Configures the maximum number of concurrently outgoing connections being established.
-    pub fn with_max_pending_outgoing(mut self, limit: Option<u32>) -> Self { unreachable!() 
-
-
-}
 
     /// Configures the maximum number of concurrent established inbound connections.
     pub fn with_max_established_incoming(mut self, limit: Option<u32>) -> Self {
@@ -176,22 +158,7 @@ impl ConnectionLimits {
         self
     }
 
-    /// Configures the maximum number of concurrent established outbound connections.
-    pub fn with_max_established_outgoing(mut self, limit: Option<u32>) -> Self { unreachable!() 
 
-
-}
-
-    /// Configures the maximum number of concurrent established connections (both
-    /// inbound and outbound).
-    ///
-    /// Note: This should be used in conjunction with
-    /// [`ConnectionLimits::with_max_established_incoming`] to prevent possible
-    /// eclipse attacks (all connections being inbound).
-    pub fn with_max_established(mut self, limit: Option<u32>) -> Self { unreachable!() 
-
-
-}
 
     /// Configures the maximum number of concurrent established connections per peer,
     /// regardless of direction (incoming or outgoing).

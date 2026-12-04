@@ -62,39 +62,4 @@ impl<'i> ColumnIndex<AnyStatement<'_>> for &'i str {
 }
 
 impl<'q> AnyStatement<'q> {
-    #[doc(hidden)]
-    pub fn try_from_statement<S>(
-        query: &'q str,
-        statement: &S,
-        column_names: Arc<HashMap<UStr, usize>>,
-    ) -> crate::Result<Self>
-    where
-        S: Statement<'q>,
-        AnyTypeInfo: for<'a> TryFrom<&'a <S::Database as Database>::TypeInfo, Error = Error>,
-        AnyColumn: for<'a> TryFrom<&'a <S::Database as Database>::Column, Error = Error>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

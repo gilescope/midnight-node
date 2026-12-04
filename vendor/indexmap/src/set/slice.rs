@@ -28,19 +28,10 @@ impl<T> Slice<T> {
         unsafe { &*(entries as *const [Bucket<T>] as *const Self) }
     }
 
-    pub(super) fn from_boxed(entries: Box<[Bucket<T>]>) -> Box<Self> { unreachable!() 
 
-}
-
-    fn into_boxed(self: Box<Self>) -> Box<[Bucket<T>]> { unreachable!() 
-
-}
 }
 
 impl<T> Slice<T> {
-    pub(crate) fn into_entries(self: Box<Self>) -> Vec<Bucket<T>> { unreachable!() 
-
-}
 
     /// Returns an empty slice.
     pub const fn new<'a>() -> &'a Self {
@@ -57,20 +48,7 @@ impl<T> Slice<T> {
         self.entries.is_empty()
     }
 
-    /// Get a value by index.
-    ///
-    /// Valid indices are `0 <= index < self.len()`.
-    pub fn get_index(&self, index: usize) -> Option<&T> { unreachable!() 
 
-}
-
-    /// Returns a slice of values in the given range of indices.
-    ///
-    /// Valid indices are `0 <= index < self.len()`.
-    pub fn get_range<R: RangeBounds<usize>>(&self, range: R) -> Option<&Self> { unreachable!() 
-
-
-}
 
     /// Get the first value.
     pub const fn first(&self) -> Option<&T> {
@@ -136,91 +114,12 @@ impl<T> Slice<T> {
 
 }
 
-    /// Search over a sorted set for a value.
-    ///
-    /// Returns the position where that value is present, or the position where it can be inserted
-    /// to maintain the sort. See [`slice::binary_search`] for more details.
-    ///
-    /// Computes in **O(log(n))** time, which is notably less scalable than looking the value up in
-    /// the set this is a slice from using [`IndexSet::get_index_of`], but this can also position
-    /// missing values.
-    pub fn binary_search(&self, x: &T) -> Result<usize, usize>
-    where
-        T: Ord,
-    { unreachable!() 
 
-}
 
-    /// Search over a sorted set with a comparator function.
-    ///
-    /// Returns the position where that value is present, or the position where it can be inserted
-    /// to maintain the sort. See [`slice::binary_search_by`] for more details.
-    ///
-    /// Computes in **O(log(n))** time.
-    #[inline]
-    pub fn binary_search_by<'a, F>(&'a self, mut f: F) -> Result<usize, usize>
-    where
-        F: FnMut(&'a T) -> Ordering,
-    { unreachable!() 
 
-}
 
-    /// Search over a sorted set with an extraction function.
-    ///
-    /// Returns the position where that value is present, or the position where it can be inserted
-    /// to maintain the sort. See [`slice::binary_search_by_key`] for more details.
-    ///
-    /// Computes in **O(log(n))** time.
-    #[inline]
-    pub fn binary_search_by_key<'a, B, F>(&'a self, b: &B, mut f: F) -> Result<usize, usize>
-    where
-        F: FnMut(&'a T) -> B,
-        B: Ord,
-    { unreachable!() 
 
-}
 
-    /// Checks if the values of this slice are sorted.
-    #[inline]
-    pub fn is_sorted(&self) -> bool
-    where
-        T: PartialOrd,
-    { unreachable!() 
-
-}
-
-    /// Checks if this slice is sorted using the given comparator function.
-    #[inline]
-    pub fn is_sorted_by<'a, F>(&'a self, mut cmp: F) -> bool
-    where
-        F: FnMut(&'a T, &'a T) -> bool,
-    { unreachable!() 
-
-}
-
-    /// Checks if this slice is sorted using the given sort-key function.
-    #[inline]
-    pub fn is_sorted_by_key<'a, F, K>(&'a self, mut sort_key: F) -> bool
-    where
-        F: FnMut(&'a T) -> K,
-        K: PartialOrd,
-    { unreachable!() 
-
-}
-
-    /// Returns the index of the partition point of a sorted set according to the given predicate
-    /// (the index of the first element of the second partition).
-    ///
-    /// See [`slice::partition_point`] for more details.
-    ///
-    /// Computes in **O(log(n))** time.
-    #[must_use]
-    pub fn partition_point<P>(&self, mut pred: P) -> usize
-    where
-        P: FnMut(&T) -> bool,
-    { unreachable!() 
-
-}
 }
 
 impl<'a, T> IntoIterator for &'a Slice<T> {

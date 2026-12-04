@@ -12,10 +12,6 @@ impl Buffer {
 
 }
 
-    #[inline]
-    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
-
-}
 
     #[inline]
     pub fn as_bytes(&self) -> &[u8] { unreachable!() 

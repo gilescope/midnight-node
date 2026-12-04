@@ -55,17 +55,6 @@ impl VMContObj {
 
 }
 
-    /// Construction a VMContinuationObject from a pointer and revision
-    ///
-    /// The `contref` pointer may be null in which case None will be returned.
-    ///
-    /// # Safety
-    ///
-    /// Behavior will be undefined if a pointer to data that is not a
-    /// VMContRef is provided.
-    pub unsafe fn from_raw_parts(contref: *mut u8, revision: u64) -> Option<Self> { unreachable!() 
-
-}
 }
 
 unsafe impl Send for VMContObj {}
@@ -141,13 +130,6 @@ impl VMCommonStackInformation {
 }
 
 impl VMStackLimits {
-    /// Default value, but uses the given value for `stack_limit`.
-    pub fn with_stack_limit(stack_limit: usize) -> Self { unreachable!() 
-
-
-
-
-}
 }
 
 #[repr(C)]
@@ -242,9 +224,6 @@ impl VMContRef {
         &self.stack
     }
 
-    pub fn detach_stack(&mut self) -> VMContinuationStack { unreachable!() 
-
-}
 
     /// This is effectively a `Default` implementation, without calling it
     /// so. Used to create `VMContRef`s when initializing pooling allocator.
@@ -446,10 +425,6 @@ pub enum VMStackChain {
 }
 
 impl VMStackChain {
-    /// Indicates if `self` is a `InitialStack` variant.
-    pub fn is_initial_stack(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns an iterator over the continuations in this chain.
     /// We don't implement `IntoIterator` because our iterator is unsafe, so at

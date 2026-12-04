@@ -24,59 +24,7 @@ pub struct ContextSpecific<T> {
 }
 
 impl<T> ContextSpecific<T> {
-    /// Attempt to decode an `EXPLICIT` ASN.1 `CONTEXT-SPECIFIC` field with the
-    /// provided [`TagNumber`].
-    ///
-    /// This method has the following behavior which is designed to simplify
-    /// handling of extension fields, which are denoted in an ASN.1 schema
-    /// using the `...` ellipsis extension marker:
-    ///
-    /// - Skips over [`ContextSpecific`] fields with a tag number lower than
-    ///   the current one, consuming and ignoring them.
-    /// - Returns `Ok(None)` if a [`ContextSpecific`] field with a higher tag
-    ///   number is encountered. These fields are not consumed in this case,
-    ///   allowing a field with a lower tag number to be omitted, then the
-    ///   higher numbered field consumed as a follow-up.
-    /// - Returns `Ok(None)` if anything other than a [`ContextSpecific`] field
-    ///   is encountered.
-    pub fn decode_explicit<'a, R: Reader<'a>>(
-        reader: &mut R,
-        tag_number: TagNumber,
-    ) -> Result<Option<Self>>
-    where
-        T: Decode<'a>,
-    { unreachable!() 
 
-}
-
-    /// Attempt to decode an `IMPLICIT` ASN.1 `CONTEXT-SPECIFIC` field with the
-    /// provided [`TagNumber`].
-    ///
-    /// This method otherwise behaves the same as `decode_explicit`,
-    /// but should be used in cases where the particular fields are `IMPLICIT`
-    /// as opposed to `EXPLICIT`.
-    pub fn decode_implicit<'a, R: Reader<'a>>(
-        reader: &mut R,
-        tag_number: TagNumber,
-    ) -> Result<Option<Self>>
-    where
-        T: DecodeValue<'a> + Tagged,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Attempt to decode a context-specific field with the given
     /// helper callback.
@@ -221,14 +169,6 @@ pub struct ContextSpecificRef<'a, T> {
 }
 
 impl<'a, T> ContextSpecificRef<'a, T> {
-    /// Convert to a [`ContextSpecific`].
-    fn encoder(&self) -> ContextSpecific<EncodeValueRef<'a, T>> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<'a, T> EncodeValue for ContextSpecificRef<'a, T>

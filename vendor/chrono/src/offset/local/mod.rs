@@ -126,13 +126,6 @@ mod tz_info;
 pub struct Local;
 
 impl Local {
-    /// Returns a `Date` which corresponds to the current date.
-    #[deprecated(since = "0.4.23", note = "use `Local::now()` instead")]
-    #[allow(deprecated)]
-    #[must_use]
-    pub fn today() -> Date<Local> { unreachable!() 
-
-}
 
     /// Returns a `DateTime<Local>` which corresponds to the current date, time and offset from
     /// UTC.

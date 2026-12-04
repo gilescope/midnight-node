@@ -169,226 +169,11 @@ impl<T> Linker<T> {
         &self.engine
     }
 
-    /// Configures whether this [`Linker`] will shadow previous duplicate
-    /// definitions of the same signature.
-    ///
-    /// By default a [`Linker`] will disallow duplicate definitions of the same
-    /// signature. This method, however, can be used to instead allow duplicates
-    /// and have the latest definition take precedence when linking modules.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use wasmtime::*;
-    /// # fn main() -> anyhow::Result<()> {
-    /// # let engine = Engine::default();
-    /// let mut linker = Linker::<()>::new(&engine);
-    /// linker.func_wrap("", "", || {})?;
-    ///
-    /// // by default, duplicates are disallowed
-    /// assert!(linker.func_wrap("", "", || {}).is_err());
-    ///
-    /// // but shadowing can be configured to be allowed as well
-    /// linker.allow_shadowing(true);
-    /// linker.func_wrap("", "", || {})?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn allow_shadowing(&mut self, allow: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Configures whether this [`Linker`] will allow unknown exports from
-    /// command modules.
-    ///
-    /// By default a [`Linker`] will error when unknown exports are encountered
-    /// in a command module while using [`Linker::module`].
-    ///
-    /// This method can be used to allow unknown exports from command modules.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use wasmtime::*;
-    /// # fn main() -> anyhow::Result<()> {
-    /// # let engine = Engine::default();
-    /// # let module = Module::new(&engine, "(module)")?;
-    /// # let mut store = Store::new(&engine, ());
-    /// let mut linker = Linker::new(&engine);
-    /// linker.allow_unknown_exports(true);
-    /// linker.module(&mut store, "mod", &module)?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn allow_unknown_exports(&mut self, allow: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Implement any imports of the given [`Module`] with a function which traps.
-    ///
-    /// By default a [`Linker`] will error when unknown imports are encountered
-    /// in a command module while using [`Linker::module`].
-    ///
-    /// This method can be used to allow unknown imports from command modules.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use wasmtime::*;
-    /// # fn main() -> anyhow::Result<()> {
-    /// # let engine = Engine::default();
-    /// # let module = Module::new(&engine, "(module (import \"unknown\" \"import\" (func)))")?;
-    /// # let mut store = Store::new(&engine, ());
-    /// let mut linker = Linker::new(&engine);
-    /// linker.define_unknown_imports_as_traps(&module)?;
-    /// linker.instantiate(&mut store, &module)?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn define_unknown_imports_as_traps(&mut self, module: &Module) -> anyhow::Result<()>
-    where
-        T: 'static,
-    { unreachable!() 
 
 
 
 
 
-
-
-
-
-
-}
-
-    /// Implement any function imports of the [`Module`] with a function that
-    /// ignores its arguments and returns default values.
-    ///
-    /// Default values are either zero or null, depending on the value type.
-    ///
-    /// This method can be used to allow unknown imports from command modules.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use wasmtime::*;
-    /// # fn main() -> anyhow::Result<()> {
-    /// # let engine = Engine::default();
-    /// # let module = Module::new(&engine, "(module (import \"unknown\" \"import\" (func)))")?;
-    /// # let mut store = Store::new(&engine, ());
-    /// let mut linker = Linker::new(&engine);
-    /// linker.define_unknown_imports_as_default_values(&mut store, &module)?;
-    /// linker.instantiate(&mut store, &module)?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn define_unknown_imports_as_default_values(
-        &mut self,
-        store: &mut impl AsContextMut<Data = T>,
-        module: &Module,
-    ) -> anyhow::Result<()>
-    where
-        T: 'static,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Defines a new item in this [`Linker`].
-    ///
-    /// This method will add a new definition, by name, to this instance of
-    /// [`Linker`]. The `module` and `name` provided are what to name the
-    /// `item`.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if the `module` and `name` already identify an item
-    /// of the same type as the `item` provided and if shadowing is disallowed.
-    /// For more information see the documentation on [`Linker`].
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use wasmtime::*;
-    /// # fn main() -> anyhow::Result<()> {
-    /// # let engine = Engine::default();
-    /// # let mut store = Store::new(&engine, ());
-    /// let mut linker = Linker::new(&engine);
-    /// let ty = GlobalType::new(ValType::I32, Mutability::Const);
-    /// let global = Global::new(&mut store, ty, Val::I32(0x1234))?;
-    /// linker.define(&store, "host", "offset", global)?;
-    ///
-    /// let wat = r#"
-    ///     (module
-    ///         (import "host" "offset" (global i32))
-    ///         (memory 1)
-    ///         (data (global.get 0) "foo")
-    ///     )
-    /// "#;
-    /// let module = Module::new(&engine, wat)?;
-    /// linker.instantiate(&mut store, &module)?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn define(
-        &mut self,
-        store: impl AsContext<Data = T>,
-        module: &str,
-        name: &str,
-        item: impl Into<Extern>,
-    ) -> Result<&mut Self>
-    where
-        T: 'static,
-    { unreachable!() 
-
-
-
-
-}
-
-    /// Same as [`Linker::define`], except only the name of the import is
-    /// provided, not a module name as well.
-    ///
-    /// This is only relevant when working with the module linking proposal
-    /// where one-level names are allowed (in addition to two-level names).
-    /// Otherwise this method need not be used.
-    pub fn define_name(
-        &mut self,
-        store: impl AsContext<Data = T>,
-        name: &str,
-        item: impl Into<Extern>,
-    ) -> Result<&mut Self>
-    where
-        T: 'static,
-    { unreachable!() 
-
-
-
-
-}
 
     /// Creates a [`Func::new`]-style function named in this linker.
     ///
@@ -415,35 +200,6 @@ impl<T> Linker<T> {
         Ok(self)
     }
 
-    /// Creates a [`Func::new_unchecked`]-style function named in this linker.
-    ///
-    /// For more information see [`Linker::func_wrap`].
-    ///
-    /// # Panics
-    ///
-    /// Panics if the given function type is not associated with the same engine
-    /// as this linker.
-    ///
-    /// # Safety
-    ///
-    /// See [`Func::new_unchecked`] for more safety information.
-    pub unsafe fn func_new_unchecked(
-        &mut self,
-        module: &str,
-        name: &str,
-        ty: FuncType,
-        func: impl Fn(Caller<'_, T>, &mut [ValRaw]) -> Result<()> + Send + Sync + 'static,
-    ) -> Result<&mut Self>
-    where
-        T: 'static,
-    { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Creates a [`Func::new_async`]-style function named in this linker.
     ///
@@ -598,86 +354,6 @@ impl<T> Linker<T> {
 
 }
 
-    /// Convenience wrapper to define an entire [`Instance`] in this linker.
-    ///
-    /// This function is a convenience wrapper around [`Linker::define`] which
-    /// will define all exports on `instance` into this linker. The module name
-    /// for each export is `module_name`, and the name for each export is the
-    /// name in the instance itself.
-    ///
-    /// Note that when this API is used the [`Linker`] is no longer compatible
-    /// with multi-[`Store`][crate::Store] instantiation because the items
-    /// defined within this store will belong to the `store` provided, and only
-    /// the `store` provided.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if the any item is redefined twice in this linker (for
-    /// example the same `module_name` was already defined) and shadowing is
-    /// disallowed, or if `instance` comes from a different
-    /// [`Store`](crate::Store) than this [`Linker`] originally was created
-    /// with.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `instance` does not belong to `store`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use wasmtime::*;
-    /// # fn main() -> anyhow::Result<()> {
-    /// # let engine = Engine::default();
-    /// # let mut store = Store::new(&engine, ());
-    /// let mut linker = Linker::new(&engine);
-    ///
-    /// // Instantiate a small instance...
-    /// let wat = r#"(module (func (export "run") ))"#;
-    /// let module = Module::new(&engine, wat)?;
-    /// let instance = linker.instantiate(&mut store, &module)?;
-    ///
-    /// // ... and inform the linker that the name of this instance is
-    /// // `instance1`. This defines the `instance1::run` name for our next
-    /// // module to use.
-    /// linker.instance(&mut store, "instance1", instance)?;
-    ///
-    /// let wat = r#"
-    ///     (module
-    ///         (import "instance1" "run" (func $instance1_run))
-    ///         (func (export "run")
-    ///             call $instance1_run
-    ///         )
-    ///     )
-    /// "#;
-    /// let module = Module::new(&engine, wat)?;
-    /// let instance = linker.instantiate(&mut store, &module)?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn instance(
-        &mut self,
-        mut store: impl AsContextMut<Data = T>,
-        module_name: &str,
-        instance: Instance,
-    ) -> Result<&mut Self>
-    where
-        T: 'static,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Define automatic instantiations of a [`Module`] in this linker.
     ///
@@ -928,114 +604,8 @@ impl<T> Linker<T> {
 
 }
 
-    fn command(
-        &mut self,
-        mut store: impl AsContextMut<Data = T>,
-        module_name: &str,
-        module: &Module,
-        mk_func: impl Fn(&mut StoreContextMut<T>, &FuncType, String, InstancePre<T>) -> Func,
-    ) -> Result<&mut Self>
-    where
-        T: 'static,
-    { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Aliases one item's name as another.
-    ///
-    /// This method will alias an item with the specified `module` and `name`
-    /// under a new name of `as_module` and `as_name`.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if any shadowing violations happen while defining new
-    /// items, or if the original item wasn't defined.
-    pub fn alias(
-        &mut self,
-        module: &str,
-        name: &str,
-        as_module: &str,
-        as_name: &str,
-    ) -> Result<&mut Self> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Aliases one module's name as another.
-    ///
-    /// This method will alias all currently defined under `module` to also be
-    /// defined under the name `as_module` too.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if any shadowing violations happen while defining new
-    /// items.
-    pub fn alias_module(&mut self, module: &str, as_module: &str) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     fn insert(&mut self, key: ImportKey, item: Definition) -> Result<()> {
         match self.map.entry(key) {
@@ -1077,67 +647,6 @@ impl<T> Linker<T> {
         idx
     }
 
-    /// Attempts to instantiate the `module` provided.
-    ///
-    /// This method will attempt to assemble a list of imports that correspond
-    /// to the imports required by the [`Module`] provided. This list
-    /// of imports is then passed to [`Instance::new`] to continue the
-    /// instantiation process.
-    ///
-    /// Each import of `module` will be looked up in this [`Linker`] and must
-    /// have previously been defined. If it was previously defined with an
-    /// incorrect signature or if it was not previously defined then an error
-    /// will be returned because the import can not be satisfied.
-    ///
-    /// Per the WebAssembly spec, instantiation includes running the module's
-    /// start function, if it has one (not to be confused with the `_start`
-    /// function, which is not run).
-    ///
-    /// # Errors
-    ///
-    /// This method can fail because an import may not be found, or because
-    /// instantiation itself may fail. For information on instantiation
-    /// failures see [`Instance::new`]. If an import is not found, the error
-    /// may be downcast to an [`UnknownImportError`].
-    ///
-    ///
-    /// # Panics
-    ///
-    /// Panics if any item used to instantiate `module` is not owned by
-    /// `store`. Additionally this will panic if the [`Engine`] that the `store`
-    /// belongs to is different than this [`Linker`].
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use wasmtime::*;
-    /// # fn main() -> anyhow::Result<()> {
-    /// # let engine = Engine::default();
-    /// # let mut store = Store::new(&engine, ());
-    /// let mut linker = Linker::new(&engine);
-    /// linker.func_wrap("host", "double", |x: i32| x * 2)?;
-    ///
-    /// let wat = r#"
-    ///     (module
-    ///         (import "host" "double" (func (param i32) (result i32)))
-    ///     )
-    /// "#;
-    /// let module = Module::new(&engine, wat)?;
-    /// linker.instantiate(&mut store, &module)?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn instantiate(
-        &self,
-        mut store: impl AsContextMut<Data = T>,
-        module: &Module,
-    ) -> Result<Instance>
-    where
-        T: 'static,
-    { unreachable!() 
-
-
-}
 
     /// Attempts to instantiate the `module` provided. This is the same as
     /// [`Linker::instantiate`], except for async `Store`s.
@@ -1308,27 +817,6 @@ impl<T> Linker<T> {
         self.map.get(&key)
     }
 
-    /// Looks up a value in this `Linker` which matches the `import` type
-    /// provided.
-    ///
-    /// Returns `None` if no match was found.
-    ///
-    /// # Panics
-    ///
-    /// This function will panic if the `store` provided does not come from the
-    /// same [`Engine`] that this linker was created with.
-    pub fn get_by_import(
-        &self,
-        mut store: impl AsContextMut<Data = T>,
-        import: &ImportType,
-    ) -> Option<Extern>
-    where
-        T: 'static,
-    { unreachable!() 
-
-
-
-}
 
     fn _get_by_import(&self, import: &ImportType) -> Result<Definition, UnknownImportError> {
         match self._get(import.module(), import.name()) {
@@ -1337,38 +825,6 @@ impl<T> Linker<T> {
         }
     }
 
-    /// Returns the "default export" of a module.
-    ///
-    /// An export with an empty string is considered to be a "default export".
-    /// "_start" is also recognized for compatibility.
-    ///
-    /// # Panics
-    ///
-    /// Panics if the default function found is not owned by `store`. This
-    /// function will also panic if the `store` provided does not come from the
-    /// same [`Engine`] that this linker was created with.
-    pub fn get_default(&self, mut store: impl AsContextMut<Data = T>, module: &str) -> Result<Func>
-    where
-        T: 'static,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T: 'static> Default for Linker<T> {
@@ -1494,36 +950,6 @@ enum ModuleKind {
 }
 
 impl ModuleKind {
-    /// Determine whether the given module is a Command or a Reactor.
-    fn categorize(module: &Module) -> Result<ModuleKind> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Error for an unresolvable import.
@@ -1556,10 +982,6 @@ impl UnknownImportError {
 
 }
 
-    /// Returns the type of the unknown import.
-    pub fn ty(&self) -> ExternType { unreachable!() 
-
-}
 }
 
 impl fmt::Display for UnknownImportError {

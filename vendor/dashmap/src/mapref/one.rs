@@ -50,20 +50,6 @@ impl<'a, K: Eq + Hash, V, S: BuildHasher> Ref<'a, K, V, S> {
 
 }
 
-    pub fn try_map<F, T>(self, f: F) -> Result<MappedRef<'a, K, V, T, S>, Self>
-    where
-        F: FnOnce(&V) -> Option<&T>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, K: Eq + Hash + Debug, V: Debug, S: BuildHasher> Debug for Ref<'a, K, V, S> {
@@ -109,21 +95,12 @@ impl<'a, K: Eq + Hash, V, S: BuildHasher> RefMut<'a, K, V, S> {
 
 }
 
-    pub fn value_mut(&mut self) -> &mut V { unreachable!() 
-
-}
 
     pub fn pair(&self) -> (&K, &V) { unreachable!() 
 
 }
 
-    pub fn pair_mut(&mut self) -> (&K, &mut V) { unreachable!() 
 
-}
-
-    pub fn downgrade(self) -> Ref<'a, K, V, S> { unreachable!() 
-
-}
 
     pub fn map<F, T>(self, f: F) -> MappedRefMut<'a, K, V, T, S>
     where
@@ -136,22 +113,6 @@ impl<'a, K: Eq + Hash, V, S: BuildHasher> RefMut<'a, K, V, S> {
 
 }
 
-    pub fn try_map<F, T>(self, f: F) -> Result<MappedRefMut<'a, K, V, T, S>, Self>
-    where
-        F: FnOnce(&mut V) -> Option<&mut T>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, K: Eq + Hash + Debug, V: Debug, S: BuildHasher> Debug for RefMut<'a, K, V, S> {
@@ -207,21 +168,6 @@ impl<'a, K: Eq + Hash, V, T, S: BuildHasher> MappedRef<'a, K, V, T, S> {
 
 }
 
-    pub fn try_map<F, T2>(self, f: F) -> Result<MappedRef<'a, K, V, T2, S>, Self>
-    where
-        F: FnOnce(&T) -> Option<&T2>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, K: Eq + Hash + Debug, V, T: Debug, S: BuildHasher> Debug for MappedRef<'a, K, V, T, S> {
@@ -270,17 +216,11 @@ impl<'a, K: Eq + Hash, V, T, S: BuildHasher> MappedRefMut<'a, K, V, T, S> {
 
 }
 
-    pub fn value_mut(&mut self) -> &mut T { unreachable!() 
-
-}
 
     pub fn pair(&self) -> (&K, &T) { unreachable!() 
 
 }
 
-    pub fn pair_mut(&mut self) -> (&K, &mut T) { unreachable!() 
-
-}
 
     pub fn map<F, T2>(self, f: F) -> MappedRefMut<'a, K, V, T2, S>
     where
@@ -293,22 +233,6 @@ impl<'a, K: Eq + Hash, V, T, S: BuildHasher> MappedRefMut<'a, K, V, T, S> {
 
 }
 
-    pub fn try_map<F, T2>(self, f: F) -> Result<MappedRefMut<'a, K, V, T2, S>, Self>
-    where
-        F: FnOnce(&mut T) -> Option<&mut T2>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, K: Eq + Hash + Debug, V, T: Debug, S: BuildHasher> Debug for MappedRefMut<'a, K, V, T, S> {

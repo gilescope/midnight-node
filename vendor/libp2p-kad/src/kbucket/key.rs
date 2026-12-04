@@ -77,19 +77,7 @@ impl<T> Key<T> {
         self.bytes.distance(other)
     }
 
-    /// Exposing the hashed bytes.
-    pub fn hashed_bytes(&self) -> &[u8] { unreachable!() 
 
-}
-
-    /// Returns the uniquely determined key with the given distance to `self`.
-    ///
-    /// This implements the following equivalence:
-    ///
-    /// `self xor other = distance <==> other = self xor distance`
-    pub fn for_distance(&self, d: Distance) -> KeyBytes { unreachable!() 
-
-}
 }
 
 impl<T> From<Key<T>> for KeyBytes {
@@ -168,15 +156,6 @@ impl KeyBytes {
         Distance(a ^ b)
     }
 
-    /// Returns the uniquely determined key with the given distance to `self`.
-    ///
-    /// This implements the following equivalence:
-    ///
-    /// `self xor other = distance <==> other = self xor distance`
-    pub fn for_distance(&self, d: Distance) -> KeyBytes { unreachable!() 
-
-
-}
 }
 
 impl AsRef<KeyBytes> for KeyBytes {

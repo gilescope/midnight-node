@@ -200,90 +200,6 @@ impl Bytes {
         }
     }
 
-    /// Create [Bytes] with a buffer whose lifetime is controlled
-    /// via an explicit owner.
-    ///
-    /// A common use case is to zero-copy construct from mapped memory.
-    ///
-    /// ```
-    /// # struct File;
-    /// #
-    /// # impl File {
-    /// #     pub fn open(_: &str) -> Result<Self, ()> {
-    /// #         Ok(Self)
-    /// #     }
-    /// # }
-    /// #
-    /// # mod memmap2 {
-    /// #     pub struct Mmap;
-    /// #
-    /// #     impl Mmap {
-    /// #         pub unsafe fn map(_file: &super::File) -> Result<Self, ()> {
-    /// #             Ok(Self)
-    /// #         }
-    /// #     }
-    /// #
-    /// #     impl AsRef<[u8]> for Mmap {
-    /// #         fn as_ref(&self) -> &[u8] {
-    /// #             b"buf"
-    /// #         }
-    /// #     }
-    /// # }
-    /// use bytes::Bytes;
-    /// use memmap2::Mmap;
-    ///
-    /// # fn main() -> Result<(), ()> {
-    /// let file = File::open("upload_bundle.tar.gz")?;
-    /// let mmap = unsafe { Mmap::map(&file) }?;
-    /// let b = Bytes::from_owner(mmap);
-    /// # Ok(())
-    /// # }
-    /// ```
-    ///
-    /// The `owner` will be transferred to the constructed [Bytes] object, which
-    /// will ensure it is dropped once all remaining clones of the constructed
-    /// object are dropped. The owner will then be responsible for dropping the
-    /// specified region of memory as part of its [Drop] implementation.
-    ///
-    /// Note that converting [Bytes] constructed from an owner into a [BytesMut]
-    /// will always create a deep copy of the buffer into newly allocated memory.
-    pub fn from_owner<T>(owner: T) -> Self
-    where
-        T: AsRef<[u8]> + Send + 'static,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns the number of bytes contained in this `Bytes`.
     ///
@@ -1150,23 +1066,6 @@ unsafe fn owned_is_unique(_data: &AtomicPtr<()>) -> bool { unreachable!()
 
 }
 
-unsafe fn owned_drop_impl<T>(owned: *mut ()) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 unsafe fn owned_drop<T>(data: &mut AtomicPtr<()>, _ptr: *const u8, _len: usize) { unreachable!() 
 

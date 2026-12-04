@@ -40,9 +40,6 @@ impl<'a> Decoder<'a> {
 
 }
 
-    pub fn remaining_len(&self) -> usize { unreachable!() 
-
-}
 
     pub fn read(&mut self) -> Result<u8, Error> { unreachable!() 
 
@@ -63,14 +60,6 @@ impl<'a> Decoder<'a> {
 
 }
 
-    pub fn peek_slice(&self, len: usize) -> Result<&[u8], Error> { unreachable!() 
-
-
-
-
-
-
-}
 
     pub fn skip(&mut self, len: usize) -> Result<(), Error> { unreachable!() 
 
@@ -81,188 +70,9 @@ impl<'a> Decoder<'a> {
 
 }
 
-    pub fn read_constructed_sequence(&mut self) -> Result<(), Error> { unreachable!() 
 
 
 
 
 
-
-}
-
-    pub fn read_len(&mut self) -> Result<usize, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub fn read_integer(&mut self) -> Result<Scalar, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub fn read_seq_len_lax(&mut self) -> Result<usize, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub fn read_len_lax(&mut self) -> Result<usize, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub fn read_integer_lax(&mut self) -> Result<Scalar, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

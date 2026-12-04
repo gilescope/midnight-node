@@ -75,15 +75,7 @@ where
 		Self::new_with_code_and_state(&[], storage, state_version)
 	}
 
-	/// New empty test externalities.
-	pub fn new_empty() -> Self { unreachable!() 
 
-}
-
-	/// Create a new instance of `TestExternalities` with code and storage.
-	pub fn new_with_code(code: &[u8], storage: Storage) -> Self { unreachable!() 
-
-}
 
 	/// Create a new instance of `TestExternalities` with code and storage for a given state
 	/// version.
@@ -109,136 +101,20 @@ where
 		}
 	}
 
-	/// Returns the overlayed changes.
-	pub fn overlayed_changes(&self) -> &OverlayedChanges<H> { unreachable!() 
-
-}
-
-	/// Move offchain changes from overlay to the persistent store.
-	pub fn persist_offchain_overlay(&mut self) { unreachable!() 
-
-}
-
-	/// A shared reference type around the offchain worker storage.
-	pub fn offchain_db(&self) -> TestPersistentOffchainDB { unreachable!() 
-
-}
-
-	/// Batch insert key/values into backend
-	pub fn batch_insert<I>(&mut self, kvs: I)
-	where
-		I: IntoIterator<Item = (StorageKey, StorageValue)>,
-	{ unreachable!() 
 
 
 
-
-}
 
 	/// Insert key/value into backend
 	pub fn insert(&mut self, k: StorageKey, v: StorageValue) { unreachable!() 
 
 }
 
-	/// Insert key/value into backend.
-	///
-	/// This only supports inserting keys in child tries.
-	pub fn insert_child(&mut self, c: sp_core::storage::ChildInfo, k: StorageKey, v: StorageValue) { unreachable!() 
-
-}
-
-	/// Registers the given extension for this instance.
-	pub fn register_extension<E: Any + Extension>(&mut self, ext: E) { unreachable!() 
-
-}
-
-	/// Sets raw storage key/values and a root.
-	///
-	/// This can be used as a fast way to restore the storage state from a backup because the trie
-	/// does not need to be computed.
-	pub fn from_raw_snapshot(
-		raw_storage: Vec<(Vec<u8>, (Vec<u8>, i32))>,
-		storage_root: H::Out,
-		state_version: StateVersion,
-	) -> Self { unreachable!() 
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Drains the underlying raw storage key/values and returns the root hash.
-	///
-	/// Useful for backing up the storage in a format that can be quickly re-loaded.
-	pub fn into_raw_snapshot(mut self) -> (Vec<(Vec<u8>, (Vec<u8>, i32))>, H::Out) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-	/// Return a new backend with all pending changes.
-	///
-	/// In contrast to [`commit_all`](Self::commit_all) this will not panic if there are open
-	/// transactions.
-	pub fn as_backend(&mut self) -> InMemoryBackend<H> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Commit all pending changes to the underlying backend.
-	///
-	/// # Panic
-	///
-	/// This will panic if there are still open transactions.
-	pub fn commit_all(&mut self) -> Result<(), String> { unreachable!() 
-
-
-
-
-
-}
 
 	/// Execute the given closure while `self` is set as externalities.
 	///
@@ -248,58 +124,9 @@ where
 		sp_externalities::set_and_run_with_externalities(&mut ext, execute)
 	}
 
-	/// Execute the given closure while `self`, with `proving_backend` as backend, is set as
-	/// externalities.
-	///
-	/// This implementation will wipe the proof recorded in between calls. Consecutive calls will
-	/// get their own proof from scratch.
-	pub fn execute_and_prove<R>(&mut self, execute: impl FnOnce() -> R) -> (R, StorageProof) { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-}
-
-	/// Execute the given closure while `self` set as externalities and the given `proof_recorder`
-	/// enabled.
-	pub fn execute_with_recorder<R>(
-		&mut self,
-		proof_recorder: Recorder<H>,
-		execute: impl FnOnce() -> R,
-	) -> R { unreachable!() 
-
-
-
-
-
-
-}
-
-	/// Execute the given closure while `self` is set as externalities.
-	///
-	/// Returns the result of the given closure, if no panics occurred.
-	/// Otherwise, returns `Err`.
-	pub fn execute_with_safe<R>(
-		&mut self,
-		f: impl FnOnce() -> R + UnwindSafe,
-	) -> Result<R, String> { unreachable!() 
-
-
-
-
-
-}
-
-	/// Resets the overlay to its default state.
-	pub fn reset_overlay(&mut self) { unreachable!() 
-
-}
 }
 
 impl<H: Hasher> std::fmt::Debug for TestExternalities<H>

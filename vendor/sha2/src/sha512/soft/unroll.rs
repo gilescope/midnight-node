@@ -26,66 +26,7 @@ macro_rules! repeat80 {
     };
 }
 
-/// Read round constant
-fn rk(i: usize) -> u64 { unreachable!() 
 
-
-
-
-
-
-}
-
-/// Process a block with the SHA-512 algorithm.
-fn compress_block(state: &mut [u64; 8], block: &[u8; 128]) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 pub(in super::super) fn compress(state: &mut [u64; 8], blocks: &[[u8; 128]]) { unreachable!() 
 

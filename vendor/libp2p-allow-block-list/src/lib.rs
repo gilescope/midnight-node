@@ -94,45 +94,11 @@ pub struct BlockedPeers {
 }
 
 impl Behaviour<AllowedPeers> {
-    /// Allow connections to the given peer.
-    pub fn allow_peer(&mut self, peer: PeerId) { unreachable!() 
 
-
-
-
-}
-
-    /// Disallow connections to the given peer.
-    ///
-    /// All active connections to this peer will be closed immediately.
-    pub fn disallow_peer(&mut self, peer: PeerId) { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl Behaviour<BlockedPeers> {
-    /// Block connections to a given peer.
-    ///
-    /// All active connections to this peer will be closed immediately.
-    pub fn block_peer(&mut self, peer: PeerId) { unreachable!() 
 
-
-
-
-
-}
-
-    /// Unblock connections to a given peer.
-    pub fn unblock_peer(&mut self, peer: PeerId) { unreachable!() 
-
-
-
-
-}
 }
 
 /// A connection to this peer is not explicitly allowed and was thus [`denied`](ConnectionDenied).

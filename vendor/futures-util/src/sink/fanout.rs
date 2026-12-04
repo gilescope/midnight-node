@@ -33,11 +33,6 @@ impl<Si1, Si2> Fanout<Si1, Si2> {
 
 }
 
-    /// Get a pinned mutable reference to the inner sinks.
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> (Pin<&mut Si1>, Pin<&mut Si2>) { unreachable!() 
-
-
-}
 
     /// Consumes this combinator, returning the underlying sinks.
     ///

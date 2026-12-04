@@ -26,23 +26,6 @@ impl<O> StreamSet<O>
 where
     O: Send + 'static,
 {
-    /// Push a stream into the list.
-    ///
-    /// This method adds the given stream to the list.
-    /// If the length of the list is equal to the capacity, this method returns a error that contains the passed stream.
-    /// In that case, the stream is not added to the set.
-    pub fn try_push<F>(&mut self, stream: F) -> Result<(), BoxStream<O>>
-    where
-        F: Stream<Item = O> + Send + 'static,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 
     pub fn len(&self) -> usize { unreachable!() 
 
@@ -52,13 +35,5 @@ where
 
 }
 
-    pub fn poll_ready_unpin(&mut self, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
 
-}
-
-    pub fn poll_next_unpin(&mut self, cx: &mut Context<'_>) -> Poll<Option<Result<O, Timeout>>> { unreachable!() 
-
-
-
-}
 }

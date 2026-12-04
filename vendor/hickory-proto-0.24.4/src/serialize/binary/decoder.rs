@@ -186,14 +186,6 @@ impl<'a> BinDecoder<'a> {
         Ok(Restrict::new(read))
     }
 
-    /// Reads a slice from a previous index to the current
-    pub fn slice_from(&self, index: usize) -> DecodeResult<&'a [u8]> { unreachable!() 
-
-
-
-
-
-}
 
     /// Reads a byte from the buffer, equivalent to `Self::pop()`
     pub fn read_u8(&mut self) -> DecodeResult<Restrict<u8>> {

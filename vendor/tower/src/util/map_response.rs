@@ -46,14 +46,6 @@ impl<S, F> MapResponse<S, F> {
         MapResponse { f, inner }
     }
 
-    /// Returns a new [`Layer`] that produces [`MapResponse`] services.
-    ///
-    /// This is a convenience function that simply calls [`MapResponseLayer::new`].
-    ///
-    /// [`Layer`]: tower_layer::Layer
-    pub fn layer(f: F) -> MapResponseLayer<F> { unreachable!() 
-
-}
 }
 
 impl<S, F, Request, Response> Service<Request> for MapResponse<S, F>

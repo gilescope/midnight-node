@@ -230,23 +230,7 @@ pub enum Action {
 }
 
 impl Action {
-    /// Returns `true` if the `Action` is a `Follow` value.
-    pub fn is_follow(&self) -> bool { unreachable!() 
 
-
-
-
-
-}
-
-    /// Returns `true` if the `Action` is a `Stop` value.
-    pub fn is_stop(&self) -> bool { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<B, E> Policy<B, E> for Action {
@@ -264,26 +248,6 @@ where
 }
 }
 
-/// Compares the origins of two URIs as per RFC 6454 sections 4. through 5.
-fn eq_origin(lhs: &Uri, rhs: &Uri) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

@@ -66,34 +66,9 @@ impl<'data> ImportFile<'data> {
 
 }
 
-    /// Get the machine type.
-    pub fn architecture(&self) -> Architecture { unreachable!() 
 
 
 
-
-
-
-
-}
-
-    /// Get the sub machine type, if available.
-    pub fn sub_architecture(&self) -> Option<SubArchitecture> { unreachable!() 
-
-
-
-
-}
-
-    /// The public symbol name.
-    pub fn symbol(&self) -> &'data [u8] { unreachable!() 
-
-}
-
-    /// The name of the DLL to import the symbol from.
-    pub fn dll(&self) -> &'data [u8] { unreachable!() 
-
-}
 
     /// The name exported from the DLL.
     pub fn import(&self) -> ImportName<'data> { unreachable!() 
@@ -103,10 +78,6 @@ impl<'data> ImportFile<'data> {
 
 }
 
-    /// The type of import. Usually either a function or data.
-    pub fn import_type(&self) -> ImportType { unreachable!() 
-
-}
 }
 
 /// The name or ordinal to import from a DLL.
@@ -147,52 +118,8 @@ impl pe::ImportObjectHeader {
 
 }
 
-    /// Parse the data following the header.
-    pub fn parse_data<'data, R: ReadRef<'data>>(
-        &self,
-        data: R,
-        offset: &mut u64,
-    ) -> Result<ImportObjectData<'data>> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// The type of import.
-    ///
-    /// This is one of the `IMPORT_OBJECT_*` constants.
-    pub fn import_type(&self) -> u16 { unreachable!() 
-
-}
-
-    /// The type of import name.
-    ///
-    /// This is one of the `IMPORT_OBJECT_*` constants.
-    pub fn name_type(&self) -> u16 { unreachable!() 
-
-}
 }
 
 /// The data following [`pe::ImportObjectHeader`].
@@ -204,15 +131,7 @@ pub struct ImportObjectData<'data> {
 }
 
 impl<'data> ImportObjectData<'data> {
-    /// The public symbol name.
-    pub fn symbol(&self) -> &'data [u8] { unreachable!() 
 
-}
-
-    /// The name of the DLL to import the symbol from.
-    pub fn dll(&self) -> &'data [u8] { unreachable!() 
-
-}
 
     /// The name exported from the DLL.
     ///

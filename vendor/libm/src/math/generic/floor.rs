@@ -14,58 +14,6 @@ pub fn floor<F: Float>(x: F) -> F { unreachable!()
 
 }
 
-#[inline]
-pub fn floor_status<F: Float>(x: F) -> FpResult<F> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

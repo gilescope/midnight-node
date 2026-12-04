@@ -143,13 +143,6 @@ impl DnsResponse {
         Self { message, buffer }
     }
 
-    /// Constructs a new DnsResponse with a buffer synthesized from the message
-    pub fn from_message(message: Message) -> Result<Self, ProtoError> { unreachable!() 
-
-
-
-
-}
 
     /// Retrieves the SOA from the response. This will only exist if it was an authoritative response.
     pub fn soa(&self) -> Option<RecordRef<'_, SOA>> {
@@ -257,58 +250,8 @@ impl DnsResponse {
         false
     }
 
-    /// Retrieve the type of the negative response.
-    ///   The Various types should be handled when caching or otherwise differently.
-    ///
-    /// See [NegativeType]
-    pub fn negative_type(&self) -> Option<NegativeType> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Borrow the inner buffer from the response
-    pub fn as_buffer(&self) -> &[u8] { unreachable!() 
-
-}
-
-    /// Take the inner buffer from the response
-    pub fn into_buffer(self) -> Vec<u8> { unreachable!() 
-
-}
 
     /// Take the inner Message from the response
     pub fn into_message(self) -> Message {
@@ -635,13 +578,6 @@ pub enum NegativeType {
 }
 
 impl NegativeType {
-    /// The response contains an SOA record
-    pub fn is_authoritative(&self) -> bool { unreachable!() 
-
-
-
-
-}
 }
 
 #[cfg(test)]

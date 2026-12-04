@@ -166,9 +166,6 @@ where
         }
     }
 
-    pub unsafe fn deref_mut(self) -> &'a mut T { unreachable!() 
-
-}
 }
 
 impl<'a, T> Mut<'a, T> {

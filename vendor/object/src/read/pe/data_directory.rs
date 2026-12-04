@@ -42,10 +42,6 @@ impl<'data> DataDirectories<'data> {
 
 }
 
-    /// Iterator which gives the directories as well as their index (one of the IMAGE_DIRECTORY_ENTRY_* constants).
-    pub fn enumerate(&self) -> core::iter::Enumerate<slice::Iter<'data, pe::ImageDataDirectory>> { unreachable!() 
-
-}
 
     /// Returns the data directory at the given index.
     ///
@@ -59,156 +55,14 @@ impl<'data> DataDirectories<'data> {
 
 }
 
-    /// Returns the unparsed export directory.
-    ///
-    /// `data` must be the entire file data.
-    pub fn export_directory<R: ReadRef<'data>>(
-        &self,
-        data: R,
-        sections: &SectionTable<'data>,
-    ) -> Result<Option<&'data pe::ImageExportDirectory>> { unreachable!() 
 
 
 
 
 
-
-}
-
-    /// Returns the partially parsed export directory.
-    ///
-    /// `data` must be the entire file data.
-    pub fn export_table<R: ReadRef<'data>>(
-        &self,
-        data: R,
-        sections: &SectionTable<'data>,
-    ) -> Result<Option<ExportTable<'data>>> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Returns the partially parsed import directory.
-    ///
-    /// `data` must be the entire file data.
-    pub fn import_table<R: ReadRef<'data>>(
-        &self,
-        data: R,
-        sections: &SectionTable<'data>,
-    ) -> Result<Option<ImportTable<'data>>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns the partially parsed delay-load import directory.
-    ///
-    /// `data` must be the entire file data.
-    pub fn delay_load_import_table<R: ReadRef<'data>>(
-        &self,
-        data: R,
-        sections: &SectionTable<'data>,
-    ) -> Result<Option<DelayLoadImportTable<'data>>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns the blocks in the base relocation directory.
-    ///
-    /// `data` must be the entire file data.
-    pub fn relocation_blocks<R: ReadRef<'data>>(
-        &self,
-        data: R,
-        sections: &SectionTable<'data>,
-    ) -> Result<Option<RelocationBlockIterator<'data>>> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Returns the resource directory.
-    ///
-    /// `data` must be the entire file data.
-    pub fn resource_directory<R: ReadRef<'data>>(
-        &self,
-        data: R,
-        sections: &SectionTable<'data>,
-    ) -> Result<Option<ResourceDirectory<'data>>> { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl pe::ImageDataDirectory {
-    /// Return the virtual address range of this directory entry.
-    pub fn address_range(&self) -> (u32, u32) { unreachable!() 
-
-}
-
-    /// Return the file offset and size of this directory entry.
-    ///
-    /// This function has some limitations:
-    /// - It requires that the data is contained in a single section.
-    /// - It uses the size field of the directory entry, which is
-    ///   not desirable for all data directories.
-    /// - It uses the `virtual_address` of the directory entry as an address,
-    ///   which is not valid for `IMAGE_DIRECTORY_ENTRY_SECURITY`.
-    pub fn file_range(&self, sections: &SectionTable<'_>) -> Result<(u32, u32)> { unreachable!() 
 
 
-
-
-
-
-
-
-}
-
-    /// Get the data referenced by this directory entry.
-    ///
-    /// This function has some limitations:
-    /// - It requires that the data is contained in a single section.
-    /// - It uses the size field of the directory entry, which is
-    ///   not desirable for all data directories.
-    /// - It uses the `virtual_address` of the directory entry as an address,
-    ///   which is not valid for `IMAGE_DIRECTORY_ENTRY_SECURITY`.
-    pub fn data<'data, R: ReadRef<'data>>(
-        &self,
-        data: R,
-        sections: &SectionTable<'data>,
-    ) -> Result<&'data [u8]> { unreachable!() 
-
-
-
-
-
-}
 }

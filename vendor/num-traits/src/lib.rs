@@ -391,60 +391,8 @@ macro_rules! float_trait_impl {
 }
 float_trait_impl!(Num for f32 f64);
 
-/// A value bounded by a minimum and a maximum
-///
-///  If input is less than min then this returns min.
-///  If input is greater than max then this returns max.
-///  Otherwise this returns input.
-///
-/// **Panics** in debug mode if `!(min <= max)`.
-#[inline]
-pub fn clamp<T: PartialOrd>(input: T, min: T, max: T) -> T { unreachable!() 
 
 
-
-
-
-
-
-
-}
-
-/// A value bounded by a minimum value
-///
-///  If input is less than min then this returns min.
-///  Otherwise this returns input.
-///  `clamp_min(std::f32::NAN, 1.0)` preserves `NAN` different from `f32::min(std::f32::NAN, 1.0)`.
-///
-/// **Panics** in debug mode if `!(min == min)`. (This occurs if `min` is `NAN`.)
-#[inline]
-#[allow(clippy::eq_op)]
-pub fn clamp_min<T: PartialOrd>(input: T, min: T) -> T { unreachable!() 
-
-
-
-
-
-
-}
-
-/// A value bounded by a maximum value
-///
-///  If input is greater than max then this returns max.
-///  Otherwise this returns input.
-///  `clamp_max(std::f32::NAN, 1.0)` preserves `NAN` different from `f32::max(std::f32::NAN, 1.0)`.
-///
-/// **Panics** in debug mode if `!(max == max)`. (This occurs if `max` is `NAN`.)
-#[inline]
-#[allow(clippy::eq_op)]
-pub fn clamp_max<T: PartialOrd>(input: T, max: T) -> T { unreachable!() 
-
-
-
-
-
-
-}
 
 #[test]
 fn clamp_test() {

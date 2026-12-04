@@ -166,33 +166,7 @@ impl core::fmt::Debug for Key {
 }
 
 impl Key {
-    /// Generate an HMAC signing key using the given digest algorithm with a
-    /// random value generated from `rng`.
-    ///
-    /// The key will be `digest_alg.output_len` bytes long, based on the
-    /// recommendation in [RFC 2104 Section 3].
-    ///
-    /// [RFC 2104 Section 3]: https://tools.ietf.org/html/rfc2104#section-3
-    pub fn generate(
-        algorithm: Algorithm,
-        rng: &dyn rand::SecureRandom,
-    ) -> Result<Self, error::Unspecified> { unreachable!() 
 
-}
-
-    fn construct<F>(
-        algorithm: Algorithm,
-        fill: F,
-        cpu: cpu::Features,
-    ) -> Result<Self, error::Unspecified>
-    where
-        F: FnOnce(&mut [u8]) -> Result<(), error::Unspecified>,
-    { unreachable!() 
-
-
-
-
-}
 
     /// Construct an HMAC signing key using the given digest algorithm and key
     /// value.
@@ -276,13 +250,6 @@ impl Key {
         ctx.try_sign(cpu)
     }
 
-    fn verify(&self, data: &[u8], tag: &[u8], cpu: cpu::Features) -> Result<(), VerifyError> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl hkdf::KeyType for Algorithm {
@@ -388,17 +355,6 @@ pub fn sign(key: &Key, data: &[u8]) -> Tag {
         .unwrap()
 }
 
-/// Calculates the HMAC of `data` using the signing key `key`, and verifies
-/// whether the resultant value equals `tag`, in one step.
-///
-/// This is logically equivalent to, but more efficient than, constructing a
-/// `Key` with the same value as `key` and then using `verify`.
-///
-/// The verification will be done in constant time to prevent timing attacks.
-pub fn verify(key: &Key, data: &[u8], tag: &[u8]) -> Result<(), error::Unspecified> { unreachable!() 
-
-
-}
 
 enum VerifyError {
     // Theoretically somebody could have calculated a valid tag with a gigantic

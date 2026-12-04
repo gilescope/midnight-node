@@ -116,14 +116,6 @@ impl NameServerStats {
         );
     }
 
-    /// Returns the raw SRTT value.
-    ///
-    /// Prefer to use `decayed_srtt` when ordering name servers.
-    fn srtt(&self) -> Duration { unreachable!() 
-
-
-
-}
 
     /// Returns the SRTT value after applying a time based decay.
     ///

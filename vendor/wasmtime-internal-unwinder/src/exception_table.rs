@@ -263,48 +263,6 @@ impl<'a> ExceptionTable<'a> {
 
 }
 
-    /// Look up the handler destination, if any, for a given return
-    /// address (as an offset into the code section) and exception
-    /// tag.
-    ///
-    /// Note: we use raw `u32` types for code offsets and tags here to
-    /// avoid dependencies on `cranelift-codegen` when this crate is
-    /// built without compiler backend support (runtime-only config).
-    pub fn lookup(&self, pc: u32, tag: u32) -> Option<u32> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(all(test, feature = "cranelift"))]

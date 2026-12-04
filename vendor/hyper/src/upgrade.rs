@@ -144,22 +144,6 @@ impl Upgraded {
         }
     }
 
-    /// Tries to downcast the internal trait object to the type passed.
-    ///
-    /// On success, returns the downcasted parts. On error, returns the
-    /// `Upgraded` back.
-    pub fn downcast<T: Read + Write + Unpin + 'static>(self) -> Result<Parts<T>, Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl Read for Upgraded {
@@ -296,22 +280,7 @@ pub(super) trait Io: Read + Write + Unpin + 'static {
 impl<T: Read + Write + Unpin + 'static> Io for T {}
 
 impl dyn Io + Send {
-    fn __hyper_is<T: Io>(&self) -> bool { unreachable!() 
 
-
-}
-
-    fn __hyper_downcast<T: Io>(self: Box<Self>) -> Result<Box<T>, Box<Self>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 mod sealed {

@@ -31,13 +31,6 @@ const SEED: u32 = 0;
 // existential deposit multiplier
 const ED_MULTIPLIER: u32 = 10;
 
-fn minimum_balance<T: Config<I>, I: 'static>() -> T::Balance { unreachable!() 
-
-
-
-
-
-}
 
 #[instance_benchmarks]
 mod benchmarks {

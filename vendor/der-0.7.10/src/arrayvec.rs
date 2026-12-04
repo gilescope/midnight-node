@@ -58,15 +58,7 @@ impl<T, const N: usize> ArrayVec<T, N> {
 
 }
 
-    /// Get the last item from this [`ArrayVec`].
-    pub fn last(&self) -> Option<&T> { unreachable!() 
 
-}
-
-    /// Extract the inner array.
-    pub fn into_array(self) -> [Option<T>; N] { unreachable!() 
-
-}
 }
 
 impl<T, const N: usize> AsRef<[Option<T>]> for ArrayVec<T, N> {

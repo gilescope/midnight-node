@@ -58,20 +58,6 @@ impl<'q, DB, O, A> QueryScalar<'q, DB, O, A>
 where
     DB: Database + HasStatementCache,
 {
-    /// If `true`, the statement will get prepared once and cached to the
-    /// connection's statement cache.
-    ///
-    /// If queried once with the flag set to `true`, all subsequent queries
-    /// matching the one with the flag will use the cached statement until the
-    /// cache is cleared.
-    ///
-    /// If `false`, the prepared statement will be closed after execution.
-    ///
-    /// Default: `true`.
-    pub fn persistent(mut self, value: bool) -> Self { unreachable!() 
-
-
-}
 }
 
 // FIXME: This is very close, nearly 1:1 with `Map`
@@ -96,27 +82,6 @@ where
 
 }
 
-    /// Execute multiple queries and return the generated results as a stream
-    /// from each query, in a stream.
-    #[inline]
-    #[deprecated = "Only the SQLite driver supports multiple statements in one prepared statement and that behavior is deprecated. Use `sqlx::raw_sql()` instead. See https://github.com/launchbadge/sqlx/issues/3108 for discussion."]
-    pub fn fetch_many<'e, 'c: 'e, E>(
-        self,
-        executor: E,
-    ) -> BoxStream<'e, Result<Either<DB::QueryResult, O>, Error>>
-    where
-        'q: 'e,
-        E: 'e + Executor<'c, Database = DB>,
-        DB: 'e,
-        A: 'e,
-        O: 'e,
-    { unreachable!() 
-
-
-
-
-
-}
 
     /// Execute the query and return all the resulting rows collected into a [`Vec`].
     ///

@@ -136,88 +136,9 @@ where
 
 }
 
-/**
-Write a flags value as text, ignoring any unknown bits.
-*/
-pub fn to_writer_truncate<B: Flags>(flags: &B, writer: impl Write) -> Result<(), fmt::Error>
-where
-    B::Bits: WriteHex,
-{ unreachable!() 
-
-}
-
-/**
-Parse a flags value from text.
-
-This function will fail on any names that don't correspond to defined flags.
-Unknown bits will be ignored.
-*/
-pub fn from_str_truncate<B: Flags>(input: &str) -> Result<B, ParseError>
-where
-    B::Bits: ParseHex,
-{ unreachable!() 
-
-}
-
-/**
-Write only the contained, defined, named flags in a flags value as text.
-*/
-pub fn to_writer_strict<B: Flags>(flags: &B, mut writer: impl Write) -> Result<(), fmt::Error> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/**
-Parse a flags value from text.
-
-This function will fail on any names that don't correspond to defined flags.
-This function will fail to parse hex values.
-*/
-pub fn from_str_strict<B: Flags>(input: &str) -> Result<B, ParseError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /**
 Encode a value as a hex string.
@@ -276,19 +197,6 @@ impl ParseError {
 
 }
 
-    /// A named flag that doesn't correspond to any on the flags type was encountered.
-    pub fn invalid_named_flag(flag: impl fmt::Display) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// A hex or named flag wasn't found between separators.
     pub const fn empty_flag() -> Self {

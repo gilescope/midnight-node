@@ -348,10 +348,6 @@ impl<Block: BlockT> UnpinHandle<Block> {
 		UnpinHandle(Arc::new(UnpinHandleInner::new(hash, unpin_worker_sender)))
 	}
 
-	/// Hash of the block this handle is unpinning on drop
-	pub fn hash(&self) -> Block::Hash { unreachable!() 
-
-}
 }
 
 /// Summary of an imported block
@@ -393,12 +389,6 @@ impl<Block: BlockT> BlockImportNotification<Block> {
 
 }
 
-	/// Consume this notification and extract the unpin handle.
-	///
-	/// Note: Only use this if you want to keep the block pinned in the backend.
-	pub fn into_unpin_handle(self) -> UnpinHandle<Block> { unreachable!() 
-
-}
 }
 
 /// Summary of a finalized block.
@@ -452,12 +442,6 @@ impl<Block: BlockT> FinalityNotification<Block> {
 		}
 	}
 
-	/// Consume this notification and extract the unpin handle.
-	///
-	/// Note: Only use this if you want to keep the block pinned in the backend.
-	pub fn into_unpin_handle(self) -> UnpinHandle<Block> { unreachable!() 
-
-}
 }
 
 impl<Block: BlockT> BlockImportNotification<Block> {

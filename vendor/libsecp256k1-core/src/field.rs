@@ -70,11 +70,6 @@ impl Field {
         }
     }
 
-    pub fn from_int(a: u32) -> Field { unreachable!() 
-
-
-
-}
 
     fn verify(&self) -> bool {
         let m = if self.normalized { 1 } else { 2 } * self.magnitude;
@@ -491,23 +486,6 @@ impl Field {
         debug_assert!(self.verify());
     }
 
-    /// Verify whether a field element is zero. Requires the input to
-    /// be normalized.
-    pub fn is_zero(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Check the "oddness" of a field element. Requires the input to
     /// be normalized.
@@ -619,13 +597,6 @@ impl Field {
         r[31] = (self.n[0] & 0xff) as u8;
     }
 
-    /// Convert a field element to a 32-byte big endian
-    /// value. Requires the input to be normalized.
-    pub fn b32(&self) -> [u8; 32] { unreachable!() 
-
-
-
-}
 
     /// Set a field element equal to the additive inverse of
     /// another. Takes a maximum magnitude of the input as an
@@ -697,11 +668,6 @@ impl Field {
         Ordering::Equal
     }
 
-    pub fn eq_var(&self, other: &Field) -> bool { unreachable!() 
-
-
-
-}
 
     fn mul_inner(&mut self, a: &Field, b: &Field) {
         const M: u64 = 0x3ffffff;
@@ -1629,36 +1595,7 @@ impl Field {
         self.inv()
     }
 
-    /// Checks whether a field element is a quadratic residue.
-    pub fn is_quad_var(&self) -> bool { unreachable!() 
 
-
-}
-
-    /// If flag is true, set *r equal to *a; otherwise leave
-    /// it. Constant-time.
-    pub fn cmov(&mut self, other: &Field, flag: bool) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl Default for Field {
@@ -1792,16 +1729,6 @@ impl FieldStorage {
         Self([d0, d1, d2, d3, d4, d5, d6, d7])
     }
 
-    pub fn cmov(&mut self, other: &FieldStorage, flag: bool) { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 impl From<FieldStorage> for Field {

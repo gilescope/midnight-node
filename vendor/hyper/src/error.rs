@@ -186,11 +186,6 @@ impl Error {
 
 }
 
-    /// Returns true if this was an HTTP parse error caused by an invalid response status code or
-    /// reason phrase.
-    pub fn is_parse_status(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns true if this was an HTTP parse error caused by HTTP2 preface sent over an HTTP1
     /// connection.
@@ -199,15 +194,7 @@ impl Error {
 
 }
 
-    /// Returns true if this error was caused by user code.
-    pub fn is_user(&self) -> bool { unreachable!() 
 
-}
-
-    /// Returns true if this was about a `Request` that was canceled.
-    pub fn is_canceled(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns true if a sender's channel is closed.
     pub fn is_closed(&self) -> bool {
@@ -224,54 +211,8 @@ impl Error {
         matches!(self.inner.kind, Kind::ChannelClosed)
     }
 
-    /// Returns true if the connection closed before a message could complete.
-    ///
-    /// This means that the supplied IO connection reported EOF (closed) while
-    /// hyper's HTTP state indicates more of the message (either request or
-    /// response) needed to be transmitted.
-    ///
-    /// Some cases this could happen (not exhaustive):
-    ///
-    /// - A request is written on a connection, and the next `read` reports
-    ///   EOF (perhaps a server just closed an "idle" connection).
-    /// - A message body is only partially receive before the connection
-    ///   reports EOF.
-    /// - A client writes a request to your server, and then closes the write
-    ///   half while waiting for your response. If you need to support this,
-    ///   consider enabling [`half_close`].
-    ///
-    /// [`half_close`]: crate::server::conn::http1::Builder::half_close()
-    pub fn is_incomplete_message(&self) -> bool { unreachable!() 
 
 
-
-
-
-}
-
-    /// Returns true if the body write was aborted.
-    pub fn is_body_write_aborted(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns true if the error was caused while calling `AsyncWrite::shutdown()`.
-    pub fn is_shutdown(&self) -> bool { unreachable!() 
-
-
-
-
-
-}
 
     /// Returns true if the error was caused by a timeout.
     pub fn is_timeout(&self) -> bool { unreachable!() 

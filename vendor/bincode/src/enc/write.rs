@@ -46,10 +46,6 @@ impl<'storage> SliceWriter<'storage> {
 
 }
 
-    /// Return the amount of bytes written so far.
-    pub fn bytes_written(&self) -> usize { unreachable!() 
-
-}
 }
 
 impl Writer for SliceWriter<'_> {

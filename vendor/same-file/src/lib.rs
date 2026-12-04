@@ -146,140 +146,9 @@ impl Handle {
         imp::Handle::from_path(p).map(Handle)
     }
 
-    /// Construct a handle from a file.
-    ///
-    /// # Errors
-    /// This method will return an [`io::Error`] if the metadata for
-    /// the given [`File`] cannot be obtained.
-    ///
-    /// [`io::Error`]: https://doc.rust-lang.org/std/io/struct.Error.html
-    /// [`File`]: https://doc.rust-lang.org/std/fs/struct.File.html
-    ///
-    /// # Examples
-    /// Check that two files are not in fact the same file:
-    ///
-    /// ```rust,no_run
-    /// # use std::error::Error;
-    /// # use std::fs::File;
-    /// use same_file::Handle;
-    ///
-    /// # fn try_main() -> Result<(), Box<Error>> {
-    /// let source = File::open("./source")?;
-    /// let target = File::open("./target")?;
-    ///
-    /// assert_ne!(
-    ///     Handle::from_file(source)?,
-    ///     Handle::from_file(target)?,
-    ///     "The files are the same."
-    /// );
-    /// #     Ok(())
-    /// # }
-    /// #
-    /// # fn main() {
-    /// #     try_main().unwrap();
-    /// # }
-    /// ```
-    pub fn from_file(file: File) -> io::Result<Handle> { unreachable!() 
 
-}
 
-    /// Construct a handle from stdin.
-    ///
-    /// # Errors
-    /// This method will return an [`io::Error`] if stdin cannot
-    /// be opened due to any I/O-related reason.
-    ///
-    /// [`io::Error`]: https://doc.rust-lang.org/std/io/struct.Error.html
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// # use std::error::Error;
-    /// use same_file::Handle;
-    ///
-    /// # fn try_main() -> Result<(), Box<Error>> {
-    /// let stdin = Handle::stdin()?;
-    /// let stdout = Handle::stdout()?;
-    /// let stderr = Handle::stderr()?;
-    ///
-    /// if stdin == stdout {
-    ///     println!("stdin == stdout");
-    /// }
-    /// if stdin == stderr {
-    ///     println!("stdin == stderr");
-    /// }
-    /// if stdout == stderr {
-    ///     println!("stdout == stderr");
-    /// }
-    /// #
-    /// #     Ok(())
-    /// # }
-    /// #
-    /// # fn main() {
-    /// #     try_main().unwrap();
-    /// # }
-    /// ```
-    ///
-    /// The output differs depending on the platform.
-    ///
-    /// On Linux:
-    ///
-    /// ```text
-    /// $ ./example
-    /// stdin == stdout
-    /// stdin == stderr
-    /// stdout == stderr
-    /// $ ./example > result
-    /// $ cat result
-    /// stdin == stderr
-    /// $ ./example > result 2>&1
-    /// $ cat result
-    /// stdout == stderr
-    /// ```
-    ///
-    /// Windows:
-    ///
-    /// ```text
-    /// > example
-    /// > example > result 2>&1
-    /// > type result
-    /// stdout == stderr
-    /// ```
-    pub fn stdin() -> io::Result<Handle> { unreachable!() 
 
-}
-
-    /// Construct a handle from stdout.
-    ///
-    /// # Errors
-    /// This method will return an [`io::Error`] if stdout cannot
-    /// be opened due to any I/O-related reason.
-    ///
-    /// [`io::Error`]: https://doc.rust-lang.org/std/io/struct.Error.html
-    ///
-    /// # Examples
-    /// See the example for [`stdin()`].
-    ///
-    /// [`stdin()`]: #method.stdin
-    pub fn stdout() -> io::Result<Handle> { unreachable!() 
-
-}
-
-    /// Construct a handle from stderr.
-    ///
-    /// # Errors
-    /// This method will return an [`io::Error`] if stderr cannot
-    /// be opened due to any I/O-related reason.
-    ///
-    /// [`io::Error`]: https://doc.rust-lang.org/std/io/struct.Error.html
-    ///
-    /// # Examples
-    /// See the example for [`stdin()`].
-    ///
-    /// [`stdin()`]: #method.stdin
-    pub fn stderr() -> io::Result<Handle> { unreachable!() 
-
-}
 
     /// Return a reference to the underlying file.
     ///
@@ -321,15 +190,6 @@ impl Handle {
 
 }
 
-    /// Return a mutable reference to the underlying file.
-    ///
-    /// # Examples
-    /// See the example for [`as_file()`].
-    ///
-    /// [`as_file()`]: #method.as_file
-    pub fn as_file_mut(&mut self) -> &mut File { unreachable!() 
-
-}
 
     /// Return the underlying device number of this handle.
     ///
@@ -348,32 +208,6 @@ impl Handle {
     }
 }
 
-/// Returns true if the two file paths may correspond to the same file.
-///
-/// Note that it's possible for this to produce a false positive on some
-/// platforms. Namely, this can return true even if the two file paths *don't*
-/// resolve to the same file.
-/// # Errors
-/// This function will return an [`io::Error`] if any of the two paths cannot
-/// be opened. The most common reasons for this are: the path does not exist,
-/// or there were not enough permissions.
-///
-/// [`io::Error`]: https://doc.rust-lang.org/std/io/struct.Error.html
-///
-/// # Example
-///
-/// ```rust,no_run
-/// use same_file::is_same_file;
-///
-/// assert!(is_same_file("./foo", "././foo").unwrap_or(false));
-/// ```
-pub fn is_same_file<P, Q>(path1: P, path2: Q) -> io::Result<bool>
-where
-    P: AsRef<Path>,
-    Q: AsRef<Path>,
-{ unreachable!() 
-
-}
 
 #[cfg(test)]
 mod tests {

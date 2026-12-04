@@ -122,33 +122,6 @@ impl Body {
         }
     }
 
-    /// Wrap a [`HttpBody`] in a box inside `Body`.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use reqwest::Body;
-    /// # use futures_util;
-    /// # fn main() {
-    /// let content = "hello,world!".to_string();
-    ///
-    /// let body = Body::wrap(content);
-    /// # }
-    /// ```
-    pub fn wrap<B>(inner: B) -> Body
-    where
-        B: HttpBody + Send + Sync + 'static,
-        B::Data: Into<Bytes>,
-        B::Error: Into<Box<dyn std::error::Error + Send + Sync>>,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 
     pub(crate) fn try_clone(&self) -> Option<Body> {
         match self.inner {

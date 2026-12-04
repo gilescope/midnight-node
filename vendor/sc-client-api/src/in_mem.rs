@@ -127,13 +127,6 @@ impl<Block: BlockT> Default for Blockchain<Block> {
 }
 
 impl<Block: BlockT> Blockchain<Block> {
-	/// Get header hash of given block.
-	pub fn id(&self, id: BlockId<Block>) -> Option<Block::Hash> { unreachable!() 
-
-
-
-
-}
 
 	/// Create new in-memory blockchain storage.
 	pub fn new() -> Blockchain<Block> { unreachable!() 
@@ -187,47 +180,10 @@ impl<Block: BlockT> Blockchain<Block> {
 
 }
 
-	/// Get total number of blocks.
-	pub fn blocks_count(&self) -> usize { unreachable!() 
-
-}
-
-	/// Compare this blockchain with another in-mem blockchain
-	pub fn equals_to(&self, other: &Self) -> bool { unreachable!() 
 
 
 
 
-
-}
-
-	/// Compare canonical chain to other canonical chain.
-	pub fn canon_equals_to(&self, other: &Self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Insert header CHT root.
-	pub fn insert_cht_root(&self, block: NumberFor<Block>, cht_root: Block::Hash) { unreachable!() 
-
-}
-
-	/// Set an existing block as head.
-	pub fn set_head(&self, hash: Block::Hash) -> sp_blockchain::Result<()> { unreachable!() 
-
-
-
-
-
-}
 
 	
 
@@ -633,15 +589,6 @@ impl<Block: BlockT> Backend<Block> {
 
 }
 
-	/// Return the number of references active for a pinned block.
-	///
-	/// # Warning
-	///
-	/// For testing purposes only!
-	pub fn pin_refs(&self, hash: &<Block as BlockT>::Hash) -> Option<i64> { unreachable!() 
-
-
-}
 }
 
 impl<Block: BlockT> backend::AuxStore for Backend<Block> {
@@ -810,22 +757,6 @@ impl<Block: BlockT> backend::Backend<Block> for Backend<Block> {
 
 impl<Block: BlockT> backend::LocalBackend<Block> for Backend<Block> {}
 
-/// Check that genesis storage is valid.
-pub fn check_genesis_storage(storage: &Storage) -> sp_blockchain::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

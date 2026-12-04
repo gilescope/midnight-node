@@ -53,12 +53,6 @@ pub struct EncoderStringWriter<'e, E: Engine, S: StrConsumer> {
 }
 
 impl<'e, E: Engine, S: StrConsumer> EncoderStringWriter<'e, E, S> {
-    /// Create a EncoderStringWriter that will append to the provided `StrConsumer`.
-    pub fn from_consumer(str_consumer: S, engine: &'e E) -> Self { unreachable!() 
-
-
-
-}
 
     /// Encode all remaining buffered data, including any trailing incomplete input triples and
     /// associated padding.

@@ -73,16 +73,6 @@ impl<const LIMBS: usize> DynResidueParams<LIMBS> {
         Self::generate_params(modulus)
     }
 
-    /// Instantiates a new set of `ResidueParams` representing the given `modulus` if it is odd.
-    /// Returns a `CtOption` that is `None` if the provided modulus is not odd; this is a safer version of [`new`][`DynResidueParams::new`], which can panic.
-    #[deprecated(
-        since = "0.5.3",
-        note = "This functionality will be moved to `new` in a future release."
-    )]
-    pub fn new_checked(modulus: &Uint<LIMBS>) -> CtOption<Self> { unreachable!() 
-
-
-}
 
     /// Returns the modulus which was used to initialize these parameters.
     pub const fn modulus(&self) -> &Uint<LIMBS> {
@@ -184,10 +174,6 @@ impl<const LIMBS: usize> DynResidue<LIMBS> {
         &self.montgomery_form
     }
 
-    /// Mutably access the `DynResidue` value in Montgomery form.
-    pub fn as_montgomery_mut(&mut self) -> &mut Uint<LIMBS> { unreachable!() 
-
-}
 
     /// Create a `DynResidue` from a value in Montgomery form.
     pub const fn from_montgomery(

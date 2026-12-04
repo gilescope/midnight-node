@@ -168,16 +168,6 @@ where
 
 }
 
-    /// Returns `true` if the descriptor/handle refers to a terminal/tty.
-    #[inline]
-    pub fn is_terminal(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Prefer [`AutoStream::choice`]
     ///

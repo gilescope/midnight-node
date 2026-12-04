@@ -43,10 +43,6 @@ where
 }
 
 impl<St: Stream, S, Fut, F> Scan<St, S, Fut, F> {
-    /// Checks if internal state is `None`.
-    fn is_done_taking(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl<B, St, S, Fut, F> Scan<St, S, Fut, F>

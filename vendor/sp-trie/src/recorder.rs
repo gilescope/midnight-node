@@ -70,29 +70,7 @@ impl<H> Default for IgnoredNodes<H> {
 }
 
 impl<H: Eq + std::hash::Hash + Clone> IgnoredNodes<H> {
-	/// Initialize from the given storage proof.
-	///
-	/// So, all recorded nodes of the proof will be the ignored nodes.
-	pub fn from_storage_proof<Hasher: trie_db::Hasher<Out = H>>(proof: &StorageProof) -> Self { unreachable!() 
 
-}
-
-	/// Initialize from the given memory db.
-	///
-	/// All nodes that have a reference count > 0 will be used as ignored nodes.
-	pub fn from_memory_db<Hasher: trie_db::Hasher<Out = H>, KF: KeyFunction<Hasher>>(
-		mut memory_db: GenericMemoryDB<Hasher, KF>,
-	) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
 	/// Extend `self` with the other instance of ignored nodes.
 	pub fn extend(&mut self, other: Self) { unreachable!() 
@@ -178,22 +156,7 @@ impl<H: Hasher> Clone for Recorder<H> {
 }
 
 impl<H: Hasher> Recorder<H> {
-	/// Create a new instance with the given `ingored_nodes`.
-	///
-	/// These ignored nodes are not recorded when accessed.
-	pub fn with_ignored_nodes(ignored_nodes: IgnoredNodes<H::Out>) -> Self { unreachable!() 
 
-
-
-
-}
-
-	/// Returns [`RecordedForKey`] per recorded key per trie.
-	///
-	/// There are multiple tries when working with e.g. child tries.
-	pub fn recorded_keys(&self) -> HashMap<H::Out, HashMap<Arc<[u8]>, RecordedForKey>> { unreachable!() 
-
-}
 
 	/// Returns the recorder as [`TrieRecorder`](trie_db::TrieRecorder) compatible type.
 	///
@@ -224,16 +187,6 @@ impl<H: Hasher> Recorder<H> {
 		StorageProof::new(recorder.accessed_nodes.drain().map(|(_, v)| v))
 	}
 
-	/// Convert the recording to a [`StorageProof`].
-	///
-	/// In contrast to [`Self::drain_storage_proof`] this doesn't consume and doesn't clear the
-	/// recordings.
-	///
-	/// Returns the [`StorageProof`].
-	pub fn to_storage_proof(&self) -> StorageProof { unreachable!() 
-
-
-}
 
 	/// Returns the estimated encoded size of the proof.
 	///

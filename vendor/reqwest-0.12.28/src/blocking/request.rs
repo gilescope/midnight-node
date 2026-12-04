@@ -41,41 +41,11 @@ impl Request {
 
 }
 
-    /// Get the method.
-    #[inline]
-    pub fn method(&self) -> &Method { unreachable!() 
 
-}
 
-    /// Get a mutable reference to the method.
-    #[inline]
-    pub fn method_mut(&mut self) -> &mut Method { unreachable!() 
 
-}
 
-    /// Get the url.
-    #[inline]
-    pub fn url(&self) -> &Url { unreachable!() 
 
-}
-
-    /// Get a mutable reference to the url.
-    #[inline]
-    pub fn url_mut(&mut self) -> &mut Url { unreachable!() 
-
-}
-
-    /// Get the headers.
-    #[inline]
-    pub fn headers(&self) -> &HeaderMap { unreachable!() 
-
-}
-
-    /// Get a mutable reference to the headers.
-    #[inline]
-    pub fn headers_mut(&mut self) -> &mut HeaderMap { unreachable!() 
-
-}
 
     /// Get the http version.
     #[inline]
@@ -83,11 +53,6 @@ impl Request {
 
 }
 
-    /// Get a mutable reference to the http version.
-    #[inline]
-    pub fn version_mut(&mut self) -> &mut Version { unreachable!() 
-
-}
 
     /// Get the body.
     #[inline]
@@ -101,39 +66,8 @@ impl Request {
 
 }
 
-    /// Get the timeout.
-    #[inline]
-    pub fn timeout(&self) -> Option<&Duration> { unreachable!() 
-
-}
-
-    /// Get a mutable reference to the timeout.
-    #[inline]
-    pub fn timeout_mut(&mut self) -> &mut Option<Duration> { unreachable!() 
-
-}
-
-    /// Attempts to clone the `Request`.
-    ///
-    /// None is returned if a body is which can not be cloned. This can be because the body is a
-    /// stream.
-    pub fn try_clone(&self) -> Option<Request> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub(crate) fn into_async(self) -> (async_impl::Request, Option<body::Sender>) {
         use crate::header::CONTENT_LENGTH;
@@ -199,108 +133,9 @@ impl RequestBuilder {
 
 }
 
-    /// Add a `Header` to this Request with ability to define if header_value is sensitive.
-    fn header_sensitive<K, V>(mut self, key: K, value: V, sensitive: bool) -> RequestBuilder
-    where
-        HeaderName: TryFrom<K>,
-        HeaderValue: TryFrom<V>,
-        <HeaderName as TryFrom<K>>::Error: Into<http::Error>,
-        <HeaderValue as TryFrom<V>>::Error: Into<http::Error>,
-    { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Add a set of Headers to the existing ones on this Request.
-    ///
-    /// The headers will be merged in to any already set.
-    ///
-    /// ```rust
-    /// use reqwest::header::{HeaderMap, HeaderValue, USER_AGENT, CONTENT_TYPE};
-    /// # use std::fs;
-    ///
-    /// fn construct_headers() -> HeaderMap {
-    ///     let mut headers = HeaderMap::new();
-    ///     headers.insert(USER_AGENT, HeaderValue::from_static("reqwest"));
-    ///     headers.insert(CONTENT_TYPE, HeaderValue::from_static("image/png"));
-    ///     headers
-    /// }
-    ///
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let file = fs::File::open("much_beauty.png")?;
-    /// let client = reqwest::blocking::Client::new();
-    /// let res = client.post("http://httpbin.org/post")
-    ///     .headers(construct_headers())
-    ///     .body(file)
-    ///     .send()?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn headers(mut self, headers: crate::header::HeaderMap) -> RequestBuilder { unreachable!() 
-
-
-
-
-}
-
-    /// Enable HTTP basic authentication.
-    ///
-    /// ```rust
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = reqwest::blocking::Client::new();
-    /// let resp = client.delete("http://httpbin.org/delete")
-    ///     .basic_auth("admin", Some("good password"))
-    ///     .send()?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn basic_auth<U, P>(self, username: U, password: Option<P>) -> RequestBuilder
-    where
-        U: fmt::Display,
-        P: fmt::Display,
-    { unreachable!() 
-
-
-}
-
-    /// Enable HTTP bearer authentication.
-    ///
-    /// ```rust
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = reqwest::blocking::Client::new();
-    /// let resp = client.delete("http://httpbin.org/delete")
-    ///     .bearer_auth("token")
-    ///     .send()?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn bearer_auth<T>(self, token: T) -> RequestBuilder
-    where
-        T: fmt::Display,
-    { unreachable!() 
-
-
-}
 
     /// Set the request body.
     ///
@@ -352,17 +187,6 @@ impl RequestBuilder {
 
 }
 
-    /// Enables a request timeout.
-    ///
-    /// The timeout is applied from when the request starts connecting until the
-    /// response body has finished. It affects only this request and overrides
-    /// the timeout configured using `ClientBuilder::timeout()`.
-    pub fn timeout(mut self, timeout: Duration) -> RequestBuilder { unreachable!() 
-
-
-
-
-}
 
     /// Modify the query string of the URL.
     ///
@@ -424,52 +248,6 @@ impl RequestBuilder {
 
 }
 
-    /// Send a form body.
-    ///
-    /// Sets the body to the url encoded serialization of the passed value,
-    /// and also sets the `Content-Type: application/x-www-form-urlencoded`
-    /// header.
-    ///
-    /// ```rust
-    /// # use reqwest::Error;
-    /// # use std::collections::HashMap;
-    /// #
-    /// # fn run() -> Result<(), Error> {
-    /// let mut params = HashMap::new();
-    /// params.insert("lang", "rust");
-    ///
-    /// let client = reqwest::blocking::Client::new();
-    /// let res = client.post("http://httpbin.org")
-    ///     .form(&params)
-    ///     .send()?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    ///
-    /// # Errors
-    ///
-    /// This method fails if the passed value cannot be serialized into
-    /// url encoded format
-    pub fn form<T: Serialize + ?Sized>(mut self, form: &T) -> RequestBuilder { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Send a JSON body.
     ///
@@ -565,14 +343,6 @@ impl RequestBuilder {
 
 }
 
-    /// Build a `Request`, which can be inspected, modified and executed with
-    /// `Client::execute()`.
-    ///
-    /// This is similar to [`RequestBuilder::build()`], but also returns the
-    /// embedded `Client`.
-    pub fn build_split(self) -> (Client, crate::Result<Request>) { unreachable!() 
-
-}
 
     /// Constructs the Request and sends it the target URL, returning a Response.
     ///
@@ -584,60 +354,6 @@ impl RequestBuilder {
 
 }
 
-    /// Attempts to clone the `RequestBuilder`.
-    ///
-    /// None is returned if a body is which can not be cloned. This can be because the body is a
-    /// stream.
-    ///
-    /// # Examples
-    ///
-    /// With a static body
-    ///
-    /// ```rust
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = reqwest::blocking::Client::new();
-    /// let builder = client.post("http://httpbin.org/post")
-    ///     .body("from a &str!");
-    /// let clone = builder.try_clone();
-    /// assert!(clone.is_some());
-    /// # Ok(())
-    /// # }
-    /// ```
-    ///
-    /// Without a body
-    ///
-    /// ```rust
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = reqwest::blocking::Client::new();
-    /// let builder = client.get("http://httpbin.org/get");
-    /// let clone = builder.try_clone();
-    /// assert!(clone.is_some());
-    /// # Ok(())
-    /// # }
-    /// ```
-    ///
-    /// With a non-cloneable body
-    ///
-    /// ```rust
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = reqwest::blocking::Client::new();
-    /// let builder = client.get("http://httpbin.org/get")
-    ///     .body(reqwest::blocking::Body::new(std::io::empty()));
-    /// let clone = builder.try_clone();
-    /// assert!(clone.is_none());
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn try_clone(&self) -> Option<RequestBuilder> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T> TryFrom<HttpRequest<T>> for Request
@@ -670,14 +386,6 @@ impl fmt::Debug for Request {
 }
 }
 
-fn fmt_request_fields<'a, 'b>(
-    f: &'a mut fmt::DebugStruct<'a, 'b>,
-    req: &Request,
-) -> &'a mut fmt::DebugStruct<'a, 'b> { unreachable!() 
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

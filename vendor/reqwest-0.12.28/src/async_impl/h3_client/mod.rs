@@ -32,61 +32,8 @@ impl H3Client {
 
 }
 
-    async fn get_pooled_client(&mut self, key: Key) -> Result<PoolClient, BoxError> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    async fn send_request(
-        mut self,
-        key: Key,
-        req: Request<Body>,
-    ) -> Result<Response<ResponseBody>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    pub fn request(&self, mut req: Request<Body>) -> H3ResponseFuture { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl Service<Request<Body>> for H3Client {

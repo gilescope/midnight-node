@@ -62,26 +62,6 @@ impl KeySizeUser for GHash {
 }
 
 impl GHash {
-    /// Initialize GHASH with the given `H` field element and initial block
-    #[inline]
-    pub fn new_with_init_block(h: &Key, init_block: u128) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl KeyInit for GHash {

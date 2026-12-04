@@ -527,25 +527,12 @@ where
         self.bucket.num_entries()
     }
 
-    /// Returns true if the bucket has a pending node.
-    pub fn has_pending(&self) -> bool { unreachable!() 
-
-}
 
     /// Tests whether the given distance falls into this bucket.
     pub fn contains(&self, d: &Distance) -> bool {
         BucketIndex::new(d).map_or(false, |i| i == self.index)
     }
 
-    /// Generates a random distance that falls into this bucket.
-    ///
-    /// Together with a known key `a` (e.g. the local key), a random distance `d` for
-    /// this bucket w.r.t `k` gives rise to the corresponding (random) key `b` s.t.
-    /// the XOR distance between `a` and `b` is `d`. In other words, it gives
-    /// rise to a random key falling into this bucket. See [`key::Key::for_distance`].
-    pub fn rand_distance(&self, rng: &mut impl rand::Rng) -> Distance { unreachable!() 
-
-}
 
     /// Returns an iterator over the entries in the bucket.
     pub fn iter(&'a self) -> impl Iterator<Item = EntryRefView<'a, TKey, TVal>> {

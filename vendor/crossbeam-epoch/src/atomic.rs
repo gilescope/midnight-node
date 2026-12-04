@@ -241,13 +241,6 @@ struct Array<T> {
 }
 
 impl<T> Array<T> {
-    fn layout(len: usize) -> Layout { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<T> Pointable for [MaybeUninit<T>] {
@@ -383,31 +376,6 @@ impl<T: ?Sized + Pointable> Atomic<T> {
         unsafe { Shared::from_usize(self.data.load(ord)) }
     }
 
-    /// Loads a `Shared` from the atomic pointer using a "consume" memory ordering.
-    ///
-    /// This is similar to the "acquire" ordering, except that an ordering is
-    /// only guaranteed with operations that "depend on" the result of the load.
-    /// However consume loads are usually much faster than acquire loads on
-    /// architectures with a weak memory model since they don't require memory
-    /// fence instructions.
-    ///
-    /// The exact definition of "depend on" is a bit vague, but it works as you
-    /// would expect in practice since a lot of software, especially the Linux
-    /// kernel, rely on this behavior.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use crossbeam_epoch::{self as epoch, Atomic};
-    ///
-    /// let a = Atomic::new(1234);
-    /// let guard = &epoch::pin();
-    /// let p = a.load_consume(guard);
-    /// # unsafe { drop(a.into_owned()); } // avoid leak
-    /// ```
-    pub fn load_consume<'g>(&self, _: &'g Guard) -> Shared<'g, T> { unreachable!() 
-
-}
 
     /// Stores a `Shared` or `Owned` pointer into the atomic pointer.
     ///
@@ -582,223 +550,9 @@ impl<T: ?Sized + Pointable> Atomic<T> {
             })
     }
 
-    /// Fetches the pointer, and then applies a function to it that returns a new value.
-    /// Returns a `Result` of `Ok(previous_value)` if the function returned `Some`, else `Err(_)`.
-    ///
-    /// Note that the given function may be called multiple times if the value has been changed by
-    /// other threads in the meantime, as long as the function returns `Some(_)`, but the function
-    /// will have been applied only once to the stored value.
-    ///
-    /// `fetch_update` takes two [`Ordering`] arguments to describe the memory
-    /// ordering of this operation. The first describes the required ordering for
-    /// when the operation finally succeeds while the second describes the
-    /// required ordering for loads. These correspond to the success and failure
-    /// orderings of [`Atomic::compare_exchange`] respectively.
-    ///
-    /// Using [`Acquire`] as success ordering makes the store part of this
-    /// operation [`Relaxed`], and using [`Release`] makes the final successful
-    /// load [`Relaxed`]. The (failed) load ordering can only be [`SeqCst`],
-    /// [`Acquire`] or [`Relaxed`] and must be equivalent to or weaker than the
-    /// success ordering.
-    ///
-    /// [`Relaxed`]: Ordering::Relaxed
-    /// [`Acquire`]: Ordering::Acquire
-    /// [`Release`]: Ordering::Release
-    /// [`SeqCst`]: Ordering::SeqCst
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use crossbeam_epoch::{self as epoch, Atomic};
-    /// use std::sync::atomic::Ordering::SeqCst;
-    ///
-    /// let a = Atomic::new(1234);
-    /// let guard = &epoch::pin();
-    ///
-    /// let res1 = a.fetch_update(SeqCst, SeqCst, guard, |x| Some(x.with_tag(1)));
-    /// assert!(res1.is_ok());
-    ///
-    /// let res2 = a.fetch_update(SeqCst, SeqCst, guard, |x| None);
-    /// assert!(res2.is_err());
-    /// # unsafe { drop(a.into_owned()); } // avoid leak
-    /// ```
-    pub fn fetch_update<'g, F>(
-        &self,
-        set_order: Ordering,
-        fail_order: Ordering,
-        guard: &'g Guard,
-        mut func: F,
-    ) -> Result<Shared<'g, T>, Shared<'g, T>>
-    where
-        F: FnMut(Shared<'g, T>) -> Option<Shared<'g, T>>,
-    { unreachable!() 
 
 
 
-
-
-
-
-
-}
-
-    /// Stores the pointer `new` (either `Shared` or `Owned`) into the atomic pointer if the current
-    /// value is the same as `current`. The tag is also taken into account, so two pointers to the
-    /// same object, but with different tags, will not be considered equal.
-    ///
-    /// The return value is a result indicating whether the new pointer was written. On success the
-    /// pointer that was written is returned. On failure the actual current value and `new` are
-    /// returned.
-    ///
-    /// This method takes a [`CompareAndSetOrdering`] argument which describes the memory
-    /// ordering of this operation.
-    ///
-    /// # Migrating to `compare_exchange`
-    ///
-    /// `compare_and_set` is equivalent to `compare_exchange` with the following mapping for
-    /// memory orderings:
-    ///
-    /// Original | Success | Failure
-    /// -------- | ------- | -------
-    /// Relaxed  | Relaxed | Relaxed
-    /// Acquire  | Acquire | Acquire
-    /// Release  | Release | Relaxed
-    /// AcqRel   | AcqRel  | Acquire
-    /// SeqCst   | SeqCst  | SeqCst
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # #![allow(deprecated)]
-    /// use crossbeam_epoch::{self as epoch, Atomic, Owned, Shared};
-    /// use std::sync::atomic::Ordering::SeqCst;
-    ///
-    /// let a = Atomic::new(1234);
-    ///
-    /// let guard = &epoch::pin();
-    /// let curr = a.load(SeqCst, guard);
-    /// let res1 = a.compare_and_set(curr, Shared::null(), SeqCst, guard);
-    /// let res2 = a.compare_and_set(curr, Owned::new(5678), SeqCst, guard);
-    /// # unsafe { drop(curr.into_owned()); } // avoid leak
-    /// ```
-    // TODO: remove in the next major version.
-    #[allow(deprecated)]
-    #[deprecated(note = "Use `compare_exchange` instead")]
-    pub fn compare_and_set<'g, O, P>(
-        &self,
-        current: Shared<'_, T>,
-        new: P,
-        ord: O,
-        guard: &'g Guard,
-    ) -> Result<Shared<'g, T>, CompareAndSetError<'g, T, P>>
-    where
-        O: CompareAndSetOrdering,
-        P: Pointer<T>,
-    { unreachable!() 
-
-}
-
-    /// Stores the pointer `new` (either `Shared` or `Owned`) into the atomic pointer if the current
-    /// value is the same as `current`. The tag is also taken into account, so two pointers to the
-    /// same object, but with different tags, will not be considered equal.
-    ///
-    /// Unlike [`compare_and_set`], this method is allowed to spuriously fail even when comparison
-    /// succeeds, which can result in more efficient code on some platforms.  The return value is a
-    /// result indicating whether the new pointer was written. On success the pointer that was
-    /// written is returned. On failure the actual current value and `new` are returned.
-    ///
-    /// This method takes a [`CompareAndSetOrdering`] argument which describes the memory
-    /// ordering of this operation.
-    ///
-    /// [`compare_and_set`]: Atomic::compare_and_set
-    ///
-    /// # Migrating to `compare_exchange_weak`
-    ///
-    /// `compare_and_set_weak` is equivalent to `compare_exchange_weak` with the following mapping for
-    /// memory orderings:
-    ///
-    /// Original | Success | Failure
-    /// -------- | ------- | -------
-    /// Relaxed  | Relaxed | Relaxed
-    /// Acquire  | Acquire | Acquire
-    /// Release  | Release | Relaxed
-    /// AcqRel   | AcqRel  | Acquire
-    /// SeqCst   | SeqCst  | SeqCst
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # #![allow(deprecated)]
-    /// use crossbeam_epoch::{self as epoch, Atomic, Owned, Shared};
-    /// use std::sync::atomic::Ordering::SeqCst;
-    ///
-    /// let a = Atomic::new(1234);
-    /// let guard = &epoch::pin();
-    ///
-    /// let mut new = Owned::new(5678);
-    /// let mut ptr = a.load(SeqCst, guard);
-    /// # unsafe { drop(a.load(SeqCst, guard).into_owned()); } // avoid leak
-    /// loop {
-    ///     match a.compare_and_set_weak(ptr, new, SeqCst, guard) {
-    ///         Ok(p) => {
-    ///             ptr = p;
-    ///             break;
-    ///         }
-    ///         Err(err) => {
-    ///             ptr = err.current;
-    ///             new = err.new;
-    ///         }
-    ///     }
-    /// }
-    ///
-    /// let mut curr = a.load(SeqCst, guard);
-    /// loop {
-    ///     match a.compare_and_set_weak(curr, Shared::null(), SeqCst, guard) {
-    ///         Ok(_) => break,
-    ///         Err(err) => curr = err.current,
-    ///     }
-    /// }
-    /// # unsafe { drop(curr.into_owned()); } // avoid leak
-    /// ```
-    // TODO: remove in the next major version.
-    #[allow(deprecated)]
-    #[deprecated(note = "Use `compare_exchange_weak` instead")]
-    pub fn compare_and_set_weak<'g, O, P>(
-        &self,
-        current: Shared<'_, T>,
-        new: P,
-        ord: O,
-        guard: &'g Guard,
-    ) -> Result<Shared<'g, T>, CompareAndSetError<'g, T, P>>
-    where
-        O: CompareAndSetOrdering,
-        P: Pointer<T>,
-    { unreachable!() 
-
-}
-
-    /// Bitwise "and" with the current tag.
-    ///
-    /// Performs a bitwise "and" operation on the current tag and the argument `val`, and sets the
-    /// new tag to the result. Returns the previous pointer.
-    ///
-    /// This method takes an [`Ordering`] argument which describes the memory ordering of this
-    /// operation.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use crossbeam_epoch::{self as epoch, Atomic, Shared};
-    /// use std::sync::atomic::Ordering::SeqCst;
-    ///
-    /// let a = Atomic::<i32>::from(Shared::null().with_tag(3));
-    /// let guard = &epoch::pin();
-    /// assert_eq!(a.fetch_and(2, SeqCst, guard).tag(), 3);
-    /// assert_eq!(a.load(SeqCst, guard).tag(), 2);
-    /// ```
-    pub fn fetch_and<'g>(&self, val: usize, ord: Ordering, _: &'g Guard) -> Shared<'g, T> { unreachable!() 
-
-}
 
     /// Bitwise "or" with the current tag.
     ///
@@ -823,108 +577,8 @@ impl<T: ?Sized + Pointable> Atomic<T> {
         unsafe { Shared::from_usize(self.data.fetch_or(val & low_bits::<T>(), ord)) }
     }
 
-    /// Bitwise "xor" with the current tag.
-    ///
-    /// Performs a bitwise "xor" operation on the current tag and the argument `val`, and sets the
-    /// new tag to the result. Returns the previous pointer.
-    ///
-    /// This method takes an [`Ordering`] argument which describes the memory ordering of this
-    /// operation.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use crossbeam_epoch::{self as epoch, Atomic, Shared};
-    /// use std::sync::atomic::Ordering::SeqCst;
-    ///
-    /// let a = Atomic::<i32>::from(Shared::null().with_tag(1));
-    /// let guard = &epoch::pin();
-    /// assert_eq!(a.fetch_xor(3, SeqCst, guard).tag(), 1);
-    /// assert_eq!(a.load(SeqCst, guard).tag(), 2);
-    /// ```
-    pub fn fetch_xor<'g>(&self, val: usize, ord: Ordering, _: &'g Guard) -> Shared<'g, T> { unreachable!() 
-
-}
-
-    /// Takes ownership of the pointee.
-    ///
-    /// This consumes the atomic and converts it into [`Owned`]. As [`Atomic`] doesn't have a
-    /// destructor and doesn't drop the pointee while [`Owned`] does, this is suitable for
-    /// destructors of data structures.
-    ///
-    /// # Panics
-    ///
-    /// Panics if this pointer is null, but only in debug mode.
-    ///
-    /// # Safety
-    ///
-    /// This method may be called only if the pointer is valid and nobody else is holding a
-    /// reference to the same object.
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// # use std::mem;
-    /// # use crossbeam_epoch::Atomic;
-    /// struct DataStructure {
-    ///     ptr: Atomic<usize>,
-    /// }
-    ///
-    /// impl Drop for DataStructure {
-    ///     fn drop(&mut self) {
-    ///         // By now the DataStructure lives only in our thread and we are sure we don't hold
-    ///         // any Shared or & to it ourselves.
-    ///         unsafe {
-    ///             drop(mem::replace(&mut self.ptr, Atomic::null()).into_owned());
-    ///         }
-    ///     }
-    /// }
-    /// ```
-    pub unsafe fn into_owned(self) -> Owned<T> { unreachable!() 
-
-}
-
-    /// Takes ownership of the pointee if it is non-null.
-    ///
-    /// This consumes the atomic and converts it into [`Owned`]. As [`Atomic`] doesn't have a
-    /// destructor and doesn't drop the pointee while [`Owned`] does, this is suitable for
-    /// destructors of data structures.
-    ///
-    /// # Safety
-    ///
-    /// This method may be called only if the pointer is valid and nobody else is holding a
-    /// reference to the same object, or the pointer is null.
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// # use std::mem;
-    /// # use crossbeam_epoch::Atomic;
-    /// struct DataStructure {
-    ///     ptr: Atomic<usize>,
-    /// }
-    ///
-    /// impl Drop for DataStructure {
-    ///     fn drop(&mut self) {
-    ///         // By now the DataStructure lives only in our thread and we are sure we don't hold
-    ///         // any Shared or & to it ourselves, but it may be null, so we have to be careful.
-    ///         let old = mem::replace(&mut self.ptr, Atomic::null());
-    ///         unsafe {
-    ///             if let Some(x) = old.try_into_owned() {
-    ///                 drop(x)
-    ///             }
-    ///         }
-    ///     }
-    /// }
-    /// ```
-    pub unsafe fn try_into_owned(self) -> Option<Owned<T>> { unreachable!() 
 
 
-
-
-
-
-}
 }
 
 impl<T: ?Sized + Pointable> fmt::Debug for Atomic<T> {
@@ -1178,23 +832,6 @@ impl<T: ?Sized + Pointable> Owned<T> {
 
 }
 
-    /// Returns the same pointer, but tagged with `tag`. `tag` is truncated to be fit into the
-    /// unused bits of the pointer to `T`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use crossbeam_epoch::Owned;
-    ///
-    /// let o = Owned::new(0u64);
-    /// assert_eq!(o.tag(), 0);
-    /// let o = o.with_tag(2);
-    /// assert_eq!(o.tag(), 2);
-    /// ```
-    pub fn with_tag(self, tag: usize) -> Owned<T> { unreachable!() 
-
-
-}
 }
 
 impl<T: ?Sized + Pointable> Drop for Owned<T> {
@@ -1421,47 +1058,6 @@ impl<'g, T: ?Sized + Pointable> Shared<'g, T> {
         T::deref(raw)
     }
 
-    /// Dereferences the pointer.
-    ///
-    /// Returns a mutable reference to the pointee that is valid during the lifetime `'g`.
-    ///
-    /// # Safety
-    ///
-    /// * There is no guarantee that there are no more threads attempting to read/write from/to the
-    ///   actual object at the same time.
-    ///
-    ///   The user must know that there are no concurrent accesses towards the object itself.
-    ///
-    /// * Other than the above, all safety concerns of `deref()` applies here.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use crossbeam_epoch::{self as epoch, Atomic};
-    /// use std::sync::atomic::Ordering::SeqCst;
-    ///
-    /// let a = Atomic::new(vec![1, 2, 3, 4]);
-    /// let guard = &epoch::pin();
-    ///
-    /// let mut p = a.load(SeqCst, guard);
-    /// unsafe {
-    ///     assert!(!p.is_null());
-    ///     let b = p.deref_mut();
-    ///     assert_eq!(b, &vec![1, 2, 3, 4]);
-    ///     b.push(5);
-    ///     assert_eq!(b, &vec![1, 2, 3, 4, 5]);
-    /// }
-    ///
-    /// let p = a.load(SeqCst, guard);
-    /// unsafe {
-    ///     assert_eq!(p.deref(), &vec![1, 2, 3, 4, 5]);
-    /// }
-    /// # unsafe { drop(a.into_owned()); } // avoid leak
-    /// ```
-    pub unsafe fn deref_mut(&mut self) -> &'g mut T { unreachable!() 
-
-
-}
 
     /// Converts the pointer to a reference.
     ///
@@ -1533,35 +1129,6 @@ impl<'g, T: ?Sized + Pointable> Shared<'g, T> {
         Owned::from_usize(self.data)
     }
 
-    /// Takes ownership of the pointee if it is not null.
-    ///
-    /// # Safety
-    ///
-    /// This method may be called only if the pointer is valid and nobody else is holding a
-    /// reference to the same object, or if the pointer is null.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use crossbeam_epoch::{self as epoch, Atomic};
-    /// use std::sync::atomic::Ordering::SeqCst;
-    ///
-    /// let a = Atomic::new(1234);
-    /// unsafe {
-    ///     let guard = &epoch::unprotected();
-    ///     let p = a.load(SeqCst, guard);
-    ///     if let Some(x) = p.try_into_owned() {
-    ///         drop(x);
-    ///     }
-    /// }
-    /// ```
-    pub unsafe fn try_into_owned(self) -> Option<Owned<T>> { unreachable!() 
-
-
-
-
-
-}
 
     /// Returns the tag stored within the pointer.
     ///

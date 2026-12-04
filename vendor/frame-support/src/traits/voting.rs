@@ -68,12 +68,6 @@ pub enum PollStatus<Tally, Moment, Class> {
 }
 
 impl<Tally, Moment, Class> PollStatus<Tally, Moment, Class> {
-	pub fn ensure_ongoing(self) -> Option<(Tally, Class)> { unreachable!() 
-
-
-
-
-}
 }
 
 pub struct ClassCountOf<P, T>(core::marker::PhantomData<(P, T)>);

@@ -156,18 +156,7 @@ where
 
 }
 
-    /// Feeds in additional input key material to the HKDF-Extract context
-    pub fn input_ikm(&mut self, ikm: &[u8]) { unreachable!() 
 
-}
-
-    /// Completes the HKDF-Extract operation, returning both the generated pseudorandom key and
-    /// `Hkdf` struct for expanding.
-    pub fn finalize(self) -> (Output<H>, Hkdf<H, I>) { unreachable!() 
-
-
-
-}
 }
 
 impl<H, I> fmt::Debug for HkdfExtract<H, I>
@@ -201,74 +190,9 @@ impl<H: OutputSizeUser, I: HmacImpl<H>> Hkdf<H, I> {
 
 }
 
-    /// Create `Hkdf` from an already cryptographically strong pseudorandom key
-    /// as per section 3.3 from RFC5869.
-    pub fn from_prk(prk: &[u8]) -> Result<Self, InvalidPrkLength> { unreachable!() 
 
 
 
-
-
-
-
-
-}
-
-    /// The RFC5869 HKDF-Extract operation returning both the generated
-    /// pseudorandom key and `Hkdf` struct for expanding.
-    pub fn extract(salt: Option<&[u8]>, ikm: &[u8]) -> (Output<H>, Self) { unreachable!() 
-
-
-
-}
-
-    /// The RFC5869 HKDF-Expand operation. This is equivalent to calling
-    /// [`expand`][Hkdf::extract] with the `info` argument set equal to the
-    /// concatenation of all the elements of `info_components`.
-    pub fn expand_multi_info(
-        &self,
-        info_components: &[&[u8]],
-        okm: &mut [u8],
-    ) -> Result<(), InvalidLength> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// The RFC5869 HKDF-Expand operation
-    ///
-    /// If you don't have any `info` to pass, use an empty slice.
-    pub fn expand(&self, info: &[u8], okm: &mut [u8]) -> Result<(), InvalidLength> { unreachable!() 
-
-}
 }
 
 impl<H, I> fmt::Debug for Hkdf<H, I>

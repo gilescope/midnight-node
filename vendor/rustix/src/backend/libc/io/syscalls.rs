@@ -206,9 +206,6 @@ const READ_LIMIT: usize = c::c_int::MAX as usize - 1;
 #[cfg(not(target_os = "macos"))]
 const READ_LIMIT: usize = c::ssize_t::MAX as usize;
 
-pub(crate) unsafe fn close(raw_fd: RawFd) { unreachable!() 
-
-}
 
 #[cfg(feature = "try_close")]
 pub(crate) unsafe fn try_close(raw_fd: RawFd) -> io::Result<()> { unreachable!() 
@@ -224,23 +221,8 @@ pub(crate) unsafe fn ioctl(
 
 }
 
-#[inline]
-pub(crate) unsafe fn ioctl_readonly(
-    fd: BorrowedFd<'_>,
-    request: Opcode,
-    arg: *mut c::c_void,
-) -> io::Result<IoctlOutput> { unreachable!() 
-
-}
-
-pub(crate) fn fcntl_getfd(fd: BorrowedFd<'_>) -> io::Result<FdFlags> { unreachable!() 
 
 
-}
-
-pub(crate) fn fcntl_setfd(fd: BorrowedFd<'_>, flags: FdFlags) -> io::Result<()> { unreachable!() 
-
-}
 
 #[cfg(not(any(target_os = "espidf", target_os = "wasi")))]
 pub(crate) fn fcntl_dupfd_cloexec(fd: BorrowedFd<'_>, min: RawFd) -> io::Result<OwnedFd> {

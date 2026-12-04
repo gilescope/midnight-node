@@ -321,12 +321,6 @@ impl ServerErrorsAsFailures {
 
 }
 
-    /// Returns a [`MakeClassifier`] that produces `ServerErrorsAsFailures`.
-    ///
-    /// This is a convenience function that simply calls `SharedClassifier::new`.
-    pub fn make_classifier() -> SharedClassifier<Self> { unreachable!() 
-
-}
 }
 
 impl ClassifyResponse for ServerErrorsAsFailures {

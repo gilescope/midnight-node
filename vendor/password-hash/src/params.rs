@@ -49,53 +49,8 @@ impl ParamsString {
 
 }
 
-    /// Add the given byte value to the [`ParamsString`], encoding it as "B64".
-    pub fn add_b64_bytes<'a>(&mut self, name: impl TryInto<Ident<'a>>, bytes: &[u8]) -> Result<()> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Add a key/value pair with a decimal value to the [`ParamsString`].
-    pub fn add_decimal<'a>(&mut self, name: impl TryInto<Ident<'a>>, value: Decimal) -> Result<()> { unreachable!() 
-
-
-}
-
-    /// Add a key/value pair with a string value to the [`ParamsString`].
-    pub fn add_str<'a>(
-        &mut self,
-        name: impl TryInto<Ident<'a>>,
-        value: impl TryInto<Value<'a>>,
-    ) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Borrow the contents of this [`ParamsString`] as a byte slice.
     pub fn as_bytes(&self) -> &[u8] { unreachable!() 
@@ -135,17 +90,7 @@ impl ParamsString {
 
 }
 
-    /// Get a parameter as a `str`.
-    pub fn get_str<'a>(&self, name: impl TryInto<Ident<'a>>) -> Option<&str> { unreachable!() 
 
-}
-
-    /// Get a parameter as a [`Decimal`].
-    ///
-    /// See [`Value::decimal`] for format information.
-    pub fn get_decimal<'a>(&self, name: impl TryInto<Ident<'a>>) -> Option<Decimal> { unreachable!() 
-
-}
 
     /// Add a value to this [`ParamsString`] using the provided callback.
     fn add(&mut self, name: Ident<'_>, value: impl fmt::Display) -> Result<()> { unreachable!() 

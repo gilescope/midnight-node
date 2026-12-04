@@ -83,9 +83,6 @@ mod send_sync_bump {
     pub struct SendSyncBump(bumpalo::Bump);
 
     impl SendSyncBump {
-        pub fn alloc<T>(&mut self, val: T) -> &mut T { unreachable!() 
-
-}
     }
 
     // Safety: We require `&mut self` on the only public method, which means it
@@ -148,42 +145,7 @@ impl FuncRefs {
         self.storage.push(Storage::InstancePreDefinitions { defs });
     }
 
-    /// Pushes a shared host function into this store.
-    ///
-    /// This will create a store-local `VMFuncRef` with a hole to fill in where
-    /// the `wasm_call` will get filled in as needed.
-    ///
-    /// This function returns a `VMFuncRef` which is store-local and will have
-    /// `wasm_call` filled in eventually if needed.
-    ///
-    /// # Safety
-    ///
-    /// You may only access the return value on the same thread as this
-    /// `FuncRefs` and only while the store holding this `FuncRefs` exists.
-    pub fn push_arc_host(
-        &mut self,
-        func: Arc<HostFunc>,
-        modules: &ModuleRegistry,
-    ) -> NonNull<VMFuncRef> { unreachable!() 
 
-
-
-
-
-}
-
-    /// Same as `push_arc_host`, but for owned host functions.
-    pub fn push_box_host(
-        &mut self,
-        func: Box<HostFunc>,
-        modules: &ModuleRegistry,
-    ) -> NonNull<VMFuncRef> { unreachable!() 
-
-
-
-
-
-}
 }
 
 /// Attempts to fill the `wasm_call` field of `func_ref` given `modules`

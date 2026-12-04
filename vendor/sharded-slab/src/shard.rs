@@ -103,53 +103,9 @@ impl<T, C> Shard<Option<T>, C>
 where
     C: cfg::Config,
 {
-    /// Remove an item on the shard's local thread.
-    pub(crate) fn take_local(&self, idx: usize) -> Option<T> { unreachable!() 
 
 
 
-
-
-
-
-
-}
-
-    /// Remove an item, while on a different thread from the shard's local thread.
-    pub(crate) fn take_remote(&self, idx: usize) -> Option<T> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    pub(crate) fn remove_local(&self, idx: usize) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    pub(crate) fn remove_remote(&self, idx: usize) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     pub(crate) fn iter(&self) -> std::slice::Iter<'_, page::Shared<Option<T>, C>> { unreachable!() 
 
@@ -322,12 +278,6 @@ where
         (tid, shard)
     }
 
-    pub(crate) fn iter_mut(&mut self) -> IterMut<'_, T, C> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<T, C: cfg::Config> Drop for Array<T, C> {

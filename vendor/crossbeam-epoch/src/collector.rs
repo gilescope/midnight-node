@@ -87,11 +87,6 @@ impl LocalHandle {
         unsafe { (*self.local).is_pinned() }
     }
 
-    /// Returns the `Collector` associated with this handle.
-    #[inline]
-    pub fn collector(&self) -> &Collector { unreachable!() 
-
-}
 }
 
 impl Drop for LocalHandle {

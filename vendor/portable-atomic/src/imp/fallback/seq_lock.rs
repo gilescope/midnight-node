@@ -31,31 +31,7 @@ impl SeqLock {
         Self { state: AtomicU64::new(0) }
     }
 
-    /// If not locked, returns the current stamp.
-    ///
-    /// This method should be called before optimistic reads.
-    #[inline]
-    pub(super) fn optimistic_read(&self, order: Ordering) -> Option<State> { unreachable!() 
 
-
-
-
-
-}
-
-    /// Returns `true` if the current stamp is equal to `stamp`.
-    ///
-    /// This method should be called after optimistic reads to check whether they are valid. The
-    /// argument `stamp` should correspond to the one returned by method `optimistic_read`.
-    #[inline]
-    pub(super) fn validate_read(&self, stamp: State, order: Ordering) -> bool { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Grabs the lock for writing.
     #[inline]
@@ -110,29 +86,6 @@ pub(super) struct SeqLockWriteGuard<'a> {
 }
 
 impl SeqLockWriteGuard<'_> {
-    /// Releases the lock without incrementing the stamp.
-    #[inline]
-    pub(super) fn abort(self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl Drop for SeqLockWriteGuard<'_> {

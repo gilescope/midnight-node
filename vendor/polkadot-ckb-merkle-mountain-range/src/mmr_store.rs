@@ -18,9 +18,6 @@ impl<Elem, Store> MMRBatch<Elem, Store> {
         self.memory_batch.push((pos, elems));
     }
 
-    pub fn store(&self) -> &Store { unreachable!() 
-
-}
 }
 
 impl<Elem: Clone, Store: MMRStoreReadOps<Elem>> MMRBatch<Elem, Store> {

@@ -157,36 +157,8 @@ impl RecordType {
         matches!(self, Self::A | Self::AAAA)
     }
 
-    /// Returns true if this is a DNSSEC RecordType
-    #[inline]
-    pub fn is_dnssec(self) -> bool { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns true if this is an RRSIG RecordType
-    #[inline]
-    pub fn is_rrsig(self) -> bool { unreachable!() 
-
-}
-
-    /// Returns true if this is a Zero (unspecified) RecordType
-    #[inline]
-    pub fn is_zero(self) -> bool { unreachable!() 
-
-}
 }
 
 impl FromStr for RecordType {

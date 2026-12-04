@@ -8,41 +8,6 @@ pub fn trunc<F: Float>(x: F) -> F { unreachable!()
 
 }
 
-#[inline]
-pub fn trunc_status<F: Float>(x: F) -> FpResult<F> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

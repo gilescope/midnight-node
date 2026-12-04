@@ -288,29 +288,6 @@ where
 }
 
 impl<A: Array> ArrayVec<A> {
-  /// Move all values from `other` into this vec.
-  ///
-  /// ## Panics
-  /// * If the vec overflows its capacity
-  ///
-  /// ## Example
-  /// ```rust
-  /// # use tinyvec::*;
-  /// let mut av = array_vec!([i32; 10] => 1, 2, 3);
-  /// let mut av2 = array_vec!([i32; 10] => 4, 5, 6);
-  /// av.append(&mut av2);
-  /// assert_eq!(av, &[1, 2, 3, 4, 5, 6][..]);
-  /// assert_eq!(av2, &[][..]);
-  /// ```
-  #[inline]
-  pub fn append(&mut self, other: &mut Self) { unreachable!() 
-
-
-
-
-
-
-}
 
   /// Move all values from `other` into this vec.
   /// If appending would overflow the capacity, Some(other) is returned.
@@ -529,27 +506,6 @@ impl<A: Array> ArrayVec<A> {
     iter
   }
 
-  /// Wraps up an array and uses the given length as the initial length.
-  ///
-  /// If you want to simply use the full array, use `from` instead.
-  ///
-  /// ## Panics
-  ///
-  /// * The length specified must be less than or equal to the capacity of the
-  ///   array.
-  #[inline]
-  #[must_use]
-  #[allow(clippy::match_wild_err_arm)]
-  pub fn from_array_len(data: A, len: usize) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
   /// Inserts an item at the position given, moving all following elements +1
   /// index.
@@ -573,53 +529,6 @@ impl<A: Array> ArrayVec<A> {
 
 }
 
-  /// Tries to insert an item at the position given, moving all following
-  /// elements +1 index.
-  /// Returns back the element if the capacity is exhausted,
-  /// otherwise returns None.
-  ///
-  /// ## Panics
-  /// * If `index` > `len`
-  ///
-  /// ## Example
-  /// ```rust
-  /// use tinyvec::*;
-  /// let mut av = array_vec!([&'static str; 4] => "one", "two", "three");
-  /// av.insert(1, "four");
-  /// assert_eq!(av.as_slice(), &["one", "four", "two", "three"]);
-  /// assert_eq!(av.try_insert(4, "five"), Some("five"));
-  /// ```
-  #[inline]
-  pub fn try_insert(
-    &mut self, index: usize, mut item: A::Item,
-  ) -> Option<A::Item> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
   /// Checks if the length is 0.
   #[inline(always)]
@@ -782,41 +691,6 @@ impl<A: Array> ArrayVec<A> {
 
 }
 
-  /// Resize the vec to the new length.
-  ///
-  /// If it needs to be longer, it's filled with repeated calls to the provided
-  /// function. If it needs to be shorter, it's truncated.
-  ///
-  /// ## Example
-  ///
-  /// ```rust
-  /// # use tinyvec::*;
-  ///
-  /// let mut av = array_vec!([i32; 10] => 1, 2, 3);
-  /// av.resize_with(5, Default::default);
-  /// assert_eq!(&av[..], [1, 2, 3, 0, 0]);
-  ///
-  /// let mut av = array_vec!([i32; 10]);
-  /// let mut p = 1;
-  /// av.resize_with(4, || {
-  ///   p *= 2;
-  ///   p
-  /// });
-  /// assert_eq!(&av[..], [2, 4, 8, 16]);
-  /// ```
-  #[inline]
-  pub fn resize_with<F: FnMut() -> A::Item>(
-    &mut self, new_len: usize, mut f: F,
-  ) { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
   /// Walk the vec and keep only the elements that pass the predicate given.
   ///
@@ -953,109 +827,7 @@ impl<A: Array> ArrayVec<A> {
     self.len = new_len;
   }
 
-  /// Splits the collection at the point given.
-  ///
-  /// * `[0, at)` stays in this vec
-  /// * `[at, len)` ends up in the new vec.
-  ///
-  /// ## Panics
-  /// * if at > len
-  ///
-  /// ## Example
-  ///
-  /// ```rust
-  /// # use tinyvec::*;
-  /// let mut av = array_vec!([i32; 4] => 1, 2, 3);
-  /// let av2 = av.split_off(1);
-  /// assert_eq!(&av[..], [1]);
-  /// assert_eq!(&av2[..], [2, 3]);
-  /// ```
-  #[inline]
-  pub fn split_off(&mut self, at: usize) -> Self { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-  /// Creates a splicing iterator that removes the specified range in the
-  /// vector, yields the removed items, and replaces them with elements from
-  /// the provided iterator.
-  ///
-  /// `splice` fuses the provided iterator, so elements after the first `None`
-  /// are ignored.
-  ///
-  /// ## Panics
-  /// * If the start is greater than the end.
-  /// * If the end is past the edge of the vec.
-  /// * If the provided iterator panics.
-  /// * If the new length would overflow the capacity of the array. Because
-  ///   `ArrayVecSplice` adds elements to this vec in its destructor when
-  ///   necessary, this panic would occur when it is dropped.
-  ///
-  /// ## Example
-  /// ```rust
-  /// use tinyvec::*;
-  /// let mut av = array_vec!([i32; 4] => 1, 2, 3);
-  /// let av2: ArrayVec<[i32; 4]> = av.splice(1.., 4..=6).collect();
-  /// assert_eq!(av.as_slice(), &[1, 4, 5, 6][..]);
-  /// assert_eq!(av2.as_slice(), &[2, 3][..]);
-  ///
-  /// av.splice(.., None);
-  /// assert_eq!(av.as_slice(), &[]);
-  /// ```
-  #[inline]
-  pub fn splice<R, I>(
-    &mut self, range: R, replacement: I,
-  ) -> ArrayVecSplice<'_, A, core::iter::Fuse<I::IntoIter>>
-  where
-    R: RangeBounds<usize>,
-    I: IntoIterator<Item = A::Item>,
-  { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
   /// Remove an element, swapping the end of the vec into its place.
   ///

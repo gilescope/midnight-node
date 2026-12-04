@@ -182,25 +182,7 @@ where
 
 }
 
-    /// Do we have a chunk and is it non-empty?
-    fn has_chunk(&self) -> bool { unreachable!() 
 
-
-
-
-
-}
-
-    /// Consumes this `StreamReader`, returning a Tuple consisting
-    /// of the underlying stream and an Option of the internal buffer,
-    /// which is Some in case the buffer contains elements.
-    pub fn into_inner_with_chunk(self) -> (S, Option<B>) { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<S, B> StreamReader<S, B> {
@@ -218,12 +200,6 @@ impl<S, B> StreamReader<S, B> {
 
 }
 
-    /// Gets a pinned mutable reference to the underlying stream.
-    ///
-    /// It is inadvisable to directly read from the underlying stream.
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut S> { unreachable!() 
-
-}
 
     /// Consumes this `BufWriter`, returning the underlying stream.
     ///
@@ -314,16 +290,6 @@ struct StreamReaderProject<'a, S, B> {
 }
 
 impl<S, B> StreamReader<S, B> {
-    #[inline]
-    fn project(self: Pin<&mut Self>) -> StreamReaderProject<'_, S, B> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<S: Sink<T, Error = E>, B, E, T> Sink<T> for StreamReader<S, B> {

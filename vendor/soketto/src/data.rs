@@ -24,41 +24,9 @@ pub enum Incoming<'a> {
 }
 
 impl Incoming<'_> {
-	/// Is this text or binary data?
-	pub fn is_data(&self) -> bool { unreachable!() 
 
 
 
-
-
-}
-
-	/// Is this a PONG?
-	pub fn is_pong(&self) -> bool { unreachable!() 
-
-
-
-
-
-}
-
-	/// Is this text data?
-	pub fn is_text(&self) -> bool { unreachable!() 
-
-
-
-
-
-}
-
-	/// Is this binary data?
-	pub fn is_binary(&self) -> bool { unreachable!() 
-
-
-
-
-
-}
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -70,23 +38,7 @@ pub enum Data {
 }
 
 impl Data {
-	/// Is this text data?
-	pub fn is_text(&self) -> bool { unreachable!() 
 
-
-
-
-
-}
-
-	/// Is this binary data?
-	pub fn is_binary(&self) -> bool { unreachable!() 
-
-
-
-
-
-}
 
 	/// The length of data (number of bytes).
 	pub fn len(&self) -> usize { unreachable!() 

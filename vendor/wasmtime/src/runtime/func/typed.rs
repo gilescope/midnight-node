@@ -70,11 +70,6 @@ where
         }
     }
 
-    /// Returns the underlying [`Func`] that this is wrapping, losing the static
-    /// type information in the process.
-    pub fn func(&self) -> &Func { unreachable!() 
-
-}
 
     /// Invokes this WebAssembly function with the specified parameters.
     ///

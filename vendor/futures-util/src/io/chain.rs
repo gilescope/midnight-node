@@ -41,15 +41,6 @@ where
 
 }
 
-    /// Gets pinned mutable references to the underlying readers in this `Chain`.
-    ///
-    /// Care should be taken to avoid modifying the internal I/O state of the
-    /// underlying readers as doing so may corrupt the internal state of this
-    /// `Chain`.
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> (Pin<&mut T>, Pin<&mut U>) { unreachable!() 
-
-
-}
 
     /// Consumes the `Chain`, returning the wrapped readers.
     pub fn into_inner(self) -> (T, U) { unreachable!() 

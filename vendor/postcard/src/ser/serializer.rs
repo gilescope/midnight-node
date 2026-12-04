@@ -22,45 +22,10 @@ where
 }
 
 impl<F: Flavor> Serializer<F> {
-    /// Attempt to push a variably encoded [usize] into the output data stream
-    #[inline]
-    pub(crate) fn try_push_varint_usize(&mut self, data: usize) -> Result<()> { unreachable!() 
 
 
 
-}
 
-    /// Attempt to push a variably encoded [u128] into the output data stream
-    #[inline]
-    pub(crate) fn try_push_varint_u128(&mut self, data: u128) -> Result<()> { unreachable!() 
-
-
-
-}
-
-    /// Attempt to push a variably encoded [u64] into the output data stream
-    #[inline]
-    pub(crate) fn try_push_varint_u64(&mut self, data: u64) -> Result<()> { unreachable!() 
-
-
-
-}
-
-    /// Attempt to push a variably encoded [u32] into the output data stream
-    #[inline]
-    pub(crate) fn try_push_varint_u32(&mut self, data: u32) -> Result<()> { unreachable!() 
-
-
-
-}
-
-    /// Attempt to push a variably encoded [u16] into the output data stream
-    #[inline]
-    pub(crate) fn try_push_varint_u16(&mut self, data: u16) -> Result<()> { unreachable!() 
-
-
-
-}
 }
 
 impl<F> ser::Serializer for &mut Serializer<F>
@@ -547,18 +512,6 @@ where
 }
 }
 
-fn zig_zag_i16(n: i16) -> u16 { unreachable!() 
 
-}
 
-fn zig_zag_i32(n: i32) -> u32 { unreachable!() 
 
-}
-
-fn zig_zag_i64(n: i64) -> u64 { unreachable!() 
-
-}
-
-fn zig_zag_i128(n: i128) -> u128 { unreachable!() 
-
-}

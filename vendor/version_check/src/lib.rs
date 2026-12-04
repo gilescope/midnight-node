@@ -190,53 +190,8 @@ pub fn triple() -> Option<(Version, Channel, Date)> {
     }
 }
 
-/// Checks that the running or installed `rustc` was released **on or after**
-/// some date.
-///
-/// The format of `min_date` must be YYYY-MM-DD. For instance: `2016-12-20` or
-/// `2017-01-09`.
-///
-/// If the date cannot be retrieved or parsed, or if `min_date` could not be
-/// parsed, returns `None`. Otherwise returns `true` if the installed `rustc`
-/// was release on or after `min_date` and `false` otherwise.
-pub fn is_min_date(min_date: &str) -> Option<bool> { unreachable!() 
 
 
-
-
-}
-
-/// Checks that the running or installed `rustc` was released **on or before**
-/// some date.
-///
-/// The format of `max_date` must be YYYY-MM-DD. For instance: `2016-12-20` or
-/// `2017-01-09`.
-///
-/// If the date cannot be retrieved or parsed, or if `max_date` could not be
-/// parsed, returns `None`. Otherwise returns `true` if the installed `rustc`
-/// was release on or before `max_date` and `false` otherwise.
-pub fn is_max_date(max_date: &str) -> Option<bool> { unreachable!() 
-
-
-
-
-}
-
-/// Checks that the running or installed `rustc` was released **exactly** on
-/// some date.
-///
-/// The format of `date` must be YYYY-MM-DD. For instance: `2016-12-20` or
-/// `2017-01-09`.
-///
-/// If the date cannot be retrieved or parsed, or if `date` could not be parsed,
-/// returns `None`. Otherwise returns `true` if the installed `rustc` was
-/// release on `date` and `false` otherwise.
-pub fn is_exact_date(date: &str) -> Option<bool> { unreachable!() 
-
-
-
-
-}
 
 /// Checks that the running or installed `rustc` is **at least** some minimum
 /// version.
@@ -270,20 +225,6 @@ pub fn is_max_version(max_version: &str) -> Option<bool> {
     }
 }
 
-/// Checks that the running or installed `rustc` is **exactly** some version.
-///
-/// The format of `version` is a semantic version: `1.3.0`, `1.15.0-beta`,
-/// `1.14.0`, `1.16.0-nightly`, etc.
-///
-/// If the version cannot be retrieved or parsed, or if `version` could not be
-/// parsed, returns `None`. Otherwise returns `true` if the installed `rustc` is
-/// exactly `version` and `false` otherwise.
-pub fn is_exact_version(version: &str) -> Option<bool> { unreachable!() 
-
-
-
-
-}
 
 /// Checks whether the running or installed `rustc` supports feature flags.
 ///

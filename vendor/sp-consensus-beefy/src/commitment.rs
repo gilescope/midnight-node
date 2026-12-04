@@ -33,14 +33,6 @@ pub struct KnownSignature<TAuthorityId, TSignature> {
 }
 
 impl<TAuthorityId: Clone, TSignature: Clone> KnownSignature<&TAuthorityId, &TSignature> {
-	/// Creates a `KnownSignature<TAuthorityId, TSignature>` from an
-	/// `KnownSignature<&TAuthorityId, &TSignature>`.
-	pub fn to_owned(&self) -> KnownSignature<TAuthorityId, TSignature> { unreachable!() 
-
-
-
-
-}
 }
 
 /// A commitment signed by GRANDPA validators as part of BEEFY protocol.

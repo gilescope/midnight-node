@@ -87,45 +87,7 @@ impl DirEntry {
         self.path
     }
 
-    /// Returns `true` if and only if this entry was created from a symbolic
-    /// link. This is unaffected by the [`follow_links`] setting.
-    ///
-    /// When `true`, the value returned by the [`path`] method is a
-    /// symbolic link name. To get the full target path, you must call
-    /// [`std::fs::read_link(entry.path())`].
-    ///
-    /// [`path`]: struct.DirEntry.html#method.path
-    /// [`follow_links`]: struct.WalkDir.html#method.follow_links
-    /// [`std::fs::read_link(entry.path())`]: https://doc.rust-lang.org/stable/std/fs/fn.read_link.html
-    pub fn path_is_symlink(&self) -> bool { unreachable!() 
 
-}
-
-    /// Return the metadata for the file that this entry points to.
-    ///
-    /// This will follow symbolic links if and only if the [`WalkDir`] value
-    /// has [`follow_links`] enabled.
-    ///
-    /// # Platform behavior
-    ///
-    /// This always calls [`std::fs::symlink_metadata`].
-    ///
-    /// If this entry is a symbolic link and [`follow_links`] is enabled, then
-    /// [`std::fs::metadata`] is called instead.
-    ///
-    /// # Errors
-    ///
-    /// Similar to [`std::fs::metadata`], returns errors for path values that
-    /// the program does not have permissions to access or if the path does not
-    /// exist.
-    ///
-    /// [`WalkDir`]: struct.WalkDir.html
-    /// [`follow_links`]: struct.WalkDir.html#method.follow_links
-    /// [`std::fs::metadata`]: https://doc.rust-lang.org/std/fs/fn.metadata.html
-    /// [`std::fs::symlink_metadata`]: https://doc.rust-lang.org/stable/std/fs/fn.symlink_metadata.html
-    pub fn metadata(&self) -> Result<fs::Metadata> { unreachable!() 
-
-}
 
     #[cfg(windows)]
     fn metadata_internal(&self) -> Result<fs::Metadata> {

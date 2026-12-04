@@ -146,25 +146,10 @@ where
     K: Ord,
     P: SharedPointerKind,
 {
-    fn new_red(entry: Entry<K, V>) -> Node<K, V, P> { unreachable!() 
 
-}
 
-    fn new_black(entry: Entry<K, V>) -> Node<K, V, P> { unreachable!() 
 
-}
 
-    fn borrow(node: Option<&SharedPointer<Node<K, V, P>, P>>) -> Option<&Node<K, V, P>> { unreachable!() 
-
-}
-
-    fn left_color(&self) -> Option<Color> { unreachable!() 
-
-}
-
-    fn right_color(&self) -> Option<Color> { unreachable!() 
-
-}
 
     fn get<Q: ?Sized>(&self, key: &Q) -> Option<&Entry<K, V>>
     where
@@ -178,195 +163,8 @@ where
 
 }
 
-    fn first(&self) -> &Entry<K, V> { unreachable!() 
 
 
-
-
-}
-
-    fn last(&self) -> &Entry<K, V> { unreachable!() 
-
-
-
-
-}
-
-    /// Balances an unbalanced node.  This is a function is described in "Purely Functional
-    /// Data Structures" by Chris Okasaki, page 27.
-    ///
-    /// The transformation is done as the figure below shows.
-    ///
-    /// ```text
-    ///                                                                    ╭────────────────────╮
-    ///                                                                    │  ┌───┐             │
-    ///                                                                    │  │   │ Red node    │
-    ///                                                                    │  └───┘             │
-    ///            ┏━━━┓                                                   │                    │
-    ///            ┃ z ┃                                                   │  ┏━━━┓             │
-    ///            ┗━━━┛                                                   │  ┃   ┃ Black node  │
-    ///             ╱ ╲                                                    │  ┗━━━┛             │
-    ///        ┌───┐   d                                                   ╰────────────────────╯
-    ///        │ y │                      Case 1
-    ///        └───┘           ╭──────────────────────────────────────────────────╮
-    ///         ╱ ╲            ╰────────────────────────────────────────────────╮ │
-    ///     ┌───┐  c                                                            │ │
-    ///     │ x │                                                               │ │
-    ///     └───┘                                                               │ │
-    ///      ╱ ╲                                                                │ │
-    ///     a   b                                                               │ │
-    ///                                                                         │ │
-    ///                                                                         │ │
-    ///                                                                         │ │
-    ///            ┏━━━┓                                                        │ │
-    ///            ┃ z ┃                                                        │ │
-    ///            ┗━━━┛                                                        │ │
-    ///             ╱ ╲                                                         │ │
-    ///        ┌───┐   d                  Case 2                                │ │
-    ///        │ x │           ╭─────────────────────────────╲                  │ │
-    ///        └───┘           ╰────────────────────────────╲ ╲                 ╲ ╱
-    ///         ╱ ╲                                          ╲ ╲
-    ///        a  ┌───┐                                       ╲ ╲
-    ///           │ y │                                        ╲ ╲             ┌───┐
-    ///           └───┘                                         ╲ ╲            │ y │
-    ///            ╱ ╲                                           ╲  │          └───┘
-    ///           b   c                                          ───┘           ╱ ╲
-    ///                                                                        ╱   ╲
-    ///                                                                   ┏━━━┓     ┏━━━┓
-    ///                                                                   ┃ x ┃     ┃ z ┃
-    ///            ┏━━━┓                                                  ┗━━━┛     ┗━━━┛
-    ///            ┃ x ┃                                         ───┐      ╱ ╲       ╱ ╲
-    ///            ┗━━━┛                                         ╱  │     ╱   ╲     ╱   ╲
-    ///             ╱ ╲                                         ╱ ╱      a     b   c     d
-    ///            a  ┌───┐                                    ╱ ╱
-    ///               │ z │                                   ╱ ╱
-    ///               └───┘               Case 3             ╱ ╱                ╱ ╲
-    ///                ╱ ╲     ╭────────────────────────────╱ ╱                 │ │
-    ///            ┌───┐  d    ╰─────────────────────────────╱                  │ │
-    ///            │ y │                                                        │ │
-    ///            └───┘                                                        │ │
-    ///             ╱ ╲                                                         │ │
-    ///            b   c                                                        │ │
-    ///                                                                         │ │
-    ///                                                                         │ │
-    ///                                                                         │ │
-    ///            ┏━━━┓                                                        │ │
-    ///            ┃ x ┃                                                        │ │
-    ///            ┗━━━┛                                                        │ │
-    ///             ╱ ╲                                                         │ │
-    ///            a  ┌───┐               Case 4                                │ │
-    ///               │ y │    ╭────────────────────────────────────────────────┘ │
-    ///               └───┘    ╰──────────────────────────────────────────────────┘
-    ///                ╱ ╲
-    ///               b  ┌───┐
-    ///                  │ z │
-    ///                  └───┘
-    ///                   ╱ ╲
-    ///                  c   d
-    /// ```
-    fn balance(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Inserts the entry and returns whether the key is new.
     fn insert(root: &mut Option<SharedPointer<Node<K, V, P>, P>>, key: K, value: V) -> bool { unreachable!() 
@@ -429,239 +227,9 @@ where
 
 }
 
-    /// Returns `false` if node has no children to merge.
-    fn remove_fuse(
-        node: &mut Node<K, V, P>,
-        left: Option<SharedPointer<Node<K, V, P>, P>>,
-        right: Option<SharedPointer<Node<K, V, P>, P>>,
-    ) -> bool { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn remove_balance(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn remove_balance_left(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn remove_balance_right(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns `true` if the key was present.
     ///
@@ -782,10 +350,6 @@ impl<K, V> RedBlackTreeMapSync<K, V>
 where
     K: Ord,
 {
-    #[must_use]
-    pub fn new_sync() -> RedBlackTreeMapSync<K, V> { unreachable!() 
-
-}
 }
 
 impl<K, V> RedBlackTreeMap<K, V>
@@ -803,10 +367,6 @@ where
     K: Ord,
     P: SharedPointerKind,
 {
-    #[must_use]
-    pub fn new_with_ptr_kind() -> RedBlackTreeMap<K, V, P> { unreachable!() 
-
-}
 
     #[must_use]
     pub fn get<Q: ?Sized>(&self, key: &Q) -> Option<&V>
@@ -817,24 +377,8 @@ where
 
 }
 
-    #[must_use]
-    pub fn get_key_value<Q: ?Sized>(&self, key: &Q) -> Option<(&K, &V)>
-    where
-        K: Borrow<Q>,
-        Q: Ord,
-    { unreachable!() 
 
-}
 
-    #[must_use]
-    pub fn first(&self) -> Option<(&K, &V)> { unreachable!() 
-
-}
-
-    #[must_use]
-    pub fn last(&self) -> Option<(&K, &V)> { unreachable!() 
-
-}
 
     #[must_use]
     pub fn insert(&self, key: K, value: V) -> RedBlackTreeMap<K, V, P> { unreachable!() 
@@ -845,13 +389,6 @@ where
 
 }
 
-    pub fn insert_mut(&mut self, key: K, value: V) { unreachable!() 
-
-
-
-
-
-}
 
     #[must_use]
     pub fn remove<Q: ?Sized>(&self, key: &Q) -> RedBlackTreeMap<K, V, P>
@@ -869,54 +406,9 @@ where
 
 }
 
-    pub fn remove_mut<Q: ?Sized>(&mut self, key: &Q) -> bool
-    where
-        K: Borrow<Q>,
-        Q: Ord,
-    { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-}
-
-    #[must_use]
-    pub fn contains_key<Q: ?Sized>(&self, key: &Q) -> bool
-    where
-        K: Borrow<Q>,
-        Q: Ord,
-    { unreachable!() 
-
-}
-
-    /// Test whether the two maps refer to the same content in memory.
-    ///
-    /// This would return true if you’re comparing a map to itself,
-    /// or if you’re comparing a map to a fresh clone of itself.
-    pub fn ptr_eq<PO: SharedPointerKind>(&self, other: &RedBlackTreeMap<K, V, PO>) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    #[must_use]
-    #[inline]
-    pub fn size(&self) -> usize { unreachable!() 
-
-}
 
     #[must_use]
     #[inline]
@@ -933,37 +425,8 @@ where
 
 
 
-    pub fn keys(&self) -> IterKeys<'_, K, V, P> { unreachable!() 
-
-}
-
-    pub fn values(&self) -> IterValues<'_, K, V, P> { unreachable!() 
-
-}
-
-    pub fn range<Q, RB>(&self, range: RB) -> RangeIter<'_, K, V, RB, Q, P>
-    where
-        K: Borrow<Q>,
-        Q: Ord + ?Sized,
-        RB: RangeBounds<Q>,
-    { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<K, V, P> RedBlackTreeMap<K, V, P>
@@ -1216,21 +679,6 @@ mod iter_utils {
 
 }
 
-        fn dig<Q>(&mut self)
-        where
-            K: Borrow<Q>,
-            Q: Ord + ?Sized,
-        { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
         
 
@@ -1273,22 +721,6 @@ mod iter_utils {
 
 
 
-        pub fn advance<Q>(&mut self, start_bound: Bound<&Q>, end_bound: Bound<&Q>)
-        where
-            K: Borrow<Q>,
-            Q: Ord + ?Sized,
-        { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
     }
 
     
@@ -1388,61 +820,11 @@ where
 
 }
 
-    fn init_if_needed(&mut self, backwards: bool) { unreachable!() 
 
 
 
 
 
-
-
-
-
-
-
-
-
-}
-
-    fn is_remaining_range_empty(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    fn current_forward(&self) -> Option<&'a SharedPointer<Entry<K, V>, P>> { unreachable!() 
-
-
-
-
-}
-
-    fn advance_forward(&mut self) { unreachable!() 
-
-
-
-
-}
-
-    fn current_backward(&self) -> Option<&'a SharedPointer<Entry<K, V>, P>> { unreachable!() 
-
-
-
-
-}
-
-    fn advance_backward(&mut self) { unreachable!() 
-
-
-
-
-}
 }
 
 impl<'a, K, V, RB, Q, P> Iterator for RangeIterPtr<'a, K, V, RB, Q, P>

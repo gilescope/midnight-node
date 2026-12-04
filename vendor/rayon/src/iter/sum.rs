@@ -4,13 +4,6 @@ use super::ParallelIterator;
 use std::iter::{self, Sum};
 use std::marker::PhantomData;
 
-pub(super) fn sum<PI, S>(pi: PI) -> S
-where
-    PI: ParallelIterator,
-    S: Send + Sum<PI::Item> + Sum,
-{ unreachable!() 
-
-}
 
 fn add<T: Sum>(left: T, right: T) -> T { unreachable!() 
 

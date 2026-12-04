@@ -635,15 +635,6 @@ impl RistrettoPoint {
 
 }
 
-    /// Return the coset self + E\[4\], for debugging.
-    fn coset4(&self) -> [EdwardsPoint; 4] { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Computes the Ristretto Elligator map. This is the
     /// [`MAP`](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-ristretto255-decaf448-04#section-4.3.4)
@@ -945,21 +936,6 @@ impl<'a, 'b> Mul<&'b RistrettoPoint> for &'a Scalar {
 }
 
 impl RistrettoPoint {
-    /// Fixed-base scalar multiplication by the Ristretto base point.
-    ///
-    /// Uses precomputed basepoint tables when the `precomputed-tables` feature
-    /// is enabled, trading off increased code size for ~4x better performance.
-    pub fn mul_base(scalar: &Scalar) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 define_mul_assign_variants!(LHS = RistrettoPoint, RHS = Scalar);

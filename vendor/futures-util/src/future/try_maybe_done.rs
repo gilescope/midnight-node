@@ -30,19 +30,6 @@ pub fn try_maybe_done<Fut: TryFuture>(future: Fut) -> TryMaybeDone<Fut> {
 }
 
 impl<Fut: TryFuture> TryMaybeDone<Fut> {
-    /// Returns an [`Option`] containing a mutable reference to the output of the future.
-    /// The output of this method will be [`Some`] if and only if the inner
-    /// future has completed successfully and [`take_output`](TryMaybeDone::take_output)
-    /// has not yet been called.
-    #[inline]
-    pub fn output_mut(self: Pin<&mut Self>) -> Option<&mut Fut::Ok> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Attempt to take the output of a `TryMaybeDone` without driving it
     /// towards completion.

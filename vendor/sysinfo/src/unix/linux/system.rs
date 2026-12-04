@@ -267,9 +267,6 @@ impl SystemInner {
         }
     }
 
-    pub(crate) fn cgroup_limits(&self) -> Option<crate::CGroupLimits> { unreachable!() 
-
-}
 
     pub(crate) fn refresh_cpu_specifics(&mut self, refresh_kind: CpuRefreshKind) {
         self.refresh_cpus(false, refresh_kind);
@@ -305,46 +302,22 @@ impl SystemInner {
         &mut self.process_list
     }
 
-    pub(crate) fn process(&self, pid: Pid) -> Option<&Process> { unreachable!() 
 
-}
 
-    pub(crate) fn global_cpu_usage(&self) -> f32 { unreachable!() 
-
-}
-
-    pub(crate) fn cpus(&self) -> &[Cpu] { unreachable!() 
-
-}
 
     pub(crate) fn total_memory(&self) -> u64 {
         self.mem_total
     }
 
-    pub(crate) fn free_memory(&self) -> u64 { unreachable!() 
 
-}
-
-    pub(crate) fn available_memory(&self) -> u64 { unreachable!() 
-
-}
 
     pub(crate) fn used_memory(&self) -> u64 {
         self.mem_total - self.mem_available
     }
 
-    pub(crate) fn total_swap(&self) -> u64 { unreachable!() 
 
-}
-
-    pub(crate) fn free_swap(&self) -> u64 { unreachable!() 
-
-}
 
     // need to be checked
-    pub(crate) fn used_swap(&self) -> u64 { unreachable!() 
-
-}
 
     pub(crate) fn uptime() -> u64 {
         if cfg!(not(target_os = "android"))
@@ -367,43 +340,7 @@ impl SystemInner {
         }
     }
 
-    pub(crate) fn boot_time() -> u64 { unreachable!() 
 
-}
-
-    pub(crate) fn load_average() -> LoadAvg { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[cfg(not(target_os = "android"))]
     pub(crate) fn name() -> Option<String> {
@@ -462,43 +399,7 @@ impl SystemInner {
         Some(long_name)
     }
 
-    pub(crate) fn host_name() -> Option<String> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub(crate) fn kernel_version() -> Option<String> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[cfg(not(target_os = "android"))]
     pub(crate) fn os_version() -> Option<String> {
@@ -560,47 +461,9 @@ impl SystemInner {
         Some("Android kernel")
     }
 
-    pub(crate) fn cpu_arch() -> Option<String> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub(crate) fn physical_core_count() -> Option<usize> { unreachable!() 
-
-}
-
-    pub(crate) fn refresh_cpu_list(&mut self, refresh_kind: CpuRefreshKind) { unreachable!() 
-
-
-}
-
-    pub(crate) fn open_files_limit() -> Option<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 fn read_table<F>(filename: &str, colsep: char, mut f: F)

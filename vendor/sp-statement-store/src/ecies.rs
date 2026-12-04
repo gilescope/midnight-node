@@ -68,64 +68,9 @@ const PK_LEN: usize = 32;
 
 
 
-/// Encrypt `plaintext` with the given public x25519 public key. Decryption can be performed with
-/// the matching secret key.
-pub fn encrypt_x25519(pk: &PublicKey, plaintext: &[u8]) -> Result<Vec<u8>, Error> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Encrypt `plaintext` with the given ed25519 public key. Decryption can be performed with the
-/// matching secret key.
-pub fn encrypt_ed25519(pk: &sp_core::ed25519::Public, plaintext: &[u8]) -> Result<Vec<u8>, Error> { unreachable!() 
-
-
-
-
-}
-
-/// Decrypt with the given x25519 secret key.
-pub fn decrypt_x25519(sk: &SecretKey, encrypted: &[u8]) -> Result<Vec<u8>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Decrypt with the given ed25519 key pair.
-pub fn decrypt_ed25519(pair: &sp_core::ed25519::Pair, encrypted: &[u8]) -> Result<Vec<u8>, Error> { unreachable!() 
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod test {

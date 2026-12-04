@@ -77,10 +77,6 @@ impl SpawnError {
 
 }
 
-    /// Check whether spawning failed to the executor being shut down.
-    pub fn is_shutdown(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl<Sp: ?Sized + Spawn> Spawn for &Sp {

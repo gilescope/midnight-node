@@ -161,21 +161,6 @@ impl ToTokens for OuterAttributes {
 }
 }
 
-pub fn extract_type_option(typ: &syn::Type) -> Option<syn::Type> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Auxiliary structure to check if a given `Ident` is contained in an ast.
 struct ContainsIdent<'a> {
@@ -184,19 +169,7 @@ struct ContainsIdent<'a> {
 }
 
 impl<'ast> ContainsIdent<'ast> {
-	fn visit_tokenstream(&mut self, stream: TokenStream) { unreachable!() 
 
-
-
-
-
-}
-
-	fn visit_ident(&mut self, ident: &Ident) { unreachable!() 
-
-
-
-}
 }
 
 impl<'ast> Visit<'ast> for ContainsIdent<'ast> {
@@ -210,18 +183,4 @@ impl<'ast> Visit<'ast> for ContainsIdent<'ast> {
 }
 }
 
-/// Check if a `Type` contains the given `Ident`.
-pub fn type_contains_ident(typ: &syn::Type, ident: &Ident) -> bool { unreachable!() 
 
-
-
-
-}
-
-/// Check if a `Expr` contains the given `Ident`.
-pub fn expr_contains_ident(expr: &syn::Expr, ident: &Ident) -> bool { unreachable!() 
-
-
-
-
-}

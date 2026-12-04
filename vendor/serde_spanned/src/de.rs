@@ -5,10 +5,6 @@ use serde_core::de::value::BorrowedStrDeserializer;
 
 use crate::Spanned;
 
-/// Check if deserializing a [`Spanned`]
-pub fn is_spanned(name: &'static str) -> bool { unreachable!() 
-
-}
 
 /// Deserializer / format support for emitting [`Spanned`]
 pub struct SpannedDeserializer<'de, T, E>

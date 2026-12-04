@@ -109,22 +109,6 @@ pub struct SerializeTupleVariant<'d> {
 }
 
 impl<'d> SerializeTupleVariant<'d> {
-    pub(crate) fn tuple(
-        dst: &'d mut String,
-        variant: &'static str,
-        len: usize,
-        style: Style,
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'d> serde_core::ser::SerializeTupleVariant for SerializeTupleVariant<'d> {

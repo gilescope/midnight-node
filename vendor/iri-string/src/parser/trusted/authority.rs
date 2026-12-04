@@ -31,56 +31,6 @@ use crate::parser::str::{find_split_hole, rfind_split2};
 
 
 
-/// Returns `true` if the given valid host matches [`reg-name`] (or [`ireg-name`]) production rule.
-///
-/// # Precondition
-///
-/// This function expects that the parameter `host` is a valid `host` (or
-/// `ihost`). When this is not satisfied, the function may panic or return a
-/// meaningless value. However, it won't cause any undefined behavior, so this
-/// function is safe.
-///
-/// [`reg-name`]: https://www.rfc-editor.org/rfc/rfc3986.html#page-21
-/// [`ireg-name`]: https://www.rfc-editor.org/rfc/rfc3987.html#page-8
-#[must_use]
-pub(crate) fn is_host_reg_name(host: &str) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 
 

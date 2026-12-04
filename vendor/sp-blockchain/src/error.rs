@@ -205,10 +205,6 @@ impl From<Error> for ApiError {
 }
 
 impl Error {
-	/// Chain a blockchain error.
-	pub fn from_blockchain(e: Box<Error>) -> Self { unreachable!() 
-
-}
 
 	/// Chain a state error.
 	pub fn from_state(e: Box<dyn sp_state_machine::Error>) -> Self {

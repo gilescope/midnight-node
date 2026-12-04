@@ -13,167 +13,12 @@ use crate::msgs::deframer::buffers::DeframerSliceBuffer;
 use crate::server::ServerConnectionData;
 
 impl UnbufferedConnectionCommon<ClientConnectionData> {
-    /// Processes the TLS records in `incoming_tls` buffer until a new [`UnbufferedStatus`] is
-    /// reached.
-    pub fn process_tls_records<'c, 'i>(
-        &'c mut self,
-        incoming_tls: &'i mut [u8],
-    ) -> UnbufferedStatus<'c, 'i, ClientConnectionData> { unreachable!() 
-
-}
 }
 
 impl UnbufferedConnectionCommon<ServerConnectionData> {
-    /// Processes the TLS records in `incoming_tls` buffer until a new [`UnbufferedStatus`] is
-    /// reached.
-    pub fn process_tls_records<'c, 'i>(
-        &'c mut self,
-        incoming_tls: &'i mut [u8],
-    ) -> UnbufferedStatus<'c, 'i, ServerConnectionData> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<Data> UnbufferedConnectionCommon<Data> {
-    fn process_tls_records_common<'c, 'i>(
-        &'c mut self,
-        incoming_tls: &'i mut [u8],
-        mut early_data_available: impl FnMut(&mut Self) -> bool,
-        early_data_state: impl FnOnce(&'c mut Self, &'i mut [u8]) -> ConnectionState<'c, 'i, Data>,
-    ) -> UnbufferedStatus<'c, 'i, Data> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// The current status of the `UnbufferedConnection*`
@@ -344,34 +189,7 @@ impl<'c, 'i, Data> ReadTraffic<'c, 'i, Data> {
 
 }
 
-    /// Decrypts and returns the next available app-data record
-    // TODO deprecate in favor of `Iterator` implementation, which requires in-place decryption
-    pub fn next_record(&mut self) -> Option<Result<AppDataRecord<'_>, Error>> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns the payload size of the next app-data record *without* decrypting it
-    ///
-    /// Returns `None` if there are no more app-data records
-    pub fn peek_len(&self) -> Option<NonZeroUsize> { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 /// Early application-data is available.
@@ -398,26 +216,7 @@ impl<'c, 'i> ReadEarlyData<'c, 'i, ServerConnectionData> {
 
 }
 
-    /// decrypts and returns the next available app-data record
-    // TODO deprecate in favor of `Iterator` implementation, which requires in-place decryption
-    pub fn next_record(&mut self) -> Option<Result<AppDataRecord<'_>, Error>> { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    /// returns the payload size of the next app-data record *without* decrypting it
-    ///
-    /// returns `None` if there are no more app-data records
-    pub fn peek_len(&self) -> Option<NonZeroUsize> { unreachable!() 
-
-
-
-}
 }
 
 /// A decrypted application-data record
@@ -460,31 +259,7 @@ impl<Data> WriteTraffic<'_, Data> {
 
 }
 
-    /// Encrypts a close_notify warning alert in `outgoing_tls`
-    ///
-    /// Returns the number of bytes that were written into `outgoing_tls`, or an error if
-    /// the provided buffer is too small. In the error case, `outgoing_tls` is not modified
-    pub fn queue_close_notify(&mut self, outgoing_tls: &mut [u8]) -> Result<usize, EncryptError> { unreachable!() 
 
-
-
-
-}
-
-    /// Arranges for a TLS1.3 `key_update` to be sent.
-    ///
-    /// This consumes the `WriteTraffic` state:  to actually send the message,
-    /// call [`UnbufferedConnectionCommon::process_tls_records`] again which will
-    /// return a `ConnectionState::EncodeTlsData` that emits the `key_update`
-    /// message.
-    ///
-    /// See [`ConnectionCommon::refresh_traffic_keys()`] for full documentation,
-    /// including why you might call this and in what circumstances it will fail.
-    ///
-    /// [`ConnectionCommon::refresh_traffic_keys()`]: crate::ConnectionCommon::refresh_traffic_keys
-    pub fn refresh_traffic_keys(self) -> Result<(), Error> { unreachable!() 
-
-}
 }
 
 /// A handshake record must be encoded
@@ -532,26 +307,7 @@ pub struct TransmitTlsData<'c, Data> {
 }
 
 impl<Data> TransmitTlsData<'_, Data> {
-    /// Signals that the previously encoded TLS data has been transmitted
-    pub fn done(self) { unreachable!() 
 
-}
-
-    /// Returns an adapter that allows encrypting application data
-    ///
-    /// If allowed at this stage of the handshake process
-    pub fn may_encrypt_app_data(&mut self) -> Option<WriteTraffic<'_, Data>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Errors that may arise when encoding a handshake record

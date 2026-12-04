@@ -98,57 +98,8 @@ impl<Tz: TimeZone> DateTime<Tz> {
         DateTime { datetime, offset }
     }
 
-    /// Makes a new `DateTime` from its components: a `NaiveDateTime` in UTC and an `Offset`.
-    #[inline]
-    #[must_use]
-    #[deprecated(
-        since = "0.4.27",
-        note = "Use TimeZone::from_utc_datetime() or DateTime::from_naive_utc_and_offset instead"
-    )]
-    pub fn from_utc(datetime: NaiveDateTime, offset: Tz::Offset) -> DateTime<Tz> { unreachable!() 
-
-}
-
-    /// Makes a new `DateTime` from a `NaiveDateTime` in *local* time and an `Offset`.
-    ///
-    /// # Panics
-    ///
-    /// Panics if the local datetime can't be converted to UTC because it would be out of range.
-    ///
-    /// This can happen if `datetime` is near the end of the representable range of `NaiveDateTime`,
-    /// and the offset from UTC pushes it beyond that.
-    #[inline]
-    #[must_use]
-    #[deprecated(
-        since = "0.4.27",
-        note = "Use TimeZone::from_local_datetime() or NaiveDateTime::and_local_timezone instead"
-    )]
-    pub fn from_local(datetime: NaiveDateTime, offset: Tz::Offset) -> DateTime<Tz> { unreachable!() 
 
 
-
-}
-
-    /// Retrieves the date component with an associated timezone.
-    ///
-    /// Unless you are immediately planning on turning this into a `DateTime`
-    /// with the same timezone you should use the [`date_naive`](DateTime::date_naive) method.
-    ///
-    /// [`NaiveDate`] is a more well-defined type, and has more traits implemented on it,
-    /// so should be preferred to [`Date`] any time you truly want to operate on dates.
-    ///
-    /// # Panics
-    ///
-    /// [`DateTime`] internally stores the date and time in UTC with a [`NaiveDateTime`]. This
-    /// method will panic if the offset from UTC would push the local date outside of the
-    /// representable range of a [`Date`].
-    #[inline]
-    #[deprecated(since = "0.4.23", note = "Use `date_naive()` instead")]
-    #[allow(deprecated)]
-    #[must_use]
-    pub fn date(&self) -> Date<Tz> { unreachable!() 
-
-}
 
     /// Retrieves the date component.
     ///
@@ -397,12 +348,6 @@ impl<Tz: TimeZone> DateTime<Tz> {
         &self.offset
     }
 
-    /// Retrieves an associated time zone.
-    #[inline]
-    #[must_use]
-    pub fn timezone(&self) -> Tz { unreachable!() 
-
-}
 
     /// Changes the associated time zone.
     /// The returned `DateTime` references the same instant of time from the perspective of the
@@ -413,13 +358,6 @@ impl<Tz: TimeZone> DateTime<Tz> {
         tz.from_utc_datetime(&self.datetime)
     }
 
-    /// Fix the offset from UTC to its current value, dropping the associated timezone information.
-    /// This is useful for converting a generic `DateTime<Tz: Timezone>` to `DateTime<FixedOffset>`.
-    #[inline]
-    #[must_use]
-    pub fn fixed_offset(&self) -> DateTime<FixedOffset> { unreachable!() 
-
-}
 
     /// Turn this `DateTime` into a `DateTime<Utc>`, dropping the offset and associated timezone
     /// information.
@@ -429,133 +367,12 @@ impl<Tz: TimeZone> DateTime<Tz> {
         DateTime { datetime: self.datetime, offset: Utc }
     }
 
-    /// Adds given `TimeDelta` to the current date and time.
-    ///
-    /// # Errors
-    ///
-    /// Returns `None` if the resulting date would be out of range.
-    #[inline]
-    #[must_use]
-    pub fn checked_add_signed(self, rhs: TimeDelta) -> Option<DateTime<Tz>> { unreachable!() 
-
-
-
-}
-
-    /// Adds given `Months` to the current date and time.
-    ///
-    /// Uses the last day of the month if the day does not exist in the resulting month.
-    ///
-    /// See [`NaiveDate::checked_add_months`] for more details on behavior.
-    ///
-    /// # Errors
-    ///
-    /// Returns `None` if:
-    /// - The local time at the resulting date does not exist or is ambiguous, for example during a
-    ///   daylight saving time transition.
-    /// - The resulting UTC datetime would be out of range.
-    /// - The resulting local datetime would be out of range (unless `months` is zero).
-    #[must_use]
-    pub fn checked_add_months(self, months: Months) -> Option<DateTime<Tz>> { unreachable!() 
 
 
 
 
 
 
-
-}
-
-    /// Subtracts given `TimeDelta` from the current date and time.
-    ///
-    /// # Errors
-    ///
-    /// Returns `None` if the resulting date would be out of range.
-    #[inline]
-    #[must_use]
-    pub fn checked_sub_signed(self, rhs: TimeDelta) -> Option<DateTime<Tz>> { unreachable!() 
-
-
-
-}
-
-    /// Subtracts given `Months` from the current date and time.
-    ///
-    /// Uses the last day of the month if the day does not exist in the resulting month.
-    ///
-    /// See [`NaiveDate::checked_sub_months`] for more details on behavior.
-    ///
-    /// # Errors
-    ///
-    /// Returns `None` if:
-    /// - The local time at the resulting date does not exist or is ambiguous, for example during a
-    ///   daylight saving time transition.
-    /// - The resulting UTC datetime would be out of range.
-    /// - The resulting local datetime would be out of range (unless `months` is zero).
-    #[must_use]
-    pub fn checked_sub_months(self, months: Months) -> Option<DateTime<Tz>> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Add a duration in [`Days`] to the date part of the `DateTime`.
-    ///
-    /// # Errors
-    ///
-    /// Returns `None` if:
-    /// - The local time at the resulting date does not exist or is ambiguous, for example during a
-    ///   daylight saving time transition.
-    /// - The resulting UTC datetime would be out of range.
-    /// - The resulting local datetime would be out of range (unless `days` is zero).
-    #[must_use]
-    pub fn checked_add_days(self, days: Days) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Subtract a duration in [`Days`] from the date part of the `DateTime`.
-    ///
-    /// # Errors
-    ///
-    /// Returns `None` if:
-    /// - The local time at the resulting date does not exist or is ambiguous, for example during a
-    ///   daylight saving time transition.
-    /// - The resulting UTC datetime would be out of range.
-    /// - The resulting local datetime would be out of range (unless `days` is zero).
-    #[must_use]
-    pub fn checked_sub_days(self, days: Days) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Subtracts another `DateTime` from the current date and time.
-    /// This does not overflow or underflow at all.
-    #[inline]
-    #[must_use]
-    pub fn signed_duration_since<Tz2: TimeZone>(
-        self,
-        rhs: impl Borrow<DateTime<Tz2>>,
-    ) -> TimeDelta { unreachable!() 
-
-}
 
     /// Returns a view to the naive UTC datetime.
     #[inline]
@@ -590,27 +407,6 @@ impl<Tz: TimeZone> DateTime<Tz> {
         self.datetime.overflowing_add_offset(self.offset.fix())
     }
 
-    /// Retrieve the elapsed years from now to the given [`DateTime`].
-    ///
-    /// # Errors
-    ///
-    /// Returns `None` if `base > self`.
-    #[must_use]
-    pub fn years_since(&self, base: Self) -> Option<u32> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns an RFC 2822 date and time string such as `Tue, 1 Jul 2003 10:52:37 +0200`.
     ///
@@ -681,31 +477,6 @@ impl<Tz: TimeZone> DateTime<Tz> {
 
 }
 
-    /// Set the time to a new fixed time on the existing date.
-    ///
-    /// # Errors
-    ///
-    /// Returns `LocalResult::None` if the datetime is at the edge of the representable range for a
-    /// `DateTime`, and `with_time` would push the value in UTC out of range.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # #[cfg(feature = "clock")] {
-    /// use chrono::{Local, NaiveTime};
-    ///
-    /// let noon = NaiveTime::from_hms_opt(12, 0, 0).unwrap();
-    /// let today_noon = Local::now().with_time(noon);
-    /// let today_midnight = Local::now().with_time(NaiveTime::MIN);
-    ///
-    /// assert_eq!(today_noon.single().unwrap().time(), noon);
-    /// assert_eq!(today_midnight.single().unwrap().time(), NaiveTime::MIN);
-    /// # }
-    /// ```
-    #[must_use]
-    pub fn with_time(&self, time: NaiveTime) -> LocalResult<Self> { unreachable!() 
-
-}
 
     /// The minimum possible `DateTime<Utc>`.
     pub const MIN_UTC: DateTime<Utc> = DateTime { datetime: NaiveDateTime::MIN, offset: Utc };
@@ -1005,107 +776,10 @@ impl From<DateTime<Local>> for DateTime<FixedOffset> {
 }
 }
 
-/// Maps the local datetime to other datetime with given conversion function.
-fn map_local<Tz: TimeZone, F>(dt: &DateTime<Tz>, mut f: F) -> Option<DateTime<Tz>>
-where
-    F: FnMut(NaiveDateTime) -> Option<NaiveDateTime>,
-{ unreachable!() 
-
-
-
-}
 
 impl DateTime<FixedOffset> {
-    /// Parses an RFC 2822 date-and-time string into a `DateTime<FixedOffset>` value.
-    ///
-    /// This parses valid RFC 2822 datetime strings (such as `Tue, 1 Jul 2003 10:52:37 +0200`)
-    /// and returns a new [`DateTime`] instance with the parsed timezone as the [`FixedOffset`].
-    ///
-    /// RFC 2822 is the internet message standard that specifies the representation of times in HTTP
-    /// and email headers. It is the 2001 revision of RFC 822, and is itself revised as RFC 5322 in
-    /// 2008.
-    ///
-    /// # Support for the obsolete date format
-    ///
-    /// - A 2-digit year is interpreted to be a year in 1950-2049.
-    /// - The standard allows comments and whitespace between many of the tokens. See [4.3] and
-    ///   [Appendix A.5]
-    /// - Single letter 'military' time zone names are parsed as a `-0000` offset.
-    ///   They were defined with the wrong sign in RFC 822 and corrected in RFC 2822. But because
-    ///   the meaning is now ambiguous, the standard says they should be considered as `-0000`
-    ///   unless there is out-of-band information confirming their meaning.
-    ///   The exception is `Z`, which remains identical to `+0000`.
-    ///
-    /// [4.3]: https://www.rfc-editor.org/rfc/rfc2822#section-4.3
-    /// [Appendix A.5]: https://www.rfc-editor.org/rfc/rfc2822#appendix-A.5
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use chrono::{DateTime, FixedOffset, TimeZone};
-    /// assert_eq!(
-    ///     DateTime::parse_from_rfc2822("Wed, 18 Feb 2015 23:16:09 GMT").unwrap(),
-    ///     FixedOffset::east_opt(0).unwrap().with_ymd_and_hms(2015, 2, 18, 23, 16, 9).unwrap()
-    /// );
-    /// ```
-    pub fn parse_from_rfc2822(s: &str) -> ParseResult<DateTime<FixedOffset>> { unreachable!() 
 
 
-
-
-}
-
-    /// Parses an RFC 3339 date-and-time string into a `DateTime<FixedOffset>` value.
-    ///
-    /// Parses all valid RFC 3339 values (as well as the subset of valid ISO 8601 values that are
-    /// also valid RFC 3339 date-and-time values) and returns a new [`DateTime`] with a
-    /// [`FixedOffset`] corresponding to the parsed timezone. While RFC 3339 values come in a wide
-    /// variety of shapes and sizes, `1996-12-19T16:39:57-08:00` is an example of the most commonly
-    /// encountered variety of RFC 3339 formats.
-    ///
-    /// Why isn't this named `parse_from_iso8601`? That's because ISO 8601 allows representing
-    /// values in a wide range of formats, only some of which represent actual date-and-time
-    /// instances (rather than periods, ranges, dates, or times). Some valid ISO 8601 values are
-    /// also simultaneously valid RFC 3339 values, but not all RFC 3339 values are valid ISO 8601
-    /// values (or the other way around).
-    pub fn parse_from_rfc3339(s: &str) -> ParseResult<DateTime<FixedOffset>> { unreachable!() 
-
-}
-
-    /// Parses a string from a user-specified format into a `DateTime<FixedOffset>` value.
-    ///
-    /// Note that this method *requires a timezone* in the input string. See
-    /// [`NaiveDateTime::parse_from_str`](./naive/struct.NaiveDateTime.html#method.parse_from_str)
-    /// for a version that does not require a timezone in the to-be-parsed str. The returned
-    /// [`DateTime`] value will have a [`FixedOffset`] reflecting the parsed timezone.
-    ///
-    /// See the [`format::strftime` module](crate::format::strftime) for supported format
-    /// sequences.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use chrono::{DateTime, FixedOffset, NaiveDate, TimeZone};
-    ///
-    /// let dt = DateTime::parse_from_str("1983 Apr 13 12:09:14.274 +0000", "%Y %b %d %H:%M:%S%.3f %z");
-    /// assert_eq!(
-    ///     dt,
-    ///     Ok(FixedOffset::east_opt(0)
-    ///         .unwrap()
-    ///         .from_local_datetime(
-    ///             &NaiveDate::from_ymd_opt(1983, 4, 13)
-    ///                 .unwrap()
-    ///                 .and_hms_milli_opt(12, 9, 14, 274)
-    ///                 .unwrap()
-    ///         )
-    ///         .unwrap())
-    /// );
-    /// ```
-    pub fn parse_from_str(s: &str, fmt: &str) -> ParseResult<DateTime<FixedOffset>> { unreachable!() 
-
-
-
-}
 
     /// Parses a string from a user-specified format into a `DateTime<FixedOffset>` value, and a
     /// slice with the remaining portion of the string.

@@ -71,10 +71,6 @@ impl Era {
 
 }
 
-	/// Create an "immortal" transaction.
-	pub fn immortal() -> Self { unreachable!() 
-
-}
 
 	/// `true` if this is an immortal transaction.
 	pub fn is_immortal(&self) -> bool {

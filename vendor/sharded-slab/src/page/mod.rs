@@ -200,25 +200,6 @@ impl<'a, T, C> Shared<Option<T>, C>
 where
     C: cfg::Config + 'a,
 {
-    pub(crate) fn take<F>(
-        &self,
-        addr: Addr<C>,
-        gen: slot::Generation<C>,
-        free_list: &F,
-    ) -> Option<T>
-    where
-        F: FreeList<C>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     pub(crate) fn remove<F: FreeList<C>>(
         &self,
@@ -242,9 +223,6 @@ where
 
     // Need this function separately, as we need to pass a function pointer to `filter_map` and
     // `Slot::value` just returns a `&T`, specifically a `&Option<T>` for this impl.
-    fn make_ref(slot: &'a Slot<Option<T>, C>) -> Option<&'a T> { unreachable!() 
-
-}
 
     pub(crate) fn iter(&self) -> Option<Iter<'a, T, C>> { unreachable!() 
 

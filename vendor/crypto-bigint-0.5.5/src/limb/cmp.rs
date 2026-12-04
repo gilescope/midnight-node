@@ -6,19 +6,7 @@ use core::cmp::Ordering;
 use subtle::{Choice, ConstantTimeEq, ConstantTimeGreater, ConstantTimeLess};
 
 impl Limb {
-    /// Is this limb an odd number?
-    #[inline]
-    pub fn is_odd(&self) -> Choice { unreachable!() 
 
-}
-
-    /// Perform a comparison of the inner value in variable-time.
-    ///
-    /// Note that the [`PartialOrd`] and [`Ord`] impls wrap constant-time
-    /// comparisons using the `subtle` crate.
-    pub fn cmp_vartime(&self, other: &Self) -> Ordering { unreachable!() 
-
-}
 
     /// Performs an equality check in variable-time.
     pub const fn eq_vartime(&self, other: &Self) -> bool {

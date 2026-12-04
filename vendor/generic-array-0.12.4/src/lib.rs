@@ -188,15 +188,6 @@ impl<T, N: ArrayLength<T>> ArrayBuilder<T, N> {
 
 }
 
-    /// Creates a mutable iterator for writing to the array using `ptr::write`.
-    ///
-    /// Increment the position value given as a mutable reference as you iterate
-    /// to mark how many elements have been created.
-    #[doc(hidden)]
-    #[inline]
-    pub unsafe fn iter_position(&mut self) -> (slice::IterMut<T>, &mut usize) { unreachable!() 
-
-}
 
     /// When done writing (assuming all elements have been written to),
     /// get the inner array.
@@ -241,15 +232,6 @@ impl<T, N: ArrayLength<T>> ArrayConsumer<T, N> {
 
 }
 
-    /// Creates an iterator and mutable reference to the internal position
-    /// to keep track of consumed elements.
-    ///
-    /// Increment the position as you iterate to mark off consumed elements
-    #[doc(hidden)]
-    #[inline]
-    pub unsafe fn iter_position(&mut self) -> (slice::Iter<T>, &mut usize) { unreachable!() 
-
-}
 }
 
 impl<T, N: ArrayLength<T>> Drop for ArrayConsumer<T, N> {
@@ -541,50 +523,12 @@ impl<T: Clone, N> GenericArray<T, N>
 where
     N: ArrayLength<T>,
 {
-    /// Construct a `GenericArray` from a slice by cloning its content
-    ///
-    /// Length of the slice must be equal to the length of the array
-    #[inline]
-    pub fn clone_from_slice(list: &[T]) -> GenericArray<T, N> { unreachable!() 
-
-
-}
 }
 
 impl<T, N> GenericArray<T, N>
 where
     N: ArrayLength<T>,
 {
-    /// Creates a new `GenericArray` instance from an iterator with a known exact size.
-    ///
-    /// Returns `None` if the size is not equal to the number of elements in the `GenericArray`.
-    pub fn from_exact_iter<I>(iter: I) -> Option<Self>
-    where
-        I: IntoIterator<Item = T>,
-        <I as IntoIterator>::IntoIter: ExactSizeIterator,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A reimplementation of the `transmute` function, avoiding problems

@@ -48,15 +48,7 @@ pub enum MutateStorageError<T, E> {
 }
 
 impl<'a> StorageValueRef<'a> {
-	/// Create a new reference to a value in the persistent local storage.
-	pub fn persistent(key: &'a [u8]) -> Self { unreachable!() 
 
-}
-
-	/// Create a new reference to a value in the fork-aware local storage.
-	pub fn local(key: &'a [u8]) -> Self { unreachable!() 
-
-}
 
 	/// Set the value of the storage to encoding of given parameter.
 	///
@@ -85,39 +77,6 @@ impl<'a> StorageValueRef<'a> {
 
 }
 
-	/// Retrieve & decode the current value and set it to a new value atomically.
-	///
-	/// Function `mutate_val` takes as input the current value and should
-	/// return a new value that is attempted to be written to storage.
-	///
-	/// This function returns:
-	/// 1. `Ok(T)` in case the value has been successfully set.
-	/// 2. `Err(MutateStorageError::ConcurrentModification(T))` in case the value was calculated
-	/// by the passed closure `mutate_val`, but it could not be stored.
-	/// 3. `Err(MutateStorageError::ValueFunctionFailed(_))` in case `mutate_val` returns an error.
-	pub fn mutate<T, E, F>(&self, mutate_val: F) -> Result<T, MutateStorageError<T, E>>
-	where
-		T: codec::Codec,
-		F: FnOnce(Result<Option<T>, StorageRetrievalError>) -> Result<T, E>,
-	{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

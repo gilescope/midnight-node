@@ -62,13 +62,6 @@ impl Default for BlockLength {
 }
 
 impl BlockLength {
-	/// Create new `BlockLength` with `max` for every class.
-	#[deprecated(
-		note = "Use `BlockLength::builder().max(value).build()` instead. Will be removed after July 2026."
-	)]
-	pub fn max(max: u32) -> Self { unreachable!() 
-
-}
 
 	/// Create new `BlockLength` with `max` for `Operational` & `Mandatory`
 	/// and `normal * max` for `Normal`.
@@ -88,10 +81,6 @@ impl BlockLength {
 		}
 	}
 
-	/// Returns a builder to build a [`BlockLength`].
-	pub fn builder() -> BlockLengthBuilder { unreachable!() 
-
-}
 
 	/// Returns the maximum header size.
 	pub fn max_header_size(&self) -> u32 {
@@ -112,27 +101,8 @@ pub struct BlockLengthBuilder {
 }
 
 impl BlockLengthBuilder {
-	/// Set max block length for all classes.
-	pub fn max_length(mut self, max: u32) -> Self { unreachable!() 
 
 
-}
-
-	/// Modify max block length for the given [`DispatchClass`].
-	pub fn modify_max_length_for_class(
-		mut self,
-		class: DispatchClass,
-		modify: impl Fn(&mut u32),
-	) -> Self { unreachable!() 
-
-
-}
-
-	/// Set the max header size.
-	pub fn max_header_size(mut self, size: u32) -> Self { unreachable!() 
-
-
-}
 
 	/// Build the final [`BlockLength`].
 	pub fn build(self) -> BlockLength { unreachable!() 
@@ -365,23 +335,6 @@ impl BlockWeights {
 		}
 	}
 
-	/// Create new weights definition, with both `Normal` and `Operational`
-	/// classes limited to given weight.
-	///
-	/// Note there is no reservation for `Operational` class, so this constructor
-	/// is not suitable for production deployments.
-	pub fn simple_max(block_weight: Weight) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Create a sensible default weights system given only expected maximal block weight and the
 	/// ratio that `Normal` extrinsics should occupy.
@@ -435,11 +388,6 @@ pub struct BlockWeightsBuilder {
 }
 
 impl BlockWeightsBuilder {
-	/// Set base block weight.
-	pub fn base_block(mut self, base_block: Weight) -> Self { unreachable!() 
-
-
-}
 
 	/// Average block initialization weight cost.
 	///
@@ -498,14 +446,6 @@ impl BlockWeightsBuilder {
 		weights.validate()
 	}
 
-	/// Construct the `BlockWeights` object or panic if it's invalid.
-	///
-	/// This is a convenience method to be called whenever you construct a runtime.
-	pub fn build_or_panic(self) -> BlockWeights { unreachable!() 
-
-
-
-}
 }
 
 #[cfg(test)]

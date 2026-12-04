@@ -132,10 +132,6 @@ impl FollowRedirectLayer {
 }
 
 impl<P> FollowRedirectLayer<P> {
-    /// Create a new [`FollowRedirectLayer`] with the given redirection [`Policy`].
-    pub fn with_policy(policy: P) -> Self { unreachable!() 
-
-}
 }
 
 impl<S, P> Layer<S> for FollowRedirectLayer<P>
@@ -165,12 +161,6 @@ impl<S> FollowRedirect<S> {
 
 }
 
-    /// Returns a new [`Layer`] that wraps services with a `FollowRedirect` middleware.
-    ///
-    /// [`Layer`]: tower_layer::Layer
-    pub fn layer() -> FollowRedirectLayer { unreachable!() 
-
-}
 }
 
 impl<S, P> FollowRedirect<S, P>
@@ -182,13 +172,6 @@ where
         FollowRedirect { inner, policy }
     }
 
-    /// Returns a new [`Layer`] that wraps services with a `FollowRedirect` middleware
-    /// with the given redirection [`Policy`].
-    ///
-    /// [`Layer`]: tower_layer::Layer
-    pub fn layer_with_policy(policy: P) -> FollowRedirectLayer<P> { unreachable!() 
-
-}
 
     define_inner_service_accessors!();
 }

@@ -32,11 +32,6 @@ pub enum Mutability {
 }
 
 impl Mutability {
-    /// Is this constant?
-    #[inline]
-    pub fn is_const(&self) -> bool { unreachable!() 
-
-}
 
     /// Is this variable?
     #[inline]
@@ -171,45 +166,11 @@ impl ValType {
     /// The `nullexnref` type, aka `(ref null noexn)`.
     pub const NULLEXNREF: Self = ValType::Ref(RefType::NULLEXNREF);
 
-    /// Returns true if `ValType` matches any of the numeric types. (e.g. `I32`,
-    /// `I64`, `F32`, `F64`).
-    #[inline]
-    pub fn is_num(&self) -> bool { unreachable!() 
 
 
 
 
-}
 
-    /// Is this the `i32` type?
-    #[inline]
-    pub fn is_i32(&self) -> bool { unreachable!() 
-
-}
-
-    /// Is this the `i64` type?
-    #[inline]
-    pub fn is_i64(&self) -> bool { unreachable!() 
-
-}
-
-    /// Is this the `f32` type?
-    #[inline]
-    pub fn is_f32(&self) -> bool { unreachable!() 
-
-}
-
-    /// Is this the `f64` type?
-    #[inline]
-    pub fn is_f64(&self) -> bool { unreachable!() 
-
-}
-
-    /// Is this the `v128` type?
-    #[inline]
-    pub fn is_v128(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns true if `ValType` is any kind of reference type.
     #[inline]
@@ -217,53 +178,9 @@ impl ValType {
         matches!(self, ValType::Ref(_))
     }
 
-    /// Is this the `funcref` (aka `(ref null func)`) type?
-    #[inline]
-    pub fn is_funcref(&self) -> bool { unreachable!() 
 
 
 
-
-
-
-
-}
-
-    /// Is this the `externref` (aka `(ref null extern)`) type?
-    #[inline]
-    pub fn is_externref(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Is this the `anyref` (aka `(ref null any)`) type?
-    #[inline]
-    pub fn is_anyref(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Is this the `contref` (aka `(ref null cont)`) type?
-    #[inline]
-    pub fn is_contref(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Get the underlying reference type, if this value type is a reference
     /// type.
@@ -320,15 +237,6 @@ impl ValType {
 
 }
 
-    /// Is this a `VMGcRef` type that is not i31 and is not an uninhabited
-    /// bottom type?
-    #[inline]
-    pub(crate) fn is_vmgcref_type_and_points_to_object(&self) -> bool { unreachable!() 
-
-
-
-
-}
 
     pub(crate) fn ensure_matches(&self, engine: &Engine, other: &ValType) -> Result<()> {
         if !self.comes_from_same_engine(engine) || !other.comes_from_same_engine(engine) {
@@ -370,30 +278,7 @@ impl ValType {
             WasmValType::Ref(r) => Self::Ref(RefType::from_wasm_type(engine, r)),
         }
     }
-    /// Construct a default value. Returns None for non-nullable Ref types, which have no default.
-    pub fn default_value(&self) -> Option<Val> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub(crate) fn into_registered_type(self) -> Option<RegisteredType> { unreachable!() 
-
-
-
-
-}
 }
 
 /// Opaque references to data in the Wasm heap or to host data.
@@ -560,16 +445,6 @@ impl RefType {
 
 }
 
-    pub(crate) fn ensure_matches(&self, engine: &Engine, other: &RefType) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     pub(crate) fn comes_from_same_engine(&self, engine: &Engine) -> bool {
         self.heap_type().comes_from_same_engine(engine)
@@ -593,9 +468,6 @@ impl RefType {
         self.heap_type().is_vmgcref_type_and_points_to_object()
     }
 
-    pub(crate) fn into_registered_type(self) -> Option<RegisteredType> { unreachable!() 
-
-}
 }
 
 /// The heap types that can Wasm can have references to.
@@ -899,57 +771,15 @@ impl From<ExnType> for HeapType {
 }
 
 impl HeapType {
-    /// Is this the abstract `extern` heap type?
-    pub fn is_extern(&self) -> bool { unreachable!() 
 
-}
 
-    /// Is this the abstract `func` heap type?
-    pub fn is_func(&self) -> bool { unreachable!() 
 
-}
 
-    /// Is this the abstract `nofunc` heap type?
-    pub fn is_no_func(&self) -> bool { unreachable!() 
 
-}
 
-    /// Is this the abstract `any` heap type?
-    pub fn is_any(&self) -> bool { unreachable!() 
 
-}
 
-    /// Is this the abstract `i31` heap type?
-    pub fn is_i31(&self) -> bool { unreachable!() 
 
-}
-
-    /// Is this the abstract `none` heap type?
-    pub fn is_none(&self) -> bool { unreachable!() 
-
-}
-
-    /// Is this the abstract `cont` heap type?
-    pub fn is_cont(&self) -> bool { unreachable!() 
-
-}
-
-    /// Is this the abstract `exn` heap type?
-    pub fn is_exn(&self) -> bool { unreachable!() 
-
-}
-
-    /// Is this the abstract `noexn` heap type?
-    pub fn is_no_exn(&self) -> bool { unreachable!() 
-
-}
-
-    /// Is this an abstract type?
-    ///
-    /// Types that are not abstract are concrete, user-defined types.
-    pub fn is_abstract(&self) -> bool { unreachable!() 
-
-}
 
     /// Is this a concrete, user-defined heap type?
     ///
@@ -966,104 +796,19 @@ impl HeapType {
         )
     }
 
-    /// Is this a concrete, user-defined function type?
-    pub fn is_concrete_func(&self) -> bool { unreachable!() 
-
-}
-
-    /// Get the underlying concrete, user-defined function type, if any.
-    ///
-    /// Returns `None` if this is not a concrete function type.
-    pub fn as_concrete_func(&self) -> Option<&FuncType> { unreachable!() 
 
 
 
 
-}
-
-    /// Get the underlying concrete, user-defined type, panicking if this is not
-    /// a concrete function type.
-    pub fn unwrap_concrete_func(&self) -> &FuncType { unreachable!() 
-
-}
-
-    /// Is this a concrete, user-defined array type?
-    pub fn is_concrete_array(&self) -> bool { unreachable!() 
-
-}
-
-    /// Get the underlying concrete, user-defined array type, if any.
-    ///
-    /// Returns `None` for if this is not a concrete array type.
-    pub fn as_concrete_array(&self) -> Option<&ArrayType> { unreachable!() 
 
 
 
 
-}
-
-    /// Get the underlying concrete, user-defined type, panicking if this is not
-    /// a concrete array type.
-    pub fn unwrap_concrete_array(&self) -> &ArrayType { unreachable!() 
-
-}
-
-    /// Is this a concrete, user-defined continuation type?
-    pub fn is_concrete_cont(&self) -> bool { unreachable!() 
-
-}
-
-    /// Get the underlying concrete, user-defined continuation type, if any.
-    ///
-    /// Returns `None` if this is not a concrete continuation type.
-    pub fn as_concrete_cont(&self) -> Option<&ContType> { unreachable!() 
 
 
 
 
-}
 
-    /// Is this a concrete, user-defined struct type?
-    pub fn is_concrete_struct(&self) -> bool { unreachable!() 
-
-}
-
-    /// Get the underlying concrete, user-defined struct type, if any.
-    ///
-    /// Returns `None` for if this is not a concrete struct type.
-    pub fn as_concrete_struct(&self) -> Option<&StructType> { unreachable!() 
-
-
-
-
-}
-
-    /// Get the underlying concrete, user-defined type, panicking if this is not
-    /// a concrete continuation type.
-    pub fn unwrap_concrete_cont(&self) -> &ContType { unreachable!() 
-
-}
-
-    /// Get the underlying concrete, user-defined type, panicking if this is not
-    /// a concrete struct type.
-    pub fn unwrap_concrete_struct(&self) -> &StructType { unreachable!() 
-
-}
-
-    /// Is this a concrete, user-defined exception type?
-    pub fn is_concrete_exn(&self) -> bool { unreachable!() 
-
-}
-
-    /// Get the underlying concrete, user-defined exception type, if any.
-    ///
-    /// Returns `None` if this is not a concrete exception type.
-    pub fn as_concrete_exn(&self) -> Option<&ExnType> { unreachable!() 
-
-
-
-
-}
 
     /// Get the top type of this heap type's type hierarchy.
     ///
@@ -1091,55 +836,8 @@ impl HeapType {
         }
     }
 
-    /// Is this the top type within its type hierarchy?
-    #[inline]
-    pub fn is_top(&self) -> bool { unreachable!() 
 
 
-
-
-
-
-}
-
-    /// Get the bottom type of this heap type's type hierarchy.
-    ///
-    /// The returned heap type is a subtype of all types in this heap type's
-    /// type hierarchy.
-    #[inline]
-    pub fn bottom(&self) -> HeapType { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Is this the bottom type within its type hierarchy?
-    #[inline]
-    pub fn is_bottom(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Does this heap type match the other heap type?
     ///
@@ -1419,18 +1117,6 @@ impl HeapType {
             )
     }
 
-    pub(crate) fn into_registered_type(self) -> Option<RegisteredType> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 // External Types
@@ -1519,16 +1205,6 @@ impl ExternType {
             EntityType::Tag(ty) => TagType::from_wasmtime_tag(engine, ty).into(),
         }
     }
-    /// Construct a default value, if possible for the underlying type. Tags do not have a default value.
-    pub fn default_value(&self, store: impl AsContextMut) -> Result<Extern> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl From<FuncType> for ExternType {
@@ -1612,11 +1288,6 @@ impl StorageType {
         matches!(self, Self::I16)
     }
 
-    /// Is this a Wasm value type?
-    #[inline]
-    pub fn is_val_type(&self) -> bool { unreachable!() 
-
-}
 
     /// Get this storage type's underlying value type, if any.
     ///
@@ -1649,24 +1320,6 @@ impl StorageType {
         }
     }
 
-    /// Does this field type match the other field type?
-    ///
-    /// That is, is this field type a subtype of the other field type?
-    ///
-    /// # Panics
-    ///
-    /// Panics if either type is associated with a different engine from the
-    /// other.
-    pub fn matches(&self, other: &Self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Is field type `a` precisely equal to field type `b`?
     ///
@@ -1688,12 +1341,6 @@ impl StorageType {
 
 }
 
-    pub(crate) fn comes_from_same_engine(&self, engine: &Engine) -> bool { unreachable!() 
-
-
-
-
-}
 
     pub(crate) fn from_wasm_storage_type(engine: &Engine, ty: &WasmStorageType) -> Self {
         match ty {
@@ -1703,13 +1350,6 @@ impl StorageType {
         }
     }
 
-    pub(crate) fn to_wasm_storage_type(&self) -> WasmStorageType { unreachable!() 
-
-
-
-
-
-}
 
     /// The byte size of this type, if it has a defined size in the spec.
     ///
@@ -1772,31 +1412,6 @@ impl FieldType {
         &self.element_type
     }
 
-    /// Does this field type match the other field type?
-    ///
-    /// That is, is this field type a subtype of the other field type?
-    ///
-    /// # Panics
-    ///
-    /// Panics if either type is associated with a different engine from the
-    /// other.
-    pub fn matches(&self, other: &Self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Is field type `a` precisely equal to field type `b`?
     ///
@@ -1811,9 +1426,6 @@ impl FieldType {
 
 }
 
-    pub(crate) fn comes_from_same_engine(&self, engine: &Engine) -> bool { unreachable!() 
-
-}
 
     pub(crate) fn from_wasm_field_type(engine: &Engine, ty: &WasmFieldType) -> Self {
         Self {
@@ -1826,12 +1438,6 @@ impl FieldType {
         }
     }
 
-    pub(crate) fn to_wasm_field_type(&self) -> WasmFieldType { unreachable!() 
-
-
-
-
-}
 }
 
 /// The type of a WebAssembly struct.
@@ -1888,98 +1494,13 @@ impl StructType {
 
 }
 
-    /// Construct a new `StructType` with the given finality, supertype, and
-    /// fields.
-    ///
-    /// The result will be associated with the given engine, and attempts to use
-    /// it with other engines will panic (for example, checking whether it is a
-    /// subtype of another struct type that is associated with a different
-    /// engine).
-    ///
-    /// Returns an error if the number of fields exceeds the implementation
-    /// limit, if the supertype is final, or if this type does not match the
-    /// supertype.
-    ///
-    /// # Panics
-    ///
-    /// Panics if any given field type is not associated with the given engine.
-    pub fn with_finality_and_supertype(
-        engine: &Engine,
-        finality: Finality,
-        supertype: Option<&Self>,
-        fields: impl IntoIterator<Item = FieldType>,
-    ) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Get the engine that this struct type is associated with.
     pub fn engine(&self) -> &Engine {
         self.registered_type.engine()
     }
 
-    /// Get the finality of this struct type.
-    pub fn finality(&self) -> Finality { unreachable!() 
 
-
-
-
-}
-
-    /// Get the supertype of this struct type, if any.
-    pub fn supertype(&self) -> Option<Self> { unreachable!() 
-
-
-
-}
 
     /// Get the `i`th field type.
     ///
@@ -2018,12 +1539,6 @@ impl StructType {
             .is_subtype(self.type_index(), other.type_index())
     }
 
-    fn fields_match(
-        a: impl ExactSizeIterator<Item = FieldType>,
-        b: impl ExactSizeIterator<Item = FieldType>,
-    ) -> bool { unreachable!() 
-
-}
 
     /// Is struct type `a` precisely equal to struct type `b`?
     ///
@@ -2055,47 +1570,6 @@ impl StructType {
         &self.registered_type
     }
 
-    /// Construct a `StructType` from a `WasmStructType`.
-    ///
-    /// This method should only be used when something has already registered --
-    /// and is *keeping registered* -- any other concrete Wasm types referenced
-    /// by the given `WasmStructType`.
-    ///
-    /// For example, this method may be called to convert an struct type from
-    /// within a Wasm module's `ModuleTypes` since the Wasm module itself is
-    /// holding a strong reference to all of its types, including any `(ref null
-    /// <index>)` types used as the element type for this struct type.
-    pub(crate) fn from_wasm_struct_type(
-        engine: &Engine,
-        is_final: bool,
-        is_shared: bool,
-        supertype: Option<EngineOrModuleTypeIndex>,
-        ty: WasmStructType,
-    ) -> Result<StructType> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub(crate) fn from_shared_type_index(engine: &Engine, index: VMSharedTypeIndex) -> StructType {
         let ty = RegisteredType::root(engine, index);
@@ -2156,76 +1630,13 @@ impl ArrayType {
 
 }
 
-    /// Construct a new `StructType` with the given finality, supertype, and
-    /// fields.
-    ///
-    /// The result will be associated with the given engine, and attempts to use
-    /// it with other engines will panic (for example, checking whether it is a
-    /// subtype of another struct type that is associated with a different
-    /// engine).
-    ///
-    /// Returns an error if the supertype is final, or if this type does not
-    /// match the supertype.
-    ///
-    /// # Panics
-    ///
-    /// Panics if the given field type is not associated with the given engine.
-    pub fn with_finality_and_supertype(
-        engine: &Engine,
-        finality: Finality,
-        supertype: Option<&Self>,
-        field_type: FieldType,
-    ) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Get the engine that this array type is associated with.
     pub fn engine(&self) -> &Engine {
         self.registered_type.engine()
     }
 
-    /// Get the finality of this array type.
-    pub fn finality(&self) -> Finality { unreachable!() 
 
-
-
-
-}
-
-    /// Get the supertype of this array type, if any.
-    pub fn supertype(&self) -> Option<Self> { unreachable!() 
-
-
-
-}
 
     /// Get this array's underlying field type.
     ///
@@ -2235,18 +1646,6 @@ impl ArrayType {
         FieldType::from_wasm_field_type(self.engine(), &self.as_wasm_array_type().0)
     }
 
-    /// Get this array type's mutability and whether its instances' elements can
-    /// be updated or not.
-    ///
-    /// This is a convenience method providing a short-hand for
-    /// `my_array_type.field_type().mutability()`.
-    pub fn mutability(&self) -> Mutability { unreachable!() 
-
-
-
-
-
-}
 
     /// Get the storage type used for this array type's elements.
     ///
@@ -2306,37 +1705,6 @@ impl ArrayType {
         self.registered_type.unwrap_array()
     }
 
-    /// Construct a `ArrayType` from a `WasmArrayType`.
-    ///
-    /// This method should only be used when something has already registered --
-    /// and is *keeping registered* -- any other concrete Wasm types referenced
-    /// by the given `WasmArrayType`.
-    ///
-    /// For example, this method may be called to convert an array type from
-    /// within a Wasm module's `ModuleTypes` since the Wasm module itself is
-    /// holding a strong reference to all of its types, including any `(ref null
-    /// <index>)` types used as the element type for this array type.
-    pub(crate) fn from_wasm_array_type(
-        engine: &Engine,
-        is_final: bool,
-        supertype: Option<EngineOrModuleTypeIndex>,
-        ty: WasmArrayType,
-    ) -> ArrayType { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub(crate) fn from_shared_type_index(engine: &Engine, index: VMSharedTypeIndex) -> ArrayType {
         let ty = RegisteredType::root(engine, index);
@@ -2535,12 +1903,6 @@ impl FuncType {
         }
     }
 
-    /// Get the supertype of this function type, if any.
-    pub fn supertype(&self) -> Option<Self> { unreachable!() 
-
-
-
-}
 
     /// Get the `i`th parameter type.
     ///
@@ -2565,17 +1927,6 @@ impl FuncType {
             .map(|ty| ValType::from_wasm_type(engine, ty))
     }
 
-    /// Get the `i`th result type.
-    ///
-    /// Returns `None` if `i` is out of bounds.
-    pub fn result(&self, i: usize) -> Option<ValType> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Returns the list of result types for this function.
     #[inline]
@@ -2699,20 +2050,6 @@ impl FuncType {
         debug_assert!(registered_type.is_func());
         Self { registered_type }
     }
-    /// Construct a func which returns results of default value, if each result type has a default value.
-    pub fn default_value(&self, mut store: impl AsContextMut) -> Result<Func> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 // Continuation types
@@ -2809,71 +2146,8 @@ impl ExnType {
 
 }
 
-    /// Create a new `ExnType` from an existing `TagType`.
-    ///
-    /// This function creates a new exception object type with the
-    /// signature represented by the tag. The signature must have no
-    /// result values, i.e., must be of the form `(T1, T2, ...) ->
-    /// ()`.
-    pub fn from_tag_type(tag: &TagType) -> Result<ExnType> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn _new(
-        engine: &Engine,
-        fields: impl IntoIterator<Item = ValType>,
-        func_ty: FuncType,
-    ) -> ExnType { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Get the tag type that this exception type is associated with.
-    pub fn tag_type(&self) -> TagType { unreachable!() 
-
-
-
-}
 
     /// Get the `i`th field type.
     ///
@@ -2930,9 +2204,6 @@ impl ExnType {
         self.type_index() == other.type_index()
     }
 
-    pub(crate) fn registered_type(&self) -> &RegisteredType { unreachable!() 
-
-}
 
     pub(crate) fn from_shared_type_index(engine: &Engine, index: VMSharedTypeIndex) -> ExnType {
         let ty = RegisteredType::root(engine, index);
@@ -2976,10 +2247,6 @@ impl GlobalType {
         &self.content
     }
 
-    /// Returns whether or not this global is mutable.
-    pub fn mutability(&self) -> Mutability { unreachable!() 
-
-}
 
     /// Returns `None` if the wasmtime global has a type that we can't
     /// represent, but that should only very rarely happen and indicate a bug.
@@ -2992,21 +2259,7 @@ impl GlobalType {
         };
         GlobalType::new(ty, mutability)
     }
-    /// Construct a new global import with this type’s default value.
-    ///
-    /// This creates a host `Global` in the given store initialized to the
-    /// type’s zero/null default (e.g. `0` for numeric globals, `null_ref` for refs).
-    pub fn default_value(&self, store: impl AsContextMut) -> Result<RuntimeGlobal> { unreachable!() 
 
-
-
-
-
-}
-
-    pub(crate) fn into_registered_type(self) -> Option<RegisteredType> { unreachable!() 
-
-}
 }
 
 // Tag Types
@@ -3029,10 +2282,6 @@ impl TagType {
 
 }
 
-    /// Returns the underlying function type of this tag descriptor.
-    pub fn ty(&self) -> &FuncType { unreachable!() 
-
-}
 
     pub(crate) fn from_wasmtime_tag(engine: &Engine, tag: &Tag) -> TagType {
         let ty = FuncType::from_shared_type_index(engine, tag.signature.unwrap_engine_type_index());
@@ -3081,53 +2330,14 @@ impl TableType {
 
 }
 
-    /// Crates a new descriptor for a 64-bit table.
-    ///
-    /// Note that 64-bit tables are part of the memory64 proposal for
-    /// WebAssembly which is not standardized yet.
-    pub fn new64(element: RefType, min: u64, max: Option<u64>) -> TableType { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns whether or not this table is a 64-bit table.
-    ///
-    /// Note that 64-bit tables are part of the memory64 proposal for
-    /// WebAssembly which is not standardized yet.
-    pub fn is_64(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns the element value type of this table.
     pub fn element(&self) -> &RefType {
         &self.element
     }
 
-    /// Returns minimum number of elements this table must have
-    pub fn minimum(&self) -> u64 { unreachable!() 
 
-}
-
-    /// Returns the optionally-specified maximum number of elements this table
-    /// can have.
-    ///
-    /// If this returns `None` then the table is not limited in size.
-    pub fn maximum(&self) -> Option<u64> { unreachable!() 
-
-}
 
     pub(crate) fn from_wasmtime_table(engine: &Engine, table: &Table) -> TableType {
         let element = RefType::from_wasm_type(engine, &table.ref_type);
@@ -3137,22 +2347,6 @@ impl TableType {
         }
     }
 
-    pub(crate) fn wasmtime_table(&self) -> &Table { unreachable!() 
-
-}
-    /// Construct a new table import whose entries are filled with this type’s default.
-    ///
-    /// Creates a host `Table` in the store with its initial size and element
-    /// type’s default (e.g. `null_ref` for nullable refs).
-    pub fn default_value(&self, store: impl AsContextMut) -> Result<RuntimeTable> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 // Memory Types
@@ -3216,47 +2410,6 @@ impl MemoryTypeBuilder {
 
 }
 
-    fn validate(&self) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Set the minimum size, in units of pages, for the memory type being
     /// built.
@@ -3267,67 +2420,9 @@ impl MemoryTypeBuilder {
 
 }
 
-    /// Set the maximum size, in units of pages, for the memory type being
-    /// built.
-    ///
-    /// The default maximum is `None`.
-    pub fn max(&mut self, maximum: Option<u64>) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Set whether this is a 64-bit memory or not.
-    ///
-    /// If a memory is not a 64-bit memory, then it is a 32-bit memory.
-    ///
-    /// The default is `false`, aka 32-bit memories.
-    ///
-    /// Note that 64-bit memories are part of [the memory64
-    /// proposal](https://github.com/WebAssembly/memory64) for WebAssembly which
-    /// is not fully standardized yet.
-    pub fn memory64(&mut self, memory64: bool) -> &mut Self { unreachable!() 
 
 
 
-
-
-}
-
-    /// Set the sharedness for the memory type being built.
-    ///
-    /// The default is `false`, aka unshared.
-    ///
-    /// Note that shared memories are part of [the threads
-    /// proposal](https://github.com/WebAssembly/threads) for WebAssembly which
-    /// is not fully standardized yet.
-    pub fn shared(&mut self, shared: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Set the log base 2 of the page size, in bytes, for the memory type being
-    /// built.
-    ///
-    /// The default value is `16`, which results in the default Wasm page size
-    /// of 64KiB (aka 2<sup>16</sup> or 65536).
-    ///
-    /// Other than `16`, the only valid value is `0`, which results in a page
-    /// size of one byte (aka 2<sup>0</sup>). Single-byte page sizes can be used
-    /// to get fine-grained control over a Wasm memory's resource consumption
-    /// and run Wasm in embedded environments with less than 64KiB of RAM, for
-    /// example.
-    ///
-    /// Future extensions to the core WebAssembly language might relax these
-    /// constraints and introduce more valid page sizes, such as any power of
-    /// two between 1 and 65536 inclusive.
-    ///
-    /// Note that non-default page sizes are part of [the custom-page-sizes
-    /// proposal](https://github.com/WebAssembly/custom-page-sizes) for
-    /// WebAssembly which is not fully standardized yet.
-    pub fn page_size_log2(&mut self, page_size_log2: u8) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Get the underlying memory type that this builder has been building.
     ///
@@ -3372,73 +2467,9 @@ impl MemoryType {
 
 }
 
-    /// Creates a new descriptor for a 64-bit WebAssembly memory given the
-    /// specified limits of the memory.
-    ///
-    /// The `minimum` and `maximum` values here are specified in units of
-    /// WebAssembly pages, which are 64KiB by default. Use
-    /// [`MemoryTypeBuilder`][crate::MemoryTypeBuilder] if you want a
-    /// non-default page size.
-    ///
-    /// Note that 64-bit memories are part of [the memory64
-    /// proposal](https://github.com/WebAssembly/memory64) for WebAssembly which
-    /// is not fully standardized yet.
-    ///
-    /// # Panics
-    ///
-    /// Panics if the minimum is greater than the maximum or if the minimum or
-    /// maximum number of pages can result in a byte size that is not
-    /// addressable with a 64-bit integer.
-    pub fn new64(minimum: u64, maximum: Option<u64>) -> MemoryType { unreachable!() 
 
 
 
-
-
-
-}
-
-    /// Creates a new descriptor for shared WebAssembly memory given the
-    /// specified limits of the memory.
-    ///
-    /// The `minimum` and `maximum` values here are specified in units of
-    /// WebAssembly pages, which are 64KiB by default. Use
-    /// [`MemoryTypeBuilder`][crate::MemoryTypeBuilder] if you want a
-    /// non-default page size.
-    ///
-    /// Note that shared memories are part of [the threads
-    /// proposal](https://github.com/WebAssembly/threads) for WebAssembly which
-    /// is not fully standardized yet.
-    ///
-    /// # Panics
-    ///
-    /// Panics if the minimum is greater than the maximum or if the minimum or
-    /// maximum number of pages can result in a byte size that is not
-    /// addressable with a 32-bit integer.
-    pub fn shared(minimum: u32, maximum: u32) -> MemoryType { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Creates a new [`MemoryTypeBuilder`] to configure all the various knobs
-    /// of the final memory type being created.
-    ///
-    /// This is a convenience function for [`MemoryTypeBuilder::new`].
-    pub fn builder() -> MemoryTypeBuilder { unreachable!() 
-
-}
-
-    /// Returns whether this is a 64-bit memory or not.
-    ///
-    /// Note that 64-bit memories are part of the memory64 proposal for
-    /// WebAssembly which is not standardized yet.
-    pub fn is_64(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns whether this is a shared memory or not.
     ///
@@ -3456,26 +2487,8 @@ impl MemoryType {
         self.ty.limits.min
     }
 
-    /// Returns the optionally-specified maximum number of pages this memory
-    /// can have.
-    ///
-    /// If this returns `None` then the memory is not limited in size.
-    ///
-    /// Note that the return value, while a `u64`, will always fit into a `u32`
-    /// for 32-bit memories.
-    pub fn maximum(&self) -> Option<u64> { unreachable!() 
 
-}
 
-    /// This memory's page size, in bytes.
-    pub fn page_size(&self) -> u64 { unreachable!() 
-
-}
-
-    /// The log2 of this memory's page size, in bytes.
-    pub fn page_size_log2(&self) -> u8 { unreachable!() 
-
-}
 
     pub(crate) fn from_wasmtime_memory(memory: &Memory) -> MemoryType {
         MemoryType { ty: *memory }
@@ -3484,13 +2497,6 @@ impl MemoryType {
     pub(crate) fn wasmtime_memory(&self) -> &Memory {
         &self.ty
     }
-    /// Construct a new memory import initialized to this memory type’s default state
-    ///
-    /// Returns a host `Memory` in the given store with the configured initial
-    /// page size and zeroed contents.
-    pub fn default_value(&self, store: impl AsContextMut) -> Result<RuntimeMemory> { unreachable!() 
-
-}
 }
 
 // Import Types

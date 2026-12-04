@@ -365,42 +365,8 @@ where
 
 }
 
-    /// Closes the channel.
-    ///
-    /// This will notify waiters about closure, by fulfilling pending `Future`s
-    /// with `None`.
-    /// `send(value)` attempts which follow this call will fail with a
-    /// [`ChannelSendError`].
-    pub fn close(&self) -> CloseStatus { unreachable!() 
-
-}
-
-    /// Returns a future that gets fulfilled when a value is written to the channel
-    /// or the channel is closed.
-    /// `state_id` specifies the minimum state ID that should be retrieved
-    /// by the `receive` operation.
-    ///
-    /// The returned [`StateReceiveFuture`] will get fulfilled with the
-    /// retrieved value as well as the [`StateId`] which is required to retrieve
-    /// the following state.
-    pub fn receive(
-        &self,
-        state_id: StateId,
-    ) -> StateReceiveFuture<MutexType, T> { unreachable!() 
 
 
-
-
-
-}
-
-    /// Attempt to retrieve a value whose `StateId` is greater than the one provided.
-    ///
-    /// Returns `None` if no value is found in the channel, or if the current `StateId`
-    /// of the value is less or equal to the one provided.
-    pub fn try_receive(&self, state_id: StateId) -> Option<(StateId, T)> { unreachable!() 
-
-}
 }
 
 impl<MutexType: RawMutex, T: Clone> ChannelReceiveAccess<T>

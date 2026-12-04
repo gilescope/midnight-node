@@ -52,55 +52,6 @@ impl SealingKey {
 
 }
 
-    /// Seals (encrypts and signs) a packet.
-    ///
-    /// On input, `plaintext_in_ciphertext_out` must contain the unencrypted
-    /// `packet_length||plaintext` where `plaintext` is the
-    /// `padding_length||payload||random padding`. It will be overwritten by
-    /// `encrypted_packet_length||ciphertext`, where `encrypted_packet_length`
-    /// is encrypted with `K_1` and `ciphertext` is encrypted by `K_2`.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `plaintext_in_ciphertext_out.len() < PACKET_LENGTH_LEN`.
-    ///
-    /// Panics if `plaintext_in_ciphertext_out` is longer than the maximum
-    /// input size for ChaCha20-Poly1305. Note that this limit is much,
-    /// much larger than SSH's 256KB maximum record size.
-    pub fn seal_in_place(
-        &self,
-        sequence_number: u32,
-        plaintext_in_ciphertext_out: &mut [u8],
-        tag_out: &mut [u8; TAG_LEN],
-    ) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A key for opening packets.
@@ -116,68 +67,7 @@ impl OpeningKey {
 
 }
 
-    /// Returns the decrypted, but unauthenticated, packet length.
-    ///
-    /// Importantly, the result won't be authenticated until `open_in_place` is
-    /// called.
-    pub fn decrypt_packet_length(
-        &self,
-        sequence_number: u32,
-        encrypted_packet_length: [u8; PACKET_LENGTH_LEN],
-    ) -> [u8; PACKET_LENGTH_LEN] { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-    /// Opens (authenticates and decrypts) a packet.
-    ///
-    /// `ciphertext_in_plaintext_out` must be of the form
-    /// `encrypted_packet_length||ciphertext` where `ciphertext` is the
-    /// encrypted `plaintext`. When the function succeeds the ciphertext is
-    /// replaced by the plaintext and the result is `Ok(plaintext)`, where
-    /// `plaintext` is `&ciphertext_in_plaintext_out[PACKET_LENGTH_LEN..]`;
-    /// otherwise the contents of `ciphertext_in_plaintext_out` are unspecified
-    /// and must not be used.
-    pub fn open_in_place<'a>(
-        &self,
-        sequence_number: u32,
-        ciphertext_in_plaintext_out: &'a mut [u8],
-        tag: &[u8; TAG_LEN],
-    ) -> Result<&'a [u8], error::Unspecified> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 struct Key {
@@ -196,11 +86,6 @@ impl Key {
 }
 }
 
-fn make_nonce(sequence_number: u32) -> Nonce { unreachable!() 
-
-
-
-}
 
 /// The length of key.
 pub const KEY_LEN: usize = chacha::KEY_LEN * 2;

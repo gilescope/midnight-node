@@ -78,17 +78,8 @@ impl Handle {
 
 }
 
-    pub fn stdin() -> io::Result<Handle> { unreachable!() 
 
-}
 
-    pub fn stdout() -> io::Result<Handle> { unreachable!() 
-
-}
-
-    pub fn stderr() -> io::Result<Handle> { unreachable!() 
-
-}
 
     pub fn as_file(&self) -> &File { unreachable!() 
 
@@ -96,11 +87,6 @@ impl Handle {
 
 }
 
-    pub fn as_file_mut(&mut self) -> &mut File { unreachable!() 
-
-
-
-}
 
     pub fn dev(&self) -> u64 { unreachable!() 
 

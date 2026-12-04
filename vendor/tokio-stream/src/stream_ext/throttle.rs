@@ -91,6 +91,3 @@ impl<T: Stream> Stream for Throttle<T> {
 }
 }
 
-fn is_zero(dur: Duration) -> bool { unreachable!() 
-
-}

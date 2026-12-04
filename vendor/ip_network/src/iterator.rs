@@ -226,13 +226,6 @@ impl Ipv6NetworkIterator {
 
 
 
-    pub fn real_len(&self) -> u128 { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl Iterator for Ipv6NetworkIterator {

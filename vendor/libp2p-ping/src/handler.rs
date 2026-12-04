@@ -66,17 +66,7 @@ impl Config {
         }
     }
 
-    /// Sets the ping timeout.
-    pub fn with_timeout(mut self, d: Duration) -> Self { unreachable!() 
 
-
-}
-
-    /// Sets the ping interval.
-    pub fn with_interval(mut self, d: Duration) -> Self { unreachable!() 
-
-
-}
 }
 
 impl Default for Config {

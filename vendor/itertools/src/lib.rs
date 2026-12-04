@@ -4585,104 +4585,8 @@ pub trait Itertools: Iterator {
 
 impl<T> Itertools for T where T: Iterator + ?Sized {}
 
-/// Return `true` if both iterables produce equal sequences
-/// (elements pairwise equal and sequences of the same length),
-/// `false` otherwise.
-///
-/// [`IntoIterator`] enabled version of [`Iterator::eq`].
-///
-/// ```
-/// assert!(itertools::equal(vec![1, 2, 3], 1..4));
-/// assert!(!itertools::equal(&[0, 0], &[0, 0, 0]));
-/// ```
-pub fn equal<I, J>(a: I, b: J) -> bool
-where
-    I: IntoIterator,
-    J: IntoIterator,
-    I::Item: PartialEq<J::Item>,
-{ unreachable!() 
-
-}
-
-/// Assert that two iterables produce equal sequences, with the same
-/// semantics as [`equal(a, b)`](equal).
-///
-/// **Panics** on assertion failure with a message that shows the
-/// two different elements and the iteration index.
-///
-/// ```should_panic
-/// # use itertools::assert_equal;
-/// assert_equal("exceed".split('c'), "excess".split('c'));
-/// // ^PANIC: panicked at 'Failed assertion Some("eed") == Some("ess") for iteration 1'.
-/// ```
-#[track_caller]
-pub fn assert_equal<I, J>(a: I, b: J)
-where
-    I: IntoIterator,
-    J: IntoIterator,
-    I::Item: fmt::Debug + PartialEq<J::Item>,
-    J::Item: fmt::Debug,
-{ unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Partition a sequence using predicate `pred` so that elements
-/// that map to `true` are placed before elements which map to `false`.
-///
-/// The order within the partitions is arbitrary.
-///
-/// Return the index of the split point.
-///
-/// ```
-/// use itertools::partition;
-///
-/// # // use repeated numbers to not promise any ordering
-/// let mut data = [7, 1, 1, 7, 1, 1, 7];
-/// let split_index = partition(&mut data, |elt| *elt >= 3);
-///
-/// assert_eq!(data, [7, 7, 7, 1, 1, 1, 1]);
-/// assert_eq!(split_index, 3);
-/// ```
-pub fn partition<'a, A: 'a, I, F>(iter: I, mut pred: F) -> usize
-where
-    I: IntoIterator<Item = &'a mut A>,
-    I::IntoIter: DoubleEndedIterator,
-    F: FnMut(&A) -> bool,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// An enum used for controlling the execution of `fold_while`.
 ///
@@ -4703,11 +4607,4 @@ impl<T> FoldWhile<T> {
 
 }
 
-    /// Return true if `self` is `Done`, false if it is `Continue`.
-    pub fn is_done(&self) -> bool { unreachable!() 
-
-
-
-
-}
 }

@@ -54,14 +54,6 @@ where
         RequestConfig(v)
     }
 
-    /// format request config value as struct field.
-    ///
-    /// We provide this API directly to avoid leak internal value to callers.
-    pub(crate) fn fmt_as_field(&self, f: &mut std::fmt::DebugStruct<'_, '_>) { unreachable!() 
-
-
-
-}
 
     /// Retrieve the value from the request-scoped configuration.
     ///

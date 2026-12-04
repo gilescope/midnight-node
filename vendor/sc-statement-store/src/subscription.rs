@@ -467,61 +467,9 @@ impl SubscriptionsHandle {
 
 
 
-	/// Subscribe to statements matching the topic filter.
-	pub(crate) fn subscribe(
-		&self,
-		topic_filter: OptimizedTopicFilter,
-		watermark: u64,
-	) -> (async_channel::Sender<StatementEvent>, SubscriptionStatementsStream) { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	pub(crate) fn subscribe_empty(
-		&self,
-		snapshot_provider: Arc<dyn ReplaySnapshotProvider>,
-	) -> (SeqID, MultiFilterEventStream) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-	pub(crate) fn notify(&self, seq: u64, statement: Statement) { unreachable!() 
-
-}
-
-	pub(crate) fn matchers(&self) -> SubscriptionsMatchersHandlers { unreachable!() 
-
-}
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
@@ -608,34 +556,7 @@ impl SubscriptionsInfo {
 }
 
 	// Subscribe a new subscription.
-	fn subscribe(
-		&mut self,
-		subscription_info: IndexedSubscription,
-		tx: async_channel::Sender<StatementEvent>,
-	) { unreachable!() 
 
-
-
-
-
-}
-
-	fn subscribe_empty(
-		&mut self,
-		seq_id: SeqID,
-		snapshot_provider: Arc<dyn ReplaySnapshotProvider>,
-		tx: async_channel::Sender<MultiFilterSubscriptionEvent>,
-	) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
 	#[cfg(test)]
 	fn add_filter(
@@ -649,60 +570,7 @@ impl SubscriptionsInfo {
 		self.drain_ready_events(sub_id);
 	}
 
-	fn register_filter(
-		&mut self,
-		sub_id: SeqID,
-		filter_id: FilterId,
-		filter: OptimizedTopicFilter,
-		watermark: u64,
-	) -> std::result::Result<(), AddFilterError> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn add_filter_with_cursor(
-		&mut self,
-		sub_id: SeqID,
-		filter_id: FilterId,
-		filter: OptimizedTopicFilter,
-		watermark: u64,
-	) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	fn remove_filter(&mut self, sub_id: SeqID, filter_id: FilterId) { unreachable!() 
 
@@ -719,319 +587,29 @@ impl SubscriptionsInfo {
 
 }
 
-	fn send_stop(tx: &async_channel::Sender<MultiFilterSubscriptionEvent>) { unreachable!() 
 
 
-}
 
-	fn send_ready_event(
-		state: &mut MultiFilterSubscriptionState,
-		tx: &async_channel::Sender<MultiFilterSubscriptionEvent>,
-		event: MultiFilterSubscriptionEvent,
-	) -> ReadyEventDelivery { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn drain_ready_events(&mut self, sub_id: SeqID) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Emit a live statement matched for a multi-filter subscription.
-	fn deliver_live_statement(
-		&mut self,
-		sub_id: SeqID,
-		hash: sp_statement_store::Hash,
-		encoded: Vec<u8>,
-		matched_filter_ids: HashSet<FilterId>,
-	) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn index_filter(&mut self, subscription_info: IndexedSubscription) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	// Deliver the statement at store sequence number `seq` to every matching subscription.
 	// Subscriptions and filters registered above `seq` are skipped: the statement predates them, so
 	// it is covered by the subscribe-time snapshot
 	// (`StatementStoreSubscriptionApi::subscribe_statement`) for a fixed filter, or by the
 	// admission-cursor replay (`ReplaySnapshotProvider::replay_batch`) for a dynamic one.
-	fn notify_matching_filters(&mut self, seq: u64, statement: &Statement) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	// Record a subscription filter as matched, unless the statement's sequence number is below the
 	// watermark captured when it was registered (exactly-once delivery: such statements are covered
 	// by the subscribe-time snapshot or the admission-cursor replay instead).
-	fn record_match(
-		matches: &mut HashMap<SeqID, MatchedSubscription>,
-		subscription: &IndexedSubscription,
-		seq: u64,
-	) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	// Collect all subscribers with MatchAny filters that match the given statement.
-	fn collect_match_any_subscribers(
-		&self,
-		seq: u64,
-		statement: &Statement,
-		matches: &mut HashMap<SeqID, MatchedSubscription>,
-	) { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 	// Collect all subscribers with MatchAll filters that match the given statement.
-	fn collect_match_all_subscribers(
-		&self,
-		seq: u64,
-		statement: &Statement,
-		matches: &mut HashMap<SeqID, MatchedSubscription>,
-	) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	// Collect all subscribers that don't filter by topic and want to receive all statements.
-	fn collect_any_subscribers(&self, seq: u64, matches: &mut HashMap<SeqID, MatchedSubscription>) { unreachable!() 
-
-
-
-}
 
 	// Unsubscribe a subscription by its ID.
-	fn unsubscribe(&mut self, id: SeqID) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn remove_indexed_filter(
-		&mut self,
-		id: SeqID,
-		filter_key: SubscriptionFilterKey,
-		filter: &OptimizedTopicFilter,
-	) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 // Handlers to communicate with subscription matcher tasks.

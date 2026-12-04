@@ -46,13 +46,6 @@ pub struct RemoteHandle<T> {
 }
 
 impl<T> RemoteHandle<T> {
-    /// Drops this handle *without* canceling the underlying future.
-    ///
-    /// This method can be used if you want to drop the handle, but let the
-    /// execution continue.
-    pub fn forget(self) { unreachable!() 
-
-}
 }
 
 impl<T: 'static> Future for RemoteHandle<T> {
@@ -112,16 +105,3 @@ impl<Fut: Future> Future for Remote<Fut> {
 }
 }
 
-pub(super) fn remote_handle<Fut: Future>(future: Fut) -> (Remote<Fut>, RemoteHandle<Fut::Output>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}

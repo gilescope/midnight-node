@@ -99,91 +99,13 @@ pub type AlgorithmIdentifierWithOid = AlgorithmIdentifier<ObjectIdentifier>;
 pub type AlgorithmIdentifierOwned = AlgorithmIdentifier<Any>;
 
 impl<Params> AlgorithmIdentifier<Params> {
-    /// Assert the `algorithm` OID is an expected value.
-    ///
-    /// # Errors
-    /// Returns [`Error::OidUnknown`] if `self` does not match `expected_oid`.
-    pub fn assert_algorithm_oid(&self, expected_oid: ObjectIdentifier) -> Result<ObjectIdentifier> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<'a> AlgorithmIdentifierRef<'a> {
-    /// Assert `parameters` is an OID and has the expected value.
-    ///
-    /// # Errors
-    /// Returns [`Error::OidUnknown`] if `self.parameters_oid()` doesn't match `expected_oid`.
-    pub fn assert_parameters_oid(
-        &self,
-        expected_oid: ObjectIdentifier,
-    ) -> Result<ObjectIdentifier> { unreachable!() 
 
 
 
 
-
-
-
-}
-
-    /// Assert the values of the `algorithm` and `parameters` OIDs.
-    ///
-    /// # Errors
-    /// Returns [`Error::OidUnknown`] if `algorithm` and/or `parameters` aren't the expected values.
-    pub fn assert_oids(
-        &self,
-        algorithm: ObjectIdentifier,
-        parameters: ObjectIdentifier,
-    ) -> Result<()> { unreachable!() 
-
-
-
-}
-
-    /// Get the `parameters` field as an [`AnyRef`].
-    ///
-    /// # Errors
-    /// Returns [`Error::AlgorithmParametersMissing`] error if `self.parameters` are `None`.
-    pub fn parameters_any(&self) -> Result<AnyRef<'a>> { unreachable!() 
-
-}
-
-    /// Get the `parameters` field as an [`ObjectIdentifier`].
-    ///
-    /// # Errors
-    /// - Returns [`Error::AlgorithmParametersMissing`] error if `self.parameters` are `None`.
-    /// - Returns [`Error::Asn1`] if `self.parameters` is not an OID.
-    pub fn parameters_oid(&self) -> Result<ObjectIdentifier> { unreachable!() 
-
-}
-
-    /// Convert to a pair of [`ObjectIdentifier`]s.
-    ///
-    /// This method is helpful for decomposing in match statements. Note in
-    /// particular that `NULL` parameters are treated the same as missing
-    /// parameters.
-    ///
-    /// # Errors
-    /// Returns an error if parameters are present but not an OID.
-    pub fn oids(&self) -> der::Result<(ObjectIdentifier, Option<ObjectIdentifier>)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Borrow the owned or ref `AlgorithmIdentifier` as [`AlgorithmIdentifierRef`].

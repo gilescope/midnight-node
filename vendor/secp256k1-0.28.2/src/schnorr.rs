@@ -101,28 +101,6 @@ impl Signature {
 }
 
 impl<C: Signing> Secp256k1<C> {
-    fn sign_schnorr_helper(
-        &self,
-        msg: &Message,
-        keypair: &Keypair,
-        nonce_data: *const ffi::types::c_uchar,
-    ) -> Signature { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Creates a schnorr signature internally using the [`rand::rngs::ThreadRng`] random number
     /// generator to generate the auxiliary random data.
@@ -131,20 +109,7 @@ impl<C: Signing> Secp256k1<C> {
 
 }
 
-    /// Creates a schnorr signature without using any auxiliary random data.
-    pub fn sign_schnorr_no_aux_rand(&self, msg: &Message, keypair: &Keypair) -> Signature { unreachable!() 
 
-}
-
-    /// Creates a schnorr signature using the given auxiliary random data.
-    pub fn sign_schnorr_with_aux_rand(
-        &self,
-        msg: &Message,
-        keypair: &Keypair,
-        aux_rand: &[u8; 32],
-    ) -> Signature { unreachable!() 
-
-}
 
     /// Creates a schnorr signature using the given random number generator to
     /// generate the auxiliary random data.
@@ -162,29 +127,6 @@ impl<C: Signing> Secp256k1<C> {
 }
 
 impl<C: Verification> Secp256k1<C> {
-    /// Verifies a schnorr signature.
-    pub fn verify_schnorr(
-        &self,
-        sig: &Signature,
-        msg: &Message,
-        pubkey: &XOnlyPublicKey,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

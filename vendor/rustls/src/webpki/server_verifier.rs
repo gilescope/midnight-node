@@ -57,45 +57,8 @@ impl ServerCertVerifierBuilder {
         self
     }
 
-    /// Only check the end entity certificate revocation status when using CRLs.
-    ///
-    /// If CRLs are provided using [`with_crls`][Self::with_crls] only check the end entity
-    /// certificate's revocation status. Overrides the default behavior of checking revocation
-    /// status for each certificate in the verified chain built to a trust anchor
-    /// (excluding the trust anchor itself).
-    ///
-    /// If no CRLs are provided then this setting has no effect. Neither the end entity certificate
-    /// or any intermediates will have revocation status checked.
-    pub fn only_check_end_entity_revocation(mut self) -> Self { unreachable!() 
 
 
-}
-
-    /// Allow unknown certificate revocation status when using CRLs.
-    ///
-    /// If CRLs are provided with [`with_crls`][Self::with_crls] and it isn't possible to
-    /// determine the revocation status of a certificate, do not treat it as an error condition.
-    /// Overrides the default behavior where unknown revocation status is considered an error.
-    ///
-    /// If no CRLs are provided then this setting has no effect as revocation status checks
-    /// are not performed.
-    pub fn allow_unknown_revocation_status(mut self) -> Self { unreachable!() 
-
-
-}
-
-    /// Enforce the CRL nextUpdate field (i.e. expiration)
-    ///
-    /// If CRLs are provided with [`with_crls`][Self::with_crls] and the verification time is
-    /// beyond the time in the CRL nextUpdate field, it is expired and treated as an error condition.
-    /// Overrides the default behavior where expired CRLs are not treated as an error condition.
-    ///
-    /// If no CRLs are provided then this setting has no effect as revocation status checks
-    /// are not performed.
-    pub fn enforce_revocation_expiration(mut self) -> Self { unreachable!() 
-
-
-}
 
     /// Build a server certificate verifier, allowing control over the root certificates to use as
     /// trust anchors, and to control how server certificate revocation checking is performed.

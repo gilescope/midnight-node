@@ -69,23 +69,7 @@ impl HasMultihashCode for BlakeTwo256 {
 	const MULTIHASH_CODE: u64 = 0xb220;
 }
 
-fn try_from_multihash<H: Hash + HasMultihashCode>(multihash: &Multihash) -> Option<H::Output> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-fn to_multihash<H: Hash + HasMultihashCode>(hash: &H::Output) -> Multihash { unreachable!() 
-
-}
 
 /// A block containing indexed transactions.
 struct IndexedBlock<B: Block> {

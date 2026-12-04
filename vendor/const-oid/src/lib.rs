@@ -106,16 +106,6 @@ impl ObjectIdentifier {
         }
     }
 
-    /// Parse an OID from a slice of [`Arc`] values (i.e. integers).
-    pub fn from_arcs(arcs: impl IntoIterator<Item = Arc>) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Parse an OID from from its BER/DER encoding.
     pub fn from_bytes(ber_bytes: &[u8]) -> Result<Self> { unreachable!() 
@@ -124,12 +114,6 @@ impl ObjectIdentifier {
 }
 
 impl<const MAX_SIZE: usize> ObjectIdentifier<MAX_SIZE> {
-    /// Parse an OID from from its BER/DER encoding.
-    ///
-    /// Returns `Err(Error::Length)` if bytes do not fit in `MAX_SIZE`.
-    pub fn from_bytes_sized(ber_bytes: &[u8]) -> Result<Self> { unreachable!() 
-
-}
 
     /// Get the BER/DER serialization of this OID as bytes.
     ///
@@ -144,17 +128,6 @@ impl<const MAX_SIZE: usize> ObjectIdentifier<MAX_SIZE> {
         ObjectIdentifierRef::from_bytes_unchecked(self.as_bytes())
     }
 
-    /// Get the parent OID of this one (if applicable).
-    pub fn parent(&self) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Push an additional arc onto this OID, returning the child OID.
     pub const fn push_arc(self, arc: Arc) -> Result<Self> {
@@ -330,10 +303,6 @@ impl ObjectIdentifierRef {
         &self.ber
     }
 
-    /// Return the arc with the given index, if it exists.
-    pub fn arc(&self, index: usize) -> Option<Arc> { unreachable!() 
-
-}
 
     /// Iterate over the arcs (a.k.a. nodes) of an [`ObjectIdentifier`].
     ///

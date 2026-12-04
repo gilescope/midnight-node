@@ -99,89 +99,18 @@ impl<K, V> Map<K, V> {
 
 }
 
-    /// Returns a mutable iterator that yields the items in the [`Map`].
-    #[inline]
-    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> { unreachable!() 
 
 
 
-}
-
-    /// Returns an iterator that yields the keys in the [`Map`].
-    #[inline]
-    pub fn keys(&self) -> Keys<'_, K, V> { unreachable!() 
 
 
-
-}
-
-    /// Creates a consuming iterator visiting all the keys in arbitrary order.
-    ///
-    /// The [`Map`] cannot be used after calling this.
-    /// The iterator element type is `K`.
-    #[inline]
-    pub fn into_keys(self) -> IntoKeys<K, V> { unreachable!() 
-
-
-
-}
-
-    /// Returns an iterator that yields the values in the [`Map`].
-    #[inline]
-    pub fn values(&self) -> Values<'_, K, V> { unreachable!() 
-
-
-
-}
-
-    /// Creates a consuming iterator visiting all the values in arbitrary order.
-    ///
-    /// The [`Map`] cannot be used after calling this.
-    /// The iterator element type is `V`.
-    #[inline]
-    pub fn into_values(self) -> IntoValues<K, V> { unreachable!() 
-
-
-
-}
-
-    /// Returns a mutable iterator that yields the values in the [`Map`].
-    #[inline]
-    pub fn values_mut(&mut self) -> ValuesMut<'_, K, V> { unreachable!() 
-
-
-
-}
 }
 
 impl<K, V> Map<K, V>
 where
     K: Hash + Eq + Ord,
 {
-    /// Reserves capacity for at least `additional` more elements to be inserted in the [`Map`].
-    #[inline]
-    pub fn reserve(&mut self, additional: usize) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns true if `key` is contains in the [`Map`].
-    #[inline]
-    pub fn contains_key<Q>(&self, key: &Q) -> bool
-    where
-        K: Borrow<Q>,
-        Q: ?Sized + Hash + Eq + Ord,
-    { unreachable!() 
-
-}
 
     /// Returns a reference to the value corresponding to the `key`.
     #[inline]
@@ -193,18 +122,6 @@ where
 
 }
 
-    /// Returns the key-value pair corresponding to the supplied key.
-    ///
-    /// The supplied key may be any borrowed form of the map's key type, but the ordering
-    /// on the borrowed form *must* match the ordering on the key type.
-    #[inline]
-    pub fn get_key_value<Q>(&self, key: &Q) -> Option<(&K, &V)>
-    where
-        K: Borrow<Q>,
-        Q: ?Sized + Hash + Eq + Ord,
-    { unreachable!() 
-
-}
 
     /// Returns a mutable reference to the value corresponding to the key.
     #[inline]
@@ -238,19 +155,6 @@ where
 
 }
 
-    /// Removes a key from the [`Map`], returning the stored key and value if the key
-    /// was previously in the map.
-    ///
-    /// The key may be any borrowed form of the map's key type, but the ordering
-    /// on the borrowed form *must* match the ordering on the key type.
-    #[inline]
-    pub fn remove_entry<Q>(&mut self, key: &Q) -> Option<(K, V)>
-    where
-        K: Borrow<Q>,
-        Q: ?Sized + Hash + Ord,
-    { unreachable!() 
-
-}
 
     /// Gets the given key's corresponding entry in the [`Map`] for in-place manipulation.
     #[inline]
@@ -341,42 +245,8 @@ impl<'a, K, V> Entry<'a, K, V>
 where
     K: Hash + Ord,
 {
-    /// Ensures a value is in the entry by inserting the default if empty, and returns
-    /// a mutable reference to the value in the entry.
-    #[inline]
-    pub fn or_insert(self, default: V) -> &'a mut V { unreachable!() 
 
 
-
-
-}
-
-    /// Ensures a value is in the [`Entry`] by inserting the result of the default function if empty,
-    /// and returns a mutable reference to the value in the entry.
-    #[inline]
-    pub fn or_insert_with<F: FnOnce() -> V>(self, default: F) -> &'a mut V { unreachable!() 
-
-
-
-
-}
-
-    /// Ensures a value is in the [`Entry`] by inserting, if empty, the result of the default function.
-    /// This method allows for generating key-derived values for insertion by providing the default
-    /// function a reference to the key that was moved during the `.entry(key)` method call.
-    ///
-    /// The reference to the moved key is provided so that cloning or copying the key is
-    /// unnecessary, unlike with `.or_insert_with(|| ... )`.
-    #[inline]
-    pub fn or_insert_with_key<F: FnOnce(&K) -> V>(self, default: F) -> &'a mut V { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Returns a reference to this [`Entry`]'s key.
     #[inline]
@@ -387,21 +257,6 @@ where
 
 }
 
-    /// Provides in-place mutable access to an occupied [`Entry`] before any
-    /// potential inserts into the map.
-    #[inline]
-    pub fn and_modify<F>(self, f: F) -> Self
-    where
-        F: FnOnce(&mut V),
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, K, V> Entry<'a, K, V>
@@ -473,11 +328,6 @@ where
 
 }
 
-    /// Take ownership of the key and value from the [`Map`].
-    #[inline]
-    pub fn remove_entry(self) -> (K, V) { unreachable!() 
-
-}
 
     /// Takes the value of the entry out of the [`Map`], and returns it.
     #[inline]
@@ -514,11 +364,6 @@ where
 
 }
 
-    /// Take ownership of the key.
-    #[inline]
-    pub fn into_key(self) -> K { unreachable!() 
-
-}
 
     /// Sets the value of the entry with the [`VacantEntry`]'s key, and returns a mutable reference to it.
     #[inline]

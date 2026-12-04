@@ -85,51 +85,8 @@ impl ThreadPool {
 
 }
 
-    /// Create a default thread pool configuration, which can then be customized.
-    ///
-    /// See documentation for the methods in
-    /// [`ThreadPoolBuilder`](ThreadPoolBuilder) for details on the default
-    /// configuration.
-    pub fn builder() -> ThreadPoolBuilder { unreachable!() 
-
-}
-
-    /// Spawns a future that will be run to completion.
-    ///
-    /// > **Note**: This method is similar to `Spawn::spawn_obj`, except that
-    /// >           it is guaranteed to always succeed.
-    pub fn spawn_obj_ok(&self, future: FutureObj<'static, ()>) { unreachable!() 
 
 
-
-
-
-
-}
-
-    /// Spawns a task that polls the given future with output `()` to
-    /// completion.
-    ///
-    /// ```
-    /// # {
-    /// use futures::executor::ThreadPool;
-    ///
-    /// let pool = ThreadPool::new().unwrap();
-    ///
-    /// let future = async { /* ... */ };
-    /// pool.spawn_ok(future);
-    /// # }
-    /// # std::thread::sleep(std::time::Duration::from_millis(500)); // wait for background threads closed: https://github.com/rust-lang/miri/issues/1371
-    /// ```
-    ///
-    /// > **Note**: This method is similar to `SpawnExt::spawn`, except that
-    /// >           it is guaranteed to always succeed.
-    pub fn spawn_ok<Fut>(&self, future: Fut)
-    where
-        Fut: Future<Output = ()> + Send + 'static,
-    { unreachable!() 
-
-}
 }
 
 impl Spawn for ThreadPool {
@@ -144,27 +101,6 @@ impl PoolState {
 
 }
 
-    fn work(
-        &self,
-        idx: usize,
-        after_start: Option<Arc<dyn Fn(usize) + Send + Sync>>,
-        before_stop: Option<Arc<dyn Fn(usize) + Send + Sync>>,
-    ) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl Clone for ThreadPool {
@@ -193,99 +129,11 @@ impl ThreadPoolBuilder {
 
 }
 
-    /// Set size of a future ThreadPool
-    ///
-    /// The size of a thread pool is the number of worker threads spawned. By
-    /// default, this is equal to the number of CPU cores.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `pool_size == 0`.
-    pub fn pool_size(&mut self, size: usize) -> &mut Self { unreachable!() 
-
-
-
-}
-
-    /// Set stack size of threads in the pool, in bytes.
-    ///
-    /// By default, worker threads use Rust's standard stack size.
-    pub fn stack_size(&mut self, stack_size: usize) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Set thread name prefix of a future ThreadPool.
-    ///
-    /// Thread name prefix is used for generating thread names. For example, if prefix is
-    /// `my-pool-`, then threads in the pool will get names like `my-pool-1` etc.
-    ///
-    /// By default, worker threads are assigned Rust's standard thread name.
-    pub fn name_prefix<S: Into<String>>(&mut self, name_prefix: S) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Execute the closure `f` immediately after each worker thread is started,
-    /// but before running any tasks on it.
-    ///
-    /// This hook is intended for bookkeeping and monitoring.
-    /// The closure `f` will be dropped after the `builder` is dropped
-    /// and all worker threads in the pool have executed it.
-    ///
-    /// The closure provided will receive an index corresponding to the worker
-    /// thread it's running on.
-    pub fn after_start<F>(&mut self, f: F) -> &mut Self
-    where
-        F: Fn(usize) + Send + Sync + 'static,
-    { unreachable!() 
-
-
-}
-
-    /// Execute closure `f` just prior to shutting down each worker thread.
-    ///
-    /// This hook is intended for bookkeeping and monitoring.
-    /// The closure `f` will be dropped after the `builder` is dropped
-    /// and all threads in the pool have executed it.
-    ///
-    /// The closure provided will receive an index corresponding to the worker
-    /// thread it's running on.
-    pub fn before_stop<F>(&mut self, f: F) -> &mut Self
-    where
-        F: Fn(usize) + Send + Sync + 'static,
-    { unreachable!() 
-
-
-}
-
-    /// Create a [`ThreadPool`](ThreadPool) with the given configuration.
-    pub fn create(&mut self) -> Result<ThreadPool, io::Error> { unreachable!() 
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl Default for ThreadPoolBuilder {

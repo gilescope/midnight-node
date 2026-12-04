@@ -158,15 +158,6 @@ where
 		}
 	}
 
-	/// Undo all pending operations.
-	///
-	/// This returns an `Undo` struct, where any
-	/// `Displaced` objects that have returned by previous method calls
-	/// should be passed to via the appropriate methods. Otherwise,
-	/// the on-disk state may get out of sync with in-memory state.
-	pub fn undo(&mut self) -> Undo<'_, H, N> { unreachable!() 
-
-}
 
 	/// Revert to the given block height by dropping all leaves in the leaf set
 	/// with a block number higher than the target.
@@ -225,12 +216,6 @@ where
 		tx.set_from_vec(column, prefix, leaves.encode());
 	}
 
-	/// Check if given block is a leaf.
-	pub fn contains(&self, number: N, hash: H) -> bool { unreachable!() 
-
-
-
-}
 
 	fn insert_leaf(&mut self, number: Reverse<N>, hash: H) {
 		self.storage.entry(number).or_insert_with(Vec::new).push(hash);
@@ -280,36 +265,8 @@ where
 	H: Clone + PartialEq + Decode + Encode,
 	N: std::fmt::Debug + Copy + AtLeast32Bit + Decode + Encode,
 {
-	/// Undo an imported block by providing the import operation outcome.
-	/// No additional operations should be performed between import and undo.
-	pub fn undo_import(&mut self, outcome: ImportOutcome<H, N>) { unreachable!() 
 
 
-
-
-
-}
-
-	/// Undo a removed block by providing the displaced leaf.
-	/// No additional operations should be performed between remove and undo.
-	pub fn undo_remove(&mut self, outcome: RemoveOutcome<H, N>) { unreachable!() 
-
-
-
-
-
-}
-
-	/// Undo a finalization operation by providing the displaced leaves.
-	/// No additional operations should be performed between finalization and undo.
-	pub fn undo_finalization<I>(&mut self, outcome: FinalizationOutcome<I, H, N>)
-	where
-		I: Iterator<Item = (N, H)>,
-	{ unreachable!() 
-
-
-
-}
 }
 
 #[cfg(test)]

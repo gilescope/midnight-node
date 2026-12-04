@@ -59,42 +59,9 @@ mod params_builder {
 
 }
 
-		/// Construct a new [`ParamsBuilder`] for positional parameters equivalent to a JSON array object.
-		pub(crate) fn positional() -> Self { unreachable!() 
-
-}
-
-		/// Construct a new [`ParamsBuilder`] for named parameters equivalent to a JSON map object.
-		pub(crate) fn named() -> Self { unreachable!() 
-
-}
-
-		/// Initialize the internal vector if it is empty:
-		///  - allocate [`PARAM_BYTES_CAPACITY`] to avoid resizing
-		///  - add the `start` character.
-		///
-		/// # Note
-		///
-		/// Initialization is needed prior to inserting elements.
-		fn maybe_initialize(&mut self) { unreachable!() 
 
 
 
-
-}
-
-		/// Insert a named value (key, value) pair into the builder.
-		/// The _name_ and _value_ are delimited by the `:` token.
-		pub(crate) fn insert_named<P: Serialize>(&mut self, name: &str, value: P) -> Result<(), serde_json::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 		/// Insert a plain value into the builder.
 		pub(crate) fn insert<P: Serialize>(&mut self, value: P) -> Result<(), serde_json::Error> { unreachable!() 

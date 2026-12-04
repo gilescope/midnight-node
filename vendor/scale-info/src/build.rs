@@ -324,41 +324,12 @@ impl FieldsBuilder<MetaForm, UnnamedFields> {
 }
 
 impl<T> FieldsBuilder<PortableForm, T> {
-    fn push_field(mut self, field: Field<PortableForm>) -> Self { unreachable!() 
-
-
-}
 }
 
 impl FieldsBuilder<PortableForm, NamedFields> {
-    /// Add a named field constructed using the builder.
-    pub fn field_portable<B>(self, builder: B) -> Self
-    where
-        B: Fn(
-            FieldBuilder<PortableForm, field_state::NameNotAssigned, field_state::TypeNotAssigned>,
-        )
-            -> FieldBuilder<PortableForm, field_state::NameAssigned, field_state::TypeAssigned>,
-    { unreachable!() 
-
-
-}
 }
 
 impl FieldsBuilder<PortableForm, UnnamedFields> {
-    /// Add an unnamed field constructed using the builder.
-    pub fn field_portable<B>(self, builder: B) -> Self
-    where
-        B: Fn(
-            FieldBuilder<PortableForm, field_state::NameNotAssigned, field_state::TypeNotAssigned>,
-        ) -> FieldBuilder<
-            PortableForm,
-            field_state::NameNotAssigned,
-            field_state::TypeAssigned,
-        >,
-    { unreachable!() 
-
-
-}
 }
 
 /// Type states for building a field.
@@ -450,19 +421,6 @@ impl<N> FieldBuilder<MetaForm, N, field_state::TypeNotAssigned> {
 }
 
 impl<N> FieldBuilder<PortableForm, N, field_state::TypeNotAssigned> {
-    /// Initialize the type of the field.
-    pub fn ty<T>(self, ty: T) -> FieldBuilder<PortableForm, N, field_state::TypeAssigned>
-    where
-        T: Into<<PortableForm as Form>::Type>,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<F: Form, N, T> FieldBuilder<F, N, T> {
@@ -560,12 +518,6 @@ impl<F: Form> Variants<F> {
         self
     }
 
-    /// Add a unit variant (without fields).
-    pub fn variant_unit(mut self, name: F::String, index: u8) -> Self { unreachable!() 
-
-
-
-}
 
     /// Construct a new [`TypeDefVariant`] from the initialized builder variants.
     pub fn finalize(self) -> TypeDefVariant<F> {
@@ -619,11 +571,6 @@ impl<F: Form> VariantBuilder<F, variant_state::IndexNotAssigned> {
 }
 
 impl<F: Form, S> VariantBuilder<F, S> {
-    /// Set the variant's discriminant.
-    pub fn discriminant(mut self, discriminant: u64) -> Self { unreachable!() 
-
-
-}
 
     /// Initialize the variant's fields.
     pub fn fields<T>(mut self, fields_builder: FieldsBuilder<F, T>) -> Self {

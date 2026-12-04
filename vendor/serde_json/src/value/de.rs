@@ -728,23 +728,6 @@ macro_rules! deserialize_value_ref_number {
     };
 }
 
-fn visit_array_ref<'de, V>(array: &'de [Value], visitor: V) -> Result<V::Value, Error>
-where
-    V: Visitor<'de>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl<'de> serde::Deserializer<'de> for &'de Map<String, Value> {
     type Error = Error;

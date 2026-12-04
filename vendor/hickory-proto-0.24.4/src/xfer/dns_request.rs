@@ -58,10 +58,6 @@ impl DnsRequest {
         Self { message, options }
     }
 
-    /// Get the set of request options associated with this request
-    pub fn options(&self) -> &DnsRequestOptions { unreachable!() 
-
-}
 
     /// Unwraps the raw message
     pub fn into_parts(self) -> (Message, DnsRequestOptions) {

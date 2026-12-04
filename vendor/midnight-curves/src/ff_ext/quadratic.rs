@@ -47,90 +47,8 @@ pub trait QuadSparseMul {
 }
 
 // Algorithm 9 of https://eprint.iacr.org/2012/685.pdf
-pub fn sqrt_algo9<F: ExtField, S: AsRef<[u64]>>(
-    e: &QuadExtField<F>,
-    q_minus_3_over_4: S,
-    q_minus_1_over_2: S,
-) -> subtle::CtOption<QuadExtField<F>>
-where
-    QuadExtField<F>: QuadExtFieldArith<Base = F> + ExtField,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 // Algorithm 10 of https://eprint.iacr.org/2012/685.pdf
-pub fn sqrt_algo10<F: ExtField, S: AsRef<[u64]>>(
-    el: &QuadExtField<F>,
-    precompute_e: &QuadExtField<F>,
-    precompute_f: &QuadExtField<F>,
-    q_minus_1_over_4: S,
-) -> subtle::CtOption<QuadExtField<F>>
-where
-    QuadExtField<F>: QuadExtFieldArith<Base = F> + ExtField,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 pub enum SQRT<F: Field> {
     Algorithm9 {
@@ -197,13 +115,6 @@ impl<F: ff::Field> QuadExtField<F> {
         }
     }
 
-    #[inline]
-    pub fn double(&self) -> Self { unreachable!() 
-
-
-
-
-}
 
     #[inline]
     pub fn add(&self, other: &Self) -> Self { unreachable!() 
@@ -213,26 +124,8 @@ impl<F: ff::Field> QuadExtField<F> {
 
 }
 
-    #[inline]
-    pub fn sub(&self, other: &Self) -> Self { unreachable!() 
 
 
-
-
-}
-
-    #[inline]
-    pub fn neg(&self) -> Self { unreachable!() 
-
-
-
-
-}
-
-    #[inline]
-    pub fn conjugate(&mut self) { unreachable!() 
-
-}
 }
 
 impl<F: ExtField> QuadExtField<F>
@@ -245,23 +138,9 @@ where
 
 }
 
-    pub fn mul_assign(&mut self, rhs: &Self) { unreachable!() 
-
-}
-
-    pub fn square(el: &Self) -> Self { unreachable!() 
 
 
 
-}
-
-    pub fn square_assign(&mut self) { unreachable!() 
-
-}
-
-    pub fn norm(&self) -> F { unreachable!() 
-
-}
 }
 
 impl<F: ExtField> Field for QuadExtField<F>

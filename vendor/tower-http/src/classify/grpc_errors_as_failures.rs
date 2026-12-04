@@ -47,27 +47,6 @@ pub enum GrpcCode {
 }
 
 impl GrpcCode {
-    pub(crate) fn into_bitmask(self) -> GrpcCodeBitmask { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 bitflags! {
@@ -94,28 +73,6 @@ bitflags! {
 }
 
 impl GrpcCodeBitmask {
-    fn try_from_u32(code: u32) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Response classifier for gRPC responses.
@@ -150,35 +107,7 @@ impl GrpcErrorsAsFailures {
 
 }
 
-    /// Change which gRPC codes are considered success.
-    ///
-    /// Defaults to only considering `Ok` as success.
-    ///
-    /// `Ok` will always be considered a success.
-    ///
-    /// # Example
-    ///
-    /// Servers might not want to consider `Invalid Argument` or `Not Found` as failures since
-    /// thats likely the clients fault:
-    ///
-    /// ```rust
-    /// use tower_http::classify::{GrpcErrorsAsFailures, GrpcCode};
-    ///
-    /// let classifier = GrpcErrorsAsFailures::new()
-    ///     .with_success(GrpcCode::InvalidArgument)
-    ///     .with_success(GrpcCode::NotFound);
-    /// ```
-    pub fn with_success(mut self, code: GrpcCode) -> Self { unreachable!() 
 
-
-}
-
-    /// Returns a [`MakeClassifier`](super::MakeClassifier) that produces `GrpcErrorsAsFailures`.
-    ///
-    /// This is a convenience function that simply calls `SharedClassifier::new`.
-    pub fn make_classifier() -> SharedClassifier<Self> { unreachable!() 
-
-}
 }
 
 impl ClassifyResponse for GrpcErrorsAsFailures {
@@ -261,33 +190,6 @@ impl fmt::Display for GrpcFailureClass {
 }
 }
 
-pub(crate) fn classify_grpc_metadata(
-    headers: &HeaderMap,
-    success_codes: GrpcCodeBitmask,
-) -> ParsedGrpcStatus { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[derive(Debug, PartialEq, Eq)]
 pub(crate) enum ParsedGrpcStatus {

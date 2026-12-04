@@ -14,58 +14,6 @@ pub fn ceil<F: Float>(x: F) -> F { unreachable!()
 
 }
 
-#[inline]
-pub fn ceil_status<F: Float>(x: F) -> FpResult<F> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

@@ -37,30 +37,10 @@ impl RelocSection {
 
 }
 
-	/// Name of this section (mutable).
-	pub fn name_mut(&mut self) -> &mut String { unreachable!() 
 
-}
 
-	/// ID of the section containing the relocations described in this section.
-	pub fn section_id(&self) -> u32 { unreachable!() 
 
-}
 
-	/// ID of the section containing the relocations described in this section (mutable).
-	pub fn section_id_mut(&mut self) -> &mut u32 { unreachable!() 
-
-}
-
-	/// Name of the section containing the relocations described in this section.
-	pub fn relocation_section_name(&self) -> Option<&str> { unreachable!() 
-
-}
-
-	/// Name of the section containing the relocations described in this section (mutable).
-	pub fn relocation_section_name_mut(&mut self) -> &mut Option<String> { unreachable!() 
-
-}
 
 	/// List of relocation entries.
 	pub fn entries(&self) -> &[RelocationEntry] { unreachable!() 

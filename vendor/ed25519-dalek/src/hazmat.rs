@@ -125,25 +125,6 @@ impl TryFrom<&[u8]> for ExpandedSecretKey {
 }
 }
 
-/// Compute an ordinary Ed25519 signature over the given message. `CtxDigest` is the digest used to
-/// calculate the pseudorandomness needed for signing. According to the Ed25519 spec, `CtxDigest =
-/// Sha512`.
-///
-/// # ⚠️  Cryptographically Unsafe
-///
-/// Do NOT use this function unless you absolutely must. Using the wrong values in
-/// `ExpandedSecretKey` can leak your signing key. See
-/// [here](https://github.com/MystenLabs/ed25519-unsafe-libs) for more details on this attack.
-pub fn raw_sign<CtxDigest>(
-    esk: &ExpandedSecretKey,
-    message: &[u8],
-    verifying_key: &VerifyingKey,
-) -> Signature
-where
-    CtxDigest: Digest<OutputSize = U64>,
-{ unreachable!() 
-
-}
 
 /// Compute a signature over the given prehashed message, the Ed25519ph algorithm defined in
 /// [RFC8032 §5.1][rfc8032]. `MsgDigest` is the digest function used to hash the signed message.
@@ -192,46 +173,7 @@ where
 
 }
 
-/// Compute an ordinary Ed25519 signature, with the message contents provided incrementally by
-/// updating a digest instance.
-///
-/// The `msg_update` closure provides the message content, updating a hasher argument. It will be
-/// called twice. This closure MUST leave its hasher in the same state (i.e., must hash the same
-/// values) after both calls. Otherwise it will produce an invalid signature.
-///
-/// `CtxDigest` is the digest used to calculate the pseudorandomness needed for signing. According
-/// to the Ed25519 spec, `CtxDigest = Sha512`.
-///
-/// # ⚠️  Cryptographically Unsafe
-///
-/// Do NOT use this function unless you absolutely must. Using the wrong values in
-/// `ExpandedSecretKey` can leak your signing key. See
-/// [here](https://github.com/MystenLabs/ed25519-unsafe-libs) for more details on this attack.
-pub fn raw_sign_byupdate<CtxDigest, F>(
-    esk: &ExpandedSecretKey,
-    msg_update: F,
-    verifying_key: &VerifyingKey,
-) -> Result<Signature, SignatureError>
-where
-    CtxDigest: Digest<OutputSize = U64>,
-    F: Fn(&mut CtxDigest) -> Result<(), SignatureError>,
-{ unreachable!() 
 
-}
-
-/// The ordinary non-batched Ed25519 verification check, rejecting non-canonical R
-/// values.`CtxDigest` is the digest used to calculate the pseudorandomness needed for signing.
-/// According to the Ed25519 spec, `CtxDigest = Sha512`.
-pub fn raw_verify<CtxDigest>(
-    vk: &VerifyingKey,
-    message: &[u8],
-    signature: &ed25519::Signature,
-) -> Result<(), SignatureError>
-where
-    CtxDigest: Digest<OutputSize = U64>,
-{ unreachable!() 
-
-}
 
 /// The batched Ed25519 verification check, rejecting non-canonical R values. `MsgDigest` is the
 /// digest used to hash the signed message. `CtxDigest` is the digest used to calculate the

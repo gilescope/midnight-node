@@ -39,61 +39,10 @@ impl Dir {
 
 }
 
-    #[inline]
-    fn _new(fd: OwnedFd) -> io::Result<Self> { unreachable!() 
 
 
 
 
-
-
-
-}
-
-    /// Returns the file descriptor associated with the directory stream.
-    ///
-    /// The file descriptor is used internally by the directory stream. As a result, it is useful
-    /// only for functions which do not depend or alter the file position.
-    ///
-    /// # References
-    ///
-    ///   - [POSIX]
-    ///
-    /// [POSIX]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/dirfd.html
-    #[inline]
-    #[doc(alias = "dirfd")]
-    pub fn fd<'a>(&'a self) -> io::Result<BorrowedFd<'a>> { unreachable!() 
-
-}
-
-    /// Borrow `fd` and construct a `Dir` that reads entries from the given
-    /// directory file descriptor.
-    #[inline]
-    pub fn read_from<Fd: AsFd>(fd: Fd) -> io::Result<Self> { unreachable!() 
-
-}
-
-    #[inline]
-    fn _read_from(fd: BorrowedFd<'_>) -> io::Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// `rewinddir(self)`
-    #[inline]
-    pub fn rewind(&mut self) { unreachable!() 
-
-
-
-}
 
     /// `seekdir(self, offset)`
     ///
@@ -235,50 +184,7 @@ impl Dir {
 
 }
 
-    #[must_use]
-    fn read_more(&mut self) -> Option<io::Result<()>> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// `fstat(self)`
-    #[inline]
-    pub fn stat(&self) -> io::Result<Stat> { unreachable!() 
-
-}
 
     /// `fstatfs(self)`
     #[inline]
@@ -326,25 +232,8 @@ pub struct DirEntry {
 }
 
 impl DirEntry {
-    /// Returns the file name of this directory entry.
-    #[inline]
-    pub fn file_name(&self) -> &CStr { unreachable!() 
 
-}
 
-    /// Returns the “offset” of this directory entry. This is not a true
-    /// numerical offset but an opaque cookie that identifies a position in the
-    /// given stream.
-    #[inline]
-    pub fn offset(&self) -> i64 { unreachable!() 
-
-}
-
-    /// Returns the type of this directory entry.
-    #[inline]
-    pub fn file_type(&self) -> FileType { unreachable!() 
-
-}
 
     /// Return the inode number of this directory entry.
     #[inline]

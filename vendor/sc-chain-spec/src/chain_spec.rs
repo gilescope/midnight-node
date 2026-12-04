@@ -372,29 +372,9 @@ impl<E, EHF> ChainSpecBuilder<E, EHF> {
 		self
 	}
 
-	/// Sets a list of bootnode addresses.
-	pub fn with_boot_nodes(mut self, boot_nodes: Vec<MultiaddrWithPeerId>) -> Self { unreachable!() 
 
 
-}
 
-	/// Sets telemetry endpoints.
-	pub fn with_telemetry_endpoints(mut self, telemetry_endpoints: TelemetryEndpoints) -> Self { unreachable!() 
-
-
-}
-
-	/// Sets the network protocol ID.
-	pub fn with_protocol_id(mut self, protocol_id: &str) -> Self { unreachable!() 
-
-
-}
-
-	/// Sets an optional network fork identifier.
-	pub fn with_fork_id(mut self, fork_id: &str) -> Self { unreachable!() 
-
-
-}
 
 	/// Sets additional loosely-typed properties of the chain.
 	pub fn with_properties(mut self, properties: Properties) -> Self {
@@ -402,30 +382,9 @@ impl<E, EHF> ChainSpecBuilder<E, EHF> {
 		self
 	}
 
-	/// Sets chain spec extensions.
-	pub fn with_extensions(mut self, extensions: E) -> Self { unreachable!() 
-
-
-}
-
-	/// Sets the code.
-	pub fn with_code(mut self, code: &[u8]) -> Self { unreachable!() 
-
-
-}
-
-	/// Applies a patch to whatever genesis build action is set.
-	pub fn with_genesis_config_patch(mut self, patch: json::Value) -> Self { unreachable!() 
-
-
-}
-
-	/// Sets the name of runtime-provided JSON patch for runtime's GenesisConfig.
-	pub fn with_genesis_config_preset_name(mut self, name: &str) -> Self { unreachable!() 
 
 
 
-}
 
 	/// Sets the full runtime's GenesisConfig JSON.
 	pub fn with_genesis_config(mut self, config: json::Value) -> Self {
@@ -544,18 +503,6 @@ impl<E, EHF> ChainSpec<E, EHF> {
 }
 
 impl<E: serde::de::DeserializeOwned, EHF> ChainSpec<E, EHF> {
-	/// Parse json content into a `ChainSpec`
-	pub fn from_json_bytes(json: impl Into<Cow<'static, [u8]>>) -> Result<Self, String> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
 	/// Parse json file into a `ChainSpec`
 	pub fn from_json_file(path: PathBuf) -> Result<Self, String> {

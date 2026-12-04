@@ -86,14 +86,6 @@ impl Display for CheckFailures {
 }
 
 impl Metric {
-	/// The category of the metric.
-	pub fn category(&self) -> &'static str { unreachable!() 
-
-
-
-
-
-}
 
 	/// The name of the metric. It is always prefixed by the `self.category()`.
 	pub fn name(&self) -> Cow<'static, str> {
@@ -146,10 +138,6 @@ impl Throughput {
 		Throughput(mibs * MEBIBYTE)
 	}
 
-	/// Construct [`Self`] from gibibyte/s.
-	pub fn from_gibs(gibs: f64) -> Throughput { unreachable!() 
-
-}
 
 	/// [`Self`] as number of byte/s.
 	pub fn as_bytes(&self) -> f64 { unreachable!() 
@@ -344,14 +332,6 @@ fn clobber_slice<T>(slice: &mut [T]) {
 	}
 }
 
-#[inline(never)]
-fn clobber_value<T>(input: &mut T) { unreachable!() 
-
-
-
-
-
-}
 
 /// A default [`ExecutionLimit`] that can be used to call [`benchmark_cpu`].
 pub const DEFAULT_CPU_EXECUTION_LIMIT: ExecutionLimit =

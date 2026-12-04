@@ -96,22 +96,6 @@ impl<'a, T> InOutBufReserved<'a, 'a, T> {
 }
 
 impl<'inp, 'out, T> InOutBufReserved<'inp, 'out, T> {
-    /// Crate [`InOutBufReserved`] from two separate slices.
-    pub fn from_slices(
-        in_buf: &'inp [T],
-        out_buf: &'out mut [T],
-    ) -> Result<Self, OutIsTooSmallError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Get input slice.
     #[inline(always)]

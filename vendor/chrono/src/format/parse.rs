@@ -258,13 +258,6 @@ pub(crate) fn parse_rfc3339(mut s: &str) -> ParseResult<DateTime<FixedOffset>> {
 
 }
 
-#[inline]
-fn digit(bytes: &[u8; 19], index: usize) -> ParseResult<u8> { unreachable!() 
-
-
-
-
-}
 
 /// Tries to parse given string into `parsed` with given formatting items.
 /// Returns `Ok` when the entire string has been parsed (otherwise `parsed` should not be used).

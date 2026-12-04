@@ -121,16 +121,6 @@ pub fn rerun_path(path: &str) {
     println!("cargo:rerun-if-changed={}", path);
 }
 
-/// Writes a line telling Cargo to rerun the build script if the environment
-/// variable `var` changes.
-///
-/// This looks like: `cargo:rerun-if-env-changed=VAR`
-///
-/// This requires at least cargo 0.21.0, corresponding to rustc 1.20.0.  Earlier
-/// versions of cargo will simply ignore the directive.
-pub fn rerun_env(var: &str) { unreachable!() 
-
-}
 
 /// Indicates to rustc that a config flag should not generate an [`unexpected_cfgs` warning][check-cfg-flags]
 ///
@@ -221,62 +211,9 @@ impl AutoCfg {
         Ok(ac)
     }
 
-    /// Returns whether `AutoCfg` is using `#![no_std]` in its probes.
-    ///
-    /// This is automatically detected during construction -- if an empty probe
-    /// fails while one with `#![no_std]` succeeds, then the attribute will be
-    /// used for all further probes. This is usually only necessary when the
-    /// `TARGET` lacks `std` altogether. If neither succeeds, `no_std` is not
-    /// set, but that `AutoCfg` will probably only work for version checks.
-    ///
-    /// This attribute changes the implicit [prelude] from `std` to `core`,
-    /// which may affect the paths you need to use in other probes. It also
-    /// restricts some types that otherwise get additional methods in `std`,
-    /// like floating-point trigonometry and slice sorting.
-    ///
-    /// See also [`set_no_std`](#method.set_no_std).
-    ///
-    /// [prelude]: https://doc.rust-lang.org/reference/names/preludes.html#the-no_std-attribute
-    pub fn no_std(&self) -> bool { unreachable!() 
-
-}
-
-    /// Sets whether `AutoCfg` should use `#![no_std]` in its probes.
-    ///
-    /// See also [`no_std`](#method.no_std).
-    pub fn set_no_std(&mut self, no_std: bool) { unreachable!() 
-
-}
-
-    /// Returns the `--edition` string that is currently being passed to `rustc`, if any,
-    /// as configured by the [`set_edition`][Self::set_edition] method.
-    pub fn edition(&self) -> Option<&str> { unreachable!() 
 
 
 
-
-}
-
-    /// Sets the `--edition` string that will be passed to `rustc`,
-    /// or `None` to leave the compiler at its default edition.
-    ///
-    /// See also [The Rust Edition Guide](https://doc.rust-lang.org/edition-guide/).
-    ///
-    /// **Warning:** Setting an unsupported edition will likely cause **all** subsequent probes to
-    /// fail! As of this writing, the known editions and their minimum Rust versions are:
-    ///
-    /// | Edition | Version    |
-    /// | ------- | ---------- |
-    /// | 2015    | 1.27.0[^1] |
-    /// | 2018    | 1.31.0     |
-    /// | 2021    | 1.56.0     |
-    /// | 2024    | 1.85.0     |
-    ///
-    /// [^1]: Prior to 1.27.0, Rust was effectively 2015 Edition by default, but the concept hadn't
-    /// been established yet, so the explicit `--edition` flag wasn't supported either.
-    pub fn set_edition(&mut self, edition: Option<String>) { unreachable!() 
-
-}
 
     /// Tests whether the current `rustc` reports a version greater than
     /// or equal to "`major`.`minor`".
@@ -404,107 +341,16 @@ impl AutoCfg {
         self.probe_fmt(format_args!("{}", code))
     }
 
-    /// Tests whether the given sysroot crate can be used.
-    ///
-    /// The test code is subject to change, but currently looks like:
-    ///
-    /// ```ignore
-    /// extern crate CRATE as probe;
-    /// ```
-    pub fn probe_sysroot_crate(&self, name: &str) -> bool { unreachable!() 
-
-
-}
-
-    /// Emits a config value `has_CRATE` if `probe_sysroot_crate` returns true.
-    pub fn emit_sysroot_crate(&self, name: &str) { unreachable!() 
 
 
 
 
 
-}
-
-    /// Tests whether the given path can be used.
-    ///
-    /// The test code is subject to change, but currently looks like:
-    ///
-    /// ```ignore
-    /// pub use PATH;
-    /// ```
-    pub fn probe_path(&self, path: &str) -> bool { unreachable!() 
-
-}
-
-    /// Emits a config value `has_PATH` if `probe_path` returns true.
-    ///
-    /// Any non-identifier characters in the `path` will be replaced with
-    /// `_` in the generated config value.
-    pub fn emit_has_path(&self, path: &str) { unreachable!() 
-
-}
-
-    /// Emits the given `cfg` value if `probe_path` returns true.
-    pub fn emit_path_cfg(&self, path: &str, cfg: &str) { unreachable!() 
 
 
 
 
-}
 
-    /// Tests whether the given trait can be used.
-    ///
-    /// The test code is subject to change, but currently looks like:
-    ///
-    /// ```ignore
-    /// pub trait Probe: TRAIT + Sized {}
-    /// ```
-    pub fn probe_trait(&self, name: &str) -> bool { unreachable!() 
-
-}
-
-    /// Emits a config value `has_TRAIT` if `probe_trait` returns true.
-    ///
-    /// Any non-identifier characters in the trait `name` will be replaced with
-    /// `_` in the generated config value.
-    pub fn emit_has_trait(&self, name: &str) { unreachable!() 
-
-}
-
-    /// Emits the given `cfg` value if `probe_trait` returns true.
-    pub fn emit_trait_cfg(&self, name: &str, cfg: &str) { unreachable!() 
-
-
-
-
-}
-
-    /// Tests whether the given type can be used.
-    ///
-    /// The test code is subject to change, but currently looks like:
-    ///
-    /// ```ignore
-    /// pub type Probe = TYPE;
-    /// ```
-    pub fn probe_type(&self, name: &str) -> bool { unreachable!() 
-
-}
-
-    /// Emits a config value `has_TYPE` if `probe_type` returns true.
-    ///
-    /// Any non-identifier characters in the type `name` will be replaced with
-    /// `_` in the generated config value.
-    pub fn emit_has_type(&self, name: &str) { unreachable!() 
-
-}
-
-    /// Emits the given `cfg` value if `probe_type` returns true.
-    pub fn emit_type_cfg(&self, name: &str, cfg: &str) { unreachable!() 
-
-
-
-
-}
 
     /// Tests whether the given expression can be used.
     ///
@@ -525,34 +371,9 @@ impl AutoCfg {
         }
     }
 
-    /// Tests whether the given constant expression can be used.
-    ///
-    /// The test code is subject to change, but currently looks like:
-    ///
-    /// ```ignore
-    /// pub const PROBE: () = ((), EXPR).0;
-    /// ```
-    pub fn probe_constant(&self, expr: &str) -> bool { unreachable!() 
 
 }
 
-    /// Emits the given `cfg` value if `probe_constant` returns true.
-    pub fn emit_constant_cfg(&self, expr: &str, cfg: &str) { unreachable!() 
-
-
-
-
-}
-}
-
-fn mangle(s: &str) -> String { unreachable!() 
-
-
-
-
-
-
-}
 
 fn dir_contains_target(
     target: &Option<OsString>,

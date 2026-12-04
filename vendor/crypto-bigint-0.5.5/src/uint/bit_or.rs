@@ -28,11 +28,6 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         self.bitor(rhs)
     }
 
-    /// Perform checked bitwise `OR`, returning a [`CtOption`] which `is_some` always
-    pub fn checked_or(&self, rhs: &Self) -> CtOption<Self> { unreachable!() 
-
-
-}
 }
 
 impl<const LIMBS: usize> BitOr for Uint<LIMBS> {

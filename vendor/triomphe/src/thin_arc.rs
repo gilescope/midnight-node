@@ -63,22 +63,6 @@ impl<H: RefUnwindSafe, T: RefUnwindSafe> UnwindSafe for ThinArc<H, T> {}
 
 
 impl<H, T> ThinArc<H, T> {
-    /// Temporarily converts |self| into a bonafide Arc and exposes it to the
-    /// provided callback. The refcount is not modified.
-    #[inline]
-    pub fn with_arc<F, U>(&self, f: F) -> U
-    where
-        F: FnOnce(&Arc<HeaderSliceWithLengthUnchecked<H, T>>) -> U,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     
 
@@ -95,92 +79,10 @@ impl<H, T> ThinArc<H, T> {
 
 
 
-    /// Temporarily converts |self| into a bonafide Arc and exposes it to the
-    /// provided callback. The refcount is not modified.
-    #[inline]
-    pub fn with_arc_mut<F, U>(&mut self, f: F) -> U
-    where
-        F: FnOnce(&mut Arc<HeaderSliceWithLengthProtected<H, T>>) -> U,
-    { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Creates a `ThinArc` for a HeaderSlice using the given header struct and
-    /// iterator to generate the slice.
-    pub fn from_header_and_iter<I>(header: H, items: I) -> Self
-    where
-        I: Iterator<Item = T> + ExactSizeIterator,
-    { unreachable!() 
-
-
-}
-
-    /// Creates a `ThinArc` for a HeaderSlice using the given header struct and
-    /// a slice to copy.
-    pub fn from_header_and_slice(header: H, items: &[T]) -> Self
-    where
-        T: Copy,
-    { unreachable!() 
-
-
-}
-
-    /// Returns the address on the heap of the ThinArc itself -- not the T
-    /// within it -- for memory reporting.
-    #[inline]
-    pub fn ptr(&self) -> *const c_void { unreachable!() 
-
-}
-
-    /// Returns the address on the heap of the Arc itself -- not the T within it -- for memory
-    /// reporting.
-    #[inline]
-    pub fn heap_ptr(&self) -> *const c_void { unreachable!() 
-
-}
 
     /// # Safety
     ///
@@ -201,12 +103,6 @@ impl<H, T> ThinArc<H, T> {
 
 }
 
-    /// Consume ThinArc and returned the wrapped pointer.
-    #[inline]
-    pub fn into_raw(self) -> *const c_void { unreachable!() 
-
-
-}
 
     /// Provides a raw pointer to the data.
     /// The counts are not affected in any way and the ThinArc is not consumed.
@@ -216,18 +112,6 @@ impl<H, T> ThinArc<H, T> {
 
 }
 
-    /// The reference count of this `Arc`.
-    ///
-    /// The number does not include borrowed pointers,
-    /// or temporary `Arc` pointers created with functions like
-    /// [`ArcBorrow::with_arc`](crate::ArcBorrow::with_arc).
-    ///
-    /// The function is called `strong_count` to mirror `std::sync::Arc::strong_count`,
-    /// however `triomphe::Arc` does not support weak references.
-    #[inline]
-    pub fn strong_count(this: &Self) -> usize { unreachable!() 
-
-}
 }
 
 impl<H, T> Deref for ThinArc<H, T> {
@@ -271,25 +155,7 @@ impl<H, T> Arc<HeaderSliceWithLengthUnchecked<H, T>> {
 
 
 
-    /// Converts an `Arc` into a `ThinArc`. This consumes the `Arc`, so the refcount
-    /// is not modified.
-    #[inline]
-    pub fn into_thin(a: Self) -> ThinArc<H, T> { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    /// Converts a `ThinArc` into an `Arc`. This consumes the `ThinArc`, so the refcount
-    /// is not modified.
-    #[inline]
-    pub fn from_thin(a: ThinArc<H, T>) -> Self { unreachable!() 
-
-}
 
     
 
@@ -303,46 +169,8 @@ impl<H, T> Arc<HeaderSliceWithLengthUnchecked<H, T>> {
 }
 
 impl<H, T> Arc<HeaderSliceWithLengthProtected<H, T>> {
-    /// Converts an `Arc` into a `ThinArc`. This consumes the `Arc`, so the refcount
-    /// is not modified.
-    #[inline]
-    pub fn protected_into_thin(a: Self) -> ThinArc<H, T> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Converts a `ThinArc` into an `Arc`. This consumes the `ThinArc`, so the refcount
-    /// is not modified.
-    #[inline]
-    pub fn protected_from_thin(a: ThinArc<H, T>) -> Self { unreachable!() 
-
-
-
-}
-
-    /// Obtains a HeaderSliceWithLengthProtected from an unchecked HeaderSliceWithLengthUnchecked, wrapped in an Arc
-    ///
-    /// # Safety
-    /// Assumes that the header length matches the slice length.
-    #[inline]
-    unsafe fn from_unprotected_unchecked(a: Arc<HeaderSliceWithLengthUnchecked<H, T>>) -> Self { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<H: PartialEq, T: PartialEq> PartialEq for ThinArc<H, T> {

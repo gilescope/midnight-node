@@ -187,11 +187,6 @@ impl<TInner> Negotiated<TInner> {
         }
     }
 
-    /// Returns a [`NegotiatedComplete`] future that waits for protocol
-    /// negotiation to complete.
-    pub fn complete(self) -> NegotiatedComplete<TInner> { unreachable!() 
-
-}
 }
 
 /// The states of a `Negotiated` I/O stream.

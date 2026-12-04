@@ -62,16 +62,6 @@ impl<I> LocatingSlice<I>
 where
     I: Clone + Stream + Offset,
 {
-    /// Reset the stream to the start
-    ///
-    /// This is useful for formats that encode a graph with addresses relative to the start of the
-    /// input.
-    #[doc(alias = "fseek")]
-    #[inline]
-    pub fn reset_to_start(&mut self) { unreachable!() 
-
-
-}
 }
 
 impl<I> AsRef<I> for LocatingSlice<I> {

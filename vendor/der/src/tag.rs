@@ -266,69 +266,6 @@ impl Tag {
     /// rules implemented by this crate.
     pub(crate) const MAX_SIZE: usize = 6;
 
-    /// Decode a [`Tag`] in addition to returning the value of the constructed bit.
-    pub(crate) fn decode_with_constructed_bit<'a>(
-        reader: &mut impl Reader<'a>,
-    ) -> Result<(Self, bool)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Peek at the next byte in the reader and attempt to decode it as a [`Tag`] value.
     ///
@@ -354,17 +291,6 @@ impl Tag {
 
 }
 
-    /// Assert that this [`Tag`] matches the provided expected tag.
-    ///
-    /// # Errors
-    /// Returns an [`Error`] with [`ErrorKind::TagUnexpected`] on mismatch.
-    pub fn assert_eq(self, expected: Tag) -> Result<Tag> { unreachable!() 
-
-
-
-
-
-}
 
     /// Get the [`Class`] that corresponds to this [`Tag`].
     #[must_use]
@@ -468,12 +394,6 @@ impl Tag {
 
 }
 
-    /// Create an [`Error`] for an invalid value with the ASN.1 type identified
-    /// by this tag.
-    #[must_use]
-    pub fn value_error(self) -> ErrorKind { unreachable!() 
-
-}
 }
 
 impl<'a> Decode<'a> for Tag {
@@ -484,41 +404,6 @@ impl<'a> Decode<'a> for Tag {
 }
 }
 
-fn parse_parts<'a, R: Reader<'a>>(first_byte: u8, reader: &mut R) -> Result<(bool, TagNumber)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl Encode for Tag {
     #[allow(clippy::cast_possible_truncation)]

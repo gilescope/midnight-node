@@ -173,41 +173,7 @@ impl Termios {
         backend::termios::syscalls::set_speed(self, new_speed)
     }
 
-    /// Set the input communication speed.
-    ///
-    /// Unlike the `c_ispeed` field in glibc and others, this takes the
-    /// arbitrary integer value of the speed, rather than the `B*` encoded
-    /// constant value. Not all implementations support all integer values; use
-    /// the constants in the [`speed`] module for known-supported speeds.
-    ///
-    /// On some platforms, changing the input speed changes the output speed to
-    /// the same speed.
-    #[doc(alias = "c_ispeed")]
-    #[doc(alias = "cfsetispeed")]
-    #[doc(alias = "CIBAUD")]
-    #[doc(alias = "CIBAUDEX")]
-    #[inline]
-    pub fn set_input_speed(&mut self, new_speed: u32) -> io::Result<()> { unreachable!() 
 
-}
-
-    /// Set the output communication speed.
-    ///
-    /// Unlike the `c_ospeed` field in glibc and others, this takes the
-    /// arbitrary integer value of the speed, rather than the `B*` encoded
-    /// constant value. Not all implementations support all integer values; use
-    /// the constants in the [`speed`] module for known-supported speeds.
-    ///
-    /// On some platforms, changing the output speed changes the input speed to
-    /// the same speed.
-    #[doc(alias = "c_ospeed")]
-    #[doc(alias = "cfsetospeed")]
-    #[doc(alias = "CBAUD")]
-    #[doc(alias = "CBAUDEX")]
-    #[inline]
-    pub fn set_output_speed(&mut self, new_speed: u32) -> io::Result<()> { unreachable!() 
-
-}
 }
 
 impl core::fmt::Debug for Termios {

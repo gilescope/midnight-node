@@ -135,10 +135,6 @@ where
 pub type ListSync<T> = List<T, ArcTK>;
 
 impl<T> ListSync<T> {
-    #[must_use]
-    pub fn new_sync() -> ListSync<T> { unreachable!() 
-
-}
 }
 
 impl<T> List<T> {
@@ -162,17 +158,7 @@ where
         self.head.as_ref().map(|node| node.value.borrow())
     }
 
-    #[must_use]
-    pub fn last(&self) -> Option<&T> { unreachable!() 
 
-}
-
-    #[must_use]
-    pub fn drop_first(&self) -> Option<List<T, P>> { unreachable!() 
-
-
-
-}
 
     pub fn drop_first_mut(&mut self) -> bool {
         self.head.take().is_some_and(|h| {
@@ -198,52 +184,12 @@ where
         self.length += 1;
     }
 
-    #[must_use]
-    pub fn push_front(&self, v: T) -> List<T, P> { unreachable!() 
-
-
-
-
-
-}
 
     pub fn push_front_mut(&mut self, v: T) {
         self.push_front_ptr_mut(SharedPointer::new(v));
     }
 
-    #[must_use]
-    pub fn reverse(&self) -> List<T, P> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub fn reverse_mut(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[must_use]
     #[inline]

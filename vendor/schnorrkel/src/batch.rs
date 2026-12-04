@@ -351,59 +351,10 @@ impl PreparedBatch {
         )
     }
 
-    /// Reads a `PreparedBatch` from a correctly sized buffer
-    #[allow(non_snake_case)]
-    pub fn read_bytes(&self, mut bytes: &[u8]) -> SignatureResult<PreparedBatch> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 }
 
-    /// Returns buffer size required for serialization
-    #[allow(non_snake_case)]
-    pub fn byte_len(&self) -> usize { unreachable!() 
-
-}
-
-    /// Serializes into exactly sized buffer
-    #[allow(non_snake_case)]
-    pub fn write_bytes(&self, mut bytes: &mut [u8]) { unreachable!() 
-
-
-
-
-
-
-
-
-}
-}
-
-pub fn reserve_mut<'heap, T>(heap: &mut &'heap mut [T], len: usize) -> &'heap mut [T] { unreachable!() 
-
-
-
-
-}
 
 #[cfg(test)]
 mod test {

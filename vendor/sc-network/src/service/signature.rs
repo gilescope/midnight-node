@@ -29,19 +29,7 @@ pub enum PublicKey {
 }
 
 impl PublicKey {
-	/// Protobuf-encode [`PublicKey`].
-	pub fn encode_protobuf(&self) -> Vec<u8> { unreachable!() 
 
-
-
-}
-
-	/// Get `PeerId` of the [`PublicKey`].
-	pub fn to_peer_id(&self) -> sc_network_types::PeerId { unreachable!() 
-
-
-
-}
 }
 
 /// Keypair.
@@ -51,17 +39,7 @@ pub enum Keypair {
 }
 
 impl Keypair {
-	/// Generate ed25519 keypair.
-	pub fn generate_ed25519() -> Self { unreachable!() 
 
-}
-
-	/// Get [`Keypair`]'s public key.
-	pub fn public(&self) -> PublicKey { unreachable!() 
-
-
-
-}
 }
 
 /// A result of signing a message with a network identity. Since `PeerId` is potentially a hash of a
@@ -81,18 +59,4 @@ impl Signature {
 
 }
 
-	/// Create a signature for a message with a given network identity.
-	pub fn sign_message(
-		message: impl AsRef<[u8]>,
-		keypair: &Keypair,
-	) -> Result<Self, SigningError> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }

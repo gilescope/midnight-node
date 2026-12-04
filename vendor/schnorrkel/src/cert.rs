@@ -82,167 +82,18 @@ pub struct AdaptorCertPublic(pub [u8; 32]);
 /// TODO: Serde serialization/deserialization
 
 impl AdaptorCertPublic {
-    fn derive_e<T: SigningTranscript>(&self, mut t: T) -> Scalar { unreachable!() 
-
-}
 }
 
 impl Keypair {
-    /// Issue an Adaptor implicit certificate
-    ///
-    /// Aside from the issuing `Keypair` supplied as `self`, you provide both
-    /// (1) a `SigningTranscript` called `t` that incorporates both the context
-    ///     and the certificate requester's identity, and
-    /// (2) the `seed_public_key` supplied by the certificate recipient
-    ///     in their certificate request.
-    /// We return an `AdaptorCertSecret` which the issuer sent to the
-    /// certificate requester, ans from which the certificate requester
-    /// derives their certified key pair.
-    pub fn issue_adaptor_cert<T>(&self, mut t: T, seed_public_key: &PublicKey) -> AdaptorCertSecret
-    where
-        T: SigningTranscript,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl PublicKey {
-    /// Accept an Adaptor implicit certificate
-    ///
-    /// We request an Adaptor implicit certificate by first creating an
-    /// ephemeral `Keypair` and sending the public portion to the issuer
-    /// as `seed_public_key`.  An issuer issues the certificate by replying
-    /// with the `AdaptorCertSecret` created by `issue_adaptor_cert`.
-    ///
-    /// Aside from the issuer `PublicKey` supplied as `self`, you provide
-    /// (1) a `SigningTranscript` called `t` that incorporates both the context
-    ///     and the certificate requester's identity,
-    /// (2) the `seed_secret_key` corresponding to the `seed_public_key`
-    ///     they sent to the issuer by the certificate recipient in their
-    ///     certificate request, and
-    /// (3) the `AdaptorCertSecret` send by the issuer to the certificate
-    ///     requester.
-    /// We return both your certificate's new `SecretKey` as well as
-    /// an `AdaptorCertPublic` from which third parties may derive
-    /// corresponding public key from `h` and the issuer's public key.
-    pub fn accept_adaptor_cert<T>(
-        &self,
-        mut t: T,
-        seed_secret_key: &SecretKey,
-        cert_secret: AdaptorCertSecret,
-    ) -> SignatureResult<(AdaptorCertPublic, SecretKey)>
-    where
-        T: SigningTranscript,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl Keypair {
-    /// Issue an Adaptor Implicit Certificate for yourself
-    ///
-    /// We can issue an implicit certificate to ourselves if we merely
-    /// want to certify an associated public key.  We should prefer
-    /// this option over "hierarchical deterministic" key derivation
-    /// because compromising the resulting secret key does not
-    /// compromise the issuer's secret key.
-    ///
-    /// In this case, we avoid the entire interactive protocol described
-    /// by `issue_adaptor_cert` and `accept_adaptor_cert` by hiding it an all
-    /// management of the ephemeral `Keypair` inside this function.
-    ///
-    /// Aside from the issuing secret key supplied as `self`, you provide
-    /// only a digest `h` that incorporates any context and metadata
-    /// pertaining to the issued key.
-    pub fn issue_self_adaptor_cert<T>(&self, t: T) -> (AdaptorCertPublic, SecretKey)
-    where
-        T: SigningTranscript + Clone,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl PublicKey {
-    /// Extract the certified pulic key from an adaptor certificate
-    ///
-    /// We've no confirmation that this public key was certified
-    /// until we use it in some authenticated setting, like an AEAD
-    /// or another signature.
-    pub fn open_adaptor_cert<T>(
-        &self,
-        mut t: T,
-        cert_public: &AdaptorCertPublic,
-    ) -> SignatureResult<PublicKey>
-    where
-        T: SigningTranscript,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

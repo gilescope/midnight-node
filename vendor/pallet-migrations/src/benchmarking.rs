@@ -27,13 +27,7 @@ use sp_crypto_hashing::twox_128;
 use sp_io::{storage, KillStorageResult};
 use sp_runtime::traits::One;
 
-fn assert_has_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) { unreachable!() 
 
-}
-
-fn assert_last_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) { unreachable!() 
-
-}
 
 #[benchmarks]
 mod benches {
@@ -246,17 +240,6 @@ mod benches {
 		Ok(())
 	}
 
-	fn cursor<T: Config>() -> CursorOf<T> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
 	// Implements a test for each benchmark. Execute with:
 	// `cargo test -p pallet-migrations --features runtime-benchmarks`.

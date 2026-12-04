@@ -26,13 +26,6 @@ impl TryReceiveError {
 
 }
 
-    /// Returns whether the error is the `Closed` variant.
-    pub fn is_closed(self) -> bool { unreachable!() 
-
-
-
-
-}
 }
 
 /// The error which is returned when trying to send on a channel
@@ -62,11 +55,4 @@ impl<T> TrySendError<T> {
 
 }
 
-    /// Returns whether the error is the `Closed` variant.
-    pub fn is_closed(&self) -> bool { unreachable!() 
-
-
-
-
-}
 }

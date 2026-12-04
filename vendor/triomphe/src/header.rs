@@ -23,126 +23,11 @@ pub struct HeaderSlice<H, T: ?Sized> {
 }
 
 impl<H, T> Arc<HeaderSlice<H, [T]>> {
-    /// Creates an Arc for a HeaderSlice using the given header struct and
-    /// iterator to generate the slice. The resulting Arc will be fat.
-    pub fn from_header_and_iter<I>(header: H, mut items: I) -> Self
-    where
-        I: Iterator<Item = T> + ExactSizeIterator,
-    { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Creates an Arc for a HeaderSlice using the given header struct and
-    /// iterator to generate the slice. The resulting Arc will be fat.
-    pub fn from_header_and_slice(header: H, items: &[T]) -> Self
-    where
-        T: Copy,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Creates an Arc for a HeaderSlice using the given header struct and
-    /// vec to generate the slice. The resulting Arc will be fat.
-    pub fn from_header_and_vec(header: H, mut v: Vec<T>) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<H> Arc<HeaderSlice<H, str>> {
-    /// Creates an Arc for a HeaderSlice using the given header struct and
-    /// a str slice to generate the slice. The resulting Arc will be fat.
-    pub fn from_header_and_str(header: H, string: &str) -> Self { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 /// Header data with an inline length. Consumers that use HeaderWithLength as the
@@ -264,10 +149,6 @@ pub(crate) type HeaderSliceWithLengthUnchecked<H, T> = HeaderSlice<HeaderWithLen
 
 impl<H, T> HeaderSliceWithLengthProtected<H, T> {
     pub fn header(&self) -> &H { unreachable!() 
-
-}
-    pub fn header_mut(&mut self) -> &mut H { unreachable!() 
-
 
 }
     pub fn length(&self) -> usize { unreachable!() 

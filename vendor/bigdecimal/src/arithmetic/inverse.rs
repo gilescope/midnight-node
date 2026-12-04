@@ -70,32 +70,6 @@ pub(crate) fn impl_inverse_uint_scale(n: &BigUint, scale: i64, ctx: &Context) ->
 }
 
 
-/// guess inverse based on the number of bits in the integer and decimal's scale
-fn make_inv_guess(bit_count: u64, scale: i64) -> BigDecimal { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 
 #[cfg(test)]

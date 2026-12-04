@@ -217,23 +217,7 @@ where
 	OnEmpty: Get<QueryKind::Query> + 'static,
 	MaxValues: Get<Option<u32>>,
 {
-	/// Get the storage key used to fetch a value corresponding to a specific key.
-	pub fn hashed_key_for<KArg1, KArg2>(k1: KArg1, k2: KArg2) -> Vec<u8>
-	where
-		KArg1: EncodeLike<Key1>,
-		KArg2: EncodeLike<Key2>,
-	{ unreachable!() 
 
-}
-
-	/// Does the value (explicitly) exist in storage?
-	pub fn contains_key<KArg1, KArg2>(k1: KArg1, k2: KArg2) -> bool
-	where
-		KArg1: EncodeLike<Key1>,
-		KArg2: EncodeLike<Key2>,
-	{ unreachable!() 
-
-}
 
 	/// Load the value associated with the given key from the double map.
 	pub fn get<KArg1, KArg2>(k1: KArg1, k2: KArg2) -> QueryKind::Query
@@ -244,16 +228,6 @@ where
 
 }
 
-	/// Try to get the value for the given key from the double map.
-	///
-	/// Returns `Ok` if it exists, `Err` if not.
-	pub fn try_get<KArg1, KArg2>(k1: KArg1, k2: KArg2) -> Result<Value, ()>
-	where
-		KArg1: EncodeLike<Key1>,
-		KArg2: EncodeLike<Key2>,
-	{ unreachable!() 
-
-}
 
 	/// Store or remove the value to be associated with `key` so that `get` returns the `query`.
 	pub fn set<KArg1: EncodeLike<Key1>, KArg2: EncodeLike<Key2>>(
@@ -273,20 +247,6 @@ where
 		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::take(k1, k2)
 	}
 
-	/// Swap the values of two key-pairs.
-	pub fn swap<XKArg1, XKArg2, YKArg1, YKArg2>(
-		x_k1: XKArg1,
-		x_k2: XKArg2,
-		y_k1: YKArg1,
-		y_k2: YKArg2,
-	) where
-		XKArg1: EncodeLike<Key1>,
-		XKArg2: EncodeLike<Key2>,
-		YKArg1: EncodeLike<Key1>,
-		YKArg2: EncodeLike<Key2>,
-	{ unreachable!() 
-
-}
 
 	/// Store a value to be associated with the given keys from the double map.
 	pub fn insert<KArg1, KArg2, VArg>(k1: KArg1, k2: KArg2, val: VArg)
@@ -307,64 +267,7 @@ where
 
 }
 
-	/// Remove all values under `k1` in the overlay and up to `limit` in the
-	/// backend.
-	///
-	/// All values in the client overlay will be deleted, if there is some `limit` then up to
-	/// `limit` values are deleted from the client backend, if `limit` is none then all values in
-	/// the client backend are deleted.
-	///
-	/// # Note
-	///
-	/// Calling this multiple times per block with a `limit` set leads always to the same keys being
-	/// removed and the same result being returned. This happens because the keys to delete in the
-	/// overlay are not taken into account when deleting keys in the backend.
-	#[deprecated = "Use `clear_prefix` instead"]
-	pub fn remove_prefix<KArg1>(k1: KArg1, limit: Option<u32>) -> sp_io::KillStorageResult
-	where
-		KArg1: ?Sized + EncodeLike<Key1>,
-	{ unreachable!() 
 
-
-}
-
-	/// Attempt to remove items from the map matching a `first_key` prefix.
-	///
-	/// Returns [`MultiRemovalResults`](sp_io::MultiRemovalResults) to inform about the result. Once
-	/// the resultant `maybe_cursor` field is `None`, then no further items remain to be deleted.
-	///
-	/// NOTE: After the initial call for any given map, it is important that no further items
-	/// are inserted into the map which match the `first_key`. If so, then the map may not be
-	/// empty when the resultant `maybe_cursor` is `None`.
-	///
-	/// # Limit
-	///
-	/// A `limit` must always be provided through in order to cap the maximum
-	/// amount of deletions done in a single call. This is one fewer than the
-	/// maximum number of backend iterations which may be done by this operation and as such
-	/// represents the maximum number of backend deletions which may happen. A `limit` of zero
-	/// implies that no keys will be deleted, though there may be a single iteration done.
-	///
-	/// # Cursor
-	///
-	/// A *cursor* may be passed in to this operation with `maybe_cursor`. `None` should only be
-	/// passed once (in the initial call) for any given storage map and `first_key`. Subsequent
-	/// calls operating on the same map/`first_key` should always pass `Some`, and this should be
-	/// equal to the previous call result's `maybe_cursor` field.
-	pub fn clear_prefix<KArg1>(
-		first_key: KArg1,
-		limit: u32,
-		maybe_cursor: Option<&[u8]>,
-	) -> sp_io::MultiRemovalResults
-	where
-		KArg1: ?Sized + EncodeLike<Key1>,
-	{ unreachable!() 
-
-
-
-
-
-}
 
 	/// Iterate over values that share the first key.
 	pub fn iter_prefix_values<KArg1>(k1: KArg1) -> crate::storage::PrefixIterator<Value>
@@ -374,152 +277,14 @@ where
 		<Self as crate::storage::StorageDoubleMap<Key1, Key2, Value>>::iter_prefix_values(k1)
 	}
 
-	/// Mutate the value under the given keys.
-	pub fn mutate<KArg1, KArg2, R, F>(k1: KArg1, k2: KArg2, f: F) -> R
-	where
-		KArg1: EncodeLike<Key1>,
-		KArg2: EncodeLike<Key2>,
-		F: FnOnce(&mut QueryKind::Query) -> R,
-	{ unreachable!() 
-
-}
-
-	/// Mutate the value under the given keys when the closure returns `Ok`.
-	pub fn try_mutate<KArg1, KArg2, R, E, F>(k1: KArg1, k2: KArg2, f: F) -> Result<R, E>
-	where
-		KArg1: EncodeLike<Key1>,
-		KArg2: EncodeLike<Key2>,
-		F: FnOnce(&mut QueryKind::Query) -> Result<R, E>,
-	{ unreachable!() 
-
-}
-
-	/// Mutate the value under the given keys. Deletes the item if mutated to a `None`.
-	pub fn mutate_exists<KArg1, KArg2, R, F>(k1: KArg1, k2: KArg2, f: F) -> R
-	where
-		KArg1: EncodeLike<Key1>,
-		KArg2: EncodeLike<Key2>,
-		F: FnOnce(&mut Option<Value>) -> R,
-	{ unreachable!() 
-
-}
-
-	/// Mutate the item, only if an `Ok` value is returned. Deletes the item if mutated to a `None`.
-	/// `f` will always be called with an option representing if the storage item exists (`Some<V>`)
-	/// or if the storage item does not exist (`None`), independent of the `QueryType`.
-	pub fn try_mutate_exists<KArg1, KArg2, R, E, F>(k1: KArg1, k2: KArg2, f: F) -> Result<R, E>
-	where
-		KArg1: EncodeLike<Key1>,
-		KArg2: EncodeLike<Key2>,
-		F: FnOnce(&mut Option<Value>) -> Result<R, E>,
-	{ unreachable!() 
-
-}
-
-	/// Append the given item to the value in the storage.
-	///
-	/// `Value` is required to implement [`StorageAppend`].
-	///
-	/// # Warning
-	///
-	/// If the storage item is not encoded properly, the storage will be overwritten
-	/// and set to `[item]`. Any default value set for the storage item will be ignored
-	/// on overwrite.
-	pub fn append<Item, EncodeLikeItem, KArg1, KArg2>(k1: KArg1, k2: KArg2, item: EncodeLikeItem)
-	where
-		KArg1: EncodeLike<Key1>,
-		KArg2: EncodeLike<Key2>,
-		Item: Encode,
-		EncodeLikeItem: EncodeLike<Item>,
-		Value: StorageAppend<Item>,
-	{ unreachable!() 
-
-}
-
-	/// Read the length of the storage value without decoding the entire value under the
-	/// given `key1` and `key2`.
-	///
-	/// `Value` is required to implement [`StorageDecodeLength`].
-	///
-	/// If the value does not exists or it fails to decode the length, `None` is returned.
-	/// Otherwise `Some(len)` is returned.
-	///
-	/// # Warning
-	///
-	/// `None` does not mean that `get()` does not return a value. The default value is completely
-	/// ignored by this function.
-	pub fn decode_len<KArg1, KArg2>(key1: KArg1, key2: KArg2) -> Option<usize>
-	where
-		KArg1: EncodeLike<Key1>,
-		KArg2: EncodeLike<Key2>,
-		Value: StorageDecodeLength,
-	{ unreachable!() 
-
-}
-
-	/// Read the length of the storage value without decoding the entire value.
-	///
-	/// `Value` is required to implement [`StorageDecodeNonDedupLength`].
-	///
-	/// If the value does not exists or it fails to decode the length, `None` is returned.
-	/// Otherwise `Some(len)` is returned.
-	///
-	/// # Warning
-	///
-	///  - `None` does not mean that `get()` does not return a value. The default value is
-	///    completely
-	/// ignored by this function.
-	///
-	/// - The value returned is the non-deduplicated length of the underlying Vector in storage.This
-	/// means that any duplicate items are included.
-	pub fn decode_non_dedup_len<KArg1, KArg2>(key1: KArg1, key2: KArg2) -> Option<usize>
-	where
-		KArg1: EncodeLike<Key1>,
-		KArg2: EncodeLike<Key2>,
-		Value: StorageDecodeNonDedupLength,
-	{ unreachable!() 
-
-
-
-}
-
-	/// Migrate an item with the given `key1` and `key2` from defunct `OldHasher1` and
-	/// `OldHasher2` to the current hashers.
-	///
-	/// If the key doesn't exist, then it's a no-op. If it does, then it returns its value.
-	pub fn migrate_keys<
-		OldHasher1: crate::StorageHasher,
-		OldHasher2: crate::StorageHasher,
-		KeyArg1: EncodeLike<Key1>,
-		KeyArg2: EncodeLike<Key2>,
-	>(
-		key1: KeyArg1,
-		key2: KeyArg2,
-	) -> Option<Value> { unreachable!() 
 
 
 
 
 
 
-}
-
-	/// Remove all values in the overlay and up to `limit` in the backend.
-	///
-	/// All values in the client overlay will be deleted, if there is some `limit` then up to
-	/// `limit` values are deleted from the client backend, if `limit` is none then all values in
-	/// the client backend are deleted.
-	///
-	/// # Note
-	///
-	/// Calling this multiple times per block with a `limit` set leads always to the same keys being
-	/// removed and the same result being returned. This happens because the keys to delete in the
-	/// overlay are not taken into account when deleting keys in the backend.
-	#[deprecated = "Use `clear` instead"]
-	pub fn remove_all(limit: Option<u32>) -> sp_io::KillStorageResult { unreachable!() 
 
 
-}
 
 	/// Attempt to remove all items from the map.
 	///
@@ -548,29 +313,7 @@ where
 
 }
 
-	/// Iter over all value of the storage.
-	///
-	/// NOTE: If a value failed to decode because storage is corrupted then it is skipped.
-	pub fn iter_values() -> crate::storage::PrefixIterator<Value> { unreachable!() 
 
-}
-
-	/// Translate the values of all elements by a function `f`, in the map in no particular order.
-	/// By returning `None` from `f` for an element, you'll remove it from the map.
-	///
-	/// NOTE: If a value fail to decode because storage is corrupted then it is skipped.
-	///
-	/// # Warning
-	///
-	/// This function must be used with care, before being updated the storage still contains the
-	/// old type, thus other calls (such as `get`) will fail at decoding it.
-	///
-	/// # Usage
-	///
-	/// This would typically be called inside the module implementation of on_runtime_upgrade.
-	pub fn translate_values<OldValue: Decode, F: FnMut(OldValue) -> Option<Value>>(f: F) { unreachable!() 
-
-}
 
 	/// Try and append the given item to the value in the storage.
 	///
@@ -606,63 +349,10 @@ where
 	OnEmpty: Get<QueryKind::Query> + 'static,
 	MaxValues: Get<Option<u32>>,
 {
-	/// Enumerate all elements in the map with first key `k1` in no particular order.
-	///
-	/// If you add or remove values whose first key is `k1` to the map while doing this, you'll get
-	/// undefined results.
-	pub fn iter_prefix(k1: impl EncodeLike<Key1>) -> crate::storage::PrefixIterator<(Key2, Value)> { unreachable!() 
-
-}
-
-	/// Enumerate all elements in the map with first key `k1` after a specified `starting_raw_key`
-	/// in no particular order.
-	///
-	/// If you add or remove values whose first key is `k1` to the map while doing this, you'll get
-	/// undefined results.
-	pub fn iter_prefix_from(
-		k1: impl EncodeLike<Key1>,
-		starting_raw_key: Vec<u8>,
-	) -> crate::storage::PrefixIterator<(Key2, Value)> { unreachable!() 
 
 
 
 
-}
-
-	/// Enumerate all second keys `k2` in the map with the same first key `k1` in no particular
-	/// order.
-	///
-	/// If you add or remove values whose first key is `k1` to the map while doing this, you'll get
-	/// undefined results.
-	pub fn iter_key_prefix(k1: impl EncodeLike<Key1>) -> crate::storage::KeyPrefixIterator<Key2> { unreachable!() 
-
-}
-
-	/// Enumerate all second keys `k2` in the map with the same first key `k1` after a specified
-	/// `starting_raw_key` in no particular order.
-	///
-	/// If you add or remove values whose first key is `k1` to the map while doing this, you'll get
-	/// undefined results.
-	pub fn iter_key_prefix_from(
-		k1: impl EncodeLike<Key1>,
-		starting_raw_key: Vec<u8>,
-	) -> crate::storage::KeyPrefixIterator<Key2> { unreachable!() 
-
-
-
-
-}
-
-	/// Remove all elements from the map with first key `k1` and iterate through them in no
-	/// particular order.
-	///
-	/// If you add elements with first key `k1` to the map while doing this, you'll get undefined
-	/// results.
-	pub fn drain_prefix(
-		k1: impl EncodeLike<Key1>,
-	) -> crate::storage::PrefixIterator<(Key2, Value)> { unreachable!() 
-
-}
 
 	/// Enumerate all elements in the map in no particular order.
 	///
@@ -671,36 +361,8 @@ where
 		<Self as crate::storage::IterableStorageDoubleMap<Key1, Key2, Value>>::iter()
 	}
 
-	/// Enumerate all elements in the map after a specified `starting_raw_key` in no particular
-	/// order.
-	///
-	/// If you add or remove values to the map while doing this, you'll get undefined results.
-	pub fn iter_from(
-		starting_raw_key: Vec<u8>,
-	) -> crate::storage::PrefixIterator<(Key1, Key2, Value)> { unreachable!() 
 
 
-
-}
-
-	/// Enumerate all keys `k1` and `k2` in the map in no particular order.
-	///
-	/// If you add or remove values to the map while doing this, you'll get undefined results.
-	pub fn iter_keys() -> crate::storage::KeyPrefixIterator<(Key1, Key2)> { unreachable!() 
-
-}
-
-	/// Enumerate all keys `k1` and `k2` in the map after a specified `starting_raw_key` in no
-	/// particular order.
-	///
-	/// If you add or remove values to the map while doing this, you'll get undefined results.
-	pub fn iter_keys_from(
-		starting_raw_key: Vec<u8>,
-	) -> crate::storage::KeyPrefixIterator<(Key1, Key2)> { unreachable!() 
-
-
-
-}
 
 	/// Remove all elements from the map and iterate through them in no particular order.
 	///
@@ -709,14 +371,6 @@ where
 
 }
 
-	/// Translate the values of all elements by a function `f`, in the map in no particular order.
-	///
-	/// By returning `None` from `f` for an element, you'll remove it from the map.
-	///
-	/// NOTE: If a value fail to decode because storage is corrupted then it is skipped.
-	pub fn translate<O: Decode, F: FnMut(Key1, Key2, O) -> Option<Value>>(f: F) { unreachable!() 
-
-}
 }
 
 impl<Prefix, Hasher1, Hasher2, Key1, Key2, Value, QueryKind, OnEmpty, MaxValues>

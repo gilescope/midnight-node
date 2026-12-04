@@ -63,143 +63,12 @@ impl<T> LinkedList<T> {
 
 }
 
-    /// Adds a node at the front of the linked list.
-    /// Safety: This function is only safe as long as `node` is guaranteed to
-    /// get removed from the list before it gets moved or dropped.
-    /// In addition to this `node` may not be added to another other list before
-    /// it is removed from the current one.
-    pub unsafe fn add_front(&mut self, node: &mut ListNode<T>) { unreachable!() 
 
 
 
 
 
 
-
-
-
-
-}
-
-    /// Returns a reference to the first node in the linked list
-    /// The function is only safe as long as valid pointers are stored inside
-    /// the linked list.
-    /// The returned pointer is only guaranteed to be valid as long as the list
-    /// is not mutated
-    pub fn peek_first(&self) -> Option<&ListNode<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns a mutable reference to the first node in the linked list
-    /// The function is only safe as long as valid pointers are stored inside
-    /// the linked list.
-    /// The returned pointer is only guaranteed to be valid as long as the list
-    /// is not mutated
-    pub fn peek_first_mut(&mut self) -> Option<&mut ListNode<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns a reference to the last node in the linked list
-    /// The function is only safe as long as valid pointers are stored inside
-    /// the linked list.
-    /// The returned pointer is only guaranteed to be valid as long as the list
-    /// is not mutated
-    pub fn peek_last(&self) -> Option<&ListNode<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns a mutable reference to the last node in the linked list
-    /// The function is only safe as long as valid pointers are stored inside
-    /// the linked list.
-    /// The returned pointer is only guaranteed to be valid as long as the list
-    /// is not mutated
-    pub fn peek_last_mut(&mut self) -> Option<&mut ListNode<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Removes the first node from the linked list
-    pub fn remove_first(&mut self) -> Option<&mut ListNode<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Removes the last node from the linked list and returns it
-    pub fn remove_last(&mut self) -> Option<&mut ListNode<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns whether the linked list doesn not contain any node
     pub fn is_empty(&self) -> bool { unreachable!() 
@@ -288,39 +157,6 @@ impl<T> LinkedList<T> {
 
 }
 
-    /// Drains the list in reverse order by calling a callback on each list node
-    ///
-    /// The method does not return an iterator since stopping or deferring
-    /// draining the list is not permitted. If the method would push nodes to
-    /// an iterator we could not guarantee that the nodes do not get utilized
-    /// after having been removed from the list anymore.
-    pub fn reverse_drain<F>(&mut self, mut func: F)
-    where
-        F: FnMut(&mut ListNode<T>),
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(all(test, feature = "alloc"))] // Tests make use of Vec at the moment

@@ -365,55 +365,7 @@ where
 
 }
 
-    /// Tries to remove the value in the slot, returning `true` if the value was
-    /// removed.
-    ///
-    /// This method tries to remove the value in the slot. If there are existing references, then
-    /// the slot is marked for removal and the next thread calling either this method or
-    /// `remove_value` will do the work instead.
-    #[inline]
-    pub(super) fn try_remove_value<F: FreeList<C>>(
-        &self,
-        gen: Generation<C>,
-        offset: usize,
-        free: &F,
-    ) -> bool { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    pub(super) fn remove_value<F: FreeList<C>>(
-        &self,
-        gen: Generation<C>,
-        offset: usize,
-        free: &F,
-    ) -> Option<T> { unreachable!() 
-
-}
 }
 
 // These impls are specific to `Pool`
@@ -813,18 +765,6 @@ impl<T, C: cfg::Config> InitGuard<T, C> {
         self.release2(0)
     }
 
-    /// Downgrades the guard to an immutable guard
-    ///
-    /// ## Safety
-    ///
-    /// This dereferences a raw pointer to the slot. The caller is responsible
-    /// for ensuring that the `InitGuard` does not outlive the slab that
-    /// contains the pointed slot. Failure to do so means this pointer may
-    /// dangle.
-    pub(crate) unsafe fn downgrade(&mut self) -> Guard<T, C> { unreachable!() 
-
-
-}
 
     unsafe fn release2(&mut self, new_refs: usize) -> bool {
         test_println!(

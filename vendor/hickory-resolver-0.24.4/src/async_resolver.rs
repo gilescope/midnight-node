@@ -171,10 +171,6 @@ impl<R: ConnectionProvider> AsyncResolver<R> {
         Self::from_system_conf_with_provider(runtime)
     }
 
-    /// Flushes/Removes all entries from the cache
-    pub fn clear_cache(&self) { unreachable!() 
-
-}
 }
 
 impl<P: ConnectionProvider> AsyncResolver<P> {
@@ -252,31 +248,6 @@ impl<P: ConnectionProvider> AsyncResolver<P> {
         request_opts
     }
 
-    /// Generic lookup for any RecordType
-    ///
-    /// *WARNING* this interface may change in the future, see if one of the specializations would be better.
-    ///
-    /// # Arguments
-    ///
-    /// * `name` - name of the record to lookup, if name is not a valid domain name, an error will be returned
-    /// * `record_type` - type of record to lookup, all RecordData responses will be filtered to this type
-    ///
-    /// # Returns
-    ///
-    //  A future for the returned Lookup RData
-    pub async fn lookup<N: IntoName>(
-        &self,
-        name: N,
-        record_type: RecordType,
-    ) -> Result<Lookup, ResolveError> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     fn push_name(name: Name, names: &mut Vec<Name>) {
         if !names.contains(&name) {
@@ -421,10 +392,6 @@ impl<P: ConnectionProvider> AsyncResolver<P> {
         .await
     }
 
-    /// Customizes the static hosts used in this resolver.
-    pub fn set_hosts(&mut self, hosts: Option<Hosts>) { unreachable!() 
-
-}
 
     lookup_fn!(
         reverse_lookup,

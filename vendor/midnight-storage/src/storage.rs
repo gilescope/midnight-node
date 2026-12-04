@@ -475,10 +475,6 @@ impl<V: Storable<D> + Serializable, D: DB, A: Storable<D> + Annotation<(Sp<V, D>
         self.0.contains_key(value)
     }
 
-    /// Check if a `HashSet` is the subset of another `HashSet`.
-    pub fn is_subset(&self, other: &HashSet<V, D, A>) -> bool { unreachable!() 
-
-}
 
     /// Union with another set
     pub fn union(&self, other: &HashSet<V, D, A>) -> HashSet<V, D, A>
@@ -508,10 +504,6 @@ impl<V: Storable<D> + Serializable, D: DB, A: Storable<D> + Annotation<(Sp<V, D>
 
 }
 
-    /// Retrieve the annotation on the root of the trie
-    pub fn ann(&self) -> A { unreachable!() 
-
-}
 }
 
 impl<V: Storable<D> + Serializable, D: DB, A: Storable<D> + Annotation<(Sp<V, D>, Sp<(), D>)>>
@@ -797,14 +789,6 @@ impl<V: Storable<D>, D: DB> Array<V, D> {
         Array(Sp::new(MerklePatriciaTrie::new()))
     }
 
-    /// Generates a new [Array] from a value slice
-    pub fn new_from_slice(values: &[V]) -> Self { unreachable!() 
-
-
-
-
-
-}
 
     /// Number of elements in Array.
     ///
@@ -1030,16 +1014,6 @@ impl<V: Serializable + Storable<D>, D: DB> MultiSet<V, D> {
         }
     }
 
-    /// Check if a `MutliSet` is the subset of another `MutliSet`.
-    pub fn has_subset(&self, other: &MultiSet<V, D>) -> bool { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Check if the set contains a value.
     pub fn member(&self, element: &V) -> bool {
@@ -1337,10 +1311,6 @@ where
         self.set.member(v)
     }
 
-    /// Check if `TimeFilterMap` contains all values in a `Container`
-    pub fn contains_all(&self, v: C) -> bool { unreachable!() 
-
-}
 
     /// Removes all entries with keys before the `cutoff_timestamp`
     #[must_use]
@@ -1858,13 +1828,6 @@ impl<K: Serializable + Deserializable, V: Storable<D>, D: DB, A: Storable<D> + A
         self.mpt.lookup(&to_nibbles(&key))
     }
 
-    /// Lookup as Sp instead of raw `V` value.
-    pub fn lookup_sp<Q>(&self, key: &Q) -> Option<Sp<V, D>>
-    where
-        Q: Serializable,
-    { unreachable!() 
-
-}
 
     /// Check if the map is empty. Must be O(1).
     pub fn is_empty(&self) -> bool {
@@ -1899,17 +1862,6 @@ impl<V: Storable<D>, D: DB, A: Storable<D> + Annotation<V>> Map<BigEndianU64, V,
         self.mpt.find_predecessor(target_nibbles.as_slice())
     }
 
-    /// Prunes all paths which are lexicographically less than or equal to `target_path`.
-    /// Returns the updated tree, and a vector of the removed leaves.
-    ///
-    /// # Panics
-    ///
-    /// If any values in `target_path` are not `u4` nibbles, i.e. larger than
-    /// 15.
-    pub fn prune(&self, target_path: &[u8]) -> (Self, std::vec::Vec<Sp<V, D>>) { unreachable!() 
-
-
-}
 }
 
 enum Decodable<T> {

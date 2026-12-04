@@ -21,12 +21,6 @@ pub struct Collected<B> {
 }
 
 impl<B: Buf> Collected<B> {
-    /// If there is a trailers frame buffered, returns a reference to it.
-    ///
-    /// Returns `None` if the body contained no trailers.
-    pub fn trailers(&self) -> Option<&HeaderMap> { unreachable!() 
-
-}
 
     /// Aggregate this buffered into a [`Buf`].
     pub fn aggregate(self) -> impl Buf {

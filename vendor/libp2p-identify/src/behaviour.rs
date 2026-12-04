@@ -169,20 +169,7 @@ impl Config {
         self
     }
 
-    /// Configures the interval at which identification requests are
-    /// sent to peers after the initial request.
-    pub fn with_interval(mut self, d: Duration) -> Self { unreachable!() 
 
-
-}
-
-    /// Configures whether new or expired listen addresses of the local
-    /// node should trigger an active push of an identify message to all
-    /// connected peers.
-    pub fn with_push_listen_addr_updates(mut self, b: bool) -> Self { unreachable!() 
-
-
-}
 
     /// Configures the size of the LRU cache, caching addresses of discovered peers.
     pub fn with_cache_size(mut self, cache_size: usize) -> Self {
@@ -579,14 +566,6 @@ pub enum Event {
 }
 
 impl Event {
-    pub fn connection_id(&self) -> ConnectionId { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 /// If there is a given peer_id in the multiaddr, make sure it is the same as

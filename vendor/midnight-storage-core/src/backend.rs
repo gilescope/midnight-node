@@ -399,55 +399,8 @@ impl<D: DB> StorageBackend<D> {
         self.peek_from_memory(key).and_then(|cv| cv.get_obj())
     }
 
-    /// Get the root count for `key`, incorporating any pending in-memory updates.
-    pub(crate) fn get_root_count(&self, key: &ArenaHash<D::Hasher>) -> u32 { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Get a copy of the current stats.
-    ///
-    /// Public API users are expected to access this via
-    /// `Arena::with_backend(|b| b.get_stats())`.
-    pub fn get_stats(&self) -> StorageBackendStats { unreachable!() 
-
-}
-
-    /// Get collection of all GC roots and their root counts. Returned root
-    /// counts are positive.
-    ///
-    /// As implemented, this function assumes no concurrent modification of the
-    /// roots in the DB while the root collection is being computed.
-    pub fn get_roots(&self) -> HashMap<ArenaHash<D::Hasher>, u32> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Cache an object with a given key into memory, assumes all children
     /// have already been `cache`d, or are already in the DB.
@@ -643,46 +596,6 @@ impl<D: DB> StorageBackend<D> {
         self.update_counts(&[ArenaKey::Ref(key.clone())], Delta::new_root_delta(1));
     }
 
-    /// Load DAG rooted at `key` into the cache from the DB.
-    ///
-    /// Nodes up to and including 0-indexed depth `depth`, i.e. where `key` is
-    /// for node at depth 0.
-    ///
-    /// The `truncate` argument, if true, means the pre-fetch BFS will be
-    /// truncated at nodes that are already in memory. Note that if using
-    /// `truncate == false`, and calling `pre_fetch` many times, you can end
-    /// up doing `O(n^2)` work when getting `n` nodes, if the nodes are pre-fetched
-    /// from the leaves up to the root (simplest case: a linear chain of `n`
-    /// nodes).
-    pub fn pre_fetch(
-        &mut self,
-        key: &ArenaHash<D::Hasher>,
-        max_depth: Option<usize>,
-        truncate: bool,
-    ) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Flush writes implied by `CacheValue` values to DB.
     ///
@@ -818,26 +731,6 @@ impl<D: DB> StorageBackend<D> {
         self.database.batch_update(updates.into_iter());
     }
 
-    /// Push pending writes to shrink the write cache to `self.cache_size`.
-    ///
-    /// # Note
-    ///
-    /// This doesn't flush all pending writes in `self.write_cache` --
-    /// that's what the `flush_all_changes_to_db` does -- the point of this
-    /// function is to help avoid the write cache becoming too large. But what
-    /// we may want is an intermediate version, that flushes all *referenced*
-    /// pending writes in the write cache.
-    pub fn flush_cache_evictions_to_db(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Push all pending writes to the DB.
     pub fn flush_all_changes_to_db(&mut self) {
@@ -1174,29 +1067,7 @@ impl<D: DB> StorageBackend<D> {
         }
     }
 
-    /// Return the number of elements in the write cache.
-    ///
-    /// # Note
-    ///
-    /// The elements in the cache are potentially of wildly varying sizes; use
-    /// `get_write_cache_obj_bytes` if you're worried about the actual memory
-    /// usage.
-    pub fn get_write_cache_len(&self) -> usize { unreachable!() 
 
-}
-
-    /// Return the number of bytes in the `OnDiskObject`s in the write cache.
-    ///
-    /// # Note
-    ///
-    /// This ignores the write-cache data other than `OnDiskObject`s, which
-    /// includes the ref deltas. But that data should be relatively small.
-    pub fn get_write_cache_obj_bytes(&self) -> usize { unreachable!() 
-
-
-
-
-}
 }
 
 #[derive(Debug, Clone)]

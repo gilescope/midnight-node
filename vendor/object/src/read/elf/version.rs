@@ -15,20 +15,8 @@ impl VersionIndex {
 
 }
 
-    /// Return true if it is the local index.
-    pub fn is_local(&self) -> bool { unreachable!() 
 
-}
 
-    /// Return true if it is the global index.
-    pub fn is_global(&self) -> bool { unreachable!() 
-
-}
-
-    /// Return the hidden flag.
-    pub fn is_hidden(&self) -> bool { unreachable!() 
-
-}
 }
 
 /// A version definition or requirement.
@@ -49,10 +37,6 @@ impl<'data> Version<'data> {
 
 }
 
-    /// Return hash of the version name.
-    pub fn hash(&self) -> u32 { unreachable!() 
-
-}
 
     /// Return the filename of the library containing this version.
     ///
@@ -171,16 +155,6 @@ impl<'data, Elf: FileHeader> VersionTable<'data, Elf> {
 
 }
 
-    /// Return version index for a given symbol index.
-    pub fn version_index(&self, endian: Elf::Endian, index: SymbolIndex) -> VersionIndex { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Return version information for a given symbol version index.
     ///
@@ -197,36 +171,6 @@ impl<'data, Elf: FileHeader> VersionTable<'data, Elf> {
 
 }
 
-    /// Return true if the given symbol index satisfies the requirements of `need`.
-    ///
-    /// Returns false for any error.
-    ///
-    /// Note: this function hasn't been fully tested and is likely to be incomplete.
-    pub fn matches(
-        &self,
-        endian: Elf::Endian,
-        index: SymbolIndex,
-        need: Option<&Version<'_>>,
-    ) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// An iterator for the entries in an ELF [`elf::SHT_GNU_VERDEF`] section.

@@ -22,13 +22,7 @@ use core::usize;
 
 pub use core::alloc::{Layout, LayoutErr};
 
-fn new_layout_err() -> LayoutErr { unreachable!() 
 
-}
-
-pub fn handle_alloc_error(layout: Layout) -> ! { unreachable!() 
-
-}
 
 pub trait UnstableLayoutMethods {
     fn padding_needed_for(&self, align: usize) -> usize;
@@ -94,9 +88,6 @@ impl UnstableLayoutMethods for Layout {
 #[derive(Debug)]
 pub struct Excess(pub NonNull<u8>, pub usize);
 
-fn size_align<T>() -> (usize, usize) { unreachable!() 
-
-}
 
 /// The `AllocErr` error indicates an allocation failure
 /// that may be due to resource exhaustion or to
@@ -123,9 +114,6 @@ pub struct CannotReallocInPlace;
 
 // #[unstable(feature = "allocator_api", issue = "32838")]
 impl CannotReallocInPlace {
-    pub fn description(&self) -> &str { unreachable!() 
-
-}
 }
 
 // (we need this for downstream impl of trait Error)

@@ -105,10 +105,6 @@ impl<T> RedBlackTreeSetSync<T>
 where
     T: Ord,
 {
-    #[must_use]
-    pub fn new_sync() -> RedBlackTreeSetSync<T> { unreachable!() 
-
-}
 }
 
 impl<T> RedBlackTreeSet<T>
@@ -126,19 +122,12 @@ where
     T: Ord,
     P: SharedPointerKind,
 {
-    #[must_use]
-    pub fn new_with_ptr_kind() -> RedBlackTreeSet<T, P> { unreachable!() 
-
-}
 
     #[must_use]
     pub fn insert(&self, v: T) -> RedBlackTreeSet<T, P> { unreachable!() 
 
 }
 
-    pub fn insert_mut(&mut self, v: T) { unreachable!() 
-
-}
 
     #[must_use]
     pub fn remove<V: ?Sized>(&self, v: &V) -> RedBlackTreeSet<T, P>
@@ -149,13 +138,6 @@ where
 
 }
 
-    pub fn remove_mut<V: ?Sized>(&mut self, v: &V) -> bool
-    where
-        T: Borrow<V>,
-        V: Ord,
-    { unreachable!() 
-
-}
 
     #[must_use]
     pub fn get<V: ?Sized>(&self, v: &V) -> Option<&T>
@@ -166,30 +148,6 @@ where
 
 }
 
-    #[must_use]
-    pub fn contains<V: ?Sized>(&self, v: &V) -> bool
-    where
-        T: Borrow<V>,
-        V: Ord,
-    { unreachable!() 
-
-}
-
-    #[must_use]
-    pub fn first(&self) -> Option<&T> { unreachable!() 
-
-}
-
-    #[must_use]
-    pub fn last(&self) -> Option<&T> { unreachable!() 
-
-}
-
-    #[must_use]
-    pub fn is_disjoint<PO>(&self, other: &RedBlackTreeSet<T, PO>) -> bool
-    where
-        PO: SharedPointerKind,
-    { unreachable!() 
 
 
 
@@ -197,66 +155,6 @@ where
 
 
 
-
-
-
-
-
-
-
-
-}
-
-    /// Test whether the two sets refer to the same content in memory.
-    ///
-    /// This would return true if you’re comparing a set to itself,
-    /// or if you’re comparing a set to a fresh clone of itself.
-    pub fn ptr_eq<PO: SharedPointerKind>(&self, other: &RedBlackTreeSet<T, PO>) -> bool { unreachable!() 
-
-}
-
-    #[must_use]
-    pub fn is_subset<PO>(&self, other: &RedBlackTreeSet<T, PO>) -> bool
-    where
-        PO: SharedPointerKind,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    #[must_use]
-    pub fn is_superset<PO>(&self, other: &RedBlackTreeSet<T, PO>) -> bool
-    where
-        PO: SharedPointerKind,
-    { unreachable!() 
-
-}
-
-    #[must_use]
-    #[inline]
-    pub fn size(&self) -> usize { unreachable!() 
-
-}
 
     #[must_use]
     #[inline]
@@ -268,14 +166,6 @@ where
 
 }
 
-    pub fn range<Q, RB>(&self, range: RB) -> RangeIter<'_, T, RB, Q, P>
-    where
-        T: Borrow<Q>,
-        Q: Ord + ?Sized,
-        RB: RangeBounds<Q>,
-    { unreachable!() 
-
-}
 }
 
 impl<T, P> Clone for RedBlackTreeSet<T, P>

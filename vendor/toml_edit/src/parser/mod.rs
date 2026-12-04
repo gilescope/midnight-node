@@ -64,58 +64,6 @@ pub(crate) fn parse_key(
 
 }
 
-pub(crate) fn parse_key_path(
-    source: toml_parser::Source<'_>,
-    errors: &mut dyn prelude::ErrorSink,
-) -> Vec<crate::Key> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 pub(crate) fn parse_value(
     source: toml_parser::Source<'_>,

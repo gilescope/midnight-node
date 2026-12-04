@@ -41,79 +41,16 @@ pub struct K256(pub ProjectivePoint);
 pub struct K256Affine(pub AffinePoint);
 
 impl K256 {
-    /// Returns the identity point.
-    pub fn identity() -> Self { unreachable!() 
-
-}
-
-    /// Returns the designated generator.
-    pub fn generator() -> Self { unreachable!() 
-
-}
-
-    /// Returns the cubic root of unity in the base field for GLV endomorphism.
-    /// ZETA^3 = 1 mod p, ZETA != 1.
-    pub fn base_zeta() -> Fp { unreachable!() 
 
 
 
-
-
-
-
-}
-
-    /// Returns the cubic root of unity in the scalar field for GLV
-    /// endomorphism. ZETA^3 = 1 mod n, ZETA != 1.
-    pub fn scalar_zeta() -> Fq { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 impl K256Affine {
-    /// Returns the identity point.
-    pub fn identity() -> Self { unreachable!() 
-
-}
-
-    /// Returns the generator point.
-    pub fn generator() -> Self { unreachable!() 
-
-}
-
-    /// Returns the x coordinate.
-    pub fn x(&self) -> Fp { unreachable!() 
-
-}
-
-    /// Returns the y coordinate.
-    pub fn y(&self) -> Fp { unreachable!() 
 
 
 
 
-}
-
-    /// Creates an affine point from x and y coordinates.
-    pub fn from_xy(x: Fp, y: Fp) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl Default for K256Affine {

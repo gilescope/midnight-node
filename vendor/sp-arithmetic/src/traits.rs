@@ -971,40 +971,9 @@ mod ensure {
 }
 		}
 
-		pub fn equivalent<R: PartialOrd + Zero>(r: &R) -> ArithmeticError { unreachable!() 
 
 
 
-
-}
-
-		pub fn inverse<R: PartialOrd + Zero>(r: &R) -> ArithmeticError { unreachable!() 
-
-
-
-
-}
-
-		pub fn multiplication<L: PartialOrd + Zero, R: PartialOrd + Zero>(
-			l: &L,
-			r: &R,
-		) -> ArithmeticError { unreachable!() 
-
-
-
-
-}
-
-		pub fn division<N: PartialOrd + Zero, D: PartialOrd + Zero>(
-			n: &N,
-			d: &D,
-		) -> ArithmeticError { unreachable!() 
-
-
-
-
-
-}
 	}
 }
 

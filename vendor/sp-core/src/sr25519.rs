@@ -373,13 +373,6 @@ pub mod vrf {
 
 }
 
-		/// Add some extra data to be signed.
-		///
-		/// `extra` will not contribute to the VRF output bytes.
-		pub fn with_extra(mut self, extra: VrfTranscript) -> Self { unreachable!() 
-
-
-}
 	}
 
 	/// VRF signature data
@@ -584,18 +577,6 @@ pub mod vrf {
 	}
 
 	impl VrfPreOutput {
-		/// Generate output bytes from the given VRF configuration.
-		pub fn make_bytes<const N: usize>(
-			&self,
-			context: &[u8],
-			input: &VrfInput,
-			public: &Public,
-		) -> Result<[u8; N], codec::Error>
-		where
-			[u8; N]: Default,
-		{ unreachable!() 
-
-}
 	}
 }
 

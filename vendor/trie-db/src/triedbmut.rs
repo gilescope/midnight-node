@@ -179,32 +179,6 @@ impl<L: TrieLayout> Value<L> {
 		value
 	}
 
-	fn in_memory_fetched_value(
-		&self,
-		prefix: Prefix,
-		db: &dyn HashDB<L::Hash, DBValue>,
-		recorder: &Option<core::cell::RefCell<&mut dyn TrieRecorder<TrieHash<L>>>>,
-		full_key: &[u8],
-	) -> Result<Option<DBValue>, TrieHash<L>, CError<L>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Node types in the Trie.
@@ -664,11 +638,6 @@ impl<'db, L: TrieLayout> TrieDBMutBuilder<'db, L> {
 		Self { db, root, cache: None, recorder: None, commit_on_drop: true }
 	}
 
-	/// Use the given `cache` for the db.
-	pub fn with_cache(mut self, cache: &'db mut dyn TrieCache<L::Codec>) -> Self { unreachable!() 
-
-
-}
 
 	/// Use the given optional `cache` for the db.
 	pub fn with_optional_cache<'cache: 'db>(
@@ -680,11 +649,6 @@ impl<'db, L: TrieLayout> TrieDBMutBuilder<'db, L> {
 		self
 	}
 
-	/// Use the given `recorder` to record trie accesses.
-	pub fn with_recorder(mut self, recorder: &'db mut dyn TrieRecorder<TrieHash<L>>) -> Self { unreachable!() 
-
-
-}
 
 	/// Use the given optional `recorder` to record trie accesses.
 	pub fn with_optional_recorder<'recorder: 'db>(
@@ -696,19 +660,6 @@ impl<'db, L: TrieLayout> TrieDBMutBuilder<'db, L> {
 		self
 	}
 
-	/// Disable automatic commit on drop.
-	///
-	/// By default, [`TrieDBMut`] automatically commits changes when dropped. Calling this method
-	/// disables that behavior, requiring explicit calls to [`TrieDBMut::commit`] to persist
-	/// changes to the database.
-	///
-	/// This is useful when you want fine-grained control over when changes are committed, or when
-	/// you want to avoid the performance cost of committing if you're just doing temporary
-	/// operations.
-	pub fn disable_commit_on_drop(mut self) -> Self { unreachable!() 
-
-
-}
 
 	/// Build the [`TrieDBMut`].
 	///
@@ -779,15 +730,7 @@ impl<'a, L> TrieDBMut<'a, L>
 where
 	L: TrieLayout,
 {
-	/// Get the backing database.
-	pub fn db(&self) -> &dyn HashDB<L::Hash, DBValue> { unreachable!() 
 
-}
-
-	/// Get the backing database mutably.
-	pub fn db_mut(&mut self) -> &mut dyn HashDB<L::Hash, DBValue> { unreachable!() 
-
-}
 
 	// Cache a node by hash.
 	fn cache(
@@ -864,101 +807,6 @@ where
 	}
 
 	// Walk the trie, attempting to find the key's node.
-	fn lookup(
-		&self,
-		full_key: &[u8],
-		mut partial: NibbleSlice,
-		handle: &NodeHandle<TrieHash<L>>,
-	) -> Result<Option<DBValue>, TrieHash<L>, CError<L>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Insert a key-value pair into the trie, creating new nodes if necessary.
 	fn insert_at(

@@ -96,16 +96,6 @@ impl<'builder> Builder<'builder> {
         Builder { params, resolver, s: None, e_fixed: None, rs: None, plog: None, psks: [None; 10] }
     }
 
-    /// Specify a PSK (only used with `NoisePSK` base parameter)
-    ///
-    /// # Safety
-    /// This will overwrite the value provided in any previous call to this method. Please take care
-    /// to ensure this is not a security risk. In future versions, multiple calls to the same
-    /// builder method will be explicitly prohibited.
-    pub fn psk(mut self, location: u8, key: &'builder [u8]) -> Self { unreachable!() 
-
-
-}
 
     /// Your static private key (can be generated with [`generate_keypair()`]).
     ///
@@ -120,11 +110,6 @@ impl<'builder> Builder<'builder> {
         self
     }
 
-    #[doc(hidden)]
-    pub fn fixed_ephemeral_key_for_testing_only(mut self, key: &'builder [u8]) -> Self { unreachable!() 
-
-
-}
 
     /// Arbitrary data to be hashed in to the handshake hash value.
     ///
@@ -149,19 +134,6 @@ impl<'builder> Builder<'builder> {
     }
 
     // TODO: performance issue w/ creating a new RNG and DH instance per call.
-    /// Generate a new asymmetric keypair (for use as a static key).
-    pub fn generate_keypair(&self) -> Result<Keypair, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Build a [`HandshakeState`] for the side who will initiate the handshake (send the first message)
     pub fn build_initiator(self) -> Result<HandshakeState, Error> {

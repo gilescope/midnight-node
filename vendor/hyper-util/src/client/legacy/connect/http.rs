@@ -296,17 +296,7 @@ impl<R> HttpConnector<R> {
         self.config_mut().nodelay = nodelay;
     }
 
-    /// Sets the value of the SO_SNDBUF option on the socket.
-    #[inline]
-    pub fn set_send_buffer_size(&mut self, size: Option<usize>) { unreachable!() 
 
-}
-
-    /// Sets the value of the SO_RCVBUF option on the socket.
-    #[inline]
-    pub fn set_recv_buffer_size(&mut self, size: Option<usize>) { unreachable!() 
-
-}
 
     /// Set that all sockets are bound to the configured address before connection.
     ///
@@ -327,15 +317,6 @@ impl<R> HttpConnector<R> {
         cfg.local_address_ipv6 = v6;
     }
 
-    /// Set that all sockets are bound to the configured IPv4 or IPv6 address (depending on host's
-    /// preferences) before connection.
-    #[inline]
-    pub fn set_local_addresses(&mut self, addr_ipv4: Ipv4Addr, addr_ipv6: Ipv6Addr) { unreachable!() 
-
-
-
-
-}
 
     /// Set the connect timeout.
     ///
@@ -348,31 +329,7 @@ impl<R> HttpConnector<R> {
         self.config_mut().connect_timeout = dur;
     }
 
-    /// Set timeout for [RFC 6555 (Happy Eyeballs)][RFC 6555] algorithm.
-    ///
-    /// If hostname resolves to both IPv4 and IPv6 addresses and connection
-    /// cannot be established using preferred address family before timeout
-    /// elapses, then connector will in parallel attempt connection using other
-    /// address family.
-    ///
-    /// If `None`, parallel connection attempts are disabled.
-    ///
-    /// Default is 300 milliseconds.
-    ///
-    /// [RFC 6555]: https://tools.ietf.org/html/rfc6555
-    #[inline]
-    pub fn set_happy_eyeballs_timeout(&mut self, dur: Option<Duration>) { unreachable!() 
 
-}
-
-    /// Set that all socket have `SO_REUSEADDR` set to the supplied value `reuse_address`.
-    ///
-    /// Default is `false`.
-    #[inline]
-    pub fn set_reuse_address(&mut self, reuse_address: bool) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Sets the name of the interface to bind sockets produced by this
     /// connector.
@@ -605,10 +562,6 @@ where
 }
 
 impl HttpInfo {
-    /// Get the remote address of the transport used.
-    pub fn remote_addr(&self) -> SocketAddr { unreachable!() 
-
-}
 
     /// Get the local address of the transport used.
     pub fn local_addr(&self) -> SocketAddr { unreachable!() 

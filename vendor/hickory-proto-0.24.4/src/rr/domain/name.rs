@@ -268,26 +268,6 @@ impl Name {
         }
     }
 
-    /// Trims off the first part of the name, to help with searching for the domain piece
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::str::FromStr;
-    /// use hickory_proto::rr::domain::Name;
-    ///
-    /// let example_com = Name::from_str("example.com.").unwrap();
-    /// assert_eq!(example_com.base_name(), Name::from_str("com.").unwrap());
-    /// assert_eq!(Name::from_str("com.").unwrap().base_name(), Name::root());
-    /// assert_eq!(Name::root().base_name(), Name::root());
-    /// ```
-    pub fn base_name(&self) -> Self { unreachable!() 
-
-
-
-
-
-}
 
     /// Trims to the number of labels specified
     ///
@@ -700,26 +680,8 @@ impl Name {
         self.label_ends.len().cmp(&other.label_ends.len())
     }
 
-    /// Case sensitive comparison
-    pub fn cmp_case(&self, other: &Self) -> Ordering { unreachable!() 
-
-}
-
-    /// Compares the Names, in a case sensitive manner
-    pub fn eq_case(&self, other: &Self) -> bool { unreachable!() 
-
-}
-
-    /// Converts this name into an ascii safe string.
-    ///
-    /// If the name is an IDNA name, then the name labels will be returned with the `xn--` prefix.
-    ///  see `to_utf8` or the `Display` impl for methods which convert labels to utf8.
-    pub fn to_ascii(&self) -> String { unreachable!() 
 
 
-
-
-}
 
     /// Converts the Name labels to the utf8 String form.
     ///
@@ -730,65 +692,6 @@ impl Name {
         format!("{self}")
     }
 
-    /// Converts a *.arpa Name in a PTR record back into an IpNet if possible.
-    pub fn parse_arpa_name(&self) -> Result<IpNet, ProtoError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     fn write_labels<W: Write, E: LabelEnc>(&self, f: &mut W) -> Result<(), fmt::Error> {
         let mut iter = self.iter().map(|b| Label::from_raw_bytes(b).unwrap());
@@ -829,62 +732,7 @@ impl Name {
         LOCALHOST_usage.zone_of(self)
     }
 
-    /// True if the first label of this name is the wildcard, i.e. '*'
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use std::str::FromStr;
-    /// use hickory_proto::rr::Name;
-    ///
-    /// let name = Name::from_str("www.example.com").unwrap();
-    /// assert!(!name.is_wildcard());
-    ///
-    /// let name = Name::from_str("*.example.com").unwrap();
-    /// assert!(name.is_wildcard());
-    ///
-    /// let name = Name::root();
-    /// assert!(!name.is_wildcard());
-    /// ```
-    pub fn is_wildcard(&self) -> bool { unreachable!() 
 
-}
-
-    /// Converts a name to a wildcard, by replacing the first label with `*`
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use std::str::FromStr;
-    /// use hickory_proto::rr::Name;
-    ///
-    /// let name = Name::from_str("www.example.com").unwrap().into_wildcard();
-    /// assert_eq!(name, Name::from_str("*.example.com.").unwrap());
-    ///
-    /// // does nothing if the root
-    /// let name = Name::root().into_wildcard();
-    /// assert_eq!(name, Name::root());
-    /// ```
-    pub fn into_wildcard(self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl std::fmt::Debug for Name {

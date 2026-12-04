@@ -87,11 +87,6 @@ where
         })
     }
 
-    /// Parse the Mach-O file for the given image from the dyld shared cache.
-    /// This will read different sections from different subcaches, if necessary.
-    pub fn parse_dyld_cache_image<'cache, E: Endian>(
-        image: &DyldCacheImage<'data, 'cache, E, R>,
-    ) -> Result<Self> { unreachable!() 
 
 
 
@@ -100,113 +95,6 @@ where
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Return the section at the given index.
-    #[inline]
-    pub(super) fn section_internal(
-        &self,
-        index: SectionIndex,
-    ) -> Result<&MachOSectionInternal<'data, Mach, R>> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Returns the endianness.
-    pub fn endian(&self) -> Mach::Endian { unreachable!() 
-
-}
-
-    /// Returns the raw data.
-    pub fn data(&self) -> R { unreachable!() 
-
-}
-
-    /// Returns the raw Mach-O file header.
-    #[deprecated(note = "Use `macho_header` instead")]
-    pub fn raw_header(&self) -> &'data Mach { unreachable!() 
-
-}
-
-    /// Get the raw Mach-O file header.
-    pub fn macho_header(&self) -> &'data Mach { unreachable!() 
-
-}
-
-    /// Get the Mach-O load commands.
-    pub fn macho_load_commands(&self) -> Result<LoadCommandIterator<'data, Mach::Endian>> { unreachable!() 
-
-
-}
-
-    /// Get the Mach-O symbol table.
-    ///
-    /// Returns an empty symbol table if the file has no symbol table.
-    pub fn macho_symbol_table(&self) -> &SymbolTable<'data, Mach, R> { unreachable!() 
-
-}
-
-    /// Return the `LC_BUILD_VERSION` load command if present.
-    pub fn build_version(&self) -> Result<Option<&'data macho::BuildVersionCommand<Mach::Endian>>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'data, Mach, R> read::private::Sealed for MachOFile<'data, Mach, R>

@@ -419,12 +419,6 @@ impl<T> Bucket<T> {
         }
     }
 
-    /// Acquires the underlying non-null pointer `*mut T` to `data`.
-    #[inline]
-    fn as_non_null(&self) -> NonNull<T> { unreachable!() 
-
-
-}
 
     /// Create a new [`Bucket`] that is offset from the `self` by the given
     /// `offset`. The pointer calculation is performed by calculating the
@@ -651,11 +645,6 @@ impl<T, A: Allocator> RawTable<T, A> {
         }
     }
 
-    /// Returns a reference to the underlying allocator.
-    #[inline]
-    pub(crate) fn allocator(&self) -> &A { unreachable!() 
-
-}
 
     /// Returns pointer to one past last `data` element in the table as viewed from
     /// the start point of the allocation.
@@ -693,17 +682,6 @@ impl<T, A: Allocator> RawTable<T, A> {
 
 }
 
-    /// Returns the total amount of memory allocated internally by the hash
-    /// table, in bytes.
-    ///
-    /// The returned number is informational only. It is intended to be
-    /// primarily used for memory profiling.
-    #[inline]
-    pub(crate) fn allocation_size(&self) -> usize { unreachable!() 
-
-
-
-}
 
     /// Returns the index of a bucket from a `Bucket`.
     #[inline]
@@ -1230,91 +1208,11 @@ impl<T, A: Allocator> RawTable<T, A> {
         }
     }
 
-    /// Gets a reference to an element in the table at the given bucket index.
-    #[inline]
-    pub(crate) fn get_bucket(&self, index: usize) -> Option<&T> { unreachable!() 
 
 
 
 
 
-
-
-}
-
-    /// Gets a mutable reference to an element in the table at the given bucket index.
-    #[inline]
-    pub(crate) fn get_bucket_mut(&mut self, index: usize) -> Option<&mut T> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Returns a pointer to an element in the table, but only after verifying that
-    /// the index is in-bounds and the bucket is occupied.
-    #[inline]
-    pub(crate) fn checked_bucket(&self, index: usize) -> Option<Bucket<T>> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Attempts to get mutable references to `N` entries in the table at once.
-    ///
-    /// Returns an array of length `N` with the results of each query.
-    ///
-    /// At most one mutable reference will be returned to any entry. `None` will be returned if any
-    /// of the hashes are duplicates. `None` will be returned if the hash is not found.
-    ///
-    /// The `eq` argument should be a closure such that `eq(i, k)` returns true if `k` is equal to
-    /// the `i`th key to be looked up.
-    pub(crate) fn get_disjoint_mut<const N: usize>(
-        &mut self,
-        hashes: [u64; N],
-        eq: impl FnMut(usize, &T) -> bool,
-    ) -> [Option<&'_ mut T>; N] { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub(crate) unsafe fn get_disjoint_unchecked_mut<const N: usize>(
-        &mut self,
-        hashes: [u64; N],
-        eq: impl FnMut(usize, &T) -> bool,
-    ) -> [Option<&'_ mut T>; N] { unreachable!() 
-
-
-}
-
-    unsafe fn get_disjoint_mut_pointers<const N: usize>(
-        &mut self,
-        hashes: [u64; N],
-        mut eq: impl FnMut(usize, &T) -> bool,
-    ) -> [Option<NonNull<T>>; N] { unreachable!() 
-
-
-
-
-}
 
     /// Returns the number of elements the map can hold without reallocating.
     ///
@@ -3152,32 +3050,6 @@ impl RawTableInner {
         )
     }
 
-    /// Returns the total amount of memory allocated internally by the hash
-    /// table, in bytes.
-    ///
-    /// The returned number is informational only. It is intended to be
-    /// primarily used for memory profiling.
-    ///
-    /// # Safety
-    ///
-    /// The `table_layout` must be the same [`TableLayout`] as the `TableLayout`
-    /// that was used to allocate this table. Failure to comply with this condition
-    /// may result in [`undefined behavior`].
-    ///
-    ///
-    /// [`undefined behavior`]: https://doc.rust-lang.org/reference/behavior-considered-undefined.html
-    #[inline]
-    unsafe fn allocation_size_or_zero(&self, table_layout: TableLayout) -> usize { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Marks all table buckets as empty without dropping their contents.
     #[inline]

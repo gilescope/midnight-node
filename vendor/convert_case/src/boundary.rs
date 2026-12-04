@@ -327,44 +327,6 @@ impl Boundary {
         [Boundary::DigitLower, Boundary::DigitUpper]
     }
 
-    /// Returns a list of all boundaries that are identified within the given string.
-    /// Could be a short of writing out all the boundaries in a list directly.  This will not
-    /// identify boundary `UpperLower` if it also used as part of `Acronym`.
-    ///
-    /// If you want to be very explicit and not overlap boundaries, it is recommended to use a colon
-    /// character.
-    /// ```
-    /// # use convert_case::Boundary;
-    /// assert_eq!(
-    ///     Boundary::defaults_from("aA8a -"),
-    ///     vec![
-    ///         Boundary::Hyphen,
-    ///         Boundary::Space,
-    ///         Boundary::LowerUpper,
-    ///         Boundary::UpperDigit,
-    ///         Boundary::DigitLower,
-    ///     ],
-    /// );
-    /// assert_eq!(
-    ///     Boundary::defaults_from("bD:0B:_:AAa"),
-    ///     vec![
-    ///         Boundary::Underscore,
-    ///         Boundary::LowerUpper,
-    ///         Boundary::DigitUpper,
-    ///         Boundary::Acronym,
-    ///     ],
-    /// );
-    /// ```
-    pub fn defaults_from(pattern: &str) -> Vec<Boundary> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 /// Split an identifier into a list of words using the list of boundaries.

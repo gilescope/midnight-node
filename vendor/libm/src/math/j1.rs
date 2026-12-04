@@ -59,48 +59,6 @@ use super::{cos, fabs, get_high_word, get_low_word, log, sin, sqrt};
 const INVSQRTPI: f64 = 5.64189583547756279280e-01; /* 0x3FE20DD7, 0x50429B6D */
 const TPI: f64 = 6.36619772367581382433e-01; /* 0x3FE45F30, 0x6DC9C883 */
 
-fn common(ix: u32, x: f64, y1: bool, sign: bool) -> f64 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /* R0/S0 on [0,2] */
 const R00: f64 = -6.25000000000000000000e-02; /* 0xBFB00000, 0x00000000 */
@@ -274,36 +232,6 @@ const PS2: [f64; 5] = [
     8.36463893371618283368e+00, /* 0x4020BAB1, 0xF44E5192 */
 ];
 
-fn pone(x: f64) -> f64 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /* For x >= 8, the asymptotic expansions of qone is
  *      3/8 s - 105/1024 s^3 - ..., where s = 1/x.
@@ -386,33 +314,3 @@ const QS2: [f64; 6] = [
     -4.95949898822628210127e+00, /* 0xC013D686, 0xE71BE86B */
 ];
 
-fn qone(x: f64) -> f64 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

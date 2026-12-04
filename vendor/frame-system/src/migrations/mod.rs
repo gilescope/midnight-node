@@ -67,55 +67,5 @@ type Account<V, T: Config> = StorageMap<
 	AccountInfo<<V as V2ToV3>::Nonce, <V as V2ToV3>::AccountData>,
 >;
 
-/// Migrate from unique `u8` reference counting to triple `u32` reference counting.
-pub fn migrate_from_single_u8_to_triple_ref_count<V: V2ToV3, T: Config>() -> Weight { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Migrate from unique `u32` reference counting to triple `u32` reference counting.
-pub fn migrate_from_single_to_triple_ref_count<V: V2ToV3, T: Config>() -> Weight { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Migrate from dual `u32` reference counting to triple `u32` reference counting.
-pub fn migrate_from_dual_to_triple_ref_count<V: V2ToV3, T: Config>() -> Weight { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

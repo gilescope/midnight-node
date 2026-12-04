@@ -350,18 +350,6 @@ impl<'a, S: Spec> From<&'a RiAbsoluteString<S>> for NormalizationInput<'a> {
 }
 
 impl NormalizationInput<'_> {
-    /// Checks if the path is normalizable by RFC 3986 algorithm.
-    ///
-    /// Returns `Ok(())` when normalizable, returns `Err(_)` if not.
-    pub(crate) fn ensure_rfc3986_normalizable(&self) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 /// Writable as a normalized IRI.
@@ -571,56 +559,10 @@ impl<'a, T: ?Sized> Normalized<'a, T> {
         }
     }
 
-    /// Enables the normalization.
-    ///
-    /// This lets the normalizer apply the case normalization, percent-encoding
-    /// normalization, and dot segments removal.
-    #[inline]
-    pub fn enable_normalization(&mut self) { unreachable!() 
-
-}
-
-    /// Enables the normalization that preserve relative path under some condition.
-    ///
-    /// Note that this normalization algorithm is not compatible with RFC 3986
-    /// algorithm for some inputs.
-    ///
-    /// See [`RiStr::normalize_but_preserve_authorityless_relative_path()`]
-    /// for detail.
-    #[inline]
-    pub fn enable_normalization_preserving_authorityless_relative_path(&mut self) { unreachable!() 
-
-}
-
-    /// Returns `Self` with normalization enabled.
-    #[inline]
-    #[must_use]
-    pub fn and_normalize(mut self) -> Self { unreachable!() 
 
 
-}
-
-    /// Returns `Self` with special normalization enabled.
-    ///
-    /// Note that this normalization algorithm is not compatible with RFC 3986
-    /// algorithm for some inputs.
-    ///
-    /// See [`RiStr::normalize_but_preserve_authorityless_relative_path()`]
-    /// for detail.
-    #[inline]
-    #[must_use]
-    pub fn and_normalize_but_preserve_authorityless_relative_path(mut self) -> Self { unreachable!() 
 
 
-}
-
-    /// Checks if the path is normalizable by RFC 3986 algorithm.
-    ///
-    /// Returns `Ok(())` when normalizable, returns `Err(_)` if not.
-    #[inline]
-    pub fn ensure_rfc3986_normalizable(&self) -> Result<(), Error> { unreachable!() 
-
-}
 }
 
 impl<S: Spec> fmt::Display for Normalized<'_, RiStr<S>> {

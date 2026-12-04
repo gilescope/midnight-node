@@ -128,39 +128,6 @@ impl FromFieldRepr for [u8; 32] {
 }
 }
 
-/// Converts a sequence of field elements into a corresponding byte vector.
-/// Guarantees that the results [`FieldRepr`] matches the input.
-pub fn bytes_from_field_repr(repr: &mut &[Fr], n: usize) -> Option<Vec<u8>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl FieldRepr for [u8] {
     fn field_repr<W: MemWrite<Fr>>(&self, writer: &mut W) {

@@ -34,21 +34,7 @@ pub enum OnceState {
 }
 
 impl OnceState {
-    /// Returns whether the associated `Once` has been poisoned.
-    ///
-    /// Once an initialization routine for a `Once` has panicked it will forever
-    /// indicate to future forced initialization routines that it is poisoned.
-    #[inline]
-    pub fn poisoned(self) -> bool { unreachable!() 
 
-}
-
-    /// Returns whether the associated `Once` has successfully executed a
-    /// closure.
-    #[inline]
-    pub fn done(self) -> bool { unreachable!() 
-
-}
 }
 
 /// A synchronization primitive which can be used to run a one-time
@@ -83,20 +69,6 @@ impl Once {
         Once(AtomicU8::new(0))
     }
 
-    /// Returns the current state of this `Once`.
-    #[inline]
-    pub fn state(&self) -> OnceState { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Performs an initialization routine once and only once. The given closure
     /// will be executed if this is the first time `call_once` has been called,
@@ -160,29 +132,6 @@ impl Once {
         self.call_once_slow(false, &mut |_| unsafe { f.take().unchecked_unwrap()() });
     }
 
-    /// Performs the same function as `call_once` except ignores poisoning.
-    ///
-    /// If this `Once` has been poisoned (some initialization panicked) then
-    /// this function will continue to attempt to call initialization functions
-    /// until one of them doesn't panic.
-    ///
-    /// The closure `f` is yielded a structure which can be used to query the
-    /// state of this `Once` (whether initialization has previously panicked or
-    /// not).
-    #[inline]
-    pub fn call_once_force<F>(&self, f: F)
-    where
-        F: FnOnce(OnceState),
-    { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     // This is a non-generic function to reduce the monomorphization cost of
     // using `call_once` (this isn't exactly a trivial or small implementation).

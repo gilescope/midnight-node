@@ -62,15 +62,7 @@ impl SubscriptionLagged {
 
 }
 
-	/// A message has been missed.
-	pub(crate) fn set_lagged(&self) { unreachable!() 
 
-}
-
-	/// Check whether the subscription has missed a message.
-	pub(crate) fn has_lagged(&self) -> bool { unreachable!() 
-
-}
 }
 
 // Re-exports for the `rpc_params` macro.
@@ -292,40 +284,7 @@ impl<Notif> Subscription<Notif> {
 
 }
 
-	/// Unsubscribe and consume the subscription.
-	pub async fn unsubscribe(mut self) -> Result<(), Error> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// The reason why the subscription was closed.
-	///
-	/// Returns Some(reason) is the subscription was closed otherwise
-	/// None is returned.
-	pub fn close_reason(&self) -> Option<SubscriptionCloseReason> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Batch request message.
@@ -467,15 +426,7 @@ impl RequestIdManager {
 
 }
 
-	/// Attempts to get the next request ID.
-	pub fn next_request_id(&self) -> Id<'static> { unreachable!() 
 
-}
-
-	/// Get a handle to the `IdKind`.
-	pub fn as_id_kind(&self) -> IdKind { unreachable!() 
-
-}
 }
 
 /// JSON-RPC request object id data type.
@@ -488,13 +439,6 @@ pub enum IdKind {
 }
 
 impl IdKind {
-	/// Generate an `Id` from number.
-	pub fn into_id(self, id: u64) -> Id<'static> { unreachable!() 
-
-
-
-
-}
 }
 
 #[derive(Debug)]
@@ -513,15 +457,6 @@ impl CurrentId {
 }
 }
 
-/// Generate a range of IDs to be used in a batch request.
-pub fn generate_batch_id_range(id: Id, len: u64) -> Result<Range<u64>, Error> { unreachable!() 
-
-
-
-
-
-
-}
 
 /// Represent a single entry in a batch response.
 pub type BatchEntry<'a, R> = Result<R, ErrorObject<'a>>;
@@ -550,15 +485,7 @@ impl<'a, R: fmt::Debug + 'a> BatchResponse<'a, R> {
 
 }
 
-	/// Get the number of successful calls in the batch.
-	pub fn num_successful_calls(&self) -> usize { unreachable!() 
 
-}
-
-	/// Get the number of failed calls in the batch.
-	pub fn num_failed_calls(&self) -> usize { unreachable!() 
-
-}
 
 	/// Returns `Ok(iterator)` if all responses were successful
 	/// otherwise `Err(iterator)` is returned.
@@ -643,10 +570,3 @@ impl Stream for SubscriptionReceiver {
 }
 }
 
-fn subscription_channel(max_buf_size: usize) -> (SubscriptionSender, SubscriptionReceiver) { unreachable!() 
-
-
-
-
-
-}

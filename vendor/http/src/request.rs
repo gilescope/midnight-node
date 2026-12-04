@@ -231,116 +231,10 @@ impl Request<()> {
 
 }
 
-    /// Creates a new `Builder` initialized with a PUT method and the given URI.
-    ///
-    /// This method returns an instance of `Builder` which can be used to
-    /// create a `Request`.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use http::*;
-    ///
-    /// let request = Request::put("https://www.rust-lang.org/")
-    ///     .body(())
-    ///     .unwrap();
-    /// ```
-    pub fn put<T>(uri: T) -> Builder
-    where
-        T: TryInto<Uri>,
-        <T as TryInto<Uri>>::Error: Into<crate::Error>,
-    { unreachable!() 
 
-}
 
-    /// Creates a new `Builder` initialized with a POST method and the given URI.
-    ///
-    /// This method returns an instance of `Builder` which can be used to
-    /// create a `Request`.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use http::*;
-    ///
-    /// let request = Request::post("https://www.rust-lang.org/")
-    ///     .body(())
-    ///     .unwrap();
-    /// ```
-    pub fn post<T>(uri: T) -> Builder
-    where
-        T: TryInto<Uri>,
-        <T as TryInto<Uri>>::Error: Into<crate::Error>,
-    { unreachable!() 
 
-}
 
-    /// Creates a new `Builder` initialized with a DELETE method and the given URI.
-    ///
-    /// This method returns an instance of `Builder` which can be used to
-    /// create a `Request`.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use http::*;
-    ///
-    /// let request = Request::delete("https://www.rust-lang.org/")
-    ///     .body(())
-    ///     .unwrap();
-    /// ```
-    pub fn delete<T>(uri: T) -> Builder
-    where
-        T: TryInto<Uri>,
-        <T as TryInto<Uri>>::Error: Into<crate::Error>,
-    { unreachable!() 
-
-}
-
-    /// Creates a new `Builder` initialized with an OPTIONS method and the given URI.
-    ///
-    /// This method returns an instance of `Builder` which can be used to
-    /// create a `Request`.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use http::*;
-    ///
-    /// let request = Request::options("https://www.rust-lang.org/")
-    ///     .body(())
-    ///     .unwrap();
-    /// # assert_eq!(*request.method(), Method::OPTIONS);
-    /// ```
-    pub fn options<T>(uri: T) -> Builder
-    where
-        T: TryInto<Uri>,
-        <T as TryInto<Uri>>::Error: Into<crate::Error>,
-    { unreachable!() 
-
-}
-
-    /// Creates a new `Builder` initialized with a HEAD method and the given URI.
-    ///
-    /// This method returns an instance of `Builder` which can be used to
-    /// create a `Request`.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use http::*;
-    ///
-    /// let request = Request::head("https://www.rust-lang.org/")
-    ///     .body(())
-    ///     .unwrap();
-    /// ```
-    pub fn head<T>(uri: T) -> Builder
-    where
-        T: TryInto<Uri>,
-        <T as TryInto<Uri>>::Error: Into<crate::Error>,
-    { unreachable!() 
-
-}
 
     /// Creates a new `Builder` initialized with a CONNECT method and the given URI.
     ///
@@ -364,49 +258,7 @@ impl Request<()> {
 
 }
 
-    /// Creates a new `Builder` initialized with a PATCH method and the given URI.
-    ///
-    /// This method returns an instance of `Builder` which can be used to
-    /// create a `Request`.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use http::*;
-    ///
-    /// let request = Request::patch("https://www.rust-lang.org/")
-    ///     .body(())
-    ///     .unwrap();
-    /// ```
-    pub fn patch<T>(uri: T) -> Builder
-    where
-        T: TryInto<Uri>,
-        <T as TryInto<Uri>>::Error: Into<crate::Error>,
-    { unreachable!() 
 
-}
-
-    /// Creates a new `Builder` initialized with a TRACE method and the given URI.
-    ///
-    /// This method returns an instance of `Builder` which can be used to
-    /// create a `Request`.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use http::*;
-    ///
-    /// let request = Request::trace("https://www.rust-lang.org/")
-    ///     .body(())
-    ///     .unwrap();
-    /// ```
-    pub fn trace<T>(uri: T) -> Builder
-    where
-        T: TryInto<Uri>,
-        <T as TryInto<Uri>>::Error: Into<crate::Error>,
-    { unreachable!() 
-
-}
 }
 
 impl<T> Request<T> {
@@ -625,20 +477,6 @@ impl<T> Request<T> {
 
 }
 
-    /// Consumes the request, returning just the body.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use http::Request;
-    /// let request = Request::new(10);
-    /// let body = request.into_body();
-    /// assert_eq!(body, 10);
-    /// ```
-    #[inline]
-    pub fn into_body(self) -> T { unreachable!() 
-
-}
 
     /// Consumes the request returning the head and body parts.
     ///
@@ -771,24 +609,6 @@ impl Builder {
         })
     }
 
-    /// Get the HTTP Method for this request.
-    ///
-    /// By default this is `GET`. If builder has error, returns None.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use http::*;
-    ///
-    /// let mut req = Request::builder();
-    /// assert_eq!(req.method_ref(),Some(&Method::GET));
-    ///
-    /// req = req.method("POST");
-    /// assert_eq!(req.method_ref(),Some(&Method::POST));
-    /// ```
-    pub fn method_ref(&self) -> Option<&Method> { unreachable!() 
-
-}
 
     /// Set the URI for this request.
     ///
@@ -815,24 +635,6 @@ impl Builder {
         })
     }
 
-    /// Get the URI for this request
-    ///
-    /// By default this is `/`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use http::*;
-    ///
-    /// let mut req = Request::builder();
-    /// assert_eq!(req.uri_ref().unwrap(), "/" );
-    ///
-    /// req = req.uri("https://www.rust-lang.org/");
-    /// assert_eq!(req.uri_ref().unwrap(), "https://www.rust-lang.org/" );
-    /// ```
-    pub fn uri_ref(&self) -> Option<&Uri> { unreachable!() 
-
-}
 
     /// Set the HTTP version for this request.
     ///
@@ -855,24 +657,6 @@ impl Builder {
         })
     }
 
-    /// Get the HTTP version for this request
-    ///
-    /// By default this is HTTP/1.1.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use http::*;
-    ///
-    /// let mut req = Request::builder();
-    /// assert_eq!(req.version_ref().unwrap(), &Version::HTTP_11 );
-    ///
-    /// req = req.version(Version::HTTP_2);
-    /// assert_eq!(req.version_ref().unwrap(), &Version::HTTP_2 );
-    /// ```
-    pub fn version_ref(&self) -> Option<&Version> { unreachable!() 
-
-}
 
     /// Appends a header to this request builder.
     ///
@@ -907,45 +691,7 @@ impl Builder {
 
 }
 
-    /// Get header on this request builder.
-    /// when builder has error returns None
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use http::Request;
-    /// let req = Request::builder()
-    ///     .header("Accept", "text/html")
-    ///     .header("X-Custom-Foo", "bar");
-    /// let headers = req.headers_ref().unwrap();
-    /// assert_eq!( headers["Accept"], "text/html" );
-    /// assert_eq!( headers["X-Custom-Foo"], "bar" );
-    /// ```
-    pub fn headers_ref(&self) -> Option<&HeaderMap<HeaderValue>> { unreachable!() 
 
-}
-
-    /// Get headers on this request builder.
-    ///
-    /// When builder has error returns None.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use http::{header::HeaderValue, Request};
-    /// let mut req = Request::builder();
-    /// {
-    ///   let headers = req.headers_mut().unwrap();
-    ///   headers.insert("Accept", HeaderValue::from_static("text/html"));
-    ///   headers.insert("X-Custom-Foo", HeaderValue::from_static("bar"));
-    /// }
-    /// let headers = req.headers_ref().unwrap();
-    /// assert_eq!( headers["Accept"], "text/html" );
-    /// assert_eq!( headers["X-Custom-Foo"], "bar" );
-    /// ```
-    pub fn headers_mut(&mut self) -> Option<&mut HeaderMap<HeaderValue>> { unreachable!() 
-
-}
 
     /// Adds an extension to this builder
     ///
@@ -972,40 +718,7 @@ impl Builder {
         })
     }
 
-    /// Get a reference to the extensions for this request builder.
-    ///
-    /// If the builder has an error, this returns `None`.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use http::Request;
-    /// let req = Request::builder().extension("My Extension").extension(5u32);
-    /// let extensions = req.extensions_ref().unwrap();
-    /// assert_eq!(extensions.get::<&'static str>(), Some(&"My Extension"));
-    /// assert_eq!(extensions.get::<u32>(), Some(&5u32));
-    /// ```
-    pub fn extensions_ref(&self) -> Option<&Extensions> { unreachable!() 
 
-}
-
-    /// Get a mutable reference to the extensions for this request builder.
-    ///
-    /// If the builder has an error, this returns `None`.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use http::Request;
-    /// let mut req = Request::builder().extension("My Extension");
-    /// let mut extensions = req.extensions_mut().unwrap();
-    /// assert_eq!(extensions.get::<&'static str>(), Some(&"My Extension"));
-    /// extensions.insert(5u32);
-    /// assert_eq!(extensions.get::<u32>(), Some(&5u32));
-    /// ```
-    pub fn extensions_mut(&mut self) -> Option<&mut Extensions> { unreachable!() 
-
-}
 
     /// "Consumes" this builder, using the provided `body` to return a
     /// constructed `Request`.

@@ -96,12 +96,6 @@ impl Global {
 
 }
 
-    fn _new(store: &mut StoreOpaque, ty: GlobalType, val: Val) -> Result<Global> { unreachable!() 
-
-
-
-
-}
 
     pub(crate) fn new_host(store: &StoreOpaque, index: DefinedGlobalIndex) -> Global {
         Global {
@@ -123,14 +117,6 @@ impl Global {
         }
     }
 
-    /// Returns the underlying type of this `global`.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `store` does not own this global.
-    pub fn ty(&self, store: impl AsContext) -> GlobalType { unreachable!() 
-
-}
 
     pub(crate) fn _ty(&self, store: &StoreOpaque) -> GlobalType {
         GlobalType::from_wasmtime_global(store.engine(), self.wasmtime_ty(store))

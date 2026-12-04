@@ -160,13 +160,7 @@ impl TestArgs {
 
 }
 
-    pub fn migrator(&mut self, migrator: &'static Migrator) { unreachable!() 
 
-}
-
-    pub fn fixtures(&mut self, fixtures: &'static [TestFixture]) { unreachable!() 
-
-}
 }
 
 impl TestTermination for () {

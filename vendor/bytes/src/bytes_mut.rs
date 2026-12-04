@@ -786,65 +786,6 @@ impl BytesMut {
         true
     }
 
-    /// Attempts to cheaply reclaim already allocated capacity for at least `additional` more
-    /// bytes to be inserted into the given `BytesMut` and returns `true` if it succeeded.
-    ///
-    /// `try_reclaim` behaves exactly like `reserve`, except that it never allocates new storage
-    /// and returns a `bool` indicating whether it was successful in doing so:
-    ///
-    /// `try_reclaim` returns false under these conditions:
-    ///  - The spare capacity left is less than `additional` bytes AND
-    ///  - The existing allocation cannot be reclaimed cheaply or it was less than
-    ///    `additional` bytes in size
-    ///
-    /// Reclaiming the allocation cheaply is possible if the `BytesMut` has no outstanding
-    /// references through other `BytesMut`s or `Bytes` which point to the same underlying
-    /// storage.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use bytes::BytesMut;
-    ///
-    /// let mut buf = BytesMut::with_capacity(64);
-    /// assert_eq!(true, buf.try_reclaim(64));
-    /// assert_eq!(64, buf.capacity());
-    ///
-    /// buf.extend_from_slice(b"abcd");
-    /// let mut split = buf.split();
-    /// assert_eq!(60, buf.capacity());
-    /// assert_eq!(4, split.capacity());
-    /// assert_eq!(false, split.try_reclaim(64));
-    /// assert_eq!(false, buf.try_reclaim(64));
-    /// // The split buffer is filled with "abcd"
-    /// assert_eq!(false, split.try_reclaim(4));
-    /// // buf is empty and has capacity for 60 bytes
-    /// assert_eq!(true, buf.try_reclaim(60));
-    ///
-    /// drop(buf);
-    /// assert_eq!(false, split.try_reclaim(64));
-    ///
-    /// split.clear();
-    /// assert_eq!(4, split.capacity());
-    /// assert_eq!(true, split.try_reclaim(64));
-    /// assert_eq!(64, split.capacity());
-    /// ```
-    // I tried splitting out try_reclaim_inner after the short circuits, but it was inlined
-    // regardless with Rust 1.78.0 so probably not worth it
-    #[inline]
-    #[must_use = "consider BytesMut::reserve if you need an infallible reservation"]
-    pub fn try_reclaim(&mut self, additional: usize) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Appends given bytes to this `BytesMut`.
     ///

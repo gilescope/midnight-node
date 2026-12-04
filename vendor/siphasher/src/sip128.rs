@@ -116,27 +116,8 @@ impl SipHasher {
 
 }
 
-    /// Creates a `SipHasher` that is keyed off the provided keys.
-    #[inline]
-    pub fn new_with_keys(key0: u64, key1: u64) -> SipHasher { unreachable!() 
-
-}
-
-    /// Creates a `SipHasher` from a 16 byte key.
-    pub fn new_with_key(key: &[u8; 16]) -> SipHasher { unreachable!() 
 
 
-
-
-
-
-
-}
-
-    /// Get the keys used by this hasher
-    pub fn keys(&self) -> (u64, u64) { unreachable!() 
-
-}
 
     /// Get the key used by this hasher as a 16 byte vector
     pub fn key(&self) -> [u8; 16] { unreachable!() 
@@ -146,13 +127,6 @@ impl SipHasher {
 
 }
 
-    /// Hash a byte array - This is the easiest and safest way to use SipHash.
-    #[inline]
-    pub fn hash(&self, bytes: &[u8]) -> Hash128 { unreachable!() 
-
-
-
-}
 }
 
 impl Hasher128 for SipHasher {
@@ -189,10 +163,6 @@ impl SipHasher13 {
         Self::new_with_keys(key0, key1)
     }
 
-    /// Get the keys used by this hasher
-    pub fn keys(&self) -> (u64, u64) { unreachable!() 
-
-}
 
     /// Get the key used by this hasher as a 16 byte vector
     pub fn key(&self) -> [u8; 16] { unreachable!() 
@@ -202,13 +172,6 @@ impl SipHasher13 {
 
 }
 
-    /// Hash a byte array - This is the easiest and safest way to use SipHash.
-    #[inline]
-    pub fn hash(&self, bytes: &[u8]) -> Hash128 { unreachable!() 
-
-
-
-}
 }
 
 impl Hasher128 for SipHasher13 {
@@ -226,29 +189,8 @@ impl SipHasher24 {
 
 }
 
-    /// Creates a `SipHasher24` that is keyed off the provided keys.
-    #[inline]
-    pub fn new_with_keys(key0: u64, key1: u64) -> SipHasher24 { unreachable!() 
 
 
-
-}
-
-    /// Creates a `SipHasher24` from a 16 byte key.
-    pub fn new_with_key(key: &[u8; 16]) -> SipHasher24 { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Get the keys used by this hasher
-    pub fn keys(&self) -> (u64, u64) { unreachable!() 
-
-}
 
     /// Get the key used by this hasher as a 16 byte vector
     pub fn key(&self) -> [u8; 16] { unreachable!() 
@@ -258,13 +200,6 @@ impl SipHasher24 {
 
 }
 
-    /// Hash a byte array - This is the easiest and safest way to use SipHash.
-    #[inline]
-    pub fn hash(&self, bytes: &[u8]) -> Hash128 { unreachable!() 
-
-
-
-}
 }
 
 impl Hasher128 for SipHasher24 {
@@ -317,31 +252,6 @@ impl<S: Sip> Hasher<S> {
     // behaviour. After any byte-swapping, the input must be zero-extended to
     // 64-bits. The caller is responsible for the byte-swapping and
     // zero-extension.
-    #[inline]
-    fn short_write<T>(&mut self, _x: T, x: u64) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<S: Sip> Hasher<S> {

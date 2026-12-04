@@ -83,10 +83,6 @@ where
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>> + SignPrimitive<C>,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    /// Generate a cryptographically random [`SigningKey`].
-    pub fn random(rng: &mut impl CryptoRngCore) -> Self { unreachable!() 
-
-}
 
     /// Initialize signing key from a raw scalar serialized as a byte array.
     pub fn from_bytes(bytes: &FieldBytes<C>) -> Result<Self> { unreachable!() 
@@ -107,16 +103,6 @@ where
 
 }
 
-    /// Borrow the secret [`NonZeroScalar`] value for this key.
-    ///
-    /// # ⚠️ Warning
-    ///
-    /// This value is key material.
-    ///
-    /// Please treat it with the care it deserves!
-    pub fn as_nonzero_scalar(&self) -> &NonZeroScalar<C> { unreachable!() 
-
-}
 
     /// Get the [`VerifyingKey`] which corresponds to this [`SigningKey`].
     #[cfg(feature = "verifying")]

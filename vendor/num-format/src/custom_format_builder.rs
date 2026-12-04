@@ -82,13 +82,6 @@ impl CustomFormatBuilder {
 
 }
 
-    /// Sets the [`Grouping`] used to separate digits.
-    ///
-    /// [`Grouping`]: enum.Grouping.html
-    pub fn grouping(mut self, value: Grouping) -> Self { unreachable!() 
-
-
-}
 
     /// Sets the string representation of infinity.
     pub fn infinity<S>(mut self, s: S) -> Self

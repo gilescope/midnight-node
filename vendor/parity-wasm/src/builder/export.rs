@@ -23,10 +23,6 @@ impl Default for ExportBuilder {
 }
 
 impl<F> ExportBuilder<F> {
-	/// New export entry builder in the specified chained context
-	pub fn with_callback(callback: F) -> Self { unreachable!() 
-
-}
 
 	/// Set the field name of the export entry
 	pub fn field(mut self, field: &str) -> Self { unreachable!() 
@@ -34,16 +30,7 @@ impl<F> ExportBuilder<F> {
 
 }
 
-	/// Specify the internal module mapping for this entry
-	pub fn with_internal(mut self, external: elements::Internal) -> Self { unreachable!() 
 
-
-}
-
-	/// Start the internal builder for this export entry
-	pub fn internal(self) -> ExportInternalBuilder<Self> { unreachable!() 
-
-}
 }
 
 impl<F> ExportBuilder<F>
@@ -73,22 +60,8 @@ impl<F> ExportInternalBuilder<F>
 where
 	F: Invoke<elements::Internal>,
 {
-	/// New export entry internal mapping for the chained context
-	pub fn with_callback(callback: F) -> Self { unreachable!() 
-
-}
-
-	/// Map to function by index
-	pub fn func(mut self, index: u32) -> F::Result { unreachable!() 
 
 
-}
-
-	/// Map to memory
-	pub fn memory(mut self, index: u32) -> F::Result { unreachable!() 
-
-
-}
 
 	/// Map to table
 	pub fn table(mut self, index: u32) -> F::Result { unreachable!() 

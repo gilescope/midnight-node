@@ -151,13 +151,6 @@ where
         JobRef::new(Box::into_raw(self))
     }
 
-    /// Creates a static `JobRef` from this job.
-    pub(super) fn into_static_job_ref(self: Box<Self>) -> JobRef
-    where
-        BODY: 'static,
-    { unreachable!() 
-
-}
 }
 
 impl<BODY> Job for HeapJob<BODY>
@@ -187,20 +180,7 @@ where
 
 }
 
-    /// Creates a `JobRef` from this job -- note that this hides all
-    /// lifetimes, so it is up to you to ensure that this JobRef
-    /// doesn't outlive any data that it closes over.
-    pub(super) unsafe fn as_job_ref(this: &Arc<Self>) -> JobRef { unreachable!() 
 
-}
-
-    /// Creates a static `JobRef` from this job.
-    pub(super) fn as_static_job_ref(this: &Arc<Self>) -> JobRef
-    where
-        BODY: 'static,
-    { unreachable!() 
-
-}
 }
 
 impl<BODY> Job for ArcJob<BODY>

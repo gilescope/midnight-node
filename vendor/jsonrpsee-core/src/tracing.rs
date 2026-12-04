@@ -8,47 +8,10 @@ const SERVER: &str = "jsonrpsee-server";
 pub mod client {
 	use super::*;
 
-	/// Helper for writing trace logs from str.
-	pub fn tx_log_from_str(s: impl AsRef<str>, max: u32) { unreachable!() 
 
 
 
 
-}
-
-	/// Helper for writing trace logs from JSON.
-	pub fn tx_log_from_json(s: &impl Serialize, max: u32) { unreachable!() 
-
-
-
-
-
-}
-
-	/// Helper for writing trace logs from str.
-	pub fn rx_log_from_str(s: impl AsRef<str>, max: u32) { unreachable!() 
-
-
-
-
-}
-
-	/// Helper for writing trace logs from JSON.
-	pub fn rx_log_from_json(s: &impl Serialize, max: u32) { unreachable!() 
-
-
-
-
-
-}
-
-	/// Helper for writing trace logs from bytes.
-	pub fn rx_log_from_bytes(bytes: &[u8], max: u32) { unreachable!() 
-
-
-
-
-}
 }
 
 /// Logging with jsonrpsee server target.
@@ -63,22 +26,7 @@ pub mod server {
 		}
 	}
 
-	/// Helper for writing trace logs from JSON.
-	pub fn tx_log_from_json(s: &impl Serialize, max: u32) { unreachable!() 
 
-
-
-
-
-}
-
-	/// Helper for writing trace logs from str.
-	pub fn rx_log_from_str(s: impl AsRef<str>, max: u32) { unreachable!() 
-
-
-
-
-}
 
 	/// Helper for writing trace logs from JSON.
 	pub fn rx_log_from_json(s: &impl Serialize, max: u32) {
@@ -89,13 +37,6 @@ pub mod server {
 		}
 	}
 
-	/// Helper for writing trace logs from bytes.
-	pub fn rx_log_from_bytes(bytes: &[u8], max: u32) { unreachable!() 
-
-
-
-
-}
 }
 
 /// Find the next char boundary to truncate at.

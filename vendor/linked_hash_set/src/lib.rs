@@ -146,24 +146,6 @@ impl<T: Hash + Eq> LinkedHashSet<T, RandomState> {
         }
     }
 
-    /// Creates an empty `LinkedHashSet` with the specified capacity.
-    ///
-    /// The hash set will be able to hold at least `capacity` elements without
-    /// reallocating. If `capacity` is 0, the hash set will not allocate.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use linked_hash_set::LinkedHashSet;
-    /// let set: LinkedHashSet<i32> = LinkedHashSet::with_capacity(10);
-    /// assert!(set.capacity() >= 10);
-    /// ```
-    #[inline]
-    pub fn with_capacity(capacity: usize) -> LinkedHashSet<T, RandomState> { unreachable!() 
-
-
-
-}
 }
 
 impl<T, S> LinkedHashSet<T, S>
@@ -198,49 +180,7 @@ where
         }
     }
 
-    /// Creates an empty `LinkedHashSet` with with the specified capacity, using
-    /// `hasher` to hash the keys.
-    ///
-    /// The hash set will be able to hold at least `capacity` elements without
-    /// reallocating. If `capacity` is 0, the hash set will not allocate.
-    ///
-    /// Warning: `hasher` is normally randomly generated, and
-    /// is designed to allow `LinkedHashSet`s to be resistant to attacks that
-    /// cause many collisions and very poor performance. Setting it
-    /// manually using this function can expose a DoS attack vector.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use linked_hash_set::LinkedHashSet;
-    /// use std::collections::hash_map::RandomState;
-    ///
-    /// let s = RandomState::new();
-    /// let mut set = LinkedHashSet::with_capacity_and_hasher(10, s);
-    /// set.insert(1);
-    /// ```
-    #[inline]
-    pub fn with_capacity_and_hasher(capacity: usize, hasher: S) -> LinkedHashSet<T, S> { unreachable!() 
 
-
-
-}
-
-    /// Returns a reference to the set's `BuildHasher`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use linked_hash_set::LinkedHashSet;
-    /// use std::collections::hash_map::RandomState;
-    ///
-    /// let hasher = RandomState::new();
-    /// let set: LinkedHashSet<i32> = LinkedHashSet::with_hasher(hasher);
-    /// let hasher: &RandomState = set.hasher();
-    /// ```
-    pub fn hasher(&self) -> &S { unreachable!() 
-
-}
 
     /// Returns the number of elements the set can hold without reallocating.
     ///
@@ -256,45 +196,7 @@ where
 
 }
 
-    /// Reserves capacity for at least `additional` more elements to be inserted
-    /// in the `LinkedHashSet`. The collection may reserve more space to avoid
-    /// frequent reallocations.
-    ///
-    /// # Panics
-    ///
-    /// Panics if the new allocation size overflows `usize`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use linked_hash_set::LinkedHashSet;
-    /// let mut set: LinkedHashSet<i32> = LinkedHashSet::new();
-    /// set.reserve(10);
-    /// assert!(set.capacity() >= 10);
-    /// ```
-    pub fn reserve(&mut self, additional: usize) { unreachable!() 
 
-}
-
-    /// Shrinks the capacity of the set as much as possible. It will drop
-    /// down as much as possible while maintaining the internal rules
-    /// and possibly leaving some space in accordance with the resize policy.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use linked_hash_set::LinkedHashSet;
-    ///
-    /// let mut set = LinkedHashSet::with_capacity(100);
-    /// set.insert(1);
-    /// set.insert(2);
-    /// assert!(set.capacity() >= 100);
-    /// set.shrink_to_fit();
-    /// assert!(set.capacity() >= 2);
-    /// ```
-    pub fn shrink_to_fit(&mut self) { unreachable!() 
-
-}
 
     /// An iterator visiting all elements in insertion order.
     /// The iterator element type is `&'a T`.
@@ -318,90 +220,8 @@ where
         }
     }
 
-    /// Visits the values representing the difference,
-    /// i.e. the values that are in `self` but not in `other`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use linked_hash_set::LinkedHashSet;
-    /// let a: LinkedHashSet<_> = [1, 2, 3].into_iter().collect();
-    /// let b: LinkedHashSet<_> = [4, 2, 3, 4].into_iter().collect();
-    ///
-    /// // Can be seen as `a - b`.
-    /// for x in a.difference(&b) {
-    ///     println!("{}", x); // Print 1
-    /// }
-    ///
-    /// let diff: LinkedHashSet<_> = a.difference(&b).collect();
-    /// assert_eq!(diff, [1].iter().collect());
-    ///
-    /// // Note that difference is not symmetric,
-    /// // and `b - a` means something else:
-    /// let diff: LinkedHashSet<_> = b.difference(&a).collect();
-    /// assert_eq!(diff, [4].iter().collect());
-    /// ```
-    pub fn difference<'a>(&'a self, other: &'a LinkedHashSet<T, S>) -> Difference<'a, T, S> { unreachable!() 
 
 
-
-
-}
-
-    /// Visits the values representing the symmetric difference,
-    /// i.e. the values that are in `self` or in `other` but not in both.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use linked_hash_set::LinkedHashSet;
-    /// let a: LinkedHashSet<_> = [1, 2, 3].into_iter().collect();
-    /// let b: LinkedHashSet<_> = [4, 2, 3, 4].into_iter().collect();
-    ///
-    /// // Print 1, 4 in insertion order.
-    /// for x in a.symmetric_difference(&b) {
-    ///     println!("{}", x);
-    /// }
-    ///
-    /// let diff1: LinkedHashSet<_> = a.symmetric_difference(&b).collect();
-    /// let diff2: LinkedHashSet<_> = b.symmetric_difference(&a).collect();
-    ///
-    /// assert_eq!(diff1, diff2);
-    /// assert_eq!(diff1, [1, 4].iter().collect());
-    /// ```
-    pub fn symmetric_difference<'a>(
-        &'a self,
-        other: &'a LinkedHashSet<T, S>,
-    ) -> SymmetricDifference<'a, T, S> { unreachable!() 
-
-
-
-}
-
-    /// Visits the values representing the intersection,
-    /// i.e. the values that are both in `self` and `other`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use linked_hash_set::LinkedHashSet;
-    /// let a: LinkedHashSet<_> = [1, 2, 3].into_iter().collect();
-    /// let b: LinkedHashSet<_> = [4, 2, 3, 4].into_iter().collect();
-    ///
-    /// // Print 2, 3 in insertion order.
-    /// for x in a.intersection(&b) {
-    ///     println!("{}", x);
-    /// }
-    ///
-    /// let intersection: LinkedHashSet<_> = a.intersection(&b).collect();
-    /// assert_eq!(intersection, [2, 3].iter().collect());
-    /// ```
-    pub fn intersection<'a>(&'a self, other: &'a LinkedHashSet<T, S>) -> Intersection<'a, T, S> { unreachable!() 
-
-
-
-
-}
 
     /// Visits the values representing the union,
     /// i.e. all the values in `self` or `other`, without duplicates.
@@ -499,57 +319,7 @@ where
 
 }
 
-    /// Returns `true` if the set contains a value.
-    ///
-    /// The value may be any borrowed form of the set's value type, but
-    /// `Hash` and `Eq` on the borrowed form *must* match those for
-    /// the value type.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use linked_hash_set::LinkedHashSet;
-    ///
-    /// let set: LinkedHashSet<_> = [1, 2, 3].into_iter().collect();
-    /// assert_eq!(set.contains(&1), true);
-    /// assert_eq!(set.contains(&4), false);
-    /// ```
-    pub fn contains<Q>(&self, value: &Q) -> bool
-    where
-        T: Borrow<Q>,
-        Q: Hash + Eq,
-        Q: ?Sized,
-    { unreachable!() 
 
-}
-
-    /// If already present, moves a value to the end of the ordering.
-    ///
-    /// If the set did have this value present, `true` is returned.
-    ///
-    /// If the set did not have this value present, `false` is returned.
-    ///
-    /// Similar to `LinkedHashMap::get_refresh`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use linked_hash_set::LinkedHashSet;
-    ///
-    /// let mut set: LinkedHashSet<_> = [1, 2, 3].into_iter().collect();
-    /// let was_refreshed = set.refresh(&2);
-    ///
-    /// assert_eq!(was_refreshed, true);
-    /// assert_eq!(set.into_iter().collect::<Vec<_>>(), vec![1, 3, 2]);
-    /// ```
-    pub fn refresh<Q>(&mut self, value: &Q) -> bool
-    where
-        T: Borrow<Q>,
-        Q: Hash + Eq,
-        Q: ?Sized,
-    { unreachable!() 
-
-}
 
     // TODO Non-trivial port without private access to map
     // /// Returns a reference to the value in the set, if any, that is equal to the given value.
@@ -564,72 +334,8 @@ where
     //     Recover::get(&self.map, value)
     // }
 
-    /// Returns `true` if `self` has no elements in common with `other`.
-    /// This is equivalent to checking for an empty intersection.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use linked_hash_set::LinkedHashSet;
-    ///
-    /// let a: LinkedHashSet<_> = [1, 2, 3].into_iter().collect();
-    /// let mut b = LinkedHashSet::new();
-    ///
-    /// assert_eq!(a.is_disjoint(&b), true);
-    /// b.insert(4);
-    /// assert_eq!(a.is_disjoint(&b), true);
-    /// b.insert(1);
-    /// assert_eq!(a.is_disjoint(&b), false);
-    /// ```
-    pub fn is_disjoint(&self, other: &LinkedHashSet<T, S>) -> bool { unreachable!() 
 
-}
 
-    /// Returns `true` if the set is a subset of another,
-    /// i.e. `other` contains at least all the values in `self`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use linked_hash_set::LinkedHashSet;
-    ///
-    /// let sup: LinkedHashSet<_> = [1, 2, 3].into_iter().collect();
-    /// let mut set = LinkedHashSet::new();
-    ///
-    /// assert_eq!(set.is_subset(&sup), true);
-    /// set.insert(2);
-    /// assert_eq!(set.is_subset(&sup), true);
-    /// set.insert(4);
-    /// assert_eq!(set.is_subset(&sup), false);
-    /// ```
-    pub fn is_subset(&self, other: &LinkedHashSet<T, S>) -> bool { unreachable!() 
-
-}
-
-    /// Returns `true` if the set is a superset of another,
-    /// i.e. `self` contains at least all the values in `other`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use linked_hash_set::LinkedHashSet;
-    ///
-    /// let sub: LinkedHashSet<_> = [1, 2].into_iter().collect();
-    /// let mut set = LinkedHashSet::new();
-    ///
-    /// assert_eq!(set.is_superset(&sub), false);
-    ///
-    /// set.insert(0);
-    /// set.insert(1);
-    /// assert_eq!(set.is_superset(&sub), false);
-    ///
-    /// set.insert(2);
-    /// assert_eq!(set.is_superset(&sub), true);
-    /// ```
-    #[inline]
-    pub fn is_superset(&self, other: &LinkedHashSet<T, S>) -> bool { unreachable!() 
-
-}
 
     /// Adds a value to the set.
     ///
@@ -752,25 +458,13 @@ where
     //     self.map.retain(|k, _| f(k));
     // }
 
-    /// Gets the first entry.
-    pub fn front(&self) -> Option<&T> { unreachable!() 
-
-}
 
     /// Removes the first entry.
     pub fn pop_front(&mut self) -> Option<T> {
         self.map.pop_front().map(|(k, _)| k)
     }
 
-    /// Gets the last entry.
-    pub fn back(&self) -> Option<&T> { unreachable!() 
 
-}
-
-    /// Removes the last entry.
-    pub fn pop_back(&mut self) -> Option<T> { unreachable!() 
-
-}
 }
 
 impl<T: Hash + Eq + Clone, S: BuildHasher + Clone> Clone for LinkedHashSet<T, S> {

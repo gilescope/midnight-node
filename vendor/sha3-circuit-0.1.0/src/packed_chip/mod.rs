@@ -352,20 +352,6 @@ impl<F: PrimeField> PackedChip<F> {
 
 }
 
-    /// Configures [`PackedConfig`] using fresh columns
-    pub fn from_scratch(meta: &mut ConstraintSystem<F>) -> PackedConfig { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[allow(clippy::too_many_arguments)]
     /// Given the needed columns creates the [`PackedConfig`]
@@ -501,112 +487,6 @@ impl<F: PrimeField> PackedChip<F> {
         )
     }
 
-    /// Loads the lookup table.
-    ///
-    /// The lookup table is of the form ():
-    ///
-    /// |MAX_BOUND | DENSE   | SPREAD
-    /// |----------|---------|------------
-    /// |0         | 0       | 0    
-    /// |1         | 0b0     | 0b000
-    /// |1         | 0b1     | 0b001
-    /// |2         | 0b00    | 0b000
-    /// |2         | 0b01    | 0b001
-    /// |2         | 0b10    | 0b001_000
-    /// |2         | 0b11    | 0b001_001
-    ///
-    /// ...
-    /// For the case of MAX_BIT_LENGTH, we do **not** repeat the previous
-    /// values. Instead, we do the lookup while ignoring the tag. An unused
-    /// tag still needs to be set for these rows to prevent one of the other
-    /// (tag, cols) pairs to match.
-    pub fn load_table(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Struct represenging an assigned block of absorbed bytes. It consists of

@@ -107,25 +107,6 @@ where
 
 }
 
-    /// Create an ASN.1 DER encoded signature from big endian `r` and `s` scalar
-    /// components.
-    pub(crate) fn from_components(r: &[u8], s: &[u8]) -> der::Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Borrow this signature as a byte slice
     pub fn as_bytes(&self) -> &[u8] { unreachable!() 
@@ -143,15 +124,7 @@ where
 
 }
 
-    /// Get the `r` component of the signature (leading zeros removed)
-    pub(crate) fn r(&self) -> &[u8] { unreachable!() 
 
-}
-
-    /// Get the `s` component of the signature (leading zeros removed)
-    pub(crate) fn s(&self) -> &[u8] { unreachable!() 
-
-}
 }
 
 impl<C> AsRef<[u8]> for Signature<C>
@@ -354,31 +327,7 @@ where
 }
 }
 
-/// Decode the `r` and `s` components of a DER-encoded ECDSA signature.
-fn decode_der(der_bytes: &[u8]) -> der::Result<(UintRef<'_>, UintRef<'_>)> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Locate the range within a slice at which a particular subslice is located
-fn find_scalar_range(outer: &[u8], inner: &[u8]) -> Result<Range<usize>> { unreachable!() 
-
-
-
-
-
-
-
-}
 
 #[cfg(all(feature = "digest", feature = "hazmat"))]
 impl<C> signature::PrehashSignature for Signature<C>

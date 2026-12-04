@@ -23,34 +23,6 @@ pub struct FuncToValidate<T> {
 }
 
 impl<T: WasmModuleResources> FuncToValidate<T> {
-    /// Converts this [`FuncToValidate`] into a [`FuncValidator`] using the
-    /// `allocs` provided.
-    ///
-    /// This method, in conjunction with [`FuncValidator::into_allocations`],
-    /// provides a means to reuse allocations across validation of each
-    /// individual function. Note that it is also sufficient to call this
-    /// method with `Default::default()` if no prior allocations are
-    /// available.
-    ///
-    /// # Panics
-    ///
-    /// If a `FuncToValidate` was created with an invalid `ty` index then this
-    /// function will panic.
-    pub fn into_validator(self, allocs: FuncValidatorAllocations) -> FuncValidator<T> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Validation context for a WebAssembly function.
@@ -109,98 +81,9 @@ impl<T: WasmModuleResources> ModuleArity for FuncValidator<T> {
 pub struct FuncValidatorAllocations(OperatorValidatorAllocations);
 
 impl<T: WasmModuleResources> FuncValidator<T> {
-    /// Convenience function to validate an entire function's body.
-    ///
-    /// You may not end up using this in final implementations because you'll
-    /// often want to interleave validation with parsing.
-    pub fn validate(&mut self, body: &FunctionBody<'_>) -> Result<()> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Reads the local definitions from the given `BinaryReader`, often sourced
-    /// from a `FunctionBody`.
-    ///
-    /// This function will automatically advance the `BinaryReader` forward,
-    /// leaving reading operators up to the caller afterwards.
-    pub fn read_locals(&mut self, reader: &mut BinaryReader<'_>) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Defines locals into this validator.
-    ///
-    /// This should be used if the application is already reading local
-    /// definitions and there's no need to re-parse the function again.
-    pub fn define_locals(&mut self, offset: usize, count: u32, ty: ValType) -> Result<()> { unreachable!() 
-
-
-}
-
-    /// Validates the next operator in a function.
-    ///
-    /// This functions is expected to be called once-per-operator in a
-    /// WebAssembly function. Each operator's offset in the original binary and
-    /// the operator itself are passed to this function to provide more useful
-    /// error messages.
-    pub fn op(&mut self, offset: usize, operator: &Operator<'_>) -> Result<()> { unreachable!() 
-
-}
 
     /// Get the operator visitor for the next operator in the function.
     ///
@@ -239,15 +122,7 @@ impl<T: WasmModuleResources> FuncValidator<T> {
         self.validator.with_resources_simd(&self.resources, offset)
     }
 
-    /// Returns the Wasm features enabled for this validator.
-    pub fn features(&self) -> &WasmFeatures { unreachable!() 
 
-}
-
-    /// Returns the underlying module resources that this validator is using.
-    pub fn resources(&self) -> &T { unreachable!() 
-
-}
 
     /// The index of the function within the module's function index space that
     /// is being validated.
@@ -255,67 +130,12 @@ impl<T: WasmModuleResources> FuncValidator<T> {
 
 }
 
-    /// Returns the number of defined local variables in the function.
-    pub fn len_locals(&self) -> u32 { unreachable!() 
 
-}
 
-    /// Returns the type of the local variable at the given `index` if any.
-    pub fn get_local_type(&self, index: u32) -> Option<ValType> { unreachable!() 
 
-}
 
-    /// Get the current height of the operand stack.
-    ///
-    /// This returns the height of the whole operand stack for this function,
-    /// not just for the current control frame.
-    pub fn operand_stack_height(&self) -> u32 { unreachable!() 
 
-}
 
-    /// Returns the optional value type of the value operand at the given
-    /// `depth` from the top of the operand stack.
-    ///
-    /// - Returns `None` if the `depth` is out of bounds.
-    /// - Returns `Some(None)` if there is a value with unknown type
-    /// at the given `depth`.
-    ///
-    /// # Note
-    ///
-    /// A `depth` of 0 will refer to the last operand on the stack.
-    pub fn get_operand_type(&self, depth: usize) -> Option<Option<ValType>> { unreachable!() 
-
-}
-
-    /// Returns the number of frames on the control flow stack.
-    ///
-    /// This returns the height of the whole control stack for this function,
-    /// not just for the current control frame.
-    pub fn control_stack_height(&self) -> u32 { unreachable!() 
-
-}
-
-    /// Returns a shared reference to the control flow [`Frame`] of the
-    /// control flow stack at the given `depth` if any.
-    ///
-    /// Returns `None` if the `depth` is out of bounds.
-    ///
-    /// # Note
-    ///
-    /// A `depth` of 0 will refer to the last frame on the stack.
-    pub fn get_control_frame(&self, depth: usize) -> Option<&Frame> { unreachable!() 
-
-}
-
-    /// Consumes this validator and returns the underlying allocations that
-    /// were used during the validation process.
-    ///
-    /// The returned value here can be paired with
-    /// [`FuncToValidate::into_validator`] to reuse the allocations already
-    /// created by this validator.
-    pub fn into_allocations(self) -> FuncValidatorAllocations { unreachable!() 
-
-}
 }
 
 #[cfg(test)]

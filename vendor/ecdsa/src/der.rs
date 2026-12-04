@@ -113,18 +113,6 @@ where
 
 }
 
-    /// Create an ASN.1 DER encoded signature from big endian `r` and `s` scalar components.
-    pub(crate) fn from_components(r: &[u8], s: &[u8]) -> der::Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Borrow this signature as a byte slice
     pub fn as_bytes(&self) -> &[u8] { unreachable!() 
@@ -142,15 +130,7 @@ where
 
 }
 
-    /// Get the `r` component of the signature (leading zeros removed)
-    pub(crate) fn r(&self) -> &[u8] { unreachable!() 
 
-}
-
-    /// Get the `s` component of the signature (leading zeros removed)
-    pub(crate) fn s(&self) -> &[u8] { unreachable!() 
-
-}
 }
 
 impl<C> core::hash::Hash for Signature<C>
@@ -395,17 +375,6 @@ impl<'a> DecodeValue<'a> for SignatureRef<'a> {
 }
 impl<'a> Sequence<'a> for SignatureRef<'a> {}
 
-/// Locate the range within a slice at which a particular subslice is located
-#[allow(clippy::as_conversions)]
-fn find_scalar_range(outer: &[u8], inner: &[u8]) -> Result<Range<usize>> { unreachable!() 
-
-
-
-
-
-
-
-}
 
 #[cfg(all(test, feature = "algorithm"))]
 mod tests {

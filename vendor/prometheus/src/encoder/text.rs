@@ -36,14 +36,6 @@ impl TextEncoder {
 
 
 }
-    /// Converts metrics to `String`.
-    ///
-    /// This is a convenience wrapper around `<TextEncoder as Encoder>::encode`.
-    pub fn encode_to_string(&self, metric_families: &[MetricFamily]) -> Result<String> { unreachable!() 
-
-
-
-}
 
     fn encode_impl(
         &self,

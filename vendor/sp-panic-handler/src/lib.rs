@@ -113,12 +113,6 @@ impl AbortGuard {
 		AbortGuard { previous_val: set_abort(OnPanic::Abort), _not_send: PhantomData }
 	}
 
-	/// Create a new guard. While the guard is alive, panics that happen in the current thread will
-	/// **never** abort the process (even if `AbortGuard::force_abort()` guard will be created
-	/// afterwards).
-	pub fn never_abort() -> AbortGuard { unreachable!() 
-
-}
 }
 
 impl Drop for AbortGuard {

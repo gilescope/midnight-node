@@ -31,50 +31,11 @@ impl<'a> FunctionBody<'a> {
 
 }
 
-    /// Gets a binary reader for this function body.
-    pub fn get_binary_reader(&self) -> BinaryReader<'a> { unreachable!() 
-
-}
-
-    fn skip_locals(reader: &mut BinaryReader) -> Result<()> { unreachable!() 
 
 
 
 
 
-
-}
-
-    /// Gets the locals reader for this function body.
-    pub fn get_locals_reader(&self) -> Result<LocalsReader<'a>> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Gets a binary reader for this function body, after skipping locals.
-    pub fn get_binary_reader_for_operators(&self) -> Result<BinaryReader<'a>> { unreachable!() 
-
-
-
-}
-
-    /// Uses [`FunctionBody::get_binary_reader_for_operators`] and then converts
-    /// that to an [`OperatorsReader`].
-    pub fn get_operators_reader(&self) -> Result<OperatorsReader<'a>> { unreachable!() 
-
-
-
-}
-
-    /// Gets the range of the function body.
-    pub fn range(&self) -> Range<usize> { unreachable!() 
-
-}
 
     /// Returns the body of this function as a list of bytes.
     ///
@@ -99,15 +60,7 @@ pub struct LocalsReader<'a> {
 }
 
 impl<'a> LocalsReader<'a> {
-    /// Gets the count of locals declarations in the function body.
-    pub fn get_count(&self) -> u32 { unreachable!() 
 
-}
-
-    /// Gets the original position of the reader.
-    pub fn original_position(&self) -> usize { unreachable!() 
-
-}
 
     /// Reads an item from the reader.
     pub fn read(&mut self) -> Result<(u32, ValType)> { unreachable!() 
@@ -120,10 +73,6 @@ impl<'a> LocalsReader<'a> {
 
 }
 
-    /// Gets the binary reader from this LocalsReader
-    pub fn get_binary_reader(self) -> BinaryReader<'a> { unreachable!() 
-
-}
 }
 
 impl<'a> IntoIterator for LocalsReader<'a> {
@@ -164,14 +113,5 @@ impl<'a> Iterator for LocalsIterator<'a> {
 }
 
 impl<'a> LocalsIterator<'a> {
-    /// After reading the locals, the BinaryReader is ready to read the operators.
-    pub fn into_binary_reader_for_operators(self) -> BinaryReader<'a> { unreachable!() 
 
-
-}
-
-    /// After reading the locals, the BinaryReader is ready to read the operators.
-    pub fn into_operators_reader(self) -> OperatorsReader<'a> { unreachable!() 
-
-}
 }

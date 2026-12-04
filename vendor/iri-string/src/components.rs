@@ -230,33 +230,9 @@ impl<'a, S: Spec> RiReferenceComponents<'a, S> {
 
 }
 
-    /// Returns the scheme as a string.
-    #[inline]
-    #[must_use]
-    pub(crate) fn scheme_str(&self) -> Option<&str> { unreachable!() 
 
-}
 
-    /// Returns the authority as a string.
-    #[inline]
-    #[must_use]
-    pub(crate) fn authority_str(&self) -> Option<&str> { unreachable!() 
 
-}
-
-    /// Returns the path as a string.
-    #[inline]
-    #[must_use]
-    pub(crate) fn path_str(&self) -> &str { unreachable!() 
-
-}
-
-    /// Returns the query as a string.
-    #[inline]
-    #[must_use]
-    pub(crate) fn query_str(&self) -> Option<&str> { unreachable!() 
-
-}
 }
 
 impl<'a, S: Spec> From<&'a RiReferenceStr<S>> for RiReferenceComponents<'a, S> {

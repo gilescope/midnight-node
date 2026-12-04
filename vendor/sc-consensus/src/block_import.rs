@@ -176,15 +176,6 @@ impl<Block: BlockT> StateAction<Block> {
 		}
 	}
 
-	/// Returns as storage changes.
-	pub fn as_storage_changes(
-		&self,
-	) -> Option<&sp_state_machine::StorageChanges<HashingFor<Block>>> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<Block: BlockT> From<StorageChanges<Block>> for StateAction<Block> {
@@ -330,23 +321,7 @@ impl<Block: BlockT> BlockImportParams<Block> {
 		})
 	}
 
-	/// Get a reference to a given intermediate.
-	pub fn get_intermediate<T: 'static>(&self, key: &[u8]) -> Result<&T, Error> { unreachable!() 
 
-
-
-
-
-}
-
-	/// Get a mutable reference to a given intermediate.
-	pub fn get_intermediate_mut<T: 'static>(&mut self, key: &[u8]) -> Result<&mut T, Error> { unreachable!() 
-
-
-
-
-
-}
 
 	/// Check if this block contains state import action
 	pub fn with_state(&self) -> bool {

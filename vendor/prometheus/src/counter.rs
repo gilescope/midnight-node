@@ -81,10 +81,6 @@ impl<P: Atomic> GenericCounter<P> {
 
 }
 
-    /// Return a [`GenericLocalCounter`] for single thread usage.
-    pub fn local(&self) -> GenericLocalCounter<P> { unreachable!() 
-
-}
 }
 
 impl<P: Atomic> Collector for GenericCounter<P> {
@@ -157,10 +153,6 @@ impl<P: Atomic> GenericCounterVec<P> {
         Ok(metric_vec as Self)
     }
 
-    /// Return a [`GenericLocalCounterVec`] for single thread usage.
-    pub fn local(&self) -> GenericLocalCounterVec<P> { unreachable!() 
-
-}
 }
 
 /// The underlying implementation for [`LocalCounter`]
@@ -196,22 +188,7 @@ impl<P: Atomic> GenericLocalCounter<P> {
 
 }
 
-    /// Increase the given value to the local counter.
-    ///
-    /// # Panics
-    ///
-    /// Panics in debug build if the value is < 0.
-    #[inline]
-    pub fn inc_by(&self, v: P::T) { unreachable!() 
 
-
-}
-
-    /// Increase the local counter by 1.
-    #[inline]
-    pub fn inc(&self) { unreachable!() 
-
-}
 
     /// Return the local counter value.
     #[inline]
@@ -225,15 +202,6 @@ impl<P: Atomic> GenericLocalCounter<P> {
 
 }
 
-    /// Flush the local metrics to the [`Counter`].
-    #[inline]
-    pub fn flush(&self) { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<P: Atomic> LocalMetric for GenericLocalCounter<P> {
@@ -281,30 +249,8 @@ impl<P: Atomic> GenericLocalCounterVec<P> {
 
 }
 
-    /// Get a [`GenericLocalCounter`] by label values.
-    /// See more [MetricVec::with_label_values].
-    pub fn with_label_values<'a>(&'a mut self, vals: &[&str]) -> &'a mut GenericLocalCounter<P> { unreachable!() 
 
 
-
-
-
-}
-
-    /// Remove a [`GenericLocalCounter`] by label values.
-    /// See more [MetricVec::remove_label_values].
-    pub fn remove_label_values(&mut self, vals: &[&str]) -> Result<()> { unreachable!() 
-
-
-
-}
-
-    /// Flush the local metrics to the [`CounterVec`] metric.
-    pub fn flush(&self) { unreachable!() 
-
-
-
-}
 }
 
 impl<P: Atomic> LocalMetric for GenericLocalCounterVec<P> {

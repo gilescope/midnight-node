@@ -104,10 +104,6 @@ impl ForwardedStanza {
         self.forwarded_for.as_ref().and_then(|fa| fa.ip())
     }
 
-    /// Get the forwarded-by IP, if one is present
-    pub fn forwarded_by_ip(&self) -> Option<IpAddr> { unreachable!() 
-
-}
 }
 
 impl FromStr for ForwardedStanza {
@@ -221,41 +217,9 @@ impl ForwardedHeaderValue {
 
 }
 
-    /// Get the value farthest from this system (the left-most value)
-    ///
-    /// This may represent the remote client
-    pub fn remotest(&self) -> &ForwardedStanza { unreachable!() 
-
-}
-
-    /// Get the value farthest from this system (the left-most value), consuming this object
-    ///
-    /// This may represent the remote client
-    pub fn into_remotest(mut self) -> ForwardedStanza { unreachable!() 
 
 
 
-
-
-}
-
-    /// Get the value closest to this system (the right-most value).
-    ///
-    /// This is typically the only trusted value in a well-architected system.
-    pub fn proximate(&self) -> &ForwardedStanza { unreachable!() 
-
-}
-
-    /// Get the value closest to this system (the right-most value), consuming this object
-    ///
-    /// This is typically the only trusted value in a well-architected system.
-    pub fn into_proximate(mut self) -> ForwardedStanza { unreachable!() 
-
-
-
-
-
-}
 
     /// Iterate through all ForwardedStanzas
     pub fn iter(&self) -> ForwardedHeaderValueIterator {
@@ -265,10 +229,6 @@ impl ForwardedHeaderValue {
         }
     }
 
-    /// Return the rightmost non-empty forwarded-for IP, if one is present
-    pub fn proximate_forwarded_for_ip(&self) -> Option<IpAddr> { unreachable!() 
-
-}
 
     /// Return the leftmost forwarded-for IP, if one is present
     pub fn remotest_forwarded_for_ip(&self) -> Option<IpAddr> {

@@ -164,68 +164,7 @@ impl<'s> UncheckedHrpstring<'s> {
     #[inline]
     pub fn data_part_ascii(&self) -> &'s [u8] { self.data_part_ascii }
 
-    /// Attempts to remove the first byte of the data part, treating it as a witness version.
-    ///
-    /// If [`Self::witness_version`] succeeds this function removes the first character (witness
-    /// version byte) from the internal ASCII data part buffer. Future calls to
-    /// [`Self::data_part_ascii`] will no longer include it.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use bech32::{primitives::decode::UncheckedHrpstring, Fe32};
-    ///
-    /// let addr = "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq";
-    /// let ascii = "ar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq";
-    ///
-    /// let mut unchecked = UncheckedHrpstring::new(&addr).unwrap();
-    /// let witness_version = unchecked.remove_witness_version().unwrap();
-    /// assert_eq!(witness_version, Fe32::Q);
-    /// assert!(unchecked.data_part_ascii().iter().eq(ascii.as_bytes().iter()))
-    /// ```
-    #[inline]
-    pub fn remove_witness_version(&mut self) -> Option<Fe32> { unreachable!() 
 
-
-
-
-}
-
-    /// Returns the segwit witness version if there is one.
-    ///
-    /// Attempts to convert the first character of the data part to a witness version. If this
-    /// succeeds, and it is a valid version (0..16 inclusive) we return it, otherwise `None`.
-    ///
-    /// Future calls to [`Self::data_part_ascii`] will still include the witness version, use
-    /// [`Self::remove_witness_version`] to remove it.
-    ///
-    /// This function makes no guarantees on the validity of the checksum.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use bech32::{primitives::decode::UncheckedHrpstring, Fe32};
-    ///
-    /// // Note the invalid checksum!
-    /// let addr = "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzffffff";
-    ///
-    /// let unchecked = UncheckedHrpstring::new(&addr).unwrap();
-    /// assert_eq!(unchecked.witness_version(), Some(Fe32::Q));
-    /// ```
-    #[inline]
-    pub fn witness_version(&self) -> Option<Fe32> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Validates that data has a valid checksum for the `Ck` algorithm and returns a [`CheckedHrpstring`].
     #[inline]
@@ -376,75 +315,8 @@ impl<'s> CheckedHrpstring<'s> {
     #[inline]
     pub fn data_part_ascii_no_checksum(&self) -> &'s [u8] { self.ascii }
 
-    /// Attempts to remove the first byte of the data part, treating it as a witness version.
-    ///
-    /// If [`Self::witness_version`] succeeds this function removes the first character (witness
-    /// version byte) from the internal ASCII data part buffer. Future calls to
-    /// [`Self::data_part_ascii_no_checksum`] will no longer include it.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use bech32::{primitives::decode::CheckedHrpstring, Bech32, Fe32};
-    ///
-    /// let addr = "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq";
-    /// let ascii = "ar0srrr7xfkvy5l643lydnw9re59gtzz";
-    ///
-    /// let mut checked = CheckedHrpstring::new::<Bech32>(&addr).unwrap();
-    /// let witness_version = checked.remove_witness_version().unwrap();
-    /// assert_eq!(witness_version, Fe32::Q);
-    /// assert!(checked.data_part_ascii_no_checksum().iter().eq(ascii.as_bytes().iter()))
-    /// ```
-    #[inline]
-    pub fn remove_witness_version(&mut self) -> Option<Fe32> { unreachable!() 
 
 
-
-
-}
-
-    /// Returns the segwit witness version if there is one.
-    ///
-    /// Attempts to convert the first character of the data part to a witness version. If this
-    /// succeeds, and it is a valid version (0..16 inclusive) we return it, otherwise `None`.
-    ///
-    /// Future calls to [`Self::data_part_ascii_no_checksum`] will still include the witness
-    /// version, use [`Self::remove_witness_version`] to remove it.
-    ///
-    /// This function makes no guarantees on the validity of the checksum.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use bech32::{primitives::decode::CheckedHrpstring, Bech32, Fe32};
-    ///
-    /// let addr = "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq";
-    ///
-    /// let checked = CheckedHrpstring::new::<Bech32>(&addr).unwrap();
-    /// assert_eq!(checked.witness_version(), Some(Fe32::Q));
-    /// ```
-    #[inline]
-    pub fn witness_version(&self) -> Option<Fe32> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns an iterator that yields the data part of the parsed bech32 encoded string as [`Fe32`]s.
-    ///
-    /// Converts the ASCII bytes representing field elements to the respective field elements.
-    #[inline]
-    pub fn fe32_iter<I: Iterator<Item = u8>>(&self) -> AsciiToFe32Iter<'_> { unreachable!() 
-
-}
 
     /// Returns an iterator that yields the data part of the parsed bech32 encoded string.
     ///
@@ -455,26 +327,6 @@ impl<'s> CheckedHrpstring<'s> {
         ByteIter { iter: AsciiToFe32Iter { iter: self.ascii.iter().copied() }.fes_to_bytes() }
     }
 
-    /// Converts this type to a [`SegwitHrpstring`] after validating the witness and HRP.
-    #[inline]
-    pub fn validate_segwit(mut self) -> Result<SegwitHrpstring<'s>, SegwitHrpstringError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Validates the segwit padding rules.
     ///
@@ -514,16 +366,6 @@ impl<'s> CheckedHrpstring<'s> {
         }
     }
 
-    /// Validates the segwit witness length rules.
-    ///
-    /// Must be called after the witness version byte is removed from the data part.
-    #[inline]
-    pub fn validate_witness_program_length(
-        &self,
-        witness_version: Fe32,
-    ) -> Result<(), WitnessLengthError> { unreachable!() 
-
-}
 }
 
 /// An valid length HRP string that has been parsed, had the checksum validated, had the witness
@@ -591,32 +433,6 @@ impl<'s> SegwitHrpstring<'s> {
 
 }
 
-    /// Parses an HRP string, treating the first data character as a witness version.
-    ///
-    /// ## WARNING
-    ///
-    /// You almost certainly do not want to use this function.
-    ///
-    /// It is provided for backwards comparability to parse addresses that have an non-zero witness
-    /// version because [BIP-173] explicitly allows using the bech32 checksum with any witness
-    /// version however [BIP-350] specifies all witness version > 0 now MUST use bech32m.
-    ///
-    /// [BIP-173]: https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki
-    /// [BIP-350]: https://github.com/bitcoin/bips/blob/master/bip-0350.mediawiki
-    #[inline]
-    pub fn new_bech32(s: &'s str) -> Result<Self, SegwitHrpstringError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns `true` if the HRP is "bc" or "tb".
     ///
@@ -653,17 +469,6 @@ impl<'s> SegwitHrpstring<'s> {
     #[inline]
     pub fn data_part_ascii_no_witver_no_checksum(&self) -> &'s [u8] { self.ascii }
 
-    /// Returns an iterator that yields the data part, excluding the witness version, of the parsed
-    /// bech32 encoded string.
-    ///
-    /// Converts the ASCII bytes representing field elements to the respective field elements, then
-    /// converts the stream of field elements to a stream of bytes.
-    ///
-    /// Use `self.witness_version()` to get the witness version.
-    #[inline]
-    pub fn byte_iter(&self) -> ByteIter<'_> { unreachable!() 
-
-}
 }
 
 /// Checks whether a given HRP string has data part characters in the bech32 alphabet (incl.

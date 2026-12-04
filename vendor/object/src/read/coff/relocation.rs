@@ -112,8 +112,4 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> fmt::Debug
 }
 
 impl pe::ImageRelocation {
-    /// Get the index of the symbol referenced by this relocation.
-    pub fn symbol(&self) -> SymbolIndex { unreachable!() 
-
-}
 }

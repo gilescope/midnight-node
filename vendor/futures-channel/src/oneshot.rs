@@ -151,39 +151,6 @@ impl<T> Inner<T> {
         }
     }
 
-    fn poll_canceled(&self, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     fn is_canceled(&self) -> bool {
         self.complete.load(SeqCst)
@@ -226,32 +193,7 @@ impl<T> Inner<T> {
         }
     }
 
-    fn close_rx(&self) { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-    fn try_recv(&self) -> Result<Option<T>, Canceled> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     fn recv(&self, cx: &mut Context<'_>) -> Poll<Result<T, Canceled>> {
         // Check to see if some data has arrived. If it hasn't then we need to
@@ -342,30 +284,7 @@ impl<T> Sender<T> {
         self.inner.send(t)
     }
 
-    /// Polls this `Sender` half to detect whether its associated
-    /// [`Receiver`] has been dropped.
-    ///
-    /// # Return values
-    ///
-    /// If `Ready(())` is returned then the associated `Receiver` has been
-    /// dropped, which means any work required for sending should be canceled.
-    ///
-    /// If `Pending` is returned then the associated `Receiver` is still
-    /// alive and may be able to receive a message if sent. The current task,
-    /// however, is scheduled to receive a notification if the corresponding
-    /// `Receiver` goes away.
-    pub fn poll_canceled(&mut self, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
 
-}
-
-    /// Creates a future that resolves when this `Sender`'s corresponding
-    /// [`Receiver`] half has hung up.
-    ///
-    /// This is a utility wrapping [`poll_canceled`](Sender::poll_canceled)
-    /// to expose a [`Future`].
-    pub fn cancellation(&mut self) -> Cancellation<'_, T> { unreachable!() 
-
-}
 
     /// Tests to see whether this `Sender`'s corresponding `Receiver`
     /// has been dropped.
@@ -377,11 +296,6 @@ impl<T> Sender<T> {
         self.inner.is_canceled()
     }
 
-    /// Tests to see whether this `Sender` is connected to the given `Receiver`. That is, whether
-    /// they were created by the same call to `channel`.
-    pub fn is_connected_to(&self, receiver: &Receiver<T>) -> bool { unreachable!() 
-
-}
 }
 
 impl<T> Drop for Sender<T> {
@@ -428,28 +342,7 @@ impl fmt::Display for Canceled {
 impl std::error::Error for Canceled {}
 
 impl<T> Receiver<T> {
-    /// Gracefully close this receiver, preventing any subsequent attempts to
-    /// send to it.
-    ///
-    /// Any `send` operation which happens after this method returns is
-    /// guaranteed to fail. After calling this method, you can use
-    /// [`Receiver::poll`](core::future::Future::poll) to determine whether a
-    /// message had previously been sent.
-    pub fn close(&mut self) { unreachable!() 
 
-}
-
-    /// Attempts to receive a message outside of the context of a task.
-    ///
-    /// Does not schedule a task wakeup or have any other side effects.
-    ///
-    /// A return value of `None` must be considered immediately stale (out of
-    /// date) unless [`close`](Receiver::close) has been called first.
-    ///
-    /// Returns an error if the sender was dropped.
-    pub fn try_recv(&mut self) -> Result<Option<T>, Canceled> { unreachable!() 
-
-}
 }
 
 impl<T> Future for Receiver<T> {

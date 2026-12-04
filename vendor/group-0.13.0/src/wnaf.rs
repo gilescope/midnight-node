@@ -14,18 +14,6 @@ pub trait WnafGroup: Group {
     fn recommended_wnaf_for_num_scalars(num_scalars: usize) -> usize;
 }
 
-/// Replaces the contents of `table` with a w-NAF window table for the given window size.
-pub(crate) fn wnaf_table<G: Group>(table: &mut Vec<G>, mut base: G, window: usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
 /// This struct represents a view of a sequence of bytes as a sequence of
 /// `u64` limbs in little-endian byte order. It maintains a current index, and
@@ -55,29 +43,6 @@ impl<'a> LimbBuffer<'a> {
 
 }
 
-    fn increment_limb(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     fn get(&mut self, idx: usize) -> (u64, u64) { unreachable!() 
 
@@ -88,91 +53,7 @@ impl<'a> LimbBuffer<'a> {
 }
 }
 
-/// Replaces the contents of `wnaf` with the w-NAF representation of a little-endian
-/// scalar.
-pub(crate) fn wnaf_form<S: AsRef<[u8]>>(wnaf: &mut Vec<i64>, c: S, window: usize) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Performs w-NAF exponentiation with the provided window table and w-NAF form scalar.
-///
-/// This function must be provided a `table` and `wnaf` that were constructed with
-/// the same window size; otherwise, it may panic or produce invalid results.
-pub(crate) fn wnaf_exp<G: Group>(table: &[G], wnaf: &[i64]) -> G { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// A "w-ary non-adjacent form" scalar multiplication (also known as exponentiation)
 /// context.
@@ -284,53 +165,10 @@ impl<G: Group + memuse::DynamicUsage> memuse::DynamicUsage for Wnaf<(), Vec<G>, 
 }
 
 impl<G: WnafGroup> Wnaf<(), Vec<G>, Vec<i64>> {
-    /// Given a base and a number of scalars, compute a window table and return a `Wnaf` object that
-    /// can perform exponentiations with `.scalar(..)`.
-    pub fn base(&mut self, base: G, num_scalars: usize) -> Wnaf<usize, &[G], &mut Vec<i64>> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Given a scalar, compute its wNAF representation and return a `Wnaf` object that can perform
-    /// exponentiations with `.base(..)`.
-    pub fn scalar(&mut self, scalar: &<G as Group>::Scalar) -> Wnaf<usize, &mut Vec<G>, &[i64]> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, G: Group> Wnaf<usize, &'a [G], &'a mut Vec<i64>> {
-    /// Constructs new space for the scalar representation while borrowing
-    /// the computed window table, for sending the window table across threads.
-    pub fn shared(&self) -> Wnaf<usize, &'a [G], Vec<i64>> { unreachable!() 
-
-
-
-
-
-}
 }
 
 #[cfg(feature = "wnaf-memuse")]
@@ -346,16 +184,6 @@ impl<'a, G: Group> memuse::DynamicUsage for Wnaf<usize, &'a [G], Vec<i64>> {
 }
 
 impl<'a, G: Group> Wnaf<usize, &'a mut Vec<G>, &'a [i64]> {
-    /// Constructs new space for the window table while borrowing
-    /// the computed scalar representation, for sending the scalar representation
-    /// across threads.
-    pub fn shared(&self) -> Wnaf<usize, Vec<G>, &'a [i64]> { unreachable!() 
-
-
-
-
-
-}
 }
 
 #[cfg(feature = "wnaf-memuse")]
@@ -371,25 +199,9 @@ impl<'a, G: Group + memuse::DynamicUsage> memuse::DynamicUsage for Wnaf<usize, V
 }
 
 impl<B, S: AsRef<[i64]>> Wnaf<usize, B, S> {
-    /// Performs exponentiation given a base.
-    pub fn base<G: Group>(&mut self, base: G) -> G
-    where
-        B: AsMut<Vec<G>>,
-    { unreachable!() 
-
-
-}
 }
 
 impl<B, S: AsMut<Vec<i64>>> Wnaf<usize, B, S> {
-    /// Performs exponentiation given a scalar.
-    pub fn scalar<G: Group>(&mut self, scalar: &<G as Group>::Scalar) -> G
-    where
-        B: AsRef<[G]>,
-    { unreachable!() 
-
-
-}
 }
 
 /// A "w-ary non-adjacent form" scalar, that uses precomputation to improve the speed of

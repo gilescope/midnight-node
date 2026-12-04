@@ -134,23 +134,3 @@ use serde::ser::Error;
 #[cfg(feature = "alloc")]
 use serde::Serialize;
 
-fn serialize_hex<S, T, const UPPERCASE: bool>(value: &T, serializer: S) -> Result<S::Ok, S::Error>
-where
-    S: Serializer,
-    T: AsRef<[u8]>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

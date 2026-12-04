@@ -32,10 +32,6 @@ mod private {
             }
         }
 
-        /// Sets the maximum size to enforce
-        pub(super) fn set_max_size(&mut self, max: u16) { unreachable!() 
-
-}
 
         pub(super) fn write(&mut self, offset: usize, data: &[u8]) -> ProtoResult<()> {
             debug_assert!(offset <= self.buffer.len());
@@ -82,10 +78,6 @@ mod private {
             self.buffer as &'a [u8]
         }
 
-        /// Returns a reference to the internal buffer
-        pub(super) fn into_bytes(self) -> &'a Vec<u8> { unreachable!() 
-
-}
     }
 }
 
@@ -105,14 +97,6 @@ impl<'a> BinEncoder<'a> {
         Self::with_offset(buf, 0, EncodeMode::Normal)
     }
 
-    /// Specify the mode for encoding
-    ///
-    /// # Arguments
-    ///
-    /// * `mode` - In Signing mode, canonical forms of all data are encoded, otherwise format matches the source form
-    pub fn with_mode(buf: &'a mut Vec<u8>, mode: EncodeMode) -> Self { unreachable!() 
-
-}
 
     /// Begins the encoder at the given offset
     ///
@@ -140,19 +124,7 @@ impl<'a> BinEncoder<'a> {
     }
 
     // TODO: move to constructor (kept for backward compatibility)
-    /// Sets the maximum size of the buffer
-    ///
-    /// DNS message lens must be smaller than u16::max_value due to hard limits in the protocol
-    ///
-    /// *this method will move to the constructor in a future release*
-    pub fn set_max_size(&mut self, max: u16) { unreachable!() 
 
-}
-
-    /// Returns a reference to the internal buffer
-    pub fn into_bytes(self) -> &'a Vec<u8> { unreachable!() 
-
-}
 
     /// Returns the length of the buffer
     pub fn len(&self) -> usize {
@@ -346,16 +318,6 @@ impl<'a> BinEncoder<'a> {
     }
 
     // TODO: dedup with above emit_all
-    /// Emits all the elements of an Iterator to the encoder
-    pub fn emit_all_refs<'r, 'e, I, E>(&mut self, iter: I) -> ProtoResult<usize>
-    where
-        'e: 'r,
-        I: Iterator<Item = &'r &'e E>,
-        E: 'r + 'e + BinEncodable,
-    { unreachable!() 
-
-
-}
 
     /// emits all items in the iterator, return the number emitted
     #[allow(clippy::needless_return)]

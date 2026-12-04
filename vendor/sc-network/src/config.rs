@@ -581,24 +581,8 @@ impl NonDefaultSetConfig {
 		self.protocol_handle_pair
 	}
 
-	/// Modifies the configuration to allow non-reserved nodes.
-	pub fn allow_non_reserved(&mut self, in_peers: u32, out_peers: u32) { unreachable!() 
 
 
-
-}
-
-	/// Add a node to the list of reserved nodes.
-	pub fn add_reserved(&mut self, peer: MultiaddrWithPeerId) { unreachable!() 
-
-}
-
-	/// Add a list of protocol names used for backward compatibility.
-	///
-	/// See the explanations in [`NonDefaultSetConfig::fallback_names`].
-	pub fn add_fallback_names(&mut self, fallback_names: Vec<ProtocolName>) { unreachable!() 
-
-}
 }
 
 impl NotificationConfig for NonDefaultSetConfig {
@@ -733,35 +717,7 @@ impl NetworkConfiguration {
 		}
 	}
 
-	/// Create new default configuration for localhost-only connection with random port (useful for
-	/// testing)
-	pub fn new_local() -> NetworkConfiguration { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-	/// Create new default configuration for localhost-only connection with random port (useful for
-	/// testing)
-	pub fn new_memory() -> NetworkConfiguration { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Validate this node's `webrtc-direct` addresses and append its WebRTC `/certhash` to the
 	/// public ones.
@@ -948,89 +904,8 @@ impl<B: BlockT + 'static, H: ExHashT, N: NetworkBackend<B, H>> FullNetworkConfig
 			.expect("`PeerStore` can only be taken once when it's started; qed")
 	}
 
-	/// Verify addresses are consistent with enabled transports.
-	pub fn sanity_check_addresses(&self) -> Result<(), crate::error::Error> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Check for duplicate bootnodes.
-	pub fn sanity_check_bootnodes(&self) -> Result<(), crate::error::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Collect all reserved nodes and bootnodes addresses.
-	pub fn known_addresses(&self) -> Vec<(PeerId, Multiaddr)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Network backend type.

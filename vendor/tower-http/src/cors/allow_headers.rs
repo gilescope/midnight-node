@@ -27,31 +27,7 @@ impl AllowHeaders {
         Self(AllowHeadersInner::Const(Some(WILDCARD)))
     }
 
-    /// Set multiple allowed headers
-    ///
-    /// See [`CorsLayer::allow_headers`] for more details.
-    ///
-    /// [`CorsLayer::allow_headers`]: super::CorsLayer::allow_headers
-    pub fn list<I>(headers: I) -> Self
-    where
-        I: IntoIterator<Item = HeaderName>,
-    { unreachable!() 
 
-
-
-}
-
-    /// Allow any headers, by mirroring the preflight [`Access-Control-Request-Headers`][mdn]
-    /// header.
-    ///
-    /// See [`CorsLayer::allow_headers`] for more details.
-    ///
-    /// [`CorsLayer::allow_headers`]: super::CorsLayer::allow_headers
-    ///
-    /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Request-Headers
-    pub fn mirror_request() -> Self { unreachable!() 
-
-}
 
     #[allow(clippy::borrow_interior_mutable_const)]
     pub(super) fn is_wildcard(&self) -> bool {

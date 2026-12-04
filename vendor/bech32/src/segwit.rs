@@ -136,96 +136,8 @@ pub fn encode_v1(hrp: Hrp, witness_program: &[u8]) -> Result<String, EncodeError
 
 }
 
-/// Encodes a segwit address to a writer ([`fmt::Write`]) using lowercase characters.
-///
-/// There are no guarantees that the written string is a valid segwit address unless all the
-/// parameters are valid. See the body of `encode()` to see the validity checks required.
-#[inline]
-pub fn encode_to_fmt_unchecked<W: fmt::Write>(
-    fmt: &mut W,
-    hrp: Hrp,
-    witness_version: Fe32,
-    witness_program: &[u8],
-) -> fmt::Result { unreachable!() 
-
-}
-
-/// Encodes a segwit address to a writer ([`fmt::Write`]) using lowercase characters.
-///
-/// There are no guarantees that the written string is a valid segwit address unless all the
-/// parameters are valid. See the body of `encode()` to see the validity checks required.
-pub fn encode_lower_to_fmt_unchecked<W: fmt::Write>(
-    fmt: &mut W,
-    hrp: Hrp,
-    witness_version: Fe32,
-    witness_program: &[u8],
-) -> fmt::Result { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Encodes a segwit address to a writer ([`fmt::Write`]) using uppercase characters.
-///
-/// This is provided for use when creating QR codes.
-///
-/// There are no guarantees that the written string is a valid segwit address unless all the
-/// parameters are valid. See the body of `encode()` to see the validity checks required.
-#[inline]
-pub fn encode_upper_to_fmt_unchecked<W: fmt::Write>(
-    fmt: &mut W,
-    hrp: Hrp,
-    witness_version: Fe32,
-    witness_program: &[u8],
-) -> fmt::Result { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Encodes a segwit address to a writer ([`io::Write`]) using lowercase characters.
 ///
@@ -326,26 +238,6 @@ pub fn encode_upper_to_writer_unchecked<W: std::io::Write>(
 
 }
 
-/// Returns the length of the address after encoding HRP, witness version and program.
-///
-/// # Returns
-///
-/// `Ok(address_length)` if the encoded address length is less than or equal to 90. Otherwise
-/// returns a [`SegwitCodeLengthError`] containing the encoded address length.
-pub fn encoded_length(
-    hrp: Hrp,
-    _witness_version: Fe32, // Emphasize that this is only for segwit.
-    witness_program: &[u8],
-) -> Result<usize, SegwitCodeLengthError> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 /// An error while decoding a segwit address.
 #[cfg(feature = "alloc")]

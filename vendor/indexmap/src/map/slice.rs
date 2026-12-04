@@ -35,29 +35,16 @@ impl<K, V> Slice<K, V> {
 
 }
 
-    pub(super) fn from_boxed(entries: Box<[Bucket<K, V>]>) -> Box<Self> { unreachable!() 
 
-}
-
-    fn into_boxed(self: Box<Self>) -> Box<[Bucket<K, V>]> { unreachable!() 
-
-}
 }
 
 impl<K, V> Slice<K, V> {
-    pub(crate) fn into_entries(self: Box<Self>) -> Vec<Bucket<K, V>> { unreachable!() 
-
-}
 
     /// Returns an empty slice.
     pub const fn new<'a>() -> &'a Self {
         Self::from_slice(&[])
     }
 
-    /// Returns an empty mutable slice.
-    pub fn new_mut<'a>() -> &'a mut Self { unreachable!() 
-
-}
 
     /// Return the number of key-value pairs in the map slice.
     #[inline]
@@ -71,35 +58,9 @@ impl<K, V> Slice<K, V> {
         self.entries.is_empty()
     }
 
-    /// Get a key-value pair by index.
-    ///
-    /// Valid indices are `0 <= index < self.len()`.
-    pub fn get_index(&self, index: usize) -> Option<(&K, &V)> { unreachable!() 
-
-}
-
-    /// Get a key-value pair by index, with mutable access to the value.
-    ///
-    /// Valid indices are `0 <= index < self.len()`.
-    pub fn get_index_mut(&mut self, index: usize) -> Option<(&K, &mut V)> { unreachable!() 
-
-}
-
-    /// Returns a slice of key-value pairs in the given range of indices.
-    ///
-    /// Valid indices are `0 <= index < self.len()`.
-    pub fn get_range<R: RangeBounds<usize>>(&self, range: R) -> Option<&Self> { unreachable!() 
 
 
-}
 
-    /// Returns a mutable slice of key-value pairs in the given range of indices.
-    ///
-    /// Valid indices are `0 <= index < self.len()`.
-    pub fn get_range_mut<R: RangeBounds<usize>>(&mut self, range: R) -> Option<&mut Self> { unreachable!() 
-
-
-}
 
     /// Get the first key-value pair.
     pub const fn first(&self) -> Option<(&K, &V)> {
@@ -110,10 +71,6 @@ impl<K, V> Slice<K, V> {
         }
     }
 
-    /// Get the first key-value pair, with mutable access to the value.
-    pub fn first_mut(&mut self) -> Option<(&K, &mut V)> { unreachable!() 
-
-}
 
     /// Get the last key-value pair.
     pub const fn last(&self) -> Option<(&K, &V)> {
@@ -124,10 +81,6 @@ impl<K, V> Slice<K, V> {
         }
     }
 
-    /// Get the last key-value pair, with mutable access to the value.
-    pub fn last_mut(&mut self) -> Option<(&K, &mut V)> { unreachable!() 
-
-}
 
     /// Divides one slice into two at an index.
     ///
@@ -139,15 +92,6 @@ impl<K, V> Slice<K, V> {
         (Self::from_slice(first), Self::from_slice(second))
     }
 
-    /// Divides one mutable slice into two at an index.
-    ///
-    /// ***Panics*** if `index > len`.
-    /// For a non-panicking alternative see [`split_at_mut_checked`][Self::split_at_mut_checked].
-    #[track_caller]
-    pub fn split_at_mut(&mut self, index: usize) -> (&mut Self, &mut Self) { unreachable!() 
-
-
-}
 
     /// Divides one slice into two at an index.
     ///
@@ -160,13 +104,6 @@ impl<K, V> Slice<K, V> {
         }
     }
 
-    /// Divides one mutable slice into two at an index.
-    ///
-    /// Returns `None` if `index > len`.
-    pub fn split_at_mut_checked(&mut self, index: usize) -> Option<(&mut Self, &mut Self)> { unreachable!() 
-
-
-}
 
     /// Returns the first key-value pair and the rest of the slice,
     /// or `None` if it is empty.
@@ -178,15 +115,6 @@ impl<K, V> Slice<K, V> {
         }
     }
 
-    /// Returns the first key-value pair and the rest of the slice,
-    /// with mutable access to the value, or `None` if it is empty.
-    pub fn split_first_mut(&mut self) -> Option<((&K, &mut V), &mut Self)> { unreachable!() 
-
-
-
-
-
-}
 
     /// Returns the last key-value pair and the rest of the slice,
     /// or `None` if it is empty.
@@ -198,157 +126,12 @@ impl<K, V> Slice<K, V> {
         }
     }
 
-    /// Returns the last key-value pair and the rest of the slice,
-    /// with mutable access to the value, or `None` if it is empty.
-    pub fn split_last_mut(&mut self) -> Option<((&K, &mut V), &mut Self)> { unreachable!() 
-
-
-
-
-
-}
 
     /// Return an iterator over the key-value pairs of the map slice.
     pub fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
 
 }
 
-    /// Return an iterator over the key-value pairs of the map slice.
-    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> { unreachable!() 
-
-}
-
-    /// Return an iterator over the keys of the map slice.
-    pub fn keys(&self) -> Keys<'_, K, V> { unreachable!() 
-
-}
-
-    /// Return an owning iterator over the keys of the map slice.
-    pub fn into_keys(self: Box<Self>) -> IntoKeys<K, V> { unreachable!() 
-
-}
-
-    /// Return an iterator over the values of the map slice.
-    pub fn values(&self) -> Values<'_, K, V> { unreachable!() 
-
-}
-
-    /// Return an iterator over mutable references to the the values of the map slice.
-    pub fn values_mut(&mut self) -> ValuesMut<'_, K, V> { unreachable!() 
-
-}
-
-    /// Return an owning iterator over the values of the map slice.
-    pub fn into_values(self: Box<Self>) -> IntoValues<K, V> { unreachable!() 
-
-}
-
-    /// Search over a sorted map for a key.
-    ///
-    /// Returns the position where that key is present, or the position where it can be inserted to
-    /// maintain the sort. See [`slice::binary_search`] for more details.
-    ///
-    /// Computes in **O(log(n))** time, which is notably less scalable than looking the key up in
-    /// the map this is a slice from using [`IndexMap::get_index_of`], but this can also position
-    /// missing keys.
-    pub fn binary_search_keys(&self, x: &K) -> Result<usize, usize>
-    where
-        K: Ord,
-    { unreachable!() 
-
-}
-
-    /// Search over a sorted map with a comparator function.
-    ///
-    /// Returns the position where that value is present, or the position where it can be inserted
-    /// to maintain the sort. See [`slice::binary_search_by`] for more details.
-    ///
-    /// Computes in **O(log(n))** time.
-    #[inline]
-    pub fn binary_search_by<'a, F>(&'a self, mut f: F) -> Result<usize, usize>
-    where
-        F: FnMut(&'a K, &'a V) -> Ordering,
-    { unreachable!() 
-
-}
-
-    /// Search over a sorted map with an extraction function.
-    ///
-    /// Returns the position where that value is present, or the position where it can be inserted
-    /// to maintain the sort. See [`slice::binary_search_by_key`] for more details.
-    ///
-    /// Computes in **O(log(n))** time.
-    #[inline]
-    pub fn binary_search_by_key<'a, B, F>(&'a self, b: &B, mut f: F) -> Result<usize, usize>
-    where
-        F: FnMut(&'a K, &'a V) -> B,
-        B: Ord,
-    { unreachable!() 
-
-}
-
-    /// Checks if the keys of this slice are sorted.
-    #[inline]
-    pub fn is_sorted(&self) -> bool
-    where
-        K: PartialOrd,
-    { unreachable!() 
-
-}
-
-    /// Checks if this slice is sorted using the given comparator function.
-    #[inline]
-    pub fn is_sorted_by<'a, F>(&'a self, mut cmp: F) -> bool
-    where
-        F: FnMut(&'a K, &'a V, &'a K, &'a V) -> bool,
-    { unreachable!() 
-
-
-}
-
-    /// Checks if this slice is sorted using the given sort-key function.
-    #[inline]
-    pub fn is_sorted_by_key<'a, F, T>(&'a self, mut sort_key: F) -> bool
-    where
-        F: FnMut(&'a K, &'a V) -> T,
-        T: PartialOrd,
-    { unreachable!() 
-
-
-}
-
-    /// Returns the index of the partition point of a sorted map according to the given predicate
-    /// (the index of the first element of the second partition).
-    ///
-    /// See [`slice::partition_point`] for more details.
-    ///
-    /// Computes in **O(log(n))** time.
-    #[must_use]
-    pub fn partition_point<P>(&self, mut pred: P) -> usize
-    where
-        P: FnMut(&K, &V) -> bool,
-    { unreachable!() 
-
-
-}
-
-    /// Get an array of `N` key-value pairs by `N` indices
-    ///
-    /// Valid indices are *0 <= index < self.len()* and each index needs to be unique.
-    pub fn get_disjoint_mut<const N: usize>(
-        &mut self,
-        indices: [usize; N],
-    ) -> Result<[(&K, &mut V); N], GetDisjointMutError> { unreachable!() 
-
-
-
-}
-
-    #[allow(unsafe_code)]
-    pub(crate) fn get_disjoint_opt_mut<const N: usize>(
-        &mut self,
-        indices: [Option<usize>; N],
-    ) -> Result<[Option<(&K, &mut V)>; N], GetDisjointMutError> { unreachable!() 
 
 
 
@@ -363,19 +146,6 @@ impl<K, V> Slice<K, V> {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, K, V> IntoIterator for &'a Slice<K, V> {

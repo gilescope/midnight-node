@@ -257,13 +257,7 @@ impl XxHash64 {
         hash
     }
 
-    pub fn seed(&self) -> u64 { unreachable!() 
 
-}
-
-    pub fn total_len(&self) -> u64 { unreachable!() 
-
-}
 }
 
 impl Default for XxHash64 {

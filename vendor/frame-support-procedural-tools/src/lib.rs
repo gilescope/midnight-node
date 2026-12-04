@@ -148,22 +148,6 @@ fn get_sdk_crate_path(def_crate: &str) -> Option<syn::Path> {
 
 // fn to remove white spaces around string types
 // (basically whitespaces around tokens)
-pub fn clean_type_string(input: &str) -> String { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Return all doc attributes literals found.
 pub fn get_doc_literals(attrs: &[syn::Attribute]) -> Vec<syn::Expr> {

@@ -93,13 +93,6 @@ where
         )?)))
     }
 
-    /// Immediately reseed the generator
-    ///
-    /// This discards any remaining random data in the cache.
-    pub fn reseed(&mut self) -> Result<(), Rsdr::Error> { unreachable!() 
-
-
-}
 }
 
 // TODO: this should be implemented for any type where the inner type

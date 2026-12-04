@@ -260,11 +260,6 @@ impl<'a, T, S> core::iter::IntoIterator for BoundedSlice<'a, T, S> {
 }
 
 impl<'a, T, S: Get<u32>> BoundedSlice<'a, T, S> {
-	/// Create an instance from the first elements of the given slice (or all of it if it is smaller
-	/// than the length bound).
-	pub fn truncate_from(s: &'a [T]) -> Self { unreachable!() 
-
-}
 }
 
 impl<T, S> BoundedVec<T, S> {
@@ -293,26 +288,7 @@ impl<T, S> BoundedVec<T, S> {
 		self.0
 	}
 
-	/// Exactly the same semantics as [`slice::sort_by`].
-	///
-	/// This is safe since sorting cannot change the number of elements in the vector.
-	pub fn sort_by<F>(&mut self, compare: F)
-	where
-		F: FnMut(&T, &T) -> core::cmp::Ordering,
-	{ unreachable!() 
 
-}
-
-	/// Exactly the same semantics as [`slice::sort_by_key`].
-	///
-	/// This is safe since sorting cannot change the number of elements in the vector.
-	pub fn sort_by_key<K, F>(&mut self, f: F)
-	where
-		F: FnMut(&T) -> K,
-		K: core::cmp::Ord,
-	{ unreachable!() 
-
-}
 
 	/// Exactly the same semantics as [`slice::sort`].
 	///
@@ -366,15 +342,7 @@ impl<T, S> BoundedVec<T, S> {
 
 }
 
-	/// Exactly the same semantics as [`slice::iter_mut`].
-	pub fn iter_mut(&mut self) -> core::slice::IterMut<'_, T> { unreachable!() 
 
-}
-
-	/// Exactly the same semantics as [`slice::last_mut`].
-	pub fn last_mut(&mut self) -> Option<&mut T> { unreachable!() 
-
-}
 
 	/// Exact same semantics as [`Vec::drain`].
 	pub fn drain<R>(&mut self, range: R) -> alloc::vec::Drain<'_, T>
@@ -392,18 +360,7 @@ impl<T, S: Get<u32>> From<BoundedVec<T, S>> for Vec<T> {
 }
 
 impl<T, S: Get<u32>> BoundedVec<T, S> {
-	/// Pre-allocate `capacity` items in self.
-	///
-	/// If `capacity` is greater than [`Self::bound`], then the minimum of the two is used.
-	pub fn with_bounded_capacity(capacity: usize) -> Self { unreachable!() 
 
-
-}
-
-	/// Allocate self with the maximum possible capacity.
-	pub fn with_max_capacity() -> Self { unreachable!() 
-
-}
 
 	/// Consume and truncate the vector `v` in order to create a new instance of `Self` from it.
 	pub fn truncate_from(mut v: Vec<T>) -> Self {
@@ -421,118 +378,8 @@ impl<T, S: Get<u32>> BoundedVec<T, S> {
 		self.len() >= Self::bound()
 	}
 
-	/// Forces the insertion of `element` into `self` retaining all items with index at least
-	/// `index`.
-	///
-	/// If `index == 0` and `self.len() == Self::bound()`, then this is a no-op.
-	///
-	/// If `Self::bound() < index` or `self.len() < index`, then this is also a no-op.
-	///
-	/// Returns `Ok(maybe_removed)` if the item was inserted, where `maybe_removed` is
-	/// `Some(removed)` if an item was removed to make room for the new one. Returns `Err(element)`
-	/// if `element` cannot be inserted.
-	pub fn force_insert_keep_right(&mut self, index: usize, mut element: T) -> Result<Option<T>, T> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Forces the insertion of `element` into `self` retaining all items with index at most
-	/// `index`.
-	///
-	/// If `index == Self::bound()` and `self.len() == Self::bound()`, then this is a no-op.
-	///
-	/// If `Self::bound() < index` or `self.len() < index`, then this is also a no-op.
-	///
-	/// Returns `Ok(maybe_removed)` if the item was inserted, where `maybe_removed` is
-	/// `Some(removed)` if an item was removed to make room for the new one. Returns `Err(element)`
-	/// if `element` cannot be inserted.
-	pub fn force_insert_keep_left(&mut self, index: usize, element: T) -> Result<Option<T>, T> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Move the position of an item from one location to another in the slice.
-	///
-	/// Except for the item being moved, the order of the slice remains the same.
-	///
-	/// - `index` is the location of the item to be moved.
-	/// - `insert_position` is the index of the item in the slice which should *immediately follow*
-	///   the item which is being moved.
-	///
-	/// Returns `true` of the operation was successful, otherwise `false` if a noop.
-	pub fn slide(&mut self, index: usize, insert_position: usize) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Forces the insertion of `s` into `self` truncating first if necessary.
 	///
@@ -544,26 +391,7 @@ impl<T, S: Get<u32>> BoundedVec<T, S> {
 		}
 	}
 
-	/// Same as `Vec::resize`, but if `size` is more than [`Self::bound`], then [`Self::bound`] is
-	/// used.
-	pub fn bounded_resize(&mut self, size: usize, value: T)
-	where
-		T: Clone,
-	{ unreachable!() 
 
-
-}
-
-	/// Exactly the same semantics as [`Vec::extend`], but returns an error and does nothing if the
-	/// length of the outcome is larger than the bound.
-	pub fn try_extend(&mut self, with: impl IntoIterator<Item = T> + ExactSizeIterator) -> Result<(), ()> { unreachable!() 
-
-
-
-
-
-
-}
 
 	/// Exactly the same semantics as [`Vec::append`], but returns an error and does nothing if the
 	/// length of the outcome is larger than the bound.
@@ -576,17 +404,6 @@ impl<T, S: Get<u32>> BoundedVec<T, S> {
 
 }
 
-	/// Consumes self and mutates self via the given `mutate` function.
-	///
-	/// If the outcome of mutation is within bounds, `Some(Self)` is returned. Else, `None` is
-	/// returned.
-	///
-	/// This is essentially a *consuming* shorthand [`Self::into_inner`] -> `...` ->
-	/// [`Self::try_from`].
-	pub fn try_mutate(mut self, mut mutate: impl FnMut(&mut Vec<T>)) -> Option<Self> { unreachable!() 
-
-
-}
 
 	/// Exactly the same semantics as [`Vec::insert`], but returns an `Err` (and is a noop) if the
 	/// new length of the vector exceeds `S`.
@@ -618,32 +435,10 @@ impl<T, S: Get<u32>> BoundedVec<T, S> {
 		}
 	}
 
-	/// Exactly the same semantics as [`Vec::rotate_left`], but returns an `Err` (and is a noop) if `mid` is larger then the current length.
-	pub fn try_rotate_left(&mut self, mid: usize) -> Result<(), ()> { unreachable!() 
 
-
-
-
-
-
-}
-
-	/// Exactly the same semantics as [`Vec::rotate_right`], but returns an `Err` (and is a noop) if `mid` is larger then the current length.
-	pub fn try_rotate_right(&mut self, mid: usize) -> Result<(), ()> { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl<T, S> BoundedVec<T, S> {
-	/// Return a [`BoundedSlice`] with the content and bound of [`Self`].
-	pub fn as_bounded_slice(&self) -> BoundedSlice<T, S> { unreachable!() 
-
-}
 }
 
 impl<T, S> Default for BoundedVec<T, S> {

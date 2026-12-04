@@ -70,10 +70,6 @@ impl ModuleTypes {
         (range.start.as_u32()..range.end.as_u32()).map(|i| ModuleInternedTypeIndex::from_u32(i))
     }
 
-    /// Returns the number of types interned.
-    pub fn len_types(&self) -> usize { unreachable!() 
-
-}
 
     /// Adds a new type to this interned list of types.
     pub fn push(&mut self, ty: WasmSubType) -> ModuleInternedTypeIndex { unreachable!() 
@@ -95,14 +91,6 @@ impl ModuleTypes {
             .filter_map(|(k, v)| v.expand().map(|v| (k, v)))
     }
 
-    /// Get the trampoline type for the given function type.
-    ///
-    /// See the docs for `WasmFuncType::trampoline_type` for details on
-    /// trampoline types.
-    pub fn trampoline_type(&self, ty: ModuleInternedTypeIndex) -> ModuleInternedTypeIndex { unreachable!() 
-
-
-}
 
     /// Iterate over ever type in this set, mutably.
     pub fn iter_mut(&mut self) -> impl ExactSizeIterator<Item = &mut WasmSubType> {

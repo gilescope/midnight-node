@@ -511,44 +511,10 @@ impl_product!(Fp);
 
 // Returns `true` if  `le_bytes` is less than the modulus (both are in
 // non-Montgomery form).
-#[allow(clippy::comparison_chain)]
-fn is_valid(le_bytes: &[u8; 48]) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
 // Returns `true` if  `le_bytes` is less than the modulus (both are in
 // non-Montgomery form).
-#[allow(clippy::comparison_chain)]
-fn is_valid_u64(le_bytes: &[u64; 6]) -> bool { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-fn u64s_from_bytes(bytes: &[u8; 48]) -> [u64; 6] { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 const NUM_BITS: u32 = 381;
 // Number of 64-bit limbs.
@@ -620,24 +586,7 @@ impl Fp {
 
 }
 
-    /// Attempts to convert a little-endian byte representation of
-    /// a scalar into an `Fp`, failing if the input is not canonical.
-    pub fn from_bytes_le(bytes: &[u8; 48]) -> CtOption<Fp> { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Attempts to convert a big-endian byte representation of
-    /// a scalar into an `Fp`, failing if the input is not canonical.
-    pub fn from_bytes_be(be_bytes: &[u8; 48]) -> CtOption<Fp> { unreachable!() 
-
-
-
-}
 
     /// Converts an element of `Fp` into a byte representation in
     /// little-endian byte order.
@@ -655,54 +604,11 @@ impl Fp {
         bytes
     }
 
-    /// Constructs an element of `Fp` from a little-endian array of limbs
-    /// without checking that it is canonical and without converting it to
-    /// Montgomery form (i.e. without multiplying by `R`).
-    pub(super) fn from_mont_unchecked(l: [u64; 6]) -> Fp { unreachable!() 
-
-}
-
-    /// `u64s` represent a little-endian non-Montgomery form integer mod p.
-    pub fn from_u64s_le(bytes: &[u64; 6]) -> CtOption<Self> { unreachable!() 
-
-
-
-
-}
-
-    /// Multiplies `self` with `3`, returning the result.
-    pub fn mul3(&self) -> Self { unreachable!() 
-
-
-
-}
-
-    /// Multiplies `self` with `8`, returning the result.
-    pub fn mul8(&self) -> Self { unreachable!() 
-
-
-
-}
-
-    /// Left shift `self` by `count`, returning the result.
-    pub fn shl(&self, count: usize) -> Self { unreachable!() 
-
-
-
-}
-
-    pub fn num_bits(&self) -> u32 { unreachable!() 
 
 
 
 
 
-
-
-
-
-
-}
 
     // Returns the Jacobi symbol, where the numerator and denominator
     // are the element and the characteristic of the field, respectively.
@@ -720,10 +626,6 @@ impl Fp {
         crate::ff_ext::jacobi::jacobi::<7>(&res, &MODULUS)
     }
 
-    #[inline]
-    pub fn square_assign(&mut self) { unreachable!() 
-
-}
 }
 
 // Wrapper needed, because we don't have Default implemented for [0u8; 48]

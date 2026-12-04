@@ -267,40 +267,6 @@ impl Fp12 {
         Fp12(blst_fp12 { fp6: [c0.0, c1.0] })
     }
 
-    pub fn frobenius_map(&mut self, power: usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub fn c0(&self) -> Fp6 {
         Fp6(self.0.fp6[0])
@@ -310,9 +276,6 @@ impl Fp12 {
         Fp6(self.0.fp6[1])
     }
 
-    pub fn conjugate(&mut self) { unreachable!() 
-
-}
 }
 
 // non_residue^((modulus^i-1)/6) for i=0,...,11

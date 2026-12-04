@@ -261,21 +261,6 @@ impl MidnightDataProvider {
 
 
 
-    fn description(&self, name: &str) -> io::Result<&'static str> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     
 
@@ -338,15 +323,7 @@ impl MidnightDataProvider {
 
 }
 
-    /// The name of the public parameters for the given `k` value.
-    pub fn name_k(k: u8) -> String { unreachable!() 
 
-}
-
-    /// Fetches the public parameters for a give `k`.
-    pub async fn fetch_k(&self, k: u8) -> io::Result<()> { unreachable!() 
-
-}
 
     // Only arise due to feature gates.
     

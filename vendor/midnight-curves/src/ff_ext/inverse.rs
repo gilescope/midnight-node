@@ -25,26 +25,8 @@ impl<const B: usize, const L: usize> CInt<B, L> {
         Self(data)
     };
 
-    /// Returns the result of applying B-bit right
-    /// arithmetical shift to the current number
-    pub fn shift(&self) -> Self { unreachable!() 
 
 
-
-
-
-
-}
-
-    /// Returns the lowest B bits of the current number
-    pub fn lowest(&self) -> u64 { unreachable!() 
-
-}
-
-    /// Returns "true" iff the current number is negative
-    pub fn is_negative(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl<const B: usize, const L: usize> PartialEq for CInt<B, L> {
@@ -259,99 +241,9 @@ pub struct BYInverter<const L: usize> {
 type Matrix = [[i64; 2]; 2];
 
 impl<const L: usize> BYInverter<L> {
-    /// Returns the Bernstein-Yang transition matrix multiplied by 2^62 and the
-    /// new value of the delta variable for the 62 basic steps of the
-    /// Bernstein-Yang method, which are to be performed sequentially for
-    /// specified initial values of f, g and delta
-    fn jump(f: &CInt<62, L>, g: &CInt<62, L>, mut delta: i64) -> (i64, Matrix) { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns the updated values of the variables f and g for specified
-    /// initial ones and Bernstein-Yang transition matrix multiplied by
-    /// 2^62. The returned vector is "matrix * (f, g)' / 2^62", where "'" is the
-    /// transpose operator
-    fn fg(f: CInt<62, L>, g: CInt<62, L>, t: Matrix) -> (CInt<62, L>, CInt<62, L>) { unreachable!() 
-
-
-
-
-}
-
-    /// Returns the updated values of the variables d and e for specified
-    /// initial ones and Bernstein-Yang transition matrix multiplied by
-    /// 2^62. The returned vector is congruent modulo M to "matrix * (d, e)' /
-    /// 2^62 (mod M)", where M is the modulus the inverter was created for
-    /// and "'" stands for the transpose operator. Both the input and output
-    /// values lie in the interval (-2 * M, M)
-    fn de(&self, d: CInt<62, L>, e: CInt<62, L>, t: Matrix) -> (CInt<62, L>, CInt<62, L>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns either "value (mod M)" or "-value (mod M)", where M is the
-    /// modulus the inverter was created for, depending on "negate", which
-    /// determines the presence of "-" in the used formula. The input
-    /// integer lies in the interval (-2 * M, M)
-    fn norm(&self, mut value: CInt<62, L>, negate: bool) -> CInt<62, L> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns a big unsigned integer as an array of O-bit chunks, which is
     /// equal modulo 2 ^ (O * S) to the input big unsigned integer stored as

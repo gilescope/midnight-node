@@ -92,18 +92,6 @@ pub struct VmPtr<T> {
 }
 
 impl<T> VmPtr<T> {
-    /// View this pointer as a [`SendSyncPtr<T>`].
-    ///
-    /// This operation will convert the storage at-rest to a native pointer on
-    /// the host. This is effectively an integer-to-pointer operation which will
-    /// assume that the original pointer's provenance was previously exposed.
-    /// In typical operation this means that Wasmtime will initialize data
-    /// structures by creating an instance of `VmPtr`, exposing provenance.
-    /// Later on this type will be handed back to Wasmtime or read from its
-    /// location at-rest in which case provenance will be "re-acquired".
-    pub fn as_send_sync(&self) -> SendSyncPtr<T> { unreachable!() 
-
-}
 
     /// Similar to `as_send_sync`, but returns a `NonNull<T>`.
     pub fn as_non_null(&self) -> NonNull<T> {

@@ -126,12 +126,6 @@ pub enum SubscriptionMessageInner {
 pub struct SubscriptionMessage(pub(crate) SubscriptionMessageInner);
 
 impl SubscriptionMessage {
-	/// Create a new subscription message from JSON.
-	///
-	/// Fails if the value couldn't be serialized.
-	pub fn from_json(t: &impl Serialize) -> Result<Self, serde_json::Error> { unreachable!() 
-
-}
 
 	/// Create a subscription message this is more efficient than [`SubscriptionMessage::from_json`]
 	/// because it only allocates once.
@@ -316,10 +310,6 @@ impl PendingSubscriptionSink {
 
 }
 
-	/// Get the max capacity of the channel.
-	pub fn max_capacity(&self) -> usize { unreachable!() 
-
-}
 
 	/// Get the method name.
 	pub fn method_name(&self) -> &str {
@@ -380,32 +370,7 @@ impl SubscriptionSink {
 		self.inner.send(json).await.map_err(Into::into)
 	}
 
-	/// Similar to `SubscriptionSink::send` but only waits for a limited time.
-	pub async fn send_timeout(&self, msg: SubscriptionMessage, timeout: Duration) -> Result<(), SendTimeoutError> { unreachable!() 
 
-
-
-
-
-
-
-}
-
-	/// Attempts to immediately send out the message as JSON string to the subscribers but fails if the
-	/// channel is full or the connection/subscription is closed
-	///
-	///
-	/// This differs from [`SubscriptionSink::send`] where it will until there is capacity
-	/// in the channel.
-	pub fn try_send(&mut self, msg: SubscriptionMessage) -> Result<(), TrySendError> { unreachable!() 
-
-
-
-
-
-
-
-}
 
 	/// Returns whether the subscription is closed.
 	pub fn is_closed(&self) -> bool {
@@ -426,10 +391,6 @@ impl SubscriptionSink {
 
 }
 
-	/// Get the max capacity of the subscription.
-	pub fn max_capacity(&self) -> usize { unreachable!() 
-
-}
 
 	fn is_active_subscription(&self) -> bool {
 		!self.unsubscribe.is_unsubscribed()
@@ -452,11 +413,6 @@ pub struct Subscription {
 }
 
 impl Subscription {
-	/// Close the subscription channel.
-	pub fn close(&mut self) { unreachable!() 
-
-
-}
 
 	/// Get the subscription ID
 	pub fn subscription_id(&self) -> &SubscriptionId { unreachable!() 

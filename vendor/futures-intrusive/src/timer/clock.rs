@@ -47,14 +47,6 @@ impl MockClock {
         }
     }
 
-    /// Sets the current timestamp inside to [`MockClock`] to the given value
-    pub fn set_time(&self, timestamp: u64) { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl Clock for MockClock {

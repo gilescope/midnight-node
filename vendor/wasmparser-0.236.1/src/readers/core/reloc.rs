@@ -26,15 +26,7 @@ impl<'a> RelocSectionReader<'a> {
 
 }
 
-    /// Index of section to which the relocations apply.
-    pub fn section_index(&self) -> u32 { unreachable!() 
 
-}
-
-    /// The byte range of the entire section.
-    pub fn range(&self) -> Range<usize> { unreachable!() 
-
-}
 
     /// The relocation entries.
     pub fn entries(&self) -> SectionLimited<'a, RelocationEntry> { unreachable!() 
@@ -240,11 +232,6 @@ pub struct RelocationEntry {
 }
 
 impl RelocationEntry {
-    /// Byte range relative to the start of the section indicated by
-    /// `RelocSectionReader::section` targeted by this relocation.
-    pub fn relocation_range(&self) -> Range<usize> { unreachable!() 
-
-}
 }
 
 impl RelocationType {

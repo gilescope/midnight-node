@@ -33,49 +33,6 @@ where
 	T: BitStore,
 	O: BitOrder,
 {
-	/// Forces the storage type parameter to be its accessor type.
-	///
-	/// Functions must use this when working with maybe-overlapping regions
-	/// within a single bit-slice, as the accessor is always tolerant of
-	/// aliasing.
-	#[inline]
-	fn as_accessor(&mut self) -> &BitSlice<T::Access, O> { unreachable!() 
-
-}
-
-	/// Attempts to change a bit-slice reference to caller-supplied type
-	/// parameters.
-	///
-	/// If `<T, O>` is identical to `<T2, O2>`, this returns `Some` with the
-	/// bit-slice reference unchanged in value but changed in type. If the types
-	/// differ, it returns `None`. This is useful for creating statically-known
-	/// bit-slice types within generic contexts.
-	pub(crate) fn coerce<T2, O2>(&self) -> Option<&BitSlice<T2, O2>>
-	where
-		T2: BitStore,
-		O2: BitOrder,
-	{ unreachable!() 
 
 
-
-
-
-
-}
-
-	/// See [`.coerce()`].
-	///
-	/// [`.coerce()`]: Self::coerce
-	pub(crate) fn coerce_mut<T2, O2>(&mut self) -> Option<&mut BitSlice<T2, O2>>
-	where
-		T2: BitStore,
-		O2: BitOrder,
-	{ unreachable!() 
-
-
-
-
-
-
-}
 }

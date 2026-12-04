@@ -61,15 +61,6 @@ pub enum BlockSize {
 }
 
 impl BlockSize {
-    pub fn get_size(&self) -> usize { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 #[derive(Clone, Debug)]

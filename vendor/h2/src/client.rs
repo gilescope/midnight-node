@@ -370,37 +370,6 @@ where
         Poll::Ready(Ok(()))
     }
 
-    /// Consumes `self`, returning a future that returns `self` back once it is
-    /// ready to send a request.
-    ///
-    /// This function should be called before calling `send_request`.
-    ///
-    /// This is a functional combinator for [`poll_ready`]. The returned future
-    /// will call `SendStream::poll_ready` until `Ready`, then returns `self` to
-    /// the caller.
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// # use h2::client::*;
-    /// # use http::*;
-    /// # async fn doc(send_request: SendRequest<&'static [u8]>)
-    /// # {
-    /// // First, wait until the `send_request` handle is ready to send a new
-    /// // request
-    /// let mut send_request = send_request.ready().await.unwrap();
-    /// // Use `send_request` here.
-    /// # }
-    /// # pub fn main() {}
-    /// ```
-    ///
-    /// See [module] level docs for more details.
-    ///
-    /// [`poll_ready`]: #method.poll_ready
-    /// [module]: index.html
-    pub fn ready(self) -> ReadySendRequest<B> { unreachable!() 
-
-}
 
     /// Sends a HTTP/2 request to the server.
     ///
@@ -535,28 +504,8 @@ where
             })
     }
 
-    /// Returns whether the [extended CONNECT protocol][1] is enabled or not.
-    ///
-    /// This setting is configured by the server peer by sending the
-    /// [`SETTINGS_ENABLE_CONNECT_PROTOCOL` parameter][2] in a `SETTINGS` frame.
-    /// This method returns the currently acknowledged value received from the
-    /// remote.
-    ///
-    /// [1]: https://datatracker.ietf.org/doc/html/rfc8441#section-4
-    /// [2]: https://datatracker.ietf.org/doc/html/rfc8441#section-3
-    pub fn is_extended_connect_protocol_enabled(&self) -> bool { unreachable!() 
 
-}
 
-    /// Returns the current max send streams
-    pub fn current_max_send_streams(&self) -> usize { unreachable!() 
-
-}
-
-    /// Returns the current max recv streams
-    pub fn current_max_recv_streams(&self) -> usize { unreachable!() 
-
-}
 }
 
 impl<B> fmt::Debug for SendRequest<B>
@@ -950,51 +899,6 @@ impl Builder {
         self
     }
 
-    /// Sets the duration to remember locally reset streams.
-    ///
-    /// When a stream is explicitly reset, the HTTP/2 specification requires
-    /// that any further frames received for that stream must be ignored for
-    /// "some time".
-    ///
-    /// In order to satisfy the specification, internal state must be maintained
-    /// to implement the behavior. This state grows linearly with the number of
-    /// streams that are locally reset.
-    ///
-    /// The `reset_stream_duration` setting configures the max amount of time
-    /// this state will be maintained in memory. Once the duration elapses, the
-    /// stream state is purged from memory.
-    ///
-    /// Once the stream has been fully purged from memory, any additional frames
-    /// received for that stream will result in a connection level protocol
-    /// error, forcing the connection to terminate.
-    ///
-    /// The default value is currently 1 second.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use tokio::io::{AsyncRead, AsyncWrite};
-    /// # use h2::client::*;
-    /// # use std::time::Duration;
-    /// # use bytes::Bytes;
-    /// #
-    /// # async fn doc<T: AsyncRead + AsyncWrite + Unpin>(my_io: T)
-    /// # -> Result<((SendRequest<Bytes>, Connection<T, Bytes>)), h2::Error>
-    /// # {
-    /// // `client_fut` is a future representing the completion of the HTTP/2
-    /// // handshake.
-    /// let client_fut = Builder::new()
-    ///     .reset_stream_duration(Duration::from_secs(10))
-    ///     .handshake(my_io);
-    /// # client_fut.await
-    /// # }
-    /// #
-    /// # pub fn main() {}
-    /// ```
-    pub fn reset_stream_duration(&mut self, dur: Duration) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Sets the maximum number of local resets due to protocol errors made by the remote end.
     ///
@@ -1235,51 +1139,6 @@ impl Default for Builder {
     }
 }
 
-/// Creates a new configured HTTP/2 client with default configuration
-/// values backed by `io`.
-///
-/// It is expected that `io` already be in an appropriate state to commence
-/// the [HTTP/2 handshake]. See [Handshake] for more details.
-///
-/// Returns a future which resolves to the [`Connection`] / [`SendRequest`]
-/// tuple once the HTTP/2 handshake has been completed. The returned
-/// [`Connection`] instance will be using default configuration values. Use
-/// [`Builder`] to customize the configuration values used by a [`Connection`]
-/// instance.
-///
-/// [HTTP/2 handshake]: http://httpwg.org/specs/rfc7540.html#ConnectionHeader
-/// [Handshake]: ../index.html#handshake
-/// [`Connection`]: struct.Connection.html
-/// [`SendRequest`]: struct.SendRequest.html
-///
-/// # Examples
-///
-/// ```
-/// # use tokio::io::{AsyncRead, AsyncWrite};
-/// # use h2::client;
-/// # use h2::client::*;
-/// #
-/// # async fn doc<T: AsyncRead + AsyncWrite + Unpin>(my_io: T) -> Result<(), h2::Error>
-/// # {
-/// let (send_request, connection) = client::handshake(my_io).await?;
-/// // The HTTP/2 handshake has completed, now start polling
-/// // `connection` and use `send_request` to send requests to the
-/// // server.
-/// # Ok(())
-/// # }
-/// #
-/// # pub fn main() {}
-/// ```
-pub async fn handshake<T>(io: T) -> Result<(SendRequest<Bytes>, Connection<T, Bytes>), crate::Error>
-where
-    T: AsyncRead + AsyncWrite + Unpin,
-{ unreachable!() 
-
-
-
-
-
-}
 
 // ===== impl Connection =====
 
@@ -1400,32 +1259,6 @@ where
         self.inner.take_user_pings().map(PingPong::new)
     }
 
-    /// Returns the maximum number of concurrent streams that may be initiated
-    /// by this client.
-    ///
-    /// This limit is configured by the server peer by sending the
-    /// [`SETTINGS_MAX_CONCURRENT_STREAMS` parameter][1] in a `SETTINGS` frame.
-    /// This method returns the currently acknowledged value received from the
-    /// remote.
-    ///
-    /// [1]: https://tools.ietf.org/html/rfc7540#section-5.1.2
-    pub fn max_concurrent_send_streams(&self) -> usize { unreachable!() 
-
-}
-    /// Returns the maximum number of concurrent streams that may be initiated
-    /// by the server on this connection.
-    ///
-    /// This returns the value of the [`SETTINGS_MAX_CONCURRENT_STREAMS`
-    /// parameter][1] sent in a `SETTINGS` frame that has been
-    /// acknowledged by the remote peer. The value to be sent is configured by
-    /// the [`Builder::max_concurrent_streams`][2] method before handshaking
-    /// with the remote peer.
-    ///
-    /// [1]: https://tools.ietf.org/html/rfc7540#section-5.1.2
-    /// [2]: ../struct.Builder.html#method.max_concurrent_streams
-    pub fn max_concurrent_recv_streams(&self) -> usize { unreachable!() 
-
-}
 }
 
 impl<T, B> Future for Connection<T, B>
@@ -1477,75 +1310,14 @@ impl Future for ResponseFuture {
 }
 
 impl ResponseFuture {
-    /// Returns the stream ID of the response stream.
-    ///
-    /// # Panics
-    ///
-    /// If the lock on the stream store has been poisoned.
-    pub fn stream_id(&self) -> crate::StreamId { unreachable!() 
-
-}
-
-    /// Polls for informational responses (1xx status codes).
-    ///
-    /// This method should be called before polling the main response future
-    /// to check for any informational responses that have been received.
-    ///
-    /// Returns `Poll::Ready(Some(response))` if an informational response is available,
-    /// `Poll::Ready(None)` if no more informational responses are expected,
-    /// or `Poll::Pending` if no informational response is currently available.
-    pub fn poll_informational(
-        &mut self,
-        cx: &mut Context<'_>,
-    ) -> Poll<Option<Result<Response<()>, crate::Error>>> { unreachable!() 
-
-}
-
-    /// Returns a stream of PushPromises
-    ///
-    /// # Panics
-    ///
-    /// If this method has been called before
-    /// or the stream was itself was pushed
-    pub fn push_promises(&mut self) -> PushPromises { unreachable!() 
 
 
-
-
-
-
-
-}
 }
 
 // ===== impl PushPromises =====
 
 impl PushPromises {
-    /// Get the next `PushPromise`.
-    pub async fn push_promise(&mut self) -> Option<Result<PushPromise, crate::Error>> { unreachable!() 
 
-}
-
-    #[doc(hidden)]
-    pub fn poll_push_promise(
-        &mut self,
-        cx: &mut Context<'_>,
-    ) -> Poll<Option<Result<PushPromise, crate::Error>>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(feature = "stream")]
@@ -1560,15 +1332,7 @@ impl futures_core::Stream for PushPromises {
 // ===== impl PushPromise =====
 
 impl PushPromise {
-    /// Returns a reference to the push promise's request headers.
-    pub fn request(&self) -> &Request<()> { unreachable!() 
 
-}
-
-    /// Returns a mutable reference to the push promise's request headers.
-    pub fn request_mut(&mut self) -> &mut Request<()> { unreachable!() 
-
-}
 
     /// Consumes `self`, returning the push promise's request headers and
     /// response future.
@@ -1588,14 +1352,6 @@ impl Future for PushedResponseFuture {
 }
 
 impl PushedResponseFuture {
-    /// Returns the stream ID of the response stream.
-    ///
-    /// # Panics
-    ///
-    /// If the lock on the stream store has been poisoned.
-    pub fn stream_id(&self) -> crate::StreamId { unreachable!() 
-
-}
 }
 
 // ===== impl Peer =====

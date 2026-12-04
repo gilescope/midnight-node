@@ -252,31 +252,6 @@ impl PgConnectOptions {
         self
     }
 
-    /// Sets the SSL client certificate as a PEM-encoded byte slice.
-    ///
-    /// This should be an ASCII-encoded blob that starts with `-----BEGIN CERTIFICATE-----`.
-    ///
-    /// # Example
-    /// Note: embedding SSL certificates and keys in the binary is not advised.
-    /// This is for illustration purposes only.
-    ///
-    /// ```rust
-    /// # use sqlx_postgres::{PgSslMode, PgConnectOptions};
-    ///
-    /// const CERT: &[u8] = b"\
-    /// -----BEGIN CERTIFICATE-----
-    /// <Certificate data here.>
-    /// -----END CERTIFICATE-----";
-    ///    
-    /// let options = PgConnectOptions::new()
-    ///     // Providing a CA certificate with less than VerifyCa is pointless
-    ///     .ssl_mode(PgSslMode::VerifyCa)
-    ///     .ssl_client_cert_from_pem(CERT);
-    /// ```
-    pub fn ssl_client_cert_from_pem(mut self, cert: impl AsRef<[u8]>) -> Self { unreachable!() 
-
-
-}
 
     /// Sets the name of a file containing SSL client key.
     ///
@@ -294,47 +269,7 @@ impl PgConnectOptions {
         self
     }
 
-    /// Sets the SSL client key as a PEM-encoded byte slice.
-    ///
-    /// This should be an ASCII-encoded blob that starts with `-----BEGIN PRIVATE KEY-----`.
-    ///
-    /// # Example
-    /// Note: embedding SSL certificates and keys in the binary is not advised.
-    /// This is for illustration purposes only.
-    ///
-    /// ```rust
-    /// # use sqlx_postgres::{PgSslMode, PgConnectOptions};
-    ///
-    /// const KEY: &[u8] = b"\
-    /// -----BEGIN PRIVATE KEY-----
-    /// <Private key data here.>
-    /// -----END PRIVATE KEY-----";
-    ///
-    /// let options = PgConnectOptions::new()
-    ///     // Providing a CA certificate with less than VerifyCa is pointless
-    ///     .ssl_mode(PgSslMode::VerifyCa)
-    ///     .ssl_client_key_from_pem(KEY);
-    /// ```
-    pub fn ssl_client_key_from_pem(mut self, key: impl AsRef<[u8]>) -> Self { unreachable!() 
 
-
-}
-
-    /// Sets PEM encoded trusted SSL Certificate Authorities (CA).
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// # use sqlx_postgres::{PgSslMode, PgConnectOptions};
-    /// let options = PgConnectOptions::new()
-    ///     // Providing a CA certificate with less than VerifyCa is pointless
-    ///     .ssl_mode(PgSslMode::VerifyCa)
-    ///     .ssl_root_cert_from_pem(vec![]);
-    /// ```
-    pub fn ssl_root_cert_from_pem(mut self, pem_certificate: Vec<u8>) -> Self { unreachable!() 
-
-
-}
 
     /// Sets the capacity of the connection's statement cache in a number of stored
     /// distinct statements. Caching is handled using LRU, meaning when the
@@ -361,58 +296,6 @@ impl PgConnectOptions {
         self
     }
 
-    /// Sets or removes the `extra_float_digits` connection option.
-    ///
-    /// This changes the default precision of floating-point values returned in text mode (when
-    /// not using prepared statements such as calling methods of [`Executor`] directly).
-    ///
-    /// Historically, Postgres would by default round floating-point values to 6 and 15 digits
-    /// for `float4`/`REAL` (`f32`) and `float8`/`DOUBLE` (`f64`), respectively, which would mean
-    /// that the returned value may not be exactly the same as its representation in Postgres.
-    ///
-    /// The nominal range for this value is `-15` to `3`, where negative values for this option
-    /// cause floating-points to be rounded to that many fewer digits than normal (`-1` causes
-    /// `float4` to be rounded to 5 digits instead of six, or 14 instead of 15 for `float8`),
-    /// positive values cause Postgres to emit that many extra digits of precision over default
-    /// (or simply use maximum precision in Postgres 12 and later),
-    /// and 0 means keep the default behavior (or the "old" behavior described above
-    /// as of Postgres 12).
-    ///
-    /// SQLx sets this value to 3 by default, which tells Postgres to return floating-point values
-    /// at their maximum precision in the hope that the parsed value will be identical to its
-    /// counterpart in Postgres. This is also the default in Postgres 12 and later anyway.
-    ///
-    /// However, older versions of Postgres and alternative implementations that talk the Postgres
-    /// protocol may not support this option, or the full range of values.
-    ///
-    /// If you get an error like "unknown option `extra_float_digits`" when connecting, try
-    /// setting this to `None` or consult the manual of your database for the allowed range
-    /// of values.
-    ///
-    /// For more information, see:
-    /// * [Postgres manual, 20.11.2: Client Connection Defaults; Locale and Formatting][20.11.2]
-    /// * [Postgres manual, 8.1.3: Numeric Types; Floating-point Types][8.1.3]
-    ///
-    /// [`Executor`]: crate::executor::Executor
-    /// [20.11.2]: https://www.postgresql.org/docs/current/runtime-config-client.html#RUNTIME-CONFIG-CLIENT-FORMAT
-    /// [8.1.3]: https://www.postgresql.org/docs/current/datatype-numeric.html#DATATYPE-FLOAT
-    ///
-    /// ### Examples
-    /// ```rust
-    /// # use sqlx_postgres::PgConnectOptions;
-    ///
-    /// let mut options = PgConnectOptions::new()
-    ///     // for Redshift and Postgres 10
-    ///     .extra_float_digits(2);
-    ///
-    /// let mut options = PgConnectOptions::new()
-    ///     // don't send the option at all (Postgres 9 and older)
-    ///     .extra_float_digits(None);
-    /// ```
-    pub fn extra_float_digits(mut self, extra_float_digits: impl Into<Option<i8>>) -> Self { unreachable!() 
-
-
-}
 
     /// Set additional startup options for the connection as a list of key-value pairs.
     ///
@@ -487,33 +370,7 @@ impl PgConnectOptions {
         self.port
     }
 
-    /// Get the socket path.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// # use sqlx_postgres::PgConnectOptions;
-    /// let options = PgConnectOptions::new()
-    ///     .socket("/tmp");
-    /// assert!(options.get_socket().is_some());
-    /// ```
-    pub fn get_socket(&self) -> Option<&PathBuf> { unreachable!() 
 
-}
-
-    /// Get the server's port.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// # use sqlx_postgres::PgConnectOptions;
-    /// let options = PgConnectOptions::new()
-    ///     .username("foo");
-    /// assert_eq!(options.get_username(), "foo");
-    /// ```
-    pub fn get_username(&self) -> &str { unreachable!() 
-
-}
 
     /// Get the current database name.
     ///
@@ -529,46 +386,8 @@ impl PgConnectOptions {
         self.database.as_deref()
     }
 
-    /// Get the SSL mode.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// # use sqlx_postgres::{PgConnectOptions, PgSslMode};
-    /// let options = PgConnectOptions::new();
-    /// assert!(matches!(options.get_ssl_mode(), PgSslMode::Prefer));
-    /// ```
-    pub fn get_ssl_mode(&self) -> PgSslMode { unreachable!() 
 
-}
 
-    /// Get the application name.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// # use sqlx_postgres::PgConnectOptions;
-    /// let options = PgConnectOptions::new()
-    ///     .application_name("service");
-    /// assert!(options.get_application_name().is_some());
-    /// ```
-    pub fn get_application_name(&self) -> Option<&str> { unreachable!() 
-
-}
-
-    /// Get the options.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// # use sqlx_postgres::PgConnectOptions;
-    /// let options = PgConnectOptions::new()
-    ///     .options([("foo", "bar")]);
-    /// assert!(options.get_options().is_some());
-    /// ```
-    pub fn get_options(&self) -> Option<&str> { unreachable!() 
-
-}
 }
 
 fn default_host(port: u16) -> String {

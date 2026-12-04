@@ -22,15 +22,7 @@ impl GlobalType {
 
 }
 
-	/// Type of the global entry
-	pub fn content_type(&self) -> ValueType { unreachable!() 
 
-}
-
-	/// Is global entry is declared as mutable
-	pub fn is_mutable(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl Deserialize for GlobalType {
@@ -71,10 +63,6 @@ impl TableType {
 
 }
 
-	/// Table element type
-	pub fn elem_type(&self) -> TableElementType { unreachable!() 
-
-}
 }
 
 impl Deserialize for TableType {
@@ -117,10 +105,6 @@ impl ResizableLimits {
 }
 	/// Initial size.
 	pub fn initial(&self) -> u32 { unreachable!() 
-
-}
-	/// Maximum size.
-	pub fn maximum(&self) -> Option<u32> { unreachable!() 
 
 }
 
@@ -309,30 +293,18 @@ impl ImportEntry {
 
 }
 
-	/// Module reference of the import entry (mutable).
-	pub fn module_mut(&mut self) -> &mut String { unreachable!() 
-
-}
 
 	/// Field reference of the import entry.
 	pub fn field(&self) -> &str { unreachable!() 
 
 }
 
-	/// Field reference of the import entry (mutable)
-	pub fn field_mut(&mut self) -> &mut String { unreachable!() 
-
-}
 
 	/// Local binidng of the import entry.
 	pub fn external(&self) -> &External { unreachable!() 
 
 }
 
-	/// Local binidng of the import entry (mutable)
-	pub fn external_mut(&mut self) -> &mut External { unreachable!() 
-
-}
 }
 
 impl Deserialize for ImportEntry {

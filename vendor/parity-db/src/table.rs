@@ -109,9 +109,6 @@ impl TableId {
 		format!("table_{:02}_{}", self.col(), hex(&[self.size_tier()]))
 	}
 
-	pub fn is_file_name(col: ColId, name: &str) -> bool { unreachable!() 
-
-}
 
 	pub fn as_u16(&self) -> u16 {
 		self.0
@@ -706,12 +703,6 @@ impl ValueTable {
 		}
 	}
 
-	pub fn dump_entry(&self, index: u64) -> Result<Vec<u8>> { unreachable!() 
-
-
-
-
-}
 
 	pub fn query(
 		&self,
@@ -726,20 +717,6 @@ impl ValueTable {
 		Ok(None)
 	}
 
-	#[allow(clippy::type_complexity)]
-	pub fn get_with_meta(
-		&self,
-		index: u64,
-		log: &impl LogQuery,
-	) -> Result<Option<(Value, u32, [u8; PARTIAL_SIZE], bool)>> { unreachable!() 
-
-
-
-
-
-
-
-}
 
 	pub fn size(
 		&self,
@@ -1251,25 +1228,6 @@ impl ValueTable {
 		}
 	}
 
-	pub fn iter_while(
-		&self,
-		log: &impl LogQuery,
-		mut f: impl FnMut(u64, u32, Vec<u8>, bool) -> bool,
-	) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	pub fn is_init(&self) -> bool {
 		self.file.map.read().is_some()
@@ -1300,50 +1258,7 @@ impl ValueTable {
 		Ok(())
 	}
 
-	/// Validate free records sequence.
-	pub fn check_free_refs(&self) -> Result<u64> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	pub fn get_num_entries(&self) -> Result<u64> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 pub mod key {

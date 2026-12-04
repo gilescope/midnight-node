@@ -44,57 +44,6 @@ where
     F: PrimeField,
     KeccakF: Keccackf1600Instructions<F>,
 {
-    /// Helper function that takes as input the assigned padding bytes
-    /// and constraints the padding bytes to have the right (constant) value.
-    fn constrain_padding(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        assigned_padding_bytes: &[KeccakF::AssignedByte],
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     fn new(chip: KeccakF, mode: HashMode) -> Self { unreachable!() 
 
@@ -104,80 +53,6 @@ where
 
 }
 
-    /// Digests the `hash_input` in circuit and returns the assigned output.
-    fn digest(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        hash_input: &[Value<u8>],
-    ) -> Result<(Vec<KeccakF::AssignedByte>, KeccakF::Digest), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A wrapper gadget that computs a SHA3_256 digest.
@@ -219,15 +94,6 @@ where
 
 }
 
-    /// Digests the `hash_input` in circuit and returns the assigned output.
-    pub fn digest(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        hash_input: &[Value<u8>],
-    ) -> Result<(Vec<KeccakF::AssignedByte>, KeccakF::Digest), Error> { unreachable!() 
-
-
-}
 }
 
 /// A wrapper gadget that computs a Keccak_256 digest.
@@ -269,23 +135,9 @@ where
 
 }
 
-    /// Digests the `hash_input` in circuit. Takes the input in unassigned form,
-    /// and returns both the assigned input and the assigned output (digest).
-    pub fn digest(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        hash_input: &[Value<u8>],
-    ) -> Result<(Vec<KeccakF::AssignedByte>, KeccakF::Digest), Error> { unreachable!() 
-
-
-}
 }
 
 // The load function only needs to be defined for either Keccak or Sha, since
 // they share the same tables.
 impl<F: PrimeField> Keccak256<F, PackedChip<F>> {
-    /// Loads the tables of the underlying packed chip.
-    pub fn load_table(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
-
-}
 }

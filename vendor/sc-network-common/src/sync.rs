@@ -42,10 +42,6 @@ impl SyncMode {
 		matches!(self, Self::Warp)
 	}
 
-	/// Returns `true` if `self` is [`Self::LightState`].
-	pub fn light_state(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl Default for SyncMode {

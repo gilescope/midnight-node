@@ -63,71 +63,7 @@ where
 
 }
 
-	/// Consumes the bit-box, returning a raw bit-slice pointer.
-	///
-	/// Bit-slice pointers are always correctly encoded and non-null. The
-	/// referent region is dereferenceäble *as a `BitSlice` for the remainder of
-	/// the program, or until it is first passed to [`::from_raw()`], whichever
-	/// comes first. Once the pointer is first passed to `::from_raw()`, all
-	/// copies of that pointer become invalid to dereference.
-	///
-	/// ## Original
-	///
-	/// [`Box::into_raw`](alloc::boxed::Box::into_raw)
-	///
-	/// ## Examples
-	///
-	/// ```rust
-	/// use bitvec::prelude::*;
-	///
-	/// let bb = bitbox![0; 80];
-	/// let ptr = BitBox::into_raw(bb);
-	/// let bb = unsafe { BitBox::from_raw(ptr) };
-	/// ```
-	///
-	/// You **may not** deällocate pointers produced by this function through
-	/// any other means.
-	///
-	/// [`::from_raw()`]: Self::from_raw
-	#[inline]
-	pub fn into_raw(this: Self) -> *mut BitSlice<T, O> { unreachable!() 
 
-}
-
-	/// Deliberately leaks the allocated memory, returning an
-	/// `&'static mut BitSlice` reference.
-	///
-	/// This differs from [`::into_raw()`] in that the reference is safe to use
-	/// and can be tracked by the Rust borrow-checking system. Like the
-	/// bit-slice pointer produced by `::into_raw()`, this reference can be
-	/// un-leaked by passing it into [`::from_raw()`] to reclaim the memory.
-	///
-	/// ## Original
-	///
-	/// [`Box::leak`](alloc::boxed::Box::leak)
-	///
-	/// ## Examples
-	///
-	/// ```rust
-	/// use bitvec::prelude::*;
-	///
-	/// let bb = bitbox![0; 80];
-	/// let static_ref: &'static mut BitSlice = BitBox::leak(bb);
-	///
-	/// static_ref.set(0, true);
-	/// assert!(static_ref[0]);
-	/// let _ = unsafe {
-	///   BitBox::from_raw(static_ref)
-	/// };
-	/// ```
-	///
-	/// [`::from_raw()`]: Self::from_raw
-	/// [`::into_raw()`]: Self::into_raw
-	#[inline]
-	pub fn leak<'a>(this: Self) -> &'a mut BitSlice<T, O>
-	where T: 'a { unreachable!() 
-
-}
 
 	#[inline]
 	#[doc(hidden)]

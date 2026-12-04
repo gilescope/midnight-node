@@ -112,16 +112,7 @@ impl<'a, T> SectionLimited<'a, T> {
 
 }
 
-    /// Returns whether the original byte offset of this section.
-    pub fn original_position(&self) -> usize { unreachable!() 
 
-}
-
-    /// Returns the range, as byte offsets, of this section within the original
-    /// wasm binary.
-    pub fn range(&self) -> Range<usize> { unreachable!() 
-
-}
 
     /// Returns an iterator which yields not only each item in this section but
     /// additionally the offset of each item within the section.
@@ -181,10 +172,6 @@ pub struct SectionLimitedIntoIter<'a, T> {
 }
 
 impl<T> SectionLimitedIntoIter<'_, T> {
-    /// Returns the current byte offset of the section within this iterator.
-    pub fn original_position(&self) -> usize { unreachable!() 
-
-}
 }
 
 impl<'a, T> Iterator for SectionLimitedIntoIter<'a, T>
@@ -276,16 +263,7 @@ impl<'a, T> Subsections<'a, T> {
 
 }
 
-    /// Returns whether the original byte offset of this section.
-    pub fn original_position(&self) -> usize { unreachable!() 
 
-}
-
-    /// Returns the range, as byte offsets, of this section within the original
-    /// wasm binary.
-    pub fn range(&self) -> Range<usize> { unreachable!() 
-
-}
 
     fn read(&mut self) -> Result<T>
     where

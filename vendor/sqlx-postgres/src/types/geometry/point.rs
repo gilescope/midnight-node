@@ -61,11 +61,6 @@ impl<'q> Encode<'q, Postgres> for PgPoint {
 }
 }
 
-fn parse_float_from_str(s: &str, error_msg: &str) -> Result<f64, Error> { unreachable!() 
-
-
-
-}
 
 impl FromStr for PgPoint {
     type Err = BoxDynError;

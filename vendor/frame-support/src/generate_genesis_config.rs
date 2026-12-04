@@ -43,25 +43,9 @@ pub enum InitilizationType {
 pub struct InitializedField<'a>(InitilizationType, Cow<'a, str>);
 
 impl<'a> InitializedField<'a> {
-	/// Returns a name of the field.
-	pub fn get_name(&'a self) -> &'a str { unreachable!() 
 
-}
 
-	/// Injects a prefix to the field name.
-	pub fn add_prefix(&mut self, prefix: &str) { unreachable!() 
 
-}
-
-	/// Creates new partial field instiance.
-	pub fn partial(s: &'a str) -> Self { unreachable!() 
-
-}
-
-	/// Creates new full field instiance.
-	pub fn full(s: &'a str) -> Self { unreachable!() 
-
-}
 }
 
 impl PartialEq<String> for InitializedField<'_> {
@@ -89,40 +73,6 @@ impl<'a> From<(InitilizationType, &'a str)> for InitializedField<'a> {
 }
 }
 
-/// Recursively removes keys from provided `json_value` object, retaining only specified keys.
-///
-/// This function modifies the provided `json_value` in-place, keeping only the keys listed in
-/// `keys_to_retain`. The keys are matched recursively by combining the current key with
-/// the `current_root`, allowing for nested field retention.
-///
-/// Keys marked as `Full`, are retained as-is. For keys marked as `Partial`, the
-/// function recurses into nested objects to retain matching subfields.
-///
-/// Function respects the `camelCase` serde_json attribute for structures. This means that
-/// `"camelCaseKey"` key will be retained in JSON blob if `"camel_case_key"` exists in
-/// `keys_to_retain`.
-///
-/// Intended to be used from `build_struct_json_patch` macro.
-pub fn retain_initialized_fields(
-	json_value: &mut Value,
-	keys_to_retain: &[InitializedField],
-	current_root: String,
-) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Creates a JSON patch for given `struct_type`, supporting recursive field initialization.
 ///

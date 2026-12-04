@@ -191,10 +191,6 @@ impl<MutexType: RawMutex> GenericManualResetEvent<MutexType> {
 
 }
 
-    /// Returns whether the event is set
-    pub fn is_set(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns a future that gets fulfilled when the event is set.
     pub fn wait(&self) -> GenericWaitForEventFuture<MutexType> { unreachable!() 

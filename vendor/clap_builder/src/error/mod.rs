@@ -153,28 +153,6 @@ impl<F: ErrorFormatter> Error<F> {
             .set_help_flag(format::get_help_flag(cmd))
     }
 
-    /// Apply an alternative formatter to the error
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// # use clap_builder as clap;
-    /// # use clap::Command;
-    /// # use clap::Arg;
-    /// # use clap::error::KindFormatter;
-    /// let cmd = Command::new("foo")
-    ///     .arg(Arg::new("input").required(true));
-    /// let matches = cmd
-    ///     .try_get_matches_from(["foo", "input.txt"])
-    ///     .map_err(|e| e.apply::<KindFormatter>())
-    ///     .unwrap_or_else(|e| e.exit());
-    /// ```
-    pub fn apply<EF: ErrorFormatter>(self) -> Error<EF> { unreachable!() 
-
-
-
-
-}
 
     /// Type of error for programmatic processing
     pub fn kind(&self) -> ErrorKind {
@@ -279,27 +257,6 @@ impl<F: ErrorFormatter> Error<F> {
         c.print()
     }
 
-    /// Render the error message to a [`StyledStr`].
-    ///
-    /// # Example
-    /// ```no_run
-    /// # use clap_builder as clap;
-    /// use clap::Command;
-    ///
-    /// match Command::new("Command").try_get_matches() {
-    ///     Ok(matches) => {
-    ///         // do_something
-    ///     },
-    ///     Err(err) => {
-    ///         let err = err.render();
-    ///         println!("{err}");
-    ///         // do_something
-    ///     },
-    /// };
-    /// ```
-    pub fn render(&self) -> StyledStr { unreachable!() 
-
-}
 
     #[inline(never)]
     fn for_app(kind: ErrorKind, cmd: &Command, styled: StyledStr) -> Self {

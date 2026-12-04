@@ -62,21 +62,8 @@ impl Waker {
         }
     }
 
-    #[allow(dead_code)] // Only used by the `poll(2)` implementation.
-    pub(crate) fn ack_and_reset(&self) { unreachable!() 
 
-}
 
-    #[allow(dead_code)] // Only used by the `poll(2)` implementation.
-    pub(crate) fn fd(&self) -> Option<RawFd> { unreachable!() 
-
-}
-
-    /// Only ever `true` for the `single_threaded.rs` implementation.
-    #[allow(dead_code)] // Only used by the `poll(2)` implementation.
-    pub(crate) fn woken(&self) -> bool { unreachable!() 
-
-}
 
     /// Reset the eventfd object, only need to call this if `wake` fails.
     #[allow(clippy::unused_io_amount)] // Don't care about partial reads.

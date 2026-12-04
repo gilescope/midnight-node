@@ -189,37 +189,7 @@ impl<S: DnsTcpStream> TcpStream<S> {
         )
     }
 
-    /// Initializes a TcpStream.
-    ///
-    /// This is intended for use with a TcpListener and Incoming.
-    ///
-    /// # Arguments
-    ///
-    /// * `stream` - the established IO stream for communication
-    /// * `peer_addr` - sources address of the stream
-    pub fn from_stream(stream: S, peer_addr: SocketAddr) -> (Self, BufDnsStreamHandle) { unreachable!() 
 
-
-
-}
-
-    /// Wraps a stream where a sender and receiver have already been established
-    pub fn from_stream_with_receiver(
-        socket: S,
-        peer_addr: SocketAddr,
-        outbound_messages: StreamReceiver,
-    ) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Creates a new future of the eventually establish a IO stream connection or fail trying
     ///

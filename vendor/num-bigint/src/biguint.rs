@@ -331,34 +331,6 @@ impl Integer for BigUint {
 }
 }
 
-#[inline]
-fn fixpoint<F>(mut x: BigUint, max_bits: u64, f: F) -> BigUint
-where
-    F: Fn(&BigUint) -> BigUint,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl Roots for BigUint {
     // nth_root, sqrt and cbrt use Newton's method to compute
@@ -713,23 +685,6 @@ impl BigUint {
         }
     }
 
-    /// Returns the `u32` digits representation of the [`BigUint`] ordered least significant digit
-    /// first.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use num_bigint::BigUint;
-    ///
-    /// assert_eq!(BigUint::from(1125u32).to_u32_digits(), vec![1125]);
-    /// assert_eq!(BigUint::from(4294967295u32).to_u32_digits(), vec![4294967295]);
-    /// assert_eq!(BigUint::from(4294967296u64).to_u32_digits(), vec![0, 1]);
-    /// assert_eq!(BigUint::from(112500000000u64).to_u32_digits(), vec![830850304, 26]);
-    /// ```
-    #[inline]
-    pub fn to_u32_digits(&self) -> Vec<u32> { unreachable!() 
-
-}
 
     /// Returns the `u64` digits representation of the [`BigUint`] ordered least significant digit
     /// first.
@@ -750,23 +705,6 @@ impl BigUint {
         self.iter_u64_digits().collect()
     }
 
-    /// Returns an iterator of `u32` digits representation of the [`BigUint`] ordered least
-    /// significant digit first.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use num_bigint::BigUint;
-    ///
-    /// assert_eq!(BigUint::from(1125u32).iter_u32_digits().collect::<Vec<u32>>(), vec![1125]);
-    /// assert_eq!(BigUint::from(4294967295u32).iter_u32_digits().collect::<Vec<u32>>(), vec![4294967295]);
-    /// assert_eq!(BigUint::from(4294967296u64).iter_u32_digits().collect::<Vec<u32>>(), vec![0, 1]);
-    /// assert_eq!(BigUint::from(112500000000u64).iter_u32_digits().collect::<Vec<u32>>(), vec![830850304, 26]);
-    /// ```
-    #[inline]
-    pub fn iter_u32_digits(&self) -> U32Digits<'_> { unreachable!() 
-
-}
 
     /// Returns an iterator of `u64` digits representation of the [`BigUint`] ordered least
     /// significant digit first.
@@ -887,85 +825,6 @@ impl BigUint {
         power::modpow(self, exponent, modulus)
     }
 
-    /// Returns the modular multiplicative inverse if it exists, otherwise `None`.
-    ///
-    /// This solves for `x` in the interval `[0, modulus)` such that `self * x ≡ 1 (mod modulus)`.
-    /// The solution exists if and only if `gcd(self, modulus) == 1`.
-    ///
-    /// ```
-    /// use num_bigint::BigUint;
-    /// use num_traits::{One, Zero};
-    ///
-    /// let m = BigUint::from(383_u32);
-    ///
-    /// // Trivial cases
-    /// assert_eq!(BigUint::zero().modinv(&m), None);
-    /// assert_eq!(BigUint::one().modinv(&m), Some(BigUint::one()));
-    /// let neg1 = &m - 1u32;
-    /// assert_eq!(neg1.modinv(&m), Some(neg1));
-    ///
-    /// let a = BigUint::from(271_u32);
-    /// let x = a.modinv(&m).unwrap();
-    /// assert_eq!(x, BigUint::from(106_u32));
-    /// assert_eq!(x.modinv(&m).unwrap(), a);
-    /// assert!((a * x % m).is_one());
-    /// ```
-    pub fn modinv(&self, modulus: &Self) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns the truncated principal square root of `self` --
     /// see [Roots::sqrt](https://docs.rs/num-integer/0.1/num_integer/trait.Roots.html#method.sqrt)
@@ -993,55 +852,9 @@ impl BigUint {
         Some(i as u64 * u64::from(big_digit::BITS) + zeros)
     }
 
-    /// Returns the number of least-significant bits that are ones.
-    pub fn trailing_ones(&self) -> u64 { unreachable!() 
 
 
 
-
-
-
-}
-
-    /// Returns the number of one bits.
-    pub fn count_ones(&self) -> u64 { unreachable!() 
-
-}
-
-    /// Returns whether the bit in the given position is set
-    pub fn bit(&self, bit: u64) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Sets or clears the bit in the given position
-    ///
-    /// Note that setting a bit greater than the current bit length, a reallocation may be needed
-    /// to store the new digits
-    pub fn set_bit(&mut self, bit: u64, value: bool) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl num_traits::FromBytes for BigUint {

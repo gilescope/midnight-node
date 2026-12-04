@@ -28,11 +28,6 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         self.bitand(rhs)
     }
 
-    /// Perform checked bitwise `AND`, returning a [`CtOption`] which `is_some` always
-    pub fn checked_and(&self, rhs: &Self) -> CtOption<Self> { unreachable!() 
-
-
-}
 }
 
 impl<const LIMBS: usize> BitAnd for Uint<LIMBS> {

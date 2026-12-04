@@ -24,13 +24,6 @@ impl u256 {
         hi: u128::MAX,
     };
 
-    /// Reinterpret as a signed integer
-    pub fn signed(self) -> i256 { unreachable!() 
-
-
-
-
-}
 }
 
 /// A 256-bit signed integer represented as two 128-bit native-endian limbs.

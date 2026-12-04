@@ -53,10 +53,6 @@ impl<'a, T: Clone> Response<'a, T> {
 		Response { jsonrpc: Some(TwoPointZero), payload, id }
 	}
 
-	/// Create an owned [`Response`].
-	pub fn into_owned(self) -> Response<'static, T> { unreachable!() 
-
-}
 }
 
 impl<'a, T> fmt::Display for Response<'a, T>
@@ -155,13 +151,6 @@ impl<'a, T: Clone> ResponsePayload<'a, T> {
 		Self::Success(StdCow::Borrowed(t))
 	}
 
-	/// Convert the response payload into owned.
-	pub fn into_owned(self) -> ResponsePayload<'static, T> { unreachable!() 
-
-
-
-
-}
 
 	/// Create an error response payload.
 	pub fn error(e: impl Into<ErrorObjectOwned>) -> Self {

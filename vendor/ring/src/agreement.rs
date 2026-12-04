@@ -136,11 +136,6 @@ impl EphemeralPrivateKey {
             })
     }
 
-    /// The algorithm for the private key.
-    #[inline]
-    pub fn algorithm(&self) -> &'static Algorithm { unreachable!() 
-
-}
 
     /// Do not use.
     #[deprecated]
@@ -178,11 +173,6 @@ impl core::fmt::Debug for PublicKey {
 }
 
 impl PublicKey {
-    /// The algorithm for the public key.
-    #[inline]
-    pub fn algorithm(&self) -> &'static Algorithm { unreachable!() 
-
-}
 }
 
 /// An unparsed, possibly malformed, public key for key agreement.
@@ -219,17 +209,7 @@ impl<B> UnparsedPublicKey<B> {
         Self { algorithm, bytes }
     }
 
-    /// The algorithm for the public key.
-    #[inline]
-    pub fn algorithm(&self) -> &'static Algorithm { unreachable!() 
 
-}
-
-    /// TODO: doc
-    #[inline]
-    pub fn bytes(&self) -> &B { unreachable!() 
-
-}
 }
 
 /// Performs a key agreement with an ephemeral private key and the given public

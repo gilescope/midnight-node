@@ -250,9 +250,6 @@ impl<'topology, X> RouteGenerator<'topology, X> {
 
 }
 
-	pub fn topology(&self) -> &'topology Topology<X> { unreachable!() 
-
-}
 
 	
 

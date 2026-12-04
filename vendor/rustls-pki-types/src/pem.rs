@@ -191,14 +191,6 @@ impl<'a, T: PemObject> SliceIter<'a, T> {
         }
     }
 
-    /// Returns the rest of the unparsed data.
-    ///
-    /// This is the slice immediately following the most
-    /// recently returned item from `next()`.
-    #[doc(hidden)]
-    pub fn remainder(&self) -> &'a [u8] { unreachable!() 
-
-}
 }
 
 impl<T: PemObject> Iterator for SliceIter<'_, T> {

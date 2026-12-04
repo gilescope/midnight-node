@@ -108,19 +108,6 @@ impl<A: Send, B: Send> UnzipOp<(A, B)> for Unzip {
     }
 }
 
-/// Partitions the items of a parallel iterator into a pair of arbitrary
-/// `ParallelExtend` containers.
-///
-/// This is called by `ParallelIterator::partition`.
-pub(super) fn partition<I, A, B, P>(pi: I, predicate: P) -> (A, B)
-where
-    I: ParallelIterator,
-    A: Default + Send + ParallelExtend<I::Item>,
-    B: Default + Send + ParallelExtend<I::Item>,
-    P: Fn(&I::Item) -> bool + Sync + Send,
-{ unreachable!() 
-
-}
 
 /// An `UnzipOp` that routes items depending on a predicate function.
 struct Partition<P> {
@@ -148,21 +135,6 @@ where
 }
 }
 
-/// Partitions and maps the items of a parallel iterator into a pair of
-/// arbitrary `ParallelExtend` containers.
-///
-/// This called by `ParallelIterator::partition_map`.
-pub(super) fn partition_map<I, A, B, P, L, R>(pi: I, predicate: P) -> (A, B)
-where
-    I: ParallelIterator,
-    A: Default + Send + ParallelExtend<L>,
-    B: Default + Send + ParallelExtend<R>,
-    P: Fn(I::Item) -> Either<L, R> + Sync + Send,
-    L: Send,
-    R: Send,
-{ unreachable!() 
-
-}
 
 /// An `UnzipOp` that routes items depending on how they are mapped `Either`.
 struct PartitionMap<P> {

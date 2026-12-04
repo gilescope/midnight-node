@@ -6,78 +6,15 @@ impl<'resources, R> OperatorValidatorTemp<'_, 'resources, R>
 where
     R: WasmModuleResources,
 {
-    fn check_simd_lane_index(&self, index: u8, max: u8) -> Result<()> { unreachable!() 
-
-
-
-
-}
-
-    /// Checks a [`V128`] splat operator.
-    fn check_v128_splat(&mut self, src_ty: ValType) -> Result<()> { unreachable!() 
-
-
-
-}
-
-    /// Checks a [`V128`] binary operator.
-    fn check_v128_binary_op(&mut self) -> Result<()> { unreachable!() 
-
-
-
-
-}
-
-    /// Checks a [`V128`] binary float operator.
-    fn check_v128_fbinary_op(&mut self) -> Result<()> { unreachable!() 
-
-
-}
-
-    /// Checks a [`V128`] unary operator.
-    fn check_v128_unary_op(&mut self) -> Result<()> { unreachable!() 
-
-
-
-}
-
-    /// Checks a [`V128`] unary float operator.
-    fn check_v128_funary_op(&mut self) -> Result<()> { unreachable!() 
-
-
-}
-
-    /// Checks a [`V128`] relaxed ternary operator.
-    fn check_v128_ternary_op(&mut self) -> Result<()> { unreachable!() 
 
 
 
 
 
-}
-
-    /// Checks a [`V128`] test operator.
-    fn check_v128_bitmask_op(&mut self) -> Result<()> { unreachable!() 
-
-
-
-}
-
-    /// Checks a [`V128`] shift operator.
-    fn check_v128_shift_op(&mut self) -> Result<()> { unreachable!() 
 
 
 
 
-}
-
-    /// Checks a [`V128`] common load operator.
-    fn check_v128_load_op(&mut self, memarg: MemArg) -> Result<()> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<'a, T> VisitSimdOperator<'a> for OperatorValidatorTemp<'_, '_, T>

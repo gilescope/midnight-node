@@ -76,24 +76,6 @@ impl AffinePoint {
         infinity: 0,
     };
 
-    /// Generate a random [`AffinePoint`].
-    ///
-    /// This internal method avoids the `TryCryptoRng` bounds so it can be used in `group` impls for
-    /// `ProjectivePoint`.
-    pub(crate) fn try_random<R: TryRng + ?Sized>(
-        rng: &mut R,
-    ) -> core::result::Result<Self, R::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl AffinePoint {

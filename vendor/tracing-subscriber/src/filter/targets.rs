@@ -186,83 +186,6 @@ impl Targets {
 
 }
 
-    /// Enables spans and events with [target]s starting with the provided target
-    /// prefix if they are at or below the provided [`LevelFilter`].
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use tracing_subscriber::filter;
-    /// use tracing_core::Level;
-    ///
-    /// let filter = filter::Targets::new()
-    ///     // Enable the `INFO` level for anything in `my_crate`
-    ///     .with_target("my_crate", Level::INFO)
-    ///     // Enable the `DEBUG` level for a specific module.
-    ///     .with_target("my_crate::interesting_module", Level::DEBUG);
-    /// # drop(filter);
-    /// ```
-    ///
-    /// [`LevelFilter::OFF`] can be used to disable a particular target:
-    /// ```
-    /// use tracing_subscriber::filter::{Targets, LevelFilter};
-    /// use tracing_core::Level;
-    ///
-    /// let filter = Targets::new()
-    ///     .with_target("my_crate", Level::INFO)
-    ///     // Disable all traces from `annoying_module`.
-    ///     .with_target("my_crate::interesting_module", LevelFilter::OFF);
-    /// # drop(filter);
-    /// ```
-    ///
-    /// [target]: tracing_core::Metadata::target
-    pub fn with_target(mut self, target: impl Into<String>, level: impl Into<LevelFilter>) -> Self { unreachable!() 
-
-
-
-
-
-
-}
-    /// Adds [target]s from an iterator of [target]-[`LevelFilter`] pairs to this filter.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use tracing_subscriber::filter;
-    /// use tracing_core::Level;
-    ///
-    /// let filter = filter::Targets::new()
-    ///     .with_targets(vec![
-    ///         ("my_crate", Level::INFO),
-    ///         ("my_crate::some_module", Level::DEBUG),
-    ///         ("my_crate::other_module::cool_stuff", Level::TRACE),
-    ///         ("other_crate", Level::WARN)
-    ///     ]);
-    /// # drop(filter);
-    /// ```
-    ///
-    /// [`LevelFilter::OFF`] can be used to disable a particular target:
-    /// ```
-    /// use tracing_subscriber::filter::{Targets, LevelFilter};
-    /// use tracing_core::Level;
-    ///
-    /// let filter = Targets::new()
-    ///     .with_target("my_crate", Level::INFO)
-    ///     // Disable all traces from `annoying_module`.
-    ///     .with_target("my_crate::interesting_module", LevelFilter::OFF);
-    /// # drop(filter);
-    /// ```
-    ///
-    /// [target]: tracing_core::Metadata::target
-    pub fn with_targets<T, L>(mut self, targets: impl IntoIterator<Item = (T, L)>) -> Self
-    where
-        String: From<T>,
-        LevelFilter: From<L>,
-    { unreachable!() 
-
-
-}
 
     /// Sets the default level to enable for spans and events whose targets did
     /// not match any of the configured prefixes.
@@ -278,61 +201,6 @@ impl Targets {
 
 }
 
-    /// Returns the default level for this filter, if one is set.
-    ///
-    /// The default level is used to filter any spans or events with targets
-    /// that do not match any of the configured set of prefixes.
-    ///
-    /// The default level can be set for a filter either by using
-    /// [`with_default`](Self::with_default) or when parsing from a filter string that includes a
-    /// level without a target (e.g. `"trace"`).
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use tracing_subscriber::filter::{LevelFilter, Targets};
-    ///
-    /// let filter = Targets::new().with_default(LevelFilter::INFO);
-    /// assert_eq!(filter.default_level(), Some(LevelFilter::INFO));
-    ///
-    /// let filter: Targets = "info".parse().unwrap();
-    /// assert_eq!(filter.default_level(), Some(LevelFilter::INFO));
-    /// ```
-    ///
-    /// The default level is `None` if no default is set:
-    ///
-    /// ```
-    /// use tracing_subscriber::filter::Targets;
-    ///
-    /// let filter = Targets::new();
-    /// assert_eq!(filter.default_level(), None);
-    ///
-    /// let filter: Targets = "my_crate=info".parse().unwrap();
-    /// assert_eq!(filter.default_level(), None);
-    /// ```
-    ///
-    /// Note that an unset default level (`None`) behaves like [`LevelFilter::OFF`] when the filter is
-    /// used, but it could also be set explicitly which may be useful to distinguish (such as when
-    /// merging multiple `Targets`).
-    ///
-    /// ```
-    /// use tracing_subscriber::filter::{LevelFilter, Targets};
-    ///
-    /// let filter = Targets::new().with_default(LevelFilter::OFF);
-    /// assert_eq!(filter.default_level(), Some(LevelFilter::OFF));
-    ///
-    /// let filter: Targets = "off".parse().unwrap();
-    /// assert_eq!(filter.default_level(), Some(LevelFilter::OFF));
-    /// ```
-    pub fn default_level(&self) -> Option<LevelFilter> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Returns an iterator over the [target]-[`LevelFilter`] pairs in this filter.
     ///
@@ -362,43 +230,7 @@ impl Targets {
 
 }
 
-    #[inline]
-    fn interested(&self, metadata: &'static Metadata<'static>) -> Interest { unreachable!() 
 
-
-
-
-
-}
-
-    /// Returns whether a [target]-[`Level`] pair would be enabled
-    /// by this `Targets`.
-    ///
-    /// This method can be used with [`module_path!`] from `std` as the target
-    /// in order to emulate the behavior of the [`tracing::event!`] and [`tracing::span!`]
-    /// macros.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use tracing_subscriber::filter::{Targets, LevelFilter};
-    /// use tracing_core::Level;
-    ///
-    /// let filter = Targets::new()
-    ///     .with_target("my_crate", Level::INFO)
-    ///     .with_target("my_crate::interesting_module", Level::DEBUG);
-    ///
-    /// assert!(filter.would_enable("my_crate", &Level::INFO));
-    /// assert!(!filter.would_enable("my_crate::interesting_module", &Level::TRACE));
-    /// ```
-    ///
-    /// [target]: tracing_core::Metadata::target
-    /// [`module_path!`]: std::module_path!
-    pub fn would_enable(&self, target: &str, level: &Level) -> bool { unreachable!() 
-
-
-
-}
 }
 
 impl<T, L> Extend<(T, L)> for Targets

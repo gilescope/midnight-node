@@ -41,28 +41,6 @@ pub fn from_bytes<T: Pod>(data: &[u8]) -> Result<(&T, &[u8])> {
     Ok((val, tail))
 }
 
-/// Cast the head of a mutable byte slice to a `Pod` type.
-///
-/// Returns the type and the tail of the byte slice.
-///
-/// Returns an error if the byte slice is too short or the alignment is invalid.
-#[inline]
-pub fn from_bytes_mut<T: Pod>(data: &mut [u8]) -> Result<(&mut T, &mut [u8])> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Cast the head of a byte slice to a slice of a `Pod` type.
 ///
@@ -84,31 +62,6 @@ pub fn slice_from_bytes<T: Pod>(data: &[u8], count: usize) -> Result<(&[T], &[u8
     Ok((slice, tail))
 }
 
-/// Cast the head of a mutable byte slice to a slice of a `Pod` type.
-///
-/// Returns the type slice and the tail of the byte slice.
-///
-/// Returns an error if the byte slice is too short or the alignment is invalid.
-#[inline]
-pub fn slice_from_bytes_mut<T: Pod>(
-    data: &mut [u8],
-    count: usize,
-) -> Result<(&mut [T], &mut [u8])> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Cast all of a byte slice to a slice of a `Pod` type.
 ///
@@ -126,65 +79,10 @@ pub fn slice_from_all_bytes<T: Pod>(data: &[u8]) -> Result<&[T]> {
     Ok(slice)
 }
 
-/// Cast all of a byte slice to a slice of a `Pod` type.
-///
-/// Returns the type slice.
-///
-/// Returns an error if the size of the byte slice is not an exact multiple
-/// of the type size, or the alignment is invalid.
-#[inline]
-pub fn slice_from_all_bytes_mut<T: Pod>(data: &mut [u8]) -> Result<&mut [T]> { unreachable!() 
 
 
 
 
-
-
-}
-
-/// Cast a `Pod` type to a byte slice.
-#[inline]
-pub fn bytes_of<T: Pod>(val: &T) -> &[u8] { unreachable!() 
-
-
-
-
-
-
-}
-
-/// Cast a `Pod` type to a mutable byte slice.
-#[inline]
-pub fn bytes_of_mut<T: Pod>(val: &mut T) -> &mut [u8] { unreachable!() 
-
-
-
-
-
-
-}
-
-/// Cast a slice of a `Pod` type to a byte slice.
-#[inline]
-pub fn bytes_of_slice<T: Pod>(val: &[T]) -> &[u8] { unreachable!() 
-
-
-
-
-
-
-}
-
-/// Cast a slice of a `Pod` type to a mutable byte slice.
-#[inline]
-pub fn bytes_of_slice_mut<T: Pod>(val: &mut [T]) -> &mut [u8] { unreachable!() 
-
-
-
-
-
-
-}
 
 macro_rules! unsafe_impl_pod {
     ($($struct_name:ident),+ $(,)?) => {

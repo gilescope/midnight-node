@@ -467,11 +467,6 @@ impl Name for () {
 }
 }
 
-/// Compute the type URL for the given `google.protobuf` type, using `type.googleapis.com` as the
-/// authority for the URL.
-fn googleapis_type_url_for<T: Name>() -> String { unreachable!() 
-
-}
 
 #[cfg(test)]
 mod tests {

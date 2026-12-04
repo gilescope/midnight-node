@@ -30,49 +30,5 @@ pub enum Size {
 }
 
 impl Size {
-    /// Given the first byte, derive the length of the item head.
-    pub fn head(fst: u8) -> Result<usize, Error> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Given the item head, derive the CBOR item's size information.
-    pub fn tail(head: &[u8]) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

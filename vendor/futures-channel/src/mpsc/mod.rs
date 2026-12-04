@@ -235,10 +235,6 @@ impl TryRecvError {
 
 }
 
-    /// Returns `true` if the channel is empty and closed.
-    pub fn is_closed(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl<T> fmt::Debug for TrySendError<T> {
@@ -275,10 +271,6 @@ impl<T> TrySendError<T> {
         self.val
     }
 
-    /// Drops the message and converts into a `SendError`.
-    pub fn into_send_error(self) -> SendError { unreachable!() 
-
-}
 }
 
 impl fmt::Display for TryRecvError {
@@ -489,27 +481,9 @@ impl<T> UnboundedSenderInner<T> {
         }
     }
 
-    /// Returns whether the senders send to the same receiver.
-    fn same_receiver(&self, other: &Self) -> bool { unreachable!() 
 
-}
 
-    /// Returns whether the sender send to this receiver.
-    fn is_connected_to(&self, inner: &Arc<UnboundedInner<T>>) -> bool { unreachable!() 
 
-}
-
-    /// Returns pointer to the Arc containing sender
-    ///
-    /// The returned pointer is not referenced and should be only used for hashing!
-    fn ptr(&self) -> *const UnboundedInner<T> { unreachable!() 
-
-}
-
-    /// Returns whether this channel is closed without needing a context.
-    fn is_closed(&self) -> bool { unreachable!() 
-
-}
 
     /// Closes this channel from the sender side, preventing any new messages.
     fn close_channel(&self) {
@@ -658,22 +632,8 @@ impl<T> BoundedSenderInner<T> {
         self.poll_unparked(Some(cx)).map(Ok)
     }
 
-    /// Returns whether the senders send to the same receiver.
-    fn same_receiver(&self, other: &Self) -> bool { unreachable!() 
 
-}
 
-    /// Returns whether the sender send to this receiver.
-    fn is_connected_to(&self, receiver: &Arc<BoundedInner<T>>) -> bool { unreachable!() 
-
-}
-
-    /// Returns pointer to the Arc containing sender
-    ///
-    /// The returned pointer is not referenced and should be only used for hashing!
-    fn ptr(&self) -> *const BoundedInner<T> { unreachable!() 
-
-}
 
     /// Returns whether this channel is closed without needing a context.
     fn is_closed(&self) -> bool {
@@ -771,32 +731,8 @@ impl<T> Sender<T> {
         self.0 = None;
     }
 
-    /// Returns whether the senders send to the same receiver.
-    pub fn same_receiver(&self, other: &Self) -> bool { unreachable!() 
 
 
-
-
-}
-
-    /// Returns whether the sender send to this receiver.
-    pub fn is_connected_to(&self, receiver: &Receiver<T>) -> bool { unreachable!() 
-
-
-
-
-}
-
-    /// Hashes the receiver into the provided hasher
-    pub fn hash_receiver<H>(&self, hasher: &mut H)
-    where
-        H: std::hash::Hasher,
-    { unreachable!() 
-
-
-
-
-}
 }
 
 impl<T> UnboundedSender<T> {
@@ -806,22 +742,8 @@ impl<T> UnboundedSender<T> {
         inner.poll_ready_nb()
     }
 
-    /// Returns whether this channel is closed without needing a context.
-    pub fn is_closed(&self) -> bool { unreachable!() 
-
-}
-
-    /// Closes this channel from the sender side, preventing any new messages.
-    pub fn close_channel(&self) { unreachable!() 
 
 
-
-}
-
-    /// Disconnects this sender from the channel, closing it if there are no more senders left.
-    pub fn disconnect(&mut self) { unreachable!() 
-
-}
 
     // Do the send without parking current task.
     fn do_send_nb(&self, msg: T) -> Result<(), TrySendError<T>> {
@@ -852,32 +774,8 @@ impl<T> UnboundedSender<T> {
         self.do_send_nb(msg)
     }
 
-    /// Returns whether the senders send to the same receiver.
-    pub fn same_receiver(&self, other: &Self) -> bool { unreachable!() 
 
 
-
-
-}
-
-    /// Returns whether the sender send to this receiver.
-    pub fn is_connected_to(&self, receiver: &UnboundedReceiver<T>) -> bool { unreachable!() 
-
-
-
-
-}
-
-    /// Hashes the receiver into the provided hasher
-    pub fn hash_receiver<H>(&self, hasher: &mut H)
-    where
-        H: std::hash::Hasher,
-    { unreachable!() 
-
-
-
-
-}
 
     /// Return the number of messages in the queue or 0 if channel is disconnected.
     pub fn len(&self) -> usize { unreachable!() 
@@ -1029,33 +927,7 @@ impl<T> Receiver<T> {
         }
     }
 
-    /// Tries to receive the next message without notifying a context if empty.
-    ///
-    /// It is not recommended to call this function from inside of a future,
-    /// only when you've otherwise arranged to be notified when the channel is
-    /// no longer empty.
-    ///
-    /// This function returns:
-    /// * `Ok(Some(t))` when message is fetched
-    /// * `Ok(None)` when channel is closed and no messages left in the queue
-    /// * `Err(e)` when there are no messages available, but channel is not yet closed
-    #[deprecated(note = "please use `try_recv` instead")]
-    pub fn try_next(&mut self) -> Result<Option<T>, TryRecvError> { unreachable!() 
 
-
-
-
-}
-
-    /// Tries to receive a message from the channel without blocking.
-    /// If the channel is empty, or empty and closed, this method returns an error.
-    pub fn try_recv(&mut self) -> Result<T, TryRecvError> { unreachable!() 
-
-
-
-
-
-}
 
     fn next_message(&mut self) -> Poll<Option<T>> {
         let inner = match self.inner.as_mut() {
@@ -1239,33 +1111,7 @@ impl<T> UnboundedReceiver<T> {
         }
     }
 
-    /// Tries to receive the next message without notifying a context if empty.
-    ///
-    /// It is not recommended to call this function from inside of a future,
-    /// only when you've otherwise arranged to be notified when the channel is
-    /// no longer empty.
-    ///
-    /// This function returns:
-    /// * `Ok(Some(t))` when message is fetched
-    /// * `Ok(None)` when channel is closed and no messages left in the queue
-    /// * `Err(e)` when there are no messages available, but channel is not yet closed
-    #[deprecated(note = "please use `try_recv` instead")]
-    pub fn try_next(&mut self) -> Result<Option<T>, TryRecvError> { unreachable!() 
 
-
-
-
-}
-
-    /// Tries to receive a message from the channel without blocking.
-    /// If the channel is empty, or empty and closed, this method returns an error.
-    pub fn try_recv(&mut self) -> Result<T, TryRecvError> { unreachable!() 
-
-
-
-
-
-}
 
     fn next_message(&mut self) -> Poll<Option<T>> {
         let inner = match self.inner.as_mut() {

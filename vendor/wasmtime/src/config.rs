@@ -290,35 +290,6 @@ impl Config {
         ret
     }
 
-    /// Configures the target platform of this [`Config`].
-    ///
-    /// This method is used to configure the output of compilation in an
-    /// [`Engine`](crate::Engine). This can be used, for example, to
-    /// cross-compile from one platform to another. By default, the host target
-    /// triple is used meaning compiled code is suitable to run on the host.
-    ///
-    /// Note that the [`Module`](crate::Module) type can only be created if the
-    /// target configured here matches the host. Otherwise if a cross-compile is
-    /// being performed where the host doesn't match the target then
-    /// [`Engine::precompile_module`](crate::Engine::precompile_module) must be
-    /// used instead.
-    ///
-    /// Target-specific flags (such as CPU features) will not be inferred by
-    /// default for the target when one is provided here. This means that this
-    /// can also be used, for example, with the host architecture to disable all
-    /// host-inferred feature flags. Configuring target-specific flags can be
-    /// done with [`Config::cranelift_flag_set`] and
-    /// [`Config::cranelift_flag_enable`].
-    ///
-    /// # Errors
-    ///
-    /// This method will error if the given target triple is not supported.
-    pub fn target(&mut self, target: &str) -> Result<&mut Self> { unreachable!() 
-
-
-
-
-}
 
     /// Enables the incremental compilation cache in Cranelift, using the provided `CacheStore`
     /// backend for storage.
@@ -428,48 +399,7 @@ impl Config {
 
 }
 
-    /// Configures whether DWARF debug information will be emitted during
-    /// compilation.
-    ///
-    /// Note that the `debug-builtins` compile-time Cargo feature must also be
-    /// enabled for native debuggers such as GDB or LLDB to be able to debug
-    /// guest WebAssembly programs.
-    ///
-    /// By default this option is `false`.
-    /// **Note** Enabling this option is not compatible with the Winch compiler.
-    pub fn debug_info(&mut self, enable: bool) -> &mut Self { unreachable!() 
 
-
-}
-
-    /// Configures whether [`WasmBacktrace`] will be present in the context of
-    /// errors returned from Wasmtime.
-    ///
-    /// A backtrace may be collected whenever an error is returned from a host
-    /// function call through to WebAssembly or when WebAssembly itself hits a
-    /// trap condition, such as an out-of-bounds memory access. This flag
-    /// indicates, in these conditions, whether the backtrace is collected or
-    /// not.
-    ///
-    /// Currently wasm backtraces are implemented through frame pointer walking.
-    /// This means that collecting a backtrace is expected to be a fast and
-    /// relatively cheap operation. Additionally backtrace collection is
-    /// suitable in concurrent environments since one thread capturing a
-    /// backtrace won't block other threads.
-    ///
-    /// Collected backtraces are attached via [`anyhow::Error::context`] to
-    /// errors returned from host functions. The [`WasmBacktrace`] type can be
-    /// acquired via [`anyhow::Error::downcast_ref`] to inspect the backtrace.
-    /// When this option is disabled then this context is never applied to
-    /// errors coming out of wasm.
-    ///
-    /// This option is `true` by default.
-    ///
-    /// [`WasmBacktrace`]: crate::WasmBacktrace
-    pub fn wasm_backtrace(&mut self, enable: bool) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Configures whether backtraces in `Trap` will parse debug info in the wasm file to
     /// have filename/line number information.
@@ -506,168 +436,8 @@ impl Config {
         self
     }
 
-    /// Configures whether to generate native unwind information
-    /// (e.g. `.eh_frame` on Linux).
-    ///
-    /// This configuration option only exists to help third-party stack
-    /// capturing mechanisms, such as the system's unwinder or the `backtrace`
-    /// crate, determine how to unwind through Wasm frames. It does not affect
-    /// whether Wasmtime can capture Wasm backtraces or not. The presence of
-    /// [`WasmBacktrace`] is controlled by the [`Config::wasm_backtrace`]
-    /// option.
-    ///
-    /// Native unwind information is included:
-    /// - When targeting Windows, since the Windows ABI requires it.
-    /// - By default.
-    ///
-    /// Note that systems loading many modules may wish to disable this
-    /// configuration option instead of leaving it on-by-default. Some platforms
-    /// exhibit quadratic behavior when registering/unregistering unwinding
-    /// information which can greatly slow down the module loading/unloading
-    /// process.
-    ///
-    /// [`WasmBacktrace`]: crate::WasmBacktrace
-    pub fn native_unwind_info(&mut self, enable: bool) -> &mut Self { unreachable!() 
 
 
-}
-
-    /// Configures whether execution of WebAssembly will "consume fuel" to
-    /// either halt or yield execution as desired.
-    ///
-    /// This can be used to deterministically prevent infinitely-executing
-    /// WebAssembly code by instrumenting generated code to consume fuel as it
-    /// executes. When fuel runs out a trap is raised, however [`Store`] can be
-    /// configured to yield execution periodically via
-    /// [`crate::Store::fuel_async_yield_interval`].
-    ///
-    /// Note that a [`Store`] starts with no fuel, so if you enable this option
-    /// you'll have to be sure to pour some fuel into [`Store`] before
-    /// executing some code.
-    ///
-    /// By default this option is `false`.
-    ///
-    /// **Note** Enabling this option is not compatible with the Winch compiler.
-    ///
-    /// [`Store`]: crate::Store
-    pub fn consume_fuel(&mut self, enable: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Enables epoch-based interruption.
-    ///
-    /// When executing code in async mode, we sometimes want to
-    /// implement a form of cooperative timeslicing: long-running Wasm
-    /// guest code should periodically yield to the executor
-    /// loop. This yielding could be implemented by using "fuel" (see
-    /// [`consume_fuel`](Config::consume_fuel)). However, fuel
-    /// instrumentation is somewhat expensive: it modifies the
-    /// compiled form of the Wasm code so that it maintains a precise
-    /// instruction count, frequently checking this count against the
-    /// remaining fuel. If one does not need this precise count or
-    /// deterministic interruptions, and only needs a periodic
-    /// interrupt of some form, then It would be better to have a more
-    /// lightweight mechanism.
-    ///
-    /// Epoch-based interruption is that mechanism. There is a global
-    /// "epoch", which is a counter that divides time into arbitrary
-    /// periods (or epochs). This counter lives on the
-    /// [`Engine`](crate::Engine) and can be incremented by calling
-    /// [`Engine::increment_epoch`](crate::Engine::increment_epoch).
-    /// Epoch-based instrumentation works by setting a "deadline
-    /// epoch". The compiled code knows the deadline, and at certain
-    /// points, checks the current epoch against that deadline. It
-    /// will yield if the deadline has been reached.
-    ///
-    /// The idea is that checking an infrequently-changing counter is
-    /// cheaper than counting and frequently storing a precise metric
-    /// (instructions executed) locally. The interruptions are not
-    /// deterministic, but if the embedder increments the epoch in a
-    /// periodic way (say, every regular timer tick by a thread or
-    /// signal handler), then we can ensure that all async code will
-    /// yield to the executor within a bounded time.
-    ///
-    /// The deadline check cannot be avoided by malicious wasm code. It is safe
-    /// to use epoch deadlines to limit the execution time of untrusted
-    /// code.
-    ///
-    /// The [`Store`](crate::Store) tracks the deadline, and controls
-    /// what happens when the deadline is reached during
-    /// execution. Several behaviors are possible:
-    ///
-    /// - Trap if code is executing when the epoch deadline is
-    ///   met. See
-    ///   [`Store::epoch_deadline_trap`](crate::Store::epoch_deadline_trap).
-    ///
-    /// - Call an arbitrary function. This function may chose to trap or
-    ///   increment the epoch. See
-    ///   [`Store::epoch_deadline_callback`](crate::Store::epoch_deadline_callback).
-    ///
-    /// - Yield to the executor loop, then resume when the future is
-    ///   next polled. See
-    ///   [`Store::epoch_deadline_async_yield_and_update`](crate::Store::epoch_deadline_async_yield_and_update).
-    ///
-    /// Trapping is the default. The yielding behaviour may be used for
-    /// the timeslicing behavior described above.
-    ///
-    /// This feature is available with or without async support.
-    /// However, without async support, the timeslicing behaviour is
-    /// not available. This means epoch-based interruption can only
-    /// serve as a simple external-interruption mechanism.
-    ///
-    /// An initial deadline must be set before executing code by calling
-    /// [`Store::set_epoch_deadline`](crate::Store::set_epoch_deadline). If this
-    /// deadline is not configured then wasm will immediately trap.
-    ///
-    /// ## Interaction with blocking host calls
-    ///
-    /// Epochs (and fuel) do not assist in handling WebAssembly code blocked in
-    /// a call to the host. For example if the WebAssembly function calls
-    /// `wasi:io/poll/poll` to sleep epochs will not assist in waking this up or
-    /// timing it out. Epochs intentionally only affect running WebAssembly code
-    /// itself and it's left to the embedder to determine how best to wake up
-    /// indefinitely blocking code in the host.
-    ///
-    /// The typical solution for this, however, is to use
-    /// [`Config::async_support(true)`](Config::async_support) and the `async`
-    /// variant of WASI host functions. This models computation as a Rust
-    /// `Future` which means that when blocking happens the future is only
-    /// suspended and control yields back to the main event loop. This gives the
-    /// embedder the opportunity to use `tokio::time::timeout` for example on a
-    /// wasm computation and have the desired effect of cancelling a blocking
-    /// operation when a timeout expires.
-    ///
-    /// ## When to use fuel vs. epochs
-    ///
-    /// In general, epoch-based interruption results in faster
-    /// execution. This difference is sometimes significant: in some
-    /// measurements, up to 2-3x. This is because epoch-based
-    /// interruption does less work: it only watches for a global
-    /// rarely-changing counter to increment, rather than keeping a
-    /// local frequently-changing counter and comparing it to a
-    /// deadline.
-    ///
-    /// Fuel, in contrast, should be used when *deterministic*
-    /// yielding or trapping is needed. For example, if it is required
-    /// that the same function call with the same starting state will
-    /// always either complete or trap with an out-of-fuel error,
-    /// deterministically, then fuel with a fixed bound should be
-    /// used.
-    ///
-    /// **Note** Enabling this option is not compatible with the Winch compiler.
-    ///
-    /// # See Also
-    ///
-    /// - [`Engine::increment_epoch`](crate::Engine::increment_epoch)
-    /// - [`Store::set_epoch_deadline`](crate::Store::set_epoch_deadline)
-    /// - [`Store::epoch_deadline_trap`](crate::Store::epoch_deadline_trap)
-    /// - [`Store::epoch_deadline_callback`](crate::Store::epoch_deadline_callback)
-    /// - [`Store::epoch_deadline_async_yield_and_update`](crate::Store::epoch_deadline_async_yield_and_update)
-    pub fn epoch_interruption(&mut self, enable: bool) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Configures the maximum amount of stack space available for
     /// executing WebAssembly code.
@@ -798,30 +568,6 @@ impl Config {
         self
     }
 
-    /// Configures whether the WebAssembly custom-page-sizes proposal will be
-    /// enabled for compilation or not.
-    ///
-    /// The [WebAssembly custom-page-sizes proposal] allows a memory to
-    /// customize its page sizes. By default, Wasm page sizes are 64KiB
-    /// large. This proposal allows the memory to opt into smaller page sizes
-    /// instead, allowing Wasm to run in environments with less than 64KiB RAM
-    /// available, for example.
-    ///
-    /// Note that the page size is part of the memory's type, and because
-    /// different memories may have different types, they may also have
-    /// different page sizes.
-    ///
-    /// Currently the only valid page sizes are 64KiB (the default) and 1
-    /// byte. Future extensions may relax this constraint and allow all powers
-    /// of two.
-    ///
-    /// Support for this proposal is disabled by default.
-    ///
-    /// [WebAssembly custom-page-sizes proposal]: https://github.com/WebAssembly/custom-page-sizes
-    pub fn wasm_custom_page_sizes(&mut self, enable: bool) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Configures whether the WebAssembly [threads] proposal will be enabled
     /// for compilation.
@@ -848,20 +594,6 @@ impl Config {
         self
     }
 
-    /// Configures whether the WebAssembly [shared-everything-threads] proposal
-    /// will be enabled for compilation.
-    ///
-    /// This feature gates extended use of the `shared` attribute on items other
-    /// than memories, extra atomic instructions, and new component model
-    /// intrinsics for spawning threads. It depends on the
-    /// [`wasm_threads`][Self::wasm_threads] being enabled.
-    ///
-    /// [shared-everything-threads]:
-    ///     https://github.com/webassembly/shared-everything-threads
-    pub fn wasm_shared_everything_threads(&mut self, enable: bool) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Configures whether the [WebAssembly reference types proposal][proposal]
     /// will be enabled for compilation.
@@ -905,16 +637,6 @@ impl Config {
 
 }
 
-    /// Configures whether the [WebAssembly wide-arithmetic][proposal] will be
-    /// enabled for compilation.
-    ///
-    /// This feature is `false` by default.
-    ///
-    /// [proposal]: https://github.com/WebAssembly/wide-arithmetic
-    pub fn wasm_wide_arithmetic(&mut self, enable: bool) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Configures whether the [WebAssembly Garbage Collection
     /// proposal][proposal] will be enabled for compilation.
@@ -985,26 +707,6 @@ impl Config {
         self
     }
 
-    /// This option can be used to control the behavior of the [relaxed SIMD
-    /// proposal's][proposal] instructions.
-    ///
-    /// The relaxed SIMD proposal introduces instructions that are allowed to
-    /// have different behavior on different architectures, primarily to afford
-    /// an efficient implementation on all architectures. This means, however,
-    /// that the same module may execute differently on one host than another,
-    /// which typically is not otherwise the case. This option is provided to
-    /// force Wasmtime to generate deterministic code for all relaxed simd
-    /// instructions, at the cost of performance, for all architectures. When
-    /// this option is enabled then the deterministic behavior of all
-    /// instructions in the relaxed SIMD proposal is selected.
-    ///
-    /// This is `false` by default.
-    ///
-    /// [proposal]: https://github.com/webassembly/relaxed-simd
-    pub fn relaxed_simd_deterministic(&mut self, enable: bool) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Configures whether the [WebAssembly bulk memory operations
     /// proposal][proposal] will be enabled for compilation.
@@ -1083,23 +785,6 @@ impl Config {
         self
     }
 
-    /// Configures whether the [WebAssembly stack switching
-    /// proposal][proposal] will be enabled for compilation.
-    ///
-    /// This feature gates the use of control tags.
-    ///
-    /// This feature depends on the `function_reference_types` and
-    /// `exceptions` features.
-    ///
-    /// This feature is `false` by default.
-    ///
-    /// # Errors
-    ///
-    /// [proposal]: https://github.com/webassembly/stack-switching
-    pub fn wasm_stack_switching(&mut self, enable: bool) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Configures whether the WebAssembly component-model [proposal] will
     /// be enabled for compilation.
@@ -1187,20 +872,7 @@ impl Config {
 
 }
 
-    #[doc(hidden)] // FIXME(#3427) - if/when implemented then un-hide this
-    pub fn wasm_exceptions(&mut self, enable: bool) -> &mut Self { unreachable!() 
 
-
-}
-
-    #[doc(hidden)] // FIXME(#3427) - if/when implemented then un-hide this
-    #[deprecated = "This configuration option only exists for internal \
-                    usage with the spec testsuite. It may be removed at \
-                    any time and without warning. Do not rely on it!"]
-    pub fn wasm_legacy_exceptions(&mut self, enable: bool) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Configures which compilation strategy will be used for wasm modules.
     ///
@@ -1228,24 +900,6 @@ impl Config {
 
 }
 
-    /// Creates a default profiler based on the profiling strategy chosen.
-    ///
-    /// Profiler creation calls the type's default initializer where the purpose is
-    /// really just to put in place the type used for profiling.
-    ///
-    /// Some [`ProfilingStrategy`] require specific platforms or particular feature
-    /// to be enabled, such as `ProfilingStrategy::JitDump` requires the `jitdump`
-    /// feature.
-    ///
-    /// # Errors
-    ///
-    /// The validation of this field is deferred until the engine is being built, and thus may
-    /// cause `Engine::new` fail if the required feature is disabled, or the platform is not
-    /// supported.
-    pub fn profiler(&mut self, profile: ProfilingStrategy) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Configures whether the debug verifier of Cranelift is enabled or not.
     ///
@@ -1477,390 +1131,12 @@ impl Config {
         self
     }
 
-    /// Specifies the capacity of linear memories, in bytes, in their initial
-    /// allocation.
-    ///
-    /// > Note: this value has important performance ramifications, be sure to
-    /// > benchmark when setting this to a non-default value and read over this
-    /// > documentation.
-    ///
-    /// This function will change the size of the initial memory allocation made
-    /// for linear memories. This setting is only applicable when the initial
-    /// size of a linear memory is below this threshold. Linear memories are
-    /// allocated in the virtual address space of the host process with OS APIs
-    /// such as `mmap` and this setting affects how large the allocation will
-    /// be.
-    ///
-    /// ## Background: WebAssembly Linear Memories
-    ///
-    /// WebAssembly linear memories always start with a minimum size and can
-    /// possibly grow up to a maximum size. The minimum size is always specified
-    /// in a WebAssembly module itself and the maximum size can either be
-    /// optionally specified in the module or inherently limited by the index
-    /// type. For example for this module:
-    ///
-    /// ```wasm
-    /// (module
-    ///     (memory $a 4)
-    ///     (memory $b 4096 4096 (pagesize 1))
-    ///     (memory $c i64 10)
-    /// )
-    /// ```
-    ///
-    /// * Memory `$a` initially allocates 4 WebAssembly pages (256KiB) and can
-    ///   grow up to 4GiB, the limit of the 32-bit index space.
-    /// * Memory `$b` initially allocates 4096 WebAssembly pages, but in this
-    ///   case its page size is 1, so it's 4096 bytes. Memory can also grow no
-    ///   further meaning that it will always be 4096 bytes.
-    /// * Memory `$c` is a 64-bit linear memory which starts with 640KiB of
-    ///   memory and can theoretically grow up to 2^64 bytes, although most
-    ///   hosts will run out of memory long before that.
-    ///
-    /// All operations on linear memories done by wasm are required to be
-    /// in-bounds. Any access beyond the end of a linear memory is considered a
-    /// trap.
-    ///
-    /// ## What this setting affects: Virtual Memory
-    ///
-    /// This setting is used to configure the behavior of the size of the linear
-    /// memory allocation performed for each of these memories. For example the
-    /// initial linear memory allocation looks like this:
-    ///
-    /// ```text
-    ///              memory_reservation
-    ///                    |
-    ///          ◄─────────┴────────────────►
-    /// ┌───────┬─────────┬──────────────────┬───────┐
-    /// │ guard │ initial │ ... capacity ... │ guard │
-    /// └───────┴─────────┴──────────────────┴───────┘
-    ///  ◄──┬──►                              ◄──┬──►
-    ///     │                                    │
-    ///     │                             memory_guard_size
-    ///     │
-    ///     │
-    ///  memory_guard_size (if guard_before_linear_memory)
-    /// ```
-    ///
-    /// Memory in the `initial` range is accessible to the instance and can be
-    /// read/written by wasm code. Memory in the `guard` regions is never
-    /// accessible to wasm code and memory in `capacity` is initially
-    /// inaccessible but may become accessible through `memory.grow` instructions
-    /// for example.
-    ///
-    /// This means that this setting is the size of the initial chunk of virtual
-    /// memory that a linear memory may grow into.
-    ///
-    /// ## What this setting affects: Runtime Speed
-    ///
-    /// This is a performance-sensitive setting which is taken into account
-    /// during the compilation process of a WebAssembly module. For example if a
-    /// 32-bit WebAssembly linear memory has a `memory_reservation` size of 4GiB
-    /// then bounds checks can be elided because `capacity` will be guaranteed
-    /// to be unmapped for all addressable bytes that wasm can access (modulo a
-    /// few details).
-    ///
-    /// If `memory_reservation` was something smaller like 256KiB then that
-    /// would have a much smaller impact on virtual memory but the compile code
-    /// would then need to have explicit bounds checks to ensure that
-    /// loads/stores are in-bounds.
-    ///
-    /// The goal of this setting is to enable skipping bounds checks in most
-    /// modules by default. Some situations which require explicit bounds checks
-    /// though are:
-    ///
-    /// * When `memory_reservation` is smaller than the addressable size of the
-    ///   linear memory. For example if 64-bit linear memories always need
-    ///   bounds checks as they can address the entire virtual address spacce.
-    ///   For 32-bit linear memories a `memory_reservation` minimum size of 4GiB
-    ///   is required to elide bounds checks.
-    ///
-    /// * When linear memories have a page size of 1 then bounds checks are
-    ///   required. In this situation virtual memory can't be relied upon
-    ///   because that operates at the host page size granularity where wasm
-    ///   requires a per-byte level granularity.
-    ///
-    /// * Configuration settings such as [`Config::signals_based_traps`] can be
-    ///   used to disable the use of signal handlers and virtual memory so
-    ///   explicit bounds checks are required.
-    ///
-    /// * When [`Config::memory_guard_size`] is too small a bounds check may be
-    ///   required. For 32-bit wasm addresses are actually 33-bit effective
-    ///   addresses because loads/stores have a 32-bit static offset to add to
-    ///   the dynamic 32-bit address. If the static offset is larger than the
-    ///   size of the guard region then an explicit bounds check is required.
-    ///
-    /// ## What this setting affects: Memory Growth Behavior
-    ///
-    /// In addition to affecting bounds checks emitted in compiled code this
-    /// setting also affects how WebAssembly linear memories are grown. The
-    /// `memory.grow` instruction can be used to make a linear memory larger and
-    /// this is also affected by APIs such as
-    /// [`Memory::grow`](crate::Memory::grow).
-    ///
-    /// In these situations when the amount being grown is small enough to fit
-    /// within the remaining capacity then the linear memory doesn't have to be
-    /// moved at runtime. If the capacity runs out though then a new linear
-    /// memory allocation must be made and the contents of linear memory is
-    /// copied over.
-    ///
-    /// For example here's a situation where a copy happens:
-    ///
-    /// * The `memory_reservation` setting is configured to 128KiB.
-    /// * A WebAssembly linear memory starts with a single 64KiB page.
-    /// * This memory can be grown by one page to contain the full 128KiB of
-    ///   memory.
-    /// * If grown by one more page, though, then a 192KiB allocation must be
-    ///   made and the previous 128KiB of contents are copied into the new
-    ///   allocation.
-    ///
-    /// This growth behavior can have a significant performance impact if lots
-    /// of data needs to be copied on growth. Conversely if memory growth never
-    /// needs to happen because the capacity will always be large enough then
-    /// optimizations can be applied to cache the base pointer of linear memory.
-    ///
-    /// When memory is grown then the
-    /// [`Config::memory_reservation_for_growth`] is used for the new
-    /// memory allocation to have memory to grow into.
-    ///
-    /// When using the pooling allocator via [`PoolingAllocationConfig`] then
-    /// memories are never allowed to move so requests for growth are instead
-    /// rejected with an error.
-    ///
-    /// ## When this setting is not used
-    ///
-    /// This setting is ignored and unused when the initial size of linear
-    /// memory is larger than this threshold. For example if this setting is set
-    /// to 1MiB but a wasm module requires a 2MiB minimum allocation then this
-    /// setting is ignored. In this situation the minimum size of memory will be
-    /// allocated along with [`Config::memory_reservation_for_growth`]
-    /// after it to grow into.
-    ///
-    /// That means that this value can be set to zero. That can be useful in
-    /// benchmarking to see the overhead of bounds checks for example.
-    /// Additionally it can be used to minimize the virtual memory allocated by
-    /// Wasmtime.
-    ///
-    /// ## Default Value
-    ///
-    /// The default value for this property depends on the host platform. For
-    /// 64-bit platforms there's lots of address space available, so the default
-    /// configured here is 4GiB. When coupled with the default size of
-    /// [`Config::memory_guard_size`] this means that 32-bit WebAssembly linear
-    /// memories with 64KiB page sizes will skip almost all bounds checks by
-    /// default.
-    ///
-    /// For 32-bit platforms this value defaults to 10MiB. This means that
-    /// bounds checks will be required on 32-bit platforms.
-    pub fn memory_reservation(&mut self, bytes: u64) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Indicates whether linear memories may relocate their base pointer at
-    /// runtime.
-    ///
-    /// WebAssembly linear memories either have a maximum size that's explicitly
-    /// listed in the type of a memory or inherently limited by the index type
-    /// of the memory (e.g. 4GiB for 32-bit linear memories). Depending on how
-    /// the linear memory is allocated (see [`Config::memory_reservation`]) it
-    /// may be necessary to move the memory in the host's virtual address space
-    /// during growth. This option controls whether this movement is allowed or
-    /// not.
-    ///
-    /// An example of a linear memory needing to move is when
-    /// [`Config::memory_reservation`] is 0 then a linear memory will be
-    /// allocated as the minimum size of the memory plus
-    /// [`Config::memory_reservation_for_growth`]. When memory grows beyond the
-    /// reservation for growth then the memory needs to be relocated.
-    ///
-    /// When this option is set to `false` then it can have a number of impacts
-    /// on how memories work at runtime:
-    ///
-    /// * Modules can be compiled with static knowledge the base pointer of
-    ///   linear memory never changes to enable optimizations such as
-    ///   loop invariant code motion (hoisting the base pointer out of a loop).
-    ///
-    /// * Memories cannot grow in excess of their original allocation. This
-    ///   means that [`Config::memory_reservation`] and
-    ///   [`Config::memory_reservation_for_growth`] may need tuning to ensure
-    ///   the memory configuration works at runtime.
-    ///
-    /// The default value for this option is `true`.
-    pub fn memory_may_move(&mut self, enable: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Configures the size, in bytes, of the guard region used at the end of a
-    /// linear memory's address space reservation.
-    ///
-    /// > Note: this value has important performance ramifications, be sure to
-    /// > understand what this value does before tweaking it and benchmarking.
-    ///
-    /// This setting controls how many bytes are guaranteed to be unmapped after
-    /// the virtual memory allocation of a linear memory. When
-    /// combined with sufficiently large values of
-    /// [`Config::memory_reservation`] (e.g. 4GiB for 32-bit linear memories)
-    /// then a guard region can be used to eliminate bounds checks in generated
-    /// code.
-    ///
-    /// This setting additionally can be used to help deduplicate bounds checks
-    /// in code that otherwise requires bounds checks. For example with a 4KiB
-    /// guard region then a 64-bit linear memory which accesses addresses `x+8`
-    /// and `x+16` only needs to perform a single bounds check on `x`. If that
-    /// bounds check passes then the offset is guaranteed to either reside in
-    /// linear memory or the guard region, resulting in deterministic behavior
-    /// either way.
-    ///
-    /// ## How big should the guard be?
-    ///
-    /// In general, like with configuring [`Config::memory_reservation`], you
-    /// probably don't want to change this value from the defaults. Removing
-    /// bounds checks is dependent on a number of factors where the size of the
-    /// guard region is only one piece of the equation. Other factors include:
-    ///
-    /// * [`Config::memory_reservation`]
-    /// * The index type of the linear memory (e.g. 32-bit or 64-bit)
-    /// * The page size of the linear memory
-    /// * Other settings such as [`Config::signals_based_traps`]
-    ///
-    /// Embeddings using virtual memory almost always want at least some guard
-    /// region, but otherwise changes from the default should be profiled
-    /// locally to see the performance impact.
-    ///
-    /// ## Default
-    ///
-    /// The default value for this property is 32MiB on 64-bit platforms. This
-    /// allows eliminating almost all bounds checks on loads/stores with an
-    /// immediate offset of less than 32MiB. On 32-bit platforms this defaults
-    /// to 64KiB.
-    pub fn memory_guard_size(&mut self, bytes: u64) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Configures the size, in bytes, of the extra virtual memory space
-    /// reserved after a linear memory is relocated.
-    ///
-    /// This setting is used in conjunction with [`Config::memory_reservation`]
-    /// to configure what happens after a linear memory is relocated in the host
-    /// address space. If the initial size of a linear memory exceeds
-    /// [`Config::memory_reservation`] or if it grows beyond that size
-    /// throughout its lifetime then this setting will be used.
-    ///
-    /// When a linear memory is relocated it will initially look like this:
-    ///
-    /// ```text
-    ///            memory.size
-    ///                 │
-    ///          ◄──────┴─────►
-    /// ┌───────┬──────────────┬───────┐
-    /// │ guard │  accessible  │ guard │
-    /// └───────┴──────────────┴───────┘
-    ///                         ◄──┬──►
-    ///                            │
-    ///                     memory_guard_size
-    /// ```
-    ///
-    /// where `accessible` needs to be grown but there's no more memory to grow
-    /// into. A new region of the virtual address space will be allocated that
-    /// looks like this:
-    ///
-    /// ```text
-    ///                           memory_reservation_for_growth
-    ///                                       │
-    ///            memory.size                │
-    ///                 │                     │
-    ///          ◄──────┴─────► ◄─────────────┴───────────►
-    /// ┌───────┬──────────────┬───────────────────────────┬───────┐
-    /// │ guard │  accessible  │ .. reserved for growth .. │ guard │
-    /// └───────┴──────────────┴───────────────────────────┴───────┘
-    ///                                                     ◄──┬──►
-    ///                                                        │
-    ///                                               memory_guard_size
-    /// ```
-    ///
-    /// This means that up to `memory_reservation_for_growth` bytes can be
-    /// allocated again before the entire linear memory needs to be moved again
-    /// when another `memory_reservation_for_growth` bytes will be appended to
-    /// the size of the allocation.
-    ///
-    /// Note that this is a currently simple heuristic for optimizing the growth
-    /// of dynamic memories, primarily implemented for the memory64 proposal
-    /// where the maximum size of memory is larger than 4GiB. This setting is
-    /// unlikely to be a one-size-fits-all style approach and if you're an
-    /// embedder running into issues with growth and are interested in having
-    /// other growth strategies available here please feel free to [open an
-    /// issue on the Wasmtime repository][issue]!
-    ///
-    /// [issue]: https://github.com/bytecodealliance/wasmtime/issues/new
-    ///
-    /// ## Default
-    ///
-    /// For 64-bit platforms this defaults to 2GiB, and for 32-bit platforms
-    /// this defaults to 1MiB.
-    pub fn memory_reservation_for_growth(&mut self, bytes: u64) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Indicates whether a guard region is present before allocations of
-    /// linear memory.
-    ///
-    /// Guard regions before linear memories are never used during normal
-    /// operation of WebAssembly modules, even if they have out-of-bounds
-    /// loads. The only purpose for a preceding guard region in linear memory
-    /// is extra protection against possible bugs in code generators like
-    /// Cranelift. This setting does not affect performance in any way, but will
-    /// result in larger virtual memory reservations for linear memories (it
-    /// won't actually ever use more memory, just use more of the address
-    /// space).
-    ///
-    /// The size of the guard region before linear memory is the same as the
-    /// guard size that comes after linear memory, which is configured by
-    /// [`Config::memory_guard_size`].
-    ///
-    /// ## Default
-    ///
-    /// This value defaults to `true`.
-    pub fn guard_before_linear_memory(&mut self, enable: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Indicates whether to initialize tables lazily, so that instantiation
-    /// is fast but indirect calls are a little slower. If false, tables
-    /// are initialized eagerly during instantiation from any active element
-    /// segments that apply to them.
-    ///
-    /// **Note** Disabling this option is not compatible with the Winch compiler.
-    ///
-    /// ## Default
-    ///
-    /// This value defaults to `true`.
-    pub fn table_lazy_init(&mut self, table_lazy_init: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Configure the version information used in serialized and deserialized [`crate::Module`]s.
-    /// This effects the behavior of [`crate::Module::serialize()`], as well as
-    /// [`crate::Module::deserialize()`] and related functions.
-    ///
-    /// The default strategy is to use the wasmtime crate's Cargo package version.
-    pub fn module_version(&mut self, strategy: ModuleVersionStrategy) -> Result<&mut Self> { unreachable!() 
 
 
 
 
 
 
-
-
-
-
-
-}
 
     /// Configure whether wasmtime should compile a module using multiple
     /// threads.
@@ -1875,19 +1151,6 @@ impl Config {
 
 }
 
-    /// Configures whether compiled artifacts will contain information to map
-    /// native program addresses back to the original wasm module.
-    ///
-    /// This configuration option is `true` by default and, if enabled,
-    /// generates the appropriate tables in compiled modules to map from native
-    /// address back to wasm source addresses. This is used for displaying wasm
-    /// program counters in backtraces as well as generating filenames/line
-    /// numbers if so configured as well (and the original wasm module has DWARF
-    /// debugging information present).
-    pub fn generate_address_map(&mut self, generate: bool) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Configures whether copy-on-write memory-mapped data is used to
     /// initialize a linear memory.
@@ -1943,30 +1206,6 @@ impl Config {
         self
     }
 
-    /// A configuration option to force the usage of `memfd_create` on Linux to
-    /// be used as the backing source for a module's initial memory image.
-    ///
-    /// When [`Config::memory_init_cow`] is enabled, which is enabled by
-    /// default, module memory initialization images are taken from a module's
-    /// original mmap if possible. If a precompiled module was loaded from disk
-    /// this means that the disk's file is used as an mmap source for the
-    /// initial linear memory contents. This option can be used to force, on
-    /// Linux, that instead of using the original file on disk a new in-memory
-    /// file is created with `memfd_create` to hold the contents of the initial
-    /// image.
-    ///
-    /// This option can be used to avoid possibly loading the contents of memory
-    /// from disk through a page fault. Instead with `memfd_create` the contents
-    /// of memory are always in RAM, meaning that even page faults which
-    /// initially populate a wasm linear memory will only work with RAM instead
-    /// of ever hitting the disk that the original precompiled module is stored
-    /// on.
-    ///
-    /// This option is disabled by default.
-    pub fn force_memory_init_memfd(&mut self, enable: bool) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Configures whether or not a coredump should be generated and attached to
     /// the anyhow::Error when a trap is raised.
@@ -2028,24 +1267,6 @@ impl Config {
         self
     }
 
-    /// Whether to enable function inlining during compilation or not.
-    ///
-    /// This may result in faster execution at runtime, but adds additional
-    /// compilation time. Inlining may also enlarge the size of compiled
-    /// artifacts (for example, the size of the result of
-    /// [`Engine::precompile_component`]).
-    ///
-    /// Inlining is not supported by all of Wasmtime's compilation strategies;
-    /// currently, it only Cranelift supports it. This setting will be ignored
-    /// when using a compilation strategy that does not support inlining, like
-    /// Winch.
-    ///
-    /// Note that inlining is still somewhat experimental at the moment (as of
-    /// the Wasmtime version 36).
-    pub fn compiler_inlining(&mut self, inlining: bool) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Returns the set of features that the currently selected compiler backend
     /// does not support at all and may panic on.
@@ -2551,131 +1772,8 @@ impl Config {
 
 }
 
-    /// Configures whether, when on macOS, Mach ports are used for exception
-    /// handling instead of traditional Unix-based signal handling.
-    ///
-    /// WebAssembly traps in Wasmtime are implemented with native faults, for
-    /// example a `SIGSEGV` will occur when a WebAssembly guest accesses
-    /// out-of-bounds memory. Handling this can be configured to either use Unix
-    /// signals or Mach ports on macOS. By default Mach ports are used.
-    ///
-    /// Mach ports enable Wasmtime to work by default with foreign
-    /// error-handling systems such as breakpad which also use Mach ports to
-    /// handle signals. In this situation Wasmtime will continue to handle guest
-    /// faults gracefully while any non-guest faults will get forwarded to
-    /// process-level handlers such as breakpad. Some more background on this
-    /// can be found in #2456.
-    ///
-    /// A downside of using mach ports, however, is that they don't interact
-    /// well with `fork()`. Forking a Wasmtime process on macOS will produce a
-    /// child process that cannot successfully run WebAssembly. In this
-    /// situation traditional Unix signal handling should be used as that's
-    /// inherited and works across forks.
-    ///
-    /// If your embedding wants to use a custom error handler which leverages
-    /// Mach ports and you additionally wish to `fork()` the process and use
-    /// Wasmtime in the child process that's not currently possible. Please
-    /// reach out to us if you're in this bucket!
-    ///
-    /// This option defaults to `true`, using Mach ports by default.
-    pub fn macos_use_mach_ports(&mut self, mach_ports: bool) -> &mut Self { unreachable!() 
 
 
-}
-
-    /// Configures an embedder-provided function, `detect`, which is used to
-    /// determine if an ISA-specific feature is available on the current host.
-    ///
-    /// This function is used to verify that any features enabled for a compiler
-    /// backend, such as AVX support on x86\_64, are also available on the host.
-    /// It is undefined behavior to execute an AVX instruction on a host that
-    /// doesn't support AVX instructions, for example.
-    ///
-    /// When the `std` feature is active on this crate then this function is
-    /// configured to a default implementation that uses the standard library's
-    /// feature detection. When the `std` feature is disabled then there is no
-    /// default available and this method must be called to configure a feature
-    /// probing function.
-    ///
-    /// The `detect` function provided is given a string name of an ISA feature.
-    /// The function should then return:
-    ///
-    /// * `Some(true)` - indicates that the feature was found on the host and it
-    ///   is supported.
-    /// * `Some(false)` - the feature name was recognized but it was not
-    ///   detected on the host, for example the CPU is too old.
-    /// * `None` - the feature name was not recognized and it's not known
-    ///   whether it's on the host or not.
-    ///
-    /// Feature names passed to `detect` match the same feature name used in the
-    /// Rust standard library. For example `"sse4.2"` is used on x86\_64.
-    ///
-    /// # Unsafety
-    ///
-    /// This function is `unsafe` because it is undefined behavior to execute
-    /// instructions that a host does not support. This means that the result of
-    /// `detect` must be correct for memory safe execution at runtime.
-    pub unsafe fn detect_host_feature(&mut self, detect: fn(&str) -> Option<bool>) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Configures Wasmtime to not use signals-based trap handlers, for example
-    /// disables `SIGILL` and `SIGSEGV` handler registration on Unix platforms.
-    ///
-    /// > **Note:** this option has important performance ramifications, be sure
-    /// > to understand the implications. Wasm programs have been measured to
-    /// > run up to 2x slower when signals-based traps are disabled.
-    ///
-    /// Wasmtime will by default leverage signals-based trap handlers (or the
-    /// platform equivalent, for example "vectored exception handlers" on
-    /// Windows) to make generated code more efficient. For example, when
-    /// Wasmtime can use signals-based traps, it can elide explicit bounds
-    /// checks for Wasm linear memory accesses, instead relying on virtual
-    /// memory guard pages to raise a `SIGSEGV` (on Unix) for out-of-bounds
-    /// accesses, which Wasmtime's runtime then catches and handles. Another
-    /// example is divide-by-zero: with signals-based traps, Wasmtime can let
-    /// the hardware raise a trap when the divisor is zero. Without
-    /// signals-based traps, Wasmtime must explicitly emit additional
-    /// instructions to check for zero and conditionally branch to a trapping
-    /// code path.
-    ///
-    /// Some environments however may not have access to signal handlers. For
-    /// example embedded scenarios may not support virtual memory. Other
-    /// environments where Wasmtime is embedded within the surrounding
-    /// environment may require that new signal handlers aren't registered due
-    /// to the global nature of signal handlers. This option exists to disable
-    /// the signal handler registration when required for these scenarios.
-    ///
-    /// When signals-based trap handlers are disabled, then Wasmtime and its
-    /// generated code will *never* rely on segfaults or other
-    /// signals. Generated code will be slower because bounds must be explicitly
-    /// checked along with other conditions like division by zero.
-    ///
-    /// The following additional factors can also affect Wasmtime's ability to
-    /// elide explicit bounds checks and leverage signals-based traps:
-    ///
-    /// * The [`Config::memory_reservation`] and [`Config::memory_guard_size`]
-    ///   settings
-    /// * The index type of the linear memory (e.g. 32-bit or 64-bit)
-    /// * The page size of the linear memory
-    ///
-    /// When this option is disabled, the
-    /// `enable_heap_access_spectre_mitigation` and
-    /// `enable_table_access_spectre_mitigation` Cranelift settings must also be
-    /// disabled. This means that generated code must have spectre mitigations
-    /// disabled. This is because spectre mitigations rely on faults from
-    /// loading from the null address to implement bounds checks.
-    ///
-    /// This option defaults to `true`: signals-based trap handlers are enabled
-    /// by default.
-    ///
-    /// > **Note:** Disabling this option is not compatible with the Winch
-    /// > compiler.
-    pub fn signals_based_traps(&mut self, enable: bool) -> &mut Self { unreachable!() 
-
-
-}
 }
 
 impl Default for Config {

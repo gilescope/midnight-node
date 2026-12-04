@@ -308,14 +308,6 @@ pub enum SwarmEvent<TBehaviourOutEvent> {
 }
 
 impl<TBehaviourOutEvent> SwarmEvent<TBehaviourOutEvent> {
-    /// Extract the `TBehaviourOutEvent` from this [`SwarmEvent`] in case it is the `Behaviour` variant, otherwise fail.
-    #[allow(clippy::result_large_err)]
-    pub fn try_into_behaviour_event(self) -> Result<TBehaviourOutEvent, Self> { unreachable!() 
-
-
-
-
-}
 }
 
 /// Contains the state of the network, plus the way it should behave.
@@ -628,57 +620,9 @@ where
         self.confirmed_external_addr.remove(addr);
     }
 
-    /// Add a new external address of a remote peer.
-    ///
-    /// The address is broadcast to all [`NetworkBehaviour`]s via [`FromSwarm::NewExternalAddrOfPeer`].
-    pub fn add_peer_address(&mut self, peer_id: PeerId, addr: Multiaddr) { unreachable!() 
 
 
 
-
-
-}
-
-    /// Disconnects a peer by its peer ID, closing all connections to said peer.
-    ///
-    /// Returns `Ok(())` if there was one or more established connections to the peer.
-    ///
-    /// Closing a connection via [`Swarm::disconnect_peer_id`] will poll [`ConnectionHandler::poll_close`] to completion.
-    /// Use this function if you want to close a connection _despite_ it still being in use by one or more handlers.
-    #[allow(clippy::result_unit_err)]
-    pub fn disconnect_peer_id(&mut self, peer_id: PeerId) -> Result<(), ()> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Attempt to gracefully close a connection.
-    ///
-    /// Closing a connection is asynchronous but this function will return immediately.
-    /// A [`SwarmEvent::ConnectionClosed`] event will be emitted once the connection is actually closed.
-    ///
-    /// # Returns
-    ///
-    /// - `true` if the connection was established and is now being closed.
-    /// - `false` if the connection was not found or is no longer established.
-    pub fn close_connection(&mut self, connection_id: ConnectionId) -> bool { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Checks whether there is an established connection to a peer.
-    pub fn is_connected(&self, peer_id: &PeerId) -> bool { unreachable!() 
-
-}
 
     /// Returns the currently connected peers.
     pub fn connected_peers(&self) -> impl Iterator<Item = &PeerId> {
@@ -1394,13 +1338,6 @@ impl Config {
         }
     }
 
-    #[doc(hidden)]
-    /// Used on connection benchmarks.
-    pub fn without_executor() -> Self { unreachable!() 
-
-
-
-}
 
     /// Sets executor to the `wasm` executor.
     /// Background tasks will be executed by the browser on the next micro-tick.
@@ -1464,11 +1401,6 @@ impl Config {
         self
     }
 
-    /// Number of addresses concurrently dialed for a single outbound connection attempt.
-    pub fn with_dial_concurrency_factor(mut self, factor: NonZeroU8) -> Self { unreachable!() 
-
-
-}
 
     /// Configures an override for the substream upgrade protocol to use.
     ///
@@ -1712,13 +1644,6 @@ impl ConnectionDenied {
         Ok(*inner)
     }
 
-    /// Attempt to downcast to a particular reason for why the connection was denied.
-    pub fn downcast_ref<E>(&self) -> Option<&E>
-    where
-        E: error::Error + Send + Sync + 'static,
-    { unreachable!() 
-
-}
 }
 
 impl fmt::Display for ConnectionDenied {
@@ -1743,11 +1668,6 @@ pub struct NetworkInfo {
 }
 
 impl NetworkInfo {
-    /// The number of connected peers, i.e. peers with whom at least
-    /// one established connection exists.
-    pub fn num_peers(&self) -> usize { unreachable!() 
-
-}
 
     /// Gets counters for ongoing network connections.
     pub fn connection_counters(&self) -> &ConnectionCounters {

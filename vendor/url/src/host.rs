@@ -64,14 +64,6 @@ pub enum Host<S = String> {
 }
 
 impl Host<&str> {
-    /// Return a copy of `self` that owns an allocated `String` but does not borrow an `&Url`.
-    pub fn to_owned(&self) -> Host<String> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl Host<String> {
@@ -82,10 +74,6 @@ impl Host<String> {
         Host::<Cow<str>>::parse_cow(input.into()).map(|i| i.into_owned())
     }
 
-    /// <https://url.spec.whatwg.org/#concept-opaque-host-parser>
-    pub fn parse_opaque(input: &str) -> Result<Self, ParseError> { unreachable!() 
-
-}
 }
 
 impl<'a> Host<Cow<'a, str>> {

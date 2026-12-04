@@ -894,20 +894,6 @@ impl FieldSet {
         })
     }
 
-    /// Returns `true` if `self` contains the given `field`.
-    ///
-    /// <div class="example-wrap" style="display:inline-block">
-    /// <pre class="ignore" style="white-space:normal;font:inherit;">
-    /// <strong>Note</strong>: If <code>field</code> shares a name with a field
-    /// in this <code>FieldSet</code>, but was created by a <code>FieldSet</code>
-    /// with a different callsite, this <code>FieldSet</code> does <em>not</em>
-    /// contain it. This is so that if two separate span callsites define a field
-    /// named "foo", the <code>Field</code> corresponding to "foo" for each
-    /// of those callsites are not equivalent.
-    /// </pre></div>
-    pub fn contains(&self, field: &Field) -> bool { unreachable!() 
-
-}
 
     /// Returns an iterator over the `Field`s in this `FieldSet`.
     #[inline]
@@ -1106,18 +1092,6 @@ impl ValueSet<'_> {
 
 }
 
-    /// Returns `true` if this `ValueSet` contains a value for the given `Field`.
-    pub(crate) fn contains(&self, field: &Field) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns true if this `ValueSet` contains _no_ values.
     pub fn is_empty(&self) -> bool {

@@ -159,36 +159,7 @@ impl Config {
         self
     }
 
-    /// Configures the listen backlog for new listen sockets.
-    pub fn listen_backlog(mut self, backlog: u32) -> Self { unreachable!() 
 
-
-}
-
-    /// Configures port reuse for local sockets, which implies
-    /// reuse of listening ports for outgoing connections to
-    /// enhance NAT traversal capabilities.
-    ///
-    /// # Deprecation Notice
-    ///
-    /// The new implementation works on a per-connaction basis, defined by the behaviour. This
-    /// removes the necessaity to configure the transport for port reuse, instead the behaviour
-    /// requiring this behaviour can decide wether to use port reuse or not.
-    ///
-    /// The API to configure port reuse is part of [`Transport`] and the option can be found in
-    /// [`libp2p_core::transport::DialOpts`].
-    ///
-    /// If [`PortUse::Reuse`] is enabled, the transport will try to reuse the local port of the
-    /// listener. If that's not possible, i.e. there is no listener or the transport doesn't allow
-    /// a direct control over ports, a new port (or the default behaviour) is used. If port reuse
-    /// is enabled for a connection, this option will be treated on a best-effor basis.
-    #[deprecated(
-        since = "0.42.0",
-        note = "This option does nothing now, since the port reuse policy is now decided on a per-connection basis by the behaviour. The function will be removed in a future release."
-    )]
-    pub fn port_reuse(self, _port_reuse: bool) -> Self { unreachable!() 
-
-}
 
     fn create_socket(&self, socket_addr: SocketAddr, port_use: PortUse) -> io::Result<Socket> {
         let socket = Socket::new(

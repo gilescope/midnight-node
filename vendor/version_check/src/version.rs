@@ -89,24 +89,6 @@ impl Version {
         Version(((major as u64) << 32) | ((minor as u64) << 16) | patch as u64)
     }
 
-    /// Returns the `(major, minor, patch)` version components of `self`.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use version_check::Version;
-    ///
-    /// assert_eq!(Version::parse("1.35.0").unwrap().to_mmp(), (1, 35, 0));
-    /// assert_eq!(Version::parse("1.33.0").unwrap().to_mmp(), (1, 33, 0));
-    /// assert_eq!(Version::parse("1.35.1").unwrap().to_mmp(), (1, 35, 1));
-    /// assert_eq!(Version::parse("1.13.2").unwrap().to_mmp(), (1, 13, 2));
-    /// ```
-    pub fn to_mmp(&self) -> (u16, u16, u16) { unreachable!() 
-
-
-
-
-}
 
     /// Returns `true` if `self` is greater than or equal to `version`.
     ///
@@ -163,29 +145,6 @@ impl Version {
             .unwrap_or(false)
     }
 
-    /// Returns `true` if `self` is exactly equal to `version`.
-    ///
-    /// If `version` is not equal to `self`, or if `version` is not a valid Rust
-    /// version string, returns `false`.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use version_check::Version;
-    ///
-    /// let version = Version::parse("1.35.0").unwrap();
-    ///
-    /// assert!(version.exactly("1.35.0"));
-    ///
-    /// assert!(!version.exactly("1.33.0"));
-    /// assert!(!version.exactly("1.35.1"));
-    /// assert!(!version.exactly("1.13.2"));
-    /// ```
-    pub fn exactly(&self, version: &str) -> bool { unreachable!() 
-
-
-
-}
 }
 
 impl fmt::Display for Version {

@@ -108,43 +108,8 @@ where
 
 }
 
-    /// Decode elliptic curve point from raw uncompressed coordinates, i.e.
-    /// encoded as the concatenated `x || y` coordinates with no leading SEC1
-    /// tag byte (which would otherwise be `0x04` for an uncompressed point).
-    pub fn from_untagged_bytes(bytes: &GenericArray<u8, Size::UntaggedPointSize>) -> Self { unreachable!() 
 
 
-}
-
-    /// Encode an elliptic curve point from big endian serialized coordinates
-    /// (with optional point compression)
-    pub fn from_affine_coordinates(
-        x: &GenericArray<u8, Size>,
-        y: &GenericArray<u8, Size>,
-        compress: bool,
-    ) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Return [`EncodedPoint`] representing the additive identity
-    /// (a.k.a. point at infinity)
-    pub fn identity() -> Self { unreachable!() 
-
-}
 
     /// Get the length of the encoded point in bytes
     pub fn len(&self) -> usize { unreachable!() 
@@ -162,20 +127,8 @@ where
 
 }
 
-    /// Is this [`EncodedPoint`] compact?
-    pub fn is_compact(&self) -> bool { unreachable!() 
 
-}
 
-    /// Is this [`EncodedPoint`] compressed?
-    pub fn is_compressed(&self) -> bool { unreachable!() 
-
-}
-
-    /// Is this [`EncodedPoint`] the additive identity? (a.k.a. point at infinity)
-    pub fn is_identity(&self) -> bool { unreachable!() 
-
-}
 
     /// Compress this [`EncodedPoint`], returning a new [`EncodedPoint`].
     pub fn compress(&self) -> Self { unreachable!() 
@@ -193,52 +146,8 @@ where
 
 }
 
-    /// Get the [`Coordinates`] for this [`EncodedPoint`].
-    #[inline]
-    pub fn coordinates(&self) -> Coordinates<'_, Size> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Get the x-coordinate for this [`EncodedPoint`].
-    ///
-    /// Returns `None` if this point is the identity point.
-    pub fn x(&self) -> Option<&GenericArray<u8, Size>> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Get the y-coordinate for this [`EncodedPoint`].
-    ///
-    /// Returns `None` if this point is compressed or the identity point.
-    pub fn y(&self) -> Option<&GenericArray<u8, Size>> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<Size> AsRef<[u8]> for EncodedPoint<Size>
@@ -499,42 +408,10 @@ impl Tag {
 
 }
 
-    /// Is this point compact?
-    pub fn is_compact(self) -> bool { unreachable!() 
-
-}
-
-    /// Is this point compressed?
-    pub fn is_compressed(self) -> bool { unreachable!() 
-
-}
-
-    /// Is this point the identity point?
-    pub fn is_identity(self) -> bool { unreachable!() 
-
-}
-
-    /// Compute the expected total message length for a message prefixed
-    /// with this tag (including the tag byte), given the field element size
-    /// (in bytes) for a particular elliptic curve.
-    pub fn message_len(self, field_element_size: usize) -> usize { unreachable!() 
 
 
 
 
-
-
-}
-
-    /// Compress the given y-coordinate, returning a `Tag::Compressed*` value
-    fn compress_y(y: &[u8]) -> Self { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl TryFrom<u8> for Tag {

@@ -148,28 +148,7 @@ impl<T> BiLock<T> {
         BiLockAcquire { bilock: self }
     }
 
-    /// Returns `true` only if the other `BiLock<T>` originated from the same call to `BiLock::new`.
-    pub fn is_pair_of(&self, other: &Self) -> bool { unreachable!() 
 
-}
-
-    /// Attempts to put the two "halves" of a `BiLock<T>` back together and
-    /// recover the original value. Succeeds only if the two `BiLock<T>`s
-    /// originated from the same call to `BiLock::new`.
-    pub fn reunite(self, other: Self) -> Result<T, ReuniteError<T>>
-    where
-        T: Unpin,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     fn unlock(&self) {
         let n = self.arc.state.swap(ptr::null_mut(), SeqCst);
@@ -191,9 +170,6 @@ impl<T> BiLock<T> {
 }
 
 impl<T: Unpin> Inner<T> {
-    unsafe fn into_value(mut self) -> T { unreachable!() 
-
-}
 }
 
 impl<T> Drop for Inner<T> {

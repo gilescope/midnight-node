@@ -101,26 +101,8 @@ where
 
 }
 
-    /// Returns a reference to the underlying decoder.
-    ///
-    /// Note that care should be taken to not tamper with the underlying decoder
-    /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn decoder(&self) -> &D { unreachable!() 
 
-}
 
-    /// Returns a mutable reference to the underlying decoder.
-    ///
-    /// Note that care should be taken to not tamper with the underlying decoder
-    /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn decoder_mut(&mut self) -> &mut D { unreachable!() 
-
-}
-
-    /// Returns a reference to the read buffer.
-    pub fn read_buffer(&self) -> &BytesMut { unreachable!() 
-
-}
 }
 
 impl<T, D> Stream for FramedRead<T, D>
@@ -238,9 +220,6 @@ impl<T> FramedRead2<T> {
 
 }
 
-    pub fn buffer(&self) -> &BytesMut { unreachable!() 
-
-}
 }
 
 /// The parts obtained from (FramedRead::into_parts).
@@ -257,17 +236,4 @@ pub struct FramedReadParts<T, D> {
 }
 
 impl<T, D> FramedReadParts<T, D> {
-    /// Changes the decoder in `FramedReadParts`.
-    pub fn map_decoder<E, F>(self, f: F) -> FramedReadParts<T, E>
-    where
-        E: Decoder,
-        F: FnOnce(D) -> E,
-    { unreachable!() 
-
-
-
-
-
-
-}
 }

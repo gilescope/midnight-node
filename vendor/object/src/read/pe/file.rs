@@ -75,60 +75,15 @@ where
         })
     }
 
-    /// Returns this binary data.
-    pub fn data(&self) -> R { unreachable!() 
-
-}
-
-    /// Return the DOS header of this file.
-    pub fn dos_header(&self) -> &'data pe::ImageDosHeader { unreachable!() 
-
-}
-
-    /// Return the NT Headers of this file.
-    pub fn nt_headers(&self) -> &'data Pe { unreachable!() 
-
-}
-
-    /// Returns information about the rich header of this file (if any).
-    pub fn rich_header_info(&self) -> Option<RichHeaderInfo<'_>> { unreachable!() 
-
-}
-
-    /// Returns the section table of this binary.
-    pub fn section_table(&self) -> SectionTable<'data> { unreachable!() 
-
-}
-
-    /// Returns the data directories of this file.
-    pub fn data_directories(&self) -> DataDirectories<'data> { unreachable!() 
-
-}
-
-    /// Returns the data directory at the given index.
-    pub fn data_directory(&self, id: usize) -> Option<&'data pe::ImageDataDirectory> { unreachable!() 
-
-}
-
-    /// Returns the export table of this file.
-    ///
-    /// The export table is located using the data directory.
-    pub fn export_table(&self) -> Result<Option<ExportTable<'data>>> { unreachable!() 
 
 
-}
-
-    /// Returns the import table of this file.
-    ///
-    /// The import table is located using the data directory.
-    pub fn import_table(&self) -> Result<Option<ImportTable<'data>>> { unreachable!() 
 
 
-}
 
-    pub(super) fn section_alignment(&self) -> u64 { unreachable!() 
 
-}
+
+
+
 }
 
 impl<'data, Pe, R> read::private::Sealed for PeFile<'data, Pe, R>

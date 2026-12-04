@@ -114,10 +114,6 @@ where
 	K: Ord,
 	S: Get<u32>,
 {
-	/// Create `Self` from `t` without any checks.
-	fn unchecked_from(t: BTreeMap<K, V>) -> Self { unreachable!() 
-
-}
 
 	/// Exactly the same semantics as `BTreeMap::retain`.
 	///
@@ -143,17 +139,6 @@ where
 
 }
 
-	/// Consumes self and mutates self via the given `mutate` function.
-	///
-	/// If the outcome of mutation is within bounds, `Some(Self)` is returned. Else, `None` is
-	/// returned.
-	///
-	/// This is essentially a *consuming* shorthand [`Self::into_inner`] -> `...` ->
-	/// [`Self::try_from`].
-	pub fn try_mutate(mut self, mut mutate: impl FnMut(&mut BTreeMap<K, V>)) -> Option<Self> { unreachable!() 
-
-
-}
 
 	/// Clears the map, removing all elements.
 	pub fn clear(&mut self) { unreachable!() 
@@ -172,17 +157,6 @@ where
 
 }
 
-	/// Exactly the same semantics as [`BTreeMap::insert`], but returns an `Err` (and is a noop) if
-	/// the new length of the map exceeds `S`.
-	///
-	/// In the `Err` case, returns the inserted pair so it can be further used without cloning.
-	pub fn try_insert(&mut self, key: K, value: V) -> Result<Option<V>, (K, V)> { unreachable!() 
-
-
-
-
-
-}
 
 	/// Remove a key from the map, returning the value at the key if the key was previously in the
 	/// map.
@@ -197,25 +171,7 @@ where
 
 }
 
-	/// Remove a key from the map, returning the value at the key if the key was previously in the
-	/// map.
-	///
-	/// The key may be any borrowed form of the map's key type, but the ordering on the borrowed
-	/// form _must_ match the ordering on the key type.
-	pub fn remove_entry<Q>(&mut self, key: &Q) -> Option<(K, V)>
-	where
-		K: Borrow<Q>,
-		Q: Ord + ?Sized,
-	{ unreachable!() 
 
-}
-
-	/// Gets a mutable iterator over the entries of the map, sorted by key.
-	///
-	/// See [`BTreeMap::iter_mut`] for more information.
-	pub fn iter_mut(&mut self) -> alloc::collections::btree_map::IterMut<K, V> { unreachable!() 
-
-}
 
 	/// Consume the map, applying `f` to each of it's values and returning a new map.
 	pub fn map<T, F>(self, mut f: F) -> BoundedBTreeMap<K, T, S>
@@ -233,20 +189,6 @@ where
 
 }
 
-	/// Consume the map, applying `f` to each of it's values as long as it returns successfully. If
-	/// an `Err(E)` is ever encountered, the mapping is short circuited and the error is returned;
-	/// otherwise, a new map is returned in the contained `Ok` value.
-	pub fn try_map<T, E, F>(self, mut f: F) -> Result<BoundedBTreeMap<K, T, S>, E>
-	where
-		F: FnMut((&K, V)) -> Result<T, E>,
-	{ unreachable!() 
-
-
-
-
-
-
-}
 
 	/// Returns true if this map is full.
 	pub fn is_full(&self) -> bool { unreachable!() 

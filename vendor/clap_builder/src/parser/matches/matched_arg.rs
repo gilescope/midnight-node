@@ -63,25 +63,13 @@ impl MatchedArg {
         }
     }
 
-    pub(crate) fn indices(&self) -> Cloned<Iter<'_, usize>> { unreachable!() 
 
-}
-
-    pub(crate) fn get_index(&self, index: usize) -> Option<usize> { unreachable!() 
-
-}
 
     pub(crate) fn push_index(&mut self, index: usize) {
         self.indices.push(index);
     }
 
-    pub(crate) fn vals(&self) -> Iter<'_, Vec<AnyValue>> { unreachable!() 
 
-}
-
-    pub(crate) fn into_vals(self) -> Vec<Vec<AnyValue>> { unreachable!() 
-
-}
 
     pub(crate) fn vals_flatten(&self) -> Flatten<Iter<'_, Vec<AnyValue>>> {
         self.vals.iter().flatten()
@@ -91,9 +79,6 @@ impl MatchedArg {
         self.vals.into_iter().flatten()
     }
 
-    pub(crate) fn raw_vals(&self) -> Iter<'_, Vec<OsString>> { unreachable!() 
-
-}
 
     pub(crate) fn raw_vals_flatten(&self) -> Flatten<Iter<'_, Vec<OsString>>> {
         self.raw_vals.iter().flatten()
@@ -127,10 +112,6 @@ impl MatchedArg {
     }
 
     // Will be used later
-    #[allow(dead_code)]
-    pub(crate) fn num_vals_last_group(&self) -> usize { unreachable!() 
-
-}
 
     pub(crate) fn check_explicit(&self, predicate: &ArgPredicate) -> bool {
         if self.source.map(|s| !s.is_explicit()).unwrap_or(false) {

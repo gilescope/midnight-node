@@ -128,39 +128,14 @@ impl<'a> Bytes<'a> {
         self.start = self.cursor
     }
 
-    /// # Safety
-    ///
-    /// see [`Bytes::advance`] safety comment.
-    #[inline]
-    pub unsafe fn advance_and_commit(&mut self, n: usize) { unreachable!() 
-
-
-}
 
     #[inline]
     pub fn as_ptr(&self) -> *const u8 { unreachable!() 
 
 }
 
-    #[inline]
-    pub fn start(&self) -> *const u8 { unreachable!() 
-
-}
-
-    #[inline]
-    pub fn end(&self) -> *const u8 { unreachable!() 
-
-}
-
-    /// # Safety
-    ///
-    /// Must ensure invariant `bytes.start() <= ptr && ptr <= bytes.end()`.
-    #[inline]
-    pub unsafe fn set_cursor(&mut self, ptr: *const u8) { unreachable!() 
 
 
-
-}
 }
 
 impl AsRef<[u8]> for Bytes<'_> {

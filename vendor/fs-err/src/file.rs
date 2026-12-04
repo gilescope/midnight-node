@@ -29,33 +29,7 @@ pub(crate) fn create(path: &Path) -> Result<std::fs::File, impl FnOnce(PathBuf) 
 ///
 /// [std::fs::File]: https://doc.rust-lang.org/stable/std/fs/struct.File.html
 impl File {
-    /// Attempts to open a file in read-only mode.
-    ///
-    /// Wrapper for [`File::open`](https://doc.rust-lang.org/stable/std/fs/struct.File.html#method.open).
-    pub fn open<P>(path: P) -> Result<Self, io::Error>
-    where
-        P: Into<PathBuf>,
-    { unreachable!() 
 
-
-
-
-
-}
-
-    /// Opens a file in write-only mode.
-    ///
-    /// Wrapper for [`File::create`](https://doc.rust-lang.org/stable/std/fs/struct.File.html#method.create).
-    pub fn create<P>(path: P) -> Result<Self, io::Error>
-    where
-        P: Into<PathBuf>,
-    { unreachable!() 
-
-
-
-
-
-}
 
     /// Wrapper for [`OpenOptions::open`](https://doc.rust-lang.org/stable/std/fs/struct.OpenOptions.html#method.open).
     ///
@@ -73,23 +47,7 @@ impl File {
         }
     }
 
-    /// Attempts to sync all OS-internal metadata to disk.
-    ///
-    /// Wrapper for [`File::sync_all`](https://doc.rust-lang.org/stable/std/fs/struct.File.html#method.sync_all).
-    pub fn sync_all(&self) -> Result<(), io::Error> { unreachable!() 
 
-
-
-}
-
-    /// This function is similar to [`sync_all`], except that it might not synchronize file metadata to the filesystem.
-    ///
-    /// Wrapper for [`File::sync_data`](https://doc.rust-lang.org/stable/std/fs/struct.File.html#method.sync_data).
-    pub fn sync_data(&self) -> Result<(), io::Error> { unreachable!() 
-
-
-
-}
 
     /// Truncates or extends the underlying file, updating the size of this file to become `size`.
     ///
@@ -100,38 +58,8 @@ impl File {
 
 }
 
-    /// Queries metadata about the underlying file.
-    ///
-    /// Wrapper for [`File::metadata`](https://doc.rust-lang.org/stable/std/fs/struct.File.html#method.metadata).
-    pub fn metadata(&self) -> Result<fs::Metadata, io::Error> { unreachable!() 
 
 
-
-}
-
-    /// Creates a new `File` instance that shares the same underlying file handle as the
-    /// existing `File` instance. Reads, writes, and seeks will affect both `File`
-    /// instances simultaneously.
-    ///
-    /// Wrapper for [`File::try_clone`](https://doc.rust-lang.org/stable/std/fs/struct.File.html#method.try_clone).
-    pub fn try_clone(&self) -> Result<Self, io::Error> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Changes the permissions on the underlying file.
-    ///
-    /// Wrapper for [`File::set_permissions`](https://doc.rust-lang.org/stable/std/fs/struct.File.html#method.set_permissions).
-    pub fn set_permissions(&self, perm: fs::Permissions) -> Result<(), io::Error> { unreachable!() 
-
-
-
-}
 }
 
 /// Methods added by fs-err that are not available on
@@ -169,10 +97,6 @@ impl File {
         &mut self.file
     }
 
-    /// Returns a reference to the path that this file was created with.
-    pub fn path(&self) -> &Path { unreachable!() 
-
-}
 
     /// Wrap the error in information specific to this `File` object.
     fn error(&self, source: io::Error, kind: ErrorKind) -> io::Error { unreachable!() 

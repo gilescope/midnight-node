@@ -61,30 +61,18 @@ impl Array {
         self.trailing_comma = yes;
     }
 
-    /// Whether the array will use a trailing comma
-    pub fn trailing_comma(&self) -> bool { unreachable!() 
-
-}
 
     /// Set whitespace after last element
     pub fn set_trailing(&mut self, trailing: impl Into<RawString>) {
         self.trailing = trailing.into();
     }
 
-    /// Whitespace after last element
-    pub fn trailing(&self) -> &RawString { unreachable!() 
-
-}
 
     /// Returns the surrounding whitespace
     pub fn decor_mut(&mut self) -> &mut Decor {
         &mut self.decor
     }
 
-    /// Returns the surrounding whitespace
-    pub fn decor(&self) -> &Decor { unreachable!() 
-
-}
 
     /// The location within the original document
     ///
@@ -109,10 +97,6 @@ impl Array {
 
 }
 
-    /// Returns an iterator over all values.
-    pub fn iter_mut(&mut self) -> ArrayIterMut<'_> { unreachable!() 
-
-}
 
     /// Returns the length of the underlying Vec.
     ///
@@ -212,79 +196,8 @@ impl Array {
 
 }
 
-    /// Inserts an already formatted value at the given position within the array, shifting all
-    /// values after it to the right.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `index > len`.
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// # #[cfg(feature = "parse")] {
-    /// let mut arr = toml_edit::Array::new();
-    /// arr.push(1);
-    /// arr.push("foo");
-    ///
-    /// let formatted_value = "'start'".parse::<toml_edit::Value>().unwrap();
-    /// arr.insert_formatted(0, formatted_value);
-    /// # }
-    /// ```
-    pub fn insert_formatted(&mut self, index: usize, v: Value) { unreachable!() 
-
-}
-
-    /// Replaces the element at the given position within the array, preserving existing formatting.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `index >= len`.
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// let mut arr = toml_edit::Array::new();
-    /// arr.push(1);
-    /// arr.push("foo");
-    ///
-    /// arr.replace(0, "start");
-    /// ```
-    pub fn replace<V: Into<Value>>(&mut self, index: usize, v: V) -> Value { unreachable!() 
 
 
-
-
-
-
-
-
-}
-
-    /// Replaces the element at the given position within the array with an already formatted value.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `index >= len`.
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// # #[cfg(feature = "parse")] {
-    /// let mut arr = toml_edit::Array::new();
-    /// arr.push(1);
-    /// arr.push("foo");
-    ///
-    /// let formatted_value = "'start'".parse::<toml_edit::Value>().unwrap();
-    /// arr.replace_formatted(0, formatted_value);
-    /// # }
-    /// ```
-    pub fn replace_formatted(&mut self, index: usize, v: Value) -> Value { unreachable!() 
-
-
-
-
-}
 
     /// Removes the value at the given index.
     ///
@@ -320,55 +233,7 @@ impl Array {
 
 }
 
-    /// Sorts the slice with a comparator function.
-    ///
-    /// This sort is stable (i.e., does not reorder equal elements) and *O*(*n* \* log(*n*)) worst-case.
-    ///
-    /// The comparator function must define a total ordering for the elements in the slice. If
-    /// the ordering is not total, the order of the elements is unspecified. An order is a
-    /// total order if it is (for all `a`, `b` and `c`):
-    ///
-    /// * total and antisymmetric: exactly one of `a < b`, `a == b` or `a > b` is true, and
-    /// * transitive, `a < b` and `b < c` implies `a < c`. The same must hold for both `==` and `>`.
-    ///
-    /// For example, while [`f64`] doesn't implement [`Ord`] because `NaN != NaN`, we can use
-    /// `partial_cmp` as our sort function when we know the slice doesn't contain a `NaN`.
-    #[inline]
-    pub fn sort_by<F>(&mut self, mut compare: F)
-    where
-        F: FnMut(&Value, &Value) -> std::cmp::Ordering,
-    { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Sorts the array with a key extraction function.
-    ///
-    /// This sort is stable (i.e., does not reorder equal elements) and *O*(*m* \* *n* \* log(*n*))
-    /// worst-case, where the key function is *O*(*m*).
-    #[inline]
-    pub fn sort_by_key<K, F>(&mut self, mut f: F)
-    where
-        F: FnMut(&Value) -> K,
-        K: Ord,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(feature = "display")]

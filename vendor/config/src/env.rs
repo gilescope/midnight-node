@@ -96,25 +96,7 @@ impl Environment {
 
 }
 
-    /// Optional prefix that will limit access to the environment to only keys that
-    /// begin with the defined prefix.
-    ///
-    /// A prefix with a separator of `_` is tested to be present on each key before its considered
-    /// to be part of the source environment.
-    ///
-    /// For example, the key `CONFIG_DEBUG` would become `DEBUG` with a prefix of `config`.
-    pub fn with_prefix(s: &str) -> Self { unreachable!() 
 
-
-
-
-}
-
-    /// See [`Environment::with_prefix`]
-    pub fn prefix(mut self, s: &str) -> Self { unreachable!() 
-
-
-}
 
     #[cfg(feature = "convert-case")]
     pub fn with_convert_case(tt: Case) -> Self { unreachable!() 
@@ -127,11 +109,6 @@ impl Environment {
 
 }
 
-    /// Optional character sequence that separates the prefix from the rest of the key
-    pub fn prefix_separator(mut self, s: &str) -> Self { unreachable!() 
-
-
-}
 
     /// Optional character sequence that separates each key segment in an environment key pattern.
     /// Consider a nested configuration such as `redis.password`, a separator of `_` would allow
@@ -141,87 +118,12 @@ impl Environment {
 
 }
 
-    /// When set and `try_parsing` is true, then all environment variables will be parsed as [`Vec<String>`] instead of [`String`].
-    /// See
-    /// [`with_list_parse_key`](Self::with_list_parse_key)
-    /// when you want to use [`Vec<String>`] in combination with [`String`].
-    pub fn list_separator(mut self, s: &str) -> Self { unreachable!() 
-
-
-}
-
-    /// Add a key which should be parsed as a list when collecting [`Value`]s from the environment.
-    /// Once `list_separator` is set, the type for string is [`Vec<String>`].
-    /// To switch the default type back to type Strings you need to provide the keys which should be [`Vec<String>`] using this function.
-    pub fn with_list_parse_key(mut self, key: &str) -> Self { unreachable!() 
 
 
 
-
-
-
-
-
-
-}
-
-    /// Ignore empty env values (treat as unset).
-    pub fn ignore_empty(mut self, ignore: bool) -> Self { unreachable!() 
-
-
-}
-
-    /// Note: enabling `try_parsing` can reduce performance it will try and parse
-    /// each environment variable 3 times (bool, i64, f64)
-    pub fn try_parsing(mut self, try_parsing: bool) -> Self { unreachable!() 
-
-
-}
 
     // Preserve the prefix while parsing
-    pub fn keep_prefix(mut self, keep: bool) -> Self { unreachable!() 
 
-
-}
-
-    /// Alternate source for the environment. This can be used when you want to test your own code
-    /// using this source, without the need to change the actual system environment variables.
-    ///
-    /// ## Example
-    ///
-    /// ```rust
-    /// # use config::{Environment, Config};
-    /// # use serde::Deserialize;
-    /// # use std::collections::HashMap;
-    /// # use std::convert::TryInto;
-    /// #
-    /// #[test]
-    /// fn test_config() -> Result<(), config::ConfigError> {
-    ///   #[derive(Clone, Debug, Deserialize)]
-    ///   struct MyConfig {
-    ///     pub my_string: String,
-    ///   }
-    ///
-    ///   let source = Environment::default()
-    ///     .source(Some({
-    ///       let mut env = HashMap::new();
-    ///       env.insert("MY_STRING".into(), "my-value".into());
-    ///       env
-    ///   }));
-    ///
-    ///   let config: MyConfig = Config::builder()
-    ///     .add_source(source)
-    ///     .build()?
-    ///     .try_into()?;
-    ///   assert_eq!(config.my_string, "my-value");
-    ///
-    ///   Ok(())
-    /// }
-    /// ```
-    pub fn source(mut self, source: Option<Map<String, String>>) -> Self { unreachable!() 
-
-
-}
 }
 
 impl Source for Environment {

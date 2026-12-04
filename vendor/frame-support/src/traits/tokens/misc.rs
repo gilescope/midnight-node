@@ -108,22 +108,6 @@ pub enum WithdrawConsequence<Balance> {
 }
 
 impl<Balance: Zero> WithdrawConsequence<Balance> {
-	/// Convert the type into a `Result` with `DispatchError` as the error or the additional
-	/// `Balance` by which the account will be reduced.
-	pub fn into_result(self, keep_nonzero: bool) -> Result<Balance, DispatchError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// One of a number of consequences of withdrawing a fungible from an account.
@@ -150,18 +134,6 @@ pub enum DepositConsequence {
 }
 
 impl DepositConsequence {
-	/// Convert the type into a `Result` with `TokenError` as the error.
-	pub fn into_result(self) -> Result<(), DispatchError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Simple boolean for whether an account needs to be kept in existence.
@@ -214,22 +186,6 @@ bitflags::bitflags! {
 }
 
 impl WithdrawReasons {
-	/// Choose all variants except for `one`.
-	///
-	/// ```rust
-	/// # use frame_support::traits::WithdrawReasons;
-	/// # fn main() {
-	/// assert_eq!(
-	/// 	WithdrawReasons::FEE | WithdrawReasons::TRANSFER | WithdrawReasons::RESERVE | WithdrawReasons::TIP,
-	/// 	WithdrawReasons::except(WithdrawReasons::TRANSACTION_PAYMENT),
-	/// 	);
-	/// # }
-	/// ```
-	pub fn except(one: WithdrawReasons) -> WithdrawReasons { unreachable!() 
-
-
-
-}
 }
 
 /// Simple amalgamation trait to collect together properties for an AssetId under one roof.

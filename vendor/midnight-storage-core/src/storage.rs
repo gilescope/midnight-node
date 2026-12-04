@@ -64,10 +64,6 @@ impl<D: DB> Storage<D> {
         Self { arena }
     }
 
-    /// Create a new Storage type from an existing Arena
-    pub fn new_from_arena(arena: Arena<D>) -> Self { unreachable!() 
-
-}
 }
 
 impl<D: DB> Deref for Storage<D> {
@@ -233,13 +229,6 @@ pub struct WrappedDB<D: DB, T> {
 }
 
 impl<D: DB, T> WrappedDB<D, T> {
-    /// Create a new `WrappedDB` from a `DB`.
-    pub fn wrap(db: D) -> Self { unreachable!() 
-
-
-
-
-}
 }
 
 impl<D: Default + DB, T> Default for WrappedDB<D, T> {

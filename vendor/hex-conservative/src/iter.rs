@@ -155,14 +155,6 @@ impl<'a> ExactSizeIterator for HexDigitsIter<'a> {}
 
 impl<'a> core::iter::FusedIterator for HexDigitsIter<'a> {}
 
-/// `hi` and `lo` are bytes representing hex characters.
-fn hex_chars_to_byte(hi: u8, lo: u8) -> Result<u8, InvalidCharError> { unreachable!() 
-
-
-
-
-
-}
 
 /// Iterator over bytes which encodes the bytes and yields hex characters.
 pub struct BytesToHexIter<I: Iterator<Item = u8>> {
@@ -241,15 +233,6 @@ where
 
 impl<I> FusedIterator for BytesToHexIter<I> where I: FusedIterator + Iterator<Item = u8> {}
 
-/// Returns the (high, low) hex characters encoding `b`.
-fn byte_to_hex_chars(b: u8) -> (char, char) { unreachable!() 
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

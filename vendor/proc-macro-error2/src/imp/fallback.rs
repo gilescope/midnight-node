@@ -6,14 +6,6 @@ diagnostic::{Diagnostic, Level}
 ;
 use std::cell::RefCell;
 
-pub fn abort_if_dirty() { unreachable!() 
-
-
-
-
-
-
-}
 
 pub(crate) fn cleanup() -> Vec<Diagnostic> {
     ERR_STORAGE.with(|storage| storage.replace(Vec::new()))

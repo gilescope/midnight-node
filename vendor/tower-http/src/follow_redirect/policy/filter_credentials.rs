@@ -33,47 +33,11 @@ impl FilterCredentials {
 
 }
 
-    /// Configure `self` to mark cross-origin redirections as "blocked".
-    pub fn block_cross_origin(mut self, enable: bool) -> Self { unreachable!() 
 
 
-}
-
-    /// Configure `self` to mark every redirection as "blocked".
-    pub fn block_any(mut self) -> Self { unreachable!() 
 
 
-}
 
-    /// Configure `self` to mark no redirections as "blocked".
-    pub fn block_none(mut self) -> Self { unreachable!() 
-
-
-}
-
-    /// Configure `self` to remove blocklisted headers in "blocked" redirections.
-    ///
-    /// The blocklist includes the following headers:
-    ///
-    /// - `Authorization`
-    /// - `Cookie`
-    /// - `Proxy-Authorization`
-    pub fn remove_blocklisted(mut self, enable: bool) -> Self { unreachable!() 
-
-
-}
-
-    /// Configure `self` to remove all headers in "blocked" redirections.
-    pub fn remove_all(mut self) -> Self { unreachable!() 
-
-
-}
-
-    /// Configure `self` to remove no headers in "blocked" redirections.
-    pub fn remove_none(mut self) -> Self { unreachable!() 
-
-
-}
 }
 
 impl Default for FilterCredentials {

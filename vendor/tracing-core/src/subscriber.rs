@@ -519,63 +519,15 @@ impl dyn Subscriber {
 }
 
 impl dyn Subscriber + Send {
-    /// Returns `true` if this [`Subscriber`] is the same type as `T`.
-    pub fn is<T: Any>(&self) -> bool { unreachable!() 
 
-}
-
-    /// Returns some reference to this [`Subscriber`] value if it is of type `T`,
-    /// or `None` if it isn't.
-    pub fn downcast_ref<T: Any>(&self) -> Option<&T> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 impl dyn Subscriber + Sync {
-    /// Returns `true` if this [`Subscriber`] is the same type as `T`.
-    pub fn is<T: Any>(&self) -> bool { unreachable!() 
 
-}
-
-    /// Returns some reference to this `[`Subscriber`] value if it is of type `T`,
-    /// or `None` if it isn't.
-    pub fn downcast_ref<T: Any>(&self) -> Option<&T> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 impl dyn Subscriber + Send + Sync {
-    /// Returns `true` if this [`Subscriber`] is the same type as `T`.
-    pub fn is<T: Any>(&self) -> bool { unreachable!() 
 
-}
-
-    /// Returns some reference to this [`Subscriber`] value if it is of type `T`,
-    /// or `None` if it isn't.
-    pub fn downcast_ref<T: Any>(&self) -> Option<&T> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 /// Indicates a [`Subscriber`]'s interest in a particular callsite.

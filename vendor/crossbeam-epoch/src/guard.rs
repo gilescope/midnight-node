@@ -71,30 +71,6 @@ pub struct Guard {
 }
 
 impl Guard {
-    /// Stores a function so that it can be executed at some point after all currently pinned
-    /// threads get unpinned.
-    ///
-    /// This method first stores `f` into the thread-local (or handle-local) cache. If this cache
-    /// becomes full, some functions are moved into the global cache. At the same time, some
-    /// functions from both local and global caches may get executed in order to incrementally
-    /// clean up the caches as they fill up.
-    ///
-    /// There is no guarantee when exactly `f` will be executed. The only guarantee is that it
-    /// won't be executed until all currently pinned threads get unpinned. In theory, `f` might
-    /// never run, but the epoch-based garbage collection will make an effort to execute it
-    /// reasonably soon.
-    ///
-    /// If this method is called from an [`unprotected`] guard, the function will simply be
-    /// executed immediately.
-    pub fn defer<F, R>(&self, f: F)
-    where
-        F: FnOnce() -> R,
-        F: Send + 'static,
-    { unreachable!() 
-
-
-
-}
 
     /// Stores a function so that it can be executed at some point after all currently pinned
     /// threads get unpinned.
@@ -295,117 +271,8 @@ impl Guard {
         }
     }
 
-    /// Unpins and then immediately re-pins the thread.
-    ///
-    /// This method is useful when you don't want delay the advancement of the global epoch by
-    /// holding an old epoch. For safety, you should not maintain any guard-based reference across
-    /// the call (the latter is enforced by `&mut self`). The thread will only be repinned if this
-    /// is the only active guard for the current thread.
-    ///
-    /// If this method is called from an [`unprotected`] guard, then the call will be just no-op.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use crossbeam_epoch::{self as epoch, Atomic};
-    /// use std::sync::atomic::Ordering::SeqCst;
-    ///
-    /// let a = Atomic::new(777);
-    /// let mut guard = epoch::pin();
-    /// {
-    ///     let p = a.load(SeqCst, &guard);
-    ///     assert_eq!(unsafe { p.as_ref() }, Some(&777));
-    /// }
-    /// guard.repin();
-    /// {
-    ///     let p = a.load(SeqCst, &guard);
-    ///     assert_eq!(unsafe { p.as_ref() }, Some(&777));
-    /// }
-    /// # unsafe { drop(a.into_owned()); } // avoid leak
-    /// ```
-    pub fn repin(&mut self) { unreachable!() 
 
 
-
-}
-
-    /// Temporarily unpins the thread, executes the given function and then re-pins the thread.
-    ///
-    /// This method is useful when you need to perform a long-running operation (e.g. sleeping)
-    /// and don't need to maintain any guard-based reference across the call (the latter is enforced
-    /// by `&mut self`). The thread will only be unpinned if this is the only active guard for the
-    /// current thread.
-    ///
-    /// If this method is called from an [`unprotected`] guard, then the passed function is called
-    /// directly without unpinning the thread.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use crossbeam_epoch::{self as epoch, Atomic};
-    /// use std::sync::atomic::Ordering::SeqCst;
-    /// use std::thread;
-    /// use std::time::Duration;
-    ///
-    /// let a = Atomic::new(777);
-    /// let mut guard = epoch::pin();
-    /// {
-    ///     let p = a.load(SeqCst, &guard);
-    ///     assert_eq!(unsafe { p.as_ref() }, Some(&777));
-    /// }
-    /// guard.repin_after(|| thread::sleep(Duration::from_millis(50)));
-    /// {
-    ///     let p = a.load(SeqCst, &guard);
-    ///     assert_eq!(unsafe { p.as_ref() }, Some(&777));
-    /// }
-    /// # unsafe { drop(a.into_owned()); } // avoid leak
-    /// ```
-    pub fn repin_after<F, R>(&mut self, f: F) -> R
-    where
-        F: FnOnce() -> R,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns the `Collector` associated with this guard.
-    ///
-    /// This method is useful when you need to ensure that all guards used with
-    /// a data structure come from the same collector.
-    ///
-    /// If this method is called from an [`unprotected`] guard, then `None` is returned.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use crossbeam_epoch as epoch;
-    ///
-    /// let guard1 = epoch::pin();
-    /// let guard2 = epoch::pin();
-    /// assert!(guard1.collector() == guard2.collector());
-    /// ```
-    pub fn collector(&self) -> Option<&Collector> { unreachable!() 
-
-}
 }
 
 impl Drop for Guard {

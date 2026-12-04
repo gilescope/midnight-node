@@ -70,14 +70,6 @@ impl HashingAlgorithm {
 		}
 	}
 
-	/// Compute the 32-byte content hash of `data` using this algorithm.
-	pub fn hash(self, data: &[u8]) -> ContentHash { unreachable!() 
-
-
-
-
-
-}
 }
 
 /// Metadata for a single indexed transaction.
@@ -172,31 +164,8 @@ impl sp_inherents::InherentDataProvider for InherentDataProvider {
 	}
 }
 
-/// A utility function to extract a chunk index from the source of randomness.
-///
-/// # Panics
-///
-/// This function panics if `total_chunks` is `0`.
-pub fn random_chunk(random_hash: &[u8], total_chunks: ChunkIndex) -> ChunkIndex { unreachable!() 
 
 
-
-
-}
-
-/// A utility function to calculate the number of chunks.
-///
-/// * `bytes` - number of bytes
-pub fn num_chunks(bytes: u32) -> ChunkIndex { unreachable!() 
-
-}
-
-/// A utility function to encode the transaction index as a trie key.
-///
-/// * `index` - chunk index.
-pub fn encode_index(index: ChunkIndex) -> Vec<u8> { unreachable!() 
-
-}
 
 /// An interface to request indexed data from the client.
 pub trait IndexedBody<B: BlockT> {

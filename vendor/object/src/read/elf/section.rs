@@ -149,23 +149,6 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SectionTable<'data, Elf, R> {
         SymbolTable::parse(endian, data, self, index, section)
     }
 
-    /// Return the symbol table at the given section index.
-    ///
-    /// Returns an error if the section is not a symbol table.
-    #[inline]
-    pub fn symbol_table_by_index(
-        &self,
-        endian: Elf::Endian,
-        data: R,
-        index: SectionIndex,
-    ) -> read::Result<SymbolTable<'data, Elf, R>> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Create a mapping from section index to associated relocation sections.
     #[inline]
@@ -177,173 +160,14 @@ impl<'data, Elf: FileHeader, R: ReadRef<'data>> SectionTable<'data, Elf, R> {
         RelocationSections::parse(endian, self, symbol_section)
     }
 
-    /// Return the contents of a dynamic section.
-    ///
-    /// Also returns the linked string table index.
-    ///
-    /// Returns `Ok(None)` if there is no `SHT_DYNAMIC` section.
-    /// Returns `Err` for invalid values.
-    pub fn dynamic(
-        &self,
-        endian: Elf::Endian,
-        data: R,
-    ) -> read::Result<Option<(&'data [Elf::Dyn], SectionIndex)>> { unreachable!() 
 
 
 
 
 
 
-}
 
-    /// Return the header of a SysV hash section.
-    ///
-    /// Returns `Ok(None)` if there is no SysV GNU hash section.
-    /// Returns `Err` for invalid values.
-    pub fn hash_header(
-        &self,
-        endian: Elf::Endian,
-        data: R,
-    ) -> read::Result<Option<&'data elf::HashHeader<Elf::Endian>>> { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Return the contents of a SysV hash section.
-    ///
-    /// Also returns the linked symbol table index.
-    ///
-    /// Returns `Ok(None)` if there is no SysV hash section.
-    /// Returns `Err` for invalid values.
-    pub fn hash(
-        &self,
-        endian: Elf::Endian,
-        data: R,
-    ) -> read::Result<Option<(HashTable<'data, Elf>, SectionIndex)>> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Return the header of a GNU hash section.
-    ///
-    /// Returns `Ok(None)` if there is no GNU hash section.
-    /// Returns `Err` for invalid values.
-    pub fn gnu_hash_header(
-        &self,
-        endian: Elf::Endian,
-        data: R,
-    ) -> read::Result<Option<&'data elf::GnuHashHeader<Elf::Endian>>> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Return the contents of a GNU hash section.
-    ///
-    /// Also returns the linked symbol table index.
-    ///
-    /// Returns `Ok(None)` if there is no GNU hash section.
-    /// Returns `Err` for invalid values.
-    pub fn gnu_hash(
-        &self,
-        endian: Elf::Endian,
-        data: R,
-    ) -> read::Result<Option<(GnuHashTable<'data, Elf>, SectionIndex)>> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Return the contents of a `SHT_GNU_VERSYM` section.
-    ///
-    /// Also returns the linked symbol table index.
-    ///
-    /// Returns `Ok(None)` if there is no `SHT_GNU_VERSYM` section.
-    /// Returns `Err` for invalid values.
-    pub fn gnu_versym(
-        &self,
-        endian: Elf::Endian,
-        data: R,
-    ) -> read::Result<Option<(&'data [elf::Versym<Elf::Endian>], SectionIndex)>> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Return the contents of a `SHT_GNU_VERDEF` section.
-    ///
-    /// Also returns the linked string table index.
-    ///
-    /// Returns `Ok(None)` if there is no `SHT_GNU_VERDEF` section.
-    /// Returns `Err` for invalid values.
-    pub fn gnu_verdef(
-        &self,
-        endian: Elf::Endian,
-        data: R,
-    ) -> read::Result<Option<(VerdefIterator<'data, Elf>, SectionIndex)>> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Return the contents of a `SHT_GNU_VERNEED` section.
-    ///
-    /// Also returns the linked string table index.
-    ///
-    /// Returns `Ok(None)` if there is no `SHT_GNU_VERNEED` section.
-    /// Returns `Err` for invalid values.
-    pub fn gnu_verneed(
-        &self,
-        endian: Elf::Endian,
-        data: R,
-    ) -> read::Result<Option<(VerneedIterator<'data, Elf>, SectionIndex)>> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Returns the symbol version table.
-    ///
-    /// Returns `Ok(None)` if there is no `SHT_GNU_VERSYM` section.
-    /// Returns `Err` for invalid values.
-    pub fn versions(
-        &self,
-        endian: Elf::Endian,
-        data: R,
-    ) -> read::Result<Option<VersionTable<'data, Elf>>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// An iterator for the sections in an [`ElfFile32`](super::ElfFile32).
@@ -414,72 +238,11 @@ where
 }
 
 impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> ElfSection<'data, 'file, Elf, R> {
-    /// Get the ELF file containing this section.
-    pub fn elf_file(&self) -> &'file ElfFile<'data, Elf, R> { unreachable!() 
-
-}
-
-    /// Get the raw ELF section header.
-    pub fn elf_section_header(&self) -> &'data Elf::SectionHeader { unreachable!() 
-
-}
-
-    /// Get the index of the relocation section that references this section.
-    ///
-    /// Returns `None` if there are no relocations.
-    /// Returns an error if there are multiple relocation sections that reference this section.
-    pub fn elf_relocation_section_index(&self) -> read::Result<Option<SectionIndex>> { unreachable!() 
 
 
 
 
 
-
-
-
-
-}
-
-    /// Get the relocation section that references this section.
-    ///
-    /// Returns `None` if there are no relocations.
-    /// Returns an error if there are multiple relocation sections that reference this section.
-    pub fn elf_relocation_section(&self) -> read::Result<Option<&'data Elf::SectionHeader>> { unreachable!() 
-
-
-
-
-}
-
-    /// Get the `Elf::Rel` entries that apply to this section.
-    ///
-    /// Returns an empty slice if there are no relocations.
-    /// Returns an error if there are multiple relocation sections that reference this section.
-    pub fn elf_linked_rel(&self) -> read::Result<&'data [Elf::Rel]> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Get the `Elf::Rela` entries that apply to this section.
-    ///
-    /// Returns an empty slice if there are no relocations.
-    /// Returns an error if there are multiple relocation sections that reference this section.
-    pub fn elf_linked_rela(&self) -> read::Result<&'data [Elf::Rela]> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     fn bytes(&self) -> read::Result<&'data [u8]> {
         self.section
@@ -487,42 +250,8 @@ impl<'data, 'file, Elf: FileHeader, R: ReadRef<'data>> ElfSection<'data, 'file, 
             .read_error("Invalid ELF section size or offset")
     }
 
-    fn maybe_compressed(&self) -> read::Result<Option<CompressedFileRange>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     // Try GNU-style "ZLIB" header decompression.
-    fn maybe_compressed_gnu(&self) -> read::Result<Option<CompressedFileRange>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'data, 'file, Elf, R> read::private::Sealed for ElfSection<'data, 'file, Elf, R>

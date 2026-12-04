@@ -80,15 +80,7 @@ impl<K, V> Slot<K, V> {
         (&self.key, &self.value)
     }
 
-    /// Returns the [`Slot`] as a pair of references to its `key` and `value`.
-    pub fn as_pair_mut(&mut self) -> (&K, &mut V) { unreachable!() 
 
-}
-
-    /// Converts the [`Slot`] into a pair of its `key` and `value`.
-    pub fn into_pair(self) -> (K, V) { unreachable!() 
-
-}
 
     /// Returns a shared reference to the key of the [`Slot`].
     pub fn key(&self) -> &K { unreachable!() 
@@ -100,10 +92,6 @@ impl<K, V> Slot<K, V> {
 
 }
 
-    /// Returns an exclusive reference to the value of the [`Slot`].
-    pub fn value_mut(&mut self) -> &mut V { unreachable!() 
-
-}
 }
 
 /// A b-tree map where the iteration order of the key-value
@@ -163,10 +151,6 @@ impl<K, V> IndexMap<K, V> {
         }
     }
 
-    /// Reserve capacity for at least `additional` more key-value pairs.
-    pub fn reserve(&mut self, additional: usize) { unreachable!() 
-
-}
 
     /// Returns the number of elements in the map.
     pub fn len(&self) -> usize { unreachable!() 
@@ -178,17 +162,6 @@ impl<K, V> IndexMap<K, V> {
 
 }
 
-    /// Returns true if the map contains a value for the specified key.
-    ///
-    /// The key may be any borrowed form of the map’s key type,
-    /// but the ordering on the borrowed form must match the ordering on the key type.
-    pub fn contains_key<Q: ?Sized>(&self, key: &Q) -> bool
-    where
-        K: Borrow<Q> + Ord,
-        Q: Ord,
-    { unreachable!() 
-
-}
 
     /// Inserts a key-value pair into the map.
     ///
@@ -250,52 +223,7 @@ impl<K, V> IndexMap<K, V> {
 
 }
 
-    /// Remove and return the key-value pair equivalent to `key`.
-    ///
-    /// Like [`Vec::swap_remove`], the pair is removed by swapping it with the
-    /// last element of the map and popping it off. **This perturbs
-    /// the position of what used to be the last element!**
-    ///
-    /// Return `None` if `key` is not in map.
-    ///
-    /// [`Vec::swap_remove`]: alloc::vec::Vec::swap_remove
-    pub fn swap_remove_entry<Q>(&mut self, key: &Q) -> Option<(K, V)>
-    where
-        K: Borrow<Q> + Ord,
-        Q: ?Sized + Ord,
-    { unreachable!() 
 
-
-}
-
-    /// Remove the key-value pair equivalent to `key` and return it and
-    /// the index it had.
-    ///
-    /// Like [`Vec::swap_remove`], the pair is removed by swapping it with the
-    /// last element of the map and popping it off. **This perturbs
-    /// the position of what used to be the last element!**
-    ///
-    /// Return `None` if `key` is not in map.
-    pub fn swap_remove_full<Q>(&mut self, key: &Q) -> Option<(usize, K, V)>
-    where
-        K: Borrow<Q> + Ord,
-        Q: ?Sized + Ord,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Gets the given key’s corresponding entry in the map for in-place manipulation.
     pub fn entry(&mut self, key: K) -> Entry<'_, K, V>
@@ -342,61 +270,10 @@ impl<K, V> IndexMap<K, V> {
 
 }
 
-    /// Returns the key-value pair corresponding to the supplied key.
-    ///
-    /// The supplied key may be any borrowed form of the map's key type,
-    /// but the ordering on the borrowed form *must* match the ordering
-    /// on the key type.
-    pub fn get_key_value<Q: ?Sized>(&self, key: &Q) -> Option<(&K, &V)>
-    where
-        K: Borrow<Q> + Ord,
-        Q: Ord,
-    { unreachable!() 
-
-
-
-}
-
-    /// Returns the key-value pair corresponding to the supplied key
-    /// as well as the unique index of the returned key-value pair.
-    ///
-    /// The supplied key may be any borrowed form of the map's key type,
-    /// but the ordering on the borrowed form *must* match the ordering
-    /// on the key type.
-    pub fn get_full<Q: ?Sized>(&self, key: &Q) -> Option<(usize, &K, &V)>
-    where
-        K: Borrow<Q> + Ord,
-        Q: Ord,
-    { unreachable!() 
 
 
 
 
-
-}
-
-    /// Returns the unique index corresponding to the supplied key.
-    ///
-    /// The supplied key may be any borrowed form of the map's key type,
-    /// but the ordering on the borrowed form *must* match the ordering
-    /// on the key type.
-    pub fn get_index_of<Q: ?Sized>(&self, key: &Q) -> Option<usize>
-    where
-        K: Borrow<Q> + Ord,
-        Q: Ord,
-    { unreachable!() 
-
-}
-
-    /// Returns a shared reference to the key-value pair at the given index.
-    pub fn get_index(&self, index: usize) -> Option<(&K, &V)> { unreachable!() 
-
-}
-
-    /// Returns an exclusive reference to the key-value pair at the given index.
-    pub fn get_index_mut(&mut self, index: usize) -> Option<(&K, &mut V)> { unreachable!() 
-
-}
 
     /// Gets an iterator over the entries of the map, sorted by key.
     pub fn iter(&self) -> Iter<'_, K, V> {
@@ -405,33 +282,9 @@ impl<K, V> IndexMap<K, V> {
         }
     }
 
-    /// Gets a mutable iterator over the entries of the map, sorted by key.
-    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> { unreachable!() 
 
 
 
-}
-
-    /// Gets an iterator over the values of the map, in order by key.
-    pub fn keys(&self) -> Keys<'_, K, V> { unreachable!() 
-
-
-
-}
-
-    /// Gets an iterator over the values of the map, in order by key.
-    pub fn values(&self) -> Values<'_, K, V> { unreachable!() 
-
-
-
-}
-
-    /// Gets a mutable iterator over the values of the map, in order by key.
-    pub fn values_mut(&mut self) -> ValuesMut<'_, K, V> { unreachable!() 
-
-
-
-}
 
     /// Clears the map, removing all elements.
     pub fn clear(&mut self) { unreachable!() 
@@ -811,53 +664,8 @@ pub enum Entry<'a, K, V> {
 }
 
 impl<'a, K: Ord, V> Entry<'a, K, V> {
-    /// Ensures a value is in the entry by inserting the default if empty,
-    /// and returns a mutable reference to the value in the entry.
-    pub fn or_insert(self, default: V) -> &'a mut V
-    where
-        K: Clone,
-    { unreachable!() 
 
 
-
-
-}
-
-    /// Ensures a value is in the entry by inserting the result
-    /// of the default function if empty,
-    /// and returns a mutable reference to the value in the entry.
-    pub fn or_insert_with<F: FnOnce() -> V>(self, default: F) -> &'a mut V
-    where
-        K: Clone,
-    { unreachable!() 
-
-
-
-
-}
-
-    /// Ensures a value is in the entry by inserting,
-    /// if empty, the result of the default function.
-    ///
-    /// This method allows for generating key-derived values for
-    /// insertion by providing the default function a reference
-    /// to the key that was moved during the `.entry(key)` method call.
-    ///
-    /// The reference to the moved key is provided
-    /// so that cloning or copying the key is
-    /// unnecessary, unlike with `.or_insert_with(|| ... )`.
-    pub fn or_insert_with_key<F: FnOnce(&K) -> V>(self, default: F) -> &'a mut V
-    where
-        K: Clone,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Returns a reference to this entry’s key.
     pub fn key(&self) -> &K { unreachable!() 
@@ -867,20 +675,6 @@ impl<'a, K: Ord, V> Entry<'a, K, V> {
 
 }
 
-    /// Provides in-place mutable access to an occupied entry
-    /// before any potential inserts into the map.
-    pub fn and_modify<F>(self, f: F) -> Self
-    where
-        F: FnOnce(&mut V),
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, K, V> Entry<'a, K, V>
@@ -928,10 +722,6 @@ where
 
 }
 
-    /// Take ownership of the key.
-    pub fn into_key(self) -> K { unreachable!() 
-
-}
 
     /// Sets the value of the entry with the `VacantEntry`’s key,
     /// and returns a mutable reference to it.

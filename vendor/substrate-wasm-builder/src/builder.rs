@@ -65,28 +65,6 @@ impl WasmBuilderSelectProject {
 		}
 	}
 
-	/// Use the given `path` as project for building the WASM binary.
-	///
-	/// Returns an error if the given `path` does not points to a `Cargo.toml`.
-	pub fn with_project(self, path: impl Into<PathBuf>) -> Result<WasmBuilder, &'static str> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// The builder for building a wasm binary.
@@ -131,38 +109,7 @@ impl WasmBuilder {
 		WasmBuilderSelectProject { _ignore: () }
 	}
 
-	/// Build the WASM binary using the recommended default values.
-	///
-	/// This is the same as calling:
-	/// ```no_run
-	/// substrate_wasm_builder::WasmBuilder::new()
-	///    .with_current_project()
-	///    .import_memory()
-	///    .export_heap_base()
-	///    .build();
-	/// ```
-	pub fn build_using_defaults() { unreachable!() 
 
-
-
-
-
-}
-
-	/// Init the wasm builder with the recommended default values.
-	///
-	/// In contrast to [`Self::build_using_defaults`] it does not build the WASM binary directly.
-	///
-	/// This is the same as calling:
-	/// ```no_run
-	/// substrate_wasm_builder::WasmBuilder::new()
-	///    .with_current_project()
-	///    .import_memory()
-	///    .export_heap_base();
-	/// ```
-	pub fn init_with_defaults() -> Self { unreachable!() 
-
-}
 
 	/// Enable exporting `__heap_base` as global variable in the WASM binary.
 	///
@@ -172,15 +119,6 @@ impl WasmBuilder {
 		self
 	}
 
-	/// Set the name of the file that will be generated in `OUT_DIR`.
-	///
-	/// This file needs to be included to get access to the build WASM binary.
-	///
-	/// If this function is not called, `file_name` defaults to `wasm_binary.rs`
-	pub fn set_file_name(mut self, file_name: impl Into<String>) -> Self { unreachable!() 
-
-
-}
 
 	/// Instruct the linker to import the memory into the WASM binary.
 	///
@@ -190,21 +128,7 @@ impl WasmBuilder {
 		self
 	}
 
-	/// Append the given `flag` to `RUST_FLAGS`.
-	///
-	/// `flag` is appended as is, so it needs to be a valid flag.
-	pub fn append_to_rust_flags(mut self, flag: impl Into<String>) -> Self { unreachable!() 
 
-
-}
-
-	/// Enable the given feature when building the wasm binary.
-	///
-	/// `feature` needs to be a valid feature that is defined in the project `Cargo.toml`.
-	pub fn enable_feature(mut self, feature: impl Into<String>) -> Self { unreachable!() 
-
-
-}
 
 	/// Enable generation of the metadata hash.
 	///
@@ -222,16 +146,6 @@ impl WasmBuilder {
 
 }
 
-	/// Disable the check for the `runtime_version` wasm section.
-	///
-	/// By default the `wasm-builder` will ensure that the `runtime_version` section will
-	/// exists in the build wasm binary. This `runtime_version` section is used to get the
-	/// `RuntimeVersion` without needing to call into the wasm binary. However, for some
-	/// use cases (like tests) you may want to disable this check.
-	pub fn disable_runtime_version_section_check(mut self) -> Self { unreachable!() 
-
-
-}
 
 	/// Build the WASM binary.
 	pub fn build(mut self) {

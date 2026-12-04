@@ -524,46 +524,18 @@ impl<T: Config> pallet_session::ShouldEndSession<BlockNumberFor<T>> for Pallet<T
 }
 
 impl<T: Config> Pallet<T> {
-	/// Public function to access epoch_index storage.
-	pub fn epoch_index() -> u64 { unreachable!() 
-
-}
 	/// Public function to access authorities storage.
 	pub fn authorities() -> WeakBoundedVec<(AuthorityId, BabeAuthorityWeight), T::MaxAuthorities> {
 		Authorities::<T>::get()
 	}
-	/// Public function to access genesis_slot storage.
-	pub fn genesis_slot() -> Slot { unreachable!() 
-
-}
-	/// Public function to access current_slot storage.
-	pub fn current_slot() -> Slot { unreachable!() 
-
-}
 	/// Public function to access randomness storage.
 	pub fn randomness() -> BabeRandomness {
 		Randomness::<T>::get()
 	}
-	/// Public function to access initialized storage.
-	pub fn initialized() -> Option<Option<PreDigest>> { unreachable!() 
-
-}
-	/// Public function to access author_vrf_randomness storage.
-	pub fn author_vrf_randomness() -> Option<BabeRandomness> { unreachable!() 
-
-}
-	/// Public function to access lateness storage.
-	pub fn lateness() -> BlockNumberFor<T> { unreachable!() 
-
-}
 	/// Public function to access epoch_config storage.
 	pub fn epoch_config() -> Option<BabeEpochConfiguration> {
 		EpochConfig::<T>::get()
 	}
-	/// Public function to access skipped_epochs storage.
-	pub fn skipped_epochs() -> BoundedVec<(u64, SessionIndex), ConstU32<100>> { unreachable!() 
-
-}
 
 	/// Determine the BABE slot duration based on the Timestamp module configuration.
 	pub fn slot_duration() -> T::Moment {
@@ -572,46 +544,7 @@ impl<T: Config> Pallet<T> {
 		<T as pallet_timestamp::Config>::MinimumPeriod::get().saturating_mul(2u32.into())
 	}
 
-	/// Determine whether an epoch change should take place at this block.
-	/// Assumes that initialization has already taken place.
-	pub fn should_epoch_change(now: BlockNumberFor<T>) -> bool { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Return the _best guess_ block number, at which the next epoch change is predicted to happen.
-	///
-	/// Returns None if the prediction is in the past; This implies an error internally in the Babe
-	/// and should not happen under normal circumstances.
-	///
-	/// In other word, this is only accurate if no slots are missed. Given missed slots, the slot
-	/// number will grow while the block number will not. Hence, the result can be interpreted as an
-	/// upper bound.
-	// ## IMPORTANT NOTE
-	//
-	// This implementation is linked to how [`should_epoch_change`] is working. This might need to
-	// be updated accordingly, if the underlying mechanics of slot and epochs change.
-	//
-	// WEIGHT NOTE: This function is tied to the weight of `EstimateNextSessionRotation`. If you
-	// update this function, you must also update the corresponding weight.
-	pub fn next_expected_epoch_change(now: BlockNumberFor<T>) -> Option<BlockNumberFor<T>> { unreachable!() 
-
-
-
-
-
-
-}
 
 	/// DANGEROUS: Enact an epoch change. Should be done on every block where `should_epoch_change`
 	/// has returned `true`, and the caller is the only caller of this function.
@@ -891,46 +824,7 @@ impl<T: Config> Pallet<T> {
 		this_randomness
 	}
 
-	/// Returns the session index that was live when the given epoch happened,
-	/// taking into account any skipped epochs.
-	///
-	/// This function is only well defined for epochs that actually existed,
-	/// e.g. if we skipped from epoch 10 to 20 then a call for epoch 15 (which
-	/// didn't exist) will return an incorrect session index.
-	pub(crate) fn session_index_for_epoch(epoch_index: u64) -> SessionIndex { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Submits an extrinsic to report an equivocation. This method will create
-	/// an unsigned extrinsic with a call to `report_equivocation_unsigned` and
-	/// will push the transaction to the pool. Only useful in an offchain
-	/// context.
-	pub fn submit_unsigned_equivocation_report(
-		equivocation_proof: EquivocationProof<HeaderFor<T>>,
-		key_owner_proof: T::KeyOwnerProof,
-	) -> Option<()> { unreachable!() 
-
-}
 }
 
 #[cfg(any(feature = "try-runtime", test))]
@@ -1132,29 +1026,4 @@ pub mod migrations {
 	type OldNextEpochConfig<T> =
 		StorageValue<__OldNextEpochConfig<T>, Option<NextConfigDescriptor>, ValueQuery>;
 
-	/// A storage migration that adds the current epoch configuration for Babe
-	/// to storage.
-	pub fn add_epoch_configuration<T: BabePalletPrefix>(
-		epoch_config: BabeEpochConfiguration,
-	) -> Weight { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

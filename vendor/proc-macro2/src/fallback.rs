@@ -37,19 +37,7 @@ use std::path::PathBuf;
 #[cfg(all(span_locations, not(fuzzing)))]
 use std::thread_local;
 
-/// Force use of proc-macro2's fallback implementation of the API for now, even
-/// if the compiler's implementation is available.
-pub fn force() { unreachable!() 
 
-
-}
-
-/// Resume using the compiler's implementation of the proc macro API if it is
-/// available.
-pub fn unforce() { unreachable!() 
-
-
-}
 
 #[derive(Clone)]
 pub(crate) struct TokenStream {
@@ -999,9 +987,6 @@ impl Literal {
         Err(LexError::call_site())
     }
 
-    pub(crate) unsafe fn from_str_unchecked(repr: &str) -> Self { unreachable!() 
-
-}
 
     suffixed_numbers! {
         u8_suffixed => u8,
@@ -1036,21 +1021,7 @@ impl Literal {
         isize_unsuffixed => isize,
     }
 
-    pub(crate) fn f32_unsuffixed(f: f32) -> Literal { unreachable!() 
 
-
-
-
-
-}
-
-    pub(crate) fn f64_unsuffixed(f: f64) -> Literal { unreachable!() 
-
-
-
-
-
-}
 
     pub(crate) fn string(string: &str) -> Literal {
         let mut repr = String::with_capacity(string.len() + 2);
@@ -1073,24 +1044,6 @@ impl Literal {
         Literal::_new(repr)
     }
 
-    pub(crate) fn byte_character(byte: u8) -> Literal { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub(crate) fn byte_string(bytes: &[u8]) -> Literal {
         let mut repr = "b\"".to_string();
@@ -1118,33 +1071,6 @@ impl Literal {
         Literal::_new(repr)
     }
 
-    pub(crate) fn c_string(string: &CStr) -> Literal { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub(crate) fn span(&self) -> Span {
         self.span

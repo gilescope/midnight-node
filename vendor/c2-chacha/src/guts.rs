@@ -155,43 +155,9 @@ impl ChaCha {
         refill_narrow_rounds(self, drounds)
     }
 
-    #[inline]
-    pub fn set_stream_param(&mut self, param: u32, value: u64) { unreachable!() 
 
 
 
-
-
-
-}
-
-    #[inline]
-    pub fn get_stream_param(&self, param: u32) -> u64 { unreachable!() 
-
-
-
-
-}
-
-    /// Return whether rhs represents the same stream, irrespective of current 32-bit position.
-    #[inline]
-    pub fn stream32_eq(&self, rhs: &Self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Return whether rhs represents the same stream, irrespective of current 64-bit position.
-    #[inline]
-    pub fn stream64_eq(&self, rhs: &Self) -> bool { unreachable!() 
-
-
-
-}
 }
 
 // This implementation is platform-independent.

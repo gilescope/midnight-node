@@ -47,59 +47,7 @@ impl<D> UnparkMutex<D> {
 
 }
 
-    /// Attempt to "notify" the mutex that a poll should occur.
-    ///
-    /// An `Ok` result indicates that the `POLLING` state has been entered, and
-    /// the caller can proceed to poll the future. An `Err` result indicates
-    /// that polling is not necessary (because the task is finished or the
-    /// polling has been delegated).
-    pub(crate) fn notify(&self) -> Result<D, ()> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Alert the mutex that polling is about to begin, clearing any accumulated
-    /// re-poll requests.
-    ///
-    /// # Safety
-    ///
-    /// Callable only from the `POLLING`/`REPOLL` states, i.e. between
-    /// successful calls to `notify` and `wait`/`complete`.
-    pub(crate) unsafe fn start_poll(&self) { unreachable!() 
-
-}
 
     /// Alert the mutex that polling completed with `Pending`.
     ///
@@ -124,14 +72,4 @@ impl<D> UnparkMutex<D> {
 
 }
 
-    /// Alert the mutex that the task has completed execution and should not be
-    /// notified again.
-    ///
-    /// # Safety
-    ///
-    /// Callable only from the `POLLING`/`REPOLL` states, i.e. between
-    /// successful calls to `notify` and `wait`/`complete`.
-    pub(crate) unsafe fn complete(&self) { unreachable!() 
-
-}
 }

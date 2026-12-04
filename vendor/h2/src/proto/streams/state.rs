@@ -218,16 +218,6 @@ impl State {
         }
     }
 
-    /// Transition from Idle -> ReservedLocal
-    pub fn reserve_local(&mut self) -> Result<(), UserError> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Indicates that the remote side will not send more data to the local.
     pub fn recv_close(&mut self) -> Result<(), Error> {

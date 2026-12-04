@@ -134,72 +134,15 @@ impl<R: RawMutex, G: GetThreadId> RawReentrantMutex<R, G> {
         }
     }
 
-    /// Checks whether the mutex is currently locked.
-    #[inline]
-    pub fn is_locked(&self) -> bool { unreachable!() 
 
-}
-
-    /// Checks whether the mutex is currently held by the current thread.
-    #[inline]
-    pub fn is_owned_by_current_thread(&self) -> bool { unreachable!() 
-
-
-}
 }
 
 impl<R: RawMutexFair, G: GetThreadId> RawReentrantMutex<R, G> {
-    /// Unlocks this mutex using a fair unlock protocol. The inner mutex
-    /// may not be unlocked if this mutex was acquired previously in the
-    /// current thread.
-    ///
-    /// # Safety
-    ///
-    /// This method may only be called if the mutex is held by the current thread.
-    #[inline]
-    pub unsafe fn unlock_fair(&self) { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Temporarily yields the mutex to a waiting thread if there is one.
-    ///
-    /// This method is functionally equivalent to calling `unlock_fair` followed
-    /// by `lock`, however it can be much more efficient in the case where there
-    /// are no waiting threads.
-    ///
-    /// # Safety
-    ///
-    /// This method may only be called if the mutex is held by the current thread.
-    #[inline]
-    pub unsafe fn bump(&self) { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 impl<R: RawMutexTimed, G: GetThreadId> RawReentrantMutex<R, G> {
-    /// Attempts to acquire this lock until a timeout is reached.
-    #[inline]
-    pub fn try_lock_until(&self, timeout: R::Instant) -> bool { unreachable!() 
 
-}
-
-    /// Attempts to acquire this lock until a timeout is reached.
-    #[inline]
-    pub fn try_lock_for(&self, timeout: R::Duration) -> bool { unreachable!() 
-
-}
 }
 
 /// A mutex which can be recursively locked by a single thread.
@@ -340,67 +283,10 @@ impl<R: RawMutex, G: GetThreadId, T: ?Sized> ReentrantMutex<R, G, T> {
 
 }
 
-    /// Checks whether the mutex is currently locked.
-    #[inline]
-    #[track_caller]
-    pub fn is_locked(&self) -> bool { unreachable!() 
 
-}
 
-    /// Checks whether the mutex is currently held by the current thread.
-    #[inline]
-    #[track_caller]
-    pub fn is_owned_by_current_thread(&self) -> bool { unreachable!() 
 
-}
 
-    /// Forcibly unlocks the mutex.
-    ///
-    /// This is useful when combined with `mem::forget` to hold a lock without
-    /// the need to maintain a `ReentrantMutexGuard` object alive, for example when
-    /// dealing with FFI.
-    ///
-    /// # Safety
-    ///
-    /// This method must only be called if the current thread logically owns a
-    /// `ReentrantMutexGuard` but that guard has be discarded using `mem::forget`.
-    /// Behavior is undefined if a mutex is unlocked when not locked.
-    #[inline]
-    #[track_caller]
-    pub unsafe fn force_unlock(&self) { unreachable!() 
-
-}
-
-    /// Returns the underlying raw mutex object.
-    ///
-    /// Note that you will most likely need to import the `RawMutex` trait from
-    /// `lock_api` to be able to call functions on the raw mutex.
-    ///
-    /// # Safety
-    ///
-    /// This method is unsafe because it allows unlocking a mutex while
-    /// still holding a reference to a `ReentrantMutexGuard`.
-    #[inline]
-    pub unsafe fn raw(&self) -> &R { unreachable!() 
-
-}
-
-    /// Returns a raw pointer to the underlying data.
-    ///
-    /// This is useful when combined with `mem::forget` to hold a lock without
-    /// the need to maintain a `ReentrantMutexGuard` object alive, for example
-    /// when dealing with FFI.
-    ///
-    /// # Safety
-    ///
-    /// You must ensure that there are no data races when dereferencing the
-    /// returned pointer, for example if the current thread logically owns a
-    /// `ReentrantMutexGuard` but that guard has been discarded using
-    /// `mem::forget`.
-    #[inline]
-    pub fn data_ptr(&self) -> *mut T { unreachable!() 
-
-}
 
     /// Creates a new `ArcReentrantMutexGuard` without checking if the lock is held.
     ///
@@ -450,56 +336,10 @@ impl<R: RawMutex, G: GetThreadId, T: ?Sized> ReentrantMutex<R, G, T> {
 }
 
 impl<R: RawMutexFair, G: GetThreadId, T: ?Sized> ReentrantMutex<R, G, T> {
-    /// Forcibly unlocks the mutex using a fair unlock protocol.
-    ///
-    /// This is useful when combined with `mem::forget` to hold a lock without
-    /// the need to maintain a `ReentrantMutexGuard` object alive, for example when
-    /// dealing with FFI.
-    ///
-    /// # Safety
-    ///
-    /// This method must only be called if the current thread logically owns a
-    /// `ReentrantMutexGuard` but that guard has be discarded using `mem::forget`.
-    /// Behavior is undefined if a mutex is unlocked when not locked.
-    #[inline]
-    #[track_caller]
-    pub unsafe fn force_unlock_fair(&self) { unreachable!() 
-
-}
 }
 
 impl<R: RawMutexTimed, G: GetThreadId, T: ?Sized> ReentrantMutex<R, G, T> {
-    /// Attempts to acquire this lock until a timeout is reached.
-    ///
-    /// If the lock could not be acquired before the timeout expired, then
-    /// `None` is returned. Otherwise, an RAII guard is returned. The lock will
-    /// be unlocked when the guard is dropped.
-    #[inline]
-    #[track_caller]
-    pub fn try_lock_for(&self, timeout: R::Duration) -> Option<ReentrantMutexGuard<'_, R, G, T>> { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Attempts to acquire this lock until a timeout is reached.
-    ///
-    /// If the lock could not be acquired before the timeout expired, then
-    /// `None` is returned. Otherwise, an RAII guard is returned. The lock will
-    /// be unlocked when the guard is dropped.
-    #[inline]
-    #[track_caller]
-    pub fn try_lock_until(&self, timeout: R::Instant) -> Option<ReentrantMutexGuard<'_, R, G, T>> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Attempts to acquire this lock until a timeout is reached, through an `Arc`.
     ///
@@ -626,10 +466,6 @@ unsafe impl<'a, R: RawMutex + Sync + 'a, G: GetThreadId + Sync + 'a, T: ?Sized +
 }
 
 impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: ?Sized + 'a> ReentrantMutexGuard<'a, R, G, T> {
-    /// Returns a reference to the original `ReentrantMutex` object.
-    pub fn remutex(s: &Self) -> &'a ReentrantMutex<R, G, T> { unreachable!() 
-
-}
 
     /// Makes a new `MappedReentrantMutexGuard` for a component of the locked data.
     ///
@@ -654,144 +490,15 @@ impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: ?Sized + 'a> ReentrantMutexGu
 
 }
 
-    /// Attempts to make  a new `MappedReentrantMutexGuard` for a component of the
-    /// locked data. The original guard is return if the closure returns `None`.
-    ///
-    /// This operation cannot fail as the `ReentrantMutexGuard` passed
-    /// in already locked the mutex.
-    ///
-    /// This is an associated function that needs to be
-    /// used as `ReentrantMutexGuard::try_map(...)`. A method would interfere with methods of
-    /// the same name on the contents of the locked data.
-    #[inline]
-    pub fn try_map<U: ?Sized, F>(
-        s: Self,
-        f: F,
-    ) -> Result<MappedReentrantMutexGuard<'a, R, G, U>, Self>
-    where
-        F: FnOnce(&T) -> Option<&U>,
-    { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Attempts to make  a new `MappedReentrantMutexGuard` for a component of the
-    /// locked data. The original guard is returned alongside arbitrary user data
-    /// if the closure returns `Err`.
-    ///
-    /// This operation cannot fail as the `ReentrantMutexGuard` passed
-    /// in already locked the mutex.
-    ///
-    /// This is an associated function that needs to be
-    /// used as `ReentrantMutexGuard::try_map_or_err(...)`. A method would interfere with methods of
-    /// the same name on the contents of the locked data.
-    #[inline]
-    pub fn try_map_or_err<U: ?Sized, F, E>(
-        s: Self,
-        f: F,
-    ) -> Result<MappedReentrantMutexGuard<'a, R, G, U>, (Self, E)>
-    where
-        F: FnOnce(&T) -> Result<&U, E>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Temporarily unlocks the mutex to execute the given function.
-    ///
-    /// This is safe because `&mut` guarantees that there exist no other
-    /// references to the data protected by the mutex.
-    #[inline]
-    #[track_caller]
-    pub fn unlocked<F, U>(s: &mut Self, f: F) -> U
-    where
-        F: FnOnce() -> U,
-    { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl<'a, R: RawMutexFair + 'a, G: GetThreadId + 'a, T: ?Sized + 'a>
     ReentrantMutexGuard<'a, R, G, T>
 {
-    /// Unlocks the mutex using a fair unlock protocol.
-    ///
-    /// By default, mutexes are unfair and allow the current thread to re-lock
-    /// the mutex before another has the chance to acquire the lock, even if
-    /// that thread has been blocked on the mutex for a long time. This is the
-    /// default because it allows much higher throughput as it avoids forcing a
-    /// context switch on every mutex unlock. This can result in one thread
-    /// acquiring a mutex many more times than other threads.
-    ///
-    /// However in some cases it can be beneficial to ensure fairness by forcing
-    /// the lock to pass on to a waiting thread if there is one. This is done by
-    /// using this method instead of dropping the `ReentrantMutexGuard` normally.
-    #[inline]
-    #[track_caller]
-    pub fn unlock_fair(s: Self) { unreachable!() 
 
 
-
-
-
-}
-
-    /// Temporarily unlocks the mutex to execute the given function.
-    ///
-    /// The mutex is unlocked a fair unlock protocol.
-    ///
-    /// This is safe because `&mut` guarantees that there exist no other
-    /// references to the data protected by the mutex.
-    #[inline]
-    #[track_caller]
-    pub fn unlocked_fair<F, U>(s: &mut Self, f: F) -> U
-    where
-        F: FnOnce() -> U,
-    { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Temporarily yields the mutex to a waiting thread if there is one.
-    ///
-    /// This method is functionally equivalent to calling `unlock_fair` followed
-    /// by `lock`, however it can be much more efficient in the case where there
-    /// are no waiting threads.
-    #[inline]
-    #[track_caller]
-    pub fn bump(s: &mut Self) { unreachable!() 
-
-
-
-
-}
 }
 
 impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: ?Sized + 'a> Deref
@@ -1006,92 +713,12 @@ impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: ?Sized + 'a>
 
 }
 
-    /// Attempts to make  a new `MappedReentrantMutexGuard` for a component of the
-    /// locked data. The original guard is return if the closure returns `None`.
-    ///
-    /// This operation cannot fail as the `MappedReentrantMutexGuard` passed
-    /// in already locked the mutex.
-    ///
-    /// This is an associated function that needs to be
-    /// used as `MappedReentrantMutexGuard::try_map(...)`. A method would interfere with methods of
-    /// the same name on the contents of the locked data.
-    #[inline]
-    pub fn try_map<U: ?Sized, F>(
-        s: Self,
-        f: F,
-    ) -> Result<MappedReentrantMutexGuard<'a, R, G, U>, Self>
-    where
-        F: FnOnce(&T) -> Option<&U>,
-    { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Attempts to make  a new `MappedReentrantMutexGuard` for a component of the
-    /// locked data. The original guard is returned alongside arbitrary user data
-    /// if the closure returns `Err`.
-    ///
-    /// This operation cannot fail as the `MappedReentrantMutexGuard` passed
-    /// in already locked the mutex.
-    ///
-    /// This is an associated function that needs to be
-    /// used as `MappedReentrantMutexGuard::try_map_or_err(...)`. A method would interfere with methods of
-    /// the same name on the contents of the locked data.
-    #[inline]
-    pub fn try_map_or_err<U: ?Sized, F, E>(
-        s: Self,
-        f: F,
-    ) -> Result<MappedReentrantMutexGuard<'a, R, G, U>, (Self, E)>
-    where
-        F: FnOnce(&T) -> Result<&U, E>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, R: RawMutexFair + 'a, G: GetThreadId + 'a, T: ?Sized + 'a>
     MappedReentrantMutexGuard<'a, R, G, T>
 {
-    /// Unlocks the mutex using a fair unlock protocol.
-    ///
-    /// By default, mutexes are unfair and allow the current thread to re-lock
-    /// the mutex before another has the chance to acquire the lock, even if
-    /// that thread has been blocked on the mutex for a long time. This is the
-    /// default because it allows much higher throughput as it avoids forcing a
-    /// context switch on every mutex unlock. This can result in one thread
-    /// acquiring a mutex many more times than other threads.
-    ///
-    /// However in some cases it can be beneficial to ensure fairness by forcing
-    /// the lock to pass on to a waiting thread if there is one. This is done by
-    /// using this method instead of dropping the `ReentrantMutexGuard` normally.
-    #[inline]
-    #[track_caller]
-    pub fn unlock_fair(s: Self) { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: ?Sized + 'a> Deref

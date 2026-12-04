@@ -45,17 +45,7 @@ pub const MAX_WASM_SELECT_RESULT_SIZE: usize = 10; // values other than 1 are cu
 
 pub const DEFAULT_WASM_PAGE_SIZE: u64 = 1 << 16;
 
-pub fn max_wasm_memory32_pages(page_size: u64) -> u64 { unreachable!() 
 
-
-
-}
-
-pub fn max_wasm_memory64_pages(page_size: u64) -> u64 { unreachable!() 
-
-
-
-}
 
 // Component-related limits
 

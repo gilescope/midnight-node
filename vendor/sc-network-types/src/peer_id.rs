@@ -60,13 +60,6 @@ impl PeerId {
 		}
 	}
 
-	/// Try to extract `PeerId` from `Multiaddr`.
-	pub fn try_from_multiaddr(address: &Multiaddr) -> Option<PeerId> { unreachable!() 
-
-
-
-
-}
 
 	/// Tries to turn a `Multihash` into a `PeerId`.
 	///
@@ -99,27 +92,7 @@ impl PeerId {
 		bs58::encode(self.to_bytes()).into_string()
 	}
 
-	/// Convert `PeerId` into ed25519 public key bytes.
-	pub fn into_ed25519(&self) -> Option<[u8; 32]> { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-	/// Get `PeerId` from ed25519 public key bytes.
-	pub fn from_ed25519(bytes: &[u8; 32]) -> Option<PeerId> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl AsRef<Multihash> for PeerId {

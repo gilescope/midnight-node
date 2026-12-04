@@ -109,26 +109,8 @@ impl Length {
         self.indefinite
     }
 
-    /// Get the length of DER Tag-Length-Value (TLV) encoded data if `self`
-    /// is the length of the inner "value" portion of the message.
-    ///
-    /// # Errors
-    /// Returns an error if an overflow occurred computing the length.
-    pub fn for_tlv(self, tag: Tag) -> Result<Self> { unreachable!() 
 
-}
 
-    /// Perform saturating addition of two lengths.
-    #[must_use]
-    pub fn saturating_add(self, rhs: Self) -> Self { unreachable!() 
-
-}
-
-    /// Perform saturating subtraction of two lengths.
-    #[must_use]
-    pub fn saturating_sub(self, rhs: Self) -> Self { unreachable!() 
-
-}
 
     /// If the length is indefinite, compute a length with the EOC marker removed
     /// (i.e. the final two bytes `00 00`).
@@ -152,27 +134,6 @@ impl Length {
 
 }
 
-    /// Get initial octet of the encoded length (if one is required).
-    ///
-    /// From X.690 Section 8.1.3.5:
-    /// > In the long form, the length octets shall consist of an initial octet
-    /// > and one or more subsequent octets. The initial octet shall be encoded
-    /// > as follows:
-    /// >
-    /// > a) bit 8 shall be one;
-    /// > b) bits 7 to 1 shall encode the number of subsequent octets in the
-    /// >    length octets, as an unsigned binary integer with bit 7 as the
-    /// >    most significant bit;
-    /// > c) the value 11111111₂ shall not be used.
-    fn initial_octet(self) -> Option<u8> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl Add for Length {

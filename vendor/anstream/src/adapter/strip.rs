@@ -86,13 +86,6 @@ impl StripStr {
 
 }
 
-    /// Strip the next segment of data
-    pub fn strip_next<'s>(&'s mut self, data: &'s str) -> StripStrIter<'s> { unreachable!() 
-
-
-
-
-}
 }
 
 /// See [`StripStr`]

@@ -58,39 +58,6 @@ where
 pub struct BatchInverter {}
 
 impl BatchInverter {
-    /// Inverts each field element in `elements` (when nonzero). Zero-valued elements are
-    /// left as zero.
-    ///
-    /// - `scratch_space` is a slice of field elements that can be freely overwritten.
-    ///
-    /// Returns the inverse of the product of all nonzero field elements.
-    ///
-    /// # Panics
-    ///
-    /// This function will panic if `elements.len() != scratch_space.len()`.
-    pub fn invert_with_external_scratch<F>(elements: &mut [F], scratch_space: &mut [F]) -> F
-    where
-        F: Field + ConstantTimeEq,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Inverts each field element in `items` (when nonzero). Zero-valued elements are
     /// left as zero.

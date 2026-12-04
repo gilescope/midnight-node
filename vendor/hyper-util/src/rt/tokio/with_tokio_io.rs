@@ -149,10 +149,6 @@ impl<I> WithTokioIo<I> {
 
 }
 
-    /// Returns a mutable reference to the inner type.
-    pub fn inner_mut(&mut self) -> &mut I { unreachable!() 
-
-}
 
     /// Consumes this wrapper and returns the inner type.
     pub fn into_inner(self) -> I { unreachable!() 

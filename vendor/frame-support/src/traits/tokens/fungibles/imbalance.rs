@@ -104,19 +104,7 @@ impl<
 
 }
 
-	/// Forget the imbalance without invoking the on-drop handler.
-	pub(crate) fn forget(imbalance: Self) { unreachable!() 
 
-}
-
-	pub fn drop_zero(self) -> Result<(), Self> { unreachable!() 
-
-
-
-
-
-
-}
 
 	pub fn split(self, amount: B) -> (Self, Self) { unreachable!() 
 
@@ -126,47 +114,8 @@ impl<
 
 }
 
-	/// Mutate `self` by extracting a new instance with at most `amount` value, reducing `self`
-	/// accordingly.
-	pub fn extract(&mut self, amount: B) -> Self { unreachable!() 
-
-
-
-}
 
 	pub fn merge(mut self, other: Self) -> Result<Self, (Self, Self)> { unreachable!() 
-
-
-
-
-
-
-
-}
-	pub fn subsume(&mut self, other: Self) -> Result<(), Self> { unreachable!() 
-
-
-
-
-
-
-
-}
-	pub fn offset(
-		self,
-		other: Imbalance<A, B, OppositeOnDrop, OnDrop>,
-	) -> Result<
-		SameOrOther<Self, Imbalance<A, B, OppositeOnDrop, OnDrop>>,
-		(Self, Imbalance<A, B, OppositeOnDrop, OnDrop>),
-	> { unreachable!() 
-
-
-
-
-
-
-
-
 
 
 
@@ -179,9 +128,6 @@ impl<
 
 }
 
-	pub fn asset(&self) -> A { unreachable!() 
-
-}
 }
 
 impl<
@@ -246,51 +192,7 @@ impl<
 }
 }
 
-/// Converts a `fungible` `imbalance` instance to an instance of a `fungibles` imbalance type using
-/// a specified `asset`.
-///
-/// This function facilitates imbalance conversions within the implementations of
-/// [`frame_support::traits::fungibles::UnionOf`], [`frame_support::traits::fungible::UnionOf`], and
-/// [`frame_support::traits::fungible::ItemOf`] adapters. It is intended only for internal use
-/// within the current crate.
-pub(crate) fn from_fungible<
-	A: AssetId,
-	B: Balance,
-	OnDropIn: fungible::HandleImbalanceDrop<B>,
-	OppositeIn: fungible::HandleImbalanceDrop<B>,
-	OnDropOut: HandleImbalanceDrop<A, B>,
-	OppositeOut: HandleImbalanceDrop<A, B>,
->(
-	imbalance: fungible::Imbalance<B, OnDropIn, OppositeIn>,
-	asset: A,
-) -> Imbalance<A, B, OnDropOut, OppositeOut> { unreachable!() 
 
-
-
-}
-
-/// Converts a `fungibles` `imbalance` instance of one type to another using a specified `asset`.
-///
-/// This function facilitates imbalance conversions within the implementations of
-/// [`frame_support::traits::fungibles::UnionOf`], [`frame_support::traits::fungible::UnionOf`], and
-/// [`frame_support::traits::fungible::ItemOf`] adapters. It is intended only for internal use
-/// within the current crate.
-pub(crate) fn from_fungibles<
-	A: AssetId,
-	B: Balance,
-	OnDropIn: HandleImbalanceDrop<A, B>,
-	OppositeIn: HandleImbalanceDrop<A, B>,
-	AssetOut: AssetId,
-	OnDropOut: HandleImbalanceDrop<AssetOut, B>,
-	OppositeOut: HandleImbalanceDrop<AssetOut, B>,
->(
-	imbalance: Imbalance<A, B, OnDropIn, OppositeIn>,
-	asset: AssetOut,
-) -> Imbalance<AssetOut, B, OnDropOut, OppositeOut> { unreachable!() 
-
-
-
-}
 
 /// Imbalance implying that the total_issuance value is less than the sum of all account balances.
 pub type Debt<AccountId, B> = Imbalance<

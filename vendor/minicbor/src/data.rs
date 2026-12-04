@@ -333,13 +333,7 @@ impl<const N: u64, T> Tagged<N, T> {
         &self.0
     }
 
-    pub fn value_mut(&mut self) -> &mut T { unreachable!() 
 
-}
-
-    pub fn into_value(self) -> T { unreachable!() 
-
-}
 }
 
 impl<const N: u64, T> From<T> for Tagged<N, T> {
@@ -378,21 +372,12 @@ pub const MAX_INT: Int = Int { neg: false, val: u64::MAX };
 pub const MIN_INT: Int = Int { neg: true, val: u64::MAX };
 
 impl Int {
-    pub(crate) fn pos<T: Into<u64>>(val: T) -> Self { unreachable!() 
 
-}
-
-    pub(crate) fn neg<T: Into<u64>>(val: T) -> Self { unreachable!() 
-
-}
 
     pub(crate) fn value(&self) -> u64 { unreachable!() 
 
 }
 
-    pub(crate) fn is_negative(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl fmt::Display for Int {

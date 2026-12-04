@@ -29,12 +29,6 @@ use sp_consensus_grandpa::AuthorityList;
 
 const GRANDPA_AUTHORITIES_KEY: &[u8] = b":grandpa_authorities";
 
-fn load_authority_list() -> AuthorityList { unreachable!() 
-
-
-
-
-}
 
 /// Actual implementation of [`MigrateV4ToV5`].
 pub struct UncheckedMigrateImpl<T>(PhantomData<T>);

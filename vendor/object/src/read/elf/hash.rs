@@ -36,18 +36,8 @@ impl<'data, Elf: FileHeader> HashTable<'data, Elf> {
 
 }
 
-    /// Return the symbol table length.
-    pub fn symbol_table_length(&self) -> u32 { unreachable!() 
 
-}
 
-    fn bucket(&self, endian: Elf::Endian, hash: u32) -> SymbolIndex { unreachable!() 
-
-}
-
-    fn chain(&self, endian: Elf::Endian, index: SymbolIndex) -> SymbolIndex { unreachable!() 
-
-}
 
     /// Use the hash table to find the symbol table entry with the given name, hash and version.
     pub fn find<R: ReadRef<'data>>(
@@ -129,46 +119,8 @@ impl<'data, Elf: FileHeader> GnuHashTable<'data, Elf> {
 
 }
 
-    /// Return the symbol table index of the first symbol in the hash table.
-    pub fn symbol_base(&self) -> u32 { unreachable!() 
-
-}
-
-    /// Determine the symbol table length by finding the last entry in the hash table.
-    ///
-    /// Returns `None` if the hash table is empty or invalid.
-    pub fn symbol_table_length(&self, endian: Elf::Endian) -> Option<u32> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn bucket(&self, endian: Elf::Endian, hash: u32) -> SymbolIndex { unreachable!() 
-
-}
 
     /// Use the hash table to find the symbol table entry with the given name, hash, and version.
     pub fn find<R: ReadRef<'data>>(

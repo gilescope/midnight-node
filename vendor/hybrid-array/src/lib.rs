@@ -273,21 +273,6 @@ where
 
 }
 
-    /// Splits `&mut self` at index `N` in two mutable array references.
-    #[inline]
-    pub fn split_ref_mut<N>(&mut self) -> SplitRefMutResult<'_, T, U, N>
-    where
-        U: Sub<N>,
-        N: ArraySize,
-        Diff<U, N>: ArraySize,
-    { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Get a reference to an array from a slice, if the slice is exactly the size of the array.
     ///
@@ -1076,19 +1061,6 @@ where
 
 }
 
-    /// Clone the contents of the slice as a new hybrid array.
-    ///
-    /// # Panics
-    ///
-    /// Panics if the slice's length doesn't match the array type.
-    #[deprecated(since = "0.2.0", note = "use `TryFrom` instead")]
-    #[inline]
-    pub fn clone_from_slice(slice: &[T]) -> Self
-    where
-        Self: Clone,
-    { unreachable!() 
-
-}
 }
 
 #[cfg(feature = "arbitrary")]

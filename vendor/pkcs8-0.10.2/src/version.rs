@@ -16,13 +16,6 @@ pub enum Version {
 }
 
 impl Version {
-    /// Is this version expected to have a public key?
-    pub fn has_public_key(self) -> bool { unreachable!() 
-
-
-
-
-}
 }
 
 impl<'a> Decode<'a> for Version {

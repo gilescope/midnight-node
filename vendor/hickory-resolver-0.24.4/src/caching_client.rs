@@ -480,10 +480,6 @@ where
         }
     }
 
-    /// Flushes/Removes all entries from the cache
-    pub fn clear_cache(&self) { unreachable!() 
-
-}
 }
 
 enum Records {

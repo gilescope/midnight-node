@@ -21,12 +21,6 @@ impl<T: Hash + Eq> LinkedHashSet<T, DefaultHashBuilder> {
 
 }
 
-    #[inline]
-    pub fn with_capacity(capacity: usize) -> LinkedHashSet<T, DefaultHashBuilder> { unreachable!() 
-
-
-
-}
 }
 
 impl<T, S> LinkedHashSet<T, S> {
@@ -78,65 +72,14 @@ where
     T: Eq + Hash,
     S: BuildHasher,
 {
-    #[inline]
-    pub fn with_hasher(hasher: S) -> LinkedHashSet<T, S> { unreachable!() 
-
-
-
-}
-
-    #[inline]
-    pub fn with_capacity_and_hasher(capacity: usize, hasher: S) -> LinkedHashSet<T, S> { unreachable!() 
-
-
-
-}
-
-    #[inline]
-    pub fn hasher(&self) -> &S { unreachable!() 
-
-}
-
-    #[inline]
-    pub fn reserve(&mut self, additional: usize) { unreachable!() 
-
-}
-
-    #[inline]
-    pub fn try_reserve(&mut self, additional: usize) -> Result<(), TryReserveError> { unreachable!() 
-
-}
-
-    #[inline]
-    pub fn shrink_to_fit(&mut self) { unreachable!() 
-
-}
-
-    #[inline]
-    pub fn difference<'a>(&'a self, other: &'a LinkedHashSet<T, S>) -> Difference<'a, T, S> { unreachable!() 
 
 
 
 
-}
-
-    #[inline]
-    pub fn symmetric_difference<'a>(
-        &'a self,
-        other: &'a LinkedHashSet<T, S>,
-    ) -> SymmetricDifference<'a, T, S> { unreachable!() 
-
-
-
-}
-
-    #[inline]
-    pub fn intersection<'a>(&'a self, other: &'a LinkedHashSet<T, S>) -> Intersection<'a, T, S> { unreachable!() 
 
 
 
 
-}
 
     #[inline]
     pub fn union<'a>(&'a self, other: &'a LinkedHashSet<T, S>) -> Union<'a, T, S> { unreachable!() 
@@ -145,14 +88,6 @@ where
 
 }
 
-    #[inline]
-    pub fn contains<Q>(&self, value: &Q) -> bool
-    where
-        T: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
-
-}
 
     #[inline]
     pub fn get<Q>(&self, value: &Q) -> Option<&T>
@@ -163,43 +98,10 @@ where
 
 }
 
-    #[inline]
-    pub fn get_or_insert(&mut self, value: T) -> &T { unreachable!() 
 
 
 
 
-
-}
-
-    #[inline]
-    pub fn get_or_insert_with<Q, F>(&mut self, value: &Q, f: F) -> &T
-    where
-        T: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-        F: FnOnce(&Q) -> T,
-    { unreachable!() 
-
-
-
-
-
-}
-
-    #[inline]
-    pub fn is_disjoint(&self, other: &LinkedHashSet<T, S>) -> bool { unreachable!() 
-
-}
-
-    #[inline]
-    pub fn is_subset(&self, other: &LinkedHashSet<T, S>) -> bool { unreachable!() 
-
-}
-
-    #[inline]
-    pub fn is_superset(&self, other: &LinkedHashSet<T, S>) -> bool { unreachable!() 
-
-}
 
     /// Inserts the given value into the set.
     ///
@@ -211,20 +113,6 @@ where
 
 }
 
-    /// Adds the given value to the set, replacing the existing value.
-    ///
-    /// If a previous value existed, returns the replaced value.  In this case, the value's position
-    /// in the internal linked list is *not* changed.
-    #[inline]
-    pub fn replace(&mut self, value: T) -> Option<T> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     #[inline]
     pub fn remove<Q>(&mut self, value: &Q) -> bool
@@ -235,44 +123,6 @@ where
 
 }
 
-    #[inline]
-    pub fn take<Q>(&mut self, value: &Q) -> Option<T>
-    where
-        T: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
-
-
-
-
-}
-
-    #[inline]
-    pub fn front(&self) -> Option<&T> { unreachable!() 
-
-}
-
-    #[inline]
-    pub fn pop_front(&mut self) -> Option<T> { unreachable!() 
-
-}
-
-    #[inline]
-    pub fn back(&self) -> Option<&T> { unreachable!() 
-
-}
-
-    #[inline]
-    pub fn pop_back(&mut self) -> Option<T> { unreachable!() 
-
-}
-
-    #[inline]
-    pub fn to_front<Q>(&mut self, value: &Q) -> bool
-    where
-        T: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
 
 
 
@@ -280,30 +130,6 @@ where
 
 
 
-}
-
-    #[inline]
-    pub fn to_back<Q>(&mut self, value: &Q) -> bool
-    where
-        T: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    pub fn retain_with_order<F>(&mut self, mut f: F)
-    where
-        F: FnMut(&T) -> bool,
-    { unreachable!() 
-
-}
 }
 
 impl<T: Hash + Eq + Clone, S: BuildHasher + Clone> Clone for LinkedHashSet<T, S> {

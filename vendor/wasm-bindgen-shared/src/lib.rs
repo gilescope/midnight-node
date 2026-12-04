@@ -276,17 +276,3 @@ pub fn version() -> String {
     v
 }
 
-pub fn escape_string(s: &str) -> String { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}

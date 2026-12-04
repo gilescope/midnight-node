@@ -414,39 +414,7 @@ impl Tool {
         &self.env
     }
 
-    /// Returns the compiler command in format of CC environment variable.
-    /// Or empty string if CC env was not present
-    ///
-    /// This is typically used by configure script
-    pub fn cc_env(&self) -> OsString { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns the compiler flags in format of CFLAGS environment variable.
-    /// Important here - this will not be CFLAGS from env, its internal gcc's flags to use as CFLAGS
-    /// This is typically used by configure script
-    pub fn cflags_env(&self) -> OsString { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Whether the tool is GNU Compiler Collection-like.
     pub fn is_like_gnu(&self) -> bool {

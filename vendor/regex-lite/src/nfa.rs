@@ -98,11 +98,6 @@ impl NFA {
     }
     */
 
-    /// Returns an iterator over all of the capture groups, along with their
-    /// names if they exist, in this NFA.
-    pub(crate) fn capture_names(&self) -> CaptureNames<'_> { unreachable!() 
-
-}
 
     /// Returns the total number of capture groups, including the first and
     /// implicit group, in this NFA.
@@ -116,12 +111,6 @@ impl NFA {
         self.is_start_anchored
     }
 
-    /// If the pattern always reports the same number of matching capture groups
-    /// for every match, then this returns the number of those groups. This
-    /// doesn't include the implicit group found in every pattern.
-    pub(crate) fn static_explicit_captures_len(&self) -> Option<usize> { unreachable!() 
-
-}
 
     /// Returns the heap memory usage, in bytes, used by this NFA.
     fn memory_usage(&self) -> usize {

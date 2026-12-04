@@ -11,26 +11,6 @@ impl<T> Restrict<T> {
         Self(restricted)
     }
 
-    /// It is the responsibility of this function to verify the contained type is valid.
-    ///
-    /// ```
-    /// use hickory_proto::serialize::binary::Restrict;
-    ///
-    /// let unrestricted = Restrict::new(0).verify(|r| *r == 0).then(|r| *r + 1).unwrap();
-    /// assert!(unrestricted == 1);
-    /// ```
-    ///
-    /// # Returns
-    ///
-    /// If `f` returns true then the value is valid and a chainable `Verified` type is returned
-    #[inline]
-    pub fn verify<'a, F: Fn(&'a T) -> bool>(&'a self, f: F) -> Verified<'a, T> { unreachable!() 
-
-
-
-
-
-}
 
     /// It is the responsibility of this function to verify the contained type is valid.
     ///
@@ -79,23 +59,7 @@ impl<T> Restrict<T> {
 pub struct Verified<'a, T>(VerifiedInner<'a, T>);
 
 impl<T> Verified<'_, T> {
-    /// Perform some operation on the data, and return a result.
-    #[inline]
-    pub fn then<R, F: Fn(&T) -> R>(&self, f: F) -> Result<R, &T> { unreachable!() 
 
-
-
-
-}
-
-    /// Is this valid
-    #[inline]
-    pub fn is_valid(&self) -> bool { unreachable!() 
-
-
-
-
-}
 }
 
 /// Verified data that can be operated on

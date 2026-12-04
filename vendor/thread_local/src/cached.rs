@@ -35,38 +35,8 @@ impl<T: Send> CachedThreadLocal<T> {
 
 }
 
-    /// Returns the element for the current thread, or creates it if it doesn't
-    /// exist.
-    #[inline]
-    pub fn get_or<F>(&self, create: F) -> &T
-    where
-        F: FnOnce() -> T,
-    { unreachable!() 
-
-}
-
-    /// Returns the element for the current thread, or creates it if it doesn't
-    /// exist. If `create` fails, that error is returned and no element is
-    /// added.
-    #[inline]
-    pub fn get_or_try<F, E>(&self, create: F) -> Result<&T, E>
-    where
-        F: FnOnce() -> Result<T, E>,
-    { unreachable!() 
-
-}
-
-    /// Returns a mutable iterator over the local values of all threads.
-    ///
-    /// Since this call borrows the `ThreadLocal` mutably, this operation can
-    /// be done safely---the mutable borrow statically guarantees no other
-    /// threads are currently accessing their associated values.
-    #[inline]
-    pub fn iter_mut(&mut self) -> CachedIterMut<T> { unreachable!() 
 
 
-
-}
 
     /// Removes all thread-specific values from the `ThreadLocal`, effectively
     /// reseting it to its original state.
@@ -101,11 +71,6 @@ impl<'a, T: Send + 'a> IntoIterator for &'a mut CachedThreadLocal<T> {
 }
 
 impl<T: Send + Default> CachedThreadLocal<T> {
-    /// Returns the element for the current thread, or creates a default one if
-    /// it doesn't exist.
-    pub fn get_or_default(&self) -> &T { unreachable!() 
-
-}
 }
 
 impl<T: Send + fmt::Debug> fmt::Debug for CachedThreadLocal<T> {

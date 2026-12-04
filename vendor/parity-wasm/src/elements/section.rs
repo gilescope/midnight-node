@@ -270,15 +270,7 @@ impl CustomSection {
 		&self.payload
 	}
 
-	/// Name of the custom section (mutable).
-	pub fn name_mut(&mut self) -> &mut String { unreachable!() 
 
-}
-
-	/// Payload of the custom section (mutable).
-	pub fn payload_mut(&mut self) -> &mut Vec<u8> { unreachable!() 
-
-}
 }
 
 impl Deserialize for CustomSection {
@@ -313,20 +305,8 @@ impl Serialize for CustomSection {
 pub struct TypeSection(Vec<Type>);
 
 impl TypeSection {
-	///  New type section with provided types.
-	pub fn with_types(types: Vec<Type>) -> Self { unreachable!() 
 
-}
 
-	/// List of type declarations.
-	pub fn types(&self) -> &[Type] { unreachable!() 
-
-}
-
-	/// List of type declarations (mutable).
-	pub fn types_mut(&mut self) -> &mut Vec<Type> { unreachable!() 
-
-}
 }
 
 impl Deserialize for TypeSection {
@@ -371,21 +351,7 @@ impl ImportSection {
 
 }
 
-	/// Returns number of functions.
-	pub fn functions(&self) -> usize { unreachable!() 
 
-
-
-
-}
-
-	/// Returns number of globals
-	pub fn globals(&self) -> usize { unreachable!() 
-
-
-
-
-}
 }
 
 impl Deserialize for ImportSection {
@@ -632,20 +598,12 @@ impl Serialize for ExportSection {
 pub struct CodeSection(Vec<FuncBody>);
 
 impl CodeSection {
-	/// New code section with specified function bodies.
-	pub fn with_bodies(bodies: Vec<FuncBody>) -> Self { unreachable!() 
-
-}
 
 	/// All function bodies in the section.
 	pub fn bodies(&self) -> &[FuncBody] {
 		&self.0
 	}
 
-	/// All function bodies in the section, mutable.
-	pub fn bodies_mut(&mut self) -> &mut Vec<FuncBody> { unreachable!() 
-
-}
 }
 
 impl Deserialize for CodeSection {

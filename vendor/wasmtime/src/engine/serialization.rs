@@ -143,27 +143,7 @@ pub fn append_compiler_info(engine: &Engine, obj: &mut Object<'_>, metadata: &Me
 
 }
 
-fn detect_precompiled<'data, R: object::ReadRef<'data>>(
-    obj: ElfFile64<'data, Endianness, R>,
-) -> Option<Precompiled> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-pub fn detect_precompiled_bytes(bytes: &[u8]) -> Option<Precompiled> { unreachable!() 
-
-}
 
 #[cfg(feature = "std")]
 pub fn detect_precompiled_file(path: impl AsRef<std::path::Path>) -> Result<Option<Precompiled>> { unreachable!() 

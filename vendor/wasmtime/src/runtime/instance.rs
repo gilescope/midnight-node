@@ -149,42 +149,6 @@ impl Instance {
 
 }
 
-    fn typecheck_externs(
-        store: &mut StoreOpaque,
-        module: &Module,
-        imports: &[Extern],
-    ) -> Result<OwnedImports> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Internal function to create an instance and run the start function.
     ///
@@ -362,9 +326,6 @@ impl Instance {
 
 }
 
-    fn _module<'a>(&self, store: &'a StoreOpaque) -> &'a Module { unreachable!() 
-
-}
 
     /// Returns the list of exported items from this [`Instance`].
     ///
@@ -418,34 +379,6 @@ impl Instance {
         Some(self._get_export(store, entity))
     }
 
-    /// Looks up an exported [`Extern`] value by a [`ModuleExport`] value.
-    ///
-    /// This is similar to [`Instance::get_export`] but uses a [`ModuleExport`] value to avoid
-    /// string lookups where possible. [`ModuleExport`]s can be obtained by calling
-    /// [`Module::get_export_index`] on the [`Module`] that this instance was instantiated with.
-    ///
-    /// This method will search the module for an export with a matching entity index and return
-    /// the value, if found.
-    ///
-    /// Returns `None` if there was no export with a matching entity index.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `store` does not own this instance.
-    pub fn get_module_export(
-        &self,
-        mut store: impl AsContextMut,
-        export: &ModuleExport,
-    ) -> Option<Extern> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     fn _get_export(&self, store: &mut StoreOpaque, entity: EntityIndex) -> Extern {
         let id = store.id();
@@ -455,118 +388,13 @@ impl Instance {
         unsafe { Extern::from_wasmtime_export(export, store) }
     }
 
-    /// Looks up an exported [`Func`] value by name.
-    ///
-    /// Returns `None` if there was no export named `name`, or if there was but
-    /// it wasn't a function.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `store` does not own this instance.
-    pub fn get_func(&self, store: impl AsContextMut, name: &str) -> Option<Func> { unreachable!() 
-
-}
-
-    /// Looks up an exported [`Func`] value by name and with its type.
-    ///
-    /// This function is a convenience wrapper over [`Instance::get_func`] and
-    /// [`Func::typed`]. For more information see the linked documentation.
-    ///
-    /// Returns an error if `name` isn't a function export or if the export's
-    /// type did not match `Params` or `Results`
-    ///
-    /// # Panics
-    ///
-    /// Panics if `store` does not own this instance.
-    pub fn get_typed_func<Params, Results>(
-        &self,
-        mut store: impl AsContextMut,
-        name: &str,
-    ) -> Result<TypedFunc<Params, Results>>
-    where
-        Params: crate::WasmParams,
-        Results: crate::WasmResults,
-    { unreachable!() 
 
 
 
 
 
 
-}
 
-    /// Looks up an exported [`Table`] value by name.
-    ///
-    /// Returns `None` if there was no export named `name`, or if there was but
-    /// it wasn't a table.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `store` does not own this instance.
-    pub fn get_table(&self, store: impl AsContextMut, name: &str) -> Option<Table> { unreachable!() 
-
-}
-
-    /// Looks up an exported [`Memory`] value by name.
-    ///
-    /// Returns `None` if there was no export named `name`, or if there was but
-    /// it wasn't a memory.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `store` does not own this instance.
-    pub fn get_memory(&self, store: impl AsContextMut, name: &str) -> Option<Memory> { unreachable!() 
-
-}
-
-    /// Looks up an exported [`SharedMemory`] value by name.
-    ///
-    /// Returns `None` if there was no export named `name`, or if there was but
-    /// it wasn't a shared memory.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `store` does not own this instance.
-    pub fn get_shared_memory(
-        &self,
-        mut store: impl AsContextMut,
-        name: &str,
-    ) -> Option<SharedMemory> { unreachable!() 
-
-
-}
-
-    /// Looks up an exported [`Global`] value by name.
-    ///
-    /// Returns `None` if there was no export named `name`, or if there was but
-    /// it wasn't a global.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `store` does not own this instance.
-    pub fn get_global(&self, store: impl AsContextMut, name: &str) -> Option<Global> { unreachable!() 
-
-}
-
-    /// Looks up a tag [`Tag`] by name.
-    ///
-    /// Returns `None` if there was no export named `name`, or if there was but
-    /// it wasn't a tag.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `store` does not own this instance.
-    pub fn get_tag(&self, store: impl AsContextMut, name: &str) -> Option<Tag> { unreachable!() 
-
-}
-
-    #[allow(
-        dead_code,
-        reason = "c-api crate does not yet support exnrefs and causes this method to be dead."
-    )]
-    pub(crate) fn id(&self) -> InstanceId { unreachable!() 
-
-}
 
     /// Get all globals within this instance.
     ///

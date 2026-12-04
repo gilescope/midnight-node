@@ -26,38 +26,11 @@ pub async fn read<P: AsRef<Path>>(path: P) -> io::Result<Vec<u8>> {
     rt::spawn_blocking(move || std::fs::read(path)).await
 }
 
-pub async fn read_to_string<P: AsRef<Path>>(path: P) -> io::Result<String> { unreachable!() 
-
-
-}
-
-pub async fn create_dir_all<P: AsRef<Path>>(path: P) -> io::Result<()> { unreachable!() 
-
-
-}
-
-pub async fn remove_file<P: AsRef<Path>>(path: P) -> io::Result<()> { unreachable!() 
-
-
-}
-
-pub async fn remove_dir<P: AsRef<Path>>(path: P) -> io::Result<()> { unreachable!() 
-
-
-}
-
-pub async fn remove_dir_all<P: AsRef<Path>>(path: P) -> io::Result<()> { unreachable!() 
-
-
-}
-
-pub async fn read_dir(path: PathBuf) -> io::Result<ReadDir> { unreachable!() 
 
 
 
 
 
-}
 
 impl ReadDir {
     pub async fn next(&mut self) -> io::Result<Option<DirEntry>> { unreachable!() 

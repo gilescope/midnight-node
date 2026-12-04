@@ -136,16 +136,6 @@ impl<'a> TryFrom<&'a SerializedSignature> for Signature {
 }
 
 impl SerializedSignature {
-    /// Creates `SerializedSignature` from data and length.
-    ///
-    /// ## Panics
-    ///
-    /// If `len` > `MAX_LEN`
-    #[inline]
-    pub(crate) fn from_raw_parts(data: [u8; MAX_LEN], len: usize) -> Self { unreachable!() 
-
-
-}
 
     /// Get the capacity of the underlying data buffer.
     #[deprecated = "This always returns 72"]

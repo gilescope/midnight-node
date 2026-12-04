@@ -143,8 +143,4 @@ impl<'a> Param<'a> {
 		self
 	}
 
-	/// Turn this parameter into one that owns its values.
-	pub fn acquire(self) -> Param<'static> { unreachable!() 
-
-}
 }

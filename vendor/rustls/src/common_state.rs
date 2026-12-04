@@ -149,45 +149,9 @@ impl CommonState {
         self.get_alpn_protocol()
     }
 
-    /// Retrieves the ciphersuite agreed with the peer.
-    ///
-    /// This returns None until the ciphersuite is agreed.
-    pub fn negotiated_cipher_suite(&self) -> Option<SupportedCipherSuite> { unreachable!() 
-
-}
-
-    /// Retrieves the key exchange group agreed with the peer.
-    ///
-    /// This function may return `None` depending on the state of the connection,
-    /// the type of handshake, and the protocol version.
-    ///
-    /// If [`CommonState::is_handshaking()`] is true this function will return `None`.
-    /// Similarly, if the [`CommonState::handshake_kind()`] is [`HandshakeKind::Resumed`]
-    /// and the [`CommonState::protocol_version()`] is TLS 1.2, then no key exchange will have
-    /// occurred and this function will return `None`.
-    pub fn negotiated_key_exchange_group(&self) -> Option<&'static dyn SupportedKxGroup> { unreachable!() 
 
 
 
-
-}
-
-    /// Retrieves the protocol version agreed with the peer.
-    ///
-    /// This returns `None` until the version is agreed.
-    pub fn protocol_version(&self) -> Option<ProtocolVersion> { unreachable!() 
-
-}
-
-    /// Which kind of handshake was performed.
-    ///
-    /// This tells you whether the handshake was a resumption or not.
-    ///
-    /// This will return `None` before it is known which sort of
-    /// handshake occurred.
-    pub fn handshake_kind(&self) -> Option<HandshakeKind> { unreachable!() 
-
-}
 
     pub(crate) fn is_tls13(&self) -> bool {
         matches!(self.negotiated_version, Some(ProtocolVersion::TLSv1_3))
@@ -233,89 +197,7 @@ impl CommonState {
         }
     }
 
-    /// Ask for a TLS 1.3 key update before encrypting `payload`, if one of its records would
-    /// take the last sequence number allowed by the current keys.
-    ///
-    /// The key update then takes that sequence number instead.
-    pub(crate) fn request_key_update_for(&mut self, payload: OutboundChunks<'_>) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub(crate) fn write_plaintext(
-        &mut self,
-        payload: OutboundChunks<'_>,
-        outgoing_tls: &mut [u8],
-    ) -> Result<usize, EncryptError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     // Changing the keys must not span any fragmented handshake
     // messages.  Otherwise the defragmented messages will have
@@ -659,68 +541,13 @@ impl CommonState {
         self.send_warning_alert_no_log(AlertDescription::CloseNotify);
     }
 
-    pub(crate) fn eager_send_close_notify(
-        &mut self,
-        outgoing_tls: &mut [u8],
-    ) -> Result<usize, EncryptError> { unreachable!() 
-
-
-
-}
 
     fn send_warning_alert_no_log(&mut self, desc: AlertDescription) {
         let m = Message::build_alert(AlertLevel::Warning, desc);
         self.send_msg(m, self.record_layer.is_encrypting());
     }
 
-    fn check_required_size<'a>(
-        &self,
-        outgoing_tls: &mut [u8],
-        fragments: impl Iterator<Item = OutboundPlainMessage<'a>>,
-    ) -> Result<(), EncryptError> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn write_fragments<'a>(
-        &mut self,
-        outgoing_tls: &mut [u8],
-        fragments: impl Iterator<Item = OutboundPlainMessage<'a>>,
-    ) -> usize { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub(crate) fn set_max_fragment_size(&mut self, new: Option<usize>) -> Result<(), Error> {
         self.message_fragmenter
@@ -887,19 +714,7 @@ pub struct IoState {
 }
 
 impl IoState {
-    /// How many bytes could be written by [`Connection::write_tls`] if called
-    /// right now.  A non-zero value implies [`CommonState::wants_write`].
-    ///
-    /// [`Connection::write_tls`]: crate::Connection::write_tls
-    pub fn tls_bytes_to_write(&self) -> usize { unreachable!() 
 
-}
-
-    /// How many plaintext bytes could be obtained via [`std::io::Read`]
-    /// without further I/O.
-    pub fn plaintext_bytes_to_read(&self) -> usize { unreachable!() 
-
-}
 
     /// True if the peer has sent us a close_notify alert.  This is
     /// the TLS mechanism to securely half-close a TLS connection,

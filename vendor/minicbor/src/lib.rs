@@ -271,13 +271,6 @@ where
 
 }
 
-/// Calculate the length in bytes of the given value's CBOR representation.
-pub fn len_with<C, T>(x: T, ctx: &mut C) -> usize
-where
-    T: CborLen<C>
-{ unreachable!() 
-
-}
 
 // Ensure we can safely cast a `usize` to a `u64`.
 const __USIZE_FITS_INTO_U64: () =

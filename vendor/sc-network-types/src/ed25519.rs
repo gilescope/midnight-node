@@ -41,21 +41,6 @@ impl Keypair {
 		self.0.to_keypair_bytes()
 	}
 
-	/// Try to parse a keypair from the [binary format](https://datatracker.ietf.org/doc/html/rfc8032#section-5.1.5)
-	/// produced by [`Keypair::to_bytes`], zeroing the input on success.
-	///
-	/// Note that this binary format is the same as `ed25519_dalek`'s and `ed25519_zebra`'s.
-	pub fn try_from_bytes(kp: &mut [u8]) -> Result<Keypair, DecodingError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
 	/// Sign a message using the private key of this keypair.
 	pub fn sign(&self, msg: &[u8]) -> Vec<u8> { unreachable!() 
@@ -67,10 +52,6 @@ impl Keypair {
 		PublicKey(self.0.verifying_key())
 	}
 
-	/// Get the secret key of this keypair.
-	pub fn secret(&self) -> SecretKey { unreachable!() 
-
-}
 }
 
 impl fmt::Debug for Keypair {
@@ -149,10 +130,6 @@ impl cmp::Ord for PublicKey {
 }
 
 impl PublicKey {
-	/// Verify the Ed25519 signature on a message using the public key.
-	pub fn verify(&self, msg: &[u8], sig: &[u8]) -> bool { unreachable!() 
-
-}
 
 	/// Convert the public key to a byte array in compressed form, i.e.
 	/// where one coordinate is represented by a single bit.
@@ -160,15 +137,6 @@ impl PublicKey {
 		self.0.to_bytes()
 	}
 
-	/// Try to parse a public key from a byte array containing the actual key as produced by
-	/// `to_bytes`.
-	pub fn try_from_bytes(k: &[u8]) -> Result<PublicKey, DecodingError> { unreachable!() 
-
-
-
-
-
-}
 
 	/// Convert public key to `PeerId`.
 	pub fn to_peer_id(&self) -> PeerId {

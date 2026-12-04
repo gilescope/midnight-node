@@ -45,14 +45,6 @@ impl<H: Hash> AccessedNodesTracker<H> {
 
 }
 
-	/// Ensure that all the nodes in the proof have been accessed.
-	pub fn ensure_no_unused_nodes(self) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<H: Hash + Ord> TrieRecorder<H> for AccessedNodesTracker<H> {

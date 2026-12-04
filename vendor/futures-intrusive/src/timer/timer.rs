@@ -266,23 +266,7 @@ impl<MutexType: RawMutex> GenericTimerService<MutexType> {
 
 }
 
-    /// Returns a timestamp when the next timer expires.
-    ///
-    /// For thread-safe timers, the returned value is not precise and subject to
-    /// race-conditions, since other threads can add timer in the meantime.
-    ///
-    /// Therefore adding any timer to the [`GenericTimerService`] should  also
-    /// make sure to wake up the executor which polls for timeouts, in order to
-    /// let it capture the latest change.
-    pub fn next_expiration(&self) -> Option<u64> { unreachable!() 
 
-}
-
-    /// Checks whether any of the attached [`TimerFuture`]s has expired.
-    /// In this case the associated task is woken up.
-    pub fn check_expirations(&self) { unreachable!() 
-
-}
 
     
 

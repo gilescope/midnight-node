@@ -198,30 +198,7 @@ impl<'a> PasswordHash<'a> {
 
 }
 
-    /// Generate a password hash using the supplied algorithm.
-    pub fn generate(
-        phf: impl PasswordHasher,
-        password: impl AsRef<[u8]>,
-        salt: impl Into<Salt<'a>>,
-    ) -> Result<Self> { unreachable!() 
 
-}
-
-    /// Verify this password hash using the specified set of supported
-    /// [`PasswordHasher`] trait objects.
-    pub fn verify_password(
-        &self,
-        phfs: &[&dyn PasswordVerifier],
-        password: impl AsRef<[u8]>,
-    ) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Get the [`Encoding`] that this [`PasswordHash`] is serialized with.
     pub fn encoding(&self) -> Encoding { unreachable!() 

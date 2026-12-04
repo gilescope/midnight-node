@@ -97,56 +97,15 @@ impl Flags {
         Self(val)
     }
 
-    /// Get the integer representation.
-    pub fn bits(&self) -> u32 { unreachable!() 
-
-}
 
     /// Set any bits in `mask`.
     pub fn insert(&mut self, mask: u32) { unreachable!() 
 
 }
 
-    /// Check whether the mask is set.
-    pub fn contains(&self, mask: u32) -> bool { unreachable!() 
 
 }
 
-    /// Check whether the nth bit is set.
-    pub fn test_nth(&self, bit: u32) -> bool { unreachable!() 
-
-
-}
-}
-
-/// Load flags from an atomic value. If the flags have not yet been initialized, call `init`
-/// to do so.
-///
-/// Note that `init` may run more than once.
-#[allow(dead_code)] // only used on some architectures
-pub fn get_or_init_flags_cache(cache: &AtomicU32, init: impl FnOnce() -> Flags) -> Flags { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

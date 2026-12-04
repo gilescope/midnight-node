@@ -111,10 +111,6 @@ where
 	T: Ord,
 	S: Get<u32>,
 {
-	/// Create `Self` from `t` without any checks.
-	fn unchecked_from(t: BTreeSet<T>) -> Self { unreachable!() 
-
-}
 
 	/// Create a new `BoundedBTreeSet`.
 	///
@@ -132,17 +128,6 @@ where
 
 }
 
-	/// Consumes self and mutates self via the given `mutate` function.
-	///
-	/// If the outcome of mutation is within bounds, `Some(Self)` is returned. Else, `None` is
-	/// returned.
-	///
-	/// This is essentially a *consuming* shorthand [`Self::into_inner`] -> `...` ->
-	/// [`Self::try_from`].
-	pub fn try_mutate(mut self, mut mutate: impl FnMut(&mut BTreeSet<T>)) -> Option<Self> { unreachable!() 
-
-
-}
 
 	/// Clears the set, removing all elements.
 	pub fn clear(&mut self) { unreachable!() 
@@ -173,17 +158,6 @@ where
 		self.0.remove(item)
 	}
 
-	/// Removes and returns the value in the set, if any, that is equal to the given one.
-	///
-	/// The value may be any borrowed form of the set's value type, but the ordering on the borrowed
-	/// form _must_ match the ordering on the value type.
-	pub fn take<Q>(&mut self, value: &Q) -> Option<T>
-	where
-		T: Borrow<Q> + Ord,
-		Q: Ord + ?Sized,
-	{ unreachable!() 
-
-}
 
 	/// Returns true if this set is full.
 	pub fn is_full(&self) -> bool { unreachable!() 

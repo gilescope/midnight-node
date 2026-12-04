@@ -53,24 +53,6 @@ impl<'data> Bytes<'data> {
 
 }
 
-    /// Return a reference to the given number of bytes at the start of the byte slice.
-    ///
-    /// Modifies the byte slice to start after the bytes.
-    ///
-    /// Returns an error if there are too few bytes.
-    #[inline]
-    pub fn read_bytes(&mut self, count: usize) -> Result<Bytes<'data>, ()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Return a reference to the given number of bytes at the given offset of the byte slice.
     ///
@@ -109,62 +91,9 @@ impl<'data> Bytes<'data> {
 
 }
 
-    /// Return a reference to a slice of `Pod` structs at the start of the byte slice.
-    ///
-    /// Modifies the byte slice to start after the bytes.
-    ///
-    /// Returns an error if there are too few bytes or the offset is incorrectly aligned.
-    #[inline]
-    pub fn read_slice<T: Pod>(&mut self, count: usize) -> Result<&'data [T], ()> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-}
-
-    /// Return a reference to a slice of `Pod` structs at the given offset of the byte slice.
-    ///
-    /// Returns an error if there are too few bytes or the offset is incorrectly aligned.
-    #[inline]
-    pub fn read_slice_at<T: Pod>(mut self, offset: usize, count: usize) -> Result<&'data [T], ()> { unreachable!() 
-
-
-}
-
-    /// Read a null terminated string.
-    ///
-    /// Does not assume any encoding.
-    /// Reads past the null byte, but doesn't return it.
-    #[inline]
-    pub fn read_string(&mut self) -> Result<&'data [u8], ()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Read a null terminated string at an offset.
-    ///
-    /// Does not assume any encoding. Does not return the null byte.
-    #[inline]
-    pub fn read_string_at(mut self, offset: usize) -> Result<&'data [u8], ()> { unreachable!() 
-
-
-}
 
     /// Read an unsigned LEB128 number.
     pub fn read_uleb128(&mut self) -> Result<u64, ()> {
@@ -210,14 +139,6 @@ impl<'data> Bytes<'data> {
 }
 
 // Only for Debug impl of `Bytes`.
-fn debug_list_bytes(bytes: &[u8], fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
-
-
-
-
-
-
-}
 
 struct DebugByte(u8);
 
@@ -255,17 +176,6 @@ pub(crate) fn align(offset: usize, size: usize) -> usize {
     (offset + (size - 1)) & !(size - 1)
 }
 
-#[allow(dead_code)]
-pub(crate) fn data_range(
-    data: &[u8],
-    data_address: u64,
-    range_address: u64,
-    size: u64,
-) -> Option<&[u8]> { unreachable!() 
-
-
-
-}
 
 /// A table of zero-terminated strings.
 ///

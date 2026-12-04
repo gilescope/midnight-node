@@ -118,61 +118,7 @@ impl ClientBuilder {
 
     // Higher-level options
 
-    /// Sets the `User-Agent` header to be used by this client.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// # fn doc() -> Result<(), reqwest::Error> {
-    /// // Name your user agent after your app?
-    /// static APP_USER_AGENT: &str = concat!(
-    ///     env!("CARGO_PKG_NAME"),
-    ///     "/",
-    ///     env!("CARGO_PKG_VERSION"),
-    /// );
-    ///
-    /// let client = reqwest::blocking::Client::builder()
-    ///     .user_agent(APP_USER_AGENT)
-    ///     .build()?;
-    /// let res = client.get("https://www.rust-lang.org").send()?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn user_agent<V>(self, value: V) -> ClientBuilder
-    where
-        V: TryInto<HeaderValue>,
-        V::Error: Into<http::Error>,
-    { unreachable!() 
 
-}
-
-    /// Sets the default headers for every request.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use reqwest::header;
-    /// # fn build_client() -> Result<(), reqwest::Error> {
-    /// let mut headers = header::HeaderMap::new();
-    /// headers.insert("X-MY-HEADER", header::HeaderValue::from_static("value"));
-    /// headers.insert(header::AUTHORIZATION, header::HeaderValue::from_static("secret"));
-    ///
-    /// // Consider marking security-sensitive headers with `set_sensitive`.
-    /// let mut auth_value = header::HeaderValue::from_static("secret");
-    /// auth_value.set_sensitive(true);
-    /// headers.insert(header::AUTHORIZATION, auth_value);
-    ///
-    /// // get a client builder
-    /// let client = reqwest::blocking::Client::builder()
-    ///     .default_headers(headers)
-    ///     .build()?;
-    /// let res = client.get("https://www.rust-lang.org").send()?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn default_headers(self, headers: header::HeaderMap) -> ClientBuilder { unreachable!() 
-
-}
 
     /// Enable a persistent cookie store for the client.
     ///
@@ -297,183 +243,33 @@ impl ClientBuilder {
 
 }
 
-    /// Disable auto response body gzip decompression.
-    ///
-    /// This method exists even if the optional `gzip` feature is not enabled.
-    /// This can be used to ensure a `Client` doesn't use gzip decompression
-    /// even if another dependency were to enable the optional `gzip` feature.
-    pub fn no_gzip(self) -> ClientBuilder { unreachable!() 
 
-}
 
-    /// Disable auto response body brotli decompression.
-    ///
-    /// This method exists even if the optional `brotli` feature is not enabled.
-    /// This can be used to ensure a `Client` doesn't use brotli decompression
-    /// even if another dependency were to enable the optional `brotli` feature.
-    pub fn no_brotli(self) -> ClientBuilder { unreachable!() 
 
-}
-
-    /// Disable auto response body zstd decompression.
-    ///
-    /// This method exists even if the optional `zstd` feature is not enabled.
-    /// This can be used to ensure a `Client` doesn't use zstd decompression
-    /// even if another dependency were to enable the optional `zstd` feature.
-    pub fn no_zstd(self) -> ClientBuilder { unreachable!() 
-
-}
-
-    /// Disable auto response body deflate decompression.
-    ///
-    /// This method exists even if the optional `deflate` feature is not enabled.
-    /// This can be used to ensure a `Client` doesn't use deflate decompression
-    /// even if another dependency were to enable the optional `deflate` feature.
-    pub fn no_deflate(self) -> ClientBuilder { unreachable!() 
-
-}
 
     // Redirect options
 
-    /// Set a `redirect::Policy` for this client.
-    ///
-    /// Default will follow redirects up to a maximum of 10.
-    pub fn redirect(self, policy: redirect::Policy) -> ClientBuilder { unreachable!() 
 
-}
 
-    /// Set a request retry policy.
-    ///
-    /// Default behavior is to retry protocol NACKs.
-    pub fn retry(self, policy: crate::retry::Builder) -> ClientBuilder { unreachable!() 
-
-}
-
-    /// Enable or disable automatic setting of the `Referer` header.
-    ///
-    /// Default is `true`.
-    pub fn referer(self, enable: bool) -> ClientBuilder { unreachable!() 
-
-}
 
     // Proxy options
 
-    /// Add a `Proxy` to the list of proxies the `Client` will use.
-    ///
-    /// # Note
-    ///
-    /// Adding a proxy will disable the automatic usage of the "system" proxy.
-    pub fn proxy(self, proxy: Proxy) -> ClientBuilder { unreachable!() 
 
-}
-
-    /// Clear all `Proxies`, so `Client` will use no proxy anymore.
-    ///
-    /// # Note
-    /// To add a proxy exclusion list, use [Proxy::no_proxy()]
-    /// on all desired proxies instead.
-    ///
-    /// This also disables the automatic usage of the "system" proxy.
-    pub fn no_proxy(self) -> ClientBuilder { unreachable!() 
-
-}
 
     // Timeout options
 
-    /// Set a timeout for connect, read and write operations of a `Client`.
-    ///
-    /// Default is 30 seconds.
-    ///
-    /// Pass `None` to disable timeout.
-    pub fn timeout<T>(mut self, timeout: T) -> ClientBuilder
-    where
-        T: Into<Option<Duration>>,
-    { unreachable!() 
 
 
-}
-
-    /// Set a timeout for only the connect phase of a `Client`.
-    ///
-    /// Default is `None`.
-    pub fn connect_timeout<T>(self, timeout: T) -> ClientBuilder
-    where
-        T: Into<Option<Duration>>,
-    { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Set whether connections should emit verbose logs.
-    ///
-    /// Enabling this option will emit [log][] messages at the `TRACE` level
-    /// for read and write operations on connections.
-    ///
-    /// [log]: https://crates.io/crates/log
-    pub fn connection_verbose(self, verbose: bool) -> ClientBuilder { unreachable!() 
-
-}
 
     // HTTP options
 
-    /// Set an optional timeout for idle sockets being kept-alive.
-    ///
-    /// Pass `None` to disable timeout.
-    ///
-    /// Default is 90 seconds.
-    pub fn pool_idle_timeout<D>(self, val: D) -> ClientBuilder
-    where
-        D: Into<Option<Duration>>,
-    { unreachable!() 
 
-}
 
-    /// Sets the maximum idle connection per host allowed in the pool.
-    pub fn pool_max_idle_per_host(self, max: usize) -> ClientBuilder { unreachable!() 
 
-}
 
-    /// Send headers as title case instead of lowercase.
-    pub fn http1_title_case_headers(self) -> ClientBuilder { unreachable!() 
 
-}
 
-    /// Set whether HTTP/1 connections will accept obsolete line folding for
-    /// header values.
-    ///
-    /// Newline codepoints (`\r` and `\n`) will be transformed to spaces when
-    /// parsing.
-    pub fn http1_allow_obsolete_multiline_headers_in_responses(self, value: bool) -> ClientBuilder { unreachable!() 
 
-}
-
-    /// Sets whether invalid header lines should be silently ignored in HTTP/1 responses.
-    pub fn http1_ignore_invalid_headers_in_responses(self, value: bool) -> ClientBuilder { unreachable!() 
-
-}
-
-    /// Set whether HTTP/1 connections will accept spaces between header
-    /// names and the colon that follow them in responses.
-    ///
-    /// Newline codepoints (\r and \n) will be transformed to spaces when
-    /// parsing.
-    pub fn http1_allow_spaces_after_header_name_in_responses(self, value: bool) -> ClientBuilder { unreachable!() 
-
-}
-
-    /// Only use HTTP/1.
-    pub fn http1_only(self) -> ClientBuilder { unreachable!() 
-
-}
-
-    /// Allow HTTP/0.9 responses
-    pub fn http09_responses(self) -> ClientBuilder { unreachable!() 
-
-}
 
     /// Only use HTTP/2.
     #[cfg(feature = "http2")]
@@ -644,23 +440,6 @@ impl ClientBuilder {
 
 }
 
-    /// Bind to a local IP Address.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use std::net::IpAddr;
-    /// let local_addr = IpAddr::from([12, 4, 1, 8]);
-    /// let client = reqwest::blocking::Client::builder()
-    ///     .local_address(local_addr)
-    ///     .build().unwrap();
-    /// ```
-    pub fn local_address<T>(self, addr: T) -> ClientBuilder
-    where
-        T: Into<Option<IpAddr>>,
-    { unreachable!() 
-
-}
 
     /// Bind to an interface by `SO_BINDTODEVICE`.
     ///
@@ -688,35 +467,8 @@ impl ClientBuilder {
         self.with_inner(move |inner| inner.interface(interface))
     }
 
-    /// Set that all sockets have `SO_KEEPALIVE` set with the supplied duration.
-    ///
-    /// If `None`, the option will not be set.
-    pub fn tcp_keepalive<D>(self, val: D) -> ClientBuilder
-    where
-        D: Into<Option<Duration>>,
-    { unreachable!() 
 
-}
 
-    /// Set that all sockets have `SO_KEEPALIVE` set with the supplied interval.
-    ///
-    /// If `None`, the option will not be set.
-    pub fn tcp_keepalive_interval<D>(self, val: D) -> ClientBuilder
-    where
-        D: Into<Option<Duration>>,
-    { unreachable!() 
-
-}
-
-    /// Set that all sockets have `SO_KEEPALIVE` set with the supplied retry count.
-    ///
-    /// If `None`, the option will not be set.
-    pub fn tcp_keepalive_retries<C>(self, retries: C) -> ClientBuilder
-    where
-        C: Into<Option<u32>>,
-    { unreachable!() 
-
-}
 
     /// Set that all sockets have `TCP_USER_TIMEOUT` set with the supplied duration.
     ///
@@ -1096,85 +848,12 @@ impl ClientBuilder {
 
 }
 
-    /// Disables the hickory-dns async resolver.
-    ///
-    /// This method exists even if the optional `hickory-dns` feature is not enabled.
-    /// This can be used to ensure a `Client` doesn't use the hickory-dns async resolver
-    /// even if another dependency were to enable the optional `hickory-dns` feature.
-    #[deprecated(note = "use `no_hickory_dns` instead", since = "0.12.0")]
-    pub fn no_trust_dns(self) -> ClientBuilder { unreachable!() 
 
-}
 
-    /// Disables the hickory-dns async resolver.
-    ///
-    /// This method exists even if the optional `hickory-dns` feature is not enabled.
-    /// This can be used to ensure a `Client` doesn't use the hickory-dns async resolver
-    /// even if another dependency were to enable the optional `hickory-dns` feature.
-    pub fn no_hickory_dns(self) -> ClientBuilder { unreachable!() 
 
-}
 
-    /// Restrict the Client to be used with HTTPS only requests.
-    ///
-    /// Defaults to false.
-    pub fn https_only(self, enabled: bool) -> ClientBuilder { unreachable!() 
 
-}
 
-    /// Override DNS resolution for specific domains to a particular IP address.
-    ///
-    /// Set the port to `0` to use the conventional port for the given scheme (e.g. 80 for http).
-    /// Ports in the URL itself will always be used instead of the port in the overridden addr.
-    pub fn resolve(self, domain: &str, addr: SocketAddr) -> ClientBuilder { unreachable!() 
-
-}
-
-    /// Override DNS resolution for specific domains to particular IP addresses.
-    ///
-    /// Set the port to `0` to use the conventional port for the given scheme (e.g. 80 for http).
-    /// Ports in the URL itself will always be used instead of the port in the overridden addr.
-    pub fn resolve_to_addrs(self, domain: &str, addrs: &[SocketAddr]) -> ClientBuilder { unreachable!() 
-
-}
-
-    /// Override the DNS resolver implementation.
-    ///
-    /// Pass an `Arc` wrapping a trait object implementing `Resolve`.
-    /// Overrides for specific names passed to `resolve` and `resolve_to_addrs` will
-    /// still be applied on top of this resolver.
-    pub fn dns_resolver<R: Resolve + 'static>(self, resolver: Arc<R>) -> ClientBuilder { unreachable!() 
-
-}
-
-    /// Adds a new Tower [`Layer`](https://docs.rs/tower/latest/tower/trait.Layer.html) to the
-    /// base connector [`Service`](https://docs.rs/tower/latest/tower/trait.Service.html) which
-    /// is responsible for connection establishment.
-    ///
-    /// Each subsequent invocation of this function will wrap previous layers.
-    ///
-    /// Example usage:
-    /// ```
-    /// use std::time::Duration;
-    ///
-    /// let client = reqwest::blocking::Client::builder()
-    ///                      // resolved to outermost layer, meaning while we are waiting on concurrency limit
-    ///                      .connect_timeout(Duration::from_millis(200))
-    ///                      // underneath the concurrency check, so only after concurrency limit lets us through
-    ///                      .connector_layer(tower::timeout::TimeoutLayer::new(Duration::from_millis(50)))
-    ///                      .connector_layer(tower::limit::concurrency::ConcurrencyLimitLayer::new(2))
-    ///                      .build()
-    ///                      .unwrap();
-    /// ```
-    pub fn connector_layer<L>(self, layer: L) -> ClientBuilder
-    where
-        L: Layer<BoxedConnectorService> + Clone + Send + Sync + 'static,
-        L::Service:
-            Service<Unnameable, Response = Conn, Error = BoxError> + Clone + Send + Sync + 'static,
-        <L::Service as Service<Unnameable>>::Future: Send + 'static,
-    { unreachable!() 
-
-}
 
     // private
 
@@ -1219,12 +898,6 @@ impl Client {
 
 }
 
-    /// Creates a `ClientBuilder` to configure a `Client`.
-    ///
-    /// This is the same as `ClientBuilder::new()`.
-    pub fn builder() -> ClientBuilder { unreachable!() 
-
-}
 
     /// Convenience method to make a `GET` request to a URL.
     ///
@@ -1235,79 +908,12 @@ impl Client {
 
 }
 
-    /// Convenience method to make a `POST` request to a URL.
-    ///
-    /// # Errors
-    ///
-    /// This method fails whenever supplied `Url` cannot be parsed.
-    pub fn post<U: IntoUrl>(&self, url: U) -> RequestBuilder { unreachable!() 
-
-}
-
-    /// Convenience method to make a `PUT` request to a URL.
-    ///
-    /// # Errors
-    ///
-    /// This method fails whenever supplied `Url` cannot be parsed.
-    pub fn put<U: IntoUrl>(&self, url: U) -> RequestBuilder { unreachable!() 
-
-}
-
-    /// Convenience method to make a `PATCH` request to a URL.
-    ///
-    /// # Errors
-    ///
-    /// This method fails whenever supplied `Url` cannot be parsed.
-    pub fn patch<U: IntoUrl>(&self, url: U) -> RequestBuilder { unreachable!() 
-
-}
-
-    /// Convenience method to make a `DELETE` request to a URL.
-    ///
-    /// # Errors
-    ///
-    /// This method fails whenever supplied `Url` cannot be parsed.
-    pub fn delete<U: IntoUrl>(&self, url: U) -> RequestBuilder { unreachable!() 
-
-}
-
-    /// Convenience method to make a `HEAD` request to a URL.
-    ///
-    /// # Errors
-    ///
-    /// This method fails whenever supplied `Url` cannot be parsed.
-    pub fn head<U: IntoUrl>(&self, url: U) -> RequestBuilder { unreachable!() 
-
-}
-
-    /// Start building a `Request` with the `Method` and `Url`.
-    ///
-    /// Returns a `RequestBuilder`, which will allow setting headers and
-    /// request body before sending.
-    ///
-    /// # Errors
-    ///
-    /// This method fails whenever supplied `Url` cannot be parsed.
-    pub fn request<U: IntoUrl>(&self, method: Method, url: U) -> RequestBuilder { unreachable!() 
 
 
-}
 
-    /// Executes a `Request`.
-    ///
-    /// A `Request` can be built manually with `Request::new()` or obtained
-    /// from a RequestBuilder with `RequestBuilder::build()`.
-    ///
-    /// You should prefer to use the `RequestBuilder` and
-    /// `RequestBuilder::send()`.
-    ///
-    /// # Errors
-    ///
-    /// This method fails if there was an error while sending request,
-    /// or redirect limit was exhausted.
-    pub fn execute(&self, request: Request) -> crate::Result<Response> { unreachable!() 
 
-}
+
+
 }
 
 impl fmt::Debug for Client {
@@ -1431,68 +1037,8 @@ impl ClientHandle {
 
 }
 
-    fn execute_request(&self, req: Request) -> crate::Result<Response> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
-async fn forward<F>(fut: F, mut tx: OneshotResponse)
-where
-    F: Future<Output = crate::Result<async_impl::Response>>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[derive(Clone, Copy)]
 struct Timeout(Option<Duration>);
@@ -1512,13 +1058,3 @@ impl KeepCoreThreadAlive {
 }
 }
 
-#[cold]
-#[inline(never)]
-fn event_loop_panicked() -> ! { unreachable!() 
-
-
-
-
-
-
-}

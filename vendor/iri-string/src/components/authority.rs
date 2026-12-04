@@ -21,11 +21,6 @@ pub struct AuthorityComponents<'a> {
 }
 
 impl<'a> AuthorityComponents<'a> {
-    /// Creates a new `AuthorityComponents` from the IRI.
-    pub fn from_iri<S: Spec>(iri: &'a RiReferenceStr<S>) -> Option<Self> { unreachable!() 
-
-
-}
 
     
 
@@ -42,44 +37,9 @@ impl<'a> AuthorityComponents<'a> {
 
 
 
-    /// Returns the `userinfo` part, excluding the following `@`.
-    #[must_use]
-    pub fn userinfo(&self) -> Option<&'a str> { unreachable!() 
 
 
 
-}
-
-    /// Returns the `host` part.
-    #[inline]
-    #[must_use]
-    pub fn host(&self) -> &'a str { unreachable!() 
-
-
-}
-
-    /// Returns the `host` part if it matches `reg-name` (i.e., looks like a domain name).
-    #[inline]
-    #[must_use]
-    pub fn reg_name(&self) -> Option<&'a str> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Returns the `port` part, excluding the leading `:`.
-    #[must_use]
-    pub fn port(&self) -> Option<&'a str> { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

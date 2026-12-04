@@ -83,9 +83,6 @@ where
         Some(inner)
     }
 
-    pub fn contains(&self, id: ID) -> bool { unreachable!() 
-
-}
 
     pub fn len(&self) -> usize {
         self.inner.len()
@@ -95,16 +92,6 @@ where
 
 }
 
-    #[allow(unknown_lints, clippy::needless_pass_by_ref_mut)] // &mut Context is idiomatic.
-    pub fn poll_ready_unpin(&mut self, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     pub fn poll_unpin(&mut self, cx: &mut Context<'_>) -> Poll<(ID, Result<O, Timeout>)> {
         loop {

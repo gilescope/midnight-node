@@ -1058,48 +1058,6 @@ where
     trace("multispace1", take_while(1.., (' ', '\t', '\r', '\n'))).parse_next(input)
 }
 
-/// Decode a decimal unsigned integer (e.g. [`u32`])
-///
-/// *Complete version*: can parse until the end of input.
-///
-/// *[Partial version][crate::_topic::partial]*: Will return `Err(winnow::error::ErrMode::Incomplete(_))` if there's not enough input data.
-///
-/// # Effective Signature
-///
-/// Assuming you are parsing a `&str` [Stream] into a `u32`:
-/// ```rust
-/// # use winnow::prelude::*;;
-/// pub fn dec_uint(input: &mut &str) -> ModalResult<u32>
-/// # {
-/// #     winnow::ascii::dec_uint.parse_next(input)
-/// # }
-/// ```
-#[doc(alias = "u8")]
-#[doc(alias = "u16")]
-#[doc(alias = "u32")]
-#[doc(alias = "u64")]
-#[doc(alias = "u128")]
-pub fn dec_uint<Input, Output, Error>(input: &mut Input) -> Result<Output, Error>
-where
-    Input: StreamIsPartial + Stream,
-    <Input as Stream>::Slice: AsBStr,
-    <Input as Stream>::Token: AsChar + Clone,
-    Output: Uint,
-    Error: ParserError<Input>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Metadata for parsing unsigned integers, see [`dec_uint`]
 pub trait Uint: Sized {
@@ -1143,53 +1101,6 @@ impl Uint for usize {
 }
 }
 
-/// Decode a decimal signed integer (e.g. [`i32`])
-///
-/// *Complete version*: can parse until the end of input.
-///
-/// *[Partial version][crate::_topic::partial]*: Will return `Err(winnow::error::ErrMode::Incomplete(_))` if there's not enough input data.
-///
-/// # Effective Signature
-///
-/// Assuming you are parsing a `&str` [Stream] into an `i32`:
-/// ```rust
-/// # use winnow::prelude::*;;
-/// pub fn dec_int(input: &mut &str) -> ModalResult<i32>
-/// # {
-/// #     winnow::ascii::dec_int.parse_next(input)
-/// # }
-/// ```
-#[doc(alias = "i8")]
-#[doc(alias = "i16")]
-#[doc(alias = "i32")]
-#[doc(alias = "i64")]
-#[doc(alias = "i128")]
-pub fn dec_int<Input, Output, Error>(input: &mut Input) -> Result<Output, Error>
-where
-    Input: StreamIsPartial + Stream,
-    <Input as Stream>::Slice: AsBStr,
-    <Input as Stream>::Token: AsChar + Clone,
-    Output: Int,
-    Error: ParserError<Input>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Metadata for parsing signed integers, see [`dec_int`]
 pub trait Int: Sized {
@@ -1233,112 +1144,6 @@ impl Int for isize {
 }
 }
 
-/// Decode a variable-width hexadecimal integer (e.g. [`u32`])
-///
-/// *Complete version*: Will parse until the end of input if it has fewer characters than the type
-/// supports.
-///
-/// *[Partial version][crate::_topic::partial]*: Will return `Err(winnow::error::ErrMode::Incomplete(_))` if end-of-input
-/// is hit before a hard boundary (non-hex character, more characters than supported).
-///
-/// # Effective Signature
-///
-/// Assuming you are parsing a `&str` [Stream] into a `u32`:
-/// ```rust
-/// # use winnow::prelude::*;;
-/// pub fn hex_uint(input: &mut &str) -> ModalResult<u32>
-/// # {
-/// #     winnow::ascii::hex_uint.parse_next(input)
-/// # }
-/// ```
-///
-/// # Example
-///
-/// ```rust
-/// # use winnow::prelude::*;
-/// use winnow::ascii::hex_uint;
-///
-/// fn parser<'s>(s: &mut &'s [u8]) -> ModalResult<u32> {
-///   hex_uint(s)
-/// }
-///
-/// assert_eq!(parser.parse_peek(&b"01AE"[..]), Ok((&b""[..], 0x01AE)));
-/// assert_eq!(parser.parse_peek(&b"abc"[..]), Ok((&b""[..], 0x0ABC)));
-/// assert!(parser.parse_peek(&b"ggg"[..]).is_err());
-/// ```
-///
-/// ```rust
-/// # use winnow::prelude::*;
-/// # use winnow::{error::ErrMode, error::Needed};
-/// # use winnow::Partial;
-/// use winnow::ascii::hex_uint;
-///
-/// fn parser<'s>(s: &mut Partial<&'s [u8]>) -> ModalResult<u32> {
-///   hex_uint(s)
-/// }
-///
-/// assert_eq!(parser.parse_peek(Partial::new(&b"01AE;"[..])), Ok((Partial::new(&b";"[..]), 0x01AE)));
-/// assert_eq!(parser.parse_peek(Partial::new(&b"abc"[..])), Err(ErrMode::Incomplete(Needed::new(1))));
-/// assert!(parser.parse_peek(Partial::new(&b"ggg"[..])).is_err());
-/// ```
-#[inline]
-pub fn hex_uint<Input, Output, Error>(input: &mut Input) -> Result<Output, Error>
-where
-    Input: StreamIsPartial + Stream,
-    <Input as Stream>::Token: AsChar,
-    <Input as Stream>::Slice: AsBStr,
-    Output: HexUint,
-    Error: ParserError<Input>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Metadata for parsing hex numbers, see [`hex_uint`]
 pub trait HexUint:
@@ -1474,41 +1279,7 @@ where
 
 }
 
-#[allow(clippy::trait_duplication_in_bounds)] // HACK: clippy 1.64.0 bug
-fn take_unsigned_float_or_exceptions<I, E: ParserError<I>>(input: &mut I) -> Result<(), E>
-where
-    I: StreamIsPartial,
-    I: Stream,
-    I: Compare<Caseless<&'static str>>,
-    I: Compare<char>,
-    <I as Stream>::Token: AsChar + Clone,
-    <I as Stream>::IterOffsets: Clone,
-    I: AsBStr,
-{ unreachable!() 
 
-
-
-
-
-
-}
-
-#[allow(clippy::trait_duplication_in_bounds)] // HACK: clippy 1.64.0 bug
-fn take_exp<I, E: ParserError<I>>(input: &mut I) -> Result<(), E>
-where
-    I: StreamIsPartial,
-    I: Stream,
-    I: Compare<char>,
-    <I as Stream>::Token: AsChar + Clone,
-    <I as Stream>::IterOffsets: Clone,
-    I: AsBStr,
-{ unreachable!() 
-
-
-
-
-
-}
 
 /// Recognize the input slice with escaped characters.
 ///

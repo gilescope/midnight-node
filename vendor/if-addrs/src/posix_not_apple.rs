@@ -24,21 +24,7 @@ impl Drop for NetlinkSocket {
 }
 }
 
-fn check_io(res: c_int) -> io::Result<c_int> { unreachable!() 
 
-
-
-
-
-}
-
-fn check_recv(res: ssize_t) -> io::Result<ssize_t> { unreachable!() 
-
-
-
-
-
-}
 
 pub struct PosixIfChangeNotifier {
     socket: NetlinkSocket,

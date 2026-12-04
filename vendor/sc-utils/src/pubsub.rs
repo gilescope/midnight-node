@@ -121,15 +121,6 @@ impl<M, R> Hub<M, R>
 where
 	R: Unsubscribe,
 {
-	/// Provide access to the registry (for test purposes).
-	pub fn map_registry_for_tests<MapF, Ret>(&self, map: MapF) -> Ret
-	where
-		MapF: FnOnce(&R) -> Ret,
-	{ unreachable!() 
-
-
-
-}
 }
 
 impl<M, R> Drop for Receiver<M, R>

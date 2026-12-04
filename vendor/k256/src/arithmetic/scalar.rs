@@ -85,11 +85,6 @@ impl Scalar {
     /// Multiplicative identity.
     pub const ONE: Self = Self(U256::ONE);
 
-    /// Checks if the scalar is zero.
-    #[must_use]
-    pub fn is_zero(&self) -> Choice { unreachable!() 
-
-}
 
     /// Returns the SEC1 encoding of this scalar.
     #[must_use]
@@ -121,19 +116,7 @@ impl Scalar {
         WideScalar::mul_wide(self, rhs).reduce()
     }
 
-    /// Modulo squares the scalar.
-    #[must_use]
-    pub fn square(&self) -> Self { unreachable!() 
 
-}
-
-    /// Right shifts the scalar.
-    ///
-    /// Note: not constant-time with respect to the `shift` parameter.
-    #[must_use]
-    pub fn shr_vartime(&self, shift: u32) -> Scalar { unreachable!() 
-
-}
 
     /// Returns the multiplicative inverse of self, if self is non-zero.
     pub fn invert(&self) -> CtOption<Self> { unreachable!() 
@@ -157,25 +140,7 @@ impl Scalar {
         Self::ONE.negate().to_biguint().unwrap() + 1.to_biguint().unwrap()
     }
 
-    /// Returns a (nearly) uniformly-random scalar, generated in constant time.
-    pub fn generate_biased_from_rng<R: CryptoRng + ?Sized>(rng: &mut R) -> Self { unreachable!() 
 
-
-}
-
-    /// Returns a (nearly) uniformly-random scalar, generated in constant time.
-    ///
-    /// # Errors
-    /// Propagates `R::Error` on RNG failure.
-    pub fn try_generate_biased_from_rng<R: TryCryptoRng + ?Sized>(
-        rng: &mut R,
-    ) -> Result<Self, R::Error> { unreachable!() 
-
-
-
-
-
-}
 
     /// Attempts to parse the given byte array as a scalar.
     /// Does not check the result for being in the correct range.

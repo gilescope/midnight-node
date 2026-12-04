@@ -20,27 +20,6 @@ const B: usize = 6;
 const CAPACITY: usize = 2 * B - 1;
 const MIN_LEN_AFTER_SPLIT: usize = B - 1;
 
-/// Estimate the mem size of a btree.
-pub fn mem_size_of_btree<T>(len: u32) -> usize { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 #[cfg(not(miri))]

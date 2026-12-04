@@ -26,23 +26,7 @@ pub struct MdnsClientStream {
 }
 
 impl MdnsClientStream {
-    /// associates the socket to the well-known ipv4 multicast address
-    pub fn new_ipv4(
-        mdns_query_type: MdnsQueryType,
-        packet_ttl: Option<u32>,
-        ipv4_if: Option<Ipv4Addr>,
-    ) -> (MdnsClientConnect, BufDnsStreamHandle) { unreachable!() 
 
-}
-
-    /// associates the socket to the well-known ipv6 multicast address
-    pub fn new_ipv6(
-        mdns_query_type: MdnsQueryType,
-        packet_ttl: Option<u32>,
-        ipv6_if: Option<u32>,
-    ) -> (MdnsClientConnect, BufDnsStreamHandle) { unreachable!() 
-
-}
 
     /// it is expected that the resolver wrapper will be responsible for creating and managing
     ///  new UdpClients such that each new client would have a random port (reduce chance of cache

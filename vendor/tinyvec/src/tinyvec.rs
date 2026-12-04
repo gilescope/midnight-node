@@ -290,54 +290,7 @@ impl<A: Array> TinyVec<A> {
     !self.is_heap()
   }
 
-  /// Shrinks the capacity of the vector as much as possible.\
-  /// It is inlined if length is less than `A::CAPACITY`.
-  /// ```rust
-  /// use tinyvec::*;
-  /// let mut tv = tiny_vec!([i32; 2] => 1, 2, 3);
-  /// assert!(tv.is_heap());
-  /// let _ = tv.pop();
-  /// assert!(tv.is_heap());
-  /// tv.shrink_to_fit();
-  /// assert!(tv.is_inline());
-  /// ```
-  #[inline]
-  pub fn shrink_to_fit(&mut self) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-  /// Moves the content of the TinyVec to the heap, if it's inline.
-  /// ```rust
-  /// use tinyvec::*;
-  /// let mut tv = tiny_vec!([i32; 4] => 1, 2, 3);
-  /// assert!(tv.is_inline());
-  /// tv.move_to_the_heap();
-  /// assert!(tv.is_heap());
-  /// ```
-  #[allow(clippy::missing_inline_in_public_items)]
-  pub fn move_to_the_heap(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-}
 
   /// Tries to move the content of the TinyVec to the heap, if it's inline.
   ///
@@ -366,26 +319,6 @@ impl<A: Array> TinyVec<A> {
 
 }
 
-  /// If TinyVec is inline, moves the content of it to the heap.
-  /// Also reserves additional space.
-  /// ```rust
-  /// use tinyvec::*;
-  /// let mut tv = tiny_vec!([i32; 4] => 1, 2, 3);
-  /// assert!(tv.is_inline());
-  /// tv.move_to_the_heap_and_reserve(32);
-  /// assert!(tv.is_heap());
-  /// assert!(tv.capacity() >= 35);
-  /// ```
-  #[inline]
-  pub fn move_to_the_heap_and_reserve(&mut self, n: usize) { unreachable!() 
-
-
-
-
-
-
-
-}
 
   /// If TinyVec is inline, try to move the content of it to the heap.
   /// Also reserves additional space.
@@ -475,38 +408,6 @@ impl<A: Array> TinyVec<A> {
 
 }
 
-  /// Reserves additional space.
-  /// Moves to the heap if array can't hold `n` more items
-  ///
-  /// From [Vec::reserve_exact](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.reserve_exact)
-  /// ```text
-  /// Note that the allocator may give the collection more space than it requests.
-  /// Therefore, capacity can not be relied upon to be precisely minimal.
-  /// Prefer `reserve` if future insertions are expected.
-  /// ```
-  /// ```rust
-  /// use tinyvec::*;
-  /// let mut tv = tiny_vec!([i32; 4] => 1, 2, 3, 4);
-  /// assert!(tv.is_inline());
-  /// tv.reserve_exact(1);
-  /// assert!(tv.is_heap());
-  /// assert!(tv.capacity() >= 5);
-  /// ```
-  #[inline]
-  pub fn reserve_exact(&mut self, n: usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
   /// Tries to reserve additional space.
   /// Moves to the heap if array can't hold `n` more items
@@ -546,60 +447,7 @@ impl<A: Array> TinyVec<A> {
 
 }
 
-  /// Makes a new TinyVec with _at least_ the given capacity.
-  ///
-  /// If the requested capacity is less than or equal to the array capacity you
-  /// get an inline vec. If it's greater than you get a heap vec.
-  /// ```
-  /// # use tinyvec::*;
-  /// let t = TinyVec::<[u8; 10]>::with_capacity(5);
-  /// assert!(t.is_inline());
-  /// assert!(t.capacity() >= 5);
-  ///
-  /// let t = TinyVec::<[u8; 10]>::with_capacity(20);
-  /// assert!(t.is_heap());
-  /// assert!(t.capacity() >= 20);
-  /// ```
-  #[inline]
-  #[must_use]
-  pub fn with_capacity(cap: usize) -> Self { unreachable!() 
 
-
-
-
-
-}
-
-  /// Converts a `TinyVec<[T; N]>` into a `Box<[T]>`.
-  ///
-  /// - For `TinyVec::Heap(Vec<T>)`, it takes the `Vec<T>` and converts it into
-  ///   a `Box<[T]>` without heap reallocation.
-  /// - For `TinyVec::Inline(inner_data)`, it first converts the `inner_data` to
-  ///   `Vec<T>`, then into a `Box<[T]>`. Requiring only a single heap
-  ///   allocation.
-  ///
-  /// ## Example
-  ///
-  /// ```
-  /// use core::mem::size_of_val as mem_size_of;
-  /// use tinyvec::TinyVec;
-  ///
-  /// // Initialize TinyVec with 256 elements (exceeding inline capacity)
-  /// let v: TinyVec<[_; 128]> = (0u8..=255).collect();
-  ///
-  /// assert!(v.is_heap());
-  /// assert_eq!(mem_size_of(&v), 136); // mem size of TinyVec<[u8; N]>: N+8
-  /// assert_eq!(v.len(), 256);
-  ///
-  /// let boxed = v.into_boxed_slice();
-  /// assert_eq!(mem_size_of(&boxed), 16); // mem size of Box<[u8]>: 16 bytes (fat pointer)
-  /// assert_eq!(boxed.len(), 256);
-  /// ```
-  #[inline]
-  #[must_use]
-  pub fn into_boxed_slice(self) -> alloc::boxed::Box<[A::Item]> { unreachable!() 
-
-}
 
   /// Converts a `TinyVec<[T; N]>` into a `Vec<T>`.
   ///
@@ -631,18 +479,6 @@ impl<A: Array> TinyVec<A> {
 }
 
 impl<A: Array> TinyVec<A> {
-  /// Move all values from `other` into this vec.
-  #[inline]
-  pub fn append(&mut self, other: &mut Self) { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
   impl_mirrored! {
     type Mirror = TinyVec;
@@ -877,24 +713,6 @@ impl<A: Array> TinyVec<A> {
     }
   }
 
-  /// Wraps up an array and uses the given length as the initial length.
-  ///
-  /// Note that the `From` impl for arrays assumes the full length is used.
-  ///
-  /// ## Panics
-  ///
-  /// The length must be less than or equal to the capacity of the array.
-  #[inline]
-  #[must_use]
-  #[allow(clippy::match_wild_err_arm)]
-  pub fn from_array_len(data: A, len: usize) -> Self { unreachable!() 
-
-
-
-
-
-
-}
 
   /// This is an internal implementation detail of the `tiny_vec!` macro, and
   /// using it other than from that macro is not supported by this crate's
@@ -1020,143 +838,9 @@ impl<A: Array> TinyVec<A> {
 
 }
 
-  /// Resize the vec to the new length.
-  ///
-  /// If it needs to be longer, it's filled with repeated calls to the provided
-  /// function. If it needs to be shorter, it's truncated.
-  ///
-  /// ## Example
-  ///
-  /// ```rust
-  /// use tinyvec::*;
-  ///
-  /// let mut tv = tiny_vec!([i32; 3] => 1, 2, 3);
-  /// tv.resize_with(5, Default::default);
-  /// assert_eq!(tv.as_slice(), &[1, 2, 3, 0, 0][..]);
-  ///
-  /// let mut tv = tiny_vec!([i32; 2]);
-  /// let mut p = 1;
-  /// tv.resize_with(4, || {
-  ///   p *= 2;
-  ///   p
-  /// });
-  /// assert_eq!(tv.as_slice(), &[2, 4, 8, 16][..]);
-  /// ```
-  #[inline]
-  pub fn resize_with<F: FnMut() -> A::Item>(&mut self, new_len: usize, f: F) { unreachable!() 
 
 
 
-
-
-
-
-
-
-}
-
-  /// Splits the collection at the point given.
-  ///
-  /// * `[0, at)` stays in this vec
-  /// * `[at, len)` ends up in the new vec.
-  ///
-  /// ## Panics
-  /// * if at > len
-  ///
-  /// ## Example
-  ///
-  /// ```rust
-  /// use tinyvec::*;
-  /// let mut tv = tiny_vec!([i32; 4] => 1, 2, 3);
-  /// let tv2 = tv.split_off(1);
-  /// assert_eq!(tv.as_slice(), &[1][..]);
-  /// assert_eq!(tv2.as_slice(), &[2, 3][..]);
-  /// ```
-  #[inline]
-  pub fn split_off(&mut self, at: usize) -> Self { unreachable!() 
-
-
-
-
-}
-
-  /// Creates a splicing iterator that removes the specified range in the
-  /// vector, yields the removed items, and replaces them with elements from
-  /// the provided iterator.
-  ///
-  /// `splice` fuses the provided iterator, so elements after the first `None`
-  /// are ignored.
-  ///
-  /// ## Panics
-  /// * If the start is greater than the end.
-  /// * If the end is past the edge of the vec.
-  /// * If the provided iterator panics.
-  ///
-  /// ## Example
-  /// ```rust
-  /// use tinyvec::*;
-  /// let mut tv = tiny_vec!([i32; 4] => 1, 2, 3);
-  /// let tv2: TinyVec<[i32; 4]> = tv.splice(1.., 4..=6).collect();
-  /// assert_eq!(tv.as_slice(), &[1, 4, 5, 6][..]);
-  /// assert_eq!(tv2.as_slice(), &[2, 3][..]);
-  ///
-  /// tv.splice(.., None);
-  /// assert_eq!(tv.as_slice(), &[]);
-  /// ```
-  #[inline]
-  pub fn splice<R, I>(
-    &mut self, range: R, replacement: I,
-  ) -> TinyVecSplice<'_, A, core::iter::Fuse<I::IntoIter>>
-  where
-    R: RangeBounds<usize>,
-    I: IntoIterator<Item = A::Item>,
-  { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-  /// Wraps an array, using the given length as the starting length.
-  ///
-  /// If you want to use the whole length of the array, you can just use the
-  /// `From` impl.
-  ///
-  /// ## Failure
-  ///
-  /// If the given length is greater than the capacity of the array this will
-  /// error, and you'll get the array back in the `Err`.
-  #[inline]
-  pub fn try_from_array_len(data: A, len: usize) -> Result<Self, A> { unreachable!() 
-
-
-}
 }
 
 /// Draining iterator for `TinyVecDrain`

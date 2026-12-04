@@ -14,6 +14,3 @@ pub fn file(this: &Span) -> String { unreachable!()
 
 }
 
-pub fn local_file(this: &Span) -> Option<PathBuf> { unreachable!() 
-
-}

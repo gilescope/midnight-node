@@ -63,10 +63,6 @@ impl Needed {
 
 }
 
-  /// Indicates if we know how many bytes we need
-  pub fn is_known(&self) -> bool { unreachable!() 
-
-}
 
   /// Maps a `Needed` to `Needed` by applying a function to a contained `Size` value.
   #[inline]
@@ -106,14 +102,6 @@ pub enum Err<E> {
 }
 
 impl<E> Err<E> {
-  /// Tests if the result is Incomplete
-  pub fn is_incomplete(&self) -> bool { unreachable!() 
-
-
-
-
-
-}
 
   /// Applies the given function to the inner error
   pub fn map<E2, F>(self, f: F) -> Err<E2>
@@ -127,47 +115,12 @@ impl<E> Err<E> {
 
 }
 
-  /// Automatically converts between errors if the underlying type supports it
-  pub fn convert<F>(e: Err<F>) -> Self
-  where
-    E: From<F>,
-  { unreachable!() 
-
-}
 }
 
 impl<T> Err<(T, ErrorKind)> {
-  /// Maps `Err<(T, ErrorKind)>` to `Err<(U, ErrorKind)>` with the given `F: T -> U`
-  pub fn map_input<U, F>(self, f: F) -> Err<(U, ErrorKind)>
-  where
-    F: FnOnce(T) -> U,
-  { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<T> Err<error::Error<T>> {
-  /// Maps `Err<error::Error<T>>` to `Err<error::Error<U>>` with the given `F: T -> U`
-  pub fn map_input<U, F>(self, f: F) -> Err<error::Error<U>>
-  where
-    F: FnOnce(T) -> U,
-  { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(feature = "alloc")]

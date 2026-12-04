@@ -1080,12 +1080,6 @@ impl Builder {
         self
     }
 
-    #[doc(hidden)]
-    #[deprecated(note = "renamed to `pool_max_idle_per_host`")]
-    pub fn max_idle_per_host(&mut self, max_idle: usize) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Sets the maximum idle connection per host allowed in the pool.
     ///
@@ -1538,34 +1532,7 @@ impl Builder {
 
 }
 
-    /// Set whether to retry requests that get disrupted before ever starting
-    /// to write.
-    ///
-    /// This means a request that is queued, and gets given an idle, reused
-    /// connection, and then encounters an error immediately as the idle
-    /// connection was found to be unusable.
-    ///
-    /// When this is set to `false`, the related `ResponseFuture` would instead
-    /// resolve to an `Error::Cancel`.
-    ///
-    /// Default is `true`.
-    #[inline]
-    pub fn retry_canceled_requests(&mut self, val: bool) -> &mut Self { unreachable!() 
 
-
-}
-
-    /// Set whether to automatically add the `Host` header to requests.
-    ///
-    /// If true, and a request does not include a `Host` header, one will be
-    /// added automatically, derived from the authority of the `Uri`.
-    ///
-    /// Default is `true`.
-    #[inline]
-    pub fn set_host(&mut self, val: bool) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Build a client with this configuration and the default `HttpConnector`.
     #[cfg(feature = "tokio")]

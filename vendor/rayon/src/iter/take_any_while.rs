@@ -116,16 +116,6 @@ struct TakeAnyWhileFolder<'p, C, P> {
     taking: &'p AtomicBool,
 }
 
-fn take<T>(item: &T, taking: &AtomicBool, predicate: &impl Fn(&T) -> bool) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 impl<'p, T, C, P> Folder<T> for TakeAnyWhileFolder<'p, C, P>
 where

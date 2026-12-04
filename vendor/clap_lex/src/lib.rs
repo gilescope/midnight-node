@@ -132,27 +132,6 @@ pub struct RawArgs {
 
 impl RawArgs {
     //// Create an argument list to parse
-    ///
-    /// <div class="warning">
-    ///
-    /// **NOTE:** The argument returned will be the current binary.
-    ///
-    /// </div>
-    ///
-    /// # Example
-    ///
-    /// ```rust,no_run
-    /// # use std::path::PathBuf;
-    /// let raw = clap_lex::RawArgs::from_args();
-    /// let mut cursor = raw.cursor();
-    /// let _bin = raw.next_os(&mut cursor);
-    ///
-    /// let mut paths = raw.remaining(&mut cursor).map(PathBuf::from).collect::<Vec<_>>();
-    /// println!("{paths:?}");
-    /// ```
-    pub fn from_args() -> Self { unreachable!() 
-
-}
 
     //// Create an argument list to parse
     ///
@@ -253,10 +232,6 @@ impl RawArgs {
         );
     }
 
-    /// Any remaining args?
-    pub fn is_end(&self, cursor: &ArgCursor) -> bool { unreachable!() 
-
-}
 }
 
 impl<I, T> From<I> for RawArgs

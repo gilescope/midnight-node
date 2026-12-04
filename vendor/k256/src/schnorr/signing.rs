@@ -71,76 +71,8 @@ impl SigningKey {
 
 }
 
-    /// Borrow the secret [`NonZeroScalar`] value for this key.
-    ///
-    /// <div class="warning">
-    /// <b>Security Warning<b>
-    ///
-    /// This value is key material. Please treat it with the care it deserves!
-    /// </div>
-    #[must_use]
-    pub fn as_nonzero_scalar(&self) -> &NonZeroScalar { unreachable!() 
-
-}
-
-    /// Compute Schnorr signature.
-    ///
-    /// This is a low-level interface intended only for use cases that need to explicitly pass
-    /// `aux_rand` rather than deriving it from an RNG.
-    ///
-    /// Prefer higher-level APIs like `Signer`, `RandomizedSigner`, or `(Randomized)PrehashSigner`
-    /// instead whenever possible.
-    ///
-    /// # Errors
-    /// Returns an error if the generated signature would be invalid (i.e. if derived `k` were `0`).
-    #[doc(hidden)]
-    pub fn sign_raw(&self, msg: &[u8], aux_rand: &[u8; AUX_RAND_BYTES]) -> Result<Signature> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Deprecated: Generate a cryptographically random [`SigningKey`].
-    #[deprecated(since = "0.14.0", note = "use the `Generate` trait instead")]
-    pub fn random<R: CryptoRng + ?Sized>(rng: &mut R) -> Self { unreachable!() 
-
-}
 }
 
 impl From<NonZeroScalar> for SigningKey {

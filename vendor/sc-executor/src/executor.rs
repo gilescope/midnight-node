@@ -124,13 +124,6 @@ impl<H> WasmExecutorBuilder<H> {
 		self
 	}
 
-	/// Create the wasm executor and follow/ignore onchain heap pages value.
-	///
-	/// By default this the onchain heap pages value is followed.
-	pub fn with_ignore_onchain_heap_pages(mut self, ignore_onchain_heap_pages: bool) -> Self { unreachable!() 
-
-
-}
 
 	/// Create the wasm executor with the given maximum number of `instances`.
 	///
@@ -143,17 +136,6 @@ impl<H> WasmExecutorBuilder<H> {
 		self
 	}
 
-	/// Create the wasm executor with the given `cache_path`.
-	///
-	/// The `cache_path` is A path to a directory where the executor can place its files for
-	/// purposes of caching. This may be important in cases when there are many different modules
-	/// with the compiled execution method is used.
-	///
-	/// By default there is no `cache_path` given.
-	pub fn with_cache_path(mut self, cache_path: impl Into<PathBuf>) -> Self { unreachable!() 
-
-
-}
 
 	/// Create the wasm executor and allow/forbid missing host functions.
 	///
@@ -295,11 +277,6 @@ impl<H> WasmExecutor<H> {
 		WasmExecutorBuilder::new()
 	}
 
-	/// Ignore missing function imports if set true.
-	#[deprecated(note = "use `Self::builder` method instead of it")]
-	pub fn allow_missing_host_functions(&mut self, allow_missing_host_functions: bool) { unreachable!() 
-
-}
 }
 
 impl<H> WasmExecutor<H>
@@ -378,27 +355,6 @@ where
 		)
 	}
 
-	/// Same as `uncached_call`, except it also returns allocation statistics.
-	#[doc(hidden)] // We use this function in tests.
-	pub fn uncached_call_with_allocation_stats(
-		&self,
-		runtime_blob: RuntimeBlob,
-		ext: &mut dyn Externalities,
-		allow_missing_host_functions: bool,
-		export_name: &str,
-		call_data: &[u8],
-	) -> (std::result::Result<Vec<u8>, Error>, Option<AllocationStats>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
 	fn uncached_call_impl(
 		&self,

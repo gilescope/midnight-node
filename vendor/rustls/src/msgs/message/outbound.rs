@@ -69,10 +69,6 @@ impl<'a> OutboundChunks<'a> {
         }
     }
 
-    /// Create a payload with a single empty slice
-    pub fn new_empty() -> Self { unreachable!() 
-
-}
 
     /// Flatten the slice of byte slices to an owned vector of bytes
     pub fn to_vec(&self) -> Vec<u8> {
@@ -198,17 +194,6 @@ impl OutboundOpaqueMessage {
         encoded_payload
     }
 
-    /// Force conversion into a plaintext message.
-    ///
-    /// This should only be used for messages that are known to be in plaintext. Otherwise, the
-    /// `OutboundOpaqueMessage` should be decrypted into a `PlainMessage` using a `MessageDecrypter`.
-    pub fn into_plain_message(self) -> PlainMessage { unreachable!() 
-
-
-
-
-
-}
 }
 
 #[derive(Clone, Debug)]

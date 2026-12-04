@@ -61,137 +61,10 @@ where
         }
     }
 
-    /// Returns the wrapped subscriber's view of the current span.
-    #[inline]
-    pub fn current_span(&self) -> span::Current { unreachable!() 
 
 
 
 
-
-}
-
-    /// Returns whether the wrapped subscriber would enable the current span.
-    #[inline]
-    pub fn enabled(&self, metadata: &Metadata<'_>) -> bool { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Records the provided `event` with the wrapped subscriber.
-    ///
-    /// # Notes
-    ///
-    /// - The subscriber is free to expect that the event's callsite has been
-    ///   [registered][register], and may panic or fail to observe the event if this is
-    ///   not the case. The `tracing` crate's macros ensure that all events are
-    ///   registered, but if the event is constructed through other means, the
-    ///   user is responsible for ensuring that [`register_callsite`][register]
-    ///   has been called prior to calling this method.
-    /// - This does _not_ call [`enabled`] on the inner subscriber. If the
-    ///   caller wishes to apply the wrapped subscriber's filter before choosing
-    ///   whether to record the event, it may first call [`Context::enabled`] to
-    ///   check whether the event would be enabled. This allows `Layer`s to
-    ///   elide constructing the event if it would not be recorded.
-    ///
-    /// [register]: tracing_core::subscriber::Subscriber::register_callsite()
-    /// [`enabled`]: tracing_core::subscriber::Subscriber::enabled()
-    /// [`Context::enabled`]: Context::enabled()
-    #[inline]
-    pub fn event(&self, event: &Event<'_>) { unreachable!() 
-
-
-
-}
-
-    /// Returns a [`SpanRef`] for the parent span of the given [`Event`], if
-    /// it has a parent.
-    ///
-    /// If the event has an explicitly overridden parent, this method returns
-    /// a reference to that span. If the event's parent is the current span,
-    /// this returns a reference to the current span, if there is one. If this
-    /// returns `None`, then either the event's parent was explicitly set to
-    /// `None`, or the event's parent was defined contextually, but no span
-    /// is currently entered.
-    ///
-    /// Compared to [`Context::current_span`] and [`Context::lookup_current`],
-    /// this respects overrides provided by the [`Event`].
-    ///
-    /// Compared to [`Event::parent`], this automatically falls back to the contextual
-    /// span, if required.
-    ///
-    /// ```rust
-    /// use tracing::{Event, Subscriber};
-    /// use tracing_subscriber::{
-    ///     layer::{Context, Layer},
-    ///     prelude::*,
-    ///     registry::LookupSpan,
-    /// };
-    ///
-    /// struct PrintingLayer;
-    /// impl<S> Layer<S> for PrintingLayer
-    /// where
-    ///     S: Subscriber + for<'lookup> LookupSpan<'lookup>,
-    /// {
-    ///     fn on_event(&self, event: &Event, ctx: Context<S>) {
-    ///         let span = ctx.event_span(event);
-    ///         println!("Event in span: {:?}", span.map(|s| s.name()));
-    ///     }
-    /// }
-    ///
-    /// tracing::subscriber::with_default(tracing_subscriber::registry().with(PrintingLayer), || {
-    ///     tracing::info!("no span");
-    ///     // Prints: Event in span: None
-    ///
-    ///     let span = tracing::info_span!("span");
-    ///     tracing::info!(parent: &span, "explicitly specified");
-    ///     // Prints: Event in span: Some("span")
-    ///
-    ///     let _guard = span.enter();
-    ///     tracing::info!("contextual span");
-    ///     // Prints: Event in span: Some("span")
-    /// });
-    /// ```
-    ///
-    /// <pre class="ignore" style="white-space:normal;font:inherit;">
-    ///     <strong>Note</strong>: This requires the wrapped subscriber to
-    ///     implement the <a href="../registry/trait.LookupSpan.html"><code>
-    ///     LookupSpan</code></a> trait. See the documentation on
-    ///     <a href="./struct.Context.html"><code>Context</code>'s
-    ///     declaration</a> for details.
-    /// </pre>
-    #[inline]
-    pub fn event_span(&self, event: &Event<'_>) -> Option<SpanRef<'_, S>>
-    where
-        S: for<'lookup> LookupSpan<'lookup>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Returns metadata for the span with the given `id`, if it exists.
-    ///
-    /// If this returns `None`, then no span exists for that ID (either it has
-    /// closed or the ID is invalid).
-    #[inline]
-    pub fn metadata(&self, id: &span::Id) -> Option<&'static Metadata<'static>>
-    where
-        S: for<'lookup> LookupSpan<'lookup>,
-    { unreachable!() 
-
-
-}
 
     /// Returns [stored data] for the span with the given `id`, if it exists.
     ///
@@ -221,22 +94,6 @@ where
         Some(span)
     }
 
-    /// Returns `true` if an active span exists for the given `Id`.
-    ///
-    /// <pre class="ignore" style="white-space:normal;font:inherit;">
-    ///     <strong>Note</strong>: This requires the wrapped subscriber to
-    ///     implement the <a href="../registry/trait.LookupSpan.html"><code>
-    ///     LookupSpan</code></a> trait. See the documentation on
-    ///     <a href="./struct.Context.html"><code>Context</code>'s
-    ///     declaration</a> for details.
-    /// </pre>
-    #[inline]
-    pub fn exists(&self, id: &span::Id) -> bool
-    where
-        S: for<'lookup> LookupSpan<'lookup>,
-    { unreachable!() 
-
-}
 
     /// Returns [stored data] for the span that the wrapped subscriber considers
     /// to be the current.
@@ -314,58 +171,7 @@ where
             .find_map(|id| subscriber.span(id)?.try_with_filter(self.filter))
     }
 
-    /// Returns an iterator over the [stored data] for all the spans in the
-    /// current context, starting with the specified span and ending with the
-    /// root of the trace tree.
-    ///
-    /// <pre class="ignore" style="white-space:normal;font:inherit;">
-    /// <strong>Note</strong>: This returns the spans in reverse order (from leaf to root). Use
-    /// <a href="../registry/struct.Scope.html#method.from_root"><code>Scope::from_root</code></a>
-    /// in case root-to-leaf ordering is desired.
-    /// </pre>
-    ///
-    /// <pre class="ignore" style="white-space:normal;font:inherit;">
-    ///     <strong>Note</strong>: This requires the wrapped subscriber to
-    ///     implement the <a href="../registry/trait.LookupSpan.html"><code>
-    ///     LookupSpan</code></a> trait. See the documentation on
-    ///     <a href="./struct.Context.html"><code>Context</code>'s
-    ///     declaration</a> for details.
-    /// </pre>
-    ///
-    /// [stored data]: crate::registry::SpanRef
-    pub fn span_scope(&self, id: &span::Id) -> Option<registry::Scope<'_, S>>
-    where
-        S: for<'lookup> LookupSpan<'lookup>,
-    { unreachable!() 
 
-}
-
-    /// Returns an iterator over the [stored data] for all the spans in the
-    /// current context, starting with the parent span of the specified event,
-    /// and ending with the root of the trace tree and ending with the current span.
-    ///
-    /// <pre class="ignore" style="white-space:normal;font:inherit;">
-    /// <strong>Note</strong>: Compared to <a href="#method.scope"><code>scope</code></a> this
-    /// returns the spans in reverse order (from leaf to root). Use
-    /// <a href="../registry/struct.Scope.html#method.from_root"><code>Scope::from_root</code></a>
-    /// in case root-to-leaf ordering is desired.
-    /// </pre>
-    ///
-    /// <pre class="ignore" style="white-space:normal;font:inherit;">
-    ///     <strong>Note</strong>: This requires the wrapped subscriber to
-    ///     implement the <a href="../registry/trait.LookupSpan.html"><code>
-    ///     LookupSpan</code></a> trait. See the documentation on
-    ///     <a href="./struct.Context.html"><code>Context</code>'s
-    ///     declaration</a> for details.
-    /// </pre>
-    ///
-    /// [stored data]: crate::registry::SpanRef
-    pub fn event_scope(&self, event: &Event<'_>) -> Option<registry::Scope<'_, S>>
-    where
-        S: for<'lookup> LookupSpan<'lookup>,
-    { unreachable!() 
-
-}
 
     #[cfg(all(feature = "registry", feature = "std"))]
     pub(crate) fn with_filter(self, filter: FilterId) -> Self { unreachable!() 

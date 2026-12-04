@@ -111,18 +111,6 @@ impl<const S: usize> Cid<S> {
         }
     }
 
-    /// Convert a CIDv0 to a CIDv1. Returns unchanged if already a CIDv1.
-    pub fn into_v1(self) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns the cid version.
     pub const fn version(&self) -> Version {
@@ -178,14 +166,6 @@ impl<const S: usize> Cid<S> {
 
 
 
-    /// Writes the bytes to a byte stream, returns the number of bytes written.
-    pub fn write_bytes<W: io::Write>(&self, w: W) -> Result<usize> { unreachable!() 
-
-
-
-
-
-}
 
     /// Returns the length in bytes needed to encode this cid into bytes.
     pub fn encoded_len(&self) -> usize { unreachable!() 

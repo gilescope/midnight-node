@@ -49,63 +49,8 @@ where
 
     delegate_access_inner!(stream, St, ());
 
-    /// Extract the stopping future out of the combinator.
-    /// The future is returned only if it isn't resolved yet, ie. if the stream isn't stopped yet.
-    /// Taking out the future means the combinator will be yielding
-    /// elements from the wrapped stream without ever stopping it.
-    pub fn take_future(&mut self) -> Option<Fut> { unreachable!() 
 
 
-
-
-
-}
-
-    /// Once the stopping future is resolved, this method can be used
-    /// to extract the value returned by the stopping future.
-    ///
-    /// This may be used to retrieve arbitrary data from the stopping
-    /// future, for example a reason why the stream was stopped.
-    ///
-    /// This method will return `None` if the future isn't resolved yet,
-    /// or if the result was already taken out.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # futures::executor::block_on(async {
-    /// use futures::future;
-    /// use futures::stream::{self, StreamExt};
-    /// use futures::task::Poll;
-    ///
-    /// let stream = stream::iter(1..=10);
-    ///
-    /// let mut i = 0;
-    /// let stop_fut = future::poll_fn(|_cx| {
-    ///     i += 1;
-    ///     if i <= 5 {
-    ///         Poll::Pending
-    ///     } else {
-    ///         Poll::Ready("reason")
-    ///     }
-    /// });
-    ///
-    /// let mut stream = stream.take_until(stop_fut);
-    /// let _ = stream.by_ref().collect::<Vec<_>>().await;
-    ///
-    /// let result = stream.take_result().unwrap();
-    /// assert_eq!(result, "reason");
-    /// # });
-    /// ```
-    pub fn take_result(&mut self) -> Option<Fut::Output> { unreachable!() 
-
-}
-
-    /// Whether the stream was stopped yet by the stopping future
-    /// being resolved.
-    pub fn is_stopped(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl<St, Fut> Stream for TakeUntil<St, Fut>

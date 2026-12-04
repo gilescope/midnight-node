@@ -44,14 +44,6 @@ impl TlsConnector {
         self.connect_impl(domain, stream, None, |_| ())
     }
 
-    #[inline]
-    pub fn connect_with<IO, F>(&self, domain: ServerName<'static>, stream: IO, f: F) -> Connect<IO>
-    where
-        IO: AsyncRead + AsyncWrite + Unpin,
-        F: FnOnce(&mut ClientConnection),
-    { unreachable!() 
-
-}
 
     fn connect_impl<IO, F>(
         &self,
@@ -100,17 +92,7 @@ impl TlsConnector {
         }))
     }
 
-    pub fn with_alpn(&self, alpn_protocols: Vec<Vec<u8>>) -> TlsConnectorWithAlpn<'_> { unreachable!() 
 
-
-
-
-}
-
-    /// Get a read-only reference to underlying config
-    pub fn config(&self) -> &Arc<ClientConfig> { unreachable!() 
-
-}
 }
 
 impl From<Arc<ClientConfig>> for TlsConnector {
@@ -138,15 +120,6 @@ impl TlsConnectorWithAlpn<'_> {
 
 }
 
-    #[inline]
-    pub fn connect_with<IO, F>(self, domain: ServerName<'static>, stream: IO, f: F) -> Connect<IO>
-    where
-        IO: AsyncRead + AsyncWrite + Unpin,
-        F: FnOnce(&mut ClientConnection),
-    { unreachable!() 
-
-
-}
 }
 
 /// Future returned from `TlsConnector::connect` which will resolve
@@ -154,10 +127,6 @@ impl TlsConnectorWithAlpn<'_> {
 pub struct Connect<IO>(MidHandshake<TlsStream<IO>>);
 
 impl<IO> Connect<IO> {
-    #[inline]
-    pub fn into_fallible(self) -> FallibleConnect<IO> { unreachable!() 
-
-}
 
     pub fn get_ref(&self) -> Option<&IO> { unreachable!() 
 

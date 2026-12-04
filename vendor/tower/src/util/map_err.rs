@@ -46,14 +46,6 @@ impl<S, F> MapErr<S, F> {
         MapErr { f, inner }
     }
 
-    /// Returns a new [`Layer`] that produces [`MapErr`] services.
-    ///
-    /// This is a convenience function that simply calls [`MapErrLayer::new`].
-    ///
-    /// [`Layer`]: tower_layer::Layer
-    pub fn layer(f: F) -> MapErrLayer<F> { unreachable!() 
-
-}
 }
 
 impl<S, F, Request, Error> Service<Request> for MapErr<S, F>

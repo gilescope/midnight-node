@@ -321,25 +321,9 @@ impl TLSA {
 
 }
 
-    /// Specifies the provided association that will be used to match the certificate presented in the TLS handshake
-    pub fn cert_usage(&self) -> CertUsage { unreachable!() 
 
-}
 
-    /// Specifies which part of the TLS certificate presented by the server will be matched against the association data
-    pub fn selector(&self) -> Selector { unreachable!() 
 
-}
-
-    /// Specifies how the certificate association is presented
-    pub fn matching(&self) -> Matching { unreachable!() 
-
-}
-
-    /// Binary data for validating the cert, see other members to understand format
-    pub fn cert_data(&self) -> &[u8] { unreachable!() 
-
-}
 }
 
 impl BinEncodable for TLSA {

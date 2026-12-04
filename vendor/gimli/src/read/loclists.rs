@@ -39,17 +39,6 @@ where
 }
 
 impl<T> DebugLoc<T> {
-    /// Create a `DebugLoc` section that references the data in `self`.
-    ///
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// Used by `DwarfSections::borrow`.
-    pub(crate) fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugLoc<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-}
 }
 
 impl<R> Section<R> for DebugLoc<R> {
@@ -99,17 +88,6 @@ where
 }
 
 impl<T> DebugLocLists<T> {
-    /// Create a `DebugLocLists` section that references the data in `self`.
-    ///
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// Used by `DwarfSections::borrow`.
-    pub(crate) fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugLocLists<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-}
 }
 
 impl<R> Section<R> for DebugLocLists<R> {
@@ -170,146 +148,14 @@ impl<R> LocationLists<R> {
 }
 
 impl<T> LocationLists<T> {
-    /// Create a `LocationLists` that references the data in `self`.
-    ///
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// Used by `Dwarf::borrow`.
-    pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> LocationLists<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-
-
-
-}
 }
 
 impl<R: Reader> LocationLists<R> {
-    /// Iterate over the `LocationListEntry`s starting at the given offset.
-    ///
-    /// The `unit_encoding` must match the compilation unit that the
-    /// offset was contained in.
-    ///
-    /// The `base_address` should be obtained from the `DW_AT_low_pc` attribute in the
-    /// `DW_TAG_compile_unit` entry for the compilation unit that contains this location
-    /// list.
-    ///
-    /// Can be [used with
-    /// `FallibleIterator`](./index.html#using-with-fallibleiterator).
-    pub fn locations(
-        &self,
-        offset: LocationListsOffset<R::Offset>,
-        unit_encoding: Encoding,
-        base_address: u64,
-        debug_addr: &DebugAddr<R>,
-        debug_addr_base: DebugAddrBase<R::Offset>,
-    ) -> Result<LocListIter<R>> { unreachable!() 
 
 
 
 
 
-
-}
-
-    /// Similar to `locations`, but with special handling for .dwo files.
-    /// This should only been used when this `LocationLists` was loaded from a
-    /// .dwo file.
-    pub fn locations_dwo(
-        &self,
-        offset: LocationListsOffset<R::Offset>,
-        unit_encoding: Encoding,
-        base_address: u64,
-        debug_addr: &DebugAddr<R>,
-        debug_addr_base: DebugAddrBase<R::Offset>,
-    ) -> Result<LocListIter<R>> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Iterate over the raw `LocationListEntry`s starting at the given offset.
-    ///
-    /// The `unit_encoding` must match the compilation unit that the
-    /// offset was contained in.
-    ///
-    /// This iterator does not perform any processing of the location entries,
-    /// such as handling base addresses.
-    ///
-    /// Can be [used with
-    /// `FallibleIterator`](./index.html#using-with-fallibleiterator).
-    pub fn raw_locations(
-        &self,
-        offset: LocationListsOffset<R::Offset>,
-        unit_encoding: Encoding,
-    ) -> Result<RawLocListIter<R>> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Similar to `raw_locations`, but with special handling for .dwo files.
-    /// This should only been used when this `LocationLists` was loaded from a
-    /// .dwo file.
-    pub fn raw_locations_dwo(
-        &self,
-        offset: LocationListsOffset<R::Offset>,
-        unit_encoding: Encoding,
-    ) -> Result<RawLocListIter<R>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns the `.debug_loclists` offset at the given `base` and `index`.
-    ///
-    /// The `base` must be the `DW_AT_loclists_base` value from the compilation unit DIE.
-    /// This is an offset that points to the first entry following the header.
-    ///
-    /// The `index` is the value of a `DW_FORM_loclistx` attribute.
-    pub fn get_offset(
-        &self,
-        unit_encoding: Encoding,
-        base: DebugLocListsBase<R::Offset>,
-        index: DebugLocListsIndex<R::Offset>,
-    ) -> Result<LocationListsOffset<R::Offset>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Call `Reader::lookup_offset_id` for each section, and return the first match.
-    pub fn lookup_offset_id(&self, id: ReaderOffsetId) -> Option<(SectionId, R::Offset)> { unreachable!() 
-
-
-
-}
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -556,11 +402,6 @@ impl<R: Reader> LocListIter<R> {
 
 }
 
-    #[inline]
-    fn get_address(&self, index: DebugAddrIndex<R::Offset>) -> Result<u64> { unreachable!() 
-
-
-}
 
     /// Advance the iterator to the next location.
     pub fn next(&mut self) -> Result<Option<LocationListEntry<R>>> { unreachable!() 
@@ -577,91 +418,7 @@ impl<R: Reader> LocListIter<R> {
 
 }
 
-    /// Return the next raw location.
-    ///
-    /// The raw location should be passed to `convert_raw`.
-    #[doc(hidden)]
-    pub fn next_raw(&mut self) -> Result<Option<RawLocListEntry<R>>> { unreachable!() 
 
-}
-
-    /// Convert a raw location into a location, and update the state of the iterator.
-    ///
-    /// The raw location should have been obtained from `next_raw`.
-    #[doc(hidden)]
-    pub fn convert_raw(
-        &mut self,
-        raw_loc: RawLocListEntry<R>,
-    ) -> Result<Option<LocationListEntry<R>>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(feature = "fallible-iterator")]

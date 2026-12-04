@@ -33,81 +33,13 @@ pub struct PiecewiseLinear<'a> {
 	pub maximum: Perbill,
 }
 
-fn abs_sub<N: Ord + Sub<Output = N> + Clone>(a: N, b: N) -> N where { unreachable!() 
-
-}
 
 impl<'a> PiecewiseLinear<'a> {
-	/// Compute `f(n/d)*d` with `n <= d`. This is useful to avoid loss of precision.
-	pub fn calculate_for_fraction_times_denominator<N>(&self, n: N, d: N) -> N
-	where
-		N: AtLeast32BitUnsigned + Clone,
-	{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 // Compute value * p / q.
 // This is guaranteed not to overflow on whatever values nor lose precision.
 // `q` must be superior to zero.
-fn multiply_by_rational_saturating<N>(value: N, p: u32, q: u32) -> N
-where
-	N: AtLeast32BitUnsigned + Clone,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[test]
 fn test_multiply_by_rational_saturating() {

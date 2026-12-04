@@ -396,15 +396,7 @@ impl<T: Config<I>, I: 'static> Pallet<T, I> {
 }
 
 impl<T: Config<I>, I: 'static> Pallet<T, I> {
-	/// The current membership, stored as an ordered `Vec`.
-	pub fn members() -> BoundedVec<T::AccountId, T::MaxMembers> { unreachable!() 
 
-}
-
-	/// The current prime member, if one exists.
-	pub fn prime() -> Option<T::AccountId> { unreachable!() 
-
-}
 
 	fn rejig_prime(members: &[T::AccountId]) {
 		if let Some(prime) = Prime::<T, I>::get() {

@@ -49,12 +49,6 @@ where
     debug_fmt_fields!(Permutations, vals, state);
 }
 
-pub fn permutations<I: Iterator>(iter: I, k: usize) -> Permutations<I> { unreachable!() 
-
-
-
-
-}
 
 impl<I> Iterator for Permutations<I>
 where
@@ -137,50 +131,6 @@ where
 {
 }
 
-fn advance(indices: &mut [usize], cycles: &mut [usize]) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl PermutationState {
-    fn size_hint_for(&self, n: usize) -> SizeHint { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

@@ -123,14 +123,6 @@ impl MKeyMap {
         self.args.iter_mut()
     }
 
-    /// Mutate every argument.
-    pub(crate) fn mut_args<F>(&mut self, f: F)
-    where
-        F: FnMut(Arg) -> Arg,
-    { unreachable!() 
-
-
-}
 
     /// We need a lazy build here since some we may change args after creating
     /// the map, you can checkout who uses `args_mut`.
@@ -142,15 +134,6 @@ impl MKeyMap {
         }
     }
 
-    /// Remove an arg in the graph by Id, usually used by `mut_arg`. Return
-    /// `Some(arg)` if removed.
-    pub(crate) fn remove_by_name(&mut self, name: &str) -> Option<Arg> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl Index<&'_ KeyType> for MKeyMap {

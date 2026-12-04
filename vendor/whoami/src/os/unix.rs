@@ -158,15 +158,6 @@ unsafe fn strlen(cs: *const c_void) -> usize {
     len
 }
 
-unsafe fn strlen_gecos(cs: *const c_void) -> usize { unreachable!() 
-
-
-
-
-
-
-
-}
 
 fn os_from_cstring_gecos(string: *const c_void) -> Result<OsString> { unreachable!() 
 

@@ -56,14 +56,6 @@ use std::time::Duration;
 
 
 
-/// Returns the artificial delay that should be inserted between receipt of a submit extrinsic
-/// request with the given message ID and import of the extrinsic into the local transaction pool.
-pub fn extrinsic_delay(message_id: &MessageId, config: &SubstrateConfig) -> Duration { unreachable!() 
-
-
-
-
-}
 
 /// Request parameters and local reply channel. Stored by the
 /// [`RequestManager`](mixnet::request_manager::RequestManager).

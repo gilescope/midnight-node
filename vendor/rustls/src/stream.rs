@@ -30,52 +30,9 @@ where
 
 }
 
-    /// If we're handshaking, complete all the IO for that.
-    /// If we have data to write, write it all.
-    fn complete_prior_io(&mut self) -> Result<()> { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-    fn prepare_read(&mut self) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     // Implements `BufRead::fill_buf` but with more flexible lifetimes, so StreamOwned can reuse it
-    fn fill_buf(mut self) -> Result<&'a [u8]>
-    where
-        S: 'a,
-    { unreachable!() 
-
-
-}
 }
 
 impl<'a, C, T, S> Read for Stream<'a, C, T>
@@ -227,12 +184,6 @@ where
     T: Read + Write,
     S: SideData,
 {
-    fn as_stream(&'a mut self) -> Stream<'a, C, T> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<C, T, S> Read for StreamOwned<C, T>

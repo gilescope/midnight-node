@@ -225,47 +225,6 @@ where
 
 }
 
-    /// Produces a `PtrInner` with the same address and provenance as `self` but
-    /// the given `meta`.
-    ///
-    /// # Safety
-    ///
-    /// The caller promises that if `self`'s referent is not zero sized, then
-    /// a pointer constructed from its address with the given `meta` metadata
-    /// will address a subset of the allocation pointed to by `self`.
-    #[inline]
-    pub(crate) unsafe fn with_meta(self, meta: T::PointerMetadata) -> Self
-    where
-        T: KnownLayout,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[allow(clippy::needless_lifetimes)]
@@ -322,106 +281,10 @@ where
 
 }
 
-    /// Produces the trailing slice of `self`.
-    pub(crate) fn trailing_slice(self) -> PtrInner<'a, [T::Elem]>
-    where
-        T: SplitAt,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[allow(clippy::needless_lifetimes)]
 impl<'a, T> PtrInner<'a, [T]> {
-    /// Creates a pointer which addresses the given `range` of self.
-    ///
-    /// # Safety
-    ///
-    /// `range` is a valid range (`start <= end`) and `end <= self.meta()`.
-    pub(crate) unsafe fn slice_unchecked(self, range: Range<usize>) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Iteratively projects the elements `PtrInner<T>` from `PtrInner<[T]>`.
     pub(crate) fn iter(&self) -> impl Iterator<Item = PtrInner<'a, T>> {

@@ -91,44 +91,8 @@
 use crate::TryRng;
 pub use crate::word::Word;
 
-/// Generate a `u64` using `next_u32`, little-endian order.
-#[inline]
-pub fn next_u64_via_u32<R: TryRng + ?Sized>(rng: &mut R) -> Result<u64, R::Error> { unreachable!() 
 
 
-
-
-}
-
-/// Fill `dst` with bytes using `next_word`
-///
-/// This may be used to implement `fill_bytes` over `next_u32` or
-/// `next_u64`. Words are used in order of generation. The last word may be
-/// partially discarded.
-#[inline]
-pub fn fill_bytes_via_next_word<E, W: Word>(
-    dst: &mut [u8],
-    mut next_word: impl FnMut() -> Result<W, E>,
-) -> Result<(), E> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Generate a `u32` or `u64` word using `fill_bytes`
-pub fn next_word_via_fill<W: Word, R: TryRng>(rng: &mut R) -> Result<W, R::Error> { unreachable!() 
-
-
-
-}
 
 /// Reads an array of words from a byte slice
 ///

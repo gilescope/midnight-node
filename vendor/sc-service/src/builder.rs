@@ -138,10 +138,6 @@ impl KeystoreContainer {
 		self.0.clone()
 	}
 
-	/// Returns a shared reference to the local keystore .
-	pub fn local_keystore(&self) -> Arc<LocalKeystore> { unreachable!() 
-
-}
 }
 
 /// Creates a new full client for the given config.

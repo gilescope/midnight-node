@@ -101,13 +101,6 @@ where
         Ok(Self { bytes })
     }
 
-    /// Decode elliptic curve point from raw uncompressed coordinates, i.e.
-    /// encoded as the concatenated `x || y` coordinates with no leading SEC1
-    /// tag byte (which would otherwise be `0x04` for an uncompressed point).
-    pub fn from_untagged_bytes(bytes: &Array<u8, Size::UntaggedPointSize>) -> Self { unreachable!() 
-
-
-}
 
     /// Encode an elliptic curve point from big endian serialized coordinates
     /// (with optional point compression)
@@ -211,28 +204,7 @@ where
         }
     }
 
-    /// Get the x-coordinate for this [`EncodedPoint`].
-    ///
-    /// Returns `None` if this point is the identity point.
-    pub fn x(&self) -> Option<&Array<u8, Size>> { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Get the y-coordinate for this [`EncodedPoint`].
-    ///
-    /// Returns `None` if this point is compressed or the identity point.
-    pub fn y(&self) -> Option<&Array<u8, Size>> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<Size> AsRef<[u8]> for EncodedPoint<Size>

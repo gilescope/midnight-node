@@ -95,28 +95,8 @@ where
 
 }
 
-    /// Initialize [`VerifyingKey`] from an affine point.
-    ///
-    /// Returns an [`Error`] if the given affine point is the additive identity
-    /// (a.k.a. point at infinity).
-    pub fn from_affine(affine: AffinePoint<C>) -> Result<Self> { unreachable!() 
 
 
-
-}
-
-    /// Initialize [`VerifyingKey`] from an [`EncodedPoint`].
-    pub fn from_encoded_point(public_key: &EncodedPoint<C>) -> Result<Self> { unreachable!() 
-
-
-
-}
-
-    /// Serialize this [`VerifyingKey`] as a SEC1 [`EncodedPoint`], optionally
-    /// applying point compression.
-    pub fn to_encoded_point(&self, compress: bool) -> EncodedPoint<C> { unreachable!() 
-
-}
 
     /// Convert this [`VerifyingKey`] into the
     /// `Elliptic-Curve-Point-to-Octet-String` encoding described in
@@ -132,10 +112,6 @@ where
 
 }
 
-    /// Borrow the inner [`AffinePoint`] for this public key.
-    pub fn as_affine(&self) -> &AffinePoint<C> { unreachable!() 
-
-}
 }
 
 //

@@ -124,9 +124,6 @@ impl Hash64 {
 
 }
 
-    pub fn with_secret<S: Into<Vec<u8>>>(secret: S) -> Self { unreachable!() 
-
-}
 }
 
 impl Hasher for Hash64 {
@@ -151,9 +148,6 @@ impl Hash128 {
 
 }
 
-    pub fn with_secret<S: Into<Vec<u8>>>(secret: S) -> Self { unreachable!() 
-
-}
 }
 
 impl Hasher for Hash128 {
@@ -899,13 +893,6 @@ impl State {
 
 }
 
-    fn with_secret<S: Into<Vec<u8>>>(secret: S) -> State { unreachable!() 
-
-
-
-
-
-}
 
     #[inline(always)]
     fn secret_limit(&self) -> usize {
@@ -1294,10 +1281,6 @@ fn hash_len_129to240_128bits(data: &[u8], len: usize, secret: &[u8], seed: u64) 
     u128::from(avalanche(low64)) + (u128::from(0u64.wrapping_sub(avalanche(high64))) << 64)
 }
 
-#[inline]
-fn hash_long_128bits_with_default_secret(data: &[u8], len: usize) -> u128 { unreachable!() 
-
-}
 
 #[inline]
 fn hash_long_128bits_with_secret(data: &[u8], len: usize, secret: &[u8]) -> u128 { unreachable!() 

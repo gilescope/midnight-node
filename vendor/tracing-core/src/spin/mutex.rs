@@ -37,18 +37,6 @@ impl<T> Mutex<T> {
 }
 
 impl<T: ?Sized> Mutex<T> {
-    fn obtain_lock(&self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Locks the spinlock and returns a guard.
     ///
@@ -62,22 +50,6 @@ impl<T: ?Sized> Mutex<T> {
 
 }
 
-    /// Tries to lock the mutex. If it is already locked, it will return None. Otherwise it returns
-    /// a guard within Some.
-    pub(crate) fn try_lock(&self) -> Option<MutexGuard<'_, T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T: ?Sized + fmt::Debug> fmt::Debug for Mutex<T> {

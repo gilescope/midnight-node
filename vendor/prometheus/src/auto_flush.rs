@@ -51,42 +51,9 @@ impl<T: 'static + MayFlush, V: CounterWithValueType, D: CounterDelegator<T, V>>
 impl<T: 'static + MayFlush, V: CounterWithValueType, D: CounterDelegator<T, V>>
     AFLocalCounter<T, V, D>
 {
-    #[inline]
-    /// Get the root local metric for delegate
-    fn get_root_metric(&self) -> &'static LocalKey<T> { unreachable!() 
-
-}
-
-    #[inline]
-    /// Get the final counter for delegate
-    fn get_counter<'a>(&self, root_metric: &'a T) -> &'a GenericLocalCounter<V::ValueType> { unreachable!() 
-
-}
-
-    /// Increase the given value to the local counter,
-    /// and try to flush to global
-    /// # Panics
-    ///
-    /// Panics in debug build if the value is < 0.
-    #[inline]
-    pub fn inc_by(&self, v: <V::ValueType as Atomic>::T) { unreachable!() 
 
 
 
-
-
-}
-
-    /// Increase the local counter by 1,
-    /// and try to flush to global.
-    #[inline]
-    pub fn inc(&self) { unreachable!() 
-
-
-
-
-
-}
 
     /// Return the local counter value.
     #[inline]
@@ -106,11 +73,6 @@ impl<T: 'static + MayFlush, V: CounterWithValueType, D: CounterDelegator<T, V>>
 
 }
 
-    /// trigger flush of LocalKey<T>
-    #[inline]
-    pub fn flush(&self) { unreachable!() 
-
-}
 }
 
 /// Auto flush-able local counter
@@ -134,26 +96,7 @@ impl<T: 'static + MayFlush, D: HistogramDelegator<T>> AFLocalHistogram<T, D> {
 }
 
 impl<M: 'static + MayFlush, D: HistogramDelegator<M>> AFLocalHistogram<M, D> {
-    /// Add a single observation to the [`Histogram`](crate::Histogram).
-    pub fn observe(&self, v: f64) { unreachable!() 
 
-
-
-
-
-}
-
-    /// Observe execution time of a closure, in second.
-    pub fn observe_closure_duration<F, T>(&self, f: F) -> T
-    where
-        F: FnOnce() -> T,
-    { unreachable!() 
-
-
-
-
-
-}
 
     /// Observe execution time of a closure, in second.
     #[cfg(feature = "nightly")]
@@ -175,24 +118,6 @@ impl<M: 'static + MayFlush, D: HistogramDelegator<M>> AFLocalHistogram<M, D> {
 
 }
 
-    /// Flush the local metrics to the [`Histogram`](crate::Histogram) metric.
-    pub fn flush(&self) { unreachable!() 
 
 
-
-}
-
-    /// Return accumulated sum of local samples.
-    pub fn get_sample_sum(&self) -> f64 { unreachable!() 
-
-
-
-}
-
-    /// Return count of local samples.
-    pub fn get_sample_count(&self) -> u64 { unreachable!() 
-
-
-
-}
 }

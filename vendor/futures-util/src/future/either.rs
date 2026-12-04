@@ -33,18 +33,6 @@ pub enum Either<A, B> {
 }
 
 impl<A, B> Either<A, B> {
-    /// Convert `Pin<&Either<A, B>>` to `Either<Pin<&A>, Pin<&B>>`,
-    /// pinned projections of the inner variants.
-    pub fn as_pin_ref(self: Pin<&Self>) -> Either<Pin<&A>, Pin<&B>> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Convert `Pin<&mut Either<A, B>>` to `Either<Pin<&mut A>, Pin<&mut B>>`,
     /// pinned projections of the inner variants.
@@ -76,15 +64,6 @@ impl<A, B, T> Either<(T, A), (T, B)> {
 }
 
 impl<A, B, T> Either<(A, T), (B, T)> {
-    /// Factor out a homogeneous type from an either of pairs.
-    ///
-    /// Here, the homogeneous type is the second element of the pairs.
-    pub fn factor_second(self) -> (Either<A, B>, T) { unreachable!() 
-
-
-
-
-}
 }
 
 impl<T> Either<T, T> {

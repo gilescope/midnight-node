@@ -664,53 +664,10 @@ impl<A, B> TryDrop for SameOrOther<A, B> {
 }
 
 impl<A, B> SameOrOther<A, B> {
-	/// Returns `Ok` with the inner value of `Same` if `self` is that, otherwise returns `Err` with
-	/// `self`.
-	pub fn try_same(self) -> Result<A, Self> { unreachable!() 
 
 
 
 
-}
-
-	/// Returns `Ok` with the inner value of `Other` if `self` is that, otherwise returns `Err` with
-	/// `self`.
-	pub fn try_other(self) -> Result<B, Self> { unreachable!() 
-
-
-
-
-}
-
-	/// Returns `Ok` if `self` is `None`, otherwise returns `Err` with `self`.
-	pub fn try_none(self) -> Result<(), Self> { unreachable!() 
-
-
-
-
-}
-
-	pub fn same(self) -> Result<A, B>
-	where
-		A: Default,
-	{ unreachable!() 
-
-
-
-
-
-}
-
-	pub fn other(self) -> Result<B, A>
-	where
-		B: Default,
-	{ unreachable!() 
-
-
-
-
-
-}
 }
 
 /// Handler for when a new account has been created.
@@ -1157,15 +1114,7 @@ impl<T: Decode> WrapperKeepOpaque<T> {
 
 }
 
-	/// Returns the encoded data.
-	pub fn encoded(&self) -> &[u8] { unreachable!() 
 
-}
-
-	/// Create from the given encoded `data`.
-	pub fn from_encoded(data: Vec<u8>) -> Self { unreachable!() 
-
-}
 }
 
 impl<T: Encode> EncodeLike for WrapperKeepOpaque<T> {}

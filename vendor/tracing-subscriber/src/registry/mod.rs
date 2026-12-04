@@ -352,46 +352,7 @@ where
         self.data.metadata().name()
     }
 
-    /// Returns a list of [fields] defined by the span.
-    ///
-    /// [fields]: tracing_core::field
-    pub fn fields(&self) -> &FieldSet { unreachable!() 
 
-}
-
-    /// Returns a `SpanRef` describing this span's parent, or `None` if this
-    /// span is the root of its trace tree.
-    pub fn parent(&self) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns an iterator over all parents of this span, starting with this span,
     /// ordered from leaf to root.

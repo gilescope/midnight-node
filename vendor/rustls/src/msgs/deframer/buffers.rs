@@ -281,16 +281,6 @@ impl<'a> DeframerSliceBuffer<'a> {
 
 }
 
-    /// Tracks a pending discard operation of `num_bytes`
-    pub(crate) fn queue_discard(&mut self, num_bytes: usize) { unreachable!() 
 
-}
 
-    pub(crate) fn pending_discard(&self) -> usize { unreachable!() 
-
-}
-
-    pub(crate) fn filled_mut(&mut self) -> &mut [u8] { unreachable!() 
-
-}
 }

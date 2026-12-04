@@ -46,38 +46,8 @@ pub fn split(a: Double) -> (Single, Single) { unreachable!()
 
 }
 
-/// Assumed as a given primitive.
-///
-/// Multiplication of two singles, which at most yields 1 double.
-pub fn mul_single(a: Single, b: Single) -> Double { unreachable!() 
 
 
-
-}
-
-/// Assumed as a given primitive.
-///
-/// Addition of two singles, which at most takes a single limb of result and a carry,
-/// returned as a tuple respectively.
-pub fn add_single(a: Single, b: Single) -> (Single, Single) { unreachable!() 
-
-
-
-
-
-}
-
-/// Assumed as a given primitive.
-///
-/// Division of double by a single limb. Always returns a double limb of quotient and a single
-/// limb of remainder.
-fn div_single(a: Double, b: Single) -> (Double, Single) { unreachable!() 
-
-
-
-
-
-}
 
 /// Simple wrapper around an infinitely large integer, represented as limbs of [`Single`].
 #[derive(Encode, Decode, Clone, Default)]
@@ -87,23 +57,7 @@ pub struct BigUint {
 }
 
 impl BigUint {
-	/// Create a new instance with `size` limbs. This prevents any number with zero limbs to be
-	/// created.
-	///
-	/// The behavior of the type is undefined with zero limbs.
-	pub fn with_capacity(size: usize) -> Self { unreachable!() 
 
-}
-
-	/// Raw constructor from custom limbs. If `limbs` is empty, `Zero::zero()` implementation is
-	/// used.
-	pub fn from_limbs(limbs: &[Single]) -> Self { unreachable!() 
-
-
-
-
-
-}
 
 	/// Number of limbs.
 	pub fn len(&self) -> usize { unreachable!() 
@@ -119,12 +73,6 @@ impl BigUint {
 
 }
 
-	/// A naive getter for limb at `index`. Note that the order is lsb -> msb.
-	pub fn checked_get(&self, index: usize) -> Option<Single> { unreachable!() 
-
-
-
-}
 
 	/// A naive setter for limb at `index`. Note that the order is lsb -> msb.
 	///
@@ -136,23 +84,7 @@ impl BigUint {
 
 }
 
-	/// returns the least significant limb of the number.
-	///
-	/// #### Panics
-	///
-	/// While the constructor of the type prevents this, this can panic if `self` has no digits.
-	pub fn lsb(&self) -> Single { unreachable!() 
 
-}
-
-	/// returns the most significant limb of the number.
-	///
-	/// #### Panics
-	///
-	/// While the constructor of the type prevents this, this can panic if `self` has no digits.
-	pub fn msb(&self) -> Single { unreachable!() 
-
-}
 
 	/// Strips zeros from the left side (the most significant limbs) of `self`, if any.
 	pub fn lstrip(&mut self) { unreachable!() 
@@ -169,18 +101,6 @@ impl BigUint {
 
 }
 
-	/// Zero-pad `self` from left to reach `size` limbs. Will not make any difference if `self`
-	/// is already bigger than `size` limbs.
-	pub fn lpad(&mut self, size: usize) { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 	/// Adds `self` with `other`. self and other do not have to have any particular size. Given
 	/// that the `n = max{size(self), size(other)}`, it will produce a number with `n + 1`
@@ -208,47 +128,6 @@ impl BigUint {
 
 }
 
-	/// Subtracts `other` from `self`. self and other do not have to have any particular size.
-	/// Given that the `n = max{size(self), size(other)}`, it will produce a number of size `n`.
-	///
-	/// If `other` is bigger than `self`, `Err(B - borrow)` is returned.
-	///
-	/// Taken from "The Art of Computer Programming" by D.E. Knuth, vol 2, chapter 4.
-	pub fn sub(self, other: &Self) -> Result<Self, Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Multiplies n-limb number `self` with m-limb number `other`.
 	///
@@ -285,159 +164,7 @@ impl BigUint {
 
 }
 
-	/// Divides `self` by a single limb `other`. This can be used in cases where the original
-	/// division cannot work due to the divisor (`other`) being just one limb.
-	///
-	/// Invariant: `other` cannot be zero.
-	pub fn div_unit(self, mut other: Single) -> Self { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Divides an `n + m` limb self by a `n` limb `other`. The result is a `m + 1` limb
-	/// quotient and a `n` limb remainder, if enabled by passing `true` in `rem` argument, both
-	/// in the form of an option's `Ok`.
-	///
-	/// - requires `other` to be stripped and have no leading zeros.
-	/// - requires `self` to be stripped and have no leading zeros.
-	/// - requires `other` to have at least two limbs.
-	/// - requires `self` to have a greater length compared to `other`.
-	///
-	/// All arguments are examined without being stripped for the above conditions. If any of
-	/// the above fails, `None` is returned.`
-	///
-	/// Taken from "The Art of Computer Programming" by D.E. Knuth, vol 2, chapter 4.
-	pub fn div(self, other: &Self, rem: bool) -> Option<(Self, Self)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl core::fmt::Debug for BigUint {

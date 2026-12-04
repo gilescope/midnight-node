@@ -427,38 +427,14 @@ where
 		})
 	}
 
-	/// returns a reference to the block import notification sinks
-	/// useful for test environments.
-	pub fn import_notification_sinks(&self) -> &NotificationSinks<BlockImportNotification<Block>> { unreachable!() 
 
-}
-
-	/// returns a reference to the finality notification sinks
-	/// useful for test environments.
-	pub fn finality_notification_sinks(&self) -> &NotificationSinks<FinalityNotification<Block>> { unreachable!() 
-
-}
 
 	/// Get a reference to the state at a given block.
 	pub fn state_at(&self, hash: Block::Hash) -> sp_blockchain::Result<B::State> {
 		self.backend.state_at(hash, TrieCacheContext::Untrusted)
 	}
 
-	/// Get the code at a given block.
-	///
-	/// This takes any potential substitutes into account, but ignores overrides.
-	pub fn code_at(&self, hash: Block::Hash) -> sp_blockchain::Result<Vec<u8>> { unreachable!() 
 
-}
-
-	/// Get the RuntimeVersion at a given block.
-	pub fn runtime_version_at(
-		&self,
-		hash: Block::Hash,
-		call_context: CallContext,
-	) -> sp_blockchain::Result<RuntimeVersion> { unreachable!() 
-
-}
 
 	/// Apply a checked and validated block to an operation.
 	fn apply_block(
@@ -1080,36 +1056,7 @@ where
 		Ok(())
 	}
 
-	/// Attempts to revert the chain by `n` blocks guaranteeing that no block is
-	/// reverted past the last finalized block. Returns the number of blocks
-	/// that were successfully reverted.
-	pub fn revert(&self, n: NumberFor<Block>) -> sp_blockchain::Result<NumberFor<Block>> { unreachable!() 
 
-
-}
-
-	/// Attempts to revert the chain by `n` blocks disregarding finality. This method will revert
-	/// any finalized blocks as requested and can potentially leave the node in an inconsistent
-	/// state. Other modules in the system that persist data and that rely on finality
-	/// (e.g. consensus parts) will be unaffected by the revert. Use this method with caution and
-	/// making sure that no other data needs to be reverted for consistency aside from the block
-	/// data. If `blacklist` is set to true, will also blacklist reverted blocks from finalizing
-	/// again. The blacklist is reset upon client restart.
-	///
-	/// Returns the number of blocks that were successfully reverted.
-	pub fn unsafe_revert(
-		&mut self,
-		n: NumberFor<Block>,
-		blacklist: bool,
-	) -> sp_blockchain::Result<NumberFor<Block>> { unreachable!() 
-
-
-
-
-
-
-
-}
 
 	/// Get blockchain info.
 	pub fn chain_info(&self) -> BlockchainInfo<Block> {
@@ -1157,48 +1104,6 @@ where
 		self.backend.blockchain().body(hash)
 	}
 
-	/// Gets the uncles of the block with `target_hash` going back `max_generation` ancestors.
-	pub fn uncles(
-		&self,
-		target_hash: Block::Hash,
-		max_generation: NumberFor<Block>,
-	) -> sp_blockchain::Result<Vec<Block::Hash>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<B, E, Block, RA> UsageProvider<Block> for Client<B, E, Block, RA>

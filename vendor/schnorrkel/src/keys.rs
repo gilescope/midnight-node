@@ -240,10 +240,6 @@ impl MiniSecretKey {
         self.expand(mode).into()
     }
 
-    /// Derive the `PublicKey` corresponding to this `MiniSecretKey`.
-    pub fn expand_to_public(&self, mode: ExpansionMode) -> PublicKey { unreachable!() 
-
-}
 
     /// Convert this secret key to a byte array.
     #[inline]
@@ -291,28 +287,6 @@ impl MiniSecretKey {
         Ok(MiniSecretKey(bits))
     }
 
-    /// Generate a `MiniSecretKey` from a `csprng`.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use rand::{Rng, rngs::OsRng};
-    /// use schnorrkel::{PublicKey, MiniSecretKey, Signature};
-    ///
-    /// let secret_key: MiniSecretKey = MiniSecretKey::generate_with(OsRng);
-    /// ```
-    ///
-    /// # Input
-    ///
-    /// A CSPRNG with a `fill_bytes()` method, e.g. `rand_chacha::ChaChaRng`
-    pub fn generate_with<R>(mut csprng: R) -> MiniSecretKey
-    where
-        R: CryptoRng + RngCore,
-    { unreachable!() 
-
-
-
-}
 
     /// Generate a `MiniSecretKey` from rand's `thread_rng`.
     ///
@@ -481,23 +455,6 @@ impl SecretKey {
         Ok(SecretKey { key, nonce })
     }
 
-    /// Convert this `SecretKey` into an array of 64 bytes, corresponding to
-    /// an Ed25519 expanded secret key.
-    ///
-    /// Returns an array of 64 bytes, with the first 32 bytes being
-    /// the secret scalar shifted ed25519 style, and the last 32 bytes
-    /// being the seed for nonces.
-    #[inline]
-    pub fn to_ed25519_bytes(&self) -> [u8; SECRET_KEY_LENGTH] { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /* Unused tooling removed to reduce dependencies.
     /// Convert this `SecretKey` into an Ed25519 expanded secret key.
@@ -508,62 +465,7 @@ impl SecretKey {
     }
     */
 
-    /// Construct an `SecretKey` from a slice of bytes, corresponding to
-    /// an Ed25519 expanded secret key.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use schnorrkel::{SecretKey, SECRET_KEY_LENGTH};
-    /// use hex_literal::hex;
-    ///
-    /// let secret = hex!("28b0ae221c6bb06856b287f60d7ea0d98552ea5a16db16956849aa371db3eb51fd190cce74df356432b410bd64682309d6dedb27c76845daf388557cbac3ca34");
-    /// let public = hex!("46ebddef8cd9bb167dc30878d7113b7e168e6f0646beffd77d69d39bad76b47a");
-    /// let secret_key = SecretKey::from_ed25519_bytes(&secret[..]).unwrap();
-    /// assert_eq!(secret_key.to_public().to_bytes(), public);
-    /// ```
-    #[inline]
-    pub fn from_ed25519_bytes(bytes: &[u8]) -> SignatureResult<SecretKey> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Generate an "unbiased" `SecretKey` directly from a user
-    /// suplied `csprng` uniformly, bypassing the `MiniSecretKey`
-    /// layer.
-    pub fn generate_with<R>(mut csprng: R) -> SecretKey
-    where
-        R: CryptoRng + RngCore,
-    { unreachable!() 
-
-
-
-
-
-}
 
     /// Generate an "unbiased" `SecretKey` directly,
     /// bypassing the `MiniSecretKey` layer.
@@ -814,94 +716,8 @@ impl Keypair {
 
 }
 
-    /// Serialize `Keypair` to bytes with Ed25519 secret key format.
-    ///
-    /// # Returns
-    ///
-    /// A byte array `[u8; KEYPAIR_LENGTH]` consisting of first a
-    /// `SecretKey` serialized like Ed25519, and next the Ristterro
-    /// `PublicKey`
-    ///
-    ///
-    pub fn to_half_ed25519_bytes(&self) -> [u8; KEYPAIR_LENGTH] { unreachable!() 
 
 
-
-
-
-}
-
-    /// Deserialize a `Keypair` from bytes with Ed25519 style `SecretKey` format.
-    ///
-    /// # Inputs
-    ///
-    /// * `bytes`: an `&[u8]` representing the scalar for the secret key, and a
-    ///   compressed Ristretto point, both as bytes.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use schnorrkel::{Keypair, KEYPAIR_LENGTH};
-    /// use hex_literal::hex;
-    ///
-    /// let keypair_bytes = hex!("28b0ae221c6bb06856b287f60d7ea0d98552ea5a16db16956849aa371db3eb51fd190cce74df356432b410bd64682309d6dedb27c76845daf388557cbac3ca3446ebddef8cd9bb167dc30878d7113b7e168e6f0646beffd77d69d39bad76b47a");
-    /// let keypair: Keypair = Keypair::from_half_ed25519_bytes(&keypair_bytes[..]).unwrap();
-    /// assert_eq!(&keypair_bytes[..], & keypair.to_half_ed25519_bytes()[..]);
-    /// ```
-    ///
-    /// # Returns
-    ///
-    /// A `Result` whose okay value is an EdDSA `Keypair` or whose error value
-    /// is an `SignatureError` describing the error that occurred.
-    pub fn from_half_ed25519_bytes(bytes: &[u8]) -> SignatureResult<Keypair> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Generate a Ristretto Schnorr `Keypair` directly,
-    /// bypassing the `MiniSecretKey` layer.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # fn main() {
-    ///
-    /// use rand::{Rng, rngs::OsRng};
-    /// # #[cfg(feature = "getrandom")]
-    /// use schnorrkel::Keypair;
-    /// use schnorrkel::Signature;
-    ///
-    /// # #[cfg(feature = "getrandom")]
-    /// let keypair: Keypair = Keypair::generate_with(OsRng);
-    ///
-    /// # }
-    /// ```
-    ///
-    /// # Input
-    ///
-    /// A CSPRNG with a `fill_bytes()` method, e.g. `rand_chacha::ChaChaRng`.
-    ///
-    /// We generate a `SecretKey` directly bypassing `MiniSecretKey`,
-    /// so our secret keys do not satisfy the high bit "clamping"
-    /// imposed on Ed25519 keys.
-    pub fn generate_with<R>(csprng: R) -> Keypair
-    where
-        R: CryptoRng + RngCore,
-    { unreachable!() 
-
-
-
-
-}
 
     /// Generate a Ristretto Schnorr `Keypair` directly, from a user
     /// suplied `csprng`, bypassing the `MiniSecretKey` layer.

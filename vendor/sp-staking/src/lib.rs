@@ -411,64 +411,7 @@ impl<
 		Balance: HasCompact + AtLeast32BitUnsigned + Copy + codec::MaxEncodedLen,
 	> Exposure<AccountId, Balance>
 {
-	/// Splits self into two instances of exposures.
-	///
-	/// `n_others` individual exposures are consumed from self and returned as part of the new
-	/// exposure.
-	///
-	/// Since this method splits `others` of a single exposure, `total.own` will be the same for
-	/// both `self` and the returned exposure.
-	pub fn split_others(&mut self, n_others: u32) -> Self { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Converts an `Exposure` into `PagedExposureMetadata` and multiple chunks of
-	/// `IndividualExposure` with each chunk having maximum of `page_size` elements.
-	pub fn into_pages(
-		self,
-		page_size: Page,
-	) -> (PagedExposureMetadata<Balance>, Vec<ExposurePage<AccountId, Balance>>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A snapshot of the stake backing a single validator in the system.
@@ -543,29 +486,6 @@ where
 		+ Copy
 		+ sp_runtime::traits::Debug,
 {
-	/// Consumes self and returns the result of the metadata updated with `other_balances` and
-	/// of adding `other_num` nominators to the metadata.
-	///
-	/// `Max` is a getter of the maximum number of nominators per page.
-	pub fn update_with<Max: sp_core::Get<u32>>(
-		self,
-		others_balance: Balance,
-		others_num: u32,
-	) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A type that belongs only in the context of an `Agent`.

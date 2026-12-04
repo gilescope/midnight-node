@@ -98,17 +98,6 @@ impl<'msg, M: AsRef<[u8]> + ?Sized> From<(VerificationKeyBytes, Signature, &'msg
 }
 
 impl Item {
-    /// Perform non-batched verification of this `Item`.
-    ///
-    /// This is useful (in combination with `Item::clone`) for implementing fallback
-    /// logic when batch verification fails. In contrast to
-    /// [`VerificationKey::verify`](crate::VerificationKey::verify), which requires
-    /// borrowing the message data, the `Item` type is unlinked from the lifetime of
-    /// the message.
-    pub fn verify_single(self) -> Result<(), Error> { unreachable!() 
-
-
-}
 }
 
 /// A batch verification context.
@@ -127,90 +116,5 @@ impl Verifier {
 
 }
 
-    /// Queue a (key, signature, message) tuple for verification.
-    pub fn queue<I: Into<Item>>(&mut self, item: I) { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-    /// Perform batch verification, returning `Ok(())` if all signatures were
-    /// valid and `Err` otherwise.
-    #[allow(non_snake_case)]
-    pub fn verify<R: RngCore + CryptoRng>(self, mut rng: R) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

@@ -119,10 +119,6 @@ impl Label {
         }
     }
 
-    /// Returns true if this label is the wildcard, '*', label
-    pub fn is_wildcard(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns the lenght in bytes of this label
     pub fn len(&self) -> usize { unreachable!() 
@@ -141,10 +137,6 @@ impl Label {
         &self.0
     }
 
-    /// Performs the equivalence operation disregarding case
-    pub fn eq_ignore_ascii_case(&self, other: &Self) -> bool { unreachable!() 
-
-}
 
     /// compares with the other label, ignoring case
     pub fn cmp_with_f<F: LabelCmp>(&self, other: &Self) -> Ordering {
@@ -161,21 +153,7 @@ impl Label {
         self.0.len().cmp(&other.0.len())
     }
 
-    /// Performs the conversion to utf8 from IDNA as necessary, see `fmt` for more details
-    pub fn to_utf8(&self) -> String { unreachable!() 
 
-}
-
-    /// Converts this label to safe ascii, escaping characters as necessary
-    ///
-    /// If this is an IDNA, punycode, label, then the xn-- prefix will be maintained as ascii
-    pub fn to_ascii(&self) -> String { unreachable!() 
-
-
-
-
-
-}
 
     /// Writes this label to safe ascii, escaping characters as necessary
     pub fn write_ascii<W: Write>(&self, f: &mut W) -> Result<(), fmt::Error> {

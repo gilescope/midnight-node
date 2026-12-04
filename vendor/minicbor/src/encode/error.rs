@@ -72,36 +72,14 @@ impl<E> Error<E> {
 
 }
 
-    pub fn is_message(&self) -> bool { unreachable!() 
 
-}
-
-    pub fn is_write(&self) -> bool { unreachable!() 
-
-}
 
     #[cfg(feature = "alloc")]
     pub fn is_custom(&self) -> bool { unreachable!() 
 
 }
 
-    /// Extract the inner `Write` error if possible.
-    pub fn as_write(&self) -> Option<&E> { unreachable!() 
 
-
-
-
-
-}
-
-    /// Consume this error and return the inner `Write` error if possible.
-    pub fn into_write(self) -> Option<E> { unreachable!() 
-
-
-
-
-
-}
 }
 
 /// Internal error representation.

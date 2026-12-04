@@ -453,50 +453,6 @@ where
     B: ByteSlice,
     T: KnownLayout<PointerMetadata = usize> + Immutable + ?Sized,
 {
-    /// Constructs a `Ref` from the given bytes with DST length equal to `count`
-    /// without copying.
-    ///
-    /// This method attempts to return a `Ref` to the prefix of `source`
-    /// interpreted as a `T` with `count` trailing elements, and a reference to
-    /// the remaining bytes. If the length of `source` is not equal to the size
-    /// of `Self` with `count` elements, or if `source` is not appropriately
-    /// aligned, this returns `Err`. If [`T: Unaligned`][t-unaligned], you can
-    /// [infallibly discard the alignment error][size-error-from].
-    ///
-    /// [t-unaligned]: crate::Unaligned
-    /// [size-error-from]: error/struct.SizeError.html#method.from-1
-    ///
-    /// # Compile-Time Assertions
-    ///
-    /// This method cannot yet be used on unsized types whose dynamically-sized
-    /// component is zero-sized. Attempting to use this method on such types
-    /// results in a compile-time assertion error; e.g.:
-    ///
-    /// ```compile_fail,E0080
-    /// use zerocopy::*;
-    /// # use zerocopy_derive::*;
-    ///
-    /// #[derive(Immutable, KnownLayout)]
-    /// #[repr(C)]
-    /// struct ZSTy {
-    ///     leading_sized: u16,
-    ///     trailing_dst: [()],
-    /// }
-    ///
-    /// let _ = Ref::<_, ZSTy>::from_bytes_with_elems(&b"UU"[..], 42); // ⚠ Compile Error!
-    /// ```
-    #[inline]
-    pub fn from_bytes_with_elems(source: B, count: usize) -> Result<Ref<B, T>, CastError<B, T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<B, T> Ref<B, T>
@@ -712,17 +668,6 @@ where
     B: ByteSlice,
     T: ?Sized,
 {
-    /// Gets the underlying bytes.
-    ///
-    /// Note: this is an associated function, which means that you have to call
-    /// it as `Ref::bytes(r)` instead of `r.bytes()`. This is so that there is
-    /// no conflict with a method on the inner type.
-    #[inline]
-    pub fn bytes(r: &Self) -> &[u8] { unreachable!() 
-
-
-
-}
 }
 
 impl<B, T> Ref<B, T>
@@ -730,17 +675,6 @@ where
     B: ByteSliceMut,
     T: ?Sized,
 {
-    /// Gets the underlying bytes mutably.
-    ///
-    /// Note: this is an associated function, which means that you have to call
-    /// it as `Ref::bytes_mut(r)` instead of `r.bytes_mut()`. This is so that
-    /// there is no conflict with a method on the inner type.
-    #[inline]
-    pub fn bytes_mut(r: &mut Self) -> &mut [u8] { unreachable!() 
-
-
-
-}
 }
 
 impl<B, T> Ref<B, T>

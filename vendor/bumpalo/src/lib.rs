@@ -438,12 +438,6 @@ pub(crate) unsafe fn round_up_to_unchecked(n: usize, divisor: usize) -> usize {
     }
 }
 
-#[inline]
-pub(crate) fn round_down_to(n: usize, divisor: usize) -> usize { unreachable!() 
-
-
-
-}
 
 /// Same as `round_down_to` but preserves pointer provenance.
 #[inline]
@@ -544,17 +538,6 @@ impl Bump<1> {
         Self::with_capacity(0)
     }
 
-    /// Attempt to construct a new arena to bump allocate into.
-    ///
-    /// ## Example
-    ///
-    /// ```
-    /// let bump = bumpalo::Bump::try_new();
-    /// # let _ = bump.unwrap();
-    /// ```
-    pub fn try_new() -> Result<Self, AllocErr> { unreachable!() 
-
-}
 
     /// Construct a new arena with the specified byte capacity to bump allocate
     /// into.
@@ -638,39 +621,6 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
         }
     }
 
-    /// Create a new `Bump` that enforces a minimum alignment and starts with
-    /// room for at least `capacity` bytes.
-    ///
-    /// The minimum alignment must be a power of two and no larger than `16`.
-    ///
-    /// Enforcing a minimum alignment can speed up allocation of objects with
-    /// alignment less than or equal to the minimum alignment. This comes at the
-    /// cost of introducing otherwise-unnecessary padding between allocations of
-    /// objects with alignment less than the minimum.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// type BumpAlign8 = bumpalo::Bump<8>;
-    /// let mut bump = BumpAlign8::with_min_align_and_capacity(8 * 100);
-    /// for x in 0..100_u64 {
-    ///     let x = bump.alloc(x);
-    ///     assert_eq!((x as *mut _ as usize) % 8, 0, "x is aligned to 8");
-    /// }
-    /// assert_eq!(
-    ///     bump.iter_allocated_chunks().count(), 1,
-    ///     "initial chunk had capacity for all allocations",
-    /// );
-    /// ```
-    ///
-    /// # Panics
-    ///
-    /// Panics on invalid minimum alignments.
-    ///
-    /// Panics if allocating the initial capacity fails.
-    pub fn with_min_align_and_capacity(capacity: usize) -> Self { unreachable!() 
-
-}
 
     /// Create a new `Bump` that enforces a minimum alignment and starts with
     /// room for at least `capacity` bytes.
@@ -739,23 +689,6 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
         })
     }
 
-    /// Get this bump arena's minimum alignment.
-    ///
-    /// All objects allocated in this arena get aligned to this value.
-    ///
-    /// ## Example
-    ///
-    /// ```
-    /// let bump2 = bumpalo::Bump::<2>::with_min_align();
-    /// assert_eq!(bump2.min_align(), 2);
-    ///
-    /// let bump4 = bumpalo::Bump::<4>::with_min_align();
-    /// assert_eq!(bump4.min_align(), 4);
-    /// ```
-    #[inline]
-    pub fn min_align(&self) -> usize { unreachable!() 
-
-}
 
     /// The allocation limit for this arena in bytes.
     ///
@@ -778,24 +711,6 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
         self.allocation_limit.get()
     }
 
-    /// Set the allocation limit in bytes for this arena.
-    ///
-    /// The allocation limit is only enforced when allocating new backing chunks for
-    /// a `Bump`. Updating the allocation limit will not affect existing allocations
-    /// or any future allocations within the `Bump`'s current chunk.
-    ///
-    /// ## Example
-    ///
-    /// ```
-    /// let bump = bumpalo::Bump::with_capacity(0);
-    ///
-    /// bump.set_allocation_limit(Some(0));
-    ///
-    /// assert!(bump.try_alloc(5).is_err());
-    /// ```
-    pub fn set_allocation_limit(&self, limit: Option<usize>) { unreachable!() 
-
-}
 
     /// How much headroom an arena has before it hits its allocation
     /// limit.
@@ -1980,24 +1895,6 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
         }
     }
 
-    /// Gets the remaining capacity in the current chunk (in bytes).
-    ///
-    /// ## Example
-    ///
-    /// ```
-    /// use bumpalo::Bump;
-    ///
-    /// let bump = Bump::with_capacity(100);
-    ///
-    /// let capacity = bump.chunk_capacity();
-    /// assert!(capacity >= 100);
-    /// ```
-    pub fn chunk_capacity(&self) -> usize { unreachable!() 
-
-
-
-
-}
 
     /// Slow path allocation for when we need to allocate a new chunk from the
     /// parent bump set because there isn't enough room in our current chunk.
@@ -2063,121 +1960,7 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
         }
     }
 
-    /// Returns an iterator over each chunk of allocated memory that
-    /// this arena has bump allocated into.
-    ///
-    /// The chunks are returned ordered by allocation time, with the most
-    /// recently allocated chunk being returned first, and the least recently
-    /// allocated chunk being returned last.
-    ///
-    /// The values inside each chunk are also ordered by allocation time, with
-    /// the most recent allocation being earlier in the slice, and the least
-    /// recent allocation being towards the end of the slice.
-    ///
-    /// ## Safety
-    ///
-    /// Because this method takes `&mut self`, we know that the bump arena
-    /// reference is unique and therefore there aren't any active references to
-    /// any of the objects we've allocated in it either. This potential aliasing
-    /// of exclusive references is one common footgun for unsafe code that we
-    /// don't need to worry about here.
-    ///
-    /// However, there could be regions of uninitialized memory used as padding
-    /// between allocations, which is why this iterator has items of type
-    /// `[MaybeUninit<u8>]`, instead of simply `[u8]`.
-    ///
-    /// The only way to guarantee that there is no padding between allocations
-    /// or within allocated objects is if all of these properties hold:
-    ///
-    /// 1. Every object allocated in this arena has the same alignment,
-    ///    and that alignment is at most 16.
-    /// 2. Every object's size is a multiple of its alignment.
-    /// 3. None of the objects allocated in this arena contain any internal
-    ///    padding.
-    ///
-    /// If you want to use this `iter_allocated_chunks` method, it is *your*
-    /// responsibility to ensure that these properties hold before calling
-    /// `MaybeUninit::assume_init` or otherwise reading the returned values.
-    ///
-    /// Finally, you must also ensure that any values allocated into the bump
-    /// arena have not had their `Drop` implementations called on them,
-    /// e.g. after dropping a [`bumpalo::boxed::Box<T>`][crate::boxed::Box].
-    ///
-    /// ## Example
-    ///
-    /// ```
-    /// let mut bump = bumpalo::Bump::new();
-    ///
-    /// // Allocate a bunch of `i32`s in this bump arena, potentially causing
-    /// // additional memory chunks to be reserved.
-    /// for i in 0..10000 {
-    ///     bump.alloc(i);
-    /// }
-    ///
-    /// // Iterate over each chunk we've bump allocated into. This is safe
-    /// // because we have only allocated `i32`s in this arena, which fulfills
-    /// // the above requirements.
-    /// for ch in bump.iter_allocated_chunks() {
-    ///     println!("Used a chunk that is {} bytes long", ch.len());
-    ///     println!("The first byte is {:?}", unsafe {
-    ///         ch[0].assume_init()
-    ///     });
-    /// }
-    ///
-    /// // Within a chunk, allocations are ordered from most recent to least
-    /// // recent. If we allocated 'a', then 'b', then 'c', when we iterate
-    /// // through the chunk's data, we get them in the order 'c', then 'b',
-    /// // then 'a'.
-    ///
-    /// bump.reset();
-    /// bump.alloc(b'a');
-    /// bump.alloc(b'b');
-    /// bump.alloc(b'c');
-    ///
-    /// assert_eq!(bump.iter_allocated_chunks().count(), 1);
-    /// let chunk = bump.iter_allocated_chunks().nth(0).unwrap();
-    /// assert_eq!(chunk.len(), 3);
-    ///
-    /// // Safe because we've only allocated `u8`s in this arena, which
-    /// // fulfills the above requirements.
-    /// unsafe {
-    ///     assert_eq!(chunk[0].assume_init(), b'c');
-    ///     assert_eq!(chunk[1].assume_init(), b'b');
-    ///     assert_eq!(chunk[2].assume_init(), b'a');
-    /// }
-    /// ```
-    pub fn iter_allocated_chunks(&mut self) -> ChunkIter<'_, MIN_ALIGN> { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Returns an iterator over raw pointers to chunks of allocated memory that
-    /// this arena has bump allocated into.
-    ///
-    /// This is an unsafe version of [`iter_allocated_chunks()`](Bump::iter_allocated_chunks),
-    /// with the caller responsible for safe usage of the returned pointers as
-    /// well as ensuring that the iterator is not invalidated by new
-    /// allocations.
-    ///
-    /// ## Safety
-    ///
-    /// Allocations from this arena must not be performed while the returned
-    /// iterator is alive. If reading the chunk data (or casting to a reference)
-    /// the caller must ensure that there exist no mutable references to
-    /// previously allocated data.
-    ///
-    /// In addition, all of the caveats when reading the chunk data from
-    /// [`iter_allocated_chunks()`](Bump::iter_allocated_chunks) still apply.
-    pub unsafe fn iter_allocated_chunks_raw(&self) -> ChunkRawIter<'_, MIN_ALIGN> { unreachable!() 
-
-
-
-
-}
 
     /// Calculates the number of bytes currently allocated across all chunks in
     /// this bump arena.
@@ -2207,15 +1990,6 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
         unsafe { footer.as_ref().allocated_bytes }
     }
 
-    /// Calculates the number of bytes requested from the Rust allocator for this `Bump`.
-    ///
-    /// This number is equal to the [`allocated_bytes()`](Self::allocated_bytes) plus
-    /// the size of the bump metadata.
-    pub fn allocated_bytes_including_metadata(&self) -> usize { unreachable!() 
-
-
-
-}
 
     #[inline]
     unsafe fn is_last_allocation(&self, ptr: NonNull<u8>) -> bool { unreachable!() 
@@ -2242,133 +2016,7 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
 
 }
 
-    #[inline]
-    unsafe fn shrink(
-        &self,
-        ptr: NonNull<u8>,
-        old_layout: Layout,
-        new_layout: Layout,
-    ) -> Result<NonNull<u8>, AllocErr> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    unsafe fn grow(
-        &self,
-        ptr: NonNull<u8>,
-        old_layout: Layout,
-        new_layout: Layout,
-    ) -> Result<NonNull<u8>, AllocErr> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// An iterator over each chunk of allocated memory that

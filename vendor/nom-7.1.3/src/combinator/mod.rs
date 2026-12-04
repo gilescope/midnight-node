@@ -19,39 +19,7 @@ use crate::traits::{Compare, CompareResult, Offset, Slice};
 #[cfg(test)]
 mod tests;
 
-/// Return the remaining input.
-///
-/// ```rust
-/// # use nom::error::ErrorKind;
-/// use nom::combinator::rest;
-/// assert_eq!(rest::<_,(_, ErrorKind)>("abc"), Ok(("", "abc")));
-/// assert_eq!(rest::<_,(_, ErrorKind)>(""), Ok(("", "")));
-/// ```
-#[inline]
-pub fn rest<T, E: ParseError<T>>(input: T) -> IResult<T, T, E>
-where
-  T: Slice<RangeFrom<usize>>,
-  T: InputLength,
-{ unreachable!() 
 
-}
-
-/// Return the length of the remaining input.
-///
-/// ```rust
-/// # use nom::error::ErrorKind;
-/// use nom::combinator::rest_len;
-/// assert_eq!(rest_len::<_,(_, ErrorKind)>("abc"), Ok(("abc", 3)));
-/// assert_eq!(rest_len::<_,(_, ErrorKind)>(""), Ok(("", 0)));
-/// ```
-#[inline]
-pub fn rest_len<T, E: ParseError<T>>(input: T) -> IResult<T, usize, E>
-where
-  T: InputLength,
-{ unreachable!() 
-
-
-}
 
 /// Maps a function on the result of a parser.
 ///

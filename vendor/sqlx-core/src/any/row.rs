@@ -78,63 +78,6 @@ impl AnyRow {
     // on this function as the `Any` driver gains support for more types.
     //
     // Also `column_names` needs to be passed by the driver to avoid making deep copies.
-    #[doc(hidden)]
-    pub fn map_from<'a, R: Row>(
-        row: &'a R,
-        column_names: Arc<crate::HashMap<UStr, usize>>,
-    ) -> Result<Self, Error>
-    where
-        usize: ColumnIndex<R>,
-        AnyTypeInfo: for<'b> TryFrom<&'b <R::Database as Database>::TypeInfo, Error = Error>,
-        AnyColumn: for<'b> TryFrom<&'b <R::Database as Database>::Column, Error = Error>,
-        bool: Type<R::Database> + Decode<'a, R::Database>,
-        i16: Type<R::Database> + Decode<'a, R::Database>,
-        i32: Type<R::Database> + Decode<'a, R::Database>,
-        i64: Type<R::Database> + Decode<'a, R::Database>,
-        f32: Type<R::Database> + Decode<'a, R::Database>,
-        f64: Type<R::Database> + Decode<'a, R::Database>,
-        String: Type<R::Database> + Decode<'a, R::Database>,
-        Vec<u8>: Type<R::Database> + Decode<'a, R::Database>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 fn decode<'r, DB: Database, T: Decode<'r, DB>>(

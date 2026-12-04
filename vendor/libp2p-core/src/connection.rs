@@ -49,10 +49,6 @@ impl Endpoint {
         matches!(self, Endpoint::Dialer)
     }
 
-    /// Is this endpoint a listener?
-    pub fn is_listener(self) -> bool { unreachable!() 
-
-}
 }
 
 /// The endpoint roles associated with an established peer-to-peer connection.
@@ -113,43 +109,9 @@ impl From<ConnectedPoint> for Endpoint {
 }
 
 impl ConnectedPoint {
-    /// Turns the `ConnectedPoint` into the corresponding `Endpoint`.
-    pub fn to_endpoint(&self) -> Endpoint { unreachable!() 
 
 
 
-
-}
-
-    /// Returns true if we are `Dialer`.
-    pub fn is_dialer(&self) -> bool { unreachable!() 
-
-
-
-
-}
-
-    /// Returns true if we are `Listener`.
-    pub fn is_listener(&self) -> bool { unreachable!() 
-
-
-
-
-}
-
-    /// Returns true if the connection is relayed.
-    pub fn is_relayed(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns the address of the remote stored in this struct.
     ///

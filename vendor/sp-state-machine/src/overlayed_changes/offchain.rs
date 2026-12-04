@@ -75,10 +75,6 @@ impl OffchainOverlayedChanges {
 
 }
 
-	/// Reference to inner change set.
-	pub fn overlay(&self) -> &OverlayedMap<(Vec<u8>, Vec<u8>), OffchainOverlayedChange> { unreachable!() 
-
-}
 
 	/// Mutable reference to inner change set.
 	pub fn overlay_mut(

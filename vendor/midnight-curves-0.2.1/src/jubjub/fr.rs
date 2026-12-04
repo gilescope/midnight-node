@@ -400,25 +400,6 @@ impl Fr {
 
 }
 
-    /// Exponentiates `self` by `by`, where `by` is a
-    /// little-endian order integer exponent.
-    ///
-    /// **This operation is variable time with respect
-    /// to the exponent.** If the exponent is fixed,
-    /// this operation is effectively constant time.
-    pub fn pow_vartime(&self, by: &[u64; 4]) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Computes the multiplicative inverse of this element,
     /// failing if the element is zero.

@@ -170,9 +170,6 @@ impl TableId {
 		format!("index_{:02}_{}", self.col(), self.index_bits())
 	}
 
-	pub fn is_file_name(col: ColId, name: &str) -> bool { unreachable!() 
-
-}
 
 	pub fn as_u16(&self) -> u16 {
 		self.0
@@ -253,12 +250,6 @@ impl IndexTable {
 		Ok(try_io!(Ok(ptr)))
 	}
 
-	fn chunk_entries_at(index: u64, map: &Mmap) -> Result<&[Entry; CHUNK_ENTRIES]> { unreachable!() 
-
-
-
-
-}
 	#[cfg(target_arch = "x86_64")]
 	fn find_entry(&self, key_prefix: u64, sub_index: usize, chunk: &Chunk) -> (Entry, usize) {
 		self.find_entry_sse2(key_prefix, sub_index, chunk)
@@ -371,27 +362,6 @@ impl IndexTable {
 		Ok(EMPTY_ENTRIES)
 	}
 
-	pub fn sorted_entries(&self) -> Result<Vec<Entry>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	#[inline(always)]
 	fn transmute_chunk(chunk: &Chunk) -> &[Entry; CHUNK_ENTRIES] {

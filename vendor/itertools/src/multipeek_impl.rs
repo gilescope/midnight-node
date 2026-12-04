@@ -36,10 +36,6 @@ impl<I> MultiPeek<I>
 where
     I: Iterator,
 {
-    /// Reset the peeking “cursor”
-    pub fn reset_peek(&mut self) { unreachable!() 
-
-}
 }
 
 impl<I: Iterator> MultiPeek<I> {

@@ -185,44 +185,8 @@ impl<K, V> Core<K, V> {
 
 }
 
-    #[track_caller]
-    pub(crate) fn split_off(&mut self, at: usize) -> Self { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-    #[track_caller]
-    pub(crate) fn split_splice<R>(&mut self, range: R) -> (Self, vec::IntoIter<Bucket<K, V>>)
-    where
-        R: RangeBounds<usize>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Append from another map without checking whether items already exist.
-    pub(crate) fn append_unchecked(&mut self, other: &mut Self) { unreachable!() 
-
-
-
-
-}
 
     /// Reserve capacity for `additional` more key-value pairs.
     pub(crate) fn reserve(&mut self, additional: usize) {
@@ -233,55 +197,10 @@ impl<K, V> Core<K, V> {
         }
     }
 
-    /// Reserve capacity for `additional` more key-value pairs, without over-allocating.
-    pub(crate) fn reserve_exact(&mut self, additional: usize) { unreachable!() 
-
-
-}
-
-    /// Try to reserve capacity for `additional` more key-value pairs.
-    pub(crate) fn try_reserve(&mut self, additional: usize) -> Result<(), TryReserveError> { unreachable!() 
 
 
 
 
-
-
-
-
-
-}
-
-    /// Try to reserve entries capacity, rounded up to match the indices
-    fn try_reserve_entries(&mut self, additional: usize) -> Result<(), TryReserveError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Try to reserve capacity for `additional` more key-value pairs, without over-allocating.
-    pub(crate) fn try_reserve_exact(&mut self, additional: usize) -> Result<(), TryReserveError> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Shrink the capacity of the map with a lower bound
-    pub(crate) fn shrink_to(&mut self, min_capacity: usize) { unreachable!() 
-
-
-
-}
 
     /// Remove the last key-value pair
     pub(crate) fn pop(&mut self) -> Option<(K, V)> {
@@ -303,14 +222,6 @@ impl<K, V> Core<K, V> {
         self.indices.find(hash.get(), eq).copied()
     }
 
-    /// Return the index in `entries` where an equivalent key can be found
-    pub(crate) fn get_index_of_raw<F>(&self, hash: HashValue, mut is_match: F) -> Option<usize>
-    where
-        F: FnMut(&K) -> bool,
-    { unreachable!() 
-
-
-}
 
     /// Append a key-value pair to `entries`,
     /// *without* checking whether it already exists.
@@ -344,37 +255,6 @@ impl<K, V> Core<K, V> {
         }
     }
 
-    /// Same as `insert_full`, except it also replaces the key
-    pub(crate) fn replace_full(
-        &mut self,
-        hash: HashValue,
-        key: K,
-        value: V,
-    ) -> (usize, Option<(K, V)>)
-    where
-        K: Eq,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Remove an entry by shifting all entries that follow it
     pub(crate) fn shift_remove_full<Q>(&mut self, hash: HashValue, key: &Q) -> Option<(usize, K, V)>
@@ -398,82 +278,13 @@ impl<K, V> Core<K, V> {
         Some((index, key, value))
     }
 
-    /// Erase `start..end` from `indices`, and shift `end..` indices down to `start..`
-    ///
-    /// All of these items should still be at their original location in `entries`.
-    /// This is used by `drain`, which will let `Vec::drain` do the work on `entries`.
-    fn erase_indices(&mut self, start: usize, end: usize) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub(crate) fn retain_in_order<F>(&mut self, mut keep: F)
-    where
-        F: FnMut(&mut K, &mut V) -> bool,
-    { unreachable!() 
-
-
-
-
-
-}
 
     fn rebuild_hash_table(&mut self) {
         self.indices.clear();
         insert_bulk_no_grow(&mut self.indices, &self.entries);
     }
 
-    pub(crate) fn reverse(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Reserve entries capacity, rounded up to match the indices
     #[inline]
@@ -499,60 +310,8 @@ impl<K, V> Core<K, V> {
         &mut self.entries[i]
     }
 
-    /// Replaces the key at the given index,
-    /// *without* checking whether it already exists.
-    #[track_caller]
-    pub(crate) fn replace_index_unique(&mut self, index: usize, hash: HashValue, key: K) -> K { unreachable!() 
 
 
-
-
-
-
-
-
-
-}
-
-    /// Insert a key-value pair in `entries` at a particular index,
-    /// *without* checking whether it already exists.
-    pub(crate) fn shift_insert_unique(
-        &mut self,
-        index: usize,
-        hash: HashValue,
-        key: K,
-        value: V,
-    ) -> &mut Bucket<K, V> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Remove an entry by shifting all entries that follow it
-    pub(crate) fn shift_remove_index(&mut self, index: usize) -> Option<(K, V)> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Remove an entry by shifting all entries that follow it
     ///
@@ -566,16 +325,6 @@ impl<K, V> Core<K, V> {
         (entry.key, entry.value)
     }
 
-    /// Remove an entry by swapping it with the last
-    pub(crate) fn swap_remove_index(&mut self, index: usize) -> Option<(K, V)> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Finish removing an entry by swapping it with the last
     ///
@@ -618,77 +367,9 @@ impl<K, V> Core<K, V> {
         }
     }
 
-    /// Increment all indices in the range `start..end`.
-    ///
-    /// The index `end` should not exist in `self.indices`.
-    /// All entries should still be in their original positions.
-    fn increment_indices(&mut self, start: usize, end: usize) { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    #[track_caller]
-    pub(super) fn move_index(&mut self, from: usize, to: usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn move_index_inner(&mut self, from: usize, to: usize) { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    #[track_caller]
-    pub(crate) fn swap_indices(&mut self, a: usize, b: usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[test]

@@ -197,11 +197,6 @@ impl DecInt {
 
 }
 
-    /// Construct a new path component from a file descriptor.
-    #[inline]
-    pub fn from_fd<Fd: AsFd>(fd: Fd) -> Self { unreachable!() 
-
-}
 
     /// Return the raw byte buffer as a `&str`.
     #[inline]
@@ -211,30 +206,7 @@ impl DecInt {
 
 }
 
-    /// Return the raw byte buffer as a `&CStr`.
-    #[inline]
-    pub fn as_c_str(&self) -> &CStr { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Return the raw byte buffer including the NUL byte.
-    #[inline]
-    pub fn as_bytes_with_nul(&self) -> &[u8] { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Return the raw byte buffer.
     #[inline]

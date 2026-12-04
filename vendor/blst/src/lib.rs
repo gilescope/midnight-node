@@ -147,13 +147,6 @@ impl core::ops::MulAssign for blst_fp12 {
 }
 
 impl blst_fp12 {
-    pub fn miller_loop(q: &blst_p2_affine, p: &blst_p1_affine) -> Self { unreachable!() 
-
-
-
-
-
-}
 
     #[cfg(not(feature = "std"))]
     pub fn miller_loop_n(q: &[blst_p2_affine], p: &[blst_p1_affine]) -> Self { unreachable!() 
@@ -230,51 +223,15 @@ impl blst_fp12 {
 
 }
 
-    pub fn final_exp(&self) -> Self { unreachable!() 
 
-
-
-
-
-}
-
-    pub fn in_group(&self) -> bool { unreachable!() 
-
-}
 
     pub fn finalverify(a: &Self, b: &Self) -> bool { unreachable!() 
 
 }
 
-    pub fn to_bendian(&self) -> [u8; 48 * 12] { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl blst_scalar {
-    pub fn hash_to(msg: &[u8], dst: &[u8]) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[derive(Debug)]
@@ -292,22 +249,6 @@ impl Pairing {
 
 }
 
-    pub fn init(&mut self, hash_or_encode: bool, dst: &[u8]) { unreachable!() 
-
-
-
-
-
-
-
-
-}
-    fn ctx(&mut self) -> *mut blst_pairing { unreachable!() 
-
-}
-    fn const_ctx(&self) -> *const blst_pairing { unreachable!() 
-
-}
 
     pub fn aggregate(
         &mut self,
@@ -464,37 +405,9 @@ impl Pairing {
 
 }
 
-    pub fn raw_aggregate(&mut self, q: &blst_p2_affine, p: &blst_p1_affine) { unreachable!() 
 
 }
 
-    pub fn as_fp12(&mut self) -> blst_fp12 { unreachable!() 
-
-}
-}
-
-pub fn uniq(msgs: &[&[u8]]) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(feature = "std")]
 pub fn print_bytes(bytes: &[u8], name: &str) { unreachable!() 

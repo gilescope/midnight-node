@@ -25,79 +25,8 @@ enum State {
 }
 
 impl State {
-    fn is_final(&self) -> bool { unreachable!() 
 
 
-
-
-
-}
-
-    fn is_trapped(&self) -> bool { unreachable!() 
-
-
-
-
-
-}
-
-    fn transition(&mut self, c: char) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[derive(Debug)]
@@ -141,46 +70,6 @@ impl<'a> Iterator for Matches<'a> {
 
 impl FusedIterator for Matches<'_> {}
 
-fn find_ansi_code_exclusive(it: &mut Peekable<CharIndices>) -> Option<(usize, usize)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Helper function to strip ansi codes.
 #[cfg(feature = "alloc")]
@@ -245,15 +134,7 @@ impl<'a> AnsiCodeIterator<'a> {
 
 }
 
-    /// Returns the string slice up to the current match.
-    pub fn current_slice(&self) -> &str { unreachable!() 
 
-}
-
-    /// Returns the string slice from the current match to the end.
-    pub fn rest_slice(&self) -> &str { unreachable!() 
-
-}
 }
 
 impl<'a> Iterator for AnsiCodeIterator<'a> {

@@ -540,12 +540,6 @@ impl UnnamedField {
         Ok(result)
     }
 
-    /// Return [`type`] as a string. Useful for comparing it for known values.
-    ///
-    /// [`type`]: #structfield.type
-    pub fn type_string(&self) -> String { unreachable!() 
-
-}
 
     /// Return the span of [`type`].
     ///

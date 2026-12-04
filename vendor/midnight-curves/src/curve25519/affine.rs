@@ -40,73 +40,10 @@ pub struct Curve25519Affine {
 }
 
 impl Curve25519Affine {
-    /// Returns the x coordinate.
-    pub fn x(&self) -> &Fp { unreachable!() 
-
-}
-
-    /// Returns the y coordinate.
-    pub fn y(&self) -> &Fp { unreachable!() 
-
-}
-
-    /// Returns the cached EdwardsPoint.
-    pub fn to_edwards(&self) -> EdwardsPoint { unreachable!() 
-
-}
-
-    /// Creates a new `Curve25519Affine` from an `EdwardsPoint`.
-    pub fn from_edwards(point: EdwardsPoint) -> Self { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Creates a new `Curve25519Affine` from x and y coordinates.
-    ///
-    /// Validates that the point is on the curve.
-    pub fn from_xy(x: Fp, y: Fp) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl Default for Curve25519Affine {

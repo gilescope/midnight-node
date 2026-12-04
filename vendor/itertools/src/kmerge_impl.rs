@@ -42,10 +42,6 @@ where
 
 }
 
-    /// Hints at the size of the sequence, same as the `Iterator` method.
-    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
-
-}
 }
 
 impl<I> Clone for HeadTail<I>
@@ -56,46 +52,7 @@ where
     clone_fields!(head, tail);
 }
 
-/// Make `data` a heap (min-heap w.r.t the sorting).
-fn heapify<T, S>(data: &mut [T], mut less_than: S)
-where
-    S: FnMut(&T, &T) -> bool,
-{ unreachable!() 
 
-
-
-}
-
-/// Sift down element at `index` (`heap` is a min-heap wrt the ordering)
-fn sift_down<T, S>(heap: &mut [T], index: usize, mut less_than: S)
-where
-    S: FnMut(&T, &T) -> bool,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// An iterator adaptor that merges an abitrary number of base iterators in ascending order.
 /// If all base iterators are sorted (ascending), the result is sorted.

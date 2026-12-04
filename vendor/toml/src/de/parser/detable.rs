@@ -28,20 +28,5 @@ impl<'i> DeTable<'i> {
         }
     }
 
-    /// Parse a TOML document, with best effort recovery on error
-    pub fn parse_recoverable(input: &'i str) -> (Spanned<Self>, Vec<crate::de::Error>) { unreachable!() 
 
-
-
-
-}
-
-    /// Ensure no data is borrowed
-    pub fn make_owned(&mut self) { unreachable!() 
-
-
-
-
-
-}
 }

@@ -300,14 +300,6 @@ impl<'a, T> InstrumentedProj<'a, T> {
 }
 
 impl<'a, T> InstrumentedProjRef<'a, T> {
-    /// Get a reference to the [`Span`] a pinned reference to the wrapped type.
-    fn span_and_inner_pin_ref(self) -> (&'a Span, Pin<&'a T>) { unreachable!() 
-
-
-
-
-
-}
 }
 
 // === impl Instrumented ===
@@ -325,35 +317,15 @@ impl<T: Future> Future for Instrumented<T> {
 impl<T: Sized> Instrument for T {}
 
 impl<T> Instrumented<T> {
-    /// Borrows the `Span` that this type is instrumented by.
-    pub fn span(&self) -> &Span { unreachable!() 
 
-}
-
-    /// Mutably borrows the `Span` that this type is instrumented by.
-    pub fn span_mut(&mut self) -> &mut Span { unreachable!() 
-
-}
 
     /// Borrows the wrapped type.
     pub fn inner(&self) -> &T { unreachable!() 
 
 }
 
-    /// Mutably borrows the wrapped type.
-    pub fn inner_mut(&mut self) -> &mut T { unreachable!() 
 
-}
 
-    /// Get a pinned reference to the wrapped type.
-    pub fn inner_pin_ref(self: Pin<&Self>) -> Pin<&T> { unreachable!() 
-
-}
-
-    /// Get a pinned mutable reference to the wrapped type.
-    pub fn inner_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> { unreachable!() 
-
-}
 
     /// Consumes the `Instrumented`, returning the wrapped type.
     ///

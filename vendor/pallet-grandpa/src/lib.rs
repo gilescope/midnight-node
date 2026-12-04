@@ -428,25 +428,9 @@ pub enum StoredState<N> {
 }
 
 impl<T: Config> Pallet<T> {
-	/// State of the current authority set.
-	pub fn state() -> StoredState<BlockNumberFor<T>> { unreachable!() 
 
-}
 
-	/// Pending change: (signaled at, scheduled change).
-	pub fn pending_change() -> Option<StoredPendingChange<BlockNumberFor<T>, T::MaxAuthorities>> { unreachable!() 
 
-}
-
-	/// next block number where we can force a change.
-	pub fn next_forced() -> Option<BlockNumberFor<T>> { unreachable!() 
-
-}
-
-	/// `true` if we are currently stalled.
-	pub fn stalled() -> Option<(BlockNumberFor<T>, BlockNumberFor<T>)> { unreachable!() 
-
-}
 
 	/// The number of changes (both in terms of keys and underlying economic responsibilities)
 	/// in the "set" of Grandpa validators from genesis.
@@ -454,47 +438,13 @@ impl<T: Config> Pallet<T> {
 		CurrentSetId::<T>::get()
 	}
 
-	/// A mapping from grandpa set ID to the index of the *most recent* session for which its
-	/// members were responsible.
-	///
-	/// This is only used for validating equivocation proofs. An equivocation proof must
-	/// contains a key-ownership proof for a given session, therefore we need a way to tie
-	/// together sessions and GRANDPA set ids, i.e. we need to validate that a validator
-	/// was the owner of a given key on a given session, and what the active set ID was
-	/// during that session.
-	pub fn session_for_set(set_id: SetId) -> Option<SessionIndex> { unreachable!() 
-
-}
 
 	/// Get the current set of authorities, along with their respective weights.
 	pub fn grandpa_authorities() -> AuthorityList {
 		Authorities::<T>::get().into_inner()
 	}
 
-	/// Schedule GRANDPA to pause starting in the given number of blocks.
-	/// Cannot be done when already paused.
-	pub fn schedule_pause(in_blocks: BlockNumberFor<T>) -> DispatchResult { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-	/// Schedule a resume of GRANDPA after pausing.
-	pub fn schedule_resume(in_blocks: BlockNumberFor<T>) -> DispatchResult { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 	/// Schedule a change in the authorities.
 	///
@@ -573,16 +523,6 @@ impl<T: Config> Pallet<T> {
 		SetIdSession::<T>::insert(0, 0);
 	}
 
-	/// Submits an extrinsic to report an equivocation. This method will create
-	/// an unsigned extrinsic with a call to `report_equivocation_unsigned` and
-	/// will push the transaction to the pool. Only useful in an offchain
-	/// context.
-	pub fn submit_unsigned_equivocation_report(
-		equivocation_proof: EquivocationProof<T::Hash, BlockNumberFor<T>>,
-		key_owner_proof: T::KeyOwnerProof,
-	) -> Option<()> { unreachable!() 
-
-}
 
 	fn on_stalled(further_wait: BlockNumberFor<T>, median: BlockNumberFor<T>) {
 		// when we record old authority sets we could try to figure out _who_

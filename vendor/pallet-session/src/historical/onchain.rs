@@ -24,36 +24,4 @@ use sp_runtime::traits::Convert;
 use super::{shared, Config as HistoricalConfig};
 use crate::{Config as SessionConfig, Pallet as SessionModule, SessionIndex};
 
-/// Store the validator-set associated to the `session_index` to the off-chain database.
-///
-/// Further processing is then done [`off-chain side`](super::offchain).
-///
-/// **Must** be called from on-chain, i.e. a call that originates from
-/// `on_initialize(..)` or `on_finalization(..)`.
-/// **Must** be called during the session, which validator-set is to be stored for further
-/// off-chain processing. Otherwise the `FullIdentification` might not be available.
-pub fn store_session_validator_set_to_offchain<T: HistoricalConfig + SessionConfig>(
-	session_index: SessionIndex,
-) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Store the validator set associated to the _current_ session index to the off-chain database.
-///
-/// See [`store_session_validator_set_to_offchain`]
-/// for further information and restrictions.
-pub fn store_current_session_validator_set_to_offchain<T: HistoricalConfig + SessionConfig>() { unreachable!() 
-
-}

@@ -296,15 +296,6 @@ where
 
 }
 
-/// Deserializes a type based on an iterable of `(String, String)`
-/// representing keys and values
-pub fn from_iter<Iter, T>(iter: Iter) -> Result<T>
-where
-    T: de::DeserializeOwned,
-    Iter: IntoIterator<Item = (String, String)>,
-{ unreachable!() 
-
-}
 
 /// A type which filters env vars with a prefix for use as serde field inputs
 ///
@@ -320,23 +311,6 @@ impl<'a> Prefixed<'a> {
 
 }
 
-    /// Deserializes a type based on prefixed (String, String) tuples
-    pub fn from_iter<Iter, T>(
-        &self,
-        iter: Iter,
-    ) -> Result<T>
-    where
-        T: de::DeserializeOwned,
-        Iter: IntoIterator<Item = (String, String)>,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 /// Produces a instance of `Prefixed` for prefixing env variable names

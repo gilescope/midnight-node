@@ -158,14 +158,6 @@ impl PrivateKeyDer<'_> {
 
 }
 
-    /// Yield the DER-encoded bytes of the private key
-    pub fn secret_der(&self) -> &[u8] { unreachable!() 
-
-
-
-
-
-}
 }
 
 #[cfg(feature = "alloc")]

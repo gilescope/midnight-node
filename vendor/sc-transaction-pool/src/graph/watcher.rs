@@ -33,10 +33,6 @@ pub struct Watcher<H, BH> {
 }
 
 impl<H, BH> Watcher<H, BH> {
-	/// Returns the transaction hash.
-	pub fn hash(&self) -> &H { unreachable!() 
-
-}
 
 	/// Pipe the notifications to given sink.
 	///

@@ -82,14 +82,6 @@ impl<N> MacResult<N> where N: ArrayLength<u8> {
 
 }
 
-    /// Get the code value as a bytes array.
-    ///
-    /// Be very careful using this method, since incorrect use of the code value
-    /// may permit timing attacks which defeat the security provided by the
-    /// `Mac` trait.
-    pub fn code(self) -> GenericArray<u8, N> { unreachable!() 
-
-}
 }
 
 impl<N> ConstantTimeEq for MacResult<N> where N: ArrayLength<u8> {

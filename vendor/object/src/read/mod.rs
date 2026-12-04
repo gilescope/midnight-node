@@ -473,11 +473,6 @@ impl<T: SymbolMapEntry> SymbolMap<T> {
 
 }
 
-    /// Get all symbols in the map.
-    #[inline]
-    pub fn symbols(&self) -> &[T] { unreachable!() 
-
-}
 }
 
 /// The type used for entries in a [`SymbolMap`] that maps from addresses to names.
@@ -493,11 +488,6 @@ impl<'data> SymbolMapName<'data> {
 
 }
 
-    /// The symbol address.
-    #[inline]
-    pub fn address(&self) -> u64 { unreachable!() 
-
-}
 
     /// The symbol name.
     #[inline]
@@ -532,17 +522,7 @@ impl<'data> ObjectMap<'data> {
 
 }
 
-    /// Get all symbols in the map.
-    #[inline]
-    pub fn symbols(&self) -> &[ObjectMapEntry<'data>] { unreachable!() 
 
-}
-
-    /// Get all objects in the map.
-    #[inline]
-    pub fn objects(&self) -> &[ObjectMapFile<'data>] { unreachable!() 
-
-}
 }
 
 /// A symbol in an [`ObjectMap`].
@@ -555,19 +535,7 @@ pub struct ObjectMapEntry<'data> {
 }
 
 impl<'data> ObjectMapEntry<'data> {
-    /// Get the symbol address.
-    #[inline]
-    pub fn address(&self) -> u64 { unreachable!() 
 
-}
-
-    /// Get the symbol size.
-    ///
-    /// This may be 0 if the size is unknown.
-    #[inline]
-    pub fn size(&self) -> u64 { unreachable!() 
-
-}
 
     /// Get the symbol name.
     #[inline]
@@ -575,17 +543,7 @@ impl<'data> ObjectMapEntry<'data> {
 
 }
 
-    /// Get the index of the object file name.
-    #[inline]
-    pub fn object_index(&self) -> usize { unreachable!() 
 
-}
-
-    /// Get the object file name.
-    #[inline]
-    pub fn object<'a>(&self, map: &'a ObjectMap<'data>) -> &'a ObjectMapFile<'data> { unreachable!() 
-
-}
 }
 
 impl<'data> SymbolMapEntry for ObjectMapEntry<'data> {
@@ -608,17 +566,7 @@ impl<'data> ObjectMapFile<'data> {
 
 }
 
-    /// Get the path to the file containing the object.
-    #[inline]
-    pub fn path(&self) -> &'data [u8] { unreachable!() 
 
-}
-
-    /// If the file is an archive, get the name of the member containing the object.
-    #[inline]
-    pub fn member(&self) -> Option<&'data [u8]> { unreachable!() 
-
-}
 }
 
 /// An imported symbol.
@@ -638,11 +586,6 @@ impl<'data> Import<'data> {
 
 }
 
-    /// The name of the library to import the symbol from.
-    #[inline]
-    pub fn library(&self) -> &'data [u8] { unreachable!() 
-
-}
 }
 
 /// An exported symbol.
@@ -662,11 +605,6 @@ impl<'data> Export<'data> {
 
 }
 
-    /// The virtual address of the symbol.
-    #[inline]
-    pub fn address(&self) -> u64 { unreachable!() 
-
-}
 }
 
 /// PDB information from the debug directory in a PE file.
@@ -678,23 +616,8 @@ pub struct CodeView<'data> {
 }
 
 impl<'data> CodeView<'data> {
-    /// The path to the PDB as stored in CodeView.
-    #[inline]
-    pub fn path(&self) -> &'data [u8] { unreachable!() 
 
-}
 
-    /// The age of the PDB.
-    #[inline]
-    pub fn age(&self) -> u32 { unreachable!() 
-
-}
-
-    /// The GUID of the PDB.
-    #[inline]
-    pub fn guid(&self) -> [u8; 16] { unreachable!() 
-
-}
 }
 
 /// The target referenced by a [`Relocation`].
@@ -736,47 +659,11 @@ impl Relocation {
 
 }
 
-    /// The size in bits of the place of the relocation.
-    ///
-    /// If 0, then the size is determined by the relocation kind.
-    #[inline]
-    pub fn size(&self) -> u8 { unreachable!() 
 
-}
 
-    /// The target of the relocation.
-    #[inline]
-    pub fn target(&self) -> RelocationTarget { unreachable!() 
 
-}
 
-    /// The addend to use in the relocation calculation.
-    #[inline]
-    pub fn addend(&self) -> i64 { unreachable!() 
 
-}
-
-    /// Set the addend to use in the relocation calculation.
-    #[inline]
-    pub fn set_addend(&mut self, addend: i64) { unreachable!() 
-
-}
-
-    /// Returns true if there is an implicit addend stored in the data at the offset
-    /// to be relocated.
-    #[inline]
-    pub fn has_implicit_addend(&self) -> bool { unreachable!() 
-
-}
-
-    /// Relocation flags that are specific to each file format.
-    ///
-    /// The values returned by `kind`, `encoding` and `size` are derived
-    /// from these flags.
-    #[inline]
-    pub fn flags(&self) -> RelocationFlags { unreachable!() 
-
-}
 }
 
 /// A map from section offsets to relocation information.
@@ -852,19 +739,6 @@ impl RelocationMap {
 
 }
 
-    /// Relocate a value that was read from the section at the given offset.
-    pub fn relocate(&self, offset: u64, value: u64) -> u64 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -907,37 +781,7 @@ pub struct CompressedFileRange {
 }
 
 impl CompressedFileRange {
-    /// Data that is uncompressed.
-    #[inline]
-    pub fn none(range: Option<(u64, u64)>) -> Self { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Convert to [`CompressedData`] by reading from the file.
-    pub fn data<'data, R: ReadRef<'data>>(self, file: R) -> Result<CompressedData<'data>> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 /// Data that may be compressed.
@@ -954,88 +798,5 @@ pub struct CompressedData<'data> {
 }
 
 impl<'data> CompressedData<'data> {
-    /// Data that is uncompressed.
-    #[inline]
-    pub fn none(data: &'data [u8]) -> Self { unreachable!() 
 
-
-
-
-
-}
-
-    /// Return the uncompressed data.
-    ///
-    /// Returns an error for invalid data or unsupported compression.
-    /// This includes if the data is compressed but the `compression` feature
-    /// for this crate is disabled.
-    pub fn decompress(self) -> Result<Cow<'data, [u8]>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

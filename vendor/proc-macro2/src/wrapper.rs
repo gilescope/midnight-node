@@ -510,15 +510,6 @@ impl Span {
 
 }
 
-    pub(crate) fn source_text(&self) -> Option<String> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     fn unwrap_nightly(self) -> proc_macro::Span {
         match self {
@@ -799,13 +790,6 @@ impl Literal {
         }
     }
 
-    pub(crate) unsafe fn from_str_unchecked(repr: &str) -> Self { unreachable!() 
-
-
-
-
-
-}
 
     suffixed_numbers! {
         u8_suffixed => u8,
@@ -840,21 +824,7 @@ impl Literal {
         isize_unsuffixed => isize,
     }
 
-    pub(crate) fn f32_unsuffixed(f: f32) -> Literal { unreachable!() 
 
-
-
-
-
-}
-
-    pub(crate) fn f64_unsuffixed(f: f64) -> Literal { unreachable!() 
-
-
-
-
-
-}
 
     pub(crate) fn string(string: &str) -> Literal {
         if inside_proc_macro() {
@@ -872,24 +842,6 @@ impl Literal {
         }
     }
 
-    pub(crate) fn byte_character(byte: u8) -> Literal { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub(crate) fn byte_string(bytes: &[u8]) -> Literal {
         if inside_proc_macro() {
@@ -899,24 +851,6 @@ impl Literal {
         }
     }
 
-    pub(crate) fn c_string(string: &CStr) -> Literal { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub(crate) fn span(&self) -> Span {
         match self {

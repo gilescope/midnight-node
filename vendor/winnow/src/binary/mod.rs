@@ -314,22 +314,6 @@ where
 
 }
 
-#[inline]
-fn to_be_uint<Input, Uint>(number: &Input, offset: usize) -> Uint
-where
-    Input: Stream,
-    Uint: Default
-        + Shl<u8, Output = Uint>
-        + Add<Uint, Output = Uint>
-        + From<<Input as Stream>::Token>,
-{ unreachable!() 
-
-
-
-
-
-
-}
 
 /// Recognizes a signed 1 byte integer.
 ///
@@ -902,22 +886,6 @@ where
 
 }
 
-#[inline]
-fn to_le_uint<Input, Uint>(number: &Input, offset: usize) -> Uint
-where
-    Input: Stream,
-    Uint: Default
-        + Shl<u8, Output = Uint>
-        + Add<Uint, Output = Uint>
-        + From<<Input as Stream>::Token>,
-{ unreachable!() 
-
-
-
-
-
-
-}
 
 /// Recognizes a signed 1 byte integer.
 ///

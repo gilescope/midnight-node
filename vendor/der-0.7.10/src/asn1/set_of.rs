@@ -59,18 +59,6 @@ where
 
 }
 
-    /// Insert an item into this [`SetOf`].
-    ///
-    /// Items MUST be added in lexicographical order according to the
-    /// [`DerOrd`] impl on `T`.
-    pub fn insert_ordered(&mut self, item: T) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Get the nth element from this [`SetOf`].
     pub fn get(&self, index: usize) -> Option<&T> { unreachable!() 
@@ -433,64 +421,8 @@ where
 }
 }
 
-/// Ensure set elements are lexicographically ordered using [`DerOrd`].
-fn check_der_ordering<T: DerOrd>(a: &T, b: &T) -> Result<()> { unreachable!() 
 
 
-
-
-
-}
-
-/// Sort a mut slice according to its [`DerOrd`], returning any errors which
-/// might occur during the comparison.
-///
-/// The algorithm is insertion sort, which should perform well when the input
-/// is mostly sorted to begin with.
-///
-/// This function is used rather than Rust's built-in `[T]::sort_by` in order
-/// to support heapless `no_std` targets as well as to enable bubbling up
-/// sorting errors.
-#[allow(clippy::integer_arithmetic)]
-fn der_sort<T: DerOrd>(slice: &mut [T]) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Validate the elements of a `SET OF`, ensuring that they are all in order
-/// and that there are no duplicates.
-fn validate<T: DerOrd>(slice: &[T]) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

@@ -54,59 +54,7 @@ impl Policy {
         }
     }
 
-    /// Create a `Policy` that does not follow any redirect.
-    pub fn none() -> Self { unreachable!() 
 
-
-
-}
-
-    /// Create a custom `Policy` using the passed function.
-    ///
-    /// # Note
-    ///
-    /// The default `Policy` handles a maximum loop
-    /// chain, but the custom variant does not do that for you automatically.
-    /// The custom policy should have some way of handling those.
-    ///
-    /// Information on the next request and previous requests can be found
-    /// on the [`Attempt`] argument passed to the closure.
-    ///
-    /// Actions can be conveniently created from methods on the
-    /// [`Attempt`].
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// # use reqwest::{Error, redirect};
-    /// #
-    /// # fn run() -> Result<(), Error> {
-    /// let custom = redirect::Policy::custom(|attempt| {
-    ///     if attempt.previous().len() > 5 {
-    ///         attempt.error("too many redirects")
-    ///     } else if attempt.url().host_str() == Some("example.domain") {
-    ///         // prevent redirects to 'example.domain'
-    ///         attempt.stop()
-    ///     } else {
-    ///         attempt.follow()
-    ///     }
-    /// });
-    /// let client = reqwest::Client::builder()
-    ///     .redirect(custom)
-    ///     .build()?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    ///
-    /// [`Attempt`]: struct.Attempt.html
-    pub fn custom<T>(policy: T) -> Self
-    where
-        T: Fn(Attempt) -> Action + Send + Sync + 'static,
-    { unreachable!() 
-
-
-
-}
 
     /// Apply this policy to a given [`Attempt`] to produce a [`Action`].
     ///
@@ -165,20 +113,8 @@ impl Default for Policy {
 }
 
 impl<'a> Attempt<'a> {
-    /// Get the type of redirect.
-    pub fn status(&self) -> StatusCode { unreachable!() 
 
-}
 
-    /// Get the next URL to redirect to.
-    pub fn url(&self) -> &Url { unreachable!() 
-
-}
-
-    /// Get the list of previous URLs that have already been requested in this chain.
-    pub fn previous(&self) -> &[Url] { unreachable!() 
-
-}
     /// Returns an action meaning reqwest should follow the next URL.
     pub fn follow(self) -> Action {
         Action {

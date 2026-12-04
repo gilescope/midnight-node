@@ -144,13 +144,6 @@ where
 		Ok(())
 	}
 
-	#[deprecated(note = "Use `frame_system::Pallet::reclaim_weight` instead.")]
-	pub fn do_post_dispatch(
-		info: &DispatchInfoOf<T::RuntimeCall>,
-		post_info: &PostDispatchInfoOf<T::RuntimeCall>,
-	) -> Result<(), TransactionValidityError> { unreachable!() 
-
-}
 }
 
 /// Returns the weight that `CheckWeight` books for an extrinsic before dispatch.

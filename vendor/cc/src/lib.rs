@@ -313,29 +313,7 @@ pub mod windows_registry {
         Vs18,
     }
 
-    /// Find the most recent installed version of Visual Studio
-    ///
-    /// This is used by the cmake crate to figure out the correct
-    /// generator.
-    pub fn find_vs_version() -> Result<VsVers, String> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Similar to the `find` function above, this function will attempt the same
-    /// operation (finding a MSVC tool in a local install) but instead returns a
-    /// [`Tool`](crate::Tool) which may be introspected.
-    pub fn find_tool(arch_or_target: &str, tool: &str) -> Option<crate::Tool> { unreachable!() 
-
-}
 }
 
 mod command_helpers;
@@ -572,34 +550,6 @@ impl Build {
         self
     }
 
-    /// Add multiple directories to the `-I` include path.
-    ///
-    /// # Example
-    ///
-    /// ```no_run
-    /// # use std::path::Path;
-    /// # let condition = true;
-    /// #
-    /// let mut extra_dir = None;
-    /// if condition {
-    ///     extra_dir = Some(Path::new("/path/to"));
-    /// }
-    ///
-    /// cc::Build::new()
-    ///     .file("src/foo.c")
-    ///     .includes(extra_dir)
-    ///     .compile("foo");
-    /// ```
-    pub fn includes<P>(&mut self, dirs: P) -> &mut Build
-    where
-        P: IntoIterator,
-        P::Item: AsRef<Path>,
-    { unreachable!() 
-
-
-
-
-}
 
     /// Specify a `-D` variable with an optional value.
     ///
@@ -624,17 +574,6 @@ impl Build {
         self
     }
 
-    /// Add arbitrary object files to link in
-    pub fn objects<P>(&mut self, objs: P) -> &mut Build
-    where
-        P: IntoIterator,
-        P::Item: AsRef<Path>,
-    { unreachable!() 
-
-
-
-
-}
 
     /// Add an arbitrary flag to the invocation of the compiler
     ///
@@ -651,78 +590,9 @@ impl Build {
         self
     }
 
-    /// Add multiple flags to the invocation of the compiler.
-    /// This is equivalent to calling [`flag`](Self::flag) for each item in the iterator.
-    ///
-    /// # Example
-    /// ```no_run
-    /// cc::Build::new()
-    ///     .file("src/foo.c")
-    ///     .flags(["-Wall", "-Wextra"])
-    ///     .compile("foo");
-    /// ```
-    pub fn flags<Iter>(&mut self, flags: Iter) -> &mut Build
-    where
-        Iter: IntoIterator,
-        Iter::Item: AsRef<OsStr>,
-    { unreachable!() 
 
 
 
-
-}
-
-    /// Removes a compiler flag that was added by [`Build::flag`].
-    ///
-    /// Will not remove flags added by other means (default flags,
-    /// flags from env, and so on).
-    ///
-    /// # Example
-    /// ```
-    /// cc::Build::new()
-    ///     .file("src/foo.c")
-    ///     .flag("unwanted_flag")
-    ///     .remove_flag("unwanted_flag");
-    /// ```
-    pub fn remove_flag(&mut self, flag: &str) -> &mut Build { unreachable!() 
-
-
-}
-
-    /// Add a flag to the invocation of the ar
-    ///
-    /// # Example
-    ///
-    /// ```no_run
-    /// cc::Build::new()
-    ///     .file("src/foo.c")
-    ///     .file("src/bar.c")
-    ///     .ar_flag("/NODEFAULTLIB:libc.dll")
-    ///     .compile("foo");
-    /// ```
-    pub fn ar_flag(&mut self, flag: impl AsRef<OsStr>) -> &mut Build { unreachable!() 
-
-
-}
-
-    /// Add a flag that will only be used with assembly files.
-    ///
-    /// The flag will be applied to input files with either a `.s` or
-    /// `.asm` extension (case insensitive).
-    ///
-    /// # Example
-    ///
-    /// ```no_run
-    /// cc::Build::new()
-    ///     .asm_flag("-Wa,-defsym,abc=1")
-    ///     .file("src/foo.S")  // The asm flag will be applied here
-    ///     .file("src/bar.c")  // The asm flag will not be applied here
-    ///     .compile("foo");
-    /// ```
-    pub fn asm_flag(&mut self, flag: impl AsRef<OsStr>) -> &mut Build { unreachable!() 
-
-
-}
 
     /// Add an arbitrary flag to the invocation of the compiler if it supports it
     ///
@@ -740,94 +610,9 @@ impl Build {
         self
     }
 
-    /// Add flags from the specified environment variable.
-    ///
-    /// Normally the `cc` crate will consult with the standard set of environment
-    /// variables (such as `CFLAGS` and `CXXFLAGS`) to construct the compiler invocation. Use of
-    /// this method provides additional levers for the end user to use when configuring the build
-    /// process.
-    ///
-    /// Just like the standard variables, this method will search for an environment variable with
-    /// appropriate target prefixes, when appropriate.
-    ///
-    /// # Examples
-    ///
-    /// This method is particularly beneficial in introducing the ability to specify crate-specific
-    /// flags.
-    ///
-    /// ```no_run
-    /// cc::Build::new()
-    ///     .file("src/foo.c")
-    ///     .try_flags_from_environment(concat!(env!("CARGO_PKG_NAME"), "_CFLAGS"))
-    ///     .expect("the environment variable must be specified and UTF-8")
-    ///     .compile("foo");
-    /// ```
-    ///
-    pub fn try_flags_from_environment(&mut self, environ_key: &str) -> Result<&mut Build, Error> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Set the `-shared` flag.
-    ///
-    /// This will typically be ignored by the compiler when calling [`Self::compile()`] since it only
-    /// produces static libraries.
-    ///
-    /// # Example
-    ///
-    /// ```no_run
-    /// // This will create a library named "liblibfoo.so.a"
-    /// cc::Build::new()
-    ///     .file("src/foo.c")
-    ///     .shared_flag(true)
-    ///     .compile("libfoo.so");
-    /// ```
-    #[deprecated = "cc only creates static libraries, setting this does nothing"]
-    pub fn shared_flag(&mut self, shared_flag: bool) -> &mut Build { unreachable!() 
-
-
-}
-
-    /// Set the `-static` flag.
-    ///
-    /// This will typically be ignored by the compiler when calling [`Self::compile()`] since it only
-    /// produces static libraries.
-    ///
-    /// # Example
-    ///
-    /// ```no_run
-    /// cc::Build::new()
-    ///     .file("src/foo.c")
-    ///     .shared_flag(true)
-    ///     .static_flag(true)
-    ///     .compile("foo");
-    /// ```
-    #[deprecated = "cc only creates static libraries, setting this does nothing"]
-    pub fn static_flag(&mut self, static_flag: bool) -> &mut Build { unreachable!() 
-
-
-}
-
-    /// Disables the generation of default compiler flags. The default compiler
-    /// flags may cause conflicts in some cross compiling scenarios.
-    ///
-    /// Setting the `CRATE_CC_NO_DEFAULTS` environment variable has the same
-    /// effect as setting this to `true`. The presence of the environment
-    /// variable and the value of `no_default_flags` will be OR'd together.
-    pub fn no_default_flags(&mut self, no_default_flags: bool) -> &mut Build { unreachable!() 
-
-
-}
 
     /// Add a file which will be compiled
     pub fn file<P: AsRef<Path>>(&mut self, p: P) -> &mut Build {
@@ -886,61 +671,8 @@ impl Build {
         self
     }
 
-    /// Link CUDA run-time.
-    ///
-    /// This option mimics the `--cudart` NVCC command-line option. Just like
-    /// the original it accepts `{none|shared|static}`, with default being
-    /// `static`. The method has to be invoked after `.cuda(true)`, or not
-    /// at all, if the default is right for the project.
-    pub fn cudart(&mut self, cudart: &str) -> &mut Build { unreachable!() 
 
 
-
-
-}
-
-    /// Set CUDA host compiler.
-    ///
-    /// By default, a `-ccbin` flag will be passed to NVCC to specify the
-    /// underlying host compiler. The value of `-ccbin` is the same as the
-    /// chosen C++ compiler. This is not always desired, because NVCC might
-    /// not support that compiler. In this case, you can remove the `-ccbin`
-    /// flag so that NVCC will choose the host compiler by itself.
-    pub fn ccbin(&mut self, ccbin: bool) -> &mut Build { unreachable!() 
-
-
-}
-
-    /// Specify the C or C++ language standard version.
-    ///
-    /// These values are common to modern versions of GCC, Clang and MSVC:
-    /// - `c11` for ISO/IEC 9899:2011
-    /// - `c17` for ISO/IEC 9899:2018
-    /// - `c++14` for ISO/IEC 14882:2014
-    /// - `c++17` for ISO/IEC 14882:2017
-    /// - `c++20` for ISO/IEC 14882:2020
-    ///
-    /// Other values have less broad support, e.g. MSVC does not support `c++11`
-    /// (`c++14` is the minimum), `c89` (omit the flag instead) or `c99`.
-    ///
-    /// For compiling C++ code, you should also set `.cpp(true)`.
-    ///
-    /// The default is that no standard flag is passed to the compiler, so the
-    /// language version will be the compiler's default.
-    ///
-    /// # Example
-    ///
-    /// ```no_run
-    /// cc::Build::new()
-    ///     .file("src/modern.cpp")
-    ///     .cpp(true)
-    ///     .std("c++17")
-    ///     .compile("modern");
-    /// ```
-    pub fn std(&mut self, std: &str) -> &mut Build { unreachable!() 
-
-
-}
 
     /// Set warnings into errors flag.
     ///
@@ -1010,103 +742,8 @@ impl Build {
         self
     }
 
-    /// Set the standard library to link against when compiling with C++
-    /// support.
-    ///
-    /// If the `CXXSTDLIB` environment variable is set, its value will
-    /// override the default value, but not the value explicitly set by calling
-    /// this function.
-    ///
-    /// A value of `None` indicates that no automatic linking should happen,
-    /// otherwise cargo will link against the specified library.
-    ///
-    /// The given library name must not contain the `lib` prefix.
-    ///
-    /// Common values:
-    /// - `stdc++` for GNU
-    /// - `c++` for Clang
-    /// - `c++_shared` or `c++_static` for Android
-    ///
-    /// # Example
-    ///
-    /// ```no_run
-    /// cc::Build::new()
-    ///     .file("src/foo.c")
-    ///     .shared_flag(true)
-    ///     .cpp_link_stdlib("stdc++")
-    ///     .compile("libfoo.so");
-    /// ```
-    pub fn cpp_link_stdlib<'a, V: Into<Option<&'a str>>>(
-        &mut self,
-        cpp_link_stdlib: V,
-    ) -> &mut Build { unreachable!() 
 
 
-}
-
-    /// Force linker to statically link C++ stdlib. By default cc-rs will emit
-    /// rustc-link flag to link against system C++ stdlib (e.g. libstdc++.so, libc++.so)
-    /// Provide value of `true` if linking against system library is not desired
-    ///
-    /// Note that for `wasm32` target C++ stdlib will always be linked statically
-    ///
-    /// # Example
-    ///
-    /// ```no_run
-    /// cc::Build::new()
-    ///     .file("src/foo.cpp")
-    ///     .cpp(true)
-    ///     .cpp_link_stdlib("stdc++")
-    ///     .cpp_link_stdlib_static(true)
-    ///     .compile("foo");
-    /// ```
-    pub fn cpp_link_stdlib_static(&mut self, is_static: bool) -> &mut Build { unreachable!() 
-
-
-}
-
-    /// Force the C++ compiler to use the specified standard library.
-    ///
-    /// Setting this option will automatically set `cpp_link_stdlib` to the same
-    /// value.
-    ///
-    /// The default value of this option is always `None`.
-    ///
-    /// This option has no effect when compiling for a Visual Studio based
-    /// target.
-    ///
-    /// This option sets the `-stdlib` flag, which is only supported by some
-    /// compilers (clang, icc) but not by others (gcc). The library will not
-    /// detect which compiler is used, as such it is the responsibility of the
-    /// caller to ensure that this option is only used in conjunction with a
-    /// compiler which supports the `-stdlib` flag.
-    ///
-    /// A value of `None` indicates that no specific C++ standard library should
-    /// be used, otherwise `-stdlib` is added to the compile invocation.
-    ///
-    /// The given library name must not contain the `lib` prefix.
-    ///
-    /// Common values:
-    /// - `stdc++` for GNU
-    /// - `c++` for Clang
-    ///
-    /// # Example
-    ///
-    /// ```no_run
-    /// cc::Build::new()
-    ///     .file("src/foo.c")
-    ///     .cpp_set_stdlib("c++")
-    ///     .compile("libfoo.a");
-    /// ```
-    pub fn cpp_set_stdlib<'a, V: Into<Option<&'a str>>>(
-        &mut self,
-        cpp_set_stdlib: V,
-    ) -> &mut Build { unreachable!() 
-
-
-
-
-}
 
     /// Configures the `rustc` target this configuration will be compiling
     /// for.
@@ -1159,14 +796,6 @@ impl Build {
         self
     }
 
-    /// Configures the optimization level of the generated object files.
-    ///
-    /// This option is automatically scraped from the `OPT_LEVEL` environment
-    /// variable by build scripts, so it's not required to call this function.
-    pub fn opt_level_str(&mut self, opt_level: &str) -> &mut Build { unreachable!() 
-
-
-}
 
     /// Configures whether the compiler will emit debug information when
     /// generating object files.
@@ -1178,42 +807,8 @@ impl Build {
         self
     }
 
-    /// Configures whether the compiler will emit debug information when
-    /// generating object files.
-    ///
-    /// This should be one of the values accepted by Cargo's [`debug`][1]
-    /// profile setting, which cc-rs will try to map to the appropriate C
-    /// compiler flag.
-    ///
-    /// This option is automatically scraped from the `DEBUG` environment
-    /// variable by build scripts, so it's not required to call this function.
-    ///
-    /// [1]: https://doc.rust-lang.org/cargo/reference/profiles.html#debug
-    pub fn debug_str(&mut self, debug: &str) -> &mut Build { unreachable!() 
 
 
-}
-
-    /// Configures whether the compiler will emit instructions to store
-    /// frame pointers during codegen.
-    ///
-    /// This option is automatically enabled when debug information is emitted.
-    /// Otherwise the target platform compiler's default will be used.
-    /// You can use this option to force a specific setting.
-    pub fn force_frame_pointer(&mut self, force: bool) -> &mut Build { unreachable!() 
-
-
-}
-
-    /// Configures the output directory where all object files and static
-    /// libraries will be located.
-    ///
-    /// This option is automatically scraped from the `OUT_DIR` environment
-    /// variable by build scripts, so it's not required to call this function.
-    pub fn out_dir<P: AsRef<Path>>(&mut self, out_dir: P) -> &mut Build { unreachable!() 
-
-
-}
 
     /// Configures the compiler to be used to produce output.
     ///
@@ -1225,25 +820,7 @@ impl Build {
         self
     }
 
-    /// Configures the tool used to assemble archives.
-    ///
-    /// This option is automatically determined from the target platform or a
-    /// number of environment variables, so it's not required to call this
-    /// function.
-    pub fn archiver<P: AsRef<Path>>(&mut self, archiver: P) -> &mut Build { unreachable!() 
 
-
-}
-
-    /// Configures the tool used to index archives.
-    ///
-    /// This option is automatically determined from the target platform or a
-    /// number of environment variables, so it's not required to call this
-    /// function.
-    pub fn ranlib<P: AsRef<Path>>(&mut self, ranlib: P) -> &mut Build { unreachable!() 
-
-
-}
 
     /// Define whether metadata should be emitted for cargo allowing it to
     /// automatically link the binary. Defaults to `true`.
@@ -1261,74 +838,11 @@ impl Build {
         self
     }
 
-    /// Define whether compile warnings should be emitted for cargo. Defaults to
-    /// `true`.
-    ///
-    /// If disabled, compiler messages will not be printed.
-    /// Issues unrelated to the compilation will always produce cargo warnings regardless of this setting.
-    pub fn cargo_warnings(&mut self, cargo_warnings: bool) -> &mut Build { unreachable!() 
-
-
-}
-
-    /// Define whether debug information should be emitted for cargo. Defaults to whether
-    /// or not the environment variable `CC_ENABLE_DEBUG_OUTPUT` is set.
-    ///
-    /// If enabled, the compiler will emit debug information when generating object files,
-    /// such as the command invoked and the exit status.
-    pub fn cargo_debug(&mut self, cargo_debug: bool) -> &mut Build { unreachable!() 
-
-
-}
-
-    /// Define whether compiler output (to stdout) should be emitted. Defaults to `true`
-    /// (forward compiler stdout to this process' stdout)
-    ///
-    /// Some compilers emit errors to stdout, so if you *really* need stdout to be clean
-    /// you should also set this to `false`.
-    pub fn cargo_output(&mut self, cargo_output: bool) -> &mut Build { unreachable!() 
 
 
 
 
 
-
-}
-
-    /// Adds a native library modifier that will be added to the
-    /// `rustc-link-lib=static:MODIFIERS=LIBRARY_NAME` metadata line
-    /// emitted for cargo if `cargo_metadata` is enabled.
-    /// See <https://doc.rust-lang.org/rustc/command-line-arguments.html#-l-link-the-generated-crate-to-a-native-library>
-    /// for the list of modifiers accepted by rustc.
-    pub fn link_lib_modifier(&mut self, link_lib_modifier: impl AsRef<OsStr>) -> &mut Build { unreachable!() 
-
-
-
-}
-
-    /// Configures whether the compiler will emit position independent code.
-    ///
-    /// This option defaults to `false` for `windows-gnu` and bare metal targets and
-    /// to `true` for all other targets.
-    pub fn pic(&mut self, pic: bool) -> &mut Build { unreachable!() 
-
-
-}
-
-    /// Configures whether the Procedure Linkage Table is used for indirect
-    /// calls into shared libraries.
-    ///
-    /// The PLT is used to provide features like lazy binding, but introduces
-    /// a small performance loss due to extra pointer indirection. Setting
-    /// `use_plt` to `false` can provide a small performance increase.
-    ///
-    /// Note that skipping the PLT requires a recent version of GCC/Clang.
-    ///
-    /// This only applies to ELF targets. It has no effect on other platforms.
-    pub fn use_plt(&mut self, use_plt: bool) -> &mut Build { unreachable!() 
-
-
-}
 
     /// Define whether metadata should be emitted for cargo to only trigger
     /// rebuild when detected environment changes, by default build script is
@@ -1361,14 +875,6 @@ impl Build {
         self
     }
 
-    /// Configure whether *FLAGS variables are parsed using `shlex`, similarly to `make` and
-    /// `cmake`.
-    ///
-    /// This option defaults to `false`.
-    pub fn shell_escaped_flags(&mut self, shell_escaped_flags: bool) -> &mut Build { unreachable!() 
-
-
-}
 
     /// Configure whether cc should automatically inherit compatible flags passed to rustc
     /// from `CARGO_ENCODED_RUSTFLAGS`.
@@ -1379,65 +885,13 @@ impl Build {
         self
     }
 
-    /// Prefer to use clang-cl over msvc.
-    ///
-    /// This option defaults to `false`.
-    pub fn prefer_clang_cl_over_msvc(&mut self, prefer_clang_cl_over_msvc: bool) -> &mut Build { unreachable!() 
 
-
-}
-
-    /// Set an environment variable for compiler invocations and other child processes.
-    ///
-    /// `cc` reads a lot of different variables from the current process' environment. It currently
-    /// allows the following standard environment variables to be overwritten by this function:
-    /// - `SDKROOT`
-    /// - `*_DEPLOYMENT_TARGET`
-    /// - `WASI_SDK_ROOT`
-    ///
-    /// The logic here is "environment variables that the C compiler could itself reasonably have
-    /// read".
-    pub fn env<K, V>(&mut self, key: K, val: V) -> &mut Build
-    where
-        K: AsRef<OsStr>,
-        V: AsRef<OsStr>,
-    { unreachable!() 
-
-
-}
 
     // retained for backwards compatibility only
-    #[doc(hidden)]
-    #[deprecated = "use `env` instead"]
-    pub fn __set_env<K, V>(&mut self, key: K, val: V) -> &mut Build
-    where
-        K: AsRef<OsStr>,
-        V: AsRef<OsStr>,
-    { unreachable!() 
-
-}
 }
 
 /// Invoke or fetch the compiler or archiver.
 impl Build {
-    /// Run the compiler to test if it accepts the given flag.
-    ///
-    /// For a convenience method for setting flags conditionally,
-    /// see `flag_if_supported()`.
-    ///
-    /// It may return error if it's unable to run the compiler with a test file
-    /// (e.g. the compiler is missing or a write to the `out_dir` failed).
-    ///
-    /// Note: Once computed, the result of this call is stored in the
-    /// `known_flag_support` field. If `is_flag_supported(flag)`
-    /// is called again, the result will be read from the hash table.
-    pub fn is_flag_supported(&self, flag: impl AsRef<OsStr>) -> Result<bool, Error> { unreachable!() 
-
-
-
-
-
-}
 
     fn ensure_check_file(&self) -> Result<PathBuf, Error> {
         let out_dir = self.get_out_dir()?;
@@ -1770,30 +1224,7 @@ impl Build {
         }
     }
 
-    /// Run the compiler, generating intermediate files, but without linking
-    /// them into an archive file.
-    ///
-    /// This will return a list of compiled object files, in the same order
-    /// as they were passed in as `file`/`files` methods.
-    pub fn compile_intermediates(&self) -> Vec<PathBuf> { unreachable!() 
 
-
-
-
-}
-
-    /// Run the compiler, generating intermediate files, but without linking
-    /// them into an archive file.
-    ///
-    /// This will return a result instead of panicking; see `compile_intermediates()` for the complete description.
-    pub fn try_compile_intermediates(&self) -> Result<Vec<PathBuf>, Error> { unreachable!() 
-
-
-
-
-
-
-}
 
     fn compile_objects(&self, objs: &[Object]) -> Result<(), Error> {
         if self.is_disabled() {
@@ -1873,56 +1304,7 @@ impl Build {
         Ok(cmd)
     }
 
-    /// This will return a result instead of panicking; see [`Self::expand()`] for
-    /// the complete description.
-    pub fn try_expand(&self) -> Result<Vec<u8>, Error> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Run the compiler, returning the macro-expanded version of the input files.
-    ///
-    /// This is only relevant for C and C++ files.
-    ///
-    /// # Panics
-    /// Panics if more than one file is present in the config, or if compiler
-    /// path has an invalid file name.
-    ///
-    /// # Example
-    /// ```no_run
-    /// let out = cc::Build::new().file("src/foo.c").expand();
-    /// ```
-    pub fn expand(&self) -> Vec<u8> { unreachable!() 
-
-
-
-
-}
 
     /// Get the compiler that's in use for this configuration.
     ///
@@ -3323,26 +2705,6 @@ impl Build {
         }
     }
 
-    /// Get the archiver (ar) that's in use for this configuration.
-    ///
-    /// You can use [`Command::get_program`] to get just the path to the command.
-    ///
-    /// This method will take into account all configuration such as debug
-    /// information, optimization level, include directories, defines, etc.
-    /// Additionally, the compiler binary in use follows the standard
-    /// conventions for this path, e.g. looking at the explicitly set compiler,
-    /// environment variables (a number of which are inspected here), and then
-    /// falling back to the default configuration.
-    ///
-    /// # Panics
-    ///
-    /// Panics if an error occurred while determining the architecture.
-    pub fn get_archiver(&self) -> Command { unreachable!() 
-
-
-
-
-}
 
     /// Get the archiver that's in use for this configuration.
     ///
@@ -3375,46 +2737,8 @@ impl Build {
         self.get_base_archiver_variant("AR", "ar")
     }
 
-    /// Get the ranlib that's in use for this configuration.
-    ///
-    /// You can use [`Command::get_program`] to get just the path to the command.
-    ///
-    /// This method will take into account all configuration such as debug
-    /// information, optimization level, include directories, defines, etc.
-    /// Additionally, the compiler binary in use follows the standard
-    /// conventions for this path, e.g. looking at the explicitly set compiler,
-    /// environment variables (a number of which are inspected here), and then
-    /// falling back to the default configuration.
-    ///
-    /// # Panics
-    ///
-    /// Panics if an error occurred while determining the architecture.
-    pub fn get_ranlib(&self) -> Command { unreachable!() 
 
 
-
-
-}
-
-    /// Get the ranlib that's in use for this configuration.
-    ///
-    /// This will return a result instead of panicking;
-    /// see [`Self::get_ranlib`] for the complete description.
-    pub fn try_get_ranlib(&self) -> Result<Command, Error> { unreachable!() 
-
-
-
-
-
-}
-
-    fn get_base_ranlib(&self) -> Result<Command, Error> { unreachable!() 
-
-
-
-
-
-}
 
     fn get_base_archiver_variant(
         &self,

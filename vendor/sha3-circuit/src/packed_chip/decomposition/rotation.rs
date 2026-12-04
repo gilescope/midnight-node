@@ -125,54 +125,6 @@ pub(super) fn limb_sizes(rot: usize) -> ([usize; NUM_LIMBS], usize) { unreachabl
 
 }
 
-/// Given a rotation bit length `rot`, computes the array of coefficients
-/// corresponding to the limbs decomposition of the intial word or the rotated
-/// word, depending on the `rotate` flag.     
-/// The output array is re-ordered to match the representation used in circuit.
-pub(super) fn get_dense_limb_coefficients<F: PrimeField>(
-    rot: usize,
-    rotate: bool,
-) -> [F; NUM_LIMBS] { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Same as [`get_dense_limb_coefficients`] for the spread limb coefficients.
 /// This simply corresponds to cubing since we change

@@ -121,37 +121,8 @@ impl RpcHandlers {
 		Self { rpc_module, listen_addresses }
 	}
 
-	/// Starts an RPC query.
-	///
-	/// The query is passed as a string and must be valid JSON-RPC request object.
-	///
-	/// Returns a response and a stream if the call successful, fails if the
-	/// query could not be decoded as a JSON-RPC request object.
-	///
-	/// If the request subscribes you to events, the `stream` can be used to
-	/// retrieve the events.
-	pub async fn rpc_query(
-		&self,
-		json_query: &str,
-	) -> Result<(String, tokio::sync::mpsc::Receiver<String>), serde_json::Error> { unreachable!() 
 
 
-
-
-
-
-
-}
-
-	/// Provides access to the underlying `RpcModule`
-	pub fn handle(&self) -> Arc<RpcModule<()>> { unreachable!() 
-
-}
-
-	/// Provides access to listen addresses
-	pub fn listen_addresses(&self) -> &[Multiaddr] { unreachable!() 
-
-}
 }
 
 /// An incomplete set of chain components, but enough to run the chain ops subcommands.

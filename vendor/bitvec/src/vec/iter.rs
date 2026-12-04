@@ -333,77 +333,7 @@ where
 
 }
 
-	/// Attempts to fill the `drain` region with the contents of another
-	/// iterator.
-	///
-	/// The source bit-vector is extended to include each bit that the
-	/// replacement iterator provides, but is *not yet* extended to include the
-	/// `tail` region, even if the replacement iterator completely fills the
-	/// `drain` region. That work occurs in the destructor.
-	///
-	/// This is only used by [`Splice`].
-	///
-	/// [`Splice`]: crate::vec::Splice
-	#[inline]
-	fn fill(&mut self, iter: &mut impl Iterator<Item = bool>) -> FillStatus { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Reserves space for `additional` more bits at the end of the `drain`
-	/// region by moving the `tail` region upwards in memory.
-	///
-	/// This has the same effects as [`BitVec::resize`], except that the bits
-	/// are inserted between `drain` and `tail` rather than at the end.
-	///
-	/// This does not modify the drain iteration cursor, including its endpoint.
-	/// The newly inserted bits are not available for iteration.
-	///
-	/// This is only used by [`Splice`], which may insert more bits than the
-	/// drain removed.
-	///
-	/// [`BitVec::resize`]: crate::vec::BitVec::resize
-	/// [`Splice`]: crate::vec::Splice
-	unsafe fn move_tail(&mut self, additional: usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// [Original](https://doc.rust-lang.org/alloc/vec/struct.Drain.html#impl-AsRef%3C%5BT%5D%3E)

@@ -13,14 +13,6 @@
 
 use core::convert::TryInto;
 
-/// Reads unsigned 32 bit integers from `src` into `dst`.
-#[inline]
-pub fn read_u32_into(src: &[u8], dst: &mut [u32]) { unreachable!() 
-
-
-
-
-}
 
 /// Reads unsigned 64 bit integers from `src` into `dst`.
 #[inline]

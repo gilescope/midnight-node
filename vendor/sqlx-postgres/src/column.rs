@@ -16,25 +16,7 @@ pub struct PgColumn {
 }
 
 impl PgColumn {
-    /// Returns the OID of the table this column is from, if applicable.
-    ///
-    /// This will be `None` if the column is the result of an expression.
-    ///
-    /// Corresponds to column `attrelid` of the `pg_catalog.pg_attribute` table:
-    /// <https://www.postgresql.org/docs/current/catalog-pg-attribute.html>
-    pub fn relation_id(&self) -> Option<crate::types::Oid> { unreachable!() 
 
-}
-
-    /// Returns the 1-based index of this column in its parent table, if applicable.
-    ///
-    /// This will be `None` if the column is the result of an expression.
-    ///
-    /// Corresponds to column `attnum` of the `pg_catalog.pg_attribute` table:
-    /// <https://www.postgresql.org/docs/current/catalog-pg-attribute.html>
-    pub fn relation_attribute_no(&self) -> Option<i16> { unreachable!() 
-
-}
 }
 
 impl Column for PgColumn {

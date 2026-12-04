@@ -252,23 +252,6 @@ impl MmapInner {
         )
     }
 
-    pub fn map_exec(
-        len: usize,
-        file: RawFd,
-        offset: u64,
-        populate: bool,
-        no_reserve: bool,
-    ) -> io::Result<MmapInner> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     pub fn map_mut(
         len: usize,
@@ -288,71 +271,8 @@ impl MmapInner {
         )
     }
 
-    pub fn map_copy(
-        len: usize,
-        file: RawFd,
-        offset: u64,
-        populate: bool,
-        no_reserve: bool,
-    ) -> io::Result<MmapInner> { unreachable!() 
 
 
-
-
-
-
-
-
-
-}
-
-    pub fn map_copy_read_only(
-        len: usize,
-        file: RawFd,
-        offset: u64,
-        populate: bool,
-        no_reserve: bool,
-    ) -> io::Result<MmapInner> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Open an anonymous memory map.
-    pub fn map_anon(
-        len: usize,
-        stack: bool,
-        populate: bool,
-        huge: Option<u8>,
-        no_reserve: bool,
-    ) -> io::Result<MmapInner> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub fn flush(&self, offset: usize, len: usize) -> io::Result<()> {
         let alignment = (self.ptr as usize + offset) % page_size();
@@ -367,40 +287,9 @@ impl MmapInner {
         }
     }
 
-    pub fn flush_async(&self, offset: usize, len: usize) -> io::Result<()> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-}
-
-    fn mprotect(&mut self, prot: libc::c_int) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub fn make_read_only(&mut self) -> io::Result<()> { unreachable!() 
-
-}
-
-    pub fn make_exec(&mut self) -> io::Result<()> { unreachable!() 
-
-}
 
     pub fn make_mut(&mut self) -> io::Result<()> { unreachable!() 
 
@@ -411,10 +300,6 @@ impl MmapInner {
         self.ptr as *const u8
     }
 
-    #[inline]
-    pub fn mut_ptr(&mut self) -> *mut u8 { unreachable!() 
-
-}
 
     #[inline]
     pub fn len(&self) -> usize {

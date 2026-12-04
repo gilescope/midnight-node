@@ -358,38 +358,7 @@ pub trait PrimInt:
     fn pow(self, exp: u32) -> Self;
 }
 
-fn one_per_byte<P: PrimInt>() -> P { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn reverse_bits_fallback<P: PrimInt>(i: P) -> P { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 macro_rules! prim_int_impl {
     ($T:ty, $S:ty, $U:ty) => {

@@ -616,22 +616,6 @@ impl NaiveDateTime {
         NaiveDateTime { date, time }
     }
 
-    /// Subtracts given `FixedOffset` from the current datetime.
-    /// The resulting value may be outside the valid range of [`NaiveDateTime`].
-    ///
-    /// This can be useful for intermediate values, but the resulting out-of-range `NaiveDate`
-    /// should not be exposed to library users.
-    #[must_use]
-    #[allow(unused)] // currently only used in `Local` but not on all platforms
-    pub(crate) fn overflowing_sub_offset(self, rhs: FixedOffset) -> NaiveDateTime { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Subtracts given `TimeDelta` from the current date and time.
     ///
@@ -901,27 +885,6 @@ impl NaiveDateTime {
 
 }
 
-    /// Converts the `NaiveDateTime` into a timezone-aware `DateTime<Tz>` with the provided
-    /// time zone.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use chrono::{FixedOffset, NaiveDate};
-    /// let hour = 3600;
-    /// let tz = FixedOffset::east_opt(5 * hour).unwrap();
-    /// let dt = NaiveDate::from_ymd_opt(2015, 9, 5)
-    ///     .unwrap()
-    ///     .and_hms_opt(23, 56, 4)
-    ///     .unwrap()
-    ///     .and_local_timezone(tz)
-    ///     .unwrap();
-    /// assert_eq!(dt.timezone(), tz);
-    /// ```
-    #[must_use]
-    pub fn and_local_timezone<Tz: TimeZone>(&self, tz: Tz) -> MappedLocalTime<DateTime<Tz>> { unreachable!() 
-
-}
 
     /// Converts the `NaiveDateTime` into the timezone-aware `DateTime<Utc>`.
     ///

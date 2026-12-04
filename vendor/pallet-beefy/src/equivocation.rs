@@ -154,13 +154,6 @@ pub enum EquivocationEvidenceFor<T: Config> {
 }
 
 impl<T: Config> EquivocationEvidenceFor<T> {
-	fn equivocation_type(&self) -> u8 { unreachable!() 
-
-
-
-
-
-}
 
 	/// Returns the authority id of the equivocator.
 	fn offender_id(&self) -> &T::BeefyId {
@@ -207,95 +200,9 @@ impl<T: Config> EquivocationEvidenceFor<T> {
 		}
 	}
 
-	/// Returns the set id at which the equivocation occurred.
-	fn key_owner_proof(&self) -> &T::KeyOwnerProof { unreachable!() 
 
 
 
-
-
-}
-
-	fn checked_offender<P>(&self) -> Option<P::IdentificationTuple>
-	where
-		P: KeyOwnerProofSystem<(KeyTypeId, T::BeefyId), Proof = T::KeyOwnerProof>,
-	{ unreachable!() 
-
-
-}
-
-	fn check_equivocation_proof(self) -> Result<(), Error<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn slash_fraction(&self) -> Option<Perbill> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<T, R, P, L> OffenceReportSystem<Option<T::AccountId>, EquivocationEvidenceFor<T>>

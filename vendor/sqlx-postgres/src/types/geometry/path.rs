@@ -177,34 +177,7 @@ impl PgPath {
 impl Header {
     const HEADER_WIDTH: usize = mem::size_of::<i8>() + mem::size_of::<i32>();
 
-    fn data_size(&self) -> usize { unreachable!() 
 
-}
-
-    fn try_read(buf: &mut &[u8]) -> Result<Self, String> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     fn try_write(&self, buff: &mut PgArgumentBuffer) -> Result<(), String> { unreachable!() 
 
@@ -224,9 +197,6 @@ impl Header {
 }
 }
 
-fn parse_float_from_str(s: &str, error_msg: &str) -> Result<f64, Error> { unreachable!() 
-
-}
 
 #[cfg(test)]
 mod path_tests {

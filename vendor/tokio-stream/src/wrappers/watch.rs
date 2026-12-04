@@ -75,12 +75,6 @@ pub struct WatchStream<T> {
     inner: ReusableBoxFuture<'static, (Result<(), RecvError>, Receiver<T>)>,
 }
 
-async fn make_future<T: Clone + Send + Sync>(
-    mut rx: Receiver<T>,
-) -> (Result<(), RecvError>, Receiver<T>) { unreachable!() 
-
-
-}
 
 impl<T: 'static + Clone + Send + Sync> WatchStream<T> {
     /// Create a new `WatchStream`.
@@ -90,12 +84,6 @@ impl<T: 'static + Clone + Send + Sync> WatchStream<T> {
 
 }
 
-    /// Create a new `WatchStream` that waits for the value to be changed.
-    pub fn from_changes(rx: Receiver<T>) -> Self { unreachable!() 
-
-
-
-}
 }
 
 impl<T: Clone + 'static + Send + Sync> Stream for WatchStream<T> {

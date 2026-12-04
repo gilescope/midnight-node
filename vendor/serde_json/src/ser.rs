@@ -784,13 +784,7 @@ fn invalid_raw_value() -> Error {
     Error::syntax(ErrorCode::ExpectedSomeValue, 0, 0)
 }
 
-fn key_must_be_a_string() -> Error { unreachable!() 
 
-}
-
-fn float_key_must_be_finite() -> Error { unreachable!() 
-
-}
 
 impl<'a, W, F> ser::Serializer for MapKeySerializer<'a, W, F>
 where

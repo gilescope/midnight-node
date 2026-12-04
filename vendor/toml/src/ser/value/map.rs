@@ -492,22 +492,6 @@ pub struct SerializeStructVariant<'d> {
 }
 
 impl<'d> SerializeStructVariant<'d> {
-    pub(crate) fn struct_(
-        dst: &'d mut String,
-        variant: &'static str,
-        _len: usize,
-        style: Style,
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'d> serde_core::ser::SerializeStructVariant for SerializeStructVariant<'d> {

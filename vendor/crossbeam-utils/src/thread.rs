@@ -127,87 +127,6 @@ use crate::sync::WaitGroup;
 type SharedVec<T> = Arc<Mutex<Vec<T>>>;
 type SharedOption<T> = Arc<Mutex<Option<T>>>;
 
-/// Creates a new scope for spawning threads.
-///
-/// All child threads that haven't been manually joined will be automatically joined just before
-/// this function invocation ends. If all joined threads have successfully completed, `Ok` is
-/// returned with the return value of `f`. If any of the joined threads has panicked, an `Err` is
-/// returned containing errors from panicked threads. Note that if panics are implemented by
-/// aborting the process, no error is returned; see the notes of [std::panic::catch_unwind].
-///
-/// **Note:** Since Rust 1.63, this function is soft-deprecated in favor of the more efficient [`std::thread::scope`].
-///
-/// # Examples
-///
-/// ```
-/// use crossbeam_utils::thread;
-///
-/// let var = vec![1, 2, 3];
-///
-/// thread::scope(|s| {
-///     s.spawn(|_| {
-///         println!("A child thread borrowing `var`: {:?}", var);
-///     });
-/// }).unwrap();
-/// ```
-pub fn scope<'env, F, R>(f: F) -> thread::Result<R>
-where
-    F: FnOnce(&Scope<'env>) -> R,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// A scope for spawning threads.
 pub struct Scope<'env> {
@@ -273,25 +192,6 @@ impl<'env> Scope<'env> {
 
 }
 
-    /// Creates a builder that can configure a thread before spawning.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use crossbeam_utils::thread;
-    ///
-    /// thread::scope(|s| {
-    ///     s.builder()
-    ///         .spawn(|_| println!("A child thread is running"))
-    ///         .unwrap();
-    /// }).unwrap();
-    /// ```
-    pub fn builder<'scope>(&'scope self) -> ScopedThreadBuilder<'scope, 'env> { unreachable!() 
-
-
-
-
-}
 }
 
 impl fmt::Debug for Scope<'_> {
@@ -365,30 +265,6 @@ impl<'scope, 'env> ScopedThreadBuilder<'scope, 'env> {
 
 }
 
-    /// Sets the size of the stack for the new thread.
-    ///
-    /// The stack size is measured in bytes.
-    ///
-    /// For more information about the stack size for threads, see [here][stack-size].
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use crossbeam_utils::thread;
-    ///
-    /// thread::scope(|s| {
-    ///     s.builder()
-    ///         .stack_size(32 * 1024)
-    ///         .spawn(|_| println!("Running a child thread"))
-    ///         .unwrap();
-    /// }).unwrap();
-    /// ```
-    ///
-    /// [stack-size]: std::thread#stack-size
-    pub fn stack_size(mut self, size: usize) -> ScopedThreadBuilder<'scope, 'env> { unreachable!() 
-
-
-}
 
     /// Spawns a scoped thread with this configuration.
     ///
@@ -547,21 +423,6 @@ impl<T> ScopedJoinHandle<'_, T> {
 
 }
 
-    /// Returns a handle to the underlying thread.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use crossbeam_utils::thread;
-    ///
-    /// thread::scope(|s| {
-    ///     let handle = s.spawn(|_| println!("A child thread is running"));
-    ///     println!("The child thread ID: {:?}", handle.thread().id());
-    /// }).unwrap();
-    /// ```
-    pub fn thread(&self) -> &thread::Thread { unreachable!() 
-
-}
 }
 
 /// Unix-specific extensions.

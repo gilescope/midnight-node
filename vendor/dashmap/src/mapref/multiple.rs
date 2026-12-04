@@ -79,17 +79,11 @@ impl<'a, K: Eq + Hash, V, S: BuildHasher> RefMutMulti<'a, K, V, S> {
 
 }
 
-    pub fn value_mut(&mut self) -> &mut V { unreachable!() 
-
-}
 
     pub fn pair(&self) -> (&K, &V) { unreachable!() 
 
 }
 
-    pub fn pair_mut(&mut self) -> (&K, &mut V) { unreachable!() 
-
-}
 }
 
 impl<'a, K: Eq + Hash, V, S: BuildHasher> Deref for RefMutMulti<'a, K, V, S> {

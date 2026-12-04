@@ -227,12 +227,6 @@ impl TokenStream {
         }
     }
 
-    fn _new_fallback(inner: fallback::TokenStream) -> Self { unreachable!() 
-
-
-
-
-}
 
     /// Returns an empty `TokenStream` containing no token trees.
     pub fn new() -> Self {
@@ -554,16 +548,6 @@ impl Span {
 
 }
 
-    /// Returns the source text behind a span. This preserves the original
-    /// source code, including spaces and comments. It only returns a result if
-    /// the span corresponds to real source code.
-    ///
-    /// Note: The observable result of a macro should only rely on the tokens
-    /// and not on this source text. The result of this function is a best
-    /// effort to be used for diagnostics only.
-    pub fn source_text(&self) -> Option<String> { unreachable!() 
-
-}
 }
 
 /// Prints a span in a form convenient for debugging.
@@ -1189,23 +1173,6 @@ impl Literal {
         isize_unsuffixed => isize,
     }
 
-    /// Creates a new unsuffixed floating-point literal.
-    ///
-    /// This constructor is similar to those like `Literal::i8_unsuffixed` where
-    /// the float's value is emitted directly into the token but no suffix is
-    /// used, so it may be inferred to be a `f64` later in the compiler.
-    /// Literals created from negative numbers may not survive round-trips
-    /// through `TokenStream` or strings and may be broken into two tokens (`-`
-    /// and positive literal).
-    ///
-    /// # Panics
-    ///
-    /// This function requires that the specified float is finite, for example
-    /// if it is infinity or NaN this function will panic.
-    pub fn f64_unsuffixed(f: f64) -> Literal { unreachable!() 
-
-
-}
 
     /// Creates a new suffixed floating-point literal.
     ///
@@ -1225,23 +1192,6 @@ impl Literal {
         Literal::_new(imp::Literal::f64_suffixed(f))
     }
 
-    /// Creates a new unsuffixed floating-point literal.
-    ///
-    /// This constructor is similar to those like `Literal::i8_unsuffixed` where
-    /// the float's value is emitted directly into the token but no suffix is
-    /// used, so it may be inferred to be a `f64` later in the compiler.
-    /// Literals created from negative numbers may not survive round-trips
-    /// through `TokenStream` or strings and may be broken into two tokens (`-`
-    /// and positive literal).
-    ///
-    /// # Panics
-    ///
-    /// This function requires that the specified float is finite, for example
-    /// if it is infinity or NaN this function will panic.
-    pub fn f32_unsuffixed(f: f32) -> Literal { unreachable!() 
-
-
-}
 
     /// Creates a new suffixed floating-point literal.
     ///
@@ -1271,20 +1221,12 @@ impl Literal {
         Literal::_new(imp::Literal::character(ch))
     }
 
-    /// Byte character literal.
-    pub fn byte_character(byte: u8) -> Literal { unreachable!() 
-
-}
 
     /// Byte string literal.
     pub fn byte_string(bytes: &[u8]) -> Literal {
         Literal::_new(imp::Literal::byte_string(bytes))
     }
 
-    /// C string literal.
-    pub fn c_string(string: &CStr) -> Literal { unreachable!() 
-
-}
 
     /// Returns the span encompassing this literal.
     pub fn span(&self) -> Span {
@@ -1417,10 +1359,6 @@ impl Literal {
     // token out of a macro_rules $:literal token, which is already known to be
     // a valid literal. This avoids reparsing/validating the literal's string
     // representation. This is not public API other than for quote.
-    #[doc(hidden)]
-    pub unsafe fn from_str_unchecked(repr: &str) -> Self { unreachable!() 
-
-}
 }
 
 impl FromStr for Literal {

@@ -215,14 +215,6 @@ impl Client {
 
 
 
-    pub fn acquire(&self) -> io::Result<Acquired> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Block waiting for a token, returning `None` if we're interrupted with
     /// EINTR.
@@ -339,11 +331,6 @@ impl Client {
         }
     }
 
-    pub fn available(&self) -> io::Result<usize> { unreachable!() 
-
-
-
-}
 
     pub fn configure(&self, cmd: &mut Command) {
         if matches!(self.creation_arg, ClientCreationArg::Fifo { .. }) {

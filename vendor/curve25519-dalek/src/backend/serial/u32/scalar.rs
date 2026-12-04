@@ -363,13 +363,6 @@ impl Scalar29 {
 
 }
 
-    /// Compute `a^2` (mod l).
-    #[inline(never)]
-    #[allow(dead_code)] // XXX we don't expose square() via the Scalar API
-    pub fn square(&self) -> Scalar29 { unreachable!() 
-
-
-}
 
     /// Compute `(a * b) / R` (mod l), where R is the Montgomery modulus 2^261
     #[inline(never)]
@@ -383,21 +376,7 @@ impl Scalar29 {
 
 }
 
-    /// Puts a Scalar29 in to Montgomery form, i.e. computes `a*R (mod l)`
-    #[inline(never)]
-    pub fn as_montgomery(&self) -> Scalar29 { unreachable!() 
 
-}
-
-    /// Takes a Scalar29 out of Montgomery form, i.e. computes `a/R (mod l)`
-    #[allow(clippy::wrong_self_convention)]
-    pub fn from_montgomery(&self) -> Scalar29 { unreachable!() 
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

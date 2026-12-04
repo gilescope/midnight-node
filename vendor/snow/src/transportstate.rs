@@ -34,15 +34,6 @@ impl TransportState {
         Ok(TransportState { cipherstates, pattern, dh_len, rs, initiator })
     }
 
-    /// Get the remote party's static public key, if available.
-    ///
-    /// Note: will return `None` if either the chosen Noise pattern
-    /// doesn't necessitate a remote static key, *or* if the remote
-    /// static key is not yet known (as can be the case in the `XX`
-    /// pattern, for example).
-    pub fn get_remote_static(&self) -> Option<&[u8]> { unreachable!() 
-
-}
 
     /// Construct a message from `payload` (and pending handshake tokens if in handshake state),
     /// and writes it to the `output` buffer.
@@ -87,89 +78,14 @@ impl TransportState {
         }
     }
 
-    /// Generates a new key for the egress symmetric cipher according to Section 4.2
-    /// of the Noise Specification. Synchronizing timing of rekey between initiator and
-    /// responder is the responsibility of the application, as described in Section 11.3
-    /// of the Noise Specification.
-    pub fn rekey_outgoing(&mut self) { unreachable!() 
-
-
-
-
-
-}
-
-    /// Generates a new key for the ingress symmetric cipher according to Section 4.2
-    /// of the Noise Specification. Synchronizing timing of rekey between initiator and
-    /// responder is the responsibility of the application, as described in Section 11.3
-    /// of the Noise Specification.
-    pub fn rekey_incoming(&mut self) { unreachable!() 
-
-
-
-
-
-}
-
-    /// Set a new key for the one or both of the initiator-egress and responder-egress symmetric ciphers.
-    pub fn rekey_manually(&mut self, initiator: Option<&[u8]>, responder: Option<&[u8]>) { unreachable!() 
 
 
 
 
 
 
-}
-
-    /// Set a new key for the initiator-egress symmetric cipher.
-    pub fn rekey_initiator_manually(&mut self, key: &[u8]) { unreachable!() 
-
-}
-
-    /// Set a new key for the responder-egress symmetric cipher.
-    pub fn rekey_responder_manually(&mut self, key: &[u8]) { unreachable!() 
-
-}
-
-    /// Sets the *receiving* CipherState's nonce. Useful for using noise on lossy transports.
-    pub fn set_receiving_nonce(&mut self, nonce: u64) { unreachable!() 
 
 
-
-
-
-}
-
-    /// Get the forthcoming inbound nonce value.
-    ///
-    /// # Errors
-    ///
-    /// Will result in `Error::State` if not in transport mode.
-    pub fn receiving_nonce(&self) -> u64 { unreachable!() 
-
-
-
-
-
-}
-
-    /// Get the forthcoming outbound nonce value.
-    ///
-    /// # Errors
-    ///
-    /// Will result in `Error::State` if not in transport mode.
-    pub fn sending_nonce(&self) -> u64 { unreachable!() 
-
-
-
-
-
-}
-
-    /// Check if this session was started with the "initiator" role.
-    pub fn is_initiator(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl fmt::Debug for TransportState {

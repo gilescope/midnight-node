@@ -39,20 +39,6 @@ fn adapt(mut delta: u32, num_points: u32, first_time: bool) -> u32 {
     k + (((BASE - T_MIN + 1) * delta) / (delta + SKEW))
 }
 
-/// Convert Punycode to an Unicode `String`.
-///
-/// Return None on malformed input or overflow.
-/// Overflow can only happen on inputs that take more than
-/// 63 encoded bytes, the DNS limit on domain name labels.
-#[inline]
-pub fn decode_to_string(input: &str) -> Option<String> { unreachable!() 
-
-
-
-
-
-
-}
 
 /// Convert Punycode to Unicode.
 ///
@@ -315,19 +301,6 @@ impl<T: PunycodeCodeUnit + Copy, C: PunycodeCaller> ExactSizeIterator for Decode
 }
 }
 
-/// Convert an Unicode `str` to Punycode.
-///
-/// This is a convenience wrapper around `encode`.
-#[inline]
-pub fn encode_str(input: &str) -> Option<String> { unreachable!() 
-
-
-
-
-
-
-
-}
 
 /// Convert Unicode to Punycode.
 ///

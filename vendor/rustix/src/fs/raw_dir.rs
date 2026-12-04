@@ -164,17 +164,7 @@ impl<'a> fmt::Debug for RawDirEntry<'a> {
 }
 
 impl<'a> RawDirEntry<'a> {
-    /// Returns the file name of this directory entry.
-    #[inline]
-    pub fn file_name(&self) -> &CStr { unreachable!() 
 
-}
-
-    /// Returns the type of this directory entry.
-    #[inline]
-    pub fn file_type(&self) -> FileType { unreachable!() 
-
-}
 
     /// Returns the inode number of this directory entry.
     #[inline]
@@ -183,12 +173,6 @@ impl<'a> RawDirEntry<'a> {
 
 }
 
-    /// Returns the seek cookie to the next directory entry.
-    #[inline]
-    #[doc(alias = "off")]
-    pub fn next_entry_cookie(&self) -> u64 { unreachable!() 
-
-}
 }
 
 impl<'buf, Fd: AsFd> RawDir<'buf, Fd> {
@@ -230,13 +214,6 @@ impl<'buf, Fd: AsFd> RawDir<'buf, Fd> {
 
 }
 
-    /// Returns true if the internal buffer is empty and will be refilled when
-    /// calling [`next`].
-    ///
-    /// [`next`]: Self::next
-    pub fn is_buffer_empty(&self) -> bool { unreachable!() 
-
-}
 }
 
 /// ```compile_fail

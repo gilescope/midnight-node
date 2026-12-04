@@ -165,10 +165,6 @@ impl<C: SubstrateCli> Runner<C> {
 		&self.config
 	}
 
-	/// Get a mutable reference to the node Configuration
-	pub fn config_mut(&mut self) -> &mut Configuration { unreachable!() 
-
-}
 }
 
 /// Log information about the node itself.

@@ -17,21 +17,7 @@ pub enum CloseStatus {
 }
 
 impl CloseStatus {
-    /// Returns whether the value is the `NewlyClosed` variant.
-    pub fn is_newly_closed(self) -> bool { unreachable!() 
 
-
-
-
-}
-
-    /// Returns whether the value is the `AlreadyClosed` variant.
-    pub fn is_already_closed(self) -> bool { unreachable!() 
-
-
-
-
-}
 }
 
 /// Tracks how the future had interacted with the channel
@@ -250,17 +236,6 @@ impl<'a, MutexType, T> core::fmt::Debug
 }
 
 impl<'a, MutexType, T> ChannelSendFuture<'a, MutexType, T> {
-    /// Tries to cancel the ongoing send operation
-    pub fn cancel(&mut self) -> Option<T> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, MutexType, T> Future for ChannelSendFuture<'a, MutexType, T> {

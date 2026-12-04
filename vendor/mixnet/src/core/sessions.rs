@@ -59,18 +59,6 @@ pub enum RelSessionIndex {
 }
 
 impl RelSessionIndex {
-	/// Returns the `RelSessionIndex` corresponding to `session_index`, or `None` if there is no
-	/// such `RelSessionIndex`.
-	pub fn from_session_index(
-		session_index: SessionIndex,
-		current_session_index: SessionIndex,
-	) -> Option<Self> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl Add<SessionIndex> for RelSessionIndex {
@@ -173,28 +161,8 @@ pub enum SessionPhase {
 }
 
 impl SessionPhase {
-	/// Is the previous session still needed?
-	pub fn need_prev(self) -> bool { unreachable!() 
-
-}
-
-	/// Should we allow pushing to and popping from the authored packet queue for the specified
-	/// session?
-	pub fn allow_requests_and_replies(self, rel_session_index: RelSessionIndex) -> bool { unreachable!() 
 
 
-
-
-}
-
-	/// Which session should requests be built for by default?
-	pub fn default_request_session(self) -> RelSessionIndex { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl fmt::Display for SessionPhase {

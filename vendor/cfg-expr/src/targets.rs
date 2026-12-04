@@ -157,11 +157,6 @@ impl Families {
         Self(Cow::Borrowed(val))
     }
 
-    /// Returns true if this list of families contains a given family.
-    #[inline]
-    pub fn contains(&self, val: &Family) -> bool { unreachable!() 
-
-}
 }
 
 impl Deref for Families {
@@ -217,11 +212,6 @@ impl HasAtomics {
         Self(Cow::Borrowed(val))
     }
 
-    /// Returns true if this list of families contains a given family.
-    #[inline]
-    pub fn contains(&self, val: HasAtomic) -> bool { unreachable!() 
-
-}
 }
 
 impl Deref for HasAtomics {
@@ -355,25 +345,7 @@ pub struct TargetInfo {
     pub panic: Panic,
 }
 
-/// Attempts to find the `TargetInfo` for the specified target triple
-///
-/// ```
-/// assert!(cfg_expr::targets::get_builtin_target_by_triple("x86_64-unknown-linux-musl").is_some());
-/// ```
-pub fn get_builtin_target_by_triple(triple: &str) -> Option<&'static TargetInfo> { unreachable!() 
 
-
-
-
-}
-
-/// Retrieves the version of rustc for which the built-in targets were
-/// retrieved from.
-///
-/// Targets may be added and removed between different rustc versions.
-pub fn rustc_version() -> &'static str { unreachable!() 
-
-}
 
 #[cfg(test)]
 mod test {

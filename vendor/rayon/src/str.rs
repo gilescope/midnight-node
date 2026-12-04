@@ -16,32 +16,7 @@ use crate::iter::plumbing::*;
 use crate::iter::*;
 use crate::split_producer::*;
 
-/// Test if a byte is the start of a UTF-8 character.
-/// (extracted from `str::is_char_boundary`)
-#[inline]
-fn is_char_boundary(b: u8) -> bool { unreachable!() 
 
-
-}
-
-/// Find the index of a character boundary near the midpoint.
-#[inline]
-fn find_char_midpoint(chars: &str) -> usize { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Try to split a string near the midpoint.
 #[inline]
@@ -819,10 +794,6 @@ impl<'ch, 'sep, P: Pattern + 'sep> UnindexedProducer for SplitTerminatorProducer
 #[derive(Debug, Clone)]
 pub struct Lines<'ch>(&'ch str);
 
-#[inline]
-fn no_carriage_return(line: &str) -> &str { unreachable!() 
-
-}
 
 impl<'ch> ParallelIterator for Lines<'ch> {
     type Item = &'ch str;
@@ -844,10 +815,6 @@ impl<'ch> ParallelIterator for Lines<'ch> {
 #[derive(Debug, Clone)]
 pub struct SplitWhitespace<'ch>(&'ch str);
 
-#[inline]
-fn not_empty(s: &&str) -> bool { unreachable!() 
-
-}
 
 impl<'ch> ParallelIterator for SplitWhitespace<'ch> {
     type Item = &'ch str;
@@ -869,10 +836,6 @@ impl<'ch> ParallelIterator for SplitWhitespace<'ch> {
 #[derive(Debug, Clone)]
 pub struct SplitAsciiWhitespace<'ch>(&'ch str);
 
-#[inline]
-fn is_ascii_whitespace(c: char) -> bool { unreachable!() 
-
-}
 
 impl<'ch> ParallelIterator for SplitAsciiWhitespace<'ch> {
     type Item = &'ch str;

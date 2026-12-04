@@ -105,10 +105,6 @@ where
 pub type QueueSync<T> = Queue<T, ArcTK>;
 
 impl<T> QueueSync<T> {
-    #[must_use]
-    pub fn new_sync() -> QueueSync<T> { unreachable!() 
-
-}
 }
 
 impl<T> Queue<T> {
@@ -122,50 +118,15 @@ impl<T, P> Queue<T, P>
 where
     P: SharedPointerKind,
 {
-    #[must_use]
-    pub fn new_with_ptr_kind() -> Queue<T, P> { unreachable!() 
-
-}
 
     #[must_use]
     pub fn peek(&self) -> Option<&T> { unreachable!() 
 
 }
 
-    #[must_use]
-    pub fn dequeue(&self) -> Option<Queue<T, P>> { unreachable!() 
 
 
 
-}
-
-    pub fn dequeue_mut(&mut self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    #[must_use]
-    pub fn enqueue(&self, v: T) -> Queue<T, P> { unreachable!() 
-
-
-
-
-
-}
-
-    pub fn enqueue_mut(&mut self, v: T) { unreachable!() 
-
-}
 
     #[must_use]
     #[inline]
@@ -183,9 +144,6 @@ where
 
 }
 
-    fn iter_ptr(&self) -> IterPtr<'_, T, P> { unreachable!() 
-
-}
 }
 
 impl<T, P> Default for Queue<T, P>

@@ -53,10 +53,6 @@ impl ArrayOfTables {
 
 }
 
-    /// Returns an iterator over tables.
-    pub fn iter_mut(&mut self) -> ArrayOfTablesIterMut<'_> { unreachable!() 
-
-}
 
     /// Returns the length of the underlying Vec.
     /// To get the actual number of items use `a.iter().count()`.
@@ -99,28 +95,6 @@ impl ArrayOfTables {
 
 }
 
-    /// Replaces a table at the given index within the array, returning the old table.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `index >= len`.
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// use toml_edit::{ArrayOfTables, Table, value};
-    ///
-    /// let mut arr = ArrayOfTables::new();
-    /// arr.push(Table::from_iter([("name", value("apple"))]));
-    ///
-    /// arr.replace(0, Table::from_iter([("name", value("banana"))]));
-    /// ```
-    pub fn replace(&mut self, index: usize, table: Table) -> Table { unreachable!() 
-
-
-
-
-}
 
     /// Removes a table with the given index.
     pub fn remove(&mut self, index: usize) -> Table { unreachable!() 

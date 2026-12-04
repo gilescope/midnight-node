@@ -23,17 +23,7 @@ pub struct CreationError<T> {
 }
 
 impl<T> CreationError<T> {
-    /// Returns the source data.
-    #[must_use]
-    pub fn into_source(self) -> T { unreachable!() 
 
-}
-
-    /// Returns the validation error.
-    #[must_use]
-    pub fn validation_error(&self) -> Error { unreachable!() 
-
-}
 
     /// Creates a new `CreationError`.
     #[must_use]

@@ -223,15 +223,6 @@ impl SockAddr {
         crate::sys::unix_sockaddr(path.as_ref())
     }
 
-    /// Set the length of the address.
-    ///
-    /// # Safety
-    ///
-    /// Caller must ensure that the address up to `length` bytes are properly
-    /// initialised.
-    pub unsafe fn set_length(&mut self, length: socklen_t) { unreachable!() 
-
-}
 
     /// Returns this address's family.
     pub const fn family(&self) -> sa_family_t {
@@ -310,23 +301,7 @@ impl SockAddr {
 
 }
 
-    /// Returns this address as a [`SocketAddrV4`] if it is in the `AF_INET`
-    /// family.
-    pub fn as_socket_ipv4(&self) -> Option<SocketAddrV4> { unreachable!() 
 
-
-
-
-}
-
-    /// Returns this address as a [`SocketAddrV6`] if it is in the `AF_INET6`
-    /// family.
-    pub fn as_socket_ipv6(&self) -> Option<SocketAddrV6> { unreachable!() 
-
-
-
-
-}
 
     /// Returns the initialised storage bytes.
     fn as_bytes(&self) -> &[u8] { unreachable!() 

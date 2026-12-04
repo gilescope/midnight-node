@@ -125,80 +125,9 @@ impl FieldElement10x26 {
 
 }
 
-    /// Adds `x * (2^256 - modulus)`.
-    fn add_modulus_correction(&self, x: u32) -> Self { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Subtracts the overflow in the last limb and return it with the new field element.
-    /// Equivalent to subtracting a multiple of 2^256.
-    fn subtract_modulus_approximation(&self) -> (Self, u32) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Checks if the field element is greater or equal to the modulus.
-    fn get_overflow(&self) -> Choice { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Brings the field element's magnitude to 1, but does not necessarily normalize it.
-    pub fn normalize_weak(&self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Fully normalizes the field element.
     /// That is, first nine limbs are at most 26 bit large, the last limb is at most 22 bit large,
@@ -222,66 +151,8 @@ impl FieldElement10x26 {
 
 }
 
-    /// Checks if the field element becomes zero if normalized.
-    pub fn normalizes_to_zero(&self) -> Choice { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Determine if this `FieldElement10x26` is zero.
-    ///
-    /// # Returns
-    ///
-    /// If zero, return `Choice(1)`.  Otherwise, return `Choice(0)`.
-    pub fn is_zero(&self) -> Choice { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Determine if this `FieldElement10x26` is odd in the SEC1 sense: `self mod 2 == 1`.
-    ///
-    /// # Returns
-    ///
-    /// If odd, return `Choice(1)`.  Otherwise, return `Choice(0)`.
-    pub fn is_odd(&self) -> Choice { unreachable!() 
-
-}
 
     // The maximum number `m` for which `0x3FFFFFF * 2 * (m + 1) < 2^32`
     #[cfg(debug_assertions)]
@@ -659,12 +530,6 @@ impl FieldElement10x26 {
 
 }
 
-    /// Returns self * self
-    /// Brings the magnitude to 1 (but doesn't normalize the result).
-    /// The magnitudes of arguments should be <= 8.
-    pub fn square(&self) -> Self { unreachable!() 
-
-}
 }
 
 impl Default for FieldElement10x26 {

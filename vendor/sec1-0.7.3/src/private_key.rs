@@ -71,27 +71,7 @@ pub struct EcPrivateKey<'a> {
 }
 
 impl<'a> EcPrivateKey<'a> {
-    fn context_specific_parameters(&self) -> Option<ContextSpecificRef<'_, EcParameters>> { unreachable!() 
 
-
-
-
-
-}
-
-    fn context_specific_public_key(
-        &self,
-    ) -> der::Result<Option<ContextSpecific<BitStringRef<'a>>>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a> DecodeValue<'a> for EcPrivateKey<'a> {

@@ -148,38 +148,15 @@ where
 	OnEmpty: Get<QueryKind::Query> + 'static,
 	MaxValues: Get<Option<u32>>,
 {
-	/// The key used to store the counter of the map.
-	pub fn counter_storage_final_key() -> [u8; 32] { unreachable!() 
-
-}
-
-	/// The prefix used to generate the key of the map.
-	pub fn map_storage_final_prefix() -> Vec<u8> { unreachable!() 
 
 
-}
 
-	/// Get the storage key used to fetch a value corresponding to a specific key.
-	pub fn hashed_key_for<KeyArg: EncodeLike<Key>>(key: KeyArg) -> Vec<u8> { unreachable!() 
-
-}
-
-	/// Does the value (explicitly) exist in storage?
-	pub fn contains_key<KeyArg: EncodeLike<Key>>(key: KeyArg) -> bool { unreachable!() 
-
-}
 
 	/// Load the value associated with the given key from the map.
 	pub fn get<KeyArg: EncodeLike<Key>>(key: KeyArg) -> QueryKind::Query { unreachable!() 
 
 }
 
-	/// Try to get the value for the given key from the map.
-	///
-	/// Returns `Ok` if it exists, `Err` if not.
-	pub fn try_get<KeyArg: EncodeLike<Key>>(key: KeyArg) -> Result<Value, ()> { unreachable!() 
-
-}
 
 	/// Store or remove the value to be associated with `key` so that `get` returns the `query`.
 	pub fn set<KeyArg: EncodeLike<Key>>(key: KeyArg, q: QueryKind::Query) { unreachable!() 
@@ -189,10 +166,6 @@ where
 
 }
 
-	/// Swap the values of two keys.
-	pub fn swap<KeyArg1: EncodeLike<Key>, KeyArg2: EncodeLike<Key>>(key1: KeyArg1, key2: KeyArg2) { unreachable!() 
-
-}
 
 	/// Store a value to be associated with the given key from the map.
 	pub fn insert<KeyArg: EncodeLike<Key>, ValArg: EncodeLike<Value>>(key: KeyArg, val: ValArg) { unreachable!() 
@@ -210,21 +183,6 @@ where
 
 }
 
-	/// Mutate the value under a key.
-	pub fn mutate<KeyArg: EncodeLike<Key>, R, F: FnOnce(&mut QueryKind::Query) -> R>(
-		key: KeyArg,
-		f: F,
-	) -> R { unreachable!() 
-
-
-}
-
-	/// Mutate the item, only if an `Ok` value is returned.
-	pub fn try_mutate<KeyArg, R, E, F>(key: KeyArg, f: F) -> Result<R, E>
-	where
-		KeyArg: EncodeLike<Key>,
-		F: FnOnce(&mut QueryKind::Query) -> Result<R, E>,
-	{ unreachable!() 
 
 
 
@@ -233,108 +191,6 @@ where
 
 
 
-}
-
-	/// Mutate the value under a key. Deletes the item if mutated to a `None`.
-	pub fn mutate_exists<KeyArg: EncodeLike<Key>, R, F: FnOnce(&mut Option<Value>) -> R>(
-		key: KeyArg,
-		f: F,
-	) -> R { unreachable!() 
-
-
-}
-
-	/// Mutate the item, only if an `Ok` value is returned. Deletes the item if mutated to a `None`.
-	/// `f` will always be called with an option representing if the storage item exists (`Some<V>`)
-	/// or if the storage item does not exist (`None`), independent of the `QueryType`.
-	pub fn try_mutate_exists<KeyArg, R, E, F>(key: KeyArg, f: F) -> Result<R, E>
-	where
-		KeyArg: EncodeLike<Key>,
-		F: FnOnce(&mut Option<Value>) -> Result<R, E>,
-	{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Take the value under a key.
-	pub fn take<KeyArg: EncodeLike<Key>>(key: KeyArg) -> QueryKind::Query { unreachable!() 
-
-
-
-
-
-}
-
-	/// Append the given items to the value in the storage.
-	///
-	/// `Value` is required to implement `codec::EncodeAppend`.
-	///
-	/// # Warning
-	///
-	/// If the storage item is not encoded properly, the storage will be overwritten and set to
-	/// `[item]`. Any default value set for the storage item will be ignored on overwrite.
-	pub fn append<Item, EncodeLikeItem, EncodeLikeKey>(key: EncodeLikeKey, item: EncodeLikeItem)
-	where
-		EncodeLikeKey: EncodeLike<Key>,
-		Item: Encode,
-		EncodeLikeItem: EncodeLike<Item>,
-		Value: StorageAppend<Item>,
-	{ unreachable!() 
-
-
-
-
-}
-
-	/// Read the length of the storage value without decoding the entire value under the given
-	/// `key`.
-	///
-	/// `Value` is required to implement [`StorageDecodeLength`].
-	///
-	/// If the value does not exists or it fails to decode the length, `None` is returned. Otherwise
-	/// `Some(len)` is returned.
-	///
-	/// # Warning
-	///
-	/// `None` does not mean that `get()` does not return a value. The default value is completely
-	/// ignored by this function.
-	pub fn decode_len<KeyArg: EncodeLike<Key>>(key: KeyArg) -> Option<usize>
-	where
-		Value: StorageDecodeLength,
-	{ unreachable!() 
-
-}
-
-	/// Migrate an item with the given `key` from a defunct `OldHasher` to the current hasher.
-	///
-	/// If the key doesn't exist, then it's a no-op. If it does, then it returns its value.
-	pub fn migrate_key<OldHasher: crate::hash::StorageHasher, KeyArg: EncodeLike<Key>>(
-		key: KeyArg,
-	) -> Option<Value> { unreachable!() 
-
-}
-
-	/// Remove all values in the map.
-	#[deprecated = "Use `clear` instead"]
-	pub fn remove_all() { unreachable!() 
-
-
-
-}
 
 	/// Attempt to remove all items from the map.
 	///
@@ -368,36 +224,7 @@ where
 
 }
 
-	/// Iter over all value of the storage.
-	///
-	/// NOTE: If a value failed to decode because storage is corrupted then it is skipped.
-	pub fn iter_values() -> crate::storage::PrefixIterator<Value, OnRemovalCounterUpdate<Prefix>> { unreachable!() 
 
-}
-
-	/// Translate the values of all elements by a function `f`, in the map in no particular order.
-	///
-	/// By returning `None` from `f` for an element, you'll remove it from the map.
-	///
-	/// NOTE: If a value fail to decode because storage is corrupted then it is skipped.
-	///
-	/// # Warning
-	///
-	/// This function must be used with care, before being updated the storage still contains the
-	/// old type, thus other calls (such as `get`) will fail at decoding it.
-	///
-	/// # Usage
-	///
-	/// This would typically be called inside the module implementation of on_runtime_upgrade.
-	pub fn translate_values<OldValue: Decode, F: FnMut(OldValue) -> Option<Value>>(mut f: F) { unreachable!() 
-
-
-
-
-
-
-
-}
 
 	/// Try and append the given item to the value in the storage.
 	///
@@ -421,17 +248,6 @@ where
 
 }
 
-	/// Initialize the counter with the actual number of items in the map.
-	///
-	/// This function iterates through all the items in the map and sets the counter. This operation
-	/// can be very heavy, so use with caution.
-	///
-	/// Returns the number of items in the map which is used to set the counter.
-	pub fn initialize_counter() -> Counter { unreachable!() 
-
-
-
-}
 
 	/// Return the count.
 	pub fn count() -> Counter { unreachable!() 
@@ -464,37 +280,8 @@ where
 
 }
 
-	/// Translate the values of all elements by a function `f`, in the map in no particular order.
-	///
-	/// By returning `None` from `f` for an element, you'll remove it from the map.
-	///
-	/// NOTE: If a value fail to decode because storage is corrupted then it is skipped.
-	pub fn translate<O: Decode, F: FnMut(Key, O) -> Option<Value>>(mut f: F) { unreachable!() 
 
 
-
-
-
-
-
-}
-
-	/// Enumerate all elements in the counted map after a specified `starting_raw_key` in no
-	/// particular order.
-	///
-	/// If you alter the map while doing this, you'll get undefined results.
-	pub fn iter_from(
-		starting_raw_key: Vec<u8>,
-	) -> crate::storage::PrefixIterator<(Key, Value), OnRemovalCounterUpdate<Prefix>> { unreachable!() 
-
-}
-
-	/// Enumerate all keys in the counted map.
-	///
-	/// If you alter the map while doing this, you'll get undefined results.
-	pub fn iter_keys() -> crate::storage::KeyPrefixIterator<Key> { unreachable!() 
-
-}
 }
 
 impl<Prefix, Hasher, Key, Value, QueryKind, OnEmpty, MaxValues> StorageEntryMetadataBuilder

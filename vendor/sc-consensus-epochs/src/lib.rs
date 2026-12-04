@@ -177,14 +177,6 @@ where
 	E: Epoch + Clone,
 	ERef: Borrow<E>,
 {
-	/// Extract the underlying epoch, disregarding the fact that a genesis
-	/// epoch may be unimported.
-	pub fn into_cloned_inner(self) -> E { unreachable!() 
-
-
-
-
-}
 
 	/// Get cloned value for the viable epoch.
 	pub fn into_cloned(self) -> ViableEpoch<E, E> {
@@ -238,10 +230,6 @@ pub enum PersistedEpoch<E> {
 }
 
 impl<E> PersistedEpoch<E> {
-	/// Returns if this is a genesis epoch.
-	pub fn is_genesis(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl<'a, E: Epoch> From<&'a PersistedEpoch<E>> for PersistedEpochHeader<E> {
@@ -465,92 +453,9 @@ where
 		}
 	}
 
-	/// Get a mutable reference to an epoch with given identifier.
-	pub fn epoch_mut(&mut self, id: &EpochIdentifier<Hash, Number>) -> Option<&mut E> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Get a mutable reference to a viable epoch with given descriptor.
-	pub fn viable_epoch_mut<G>(
-		&mut self,
-		descriptor: &ViableEpochDescriptor<Hash, Number, E>,
-		make_genesis: G,
-	) -> Option<ViableEpoch<E, &mut E>>
-	where
-		G: FnOnce(E::Slot) -> E,
-	{ unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-	/// Get the epoch data from an epoch descriptor.
-	///
-	/// Note that this function ignores the fact that an genesis epoch might need to be imported.
-	/// Mostly useful for testing.
-	pub fn epoch_data<G>(
-		&self,
-		descriptor: &ViableEpochDescriptor<Hash, Number, E>,
-		make_genesis: G,
-	) -> Option<E>
-	where
-		G: FnOnce(E::Slot) -> E,
-		E: Clone,
-	{ unreachable!() 
-
-
-
-
-}
-
-	/// Finds the epoch data for a child of the given block. Similar to
-	/// `epoch_descriptor_for_child_of` but returns the full data.
-	///
-	/// Note that this function ignores the fact that an genesis epoch might need to be imported.
-	/// Mostly useful for testing.
-	pub fn epoch_data_for_child_of<D: IsDescendentOfBuilder<Hash>, G>(
-		&self,
-		descendent_of_builder: D,
-		parent_hash: &Hash,
-		parent_number: Number,
-		slot: E::Slot,
-		make_genesis: G,
-	) -> Result<Option<E>, fork_tree::Error<D::Error>>
-	where
-		G: FnOnce(E::Slot) -> E,
-		E: Clone,
-	{ unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 	/// Finds the epoch for a child of the given block, assuming the given slot number.
 	///
@@ -673,41 +578,7 @@ where
 		self.epochs.insert((hash, number), persisted);
 	}
 
-	/// Revert to a specified block given its `hash` and `number`.
-	/// This removes all the epoch changes information that were announced by
-	/// all the given block descendants.
-	pub fn revert<D: IsDescendentOfBuilder<Hash>>(
-		&mut self,
-		descendent_of_builder: D,
-		hash: Hash,
-		number: Number,
-	) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Return the inner fork tree (mostly useful for testing)
-	pub fn tree(&self) -> &ForkTree<Hash, Number, PersistedEpochHeader<E>> { unreachable!() 
-
-}
 }
 
 /// Type alias to produce the epoch-changes tree from a block type.

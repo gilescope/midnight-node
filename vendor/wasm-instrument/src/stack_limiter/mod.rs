@@ -45,20 +45,8 @@ pub struct Context {
 }
 
 impl Context {
-	/// Returns index in a global index space of a stack_height global variable.
-	fn stack_height_global_idx(&self) -> u32 { unreachable!() 
 
-}
 
-	/// Returns `stack_cost` for `func_idx`.
-	fn stack_cost(&self, func_idx: u32) -> Option<u32> { unreachable!() 
-
-}
-
-	/// Returns stack limit specified by the rules.
-	fn stack_limit(&self) -> u32 { unreachable!() 
-
-}
 }
 
 /// Inject the instumentation that makes stack overflows deterministic, by introducing

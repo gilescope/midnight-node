@@ -283,13 +283,6 @@ impl Memory {
 
 }
 
-    /// Helper function for attaching the memory to a "frankenstein" instance
-    fn _new(store: &mut StoreOpaque, ty: MemoryType) -> Result<Memory> { unreachable!() 
-
-
-
-
-}
 
     /// Returns the underlying type of this memory.
     ///
@@ -404,54 +397,7 @@ impl Memory {
         }
     }
 
-    /// Same as [`Memory::data_mut`], but also returns the `T` from the
-    /// [`StoreContextMut`].
-    ///
-    /// This method can be used when you want to simultaneously work with the
-    /// `T` in the store as well as the memory behind this [`Memory`]. Using
-    /// [`Memory::data_mut`] would consider the entire store borrowed, whereas
-    /// this method allows the Rust compiler to see that the borrow of this
-    /// memory and the borrow of `T` are disjoint.
-    ///
-    /// # Panics
-    ///
-    /// Panics if this memory doesn't belong to `store`.
-    pub fn data_and_store_mut<'a, T: 'static>(
-        &self,
-        store: impl Into<StoreContextMut<'a, T>>,
-    ) -> (&'a mut [u8], &'a mut T) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns the base pointer, in the host's address space, that the memory
-    /// is located at.
-    ///
-    /// For more information and examples see the documentation on the
-    /// [`Memory`] type.
-    ///
-    /// # Panics
-    ///
-    /// Panics if this memory doesn't belong to `store`.
-    pub fn data_ptr(&self, store: impl AsContext) -> *mut u8 { unreachable!() 
-
-
-
-
-}
 
     /// Returns the byte length of this memory.
     ///
@@ -508,44 +454,12 @@ impl Memory {
         u64::try_from(byte_size / page_size).unwrap()
     }
 
-    /// Returns the size of a page, in bytes, for this memory.
-    ///
-    /// WebAssembly memories are made up of a whole number of pages, so the byte
-    /// size (as returned by [`Memory::data_size`]) will always be a multiple of
-    /// their page size. Different Wasm memories may have different page sizes.
-    ///
-    /// By default this is 64KiB (aka `0x10000`, `2**16`, `1<<16`, or `65536`)
-    /// but [the custom-page-sizes proposal] allows opting into a page size of
-    /// `1`. Future extensions might allow any power of two as a page size.
-    ///
-    /// [the custom-page-sizes proposal]: https://github.com/WebAssembly/custom-page-sizes
-    pub fn page_size(&self, store: impl AsContext) -> u64 { unreachable!() 
-
-}
 
     pub(crate) fn _page_size(&self, store: &StoreOpaque) -> u64 {
         self.wasmtime_ty(store).page_size()
     }
 
-    /// Returns the log2 of this memory's page size, in bytes.
-    ///
-    /// WebAssembly memories are made up of a whole number of pages, so the byte
-    /// size (as returned by [`Memory::data_size`]) will always be a multiple of
-    /// their page size. Different Wasm memories may have different page sizes.
-    ///
-    /// By default the page size is 64KiB (aka `0x10000`, `2**16`, `1<<16`, or
-    /// `65536`) but [the custom-page-sizes proposal] allows opting into a page
-    /// size of `1`. Future extensions might allow any power of two as a page
-    /// size.
-    ///
-    /// [the custom-page-sizes proposal]: https://github.com/WebAssembly/custom-page-sizes
-    pub fn page_size_log2(&self, store: impl AsContext) -> u8 { unreachable!() 
 
-}
-
-    pub(crate) fn _page_size_log2(&self, store: &StoreOpaque) -> u8 { unreachable!() 
-
-}
 
     /// Grows this WebAssembly memory by `delta` pages.
     ///
@@ -873,139 +787,10 @@ impl SharedMemory {
         self.vm.byte_size()
     }
 
-    /// Return access to the available portion of the shared memory.
-    ///
-    /// The slice returned represents the region of accessible memory at the
-    /// time that this function was called. The contents of the returned slice
-    /// will reflect concurrent modifications happening on other threads.
-    ///
-    /// # Safety
-    ///
-    /// The returned slice is valid for the entire duration of the lifetime of
-    /// this instance of [`SharedMemory`]. The base pointer of a shared memory
-    /// does not change. This [`SharedMemory`] may grow further after this
-    /// function has been called, but the slice returned will not grow.
-    ///
-    /// Concurrent modifications may be happening to the data returned on other
-    /// threads. The `UnsafeCell<u8>` represents that safe access to the
-    /// contents of the slice is not possible through normal loads and stores.
-    ///
-    /// The memory returned must be accessed safely through the `Atomic*` types
-    /// in the [`std::sync::atomic`] module. Casting to those types must
-    /// currently be done unsafely.
-    pub fn data(&self) -> &[UnsafeCell<u8>] { unreachable!() 
 
 
 
 
-}
-
-    /// Grows this WebAssembly memory by `delta` pages.
-    ///
-    /// This will attempt to add `delta` more pages of memory on to the end of
-    /// this `Memory` instance. If successful this may relocate the memory and
-    /// cause [`Memory::data_ptr`] to return a new value. Additionally any
-    /// unsafely constructed slices into this memory may no longer be valid.
-    ///
-    /// On success returns the number of pages this memory previously had
-    /// before the growth succeeded.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if memory could not be grown, for example if it exceeds
-    /// the maximum limits of this memory. A
-    /// [`ResourceLimiter`](crate::ResourceLimiter) is another example of
-    /// preventing a memory to grow.
-    pub fn grow(&self, delta: u64) -> Result<u64> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Equivalent of the WebAssembly `memory.atomic.notify` instruction for
-    /// this shared memory.
-    ///
-    /// This method allows embedders to notify threads blocked on the specified
-    /// `addr`, an index into wasm linear memory. Threads could include
-    /// wasm threads blocked on a `memory.atomic.wait*` instruction or embedder
-    /// threads blocked on [`SharedMemory::atomic_wait32`], for example.
-    ///
-    /// The `count` argument is the number of threads to wake up.
-    ///
-    /// This function returns the number of threads awoken.
-    ///
-    /// # Errors
-    ///
-    /// This function will return an error if `addr` is not within bounds or
-    /// not aligned to a 4-byte boundary.
-    pub fn atomic_notify(&self, addr: u64, count: u32) -> Result<u32, Trap> { unreachable!() 
-
-}
-
-    /// Equivalent of the WebAssembly `memory.atomic.wait32` instruction for
-    /// this shared memory.
-    ///
-    /// This method allows embedders to block the current thread until notified
-    /// via the `memory.atomic.notify` instruction or the
-    /// [`SharedMemory::atomic_notify`] method, enabling synchronization with
-    /// the wasm guest as desired.
-    ///
-    /// The `expected` argument is the expected 32-bit value to be stored at
-    /// the byte address `addr` specified. The `addr` specified is an index
-    /// into this linear memory.
-    ///
-    /// The optional `timeout` argument is the maximum amount of time to block
-    /// the current thread. If not specified the thread may sleep indefinitely.
-    ///
-    /// This function returns one of three possible values:
-    ///
-    /// * `WaitResult::Ok` - this function, loaded the value at `addr`, found
-    ///   it was equal to `expected`, and then blocked (all as one atomic
-    ///   operation). The thread was then awoken with a `memory.atomic.notify`
-    ///   instruction or the [`SharedMemory::atomic_notify`] method.
-    /// * `WaitResult::Mismatch` - the value at `addr` was loaded but was not
-    ///   equal to `expected` so the thread did not block and immediately
-    ///   returned.
-    /// * `WaitResult::TimedOut` - all the steps of `Ok` happened, except this
-    ///   thread was woken up due to a timeout.
-    ///
-    /// This function will not return due to spurious wakeups.
-    ///
-    /// # Errors
-    ///
-    /// This function will return an error if `addr` is not within bounds or
-    /// not aligned to a 4-byte boundary.
-    pub fn atomic_wait32(
-        &self,
-        addr: u64,
-        expected: u32,
-        timeout: Option<Duration>,
-    ) -> Result<WaitResult, Trap> { unreachable!() 
-
-}
-
-    /// Equivalent of the WebAssembly `memory.atomic.wait64` instruction for
-    /// this shared memory.
-    ///
-    /// For more information see [`SharedMemory::atomic_wait32`].
-    ///
-    /// # Errors
-    ///
-    /// Returns the same error as [`SharedMemory::atomic_wait32`] except that
-    /// the specified address must be 8-byte aligned instead of 4-byte aligned.
-    pub fn atomic_wait64(
-        &self,
-        addr: u64,
-        expected: u64,
-        timeout: Option<Duration>,
-    ) -> Result<WaitResult, Trap> { unreachable!() 
-
-}
 
     /// Return a reference to the [`Engine`] used to configure the shared
     /// memory.

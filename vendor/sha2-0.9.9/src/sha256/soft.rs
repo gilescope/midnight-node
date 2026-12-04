@@ -32,114 +32,11 @@ fn add(a: [u32; 4], b: [u32; 4]) -> [u32; 4] {
     ]
 }
 
-fn sha256load(v2: [u32; 4], v3: [u32; 4]) -> [u32; 4] { unreachable!() 
 
-}
 
-fn sha256swap(v0: [u32; 4]) -> [u32; 4] { unreachable!() 
 
-}
 
-fn sha256msg1(v0: [u32; 4], v1: [u32; 4]) -> [u32; 4] { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-fn sha256msg2(v4: [u32; 4], v3: [u32; 4]) -> [u32; 4] { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn sha256_digest_round_x2(cdgh: [u32; 4], abef: [u32; 4], wk: [u32; 4]) -> [u32; 4] { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn schedule(v0: [u32; 4], v1: [u32; 4], v2: [u32; 4], v3: [u32; 4]) -> [u32; 4] { unreachable!() 
-
-
-
-
-}
 
 macro_rules! rounds4 {
     ($abef:ident, $cdgh:ident, $rest:expr, $i:expr) => {{
@@ -161,47 +58,6 @@ macro_rules! schedule_rounds4 {
     }};
 }
 
-/// Process a block with the SHA-256 algorithm.
-fn sha256_digest_block_u32(state: &mut [u32; 8], block: &[u32; 16]) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 pub fn compress(state: &mut [u32; 8], blocks: &[[u8; 64]]) { unreachable!() 
 

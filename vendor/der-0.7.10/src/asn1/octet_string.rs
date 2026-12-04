@@ -39,10 +39,6 @@ impl<'a> OctetStringRef<'a> {
 
 }
 
-    /// Parse `T` from this `OCTET STRING`'s contents.
-    pub fn decode_into<T: Decode<'a>>(&self) -> Result<T> { unreachable!() 
-
-}
 }
 
 impl_any_conversions!(OctetStringRef<'a>, 'a);

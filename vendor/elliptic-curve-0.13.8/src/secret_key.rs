@@ -105,16 +105,6 @@ where
 
 }
 
-    /// Borrow the inner secret [`ScalarPrimitive`] value.
-    ///
-    /// # ⚠️ Warning
-    ///
-    /// This value is key material.
-    ///
-    /// Please treat it with the care it deserves!
-    pub fn as_scalar_primitive(&self) -> &ScalarPrimitive<C> { unreachable!() 
-
-}
 
     /// Get the secret [`NonZeroScalar`] value for this key.
     ///

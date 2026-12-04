@@ -48,17 +48,7 @@ impl LookupIp {
 
 }
 
-    /// Returns the `Instant` at which this lookup is no longer valid.
-    pub fn valid_until(&self) -> Instant { unreachable!() 
 
-}
-
-    /// Return a reference to the inner lookup
-    ///
-    /// This can be useful for getting all records from the request
-    pub fn as_lookup(&self) -> &Lookup { unreachable!() 
-
-}
 }
 
 impl From<Lookup> for LookupIp {

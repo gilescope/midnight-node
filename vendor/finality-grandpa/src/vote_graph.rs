@@ -110,52 +110,6 @@ where
 		(self.base.clone(), self.base_number)
 	}
 
-	/// Adjust the base of the graph. The new base must be an ancestor of the
-	/// old base.
-	///
-	/// Provide an ancestry proof from the old base to the new. The proof
-	/// should be in reverse order from the old base's parent.
-	pub fn adjust_base(&mut self, ancestry_proof: &[H]) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Insert a vote with given value into the graph at given hash and number.
 	pub fn insert<C: Chain<H, N>, W>(
@@ -260,27 +214,6 @@ where
 		}
 	}
 
-	/// Find the total vote on a given block.
-	pub fn cumulative_vote<'a>(&'a self, hash: H, number: N) -> V { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Find the best GHOST descendent of the given block.
 	/// Pass a closure used to evaluate the cumulative vote value.

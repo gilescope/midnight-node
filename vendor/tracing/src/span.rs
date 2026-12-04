@@ -449,29 +449,7 @@ impl Span {
         Self::make_with(meta, new_span, dispatch)
     }
 
-    /// Constructs a new `Span` as the root of its own trace tree, with the
-    /// given [metadata] and set of [field values].
-    ///
-    /// After the span is constructed, [field values] and/or [`follows_from`]
-    /// annotations may be added to it.
-    ///
-    /// [metadata]: super::Metadata
-    /// [field values]: super::field::ValueSet
-    /// [`follows_from`]: super::Span::follows_from
-    pub fn new_root(meta: &'static Metadata<'static>, values: &field::ValueSet<'_>) -> Span { unreachable!() 
 
-}
-
-    #[inline]
-    #[doc(hidden)]
-    pub fn new_root_with(
-        meta: &'static Metadata<'static>,
-        values: &field::ValueSet<'_>,
-        dispatch: &Dispatch,
-    ) -> Span { unreachable!() 
-
-
-}
 
     /// Constructs a new `Span` as child of the given parent span, with the
     /// given [metadata] and set of [field values].
@@ -901,135 +879,6 @@ impl Span {
         }
     }
 
-    /// Returns this span, if it was [enabled] by the current [`Subscriber`], or
-    /// the [current span] (whose lexical distance may be further than expected),
-    ///  if this span [is disabled].
-    ///
-    /// This method can be useful when propagating spans to spawned threads or
-    /// [async tasks]. Consider the following:
-    ///
-    /// ```
-    /// let _parent_span = tracing::info_span!("parent").entered();
-    ///
-    /// // ...
-    ///
-    /// let child_span = tracing::debug_span!("child");
-    ///
-    /// std::thread::spawn(move || {
-    ///     let _entered = child_span.entered();
-    ///
-    ///     tracing::info!("spawned a thread!");
-    ///
-    ///     // ...
-    /// });
-    /// ```
-    ///
-    /// If the current [`Subscriber`] enables the [`DEBUG`] level, then both
-    /// the "parent" and "child" spans will be enabled. Thus, when the "spawned
-    /// a thread!" event occurs, it will be inside of the "child" span. Because
-    /// "parent" is the parent of "child", the event will _also_ be inside of
-    /// "parent".
-    ///
-    /// However, if the [`Subscriber`] only enables the [`INFO`] level, the "child"
-    /// span will be disabled. When the thread is spawned, the
-    /// `child_span.entered()` call will do nothing, since "child" is not
-    /// enabled. In this case, the "spawned a thread!" event occurs outside of
-    /// *any* span, since the "child" span was responsible for propagating its
-    /// parent to the spawned thread.
-    ///
-    /// If this is not the desired behavior, `Span::or_current` can be used to
-    /// ensure that the "parent" span is propagated in both cases, either as a
-    /// parent of "child" _or_ directly. For example:
-    ///
-    /// ```
-    /// let _parent_span = tracing::info_span!("parent").entered();
-    ///
-    /// // ...
-    ///
-    /// // If DEBUG is enabled, then "child" will be enabled, and `or_current`
-    /// // returns "child". Otherwise, if DEBUG is not enabled, "child" will be
-    /// // disabled, and `or_current` returns "parent".
-    /// let child_span = tracing::debug_span!("child").or_current();
-    ///
-    /// std::thread::spawn(move || {
-    ///     let _entered = child_span.entered();
-    ///
-    ///     tracing::info!("spawned a thread!");
-    ///
-    ///     // ...
-    /// });
-    /// ```
-    ///
-    /// When spawning [asynchronous tasks][async tasks], `Span::or_current` can
-    /// be used similarly, in combination with [`instrument`]:
-    ///
-    /// ```
-    /// use tracing::Instrument;
-    /// # // lol
-    /// # mod tokio {
-    /// #     pub(super) fn spawn(_: impl std::future::Future) {}
-    /// # }
-    ///
-    /// let _parent_span = tracing::info_span!("parent").entered();
-    ///
-    /// // ...
-    ///
-    /// let child_span = tracing::debug_span!("child");
-    ///
-    /// tokio::spawn(
-    ///     async {
-    ///         tracing::info!("spawned a task!");
-    ///
-    ///         // ...
-    ///
-    ///     }.instrument(child_span.or_current())
-    /// );
-    /// ```
-    ///
-    /// In general, `or_current` should be preferred over nesting an
-    /// [`instrument`]  call inside of an [`in_current_span`] call, as using
-    /// `or_current` will be more efficient.
-    ///
-    /// ```
-    /// use tracing::Instrument;
-    /// # // lol
-    /// # mod tokio {
-    /// #     pub(super) fn spawn(_: impl std::future::Future) {}
-    /// # }
-    /// async fn my_async_fn() {
-    ///     // ...
-    /// }
-    ///
-    /// let _parent_span = tracing::info_span!("parent").entered();
-    ///
-    /// // Do this:
-    /// tokio::spawn(
-    ///     my_async_fn().instrument(tracing::debug_span!("child").or_current())
-    /// );
-    ///
-    /// // ...rather than this:
-    /// tokio::spawn(
-    ///     my_async_fn()
-    ///         .instrument(tracing::debug_span!("child"))
-    ///         .in_current_span()
-    /// );
-    /// ```
-    ///
-    /// [enabled]: crate::Subscriber::enabled
-    /// [`Subscriber`]: crate::Subscriber
-    /// [current span]: Span::current
-    /// [is disabled]: Span::is_disabled
-    /// [`INFO`]: crate::Level::INFO
-    /// [`DEBUG`]: crate::Level::DEBUG
-    /// [async tasks]: std::task
-    /// [`instrument`]: crate::instrument::Instrument::instrument
-    /// [`in_current_span`]: crate::instrument::Instrument::in_current_span
-    pub fn or_current(self) -> Self { unreachable!() 
-
-
-
-
-}
 
     #[inline(always)]
     fn do_enter(&self) {
@@ -1108,105 +957,7 @@ impl Span {
 
 }
 
-    /// Returns true if this `Span` has a field for the given
-    /// [`Field`][super::field::Field] or field name.
-    #[inline]
-    pub fn has_field<Q: field::AsField + ?Sized>(&self, field: &Q) -> bool { unreachable!() 
 
-}
-
-    /// Records that the field described by `field` has the value `value`.
-    ///
-    /// This may be used with [`field::Empty`] to declare fields whose values
-    /// are not known when the span is created, and record them later:
-    /// ```
-    /// use tracing::{trace_span, field};
-    ///
-    /// // Create a span with two fields: `greeting`, with the value "hello world", and
-    /// // `parting`, without a value.
-    /// let span = trace_span!("my_span", greeting = "hello world", parting = field::Empty);
-    ///
-    /// // ...
-    ///
-    /// // Now, record a value for parting as well.
-    /// // (note that the field name is passed as a string slice)
-    /// span.record("parting", "goodbye world!");
-    /// ```
-    /// However, it may also be used to record a _new_ value for a field whose
-    /// value was already recorded:
-    /// ```
-    /// use tracing::info_span;
-    /// # fn do_something() -> Result<(), ()> { Err(()) }
-    ///
-    /// // Initially, let's assume that our attempt to do something is going okay...
-    /// let span = info_span!("doing_something", is_okay = true);
-    /// let _e = span.enter();
-    ///
-    /// match do_something() {
-    ///     Ok(something) => {
-    ///         // ...
-    ///     }
-    ///     Err(_) => {
-    ///         // Things are no longer okay!
-    ///         span.record("is_okay", false);
-    ///     }
-    /// }
-    /// ```
-    ///
-    /// <pre class="ignore" style="white-space:normal;font:inherit;">
-    ///     <strong>Note</strong>: The fields associated with a span are part
-    ///     of its <a href="../struct.Metadata.html"><code>Metadata</code></a>.
-    ///     The <a href="../struct.Metadata.html"><code>Metadata</code></a>
-    ///     describing a particular span is constructed statically when the span
-    ///     is created and cannot be extended later to add new fields. Therefore,
-    ///     you cannot record a value for a field that was not specified when the
-    ///     span was created:
-    /// </pre>
-    ///
-    /// ```
-    /// use tracing::{trace_span, field};
-    ///
-    /// // Create a span with two fields: `greeting`, with the value "hello world", and
-    /// // `parting`, without a value.
-    /// let span = trace_span!("my_span", greeting = "hello world", parting = field::Empty);
-    ///
-    /// // ...
-    ///
-    /// // Now, you try to record a value for a new field, `new_field`, which was not
-    /// // declared as `Empty` or populated when you created `span`.
-    /// // You won't get any error, but the assignment will have no effect!
-    /// span.record("new_field", "interesting_value_you_really_need");
-    ///
-    /// // Instead, all fields that may be recorded after span creation should be declared up front,
-    /// // using field::Empty when a value is not known, as we did for `parting`.
-    /// // This `record` call will indeed replace field::Empty with "you will be remembered".
-    /// span.record("parting", "you will be remembered");
-    /// ```
-    ///
-    /// <div class="example-wrap" style="display:inline-block">
-    /// <pre class="ignore" style="white-space:normal;font:inherit;">
-    /// **Note**: To record several values in just one call, see the [`record_all!`](crate::record_all!) macro.
-    /// </pre></div>
-    ///
-    /// [`field::Empty`]: super::field::Empty
-    /// [`Metadata`]: super::Metadata
-    pub fn record<Q: field::AsField + ?Sized, V: field::Value>(
-        &self,
-        field: &Q,
-        value: V,
-    ) -> &Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Records all the fields in the provided `ValueSet`.
     #[doc(hidden)]
@@ -1245,20 +996,6 @@ impl Span {
         self.inner.is_none()
     }
 
-    /// Returns `true` if this span was constructed by [`Span::none`] and is
-    /// empty.
-    ///
-    /// If `is_none` returns `true` for a given span, then [`is_disabled`] will
-    /// also return `true`. However, when a span is disabled by the subscriber
-    /// rather than constructed by `Span::none`, this method will return
-    /// `false`, while `is_disabled` will return `true`.
-    ///
-    /// [`Span::none`]: Span::none()
-    /// [`is_disabled`]: Span::is_disabled()
-    #[inline]
-    pub fn is_none(&self) -> bool { unreachable!() 
-
-}
 
     /// Indicates that the span with the given ID has an indirect causal
     /// relationship with this span.
@@ -1321,10 +1058,6 @@ impl Span {
         self.inner.as_ref().map(Inner::id)
     }
 
-    /// Returns this span's `Metadata`, if it is enabled.
-    pub fn metadata(&self) -> Option<&'static Metadata<'static>> { unreachable!() 
-
-}
 
     #[cfg(feature = "log")]
     #[inline]
@@ -1360,16 +1093,6 @@ impl Span {
         }
     }
 
-    /// Invokes a function with a reference to this span's ID and subscriber.
-    ///
-    /// if this span is enabled, the provided function is called, and the result is returned.
-    /// If the span is disabled, the function is not called, and this method returns `None`
-    /// instead.
-    pub fn with_subscriber<T>(&self, f: impl FnOnce((&Id, &Dispatch)) -> T) -> Option<T> { unreachable!() 
-
-
-
-}
 }
 
 impl cmp::PartialEq for Span {
@@ -1538,19 +1261,7 @@ impl Clone for Inner {
 // ===== impl Entered =====
 
 impl EnteredSpan {
-    /// Returns this span's `Id`, if it is enabled.
-    pub fn id(&self) -> Option<Id> { unreachable!() 
 
-}
-
-    /// Exits this span, returning the underlying [`Span`].
-    #[inline]
-    pub fn exit(mut self) -> Span { unreachable!() 
-
-
-
-
-}
 }
 
 impl Deref for EnteredSpan {

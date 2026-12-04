@@ -57,12 +57,6 @@ impl<R: AsyncRead> BufReader<R> {
 impl<R> BufReader<R> {
     delegate_access_inner!(inner, R, ());
 
-    /// Returns a reference to the internally buffered data.
-    ///
-    /// Unlike `fill_buf`, this will not attempt to fill the buffer if it is empty.
-    pub fn buffer(&self) -> &[u8] { unreachable!() 
-
-}
 
     /// Invalidates all data in the internal buffer.
     #[inline]
@@ -74,37 +68,7 @@ impl<R> BufReader<R> {
 }
 
 impl<R: AsyncRead + AsyncSeek> BufReader<R> {
-    /// Seeks relative to the current position. If the new position lies within the buffer,
-    /// the buffer will not be flushed, allowing for more efficient seeks.
-    /// This method does not return the location of the underlying reader, so the caller
-    /// must track this information themselves if it is required.
-    pub fn seek_relative(self: Pin<&mut Self>, offset: i64) -> SeeKRelative<'_, R> { unreachable!() 
 
-}
-
-    /// Attempts to seek relative to the current position. If the new position lies within the buffer,
-    /// the buffer will not be flushed, allowing for more efficient seeks.
-    /// This method does not return the location of the underlying reader, so the caller
-    /// must track this information themselves if it is required.
-    pub fn poll_seek_relative(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        offset: i64,
-    ) -> Poll<io::Result<()>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<R: AsyncRead> AsyncRead for BufReader<R> {

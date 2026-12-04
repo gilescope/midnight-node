@@ -300,37 +300,6 @@ impl Recv {
         }
     }
 
-    /// Called by the client to get pushed response
-    pub fn poll_pushed(
-        &mut self,
-        cx: &Context,
-        stream: &mut store::Ptr,
-    ) -> Poll<Option<Result<(Request<()>, store::Key), proto::Error>>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Called by the client to get the response
     pub fn poll_response(
@@ -365,39 +334,6 @@ impl Recv {
         }
     }
 
-    /// Called by the client to get informational responses (1xx status codes)
-    pub fn poll_informational(
-        &mut self,
-        cx: &Context,
-        stream: &mut store::Ptr,
-    ) -> Poll<Option<Result<Response<()>, proto::Error>>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Transition the stream based on receiving trailers
     pub fn recv_trailers(

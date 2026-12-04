@@ -62,17 +62,6 @@ impl<R: Reader> DebugAbbrev<R> {
 }
 
 impl<T> DebugAbbrev<T> {
-    /// Create a `DebugAbbrev` section that references the data in `self`.
-    ///
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// Used by `DwarfSections::borrow`.
-    pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugAbbrev<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-}
 }
 
 impl<R> Section<R> for DebugAbbrev<R> {
@@ -119,56 +108,6 @@ impl AbbreviationsCache {
 
 }
 
-    /// Parse abbreviations and store them in the cache.
-    ///
-    /// This will iterate over the given units to determine the abbreviations
-    /// offsets. Any existing cache entries are discarded.
-    ///
-    /// Errors during parsing abbreviations are also stored in the cache.
-    /// Errors during iterating over the units are ignored.
-    pub fn populate<R: Reader>(
-        &mut self,
-        strategy: AbbreviationsCacheStrategy,
-        debug_abbrev: &DebugAbbrev<R>,
-        mut units: DebugInfoUnitHeadersIter<R>,
-    ) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Set an entry in the abbreviations cache.
     ///
@@ -307,11 +246,6 @@ impl Abbreviation {
         }
     }
 
-    /// Get this abbreviation's code.
-    #[inline]
-    pub fn code(&self) -> u64 { unreachable!() 
-
-}
 
     /// Get this abbreviation's tag.
     #[inline]
@@ -524,13 +458,6 @@ impl AttributeSpecification {
         }
     }
 
-    /// Return the size of the attribute, in bytes.
-    ///
-    /// Note that because some attributes are variably sized, the size cannot
-    /// always be known without parsing, in which case we return `None`.
-    pub fn size<R: Reader>(&self, header: &UnitHeader<R>) -> Option<usize> { unreachable!() 
-
-}
 
     /// Parse an attribute's form.
     fn parse_form<R: Reader>(input: &mut R) -> Result<constants::DwForm> {

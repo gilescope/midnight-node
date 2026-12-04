@@ -247,14 +247,6 @@ impl LoggerBuilder {
 		self
 	}
 
-	/// Add a custom profiler.
-	pub fn with_custom_profiling(
-		&mut self,
-		custom_profiler: Box<dyn crate::TraceHandler>,
-	) -> &mut Self { unreachable!() 
-
-
-}
 
 	/// Wether or not to disable log reloading.
 	pub fn with_log_reloading(&mut self, enabled: bool) -> &mut Self {

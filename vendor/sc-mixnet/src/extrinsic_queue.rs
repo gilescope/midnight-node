@@ -68,11 +68,6 @@ impl<E> ExtrinsicQueue<E> {
 
 
 
-	pub fn next_deadline_changed(&mut self) -> bool { unreachable!() 
-
-
-
-}
 
 	
 

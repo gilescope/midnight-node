@@ -73,12 +73,3 @@ impl core::fmt::Debug for HexStr<'_> {
 }
 }
 
-pub(crate) fn write_hex_bytes(
-    fmt: &mut core::fmt::Formatter,
-    bytes: &[u8],
-) -> Result<(), ::core::fmt::Error> { unreachable!() 
-
-
-
-
-}

@@ -10,9 +10,6 @@ impl<F> ValueTypeBuilder<F>
 where
 	F: Invoke<elements::ValueType>,
 {
-	pub fn with_callback(callback: F) -> Self { unreachable!() 
-
-}
 
 	pub fn i32(self) -> F::Result { unreachable!() 
 
@@ -40,9 +37,6 @@ impl<F> ValueTypesBuilder<F>
 where
 	F: Invoke<Vec<elements::ValueType>>,
 {
-	pub fn with_callback(callback: F) -> Self { unreachable!() 
-
-}
 
 	pub fn i32(mut self) -> Self { unreachable!() 
 

@@ -22,15 +22,6 @@ pub enum ScalarKind {
 }
 
 impl ScalarKind {
-    pub fn description(&self) -> &'static str { unreachable!() 
-
-
-
-
-
-
-
-}
 
     pub fn invalid_description(&self) -> &'static str {
         match self {
@@ -53,14 +44,6 @@ pub enum IntegerRadix {
 }
 
 impl IntegerRadix {
-    pub fn description(&self) -> &'static str { unreachable!() 
-
-
-
-
-
-
-}
 
     pub fn value(&self) -> u32 {
         match self {

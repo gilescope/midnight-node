@@ -48,14 +48,6 @@ impl<C> SocksV4<C> {
 
 }
 
-    /// Resolve domain names locally on the client, rather than on the proxy server.
-    ///
-    /// Disabled by default as local resolution of domain names can be detected as a
-    /// DNS leak.
-    pub fn local_dns(mut self, local_dns: bool) -> Self { unreachable!() 
-
-
-}
 }
 
 impl SocksConfig {
@@ -66,47 +58,6 @@ impl SocksConfig {
 
 }
 
-    async fn execute<T, E>(self, mut conn: T, host: String, port: u16) -> Result<T, SocksError<E>>
-    where
-        T: Read + Write + Unpin,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<C> Service<Uri> for SocksV4<C>

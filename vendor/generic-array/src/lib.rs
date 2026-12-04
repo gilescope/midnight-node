@@ -281,15 +281,6 @@ impl<T, N: ArrayLength<T>> ArrayConsumer<T, N> {
 
 }
 
-    /// Creates an iterator and mutable reference to the internal position
-    /// to keep track of consumed elements.
-    ///
-    /// Increment the position as you iterate to mark off consumed elements
-    #[doc(hidden)]
-    #[inline]
-    pub unsafe fn iter_position(&mut self) -> (slice::Iter<T>, &mut usize) { unreachable!() 
-
-}
 }
 
 impl<T, N: ArrayLength<T>> Drop for ArrayConsumer<T, N> {

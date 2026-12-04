@@ -65,82 +65,6 @@ impl ThreadPool {
 
 }
 
-    /// Executes `op` within the thread pool. Any attempts to use
-    /// `join`, `scope`, or parallel iterators will then operate
-    /// within that thread pool.
-    ///
-    /// # Warning: thread-local data
-    ///
-    /// Because `op` is executing within the Rayon thread pool,
-    /// thread-local data from the current thread will not be
-    /// accessible.
-    ///
-    /// # Warning: execution order
-    ///
-    /// If the current thread is part of a different thread pool, it will try to
-    /// keep busy while the `op` completes in its target pool, similar to
-    /// calling [`ThreadPool::yield_now()`] in a loop. Therefore, it may
-    /// potentially schedule other tasks to run on the current thread in the
-    /// meantime. For example
-    ///
-    /// ```ignore-wasm
-    /// # use rayon_core as rayon;
-    /// fn main() {
-    ///     rayon::ThreadPoolBuilder::new().num_threads(1).build_global().unwrap();
-    ///     let pool = rayon_core::ThreadPoolBuilder::default().build().unwrap();
-    ///     let do_it = || {
-    ///         print!("one ");
-    ///         pool.install(||{});
-    ///         print!("two ");
-    ///     };
-    ///     rayon::join(|| do_it(), || do_it());
-    /// }
-    /// ```
-    ///
-    /// Since we configured just one thread in the global pool, one might
-    /// expect `do_it()` to run sequentially, producing:
-    ///
-    /// ```ascii
-    /// one two one two
-    /// ```
-    ///
-    /// However each call to `install()` yields implicitly, allowing rayon to
-    /// run multiple instances of `do_it()` concurrently on the single, global
-    /// thread. The following output would be equally valid:
-    ///
-    /// ```ascii
-    /// one one two two
-    /// ```
-    ///
-    /// # Panics
-    ///
-    /// If `op` should panic, that panic will be propagated.
-    ///
-    /// ## Using `install()`
-    ///
-    /// ```ignore-wasm
-    ///    # use rayon_core as rayon;
-    ///    fn main() {
-    ///         let pool = rayon::ThreadPoolBuilder::new().num_threads(8).build().unwrap();
-    ///         let n = pool.install(|| fib(20));
-    ///         println!("{}", n);
-    ///    }
-    ///
-    ///    fn fib(n: usize) -> usize {
-    ///         if n == 0 || n == 1 {
-    ///             return n;
-    ///         }
-    ///         let (a, b) = rayon::join(|| fib(n - 1), || fib(n - 2)); // runs inside of `pool`
-    ///         return a + b;
-    ///     }
-    /// ```
-    pub fn install<OP, R>(&self, op: OP) -> R
-    where
-        OP: FnOnce() -> R + Send,
-        R: Send,
-    { unreachable!() 
-
-}
 
     /// Executes `op` within every thread in the thread pool. Any attempts to use
     /// `join`, `scope`, or parallel iterators will then operate within that
@@ -193,20 +117,6 @@ impl ThreadPool {
 
 }
 
-    /// Returns the (current) number of threads in the thread pool.
-    ///
-    /// # Future compatibility note
-    ///
-    /// Note that unless this thread pool was created with a
-    /// [`ThreadPoolBuilder`] that specifies the number of threads,
-    /// then this number may vary over time in future versions (see [the
-    /// `num_threads()` method for details][snt]).
-    ///
-    /// [snt]: ThreadPoolBuilder::num_threads()
-    #[inline]
-    pub fn current_num_threads(&self) -> usize { unreachable!() 
-
-}
 
     /// If called from a Rayon worker thread in this thread pool,
     /// returns the index of that thread; if not called from a Rayon
@@ -274,19 +184,6 @@ impl ThreadPool {
 
 }
 
-    /// Creates a scope that executes within this thread pool.
-    /// Equivalent to `self.install(|| scope(...))`.
-    ///
-    /// See also: [the `scope()` function].
-    ///
-    /// [the `scope()` function]: crate::scope()
-    pub fn scope<'scope, OP, R>(&self, op: OP) -> R
-    where
-        OP: FnOnce(&Scope<'scope>) -> R + Send,
-        R: Send,
-    { unreachable!() 
-
-}
 
     /// Creates a scope that executes within this thread pool.
     /// Spawns from the same thread are prioritized in relative FIFO order.

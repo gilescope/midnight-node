@@ -55,21 +55,7 @@ impl<T> IndexSet<T>
 where
     T: Eq + Hash + Ord + Clone,
 {
-    /// Reserves capacity for at least `additional` more elements to be inserted in the [`IndexSet`].
-    #[inline]
-    pub fn reserve(&mut self, additional: usize) { unreachable!() 
 
-}
-
-    /// Returns true if the [`IndexSet`] contains an element equal to the `value`.
-    #[inline]
-    pub fn contains<Q: ?Sized>(&self, value: &Q) -> bool
-    where
-        T: Borrow<Q>,
-        Q: Hash + Eq + Ord,
-    { unreachable!() 
-
-}
 
     /// Returns a reference to the element in the [`IndexSet`], if any, that is equal to the `value`.
     #[inline]
@@ -81,15 +67,6 @@ where
 
 }
 
-    /// Return the index of the item provided, if it exists.
-    pub fn get_index_of<Q>(&self, value: &Q) -> Option<usize>
-    where
-        T: Borrow<Q>,
-        Q: Hash + Eq + Ord + ?Sized,
-    { unreachable!() 
-
-
-}
 
     /// Adds `value` to the [`IndexSet`].
     ///
@@ -122,36 +99,9 @@ where
 
 }
 
-    /// Adds a value to the [`IndexSet`], replacing the existing value, if any, that is equal to the given
-    /// one. Returns the replaced value.
-    pub fn replace(&mut self, value: T) -> Option<T> { unreachable!() 
 
 
 
-}
-
-    /// Returns `true` if `self` has no elements in common with `other`.
-    /// This is equivalent to checking for an empty intersection.
-    pub fn is_disjoint(&self, other: &Self) -> bool { unreachable!() 
-
-
-
-
-
-}
-
-    /// Returns `true` if the [`IndexSet`] is a subset of another,
-    /// i.e., `other` contains at least all the values in `self`.
-    pub fn is_subset(&self, other: &Self) -> bool { unreachable!() 
-
-}
-
-    /// Returns `true` if the [`IndexSet`] is a superset of another,
-    /// i.e., `self` contains at least all the values in `other`.
-    #[inline]
-    pub fn is_superset(&self, other: &Self) -> bool { unreachable!() 
-
-}
 }
 
 impl<T> Index<usize> for IndexSet<T>

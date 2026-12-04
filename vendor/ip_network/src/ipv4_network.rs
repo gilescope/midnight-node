@@ -59,103 +59,10 @@ impl Ipv4Network {
         })
     }
 
-    /// Constructs new `Ipv4Network` based on [`Ipv4Addr`] and `netmask` with truncating host bits
-    /// from given `network_address`.
-    ///
-    /// Returns error if netmask is bigger than 32.
-    ///
-    /// [`Ipv4Addr`]: https://doc.rust-lang.org/std/net/struct.Ipv4Addr.html
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv4Addr;
-    /// use ip_network::Ipv4Network;
-    ///
-    /// let ip_network = Ipv4Network::new_truncate(Ipv4Addr::new(192, 168, 1, 100), 24)?;
-    /// assert_eq!(ip_network.network_address(), Ipv4Addr::new(192, 168, 1, 0));
-    /// assert_eq!(ip_network.netmask(), 24);
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    pub fn new_truncate(network_address: Ipv4Addr, netmask: u8) -> Result<Self, IpNetworkError> { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
-}
-
-    /// Returns network IP address (first address in range).
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv4Addr;
-    /// use ip_network::Ipv4Network;
-    ///
-    /// let ip_network = Ipv4Network::new(Ipv4Addr::new(192, 168, 1, 0), 24)?;
-    /// assert_eq!(ip_network.network_address(), Ipv4Addr::new(192, 168, 1, 0));
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    #[inline]
-    pub fn network_address(&self) -> Ipv4Addr { unreachable!() 
-
-}
-
-    /// Returns broadcast address of network (last address in range).
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv4Addr;
-    /// use ip_network::Ipv4Network;
-    ///
-    /// let ip_network = Ipv4Network::new(Ipv4Addr::new(192, 168, 1, 0), 24)?;
-    /// assert_eq!(ip_network.broadcast_address(), Ipv4Addr::new(192, 168, 1, 255));
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    pub fn broadcast_address(&self) -> Ipv4Addr { unreachable!() 
-
-}
-
-    /// Returns network mask as integer.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv4Addr;
-    /// use ip_network::Ipv4Network;
-    ///
-    /// let ip_network = Ipv4Network::new(Ipv4Addr::new(192, 168, 1, 0), 24)?;
-    /// assert_eq!(ip_network.netmask(), 24);
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    #[inline]
-    pub fn netmask(&self) -> u8 { unreachable!() 
-
-}
-
-    /// Returns network mask as IPv4 address.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv4Addr;
-    /// use ip_network::Ipv4Network;
-    ///
-    /// let ip_network = Ipv4Network::new(Ipv4Addr::new(192, 168, 1, 0), 24)?;
-    /// assert_eq!(ip_network.full_netmask(), Ipv4Addr::new(255, 255, 255, 0));
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    pub fn full_netmask(&self) -> Ipv4Addr { unreachable!() 
-
-}
 
     /// Returns [`true`] if given [`IPv4Addr`] is inside this network.
     ///
@@ -200,26 +107,6 @@ impl Ipv4Network {
         iterator::Ipv4RangeIterator::hosts(*self)
     }
 
-    /// Returns network with smaller netmask by one. If netmask is already zero, `None` will be returned.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv4Addr;
-    /// use ip_network::Ipv4Network;
-    ///
-    /// let ip = Ipv4Addr::new(192, 168, 1, 0);
-    /// let mut hosts = Ipv4Network::new(ip, 24)?;
-    /// assert_eq!(hosts.supernet(), Some(Ipv4Network::new(Ipv4Addr::new(192, 168, 0, 0), 23)?));
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    pub fn supernet(&self) -> Option<Self> { unreachable!() 
-
-
-
-
-
-}
 
     /// Returns iterator over networks with bigger netmask by one. If netmask is already 32,
     /// iterator is empty.
@@ -263,22 +150,6 @@ impl Ipv4Network {
         iterator::Ipv4NetworkIterator::new(*self, prefix)
     }
 
-    /// Returns [`true`] for the default route network (0.0.0.0/0), that contains all IPv4 addresses.
-    ///
-    /// [`true`]: https://doc.rust-lang.org/std/primitive.bool.html
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv4Addr;
-    /// use ip_network::Ipv4Network;
-    ///
-    /// assert!(Ipv4Network::new(Ipv4Addr::new(0, 0, 0, 0), 0)?.is_default_route());
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    pub fn is_default_route(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns [`true`] for network in local identification range (0.0.0.0/8).
     ///
@@ -300,26 +171,6 @@ impl Ipv4Network {
         self.network_address.octets()[0] == 0 && self.netmask >= 8
     }
 
-    /// Returns [`true`] for the special 'unspecified' network (0.0.0.0/32).
-    ///
-    /// This property is defined in _UNIX Network Programming, Second Edition_,
-    /// W. Richard Stevens, p. 891; see also [ip7].
-    ///
-    /// [ip7]: http://man7.org/linux/man-pages/man7/ip.7.html
-    /// [`true`]: https://doc.rust-lang.org/std/primitive.bool.html
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv4Addr;
-    /// use ip_network::Ipv4Network;
-    ///
-    /// assert!(Ipv4Network::new(Ipv4Addr::new(0, 0, 0, 0), 32)?.is_unspecified());
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    pub fn is_unspecified(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns [`true`] if this network is inside loopback address range (127.0.0.0/8).
     ///
@@ -453,26 +304,6 @@ impl Ipv4Network {
         self.network_address.is_link_local() && self.netmask >= 16
     }
 
-    /// Returns [`true`] if this whole network is inside multicast address range (224.0.0.0/4).
-    ///
-    /// Multicast network addresses have a most significant octet between 224 and 239,
-    /// and is defined by [IETF RFC 5771].
-    ///
-    /// [IETF RFC 5771]: https://tools.ietf.org/html/rfc5771
-    /// [`true`]: https://doc.rust-lang.org/std/primitive.bool.html
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv4Addr;
-    /// use ip_network::Ipv4Network;
-    ///
-    /// assert!(Ipv4Network::new(Ipv4Addr::new(224, 168, 1, 0), 24)?.is_multicast());
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    pub fn is_multicast(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns [`true`] if this whole network is inside benchmarking address range (198.18.0.0/15).
     ///
@@ -596,138 +427,8 @@ impl Ipv4Network {
             && !self.is_reserved()
     }
 
-    /// Return a vector of the summarized network range given the first and last IPv4 addresses.
-    /// Implementation of this method was inspired by Python [`ipaddress.summarize_address_range`]
-    /// method. If first IP address is bigger than last, empty vector is returned.
-    ///
-    /// [`ipaddress.summarize_address_range`]: https://docs.python.org/3/library/ipaddress.html#ipaddress.summarize_address_range
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv4Addr;
-    /// use ip_network::Ipv4Network;
-    ///
-    /// let ranges = Ipv4Network::summarize_address_range(
-    ///     Ipv4Addr::new(10, 254, 0, 0),
-    ///     Ipv4Addr::new(10, 255, 255, 255),
-    /// );
-    ///
-    /// assert_eq!(Ipv4Network::new(Ipv4Addr::new(10, 254, 0, 0), 15)?, ranges[0]);
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    pub fn summarize_address_range(first: Ipv4Addr, last: Ipv4Addr) -> Vec<Self> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Return an iterator of the collapsed Ipv4Networks.
-    ///
-    /// Implementation of this method was inspired by Python [`ipaddress.collapse_addresses`]
-    ///
-    /// [`ipaddress.collapse_addresses`]: https://docs.python.org/3/library/ipaddress.html#ipaddress.collapse_addresses
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv4Addr;
-    /// use ip_network::Ipv4Network;
-    ///
-    /// let collapsed = Ipv4Network::collapse_addresses(&[
-    ///     Ipv4Network::new(Ipv4Addr::new(192, 0, 2, 0), 25)?,
-    ///     Ipv4Network::new(Ipv4Addr::new(192, 0, 2, 128), 25)?,
-    /// ]);
-    ///
-    /// assert_eq!(Ipv4Network::new(Ipv4Addr::new(192, 0, 2, 0), 24)?, collapsed[0]);
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    pub fn collapse_addresses(addresses: &[Self]) -> Vec<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Converts string in format X.X.X.X/Y (CIDR notation) to `Ipv4Network`, but truncating host bits.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv4Addr;
-    /// use ip_network::Ipv4Network;
-    ///
-    /// let ip_network = Ipv4Network::from_str_truncate("192.168.1.255/24")?;
-    /// assert_eq!(ip_network.network_address(), Ipv4Addr::new(192, 168, 1, 0));
-    /// assert_eq!(ip_network.netmask(), 24);
-    /// # Ok::<(), ip_network::IpNetworkParseError>(())
-    /// ```
-    pub fn from_str_truncate(s: &str) -> Result<Self, IpNetworkParseError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl fmt::Display for Ipv4Network {

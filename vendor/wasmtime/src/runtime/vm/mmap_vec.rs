@@ -74,10 +74,6 @@ impl MmapVec {
 
 }
 
-    fn new_externally_owned(memory: NonNull<[u8]>) -> MmapVec { unreachable!() 
-
-
-}
 
     /// Creates a new zero-initialized `MmapVec` with the given `size`
     /// and `alignment`.
@@ -160,21 +156,6 @@ impl MmapVec {
         }
     }
 
-    /// Return true if this `MmapVec` is always readonly
-    ///
-    /// Attempting to get access to mutate readonly memory via
-    /// [`MmapVec::as_mut`] will result in a panic.  Note that this method
-    /// does not change with runtime changes to portions of the code memory
-    /// via `MmapVec::make_readonly` for platforms with virtual memory.
-    pub fn is_always_readonly(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Creates a new `MmapVec` which is the given `File` mmap'd into memory.
     ///
@@ -238,13 +219,6 @@ impl MmapVec {
         }
     }
 
-    /// Returns the bounds, in host memory, of where this mmap
-    /// image resides.
-    pub fn image_range(&self) -> Range<*const u8> { unreachable!() 
-
-
-
-}
 
     /// Views this region of memory as a mutable slice.
     ///

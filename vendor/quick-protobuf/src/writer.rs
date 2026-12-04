@@ -61,10 +61,6 @@ impl<W: WriterBackend> Writer<W> {
         Writer { inner: w }
     }
 
-    /// Writes a byte which is NOT internally coded as a `varint`
-    pub fn write_u8(&mut self, byte: u8) -> Result<()> { unreachable!() 
-
-}
 
     /// Writes a `varint` (compacted `u64`)
     pub fn write_varint(&mut self, mut v: u64) -> Result<()> {
@@ -178,22 +174,6 @@ impl<W: WriterBackend> Writer<W> {
         self.write_bytes(s.as_bytes())
     }
 
-    /// Writes packed repeated field: length first then the chunk of data
-    pub fn write_packed<M, F, S>(&mut self, v: &[M], mut write: F, size: &S) -> Result<()>
-    where
-        F: FnMut(&mut Self, &M) -> Result<()>,
-        S: Fn(&M) -> usize,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Writes packed repeated field when we know the size of items
     ///
@@ -225,85 +205,9 @@ impl<W: WriterBackend> Writer<W> {
         write(self)
     }
 
-    /// Writes tag then repeated field
-    ///
-    /// If array is empty, then do nothing (do not even write the tag)
-    pub fn write_packed_with_tag<M, F, S>(
-        &mut self,
-        tag: u32,
-        v: &[M],
-        mut write: F,
-        size: &S,
-    ) -> Result<()>
-    where
-        F: FnMut(&mut Self, &M) -> Result<()>,
-        S: Fn(&M) -> usize,
-    { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-}
-
-    /// Writes tag then repeated field
-    ///
-    /// If array is empty, then do nothing (do not even write the tag)
-    pub fn write_packed_fixed_with_tag<M>(&mut self, tag: u32, v: &[M]) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Writes tag then repeated field with fixed length item size
-    ///
-    /// If array is empty, then do nothing (do not even write the tag)
-    pub fn write_packed_fixed_size_with_tag<M>(
-        &mut self,
-        tag: u32,
-        v: &[M],
-        item_size: usize,
-    ) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Write entire map
-    pub fn write_map<FK, FV>(
-        &mut self,
-        size: usize,
-        tag_key: u32,
-        mut write_key: FK,
-        tag_val: u32,
-        mut write_val: FV,
-    ) -> Result<()>
-    where
-        FK: FnMut(&mut Self) -> Result<()>,
-        FV: FnMut(&mut Self) -> Result<()>,
-    { unreachable!() 
-
-
-
-
-
-}
 }
 
 /// Serialize a `MessageWrite` into a `Vec`

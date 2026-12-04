@@ -60,14 +60,6 @@ pub(crate) fn ten_to_the_u64(pow: u8) -> u64 {
     10u64.pow(pow as u32)
 }
 
-/// Return 10^{pow} as output
-pub(crate) fn ten_to_the_t<T>(pow: u8) -> T
-where
-    T: From<u8> + num_traits::Pow<u8, Output = T>
-{ unreachable!() 
-
-
-}
 
 /// Return 10^pow
 pub(crate) fn ten_to_the_uint(pow: u64) -> BigUint {
@@ -109,18 +101,6 @@ pub(crate) fn ten_to_the_uint(pow: u64) -> BigUint {
     }
 }
 
-pub(crate) fn multiply_by_ten_to_the_uint<T, P>(n: &mut T, pow: P)
-where
-    T: MulAssign<u64> + MulAssign<BigUint>,
-    P: ToPrimitive,
-{ unreachable!() 
-
-
-
-
-
-
-}
 
 /// Return difference of two numbers, returning diff as u64
 pub(crate) fn diff<T>(a: T, b: T) -> (Ordering, u64)

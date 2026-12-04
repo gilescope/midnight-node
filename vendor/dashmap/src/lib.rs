@@ -134,173 +134,16 @@ impl<'a, K: 'a + Eq + Hash, V: 'a> DashMap<K, V, RandomState> {
 
 }
 
-    /// Creates a new DashMap with a specified starting capacity.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use dashmap::DashMap;
-    ///
-    /// let mappings = DashMap::with_capacity(2);
-    /// mappings.insert(2, 4);
-    /// mappings.insert(8, 16);
-    /// ```
-    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
-
-}
-
-    /// Creates a new DashMap with a specified shard amount
-    ///
-    /// shard_amount should greater than 0 and be a power of two.
-    /// If a shard_amount which is not a power of two is provided, the function will panic.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use dashmap::DashMap;
-    ///
-    /// let mappings = DashMap::with_shard_amount(32);
-    /// mappings.insert(2, 4);
-    /// mappings.insert(8, 16);
-    /// ```
-    pub fn with_shard_amount(shard_amount: usize) -> Self { unreachable!() 
-
-}
-
-    /// Creates a new DashMap with a specified capacity and shard amount.
-    ///
-    /// shard_amount should greater than 0 and be a power of two.
-    /// If a shard_amount which is not a power of two is provided, the function will panic.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use dashmap::DashMap;
-    ///
-    /// let mappings = DashMap::with_capacity_and_shard_amount(32, 32);
-    /// mappings.insert(2, 4);
-    /// mappings.insert(8, 16);
-    /// ```
-    pub fn with_capacity_and_shard_amount(capacity: usize, shard_amount: usize) -> Self { unreachable!() 
 
 
-
-
-
-}
 }
 
 impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
-    /// Wraps this `DashMap` into a read-only view. This view allows to obtain raw references to the stored values.
-    pub fn into_read_only(self) -> ReadOnlyView<K, V, S> { unreachable!() 
-
-}
-
-    /// Creates a new DashMap with a capacity of 0 and the provided hasher.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use dashmap::DashMap;
-    /// use std::collections::hash_map::RandomState;
-    ///
-    /// let s = RandomState::new();
-    /// let reviews = DashMap::with_hasher(s);
-    /// reviews.insert("Veloren", "What a fantastic game!");
-    /// ```
-    pub fn with_hasher(hasher: S) -> Self { unreachable!() 
-
-}
-
-    /// Creates a new DashMap with a specified starting capacity and hasher.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use dashmap::DashMap;
-    /// use std::collections::hash_map::RandomState;
-    ///
-    /// let s = RandomState::new();
-    /// let mappings = DashMap::with_capacity_and_hasher(2, s);
-    /// mappings.insert(2, 4);
-    /// mappings.insert(8, 16);
-    /// ```
-    pub fn with_capacity_and_hasher(capacity: usize, hasher: S) -> Self { unreachable!() 
-
-}
-
-    /// Creates a new DashMap with a specified hasher and shard amount
-    ///
-    /// shard_amount should be greater than 0 and a power of two.
-    /// If a shard_amount which is not a power of two is provided, the function will panic.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use dashmap::DashMap;
-    /// use std::collections::hash_map::RandomState;
-    ///
-    /// let s = RandomState::new();
-    /// let mappings = DashMap::with_hasher_and_shard_amount(s, 32);
-    /// mappings.insert(2, 4);
-    /// mappings.insert(8, 16);
-    /// ```
-    pub fn with_hasher_and_shard_amount(hasher: S, shard_amount: usize) -> Self { unreachable!() 
-
-}
-
-    /// Creates a new DashMap with a specified starting capacity, hasher and shard_amount.
-    ///
-    /// shard_amount should greater than 0 and be a power of two.
-    /// If a shard_amount which is not a power of two is provided, the function will panic.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use dashmap::DashMap;
-    /// use std::collections::hash_map::RandomState;
-    ///
-    /// let s = RandomState::new();
-    /// let mappings = DashMap::with_capacity_and_hasher_and_shard_amount(2, s, 32);
-    /// mappings.insert(2, 4);
-    /// mappings.insert(8, 16);
-    /// ```
-    pub fn with_capacity_and_hasher_and_shard_amount(
-        mut capacity: usize,
-        hasher: S,
-        shard_amount: usize,
-    ) -> Self { unreachable!() 
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Hash a given item to produce a usize.
-    /// Uses the provided or default HashBuilder.
-    pub fn hash_usize<T: Hash>(&self, item: &T) -> usize { unreachable!() 
-
-
-
-
-
-}
 
     cfg_if! {
         if #[cfg(feature = "raw-api")] {
@@ -425,23 +268,6 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
         }
     }
 
-    /// Returns a reference to the map's [`BuildHasher`].
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// use dashmap::DashMap;
-    /// use std::collections::hash_map::RandomState;
-    ///
-    /// let hasher = RandomState::new();
-    /// let map: DashMap<i32, i32> = DashMap::new();
-    /// let hasher: &RandomState = map.hasher();
-    /// ```
-    ///
-    /// [`BuildHasher`]: https://doc.rust-lang.org/std/hash/trait.BuildHasher.html
-    pub fn hasher(&self) -> &S { unreachable!() 
-
-}
 
     /// Inserts a key and a value into the map. Returns the old value associated with the key if there was one.
     ///
@@ -480,42 +306,7 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
 
 }
 
-    /// Removes an entry from the map, returning the key and value
-    /// if the entry existed and the provided conditional function returned true.
-    ///
-    /// **Locking behaviour:** May deadlock if called when holding any sort of reference into the map.
-    ///
-    /// ```
-    /// use dashmap::DashMap;
-    ///
-    /// let soccer_team = DashMap::new();
-    /// soccer_team.insert("Sam", "Forward");
-    /// soccer_team.remove_if("Sam", |_, position| position == &"Goalie");
-    /// assert!(soccer_team.contains_key("Sam"));
-    /// ```
-    /// ```
-    /// use dashmap::DashMap;
-    ///
-    /// let soccer_team = DashMap::new();
-    /// soccer_team.insert("Sam", "Forward");
-    /// soccer_team.remove_if("Sam", |_, position| position == &"Forward");
-    /// assert!(!soccer_team.contains_key("Sam"));
-    /// ```
-    pub fn remove_if<Q>(&self, key: &Q, f: impl FnOnce(&K, &V) -> bool) -> Option<(K, V)>
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
 
-}
-
-    pub fn remove_if_mut<Q>(&self, key: &Q, f: impl FnOnce(&K, &mut V) -> bool) -> Option<(K, V)>
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
-
-}
 
     /// Creates an iterator over a DashMap yielding immutable references.
     ///
@@ -534,23 +325,6 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
 
 }
 
-    /// Iterator over a DashMap yielding mutable references.
-    ///
-    /// **Locking behaviour:** May deadlock if called when holding any sort of reference into the map.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use dashmap::DashMap;
-    ///
-    /// let map = DashMap::new();
-    /// map.insert("Johnny", 21);
-    /// map.iter_mut().for_each(|mut r| *r += 1);
-    /// assert_eq!(*map.get("Johnny").unwrap(), 22);
-    /// ```
-    pub fn iter_mut(&'a self) -> IterMut<'a, K, V, S, DashMap<K, V, S>> { unreachable!() 
-
-}
 
     /// Get an immutable reference to an entry in the map
     ///
@@ -595,67 +369,8 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
 
 }
 
-    /// Get an immutable reference to an entry in the map, if the shard is not locked.
-    /// If the shard is locked, the function will return [TryResult::Locked].
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use dashmap::DashMap;
-    /// use dashmap::try_result::TryResult;
-    ///
-    /// let map = DashMap::new();
-    /// map.insert("Johnny", 21);
-    ///
-    /// assert_eq!(*map.try_get("Johnny").unwrap(), 21);
-    ///
-    /// let _result1_locking = map.get_mut("Johnny");
-    ///
-    /// let result2 = map.try_get("Johnny");
-    /// assert!(result2.is_locked());
-    /// ```
-    pub fn try_get<Q>(&'a self, key: &Q) -> TryResult<Ref<'a, K, V, S>>
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
 
-}
 
-    /// Get a mutable reference to an entry in the map, if the shard is not locked.
-    /// If the shard is locked, the function will return [TryResult::Locked].
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use dashmap::DashMap;
-    /// use dashmap::try_result::TryResult;
-    ///
-    /// let map = DashMap::new();
-    /// map.insert("Johnny", 21);
-    ///
-    /// *map.try_get_mut("Johnny").unwrap() += 1;
-    /// assert_eq!(*map.get("Johnny").unwrap(), 22);
-    ///
-    /// let _result1_locking = map.get("Johnny");
-    ///
-    /// let result2 = map.try_get_mut("Johnny");
-    /// assert!(result2.is_locked());
-    /// ```
-    pub fn try_get_mut<Q>(&'a self, key: &Q) -> TryResult<RefMut<'a, K, V, S>>
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
-
-}
-
-    /// Remove excess capacity to reduce memory usage.
-    ///
-    /// **Locking behaviour:** May deadlock if called when holding any sort of reference into the map.
-    pub fn shrink_to_fit(&self) { unreachable!() 
-
-}
 
     /// Retain elements that whose predicates return true
     /// and discard elements whose predicates return false.
@@ -739,103 +454,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
 
 }
 
-    /// Modify a specific value according to a function.
-    ///
-    /// **Locking behaviour:** May deadlock if called when holding any sort of reference into the map.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use dashmap::DashMap;
-    ///
-    /// let stats = DashMap::new();
-    /// stats.insert("Goals", 4);
-    /// stats.alter("Goals", |_, v| v * 2);
-    /// assert_eq!(*stats.get("Goals").unwrap(), 8);
-    /// ```
-    ///
-    /// # Panics
-    ///
-    /// If the given closure panics, then `alter` will abort the process
-    pub fn alter<Q>(&self, key: &Q, f: impl FnOnce(&K, V) -> V)
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
 
-}
 
-    /// Modify every value in the map according to a function.
-    ///
-    /// **Locking behaviour:** May deadlock if called when holding any sort of reference into the map.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use dashmap::DashMap;
-    ///
-    /// let stats = DashMap::new();
-    /// stats.insert("Wins", 4);
-    /// stats.insert("Losses", 2);
-    /// stats.alter_all(|_, v| v + 1);
-    /// assert_eq!(*stats.get("Wins").unwrap(), 5);
-    /// assert_eq!(*stats.get("Losses").unwrap(), 3);
-    /// ```
-    ///
-    /// # Panics
-    ///
-    /// If the given closure panics, then `alter_all` will abort the process
-    pub fn alter_all(&self, f: impl FnMut(&K, V) -> V) { unreachable!() 
 
-}
-
-    /// Scoped access into an item of the map according to a function.
-    ///
-    /// **Locking behaviour:** May deadlock if called when holding any sort of reference into the map.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use dashmap::DashMap;
-    ///
-    /// let warehouse = DashMap::new();
-    /// warehouse.insert(4267, ("Banana", 100));
-    /// warehouse.insert(2359, ("Pear", 120));
-    /// let fruit = warehouse.view(&4267, |_k, v| *v);
-    /// assert_eq!(fruit, Some(("Banana", 100)));
-    /// ```
-    ///
-    /// # Panics
-    ///
-    /// If the given closure panics, then `view` will abort the process
-    pub fn view<Q, R>(&self, key: &Q, f: impl FnOnce(&K, &V) -> R) -> Option<R>
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
-
-}
-
-    /// Checks if the map contains a specific key.
-    ///
-    /// **Locking behaviour:** May deadlock if called when holding a mutable reference into the map.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use dashmap::DashMap;
-    ///
-    /// let team_sizes = DashMap::new();
-    /// team_sizes.insert("Dakota Cherries", 23);
-    /// assert!(team_sizes.contains_key("Dakota Cherries"));
-    /// ```
-    pub fn contains_key<Q>(&self, key: &Q) -> bool
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
-
-}
 
     /// Advanced entry API that tries to mimic `std::collections::HashMap`.
     /// See the documentation on `dashmap::mapref::entry` for more details.
@@ -845,31 +466,7 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
 
 }
 
-    /// Advanced entry API that tries to mimic `std::collections::HashMap`.
-    /// See the documentation on `dashmap::mapref::entry` for more details.
-    ///
-    /// Returns None if the shard is currently locked.
-    pub fn try_entry(&'a self, key: K) -> Option<Entry<'a, K, V, S>> { unreachable!() 
 
-}
-
-    /// Advanced entry API that tries to mimic `std::collections::HashMap::try_reserve`.
-    /// Tries to reserve capacity for at least `shard * additional`
-    /// and may reserve more space to avoid frequent reallocations.
-    ///
-    /// # Errors
-    ///
-    /// If the capacity overflows, or the allocator reports a failure, then an error is returned.
-    // TODO: return std::collections::TryReserveError once std::collections::TryReserveErrorKind stabilises.
-    pub fn try_reserve(&mut self, additional: usize) -> Result<(), TryReserveError> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, K: 'a + Eq + Hash, V: 'a, S: 'a + BuildHasher + Clone> Map<'a, K, V, S>

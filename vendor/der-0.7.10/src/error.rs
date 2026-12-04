@@ -33,19 +33,6 @@ impl Error {
 
 }
 
-    /// Create a new [`ErrorKind::Incomplete`] for the given length.
-    ///
-    /// Computes the expected len as being one greater than `actual_len`.
-    pub fn incomplete(actual_len: Length) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Get the [`ErrorKind`] which occurred.
     pub fn kind(self) -> ErrorKind { unreachable!() 
@@ -57,17 +44,6 @@ impl Error {
 
 }
 
-    /// For errors occurring inside of a nested message, extend the position
-    /// count by the location where the nested message occurs.
-    pub(crate) fn nested(self, nested_position: Length) -> Self { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(feature = "std")]

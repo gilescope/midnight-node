@@ -137,77 +137,14 @@ impl ConfigBuilder {
         ConfigBuilder::default()
     }
 
-    /// Sets the visual feedback to a mask with the given character.
-    pub fn password_feedback_mask(self, mask: char) -> ConfigBuilder { unreachable!() 
 
 
 
 
-}
-
-    /// Sets the visual feedback to a mask with the given character.
-    pub fn password_feedback_partial_mask(self, mask: char, length: usize) -> ConfigBuilder { unreachable!() 
 
 
 
 
-}
-
-    /// Sets the visual feedback none, hides the password entirely.
-    pub fn password_feedback_hide(self) -> ConfigBuilder { unreachable!() 
-
-
-
-
-}
-
-    /// Reads the password from the file at the given path.
-    pub fn input_file_path(self, file_path: impl Into<String>) -> ConfigBuilder { unreachable!() 
-
-
-
-
-}
-
-    /// Reads the passwords from the data.
-    pub fn input_data(self, data: impl Into<Vec<u8>>) -> ConfigBuilder { unreachable!() 
-
-
-
-
-}
-
-    /// Reads the passwords from a custom Read implementation.
-    pub fn input_reader(self, reader: impl Read + 'static) -> ConfigBuilder { unreachable!() 
-
-
-
-
-}
-
-    /// Sends the output to the file at the given path.
-    pub fn output_file_path(self, file_path: impl Into<String>) -> ConfigBuilder { unreachable!() 
-
-
-
-
-}
-
-    /// Sends output to a custom Write implementation.
-    pub fn output_writer(self, writer: impl Write + 'static) -> ConfigBuilder { unreachable!() 
-
-
-
-
-}
-
-    /// Discards any output.
-    pub fn output_discard(self) -> ConfigBuilder { unreachable!() 
-
-
-
-
-}
 
     /// Builds the final [`Config`].
     pub fn build(self) -> Config {

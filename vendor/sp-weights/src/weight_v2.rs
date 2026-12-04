@@ -68,15 +68,7 @@ impl Weight {
 		self.proof_size
 	}
 
-	/// Return a mutable reference to the reference time part of the weight.
-	pub fn ref_time_mut(&mut self) -> &mut u64 { unreachable!() 
 
-}
-
-	/// Return a mutable reference to the storage size part of the weight.
-	pub fn proof_size_mut(&mut self) -> &mut u64 { unreachable!() 
-
-}
 
 	/// The maximal weight in all dimensions.
 	pub const MAX: Self = Self { ref_time: u64::MAX, proof_size: u64::MAX };
@@ -97,15 +89,6 @@ impl Weight {
 		}
 	}
 
-	/// Try to add some `other` weight while upholding the `limit`.
-	pub fn try_add(&self, other: &Self, limit: &Self) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-}
 
 	/// Construct [`Weight`] from weight parts, namely reference time and proof size weights.
 	pub const fn from_parts(ref_time: u64, proof_size: u64) -> Self {
@@ -274,10 +257,6 @@ impl Weight {
 		self.checked_add(&amount).map(|new_self| *self = new_self)
 	}
 
-	/// Try to reduce `self` by `amount` via checked subtraction.
-	pub fn checked_reduce(&mut self, amount: Self) -> Option<()> { unreachable!() 
-
-}
 
 	/// Return a [`Weight`] where all fields are zero.
 	pub const fn zero() -> Self {

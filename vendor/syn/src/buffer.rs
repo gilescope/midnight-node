@@ -275,15 +275,6 @@ impl<'a> Cursor<'a> {
         None
     }
 
-    pub(crate) fn any_group_token(self) -> Option<(Group, Cursor<'a>)> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Copies all remaining tokens visible from this cursor into a
     /// `TokenStream`.

@@ -118,17 +118,7 @@ impl Tls13ClientSessionValue {
         self.suite
     }
 
-    #[doc(hidden)]
-    /// Test only: rewind epoch by `delta` seconds.
-    pub fn rewind_epoch(&mut self, delta: u32) { unreachable!() 
 
-}
-
-    #[doc(hidden)]
-    /// Test only: replace `max_early_data_size` with `new`
-    pub fn _private_set_max_early_data_size(&mut self, new: u32) { unreachable!() 
-
-}
 
     pub fn set_quic_params(&mut self, quic_params: &[u8]) {
         self.quic_params = PayloadU16::new(quic_params.to_vec());

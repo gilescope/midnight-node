@@ -77,15 +77,6 @@ where I: Iterator<Item=&'a PublicKey>
     t
 }
 
-/// Computes the weighting from the transcript returnned by
-/// `commit_public_keys` and a public key.
-///
-/// We cannot verify that the public key was ever entered into the
-/// transcript, so user facing callers should check this.
-fn compute_weighting(mut t: Transcript, pk: &PublicKey) -> Scalar { unreachable!() 
-
-
-}
 
 /// Any data structure used for aggregating public keys.
 ///
@@ -126,35 +117,8 @@ where K: Borrow<PublicKey>+Ord
 pub struct AggregatePublicKeySlice<'a,K>(&'a [K])
 where K: Borrow<PublicKey>;
 
-/// Aggregate public keys stored in a mutable slice
-pub fn aggregate_public_key_from_slice<'a>(public_keys: &'a mut [PublicKey])
- -> Option<AggregatePublicKeySlice<'a,PublicKey>>
-{ unreachable!() 
 
 
-
-
-}
-
-/// Aggregate public keys stored in a mutable slice
-pub fn aggregate_public_key_from_refs_slice<'a>(public_keys: &'a mut [&'a PublicKey])
- -> Option<AggregatePublicKeySlice<'a,&'a PublicKey>>
-{ unreachable!() 
-
-
-
-
-}
-
-/// Aggregate public keys stored in a sorted slice
-pub fn aggregate_public_key_from_sorted_slice<'a,K>(public_keys: &'a mut [K])
- -> Option<AggregatePublicKeySlice<'a,K>>
-where K: Borrow<PublicKey>+PartialOrd<K>
-{ unreachable!() 
-
-
-
-}
 
 impl<'a,K> AggregatePublicKey for AggregatePublicKeySlice<'a,K>
 where K: Borrow<PublicKey>+PartialEq<K>
@@ -187,16 +151,6 @@ const COMMITMENT_SIZE : usize = 16;
 pub struct Commitment(pub [u8; COMMITMENT_SIZE]);
 
 impl Commitment {
-    #[allow(non_snake_case)]
-    fn for_R<I>(R: I) -> Commitment
-    where I: IntoIterator<Item=CompressedRistretto>
-    { unreachable!() 
-
-
-
-
-
-}
 }
 // TODO: serde_boilerplate!(Commitment);
 
@@ -216,14 +170,6 @@ impl RevealedPoints {
     }
     */
 
-    fn to_reveal(&self) -> Reveal { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 /// Revealed `R_i` values shared between cosigners during signing
@@ -243,28 +189,13 @@ impl PartialEq<Reveal> for Reveal {
 impl Eq for Reveal { }
 
 impl Reveal {
-    fn check_length(&self) -> SignatureResult<()> { unreachable!() 
-
-}
 
     #[allow(non_snake_case)]
     fn iter_points<'a>(&'a self) -> impl Iterator<Item=CompressedRistretto> + 'a {
         self.0.chunks(32).map( |R| CompressedRistretto( *array_ref![R,0,32] ) )
     }
 
-    fn to_commitment(&self) -> SignatureResult<Commitment> { unreachable!() 
 
-
-}
-
-    #[allow(clippy::wrong_self_convention)]
-    fn into_points(&self) -> SignatureResult<RevealedPoints> { unreachable!() 
-
-
-
-
-
-}
 }
 
 
@@ -299,47 +230,7 @@ impl CoR {
     }
     */
 
-    fn set_revealed(&mut self, reveal: Reveal) -> SignatureResult<()> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    #[allow(non_snake_case)]
-    fn set_cosigned(&mut self, s: Scalar) -> SignatureResult<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 
@@ -420,18 +311,6 @@ impl<T: SigningTranscript+Clone,S> MuSig<T,S> {
         }
     }
 
-    /// Computes final `R` value.
-    ///
-    /// Requires that `rewinder` be the result of `self.rewinder`.
-    /// Only compatable with `compute_public_key` when calling it with `require_reveal=true`
-    #[allow(non_snake_case)]
-    fn compute_R<F>(&self, rewinder: F) -> CompressedRistretto
-    where F: Fn(&PublicKey) -> [Scalar; REWINDS]
-    { unreachable!() 
-
-
-
-}
 }
 
 
@@ -452,16 +331,6 @@ where T: SigningTranscript+Clone, S: TranscriptStages
 }
 
 impl Keypair {
-    /// Initialize a multi-signature aka cosignature protocol run.
-    ///
-    /// We borrow the keypair here to discurage keeping too many
-    /// copies of the private key, but the `MuSig::new` method
-    /// can create an owned version, or use `Rc` or `Arc`.
-    #[allow(non_snake_case)]
-    pub fn musig<'k,T>(&'k self, t: T) -> MuSig<T,CommitStage<&'k Keypair>>
-    where T: SigningTranscript+Clone { unreachable!() 
-
-}
 }
 
 /// Commitment stage for cosigner's `R` values
@@ -505,33 +374,8 @@ where K: Borrow<Keypair>, T: SigningTranscript+Clone
 
 }
 
-    /// Our commitment to our `R` to send to all other cosigners
-    pub fn our_commitment(&self) -> Commitment { unreachable!() 
-
-}
-
-    /// Add a new cosigner's public key and associated `R` bypassing our commitment phase.
-    pub fn add_their_commitment(&mut self, them: PublicKey, theirs: Commitment)
-     -> SignatureResult<()>
-    { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-}
-
-    /// Commit to reveal phase transition.
-    #[allow(non_snake_case)]
-    pub fn reveal_stage(self) -> MuSig<T,RevealStage<K>> { unreachable!() 
-
-
-}
 }
 
 /// Reveal stage for cosigner's `R` values
@@ -552,84 +396,8 @@ where K: Borrow<Keypair>, T: SigningTranscript+Clone
     // using const generics, const fn, and replacing the `*Stage` types
     // with some enum.
 
-    /// Include a revealed `R` value from a previously committed cosigner
-    pub fn add_their_reveal(&mut self, them: PublicKey, theirs: Reveal)
-     -> SignatureResult<()>
-    { unreachable!() 
 
 
-
-
-
-
-
-
-}
-
-    /// Add a new cosigner's public key and associated `R` bypassing our
-    /// commitment phase.
-    ///
-    /// We implemented defenses that reduce the risks posed by this
-    /// method, but anyone who wishes provable security should heed
-    /// the advice below:
-    ///
-    /// Avoid using this due to the attack described in
-    /// "On the Provable Security of Two-Round Multi-Signatures" by
-    /// Manu Drijvers, Kasra Edalatnejad, Bryan Ford, and Gregory Neven
-    /// https://eprint.iacr.org/2018/417
-    /// Avoid using this for public keys held by networked devices
-    /// in particular.
-    ///
-    /// There are however limited scenarios in which using this appears
-    /// secure, primarily if the trusted device is (a) air gapped,
-    /// (b) stateful, and (c) infrequently used, via some constrained
-    /// channel like manually scanning QR code.  Almost all hardware
-    /// wallets designs fail (b), but non-hardware wallets fail (a),
-    /// with the middle ground being only something like Parity Signer.
-    /// Also, any public keys controlled by an organization likely
-    /// fail (c) too, making this only useful for individuals.
-    pub fn add_trusted(&mut self, them: PublicKey, theirs: Reveal)
-     -> SignatureResult<()>
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Reveal to cosign phase transition.
-    #[allow(non_snake_case)]
-    pub fn cosign_stage(mut self) -> MuSig<T,CosignStage> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Final cosigning stage collection
@@ -646,25 +414,7 @@ pub struct CosignStage {
 pub struct Cosignature(pub [u8; 32]);
 
 impl<T: SigningTranscript+Clone> MuSig<T,CosignStage> {
-    /// Reveals our signature contribution
-    pub fn our_cosignature(&self) -> Cosignature { unreachable!() 
 
-}
-
-    /// Include a cosignature from another cosigner
-    pub fn add_their_cosignature(&mut self, them: PublicKey, theirs: Cosignature)
-     -> SignatureResult<()>
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Interate over the cosigners who successfully revaled and
     /// later cosigned.
@@ -705,12 +455,6 @@ impl<T: SigningTranscript+Clone> MuSig<T,CosignStage> {
 }
 
 
-/// Initialize a collector of cosignatures who does not themselves cosign.
-#[allow(non_snake_case)]
-pub fn collect_cosignatures<T: SigningTranscript+Clone>(mut t: T) -> MuSig<T,CollectStage> { unreachable!() 
-
-
-}
 
 /// Initial stage for cosignature collectors who do not themselves cosign.
 pub struct CollectStage;

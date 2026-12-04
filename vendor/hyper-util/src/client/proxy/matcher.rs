@@ -186,31 +186,6 @@ impl Intercept {
         }
     }
 
-    /// Get any configured raw authorization.
-    ///
-    /// If not detected as another scheme, this is the username and password
-    /// that should be sent with whatever protocol the proxy handshake uses.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// # use hyper_util::client::proxy::matcher::Matcher;
-    /// # let uri = http::Uri::from_static("https://hyper.rs");
-    /// let m = Matcher::builder()
-    ///     .all("socks5h://Aladdin:opensesame@localhost:8887")
-    ///     .build();
-    ///
-    /// let proxy = m.intercept(&uri).expect("example");
-    /// let auth = proxy.raw_auth().expect("example");
-    /// assert_eq!(auth, ("Aladdin", "opensesame"));
-    /// ```
-    pub fn raw_auth(&self) -> Option<(&str, &str)> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl fmt::Debug for Intercept {
@@ -257,48 +232,8 @@ impl Builder {
         self
     }
 
-    /// Set the target proxy for HTTP destinations.
-    pub fn http<S>(mut self, val: S) -> Self
-    where
-        S: IntoValue,
-    { unreachable!() 
 
 
-}
-
-    /// Set the target proxy for HTTPS destinations.
-    pub fn https<S>(mut self, val: S) -> Self
-    where
-        S: IntoValue,
-    { unreachable!() 
-
-
-}
-
-    /// Set the "no" proxy filter.
-    ///
-    /// The rules are as follows:
-    /// * Entries are expected to be comma-separated (whitespace between entries is ignored)
-    /// * IP addresses (both IPv4 and IPv6) are allowed, as are optional subnet masks (by adding /size,
-    ///   for example "`192.168.1.0/24`").
-    /// * An entry "`*`" matches all hostnames (this is the only wildcard allowed)
-    /// * Any other entry is considered a domain name (and may contain a leading dot, for example `google.com`
-    ///   and `.google.com` are equivalent) and would match both that domain AND all subdomains.
-    ///
-    /// For example, if `"NO_PROXY=google.com, 192.168.1.0/24"` was set, all of the following would match
-    /// (and therefore would bypass the proxy):
-    /// * `http://google.com/`
-    /// * `http://www.google.com/`
-    /// * `http://192.168.1.42/`
-    ///
-    /// The URL `http://notgoogle.com/` would not match.
-    pub fn no<S>(mut self, val: S) -> Self
-    where
-        S: IntoValue,
-    { unreachable!() 
-
-
-}
 
     /// Construct a [`Matcher`] using the configured values.
     pub fn build(self) -> Matcher {

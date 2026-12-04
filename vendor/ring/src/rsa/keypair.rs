@@ -389,14 +389,6 @@ impl KeyPair {
         &self.public
     }
 
-    /// Returns the length in bytes of the key pair's public modulus.
-    ///
-    /// A signature has the same length as the public modulus.
-    #[deprecated = "Use `public().modulus_len()`"]
-    #[inline]
-    pub fn public_modulus_len(&self) -> usize { unreachable!() 
-
-}
 }
 
 impl signature::KeyPair for KeyPair {

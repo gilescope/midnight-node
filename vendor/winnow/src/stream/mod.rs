@@ -277,10 +277,6 @@ impl Needed {
 
 }
 
-    /// Indicates if we know how many bytes we need
-    pub fn is_known(&self) -> bool { unreachable!() 
-
-}
 
     /// Maps a `Needed` to `Needed` by applying a function to a contained `Size` value.
     #[inline]

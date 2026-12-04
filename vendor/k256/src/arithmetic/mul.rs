@@ -108,59 +108,6 @@ impl LinearCombination<[(ProjectivePoint, Scalar)]> for ProjectivePoint {
 }
 }
 
-/// Linear combination (a.k.a. multiscalar multiplication) implemented in constant-time.
-fn lincomb(
-    xks: &[(ProjectivePoint, Scalar)],
-    tables: &mut [(LookupTable, LookupTable)],
-    digits: &mut [(Radix16Decomposition<U33>, Radix16Decomposition<U33>)],
-) -> ProjectivePoint { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Linear combination / multiscalar multiplication using inputs decomposed for the GLV endomorphism
 /// (using `glv::decompose_wnaf`) in combination with w-NAF scalar multiplication.
@@ -175,61 +122,7 @@ fn lincomb_vartime_glv_wnaf(
 }
 
 impl ProjectivePoint {
-    /// Calculates `k * G`, where `G` is the generator.
-    #[must_use]
-    pub fn mul_by_generator(k: &Scalar) -> ProjectivePoint { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Calculates `k * G` in variable-time, where `G` is the generator.
-    #[must_use]
-    pub fn mul_by_generator_vartime(k: &Scalar) -> ProjectivePoint { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[inline]
@@ -237,14 +130,6 @@ fn mul(x: &ProjectivePoint, k: &Scalar) -> ProjectivePoint { unreachable!()
 
 }
 
-/// Variable-time `k * self` using width-5 wNAF + GLV endomorphism.
-#[inline]
-fn mul_vartime(x: &ProjectivePoint, k: &Scalar) -> ProjectivePoint { unreachable!() 
-
-
-
-
-}
 
 impl Mul<Scalar> for ProjectivePoint {
     type Output = ProjectivePoint;

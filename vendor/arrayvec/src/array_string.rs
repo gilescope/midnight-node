@@ -132,27 +132,6 @@ impl<const CAP: usize> ArrayString<CAP>
 
 }
 
-    /// Create a new `ArrayString` value fully filled with ASCII NULL characters (`\0`). Useful
-    /// to be used as a buffer to collect external data or as a buffer for intermediate processing.
-    ///
-    /// ```
-    /// use arrayvec::ArrayString;
-    ///
-    /// let string = ArrayString::<16>::zero_filled();
-    /// assert_eq!(string.len(), 16);
-    /// ```
-    #[inline]
-    pub fn zero_filled() -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Return the capacity of the `ArrayString`.
     ///
@@ -209,91 +188,8 @@ impl<const CAP: usize> ArrayString<CAP>
 
 }
 
-    /// Adds the given char to the end of the string.
-    ///
-    /// Returns `Ok` if the push succeeds.
-    ///
-    /// **Errors** if the backing array is not large enough to fit the additional char.
-    ///
-    /// ```
-    /// use arrayvec::ArrayString;
-    ///
-    /// let mut string = ArrayString::<2>::new();
-    ///
-    /// string.try_push('a').unwrap();
-    /// string.try_push('b').unwrap();
-    /// let overflow = string.try_push('c');
-    ///
-    /// assert_eq!(&string[..], "ab");
-    /// assert_eq!(overflow.unwrap_err().element(), 'c');
-    /// ```
-    pub fn try_push(&mut self, c: char) -> Result<(), CapacityError<char>> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Adds the given string slice to the end of the string.
-    ///
-    /// ***Panics*** if the backing array is not large enough to fit the string.
-    ///
-    /// ```
-    /// use arrayvec::ArrayString;
-    ///
-    /// let mut string = ArrayString::<2>::new();
-    ///
-    /// string.push_str("a");
-    /// string.push_str("d");
-    ///
-    /// assert_eq!(&string[..], "ad");
-    /// ```
-    #[track_caller]
-    pub fn push_str(&mut self, s: &str) { unreachable!() 
-
-}
-
-    /// Adds the given string slice to the end of the string.
-    ///
-    /// Returns `Ok` if the push succeeds.
-    ///
-    /// **Errors** if the backing array is not large enough to fit the string.
-    ///
-    /// ```
-    /// use arrayvec::ArrayString;
-    ///
-    /// let mut string = ArrayString::<2>::new();
-    ///
-    /// string.try_push_str("a").unwrap();
-    /// let overflow1 = string.try_push_str("bc");
-    /// string.try_push_str("d").unwrap();
-    /// let overflow2 = string.try_push_str("ef");
-    ///
-    /// assert_eq!(&string[..], "ad");
-    /// assert_eq!(overflow1.unwrap_err().element(), "bc");
-    /// assert_eq!(overflow2.unwrap_err().element(), "ef");
-    /// ```
-    pub fn try_push_str<'a>(&mut self, s: &'a str) -> Result<(), CapacityError<&'a str>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Removes the last character from the string and returns it.
     ///
@@ -412,10 +308,6 @@ impl<const CAP: usize> ArrayString<CAP>
 
 }
 
-    /// Return a mutable string slice of the whole `ArrayString`.
-    pub fn as_mut_str(&mut self) -> &mut str { unreachable!() 
-
-}
 
     /// Return a raw pointer to the string's buffer.
     pub fn as_ptr(&self) -> *const u8 { unreachable!() 

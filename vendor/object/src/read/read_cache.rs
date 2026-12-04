@@ -41,14 +41,6 @@ struct ReadCacheInternal<R: ReadCacheOps> {
 }
 
 impl<R: ReadCacheOps> ReadCacheInternal<R> {
-    /// Ensures this range is contained in the len of the file
-    fn range_in_bounds(&mut self, range: &Range<u64>) -> Result<(), ()> { unreachable!() 
-
-
-
-
-
-}
 
     /// The length of the underlying read, memoized
     fn len(&mut self) -> Result<u64, ()> { unreachable!() 
@@ -76,15 +68,6 @@ impl<R: ReadCacheOps> ReadCache<R> {
 
 }
 
-    /// Return an implementation of `ReadRef` that restricts reads
-    /// to the given range of the stream.
-    pub fn range(&self, offset: u64, size: u64) -> ReadCacheRange<'_, R> { unreachable!() 
-
-
-
-
-
-}
 
     /// Free buffers used by the cache.
     pub fn clear(&mut self) { unreachable!() 

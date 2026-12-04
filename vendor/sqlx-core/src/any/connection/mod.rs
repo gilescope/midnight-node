@@ -28,10 +28,6 @@ pub struct AnyConnection {
 }
 
 impl AnyConnection {
-    /// Returns the name of the database backend in use (e.g. PostgreSQL, MySQL, SQLite, etc.)
-    pub fn backend_name(&self) -> &str { unreachable!() 
-
-}
 
     pub(crate) fn connect(options: &AnyConnectOptions) -> BoxFuture<'_, crate::Result<Self>> { unreachable!() 
 

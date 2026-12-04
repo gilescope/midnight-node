@@ -110,17 +110,6 @@ impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Residue<MOD, LIMBS> {
         Self::generate_residue(integer)
     }
 
-    /// Instantiates a new `Residue` that represents this `integer` mod `MOD` if the modulus is odd.
-    /// Returns a `CtOption` that is `None` if the provided modulus is not odd; this is a safer version of [`new`][`Residue::new`], which can panic.
-    // TODO: remove this method when we can use `generic_const_exprs.` to ensure the modulus is
-    // always valid.
-    pub fn new_checked(integer: &Uint<LIMBS>) -> CtOption<Self> { unreachable!() 
-
-
-
-
-
-}
 
     /// Retrieves the integer currently encoded in this `Residue`, guaranteed to be reduced.
     pub const fn retrieve(&self) -> Uint<LIMBS> {
@@ -136,10 +125,6 @@ impl<MOD: ResidueParams<LIMBS>, const LIMBS: usize> Residue<MOD, LIMBS> {
         &self.montgomery_form
     }
 
-    /// Mutably access the `Residue` value in Montgomery form.
-    pub fn as_montgomery_mut(&mut self) -> &mut Uint<LIMBS> { unreachable!() 
-
-}
 
     /// Create a `Residue` from a value in Montgomery form.
     pub const fn from_montgomery(integer: Uint<LIMBS>) -> Self {

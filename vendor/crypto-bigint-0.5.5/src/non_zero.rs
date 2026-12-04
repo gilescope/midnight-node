@@ -66,15 +66,7 @@ impl<T> NonZero<T>
 where
     T: Encoding + Zero,
 {
-    /// Decode from big endian bytes.
-    pub fn from_be_bytes(bytes: T::Repr) -> CtOption<Self> { unreachable!() 
 
-}
-
-    /// Decode from little endian bytes.
-    pub fn from_le_bytes(bytes: T::Repr) -> CtOption<Self> { unreachable!() 
-
-}
 }
 
 #[cfg(feature = "generic-array")]

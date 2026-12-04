@@ -62,15 +62,6 @@ impl<const LIMBS: usize> Int<LIMBS> {
         )
     }
 
-    /// Perform checked division, returning a [`CtOption`] which `is_some` if
-    /// - the `rhs != 0`, and
-    /// - `self != MIN` or `rhs != MINUS_ONE`.
-    ///
-    /// Note: this operation rounds towards zero, truncating any fractional part of the exact result.
-    #[must_use]
-    pub fn checked_div<const RHS_LIMBS: usize>(&self, rhs: &Int<RHS_LIMBS>) -> CtOption<Self> { unreachable!() 
-
-}
 
     /// Computes `self` % `rhs`, returns the remainder.
     #[must_use]
@@ -125,19 +116,6 @@ impl<const LIMBS: usize> Int<LIMBS> {
         )
     }
 
-    /// Variable time equivalent of [`Self::checked_div`]
-    ///
-    /// This is variable only with respect to `rhs`.
-    ///
-    /// When used with a fixed `rhs`, this function is constant-time with respect
-    /// to `self`.
-    #[must_use]
-    pub fn checked_div_vartime<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &Int<RHS_LIMBS>,
-    ) -> CtOption<Self> { unreachable!() 
-
-}
 
     /// Variable time equivalent of [`Self::rem`]
     ///
@@ -191,56 +169,10 @@ impl<const LIMBS: usize> Int<LIMBS> {
         (quotient, remainder)
     }
 
-    /// Variable time equivalent of [`Self::checked_div_floor`]
-    ///
-    /// This is variable only with respect to `rhs`.
-    ///
-    /// When used with a fixed `rhs`, this function is constant-time with respect
-    /// to `self`.
-    #[must_use]
-    pub fn checked_div_floor_vartime<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &Int<RHS_LIMBS>,
-    ) -> CtOption<Self> { unreachable!() 
-
-}
 }
 
 /// Checked div-floor operations.
 impl<const LIMBS: usize> Int<LIMBS> {
-    /// Perform checked floored division, returning a [`CtOption`] which `is_some` only if
-    /// - the `rhs != 0`, and
-    /// - `self != MIN` or `rhs != MINUS_ONE`.
-    ///
-    /// Note: this operation rounds down.
-    ///
-    /// Example:
-    /// ```
-    /// use crypto_bigint::I128;
-    /// assert_eq!(
-    ///     I128::from(8).checked_div_floor(&I128::from(3)).unwrap(),
-    ///     I128::from(2)
-    /// );
-    /// assert_eq!(
-    ///     I128::from(-8).checked_div_floor(&I128::from(3)).unwrap(),
-    ///     I128::from(-3)
-    /// );
-    /// assert_eq!(
-    ///     I128::from(8).checked_div_floor(&I128::from(-3)).unwrap(),
-    ///     I128::from(-3)
-    /// );
-    /// assert_eq!(
-    ///     I128::from(-8).checked_div_floor(&I128::from(-3)).unwrap(),
-    ///     I128::from(2)
-    /// )
-    /// ```
-    #[must_use]
-    pub fn checked_div_floor<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &Int<RHS_LIMBS>,
-    ) -> CtOption<Self> { unreachable!() 
-
-}
 
     /// Perform checked division and mod, returning the quotient and remainder.
     ///

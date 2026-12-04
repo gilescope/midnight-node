@@ -24,20 +24,6 @@
 use crate::{biguint, Rounding};
 use core::cmp::{max, min};
 
-/// Helper gcd function used in Rational128 implementation.
-pub fn gcd(a: u128, b: u128) -> u128 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// split a u128 into two u64 limbs
 pub fn split(a: u128) -> (u64, u64) { unreachable!() 
@@ -46,15 +32,6 @@ pub fn split(a: u128) -> (u64, u64) { unreachable!()
 
 }
 
-/// Convert a u128 to a u32 based biguint.
-pub fn to_big_uint(x: u128) -> biguint::BigUint { unreachable!() 
-
-
-
-
-
-
-}
 
 mod double128 {
 	// Inspired by: https://medium.com/wicketh/mathemagic-512-bit-division-in-solidity-afa55870a65

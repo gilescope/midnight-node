@@ -27,39 +27,9 @@ pub struct EncoderDictionary<'a> {
     cdict: CDict<'a>,
 }
 
-/// The error for a dictionary zstd could not load.
-fn invalid_dictionary() -> std::io::Error { unreachable!() 
-
-
-
-
-}
 
 impl EncoderDictionary<'static> {
-    /// Creates a prepared dictionary for compression.
-    ///
-    /// This will copy the dictionary internally.
-    ///
-    /// # Panics
-    ///
-    /// If zstd cannot load the dictionary - for instance, it starts with the
-    /// dictionary magic number but its header is corrupt. Use
-    /// [`EncoderDictionary::try_copy`] for a dictionary you did not make
-    /// yourself.
-    pub fn copy(dictionary: &[u8], level: i32) -> Self { unreachable!() 
 
-
-}
-
-    /// Creates a prepared dictionary for compression, or an error if zstd
-    /// cannot load it.
-    ///
-    /// This will copy the dictionary internally.
-    pub fn try_copy(dictionary: &[u8], level: i32) -> std::io::Result<Self> { unreachable!() 
-
-
-
-}
 }
 
 impl<'a> EncoderDictionary<'a> {
@@ -93,10 +63,6 @@ impl<'a> EncoderDictionary<'a> {
 
 }
 
-    /// Returns reference to `CDict` inner object
-    pub fn as_cdict(&self) -> &CDict<'a> { unreachable!() 
-
-}
 }
 
 /// Prepared dictionary for decompression
@@ -105,30 +71,7 @@ pub struct DecoderDictionary<'a> {
 }
 
 impl DecoderDictionary<'static> {
-    /// Create a prepared dictionary for decompression.
-    ///
-    /// This will copy the dictionary internally.
-    ///
-    /// # Panics
-    ///
-    /// If zstd cannot load the dictionary - for instance, it starts with the
-    /// dictionary magic number but its header is corrupt. Use
-    /// [`DecoderDictionary::try_copy`] for a dictionary you did not make
-    /// yourself.
-    pub fn copy(dictionary: &[u8]) -> Self { unreachable!() 
 
-
-}
-
-    /// Create a prepared dictionary for decompression, or an error if zstd
-    /// cannot load it.
-    ///
-    /// This will copy the dictionary internally.
-    pub fn try_copy(dictionary: &[u8]) -> std::io::Result<Self> { unreachable!() 
-
-
-
-}
 }
 
 impl<'a> DecoderDictionary<'a> {
@@ -159,10 +102,6 @@ impl<'a> DecoderDictionary<'a> {
 
 }
 
-    /// Returns reference to `DDict` inner object
-    pub fn as_ddict(&self) -> &DDict<'a> { unreachable!() 
-
-}
 }
 
 /// Train a dictionary from a big continuous chunk of data, with all samples

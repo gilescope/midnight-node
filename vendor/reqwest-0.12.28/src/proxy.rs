@@ -165,50 +165,9 @@ impl<S: IntoUrl> IntoProxy for S {
 // These bounds are accidentally leaked by the blanket impl of IntoProxy
 // for all types that implement IntoUrl. So, this function exists to detect
 // if we were to break those bounds for a user.
-fn _implied_bounds() { unreachable!() 
-
-
-
-
-
-}
 
 impl Proxy {
-    /// Proxy all HTTP traffic to the passed URL.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # extern crate reqwest;
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = reqwest::Client::builder()
-    ///     .proxy(reqwest::Proxy::http("https://my.prox")?)
-    ///     .build()?;
-    /// # Ok(())
-    /// # }
-    /// # fn main() {}
-    /// ```
-    pub fn http<U: IntoProxy>(proxy_scheme: U) -> crate::Result<Proxy> { unreachable!() 
 
-}
-
-    /// Proxy all HTTPS traffic to the passed URL.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # extern crate reqwest;
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = reqwest::Client::builder()
-    ///     .proxy(reqwest::Proxy::https("https://example.prox:4545")?)
-    ///     .build()?;
-    /// # Ok(())
-    /// # }
-    /// # fn main() {}
-    /// ```
-    pub fn https<U: IntoProxy>(proxy_scheme: U) -> crate::Result<Proxy> { unreachable!() 
-
-}
 
     /// Proxy **all** traffic to the passed URL.
     ///
@@ -231,36 +190,6 @@ impl Proxy {
 
 }
 
-    /// Provide a custom function to determine what traffic to proxy to where.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # extern crate reqwest;
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let target = reqwest::Url::parse("https://my.prox")?;
-    /// let client = reqwest::Client::builder()
-    ///     .proxy(reqwest::Proxy::custom(move |url| {
-    ///         if url.host_str() == Some("hyper.rs") {
-    ///             Some(target.clone())
-    ///         } else {
-    ///             None
-    ///         }
-    ///     }))
-    ///     .build()?;
-    /// # Ok(())
-    /// # }
-    /// # fn main() {}
-    /// ```
-    pub fn custom<F, U: IntoProxy>(fun: F) -> Proxy
-    where
-        F: Fn(&Url) -> Option<U> + Send + Sync + 'static,
-    { unreachable!() 
-
-
-
-
-}
 
     fn new(intercept: Intercept) -> Proxy { unreachable!() 
 
@@ -273,155 +202,10 @@ impl Proxy {
 
 }
 
-    /// Set the `Proxy-Authorization` header using Basic auth.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # extern crate reqwest;
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let proxy = reqwest::Proxy::https("http://localhost:1234")?
-    ///     .basic_auth("Aladdin", "open sesame");
-    /// # Ok(())
-    /// # }
-    /// # fn main() {}
-    /// ```
-    pub fn basic_auth(mut self, username: &str, password: &str) -> Proxy { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
-}
-
-    /// Set the `Proxy-Authorization` header to a specified value.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # extern crate reqwest;
-    /// # use reqwest::header::*;
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let proxy = reqwest::Proxy::https("http://localhost:1234")?
-    ///     .custom_http_auth(HeaderValue::from_static("justletmeinalreadyplease"));
-    /// # Ok(())
-    /// # }
-    /// # fn main() {}
-    /// ```
-    pub fn custom_http_auth(mut self, header_value: HeaderValue) -> Proxy { unreachable!() 
-
-
-}
-
-    /// Adds a Custom Headers to Proxy
-    /// Adds custom headers to this Proxy
-    ///
-    /// # Example
-    /// ```
-    /// # extern crate reqwest;
-    /// # use reqwest::header::*;
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let mut headers = HeaderMap::new();
-    /// headers.insert(USER_AGENT, "reqwest".parse().unwrap());
-    /// let proxy = reqwest::Proxy::https("http://localhost:1234")?
-    ///     .headers(headers);
-    /// # Ok(())
-    /// # }
-    /// # fn main() {}
-    /// ```
-    pub fn headers(mut self, headers: HeaderMap) -> Proxy { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Adds a `No Proxy` exclusion list to this Proxy
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # extern crate reqwest;
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let proxy = reqwest::Proxy::https("http://localhost:1234")?
-    ///     .no_proxy(reqwest::NoProxy::from_string("direct.tld, sub.direct2.tld"));
-    /// # Ok(())
-    /// # }
-    /// # fn main() {}
-    /// ```
-    pub fn no_proxy(mut self, no_proxy: Option<NoProxy>) -> Proxy { unreachable!() 
-
-
-}
-
-    pub(crate) fn into_matcher(self) -> Matcher { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /*
     pub(crate) fn maybe_has_http_auth(&self) -> bool {
@@ -452,14 +236,7 @@ impl Proxy {
     */
 }
 
-fn cache_maybe_has_http_auth(url: &Url, extra: &Option<HeaderValue>) -> bool { unreachable!() 
 
-
-}
-
-fn cache_maybe_has_http_custom_headers(url: &Url, extra: &Option<HeaderMap>) -> bool { unreachable!() 
-
-}
 
 impl fmt::Debug for Proxy {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
@@ -764,10 +541,6 @@ enum Intercept {
     Custom(Custom),
 }
 
-fn url_auth(url: &mut Url, username: &str, password: &str) { unreachable!() 
-
-
-}
 
 #[derive(Clone)]
 struct Custom {
@@ -806,9 +579,6 @@ impl fmt::Debug for Custom {
 }
 }
 
-pub(crate) fn encode_basic_auth(username: &str, password: &str) -> HeaderValue { unreachable!() 
-
-}
 
 #[cfg(test)]
 mod tests {

@@ -30,60 +30,9 @@ impl<const CAP: usize> BufEncoder<CAP> {
     #[inline]
     pub fn new() -> Self { BufEncoder { buf: ArrayString::new() } }
 
-    /// Encodes `byte` as hex in given `case` and appends it to the buffer.
-    ///
-    /// ## Panics
-    ///
-    /// The method panics if the buffer is full.
-    #[inline]
-    #[track_caller]
-    pub fn put_byte(&mut self, byte: u8, case: Case) { unreachable!() 
-
-}
-
-    /// Encodes `bytes` as hex in given `case` and appends them to the buffer.
-    ///
-    /// ## Panics
-    ///
-    /// The method panics if the bytes wouldn't fit the buffer.
-    #[inline]
-    #[track_caller]
-    pub fn put_bytes<I>(&mut self, bytes: I, case: Case)
-    where
-        I: IntoIterator,
-        I::Item: Borrow<u8>,
-    { unreachable!() 
-
-}
-
-    #[inline]
-    #[track_caller]
-    fn put_bytes_inner<I>(&mut self, bytes: I, case: Case)
-    where
-        I: Iterator,
-        I::Item: Borrow<u8>,
-    { unreachable!() 
 
 
 
-
-
-
-
-}
-
-    /// Encodes as many `bytes` as fit into the buffer as hex and return the remainder.
-    ///
-    /// This method works just like `put_bytes` but instead of panicking it returns the unwritten
-    /// bytes. The method returns an empty slice if all bytes were written
-    #[must_use = "this may write only part of the input buffer"]
-    #[inline]
-    #[track_caller]
-    pub fn put_bytes_min<'a>(&mut self, bytes: &'a [u8], case: Case) -> &'a [u8] { unreachable!() 
-
-
-
-}
 
     /// Returns true if no more bytes can be written into the buffer.
     #[inline]
@@ -103,18 +52,6 @@ impl<const CAP: usize> BufEncoder<CAP> {
     #[inline]
     pub fn space_remaining(&self) -> usize { self.buf.remaining_capacity() / 2 }
 
-    pub(crate) fn put_filler(&mut self, filler: char, max_count: usize) -> usize { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<const CAP: usize> Default for BufEncoder<CAP> {

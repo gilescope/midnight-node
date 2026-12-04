@@ -269,11 +269,6 @@ pub struct XoFTranscript<H>(H)
 where
     H: Update + ExtendableOutput + Clone;
 
-fn input_bytes<H: Update>(h: &mut H, bytes: &[u8]) { unreachable!() 
-
-
-
-}
 
 impl<H> XoFTranscript<H>
 where
@@ -384,20 +379,6 @@ where T: SigningTranscript, R: RngCore+CryptoRng
 
 }
 
-/// Attach a `CryptoRng` to a `SigningTranscript` to replace the default `ThreadRng`.
-///
-/// There are tricks like `attach_rng(t,ChaChaRng::from_seed([0u8; 32]))`
-/// for deterministic tests.  We warn against doing this in production
-/// however because, although such derandomization produces secure Schnorr
-/// signatures, we do implement protocols here like multi-signatures which
-/// likely become vulnerable when derandomized.
-pub fn attach_rng<T, R>(t: T, rng: R) -> SigningTranscriptWithRng<T, R>
-where
-    T: SigningTranscript,
-    R: RngCore + CryptoRng,
-{ unreachable!() 
-
-}
 
 #[cfg(feature = "rand_chacha")]
 use rand_chacha::ChaChaRng;

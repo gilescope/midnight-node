@@ -217,26 +217,6 @@ impl BatchesFootprints {
 
 }
 
-	/// Gets the biggest batch for which the comparator function returns `Ordering::Less`.
-	pub fn search_best_by<F>(&self, f: F) -> &BatchFootprint
-	where
-		F: FnMut(&BatchFootprint) -> Ordering,
-	{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Provides information on queue footprint.

@@ -15,23 +15,6 @@ use crate::webpki::{self, WebPkiServerVerifier};
 use crate::{WantsVersions, compress, verify, versions};
 
 impl ConfigBuilder<ClientConfig, WantsVersions> {
-    /// Enable Encrypted Client Hello (ECH) in the given mode.
-    ///
-    /// This implicitly selects TLS 1.3 as the only supported protocol version to meet the
-    /// requirement to support ECH.
-    ///
-    /// The `ClientConfig` that will be produced by this builder will be specific to the provided
-    /// [`crate::client::EchConfig`] and may not be appropriate for all connections made by the program.
-    /// In this case the configuration should only be shared by connections intended for domains
-    /// that offer the provided [`crate::client::EchConfig`] in their DNS zone.
-    pub fn with_ech(
-        self,
-        mode: EchMode,
-    ) -> Result<ConfigBuilder<ClientConfig, WantsVerifier>, Error> { unreachable!() 
-
-
-
-}
 }
 
 impl ConfigBuilder<ClientConfig, WantsVerifier> {

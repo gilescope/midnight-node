@@ -84,35 +84,6 @@ impl Name {
 
 }
 
-    /// Returns `true` if `self` is a key in the _MALLCTL NAMESPCE_ referring to
-    /// a null-terminated string.
-    pub fn value_type_str(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns the name as null-terminated byte-string.
     pub fn as_bytes(&self) -> &'static [u8] { unreachable!() 

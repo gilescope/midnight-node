@@ -285,51 +285,8 @@ impl<DB: Database> Pool<DB> {
 
 }
 
-    /// Create a new connection pool with a default pool configuration and
-    /// the given `ConnectOptions`, and immediately establish one connection.
-    ///
-    /// The default configuration is mainly suited for testing and light-duty applications.
-    /// For production applications, you'll likely want to make at least few tweaks.
-    ///
-    /// See [`PoolOptions::new()`] for details.
-    pub async fn connect_with(
-        options: <DB::Connection as Connection>::Options,
-    ) -> Result<Self, Error> { unreachable!() 
 
-}
 
-    /// Create a new connection pool with a default pool configuration and
-    /// the given connection URL.
-    ///
-    /// The pool will establish connections only as needed.
-    ///
-    /// Refer to the relevant [`ConnectOptions`][crate::connection::ConnectOptions] impl for your database for the expected URL format:
-    ///
-    /// * Postgres: [`PgConnectOptions`][crate::postgres::PgConnectOptions]
-    /// * MySQL: [`MySqlConnectOptions`][crate::mysql::MySqlConnectOptions]
-    /// * SQLite: [`SqliteConnectOptions`][crate::sqlite::SqliteConnectOptions]
-    /// * MSSQL: [`MssqlConnectOptions`][crate::mssql::MssqlConnectOptions]
-    ///
-    /// The default configuration is mainly suited for testing and light-duty applications.
-    /// For production applications, you'll likely want to make at least few tweaks.
-    ///
-    /// See [`PoolOptions::new()`] for details.
-    pub fn connect_lazy(url: &str) -> Result<Self, Error> { unreachable!() 
-
-}
-
-    /// Create a new connection pool with a default pool configuration and
-    /// the given `ConnectOptions`.
-    ///
-    /// The pool will establish connections only as needed.
-    ///
-    /// The default configuration is mainly suited for testing and light-duty applications.
-    /// For production applications, you'll likely want to make at least few tweaks.
-    ///
-    /// See [`PoolOptions::new()`] for details.
-    pub fn connect_lazy_with(options: <DB::Connection as Connection>::Options) -> Self { unreachable!() 
-
-}
 
     /// Retrieves a connection from the pool.
     ///
@@ -359,13 +316,6 @@ impl<DB: Database> Pool<DB> {
         async move { shared.acquire().await.map(|conn| conn.reattach()) }
     }
 
-    /// Attempts to retrieve a connection from the pool if there is one available.
-    ///
-    /// Returns `None` immediately if there are no idle connections available in the pool
-    /// or there are tasks waiting for a connection which have yet to wake.
-    pub fn try_acquire(&self) -> Option<PoolConnection<DB>> { unreachable!() 
-
-}
 
     /// Retrieves a connection and immediately begins a new transaction.
     pub async fn begin(&self) -> Result<Transaction<'static, DB>, Error> { unreachable!() 
@@ -376,46 +326,8 @@ impl<DB: Database> Pool<DB> {
 
 }
 
-    /// Attempts to retrieve a connection and immediately begins a new transaction if successful.
-    pub async fn try_begin(&self) -> Result<Option<Transaction<'static, DB>>, Error> { unreachable!() 
 
 
-
-
-
-
-
-}
-
-    /// Retrieves a connection and immediately begins a new transaction using `statement`.
-    pub async fn begin_with(
-        &self,
-        statement: impl Into<Cow<'static, str>>,
-    ) -> Result<Transaction<'static, DB>, Error> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Attempts to retrieve a connection and, if successful, immediately begins a new
-    /// transaction using `statement`.
-    pub async fn try_begin_with(
-        &self,
-        statement: impl Into<Cow<'static, str>>,
-    ) -> Result<Option<Transaction<'static, DB>>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Shut down the connection pool, immediately waking all tasks waiting for a connection.
     ///
@@ -442,126 +354,11 @@ impl<DB: Database> Pool<DB> {
         self.0.close()
     }
 
-    /// Returns `true` if [`.close()`][Pool::close] has been called on the pool, `false` otherwise.
-    pub fn is_closed(&self) -> bool { unreachable!() 
-
-}
-
-    /// Get a future that resolves when [`Pool::close()`] is called.
-    ///
-    /// If the pool is already closed, the future resolves immediately.
-    ///
-    /// This can be used to cancel long-running operations that hold onto a [`PoolConnection`]
-    /// so they don't prevent the pool from closing (which would otherwise wait until all
-    /// connections are returned).
-    ///
-    /// Examples
-    /// ========
-    /// These examples use Postgres and Tokio, but should suffice to demonstrate the concept.
-    ///
-    /// Do something when the pool is closed:
-    /// ```rust,no_run
-    /// # async fn bleh() -> sqlx::Result<()> {
-    /// use sqlx::PgPool;
-    ///
-    /// let pool = PgPool::connect("postgresql://...").await?;
-    ///
-    /// let pool2 = pool.clone();
-    ///
-    /// tokio::spawn(async move {
-    ///     // Demonstrates that `CloseEvent` is itself a `Future` you can wait on.
-    ///     // This lets you implement any kind of on-close event that you like.
-    ///     pool2.close_event().await;
-    ///
-    ///     println!("Pool is closing!");
-    ///
-    ///     // Imagine maybe recording application statistics or logging a report, etc.
-    /// });
-    ///
-    /// // The rest of the application executes normally...
-    ///
-    /// // Close the pool before the application exits...
-    /// pool.close().await;
-    ///
-    /// # Ok(())
-    /// # }
-    /// ```
-    ///
-    /// Cancel a long-running operation:
-    /// ```rust,no_run
-    /// # async fn bleh() -> sqlx::Result<()> {
-    /// use sqlx::{Executor, PgPool};
-    ///
-    /// let pool = PgPool::connect("postgresql://...").await?;
-    ///
-    /// let pool2 = pool.clone();
-    ///
-    /// tokio::spawn(async move {
-    ///     // `do_until` yields the inner future's output wrapped in `sqlx::Result`,
-    ///     // in this case giving a double-wrapped result.
-    ///     let res: sqlx::Result<sqlx::Result<()>> = pool2.close_event().do_until(async {
-    ///         // This statement normally won't return for 30 days!
-    ///         // (Assuming the connection doesn't time out first, of course.)
-    ///         pool2.execute("SELECT pg_sleep('30 days')").await?;
-    ///
-    ///         // If the pool is closed before the statement completes, this won't be printed.
-    ///         // This is because `.do_until()` cancels the future it's given if the
-    ///         // pool is closed first.
-    ///         println!("Waited!");
-    ///
-    ///         Ok(())
-    ///     }).await;
-    ///
-    ///     match res {
-    ///         Ok(Ok(())) => println!("Wait succeeded"),
-    ///         Ok(Err(e)) => println!("Error from inside do_until: {e:?}"),
-    ///         Err(e) => println!("Error from do_until: {e:?}"),
-    ///     }
-    /// });
-    ///
-    /// // This normally wouldn't return until the above statement completed and the connection
-    /// // was returned to the pool. However, thanks to `.do_until()`, the operation was
-    /// // cancelled as soon as we called `.close().await`.
-    /// pool.close().await;
-    ///
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn close_event(&self) -> CloseEvent { unreachable!() 
-
-}
-
-    /// Returns the number of connections currently active. This includes idle connections.
-    pub fn size(&self) -> u32 { unreachable!() 
-
-}
-
-    /// Returns the number of connections active and idle (not in use).
-    pub fn num_idle(&self) -> usize { unreachable!() 
-
-}
-
-    /// Gets a clone of the connection options for this pool
-    pub fn connect_options(&self) -> Arc<<DB::Connection as Connection>::Options> { unreachable!() 
 
 
 
 
 
-}
-
-    /// Updates the connection options this pool will use when opening any future connections.  Any
-    /// existing open connection in the pool will be left as-is.
-    pub fn set_connect_options(&self, connect_options: <DB::Connection as Connection>::Options) { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Get the options for this pool
     pub fn options(&self) -> &PoolOptions<DB> {

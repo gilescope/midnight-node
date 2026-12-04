@@ -265,67 +265,9 @@ impl<'a, L: Lockable + Default> StorageLock<'a, L> {
 }
 
 impl<'a, L: Lockable> StorageLock<'a, L> {
-	/// Create a new storage lock with an explicit instance of a lockable `L`.
-	pub fn with_lockable(key: &'a [u8], lockable: L) -> Self { unreachable!() 
-
-}
-
-	/// Extend active lock's deadline
-	fn extend_active_lock(&mut self) -> Result<<L as Lockable>::Deadline, ()> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Internal lock helper to avoid lifetime conflicts.
-	fn try_lock_inner(
-		&mut self,
-		new_deadline: L::Deadline,
-	) -> Result<(), <L as Lockable>::Deadline> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// A single attempt to lock using the storage entry.
-	///
-	/// Returns a lock guard on success, otherwise an error containing the
-	/// `<Self::Lockable>::Deadline` in for the currently active lock
-	/// by another task `Err(<L as Lockable>::Deadline)`.
-	pub fn try_lock(&mut self) -> Result<StorageLockGuard<'a, '_, L>, <L as Lockable>::Deadline> { unreachable!() 
-
-
-}
 
 	/// Repeated lock attempts until the lock is successfully acquired.
 	///
@@ -352,29 +294,7 @@ pub struct StorageLockGuard<'a, 'b, L: Lockable> {
 }
 
 impl<'a, 'b, L: Lockable> StorageLockGuard<'a, 'b, L> {
-	/// Consume the guard but **do not** unlock the underlying lock.
-	///
-	/// Can be used to implement a grace period after doing some
-	/// heavy computations and sending a transaction to be included
-	/// on-chain. By forgetting the lock, it will stay locked until
-	/// its expiration deadline is reached while the off-chain worker
-	/// can already exit.
-	pub fn forget(mut self) { unreachable!() 
 
-}
-
-	/// Extend the lock by guard deadline if it already exists.
-	///
-	/// i.e. large sets of items for which it is hard to calculate a
-	/// meaning full conservative deadline which does not block for a
-	/// very long time on node termination.
-	pub fn extend_lock(&mut self) -> Result<<L as Lockable>::Deadline, ()> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<'a, 'b, L: Lockable> Drop for StorageLockGuard<'a, 'b, L> {
@@ -386,49 +306,13 @@ impl<'a, 'b, L: Lockable> Drop for StorageLockGuard<'a, 'b, L> {
 }
 
 impl<'a> StorageLock<'a, Time> {
-	/// Explicitly create a time based storage lock with a non-default
-	/// expiration timeout.
-	pub fn with_deadline(key: &'a [u8], expiration_duration: Duration) -> Self { unreachable!() 
-
-
-
-
-}
 }
 
 impl<'a, B> StorageLock<'a, BlockAndTime<B>>
 where
 	B: BlockNumberProvider,
 {
-	/// Explicitly create a time and block number based storage lock with
-	/// a non-default expiration duration and block number offset.
-	pub fn with_block_and_time_deadline(
-		key: &'a [u8],
-		expiration_block_number_offset: u32,
-		expiration_duration: Duration,
-	) -> Self { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-	/// Explicitly create a time and block number based storage lock with
-	/// the default expiration duration and a non-default block number offset.
-	pub fn with_block_deadline(key: &'a [u8], expiration_block_number_offset: u32) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

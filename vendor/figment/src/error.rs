@@ -169,41 +169,7 @@ impl Error {
 }
 
 impl Error {
-    /// Returns `true` if the error's kind is `MissingField`.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use figment::error::{Error, Kind};
-    ///
-    /// let error = Error::from(Kind::MissingField("path".into()));
-    /// assert!(error.missing());
-    /// ```
-    pub fn missing(&self) -> bool { unreachable!() 
 
-}
-
-    /// Append the string `path` to the error's path.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use figment::Error;
-    ///
-    /// let error = Error::from("an error message").with_path("some_path");
-    /// assert_eq!(error.path, vec!["some_path"]);
-    ///
-    /// let error = Error::from("an error message").with_path("some.path");
-    /// assert_eq!(error.path, vec!["some", "path"]);
-    /// ```
-    pub fn with_path(mut self, path: &str) -> Self { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Prepends `self` to `error` and returns `error`.
     ///

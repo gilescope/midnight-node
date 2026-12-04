@@ -312,24 +312,8 @@ where
         ))
     }
 
-    pub(crate) fn is_extended_connect_protocol_enabled(&self) -> bool { unreachable!() 
 
 
-
-
-
-
-}
-
-    pub fn current_max_send_streams(&self) -> usize { unreachable!() 
-
-
-}
-
-    pub fn current_max_recv_streams(&self) -> usize { unreachable!() 
-
-
-}
 }
 
 impl<B> DynStreams<'_, B> {
@@ -1017,13 +1001,7 @@ where
         self.as_dyn().recv_eof(clear_pending_accept)
     }
 
-    pub(crate) fn max_send_streams(&self) -> usize { unreachable!() 
 
-}
-
-    pub(crate) fn max_recv_streams(&self) -> usize { unreachable!() 
-
-}
 
     #[cfg(feature = "unstable")]
     pub fn num_active_streams(&self) -> usize { unreachable!() 
@@ -1150,42 +1128,6 @@ impl<B> StreamRef<B> {
         }
     }
 
-    pub fn send_informational_headers(&mut self, frame: frame::Headers) -> Result<(), UserError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub fn send_response(
         &mut self,
@@ -1211,61 +1153,6 @@ impl<B> StreamRef<B> {
         })
     }
 
-    pub fn send_push_promise(
-        &mut self,
-        mut request: Request<()>,
-    ) -> Result<StreamRef<B>, UserError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Called by the server after the stream is accepted. Given that clients
     /// initialize streams by sending HEADERS, the request will always be
@@ -1338,9 +1225,6 @@ impl<B> StreamRef<B> {
         self.opaque.clone()
     }
 
-    pub fn stream_id(&self) -> StreamId { unreachable!() 
-
-}
 }
 
 impl<B> Clone for StreamRef<B> {
@@ -1372,37 +1256,6 @@ impl OpaqueStreamRef {
         me.actions.recv.poll_response(cx, &mut stream)
     }
 
-    /// Called by a client to check for informational responses (1xx status codes)
-    pub fn poll_informational(
-        &mut self,
-        cx: &Context,
-    ) -> Poll<Option<Result<Response<()>, proto::Error>>> { unreachable!() 
-
-
-
-
-
-
-}
-    /// Called by a client to check for a pushed request.
-    pub fn poll_pushed(
-        &mut self,
-        cx: &Context,
-    ) -> Poll<Option<Result<(Request<()>, OpaqueStreamRef), proto::Error>>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub fn is_end_stream(&self) -> bool {
         let mut me = self.inner.lock().unwrap();
@@ -1431,21 +1284,7 @@ impl OpaqueStreamRef {
         me.actions.recv.poll_trailers(cx, &mut stream)
     }
 
-    pub(crate) fn available_recv_capacity(&self) -> isize { unreachable!() 
 
-
-
-
-
-}
-
-    pub(crate) fn used_recv_capacity(&self) -> WindowSize { unreachable!() 
-
-
-
-
-
-}
 
     /// Releases recv capacity back to the peer. This may result in sending
     /// WINDOW_UPDATE frames on both the stream and connection.
@@ -1470,9 +1309,6 @@ impl OpaqueStreamRef {
         me.actions.recv.clear_recv_buffer(&mut stream);
     }
 
-    pub fn stream_id(&self) -> StreamId { unreachable!() 
-
-}
 }
 
 impl fmt::Debug for OpaqueStreamRef {

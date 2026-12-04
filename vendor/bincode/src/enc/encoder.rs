@@ -31,11 +31,6 @@ impl<W: Writer, C: Config> EncoderImpl<W, C> {
         EncoderImpl { writer, config }
     }
 
-    /// Return the underlying writer
-    #[inline]
-    pub fn into_writer(self) -> W { unreachable!() 
-
-}
 }
 
 impl<W: Writer, C: Config> Encoder for EncoderImpl<W, C> {

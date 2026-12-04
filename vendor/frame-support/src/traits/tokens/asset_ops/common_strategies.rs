@@ -33,15 +33,6 @@ use Debug;
 /// implements.
 pub struct CheckState<Inspect: InspectStrategy, Inner = NoParams>(pub Inspect::Value, pub Inner);
 impl<Inspect: InspectStrategy, Inner: Default> CheckState<Inspect, Inner> {
-	/// This function creates a `CheckState` strategy.
-	/// The operation that accepts it must check if the provided `expected` value
-	/// equals the in-storage one.
-	///
-	/// If so, the operation must, in turn, proceed according to the default value of the `Inner`
-	/// strategy.
-	pub fn check(expected: Inspect::Value) -> Self { unreachable!() 
-
-}
 }
 impl<Inspect: InspectStrategy, Inner> CheckState<Inspect, Inner> {
 	/// This function creates a `CheckState` strategy.
@@ -88,14 +79,6 @@ impl<Inspect: InspectStrategy, Inner: RestoreStrategy> RestoreStrategy
 /// implements.
 pub struct CheckOrigin<RuntimeOrigin, Inner = NoParams>(pub RuntimeOrigin, pub Inner);
 impl<RuntimeOrigin, Inner: Default> CheckOrigin<RuntimeOrigin, Inner> {
-	/// This function creates a `CheckOrigin` strategy.
-	/// The operation that accepts it must check if the provided `origin` is allowed to perform it.
-	///
-	/// If so, the operation must, in turn, proceed according to the default value of the `Inner`
-	/// strategy.
-	pub fn check(origin: RuntimeOrigin) -> Self { unreachable!() 
-
-}
 }
 impl<RuntimeOrigin, Inner> CheckOrigin<RuntimeOrigin, Inner> {
 	/// This function creates a `CheckOrigin` strategy.
@@ -360,9 +343,6 @@ pub struct DeriveAndReportId<Params, ReportedId> {
 	_phantom: PhantomData<ReportedId>,
 }
 impl<ReportedId> DeriveAndReportId<(), ReportedId> {
-	pub fn auto() -> AutoId<ReportedId> { unreachable!() 
-
-}
 }
 impl<Params, ReportedId> DeriveAndReportId<Params, ReportedId> {
 	pub fn from(params: Params) -> Self { unreachable!() 

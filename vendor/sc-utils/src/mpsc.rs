@@ -138,16 +138,6 @@ impl<T> TracingUnboundedReceiver<T> {
 		self.inner.close()
 	}
 
-	/// Proxy function to [`async_channel::Receiver`]
-	/// that discounts the messages taken out.
-	pub fn try_recv(&mut self) -> Result<T, TryRecvError> { unreachable!() 
-
-
-
-
-
-
-}
 
 	/// The number of elements in the channel (proxy function to [`async_channel::Receiver`]).
 	pub fn len(&self) -> usize { unreachable!() 

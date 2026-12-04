@@ -125,13 +125,6 @@ where
     debug_fmt_fields!(PeekingTakeWhile, iter);
 }
 
-/// Create a `PeekingTakeWhile`
-pub fn peeking_take_while<I, F>(iter: &mut I, f: F) -> PeekingTakeWhile<I, F>
-where
-    I: Iterator,
-{ unreachable!() 
-
-}
 
 impl<I, F> Iterator for PeekingTakeWhile<'_, I, F>
 where

@@ -334,19 +334,6 @@ impl CheckInherentsResult {
 		Ok(())
 	}
 
-	/// Get an error out of the result.
-	///
-	/// # Return
-	///
-	/// - `Ok(Some(I))` if the error could be found and deserialized.
-	/// - `Ok(None)` if the error could not be found.
-	/// - `Err(_)` if the error could be found, but deserialization did not work.
-	pub fn get_error<E: codec::Decode>(
-		&self,
-		identifier: &InherentIdentifier,
-	) -> Result<Option<E>, Error> { unreachable!() 
-
-}
 
 	/// Convert into an iterator over all contained errors.
 	pub fn into_errors(self) -> IntoIter<InherentIdentifier, Vec<u8>> {
@@ -358,10 +345,6 @@ impl CheckInherentsResult {
 		self.okay
 	}
 
-	/// Is this a fatal error?
-	pub fn fatal_error(&self) -> bool { unreachable!() 
-
-}
 }
 
 #[cfg(feature = "std")]

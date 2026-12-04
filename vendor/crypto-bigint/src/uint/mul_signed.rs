@@ -33,16 +33,6 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         *product_abs.wrapping_neg_if(rhs_sign).as_int()
     }
 
-    /// Checked multiplication of `self` with [`Int`] `rhs`.
-    #[must_use]
-    pub fn checked_mul_signed<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &Int<RHS_LIMBS>,
-    ) -> CtOption<Int<LIMBS>> { unreachable!() 
-
-
-
-}
 }
 
 #[cfg(test)]

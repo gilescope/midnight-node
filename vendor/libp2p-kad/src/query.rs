@@ -473,28 +473,13 @@ impl QueryStats {
         }
     }
 
-    /// Gets the total number of requests initiated by the query.
-    pub fn num_requests(&self) -> u32 { unreachable!() 
-
-}
 
     /// Gets the number of successful requests.
     pub fn num_successes(&self) -> u32 {
         self.success
     }
 
-    /// Gets the number of failed requests.
-    pub fn num_failures(&self) -> u32 { unreachable!() 
 
-}
-
-    /// Gets the number of pending requests.
-    ///
-    /// > **Note**: A query can finish while still having pending
-    /// > requests, if the termination conditions are already met.
-    pub fn num_pending(&self) -> u32 { unreachable!() 
-
-}
 
     /// Gets the duration of the query.
     ///

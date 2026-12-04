@@ -586,28 +586,6 @@ impl RawRwLock {
         }
     }
 
-    #[cold]
-    fn try_lock_upgradable_slow(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[cold]
     fn lock_exclusive_slow(&self, timeout: Option<Instant>) -> bool {
@@ -849,24 +827,6 @@ impl RawRwLock {
         }
     }
 
-    #[cold]
-    fn try_upgrade_slow(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[cold]
     fn upgrade_slow(&self, timeout: Option<Instant>) -> bool {
@@ -908,11 +868,6 @@ impl RawRwLock {
         }
     }
 
-    #[cold]
-    unsafe fn bump_shared_slow(&self) { unreachable!() 
-
-
-}
 
     #[cold]
     fn bump_exclusive_slow(&self) {
@@ -921,12 +876,6 @@ impl RawRwLock {
         self.lock_exclusive();
     }
 
-    #[cold]
-    fn bump_upgradable_slow(&self) { unreachable!() 
-
-
-
-}
 
     /// Common code for waking up parked threads after releasing `WRITER_BIT` or
     /// `UPGRADABLE_BIT`.

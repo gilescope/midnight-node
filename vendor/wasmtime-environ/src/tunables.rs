@@ -144,18 +144,6 @@ define_tunables! {
 }
 
 impl Tunables {
-    /// Returns a `Tunables` configuration assumed for running code on the host.
-    pub fn default_host() -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns the default set of tunables for the given target triple.
     pub fn default_for_target(target: &Triple) -> Result<Self> {

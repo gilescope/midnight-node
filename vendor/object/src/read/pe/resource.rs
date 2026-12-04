@@ -19,10 +19,6 @@ impl<'data> ResourceDirectory<'data> {
 
 }
 
-    /// Parses the root resource directory.
-    pub fn root(&self) -> Result<ResourceDirectoryTable<'data>> { unreachable!() 
-
-}
 }
 
 /// A table of resource entries.
@@ -50,10 +46,6 @@ impl<'data> ResourceDirectoryTable<'data> {
 }
 
 impl pe::ImageResourceDirectoryEntry {
-    /// Returns true if the entry has a name, rather than an ID.
-    pub fn has_name(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns the section offset of the name.
     ///
@@ -63,48 +55,10 @@ impl pe::ImageResourceDirectoryEntry {
 
 }
 
-    /// Returns the ID.
-    ///
-    /// Valid if `has_string_name()` returns false.
-    fn id(&self) -> u16 { unreachable!() 
-
-}
-
-    /// Returns the entry name
-    pub fn name_or_id(&self) -> ResourceNameOrId { unreachable!() 
 
 
 
 
-
-}
-
-    /// Returns true if the entry is a subtable.
-    pub fn is_table(&self) -> bool { unreachable!() 
-
-}
-
-    /// Returns the section offset of the associated table or data.
-    pub fn data_offset(&self) -> u32 { unreachable!() 
-
-}
-
-    /// Returns the data associated to this directory entry.
-    pub fn data<'data>(
-        &self,
-        section: ResourceDirectory<'data>,
-    ) -> Result<ResourceDirectoryEntryData<'data>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Data associated with a resource directory entry.
@@ -127,15 +81,6 @@ impl<'data> ResourceDirectoryEntryData<'data> {
 
 }
 
-    /// Converts to an option of data entry.
-    ///
-    /// Helper for iterator filtering.
-    pub fn data(self) -> Option<&'data pe::ImageResourceDataEntry> { unreachable!() 
-
-
-
-
-}
 }
 
 /// A resource name.
@@ -145,35 +90,8 @@ pub struct ResourceName {
 }
 
 impl ResourceName {
-    /// Converts to a `String`.
-    pub fn to_string_lossy(&self, directory: ResourceDirectory<'_>) -> Result<String> { unreachable!() 
 
 
-
-
-
-}
-
-    /// Returns the string unicode buffer.
-    pub fn data<'data>(
-        &self,
-        directory: ResourceDirectory<'data>,
-    ) -> Result<&'data [U16Bytes<LE>]> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns the string buffer as raw bytes.
-    pub fn raw_data<'data>(&self, directory: ResourceDirectory<'data>) -> Result<&'data [u8]> { unreachable!() 
-
-}
 }
 
 /// A resource name or ID.
@@ -198,13 +116,4 @@ impl ResourceNameOrId {
 
 }
 
-    /// Converts to an option of ID.
-    ///
-    /// Helper for iterator filtering.
-    pub fn id(self) -> Option<u16> { unreachable!() 
-
-
-
-
-}
 }

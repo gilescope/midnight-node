@@ -313,15 +313,7 @@ impl TimeDelta {
         if self.secs < 0 && self.nanos > 0 { self.secs + 1 } else { self.secs }
     }
 
-    /// Returns the fractional number of seconds in the `TimeDelta`.
-    pub fn as_seconds_f64(self) -> f64 { unreachable!() 
 
-}
-
-    /// Returns the fractional number of seconds in the `TimeDelta`.
-    pub fn as_seconds_f32(self) -> f32 { unreachable!() 
-
-}
 
     /// Returns the total number of whole milliseconds in the `TimeDelta`.
     pub const fn num_milliseconds(&self) -> i64 {

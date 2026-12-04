@@ -128,9 +128,6 @@ impl PoisonPill {
             poisoned: Arc::new(AtomicBool::new(false)),
         }
     }
-    pub(crate) fn poison(&self) { unreachable!() 
-
-}
 
     pub(crate) fn poisoned(&self) -> bool {
         self.poisoned.load(Ordering::Relaxed)
@@ -179,10 +176,6 @@ impl Connected {
         self
     }
 
-    /// Determines if the connected transport is to an HTTP proxy.
-    pub fn is_proxied(&self) -> bool { unreachable!() 
-
-}
 
     /// Set extra connection information to be set in the extensions of every `Response`.
     pub fn extra<T: Clone + Send + Sync + 'static>(mut self, extra: T) -> Connected {
@@ -194,12 +187,6 @@ impl Connected {
         self
     }
 
-    /// Copies the extra connection information into an `Extensions` map.
-    pub fn get_extras(&self, extensions: &mut Extensions) { unreachable!() 
-
-
-
-}
 
     /// Set that the connected transport negotiated HTTP/2 as its next protocol.
     pub fn negotiated_h2(mut self) -> Connected {
@@ -207,20 +194,7 @@ impl Connected {
         self
     }
 
-    /// Determines if the connected transport negotiated HTTP/2 as its next protocol.
-    pub fn is_negotiated_h2(&self) -> bool { unreachable!() 
 
-}
-
-    /// Poison this connection
-    ///
-    /// A poisoned connection will not be reused for subsequent requests by the pool
-    pub fn poison(&self) { unreachable!() 
-
-
-
-
-}
 
     // Don't public expose that `Connected` is `Clone`, unsure if we want to
     // keep that contract...

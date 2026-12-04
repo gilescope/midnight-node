@@ -78,10 +78,6 @@ impl TermFeatures<'_> {
         is_a_color_terminal(self.0)
     }
 
-    /// Check if true colors are supported by this terminal.
-    pub fn true_colors_supported(&self) -> bool { unreachable!() 
-
-}
 
     /// Check if this terminal is an msys terminal.
     ///
@@ -99,31 +95,7 @@ impl TermFeatures<'_> {
         }
     }
 
-    /// Check if this terminal wants emojis.
-    #[inline]
-    pub fn wants_emoji(&self) -> bool { unreachable!() 
 
-}
-
-    /// Return the family of the terminal.
-    #[inline]
-    pub fn family(&self) -> TermFamily { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Abstraction around a terminal.
@@ -172,25 +144,7 @@ impl Term {
         })
     }
 
-    /// Return a new buffered terminal.
-    pub fn buffered_stdout() -> Term { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Return a new buffered terminal to stderr.
-    pub fn buffered_stderr() -> Term { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Return a terminal for the given Read/Write pair styled like stderr.
     #[cfg(unix)]
@@ -221,194 +175,17 @@ impl Term {
         })
     }
 
-    /// Return the style for this terminal.
-    #[inline]
-    pub fn style(&self) -> Style { unreachable!() 
 
 
 
 
 
 
-}
 
-    /// Return the target of this terminal.
-    #[inline]
-    pub fn target(&self) -> TermTarget { unreachable!() 
 
-}
 
-    #[doc(hidden)]
-    pub fn write_str(&self, s: &str) -> io::Result<()> { unreachable!() 
 
 
-
-
-}
-
-    /// Write a string to the terminal and add a newline.
-    pub fn write_line(&self, s: &str) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Read a single character from the terminal.
-    ///
-    /// This does not echo the character and blocks until a single character
-    /// or complete key chord is entered.  If the terminal is not user attended
-    /// the return value will be an error.
-    pub fn read_char(&self) -> io::Result<char> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Read a single key from the terminal.
-    ///
-    /// This does not echo anything.  If the terminal is not user attended
-    /// the return value will always be the unknown key.
-    pub fn read_key(&self) -> io::Result<Key> { unreachable!() 
-
-
-
-
-
-}
-
-    pub fn read_key_raw(&self) -> io::Result<Key> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Read one line of input.
-    ///
-    /// This does not include the trailing newline.  If the terminal is not
-    /// user attended the return value will always be an empty string.
-    pub fn read_line(&self) -> io::Result<String> { unreachable!() 
-
-}
-
-    /// Read one line of input with initial text.
-    ///
-    /// This method blocks until no other thread is waiting for this read_line
-    /// before reading a line from the terminal.
-    /// This does not include the trailing newline.  If the terminal is not
-    /// user attended the return value will always be an empty string.
-    pub fn read_line_initial_text(&self, initial: &str) -> io::Result<String> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Read a line of input securely.
-    ///
-    /// This is similar to `read_line` but will not echo the output.  This
-    /// also switches the terminal into a different mode where not all
-    /// characters might be accepted.
-    pub fn read_secure_line(&self) -> io::Result<String> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Flush internal buffers.
-    ///
-    /// This forces the contents of the internal buffer to be written to
-    /// the terminal.  This is unnecessary for unbuffered terminals which
-    /// will automatically flush.
-    pub fn flush(&self) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Check if the terminal is indeed a terminal.
-    #[inline]
-    pub fn is_term(&self) -> bool { unreachable!() 
-
-}
 
     /// Check for common terminal features.
     #[inline]
@@ -416,74 +193,6 @@ impl Term {
         TermFeatures(self)
     }
 
-    /// Return the terminal size in rows and columns or gets sensible defaults.
-    #[inline]
-    pub fn size(&self) -> (u16, u16) { unreachable!() 
-
-}
-
-    /// Return the terminal size in rows and columns.
-    ///
-    /// If the size cannot be reliably determined `None` is returned.
-    #[inline]
-    pub fn size_checked(&self) -> Option<(u16, u16)> { unreachable!() 
-
-}
-
-    /// Move the cursor to row `x` and column `y`. Values are 0-based.
-    #[inline]
-    pub fn move_cursor_to(&self, x: usize, y: usize) -> io::Result<()> { unreachable!() 
-
-}
-
-    /// Move the cursor up by `n` lines, if possible.
-    ///
-    /// If there are less than `n` lines above the current cursor position,
-    /// the cursor is moved to the top line of the terminal (i.e., as far up as possible).
-    #[inline]
-    pub fn move_cursor_up(&self, n: usize) -> io::Result<()> { unreachable!() 
-
-}
-
-    /// Move the cursor down by `n` lines, if possible.
-    ///
-    /// If there are less than `n` lines below the current cursor position,
-    /// the cursor is moved to the bottom line of the terminal (i.e., as far down as possible).
-    #[inline]
-    pub fn move_cursor_down(&self, n: usize) -> io::Result<()> { unreachable!() 
-
-}
-
-    /// Move the cursor `n` characters to the left, if possible.
-    ///
-    /// If there are fewer than `n` characters to the left of the current cursor position,
-    /// the cursor is moved to the beginning of the line (i.e., as far to the left as possible).
-    #[inline]
-    pub fn move_cursor_left(&self, n: usize) -> io::Result<()> { unreachable!() 
-
-}
-
-    /// Move the cursor `n` characters to the right.
-    ///
-    /// If there are fewer than `n` characters to the right of the current cursor position,
-    /// the cursor is moved to the end of the current line (i.e., as far to the right as possible).
-    #[inline]
-    pub fn move_cursor_right(&self, n: usize) -> io::Result<()> { unreachable!() 
-
-}
-
-    /// Clear the current line.
-    ///
-    /// Position the cursor at the beginning of the current line.
-    #[inline]
-    pub fn clear_line(&self) -> io::Result<()> { unreachable!() 
-
-}
-
-    /// Clear the last `n` lines before the current line.
-    ///
-    /// Position the cursor at the beginning of the first line that was cleared.
-    pub fn clear_last_lines(&self, n: usize) -> io::Result<()> { unreachable!() 
 
 
 
@@ -491,48 +200,13 @@ impl Term {
 
 
 
-}
-
-    /// Clear the entire screen.
-    ///
-    /// Move the cursor to the upper left corner of the screen.
-    #[inline]
-    pub fn clear_screen(&self) -> io::Result<()> { unreachable!() 
-
-}
-
-    /// Clear everything from the current cursor position to the end of the screen.
-    /// The cursor stays in its position.
-    #[inline]
-    pub fn clear_to_end_of_screen(&self) -> io::Result<()> { unreachable!() 
-
-}
-
-    /// Clear the last `n` characters of the current line.
-    #[inline]
-    pub fn clear_chars(&self, n: usize) -> io::Result<()> { unreachable!() 
-
-}
-
-    /// Set the terminal title.
-    pub fn set_title<T: Display>(&self, title: T) { unreachable!() 
 
 
 
 
-}
 
-    /// Make the cursor visible again.
-    #[inline]
-    pub fn show_cursor(&self) -> io::Result<()> { unreachable!() 
 
-}
 
-    /// Hide the cursor.
-    #[inline]
-    pub fn hide_cursor(&self) -> io::Result<()> { unreachable!() 
-
-}
 
     // helpers
 

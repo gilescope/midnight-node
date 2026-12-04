@@ -83,15 +83,6 @@ impl Implementation {
         None
     }
 
-    pub fn degree(&self) -> usize { unreachable!() 
-
-
-
-
-
-
-
-}
 
     pub fn compress1_loop(
         &self,

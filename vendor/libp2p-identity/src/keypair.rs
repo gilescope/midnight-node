@@ -211,134 +211,8 @@ impl Keypair {
         }
     }
 
-    /// Encode a private key as protobuf structure.
-    pub fn to_protobuf_encoding(&self) -> Result<Vec<u8>, DecodingError> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Decode a private key from a protobuf structure and parse it as a [`Keypair`].
-    #[allow(unused_variables)]
-    pub fn from_protobuf_encoding(bytes: &[u8]) -> Result<Keypair, DecodingError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Return a [`KeyType`] of the [`Keypair`].
-    pub fn key_type(&self) -> KeyType { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Deterministically derive a new secret from this [`Keypair`],
     /// taking into account the provided domain.
@@ -383,26 +257,6 @@ impl Keypair {
 
 }
 
-    /// Return the secret key of the [`Keypair`].
-    #[allow(dead_code)]
-    pub(crate) fn secret(&self) -> Option<[u8; 32]> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(feature = "ecdsa")]
@@ -637,19 +491,6 @@ impl PublicKey {
         self.into()
     }
 
-    /// Return a [`KeyType`] of the [`PublicKey`].
-    pub fn key_type(&self) -> KeyType { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(any(

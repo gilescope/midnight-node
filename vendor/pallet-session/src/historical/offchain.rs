@@ -39,18 +39,6 @@ struct ValidatorSet<T: Config> {
 }
 
 impl<T: Config> ValidatorSet<T> {
-	/// Load the set of validators for a particular session index from the off-chain storage.
-	///
-	/// If none is found or decodable given `prefix` and `session`, it will return `None`.
-	/// Empty validator sets should only ever exist for genesis blocks.
-	pub fn load_from_offchain_db(session_index: SessionIndex) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-}
 
 	#[inline]
 	fn len(&self) -> usize { unreachable!() 
@@ -68,71 +56,8 @@ impl<T: Config> core::iter::IntoIterator for ValidatorSet<T> {
 }
 }
 
-/// Create a proof based on the data available in the off-chain database.
-///
-/// Based on the yielded `MembershipProof` the implementer may decide what
-/// to do, i.e. in case of a failed proof, enqueue a transaction back on
-/// chain reflecting that, with all its consequences such as i.e. slashing.
-pub fn prove_session_membership<T: Config, D: AsRef<[u8]>>(
-	session_index: SessionIndex,
-	session_key: (KeyTypeId, D),
-) -> Option<MembershipProof> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-}
-
-/// Attempt to prune anything that is older than `first_to_keep` session index.
-///
-/// Due to re-organisation it could be that the `first_to_keep` might be less
-/// than the stored one, in which case the conservative choice is made to keep records
-/// up to the one that is the lesser.
-pub fn prune_older_than<T: Config>(first_to_keep: SessionIndex) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Keep the newest `n` items, and prune all items older than that.
-pub fn keep_newest<T: Config>(n_to_keep: usize) { unreachable!() 
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

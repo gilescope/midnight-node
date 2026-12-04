@@ -28,73 +28,8 @@ impl<'a> GenConst<'a> {
 
 
 
-    /// Make the const `pub`. By default the const will have no visibility modifier and will only be visible in the current scope.
-    #[must_use]
-    pub fn make_pub(mut self) -> Self { unreachable!() 
 
 
-}
-
-    /// Add an outer attribute
-    #[must_use]
-    pub fn with_attr(mut self, attr: impl Into<String>) -> Self { unreachable!() 
-
-
-}
-
-    /// Complete the constant definition. This function takes a callback that will form the value of the constant.
-    ///
-    /// ```
-    /// # use virtue::prelude::Generator;
-    /// # let mut generator = Generator::with_name("Bar");
-    /// generator.impl_for("Foo")
-    ///          .generate_const("BAR", "u8")
-    ///          .with_value(|b| {
-    ///             b.push_parsed("5")?;
-    ///             Ok(())
-    ///          })?;
-    /// # generator.assert_eq("impl Foo for Bar { const BAR : u8 = 5 ; }");
-    /// # Ok::<_, virtue::Error>(())
-    /// ```
-    ///
-    /// Generates:
-    /// ```ignore
-    /// impl Foo for <struct or enum> {
-    ///     const BAR: u8 = 5;
-    /// }
-    /// ```
-    pub fn with_value<F>(self, f: F) -> Result
-    where
-        F: FnOnce(&mut StreamBuilder) -> Result,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A builder for functions.
@@ -128,98 +63,10 @@ impl<'a, P: FnParent> FnBuilder<'a, P> {
         }
     }
 
-    /// Add an outer attribute
-    #[must_use]
-    pub fn with_attr(mut self, attr: impl Into<String>) -> Self { unreachable!() 
-
-
-}
-
-    /// Add a lifetime parameter.
-    ///
-    /// ```
-    /// # use virtue::prelude::Generator;
-    /// # let mut generator = Generator::with_name("Foo");
-    /// generator
-    ///     .r#impl()
-    ///     .generate_fn("foo") // fn foo()
-    ///     .with_lifetime("a") // fn foo<'a>()
-    /// # .body(|_| Ok(())).unwrap();
-    /// # generator.assert_eq("impl Foo { fn foo < 'a > () { } }");
-    /// ```
-    #[must_use]
-    pub fn with_lifetime(mut self, name: impl Into<String>) -> Self { unreachable!() 
-
-
-}
-
-    /// Make the function async
-    ///
-    /// ```
-    /// # use virtue::prelude::Generator;
-    /// # let mut generator = Generator::with_name("Foo");
-    /// generator
-    ///     .r#impl()
-    ///     .generate_fn("foo") // fn foo()
-    ///     .as_async() // async fn foo()
-    /// # .body(|_| Ok(())).unwrap();
-    /// # generator.assert_eq("impl Foo { async fn foo () { } }");
-    /// ```
-    #[must_use]
-    pub fn as_async(mut self) -> Self { unreachable!() 
-
-
-}
-
-    /// Add a lifetime parameter.
-    ///
-    /// `dependencies` are the lifetime dependencies of the given lifetime.
-    ///
-    /// ```
-    /// # use virtue::prelude::Generator;
-    /// # let mut generator = Generator::with_name("Foo");
-    /// generator
-    ///     .r#impl()
-    ///     .generate_fn("foo") // fn foo()
-    ///     .with_lifetime("a") // fn foo<'a>()
-    ///     .with_lifetime_deps("b", ["a"]) // fn foo<'b: 'a>()
-    /// # .body(|_| Ok(())).unwrap();
-    /// # generator.assert_eq("impl Foo { fn foo < 'a , 'b : 'a > () { } }");
-    /// ```
-    #[must_use]
-    pub fn with_lifetime_deps<ITER, I>(
-        mut self,
-        name: impl Into<String>,
-        dependencies: ITER,
-    ) -> Self
-    where
-        ITER: IntoIterator<Item = I>,
-        I: Into<String>,
-    { unreachable!() 
 
 
 
 
-
-}
-
-    /// Add a generic parameter. Keep in mind that will *not* work for lifetimes.
-    ///
-    /// ```
-    /// # use virtue::prelude::Generator;
-    /// # let mut generator = Generator::with_name("Foo");
-    /// generator
-    ///     .r#impl()
-    ///     .generate_fn("foo") // fn foo()
-    ///     .with_generic("D") // fn foo<D>()
-    /// # .body(|_| Ok(())).unwrap();
-    /// # generator.assert_eq("impl Foo { fn foo < D > () { } }");
-    /// ```
-    #[must_use]
-    pub fn with_generic(mut self, name: impl Into<String>) -> Self { unreachable!() 
-
-
-}
 
     /// Add a generic parameter. Keep in mind that will *not* work for lifetimes.
     ///
@@ -304,12 +151,6 @@ impl<'a, P: FnParent> FnBuilder<'a, P> {
         self
     }
 
-    /// Make the function `pub`. If this is not called, the function will have no visibility modifier.
-    #[must_use]
-    pub fn make_pub(mut self) -> Self { unreachable!() 
-
-
-}
 
     /// Complete the function definition. This function takes a callback that will form the body of the function.
     ///

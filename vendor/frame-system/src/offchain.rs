@@ -84,10 +84,6 @@ impl<T, LocalCall> SubmitTransaction<T, LocalCall>
 where
 	T: CreateTransactionBase<LocalCall>,
 {
-	/// A convenience method to submit an extrinsic onchain.
-	pub fn submit_transaction(xt: T::Extrinsic) -> Result<(), ()> { unreachable!() 
-
-}
 }
 
 /// Provides an implementation for signing transaction payloads.
@@ -115,15 +111,7 @@ impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>, X> Default for Sign
 }
 
 impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>, X> Signer<T, C, X> {
-	/// Use all available keys for signing.
-	pub fn all_accounts() -> Signer<T, C, ForAll> { unreachable!() 
 
-}
-
-	/// Use any of the available keys for signing.
-	pub fn any_account() -> Signer<T, C, ForAny> { unreachable!() 
-
-}
 
 	/// Use provided `accounts` for signing.
 	///
@@ -135,35 +123,7 @@ impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>, X> Signer<T, C, X> 
 
 }
 
-	/// Check if there are any keys that could be used for signing.
-	pub fn can_sign(&self) -> bool { unreachable!() 
 
-}
-
-	/// Return a vector of the intersection between
-	/// all available accounts and the provided accounts
-	/// in `with_filter`. If no accounts are provided,
-	/// use all accounts by default.
-	pub fn accounts_from_keys<'a>(&'a self) -> Box<dyn Iterator<Item = Account<T>> + 'a> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Return all available accounts in keystore.
 	pub fn keystore_accounts() -> impl Iterator<Item = Account<T>> {
@@ -177,32 +137,9 @@ impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>, X> Signer<T, C, X> 
 }
 
 impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>> Signer<T, C, ForAll> {
-	fn for_all<F, R>(&self, f: F) -> Vec<(Account<T>, R)>
-	where
-		F: Fn(&Account<T>) -> Option<R>,
-	{ unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>> Signer<T, C, ForAny> {
-	fn for_any<F, R>(&self, f: F) -> Option<(Account<T>, R)>
-	where
-		F: Fn(&Account<T>) -> Option<R>,
-	{ unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>> SignMessage<T>

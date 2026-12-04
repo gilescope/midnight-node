@@ -55,65 +55,12 @@ impl IoStats {
 		}
 	}
 
-	/// Average batch (transaction) size (writes per transaction)
-	pub fn avg_batch_size(&self) -> f64 { unreachable!() 
-
-
-
-
-}
-
-	/// Read operations per second.
-	pub fn reads_per_sec(&self) -> f64 { unreachable!() 
 
 
 
 
 
-}
 
-	pub fn byte_reads_per_sec(&self) -> f64 { unreachable!() 
-
-
-
-
-
-}
-
-	/// Write operations per second.
-	pub fn writes_per_sec(&self) -> f64 { unreachable!() 
-
-
-
-
-
-}
-
-	pub fn byte_writes_per_sec(&self) -> f64 { unreachable!() 
-
-
-
-
-
-}
-
-	/// Total number of operations per second.
-	pub fn ops_per_sec(&self) -> f64 { unreachable!() 
-
-
-
-
-
-}
-
-	/// Transactions per second.
-	pub fn transactions_per_sec(&self) -> f64 { unreachable!() 
-
-
-
-
-
-}
 
 	pub fn avg_transaction_size(&self) -> f64 {
 		if self.transactions == 0 {
@@ -123,11 +70,4 @@ impl IoStats {
 		self.bytes_written as f64 / self.transactions as f64
 	}
 
-	pub fn cache_hit_ratio(&self) -> f64 { unreachable!() 
-
-
-
-
-
-}
 }

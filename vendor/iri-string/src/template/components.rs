@@ -29,31 +29,6 @@ impl<'a> ExprBody<'a> {
 
 }
 
-    /// Decomposes the expression into an `operator` and `variable-list`.
-    ///
-    /// # Panics
-    ///
-    /// May panic if the input is invalid.
-    #[must_use]
-    pub(super) fn decompose(&self) -> (Operator, VarListStr<'a>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns the raw expression in a string slice.
     #[inline]
@@ -128,12 +103,6 @@ impl<'a> VarSpec<'a> {
 
 }
 
-    /// Returns the modifier.
-    #[inline]
-    #[must_use]
-    pub(super) fn modifier(&self) -> Modifier { unreachable!() 
-
-}
 
     
 

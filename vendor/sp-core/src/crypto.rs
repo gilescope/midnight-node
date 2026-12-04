@@ -125,10 +125,6 @@ pub enum DeriveJunction {
 }
 
 impl DeriveJunction {
-	/// Consume self to return a soft derive junction with the same chain code.
-	pub fn soften(self) -> Self { unreachable!() 
-
-}
 
 	/// Consume self to return a hard derive junction with the same chain code.
 	pub fn harden(self) -> Self {
@@ -150,12 +146,6 @@ impl DeriveJunction {
 		DeriveJunction::Soft(cc)
 	}
 
-	/// Create a new hard (hardened) DeriveJunction from a given, encodable, value.
-	///
-	/// If you need a soft junction, use `soft()`.
-	pub fn hard<T: Encode>(index: T) -> Self { unreachable!() 
-
-}
 
 	/// Consume self to return the chain code.
 	pub fn unwrap_inner(self) -> [u8; JUNCTION_ID_LEN] {
@@ -171,15 +161,7 @@ impl DeriveJunction {
 
 }
 
-	/// Return `true` if the junction is soft.
-	pub fn is_soft(&self) -> bool { unreachable!() 
 
-}
-
-	/// Return `true` if the junction is hard.
-	pub fn is_hard(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl<T: AsRef<str>> From<T> for DeriveJunction {
@@ -418,16 +400,6 @@ pub fn set_default_ss58_version(new_default: Ss58AddressFormat) { unreachable!()
 
 }
 
-/// Interprets the string `s` in order to generate a public key without password.
-///
-/// Function will panic when invalid string is provided.
-pub fn get_public_from_string_or_panic<TPublic: Public>(
-	s: &str,
-) -> <TPublic::Pair as Pair>::Public { unreachable!() 
-
-
-
-}
 
 #[cfg(feature = "std")]
 impl<T: Sized + AsMut<[u8]> + AsRef<[u8]> + Public + Derive> Ss58Codec for T {

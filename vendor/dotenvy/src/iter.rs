@@ -39,21 +39,6 @@ impl<R: Read> Iter<R> {
 
 }
 
-    /// Loads all variables found in the `reader` into the environment,
-    /// overriding any existing environment variables of the same name.
-    ///
-    /// If a variable is specified multiple times within the reader's data,
-    /// then the last occurrence is applied.
-    pub fn load_override(mut self) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     
 

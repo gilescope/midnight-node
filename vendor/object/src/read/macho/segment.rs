@@ -66,22 +66,8 @@ where
     Mach: MachHeader,
     R: ReadRef<'data>,
 {
-    /// Get the Mach-O file containing this segment.
-    pub fn macho_file(&self) -> &'file MachOFile<'data, Mach, R> { unreachable!() 
-
-}
-
-    /// Get the raw Mach-O segment structure.
-    pub fn macho_segment(&self) -> &'data Mach::Segment { unreachable!() 
-
-}
-
-    fn bytes(&self) -> Result<&'data [u8]> { unreachable!() 
 
 
-
-
-}
 }
 
 impl<'data, 'file, Mach, R> read::private::Sealed for MachOSegment<'data, 'file, Mach, R>

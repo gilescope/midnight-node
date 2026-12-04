@@ -902,12 +902,6 @@ fn get_result_weight(result: DispatchResultWithPostInfo) -> Option<Weight> {
 }
 
 impl<T: Config<I>, I: 'static> Pallet<T, I> {
-	/// Check whether `who` is a member of the collective.
-	pub fn is_member(who: &T::AccountId) -> bool { unreachable!() 
-
-
-
-}
 
 	/// Execute immediately when adding a new proposal.
 	pub fn do_propose_execute(
@@ -1366,20 +1360,6 @@ impl<T: Config<I>, I: 'static> InitializeMembers<T::AccountId> for Pallet<T, I> 
 	}
 }
 
-/// Ensure that the origin `o` represents at least `n` members. Returns `Ok` or an `Err`
-/// otherwise.
-pub fn ensure_members<OuterOrigin, AccountId, I>(
-	o: OuterOrigin,
-	n: MemberCount,
-) -> result::Result<MemberCount, &'static str>
-where
-	OuterOrigin: Into<result::Result<RawOrigin<AccountId, I>, OuterOrigin>>,
-{ unreachable!() 
-
-
-
-
-}
 
 pub struct EnsureMember<AccountId, I: 'static>(PhantomData<(AccountId, I)>);
 impl<O: OriginTrait + From<RawOrigin<AccountId, I>>, I, AccountId: Decode + Clone> EnsureOrigin<O>

@@ -133,48 +133,7 @@ impl Output {
 
 }
 
-    /// Create a [`Output`] from the given byte slice and [`Encoding`],
-    /// validating it according to [`Output::MIN_LENGTH`] and
-    /// [`Output::MAX_LENGTH`] restrictions.
-    pub fn new_with_encoding(input: &[u8], encoding: Encoding) -> Result<Self> { unreachable!() 
 
-
-
-}
-
-    /// Initialize an [`Output`] using the provided method, which is given
-    /// a mutable byte slice into which it should write the output.
-    ///
-    /// The `output_size` (in bytes) must be known in advance, as well as at
-    /// least [`Output::MIN_LENGTH`] bytes and at most [`Output::MAX_LENGTH`]
-    /// bytes.
-    pub fn init_with<F>(output_size: usize, f: F) -> Result<Self>
-    where
-        F: FnOnce(&mut [u8]) -> Result<()>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Borrow the output value as a byte slice.
     pub fn as_bytes(&self) -> &[u8] { unreachable!() 
@@ -191,19 +150,7 @@ impl Output {
 
 }
 
-    /// Parse B64-encoded [`Output`], i.e. using the PHC string
-    /// specification's restricted interpretation of Base64.
-    pub fn b64_decode(input: &str) -> Result<Self> { unreachable!() 
 
-}
-
-    /// Write B64-encoded [`Output`] to the provided buffer, returning
-    /// a sub-slice containing the encoded data.
-    ///
-    /// Returns an error if the buffer is too short to contain the output.
-    pub fn b64_encode<'a>(&self, out: &'a mut [u8]) -> Result<&'a str> { unreachable!() 
-
-}
 
     /// Decode the given input string using the specified [`Encoding`].
     pub fn decode(input: &str, encoding: Encoding) -> Result<Self> { unreachable!() 
@@ -219,10 +166,6 @@ impl Output {
 
 }
 
-    /// Get the length of this [`Output`] when encoded as B64.
-    pub fn b64_len(&self) -> usize { unreachable!() 
-
-}
 }
 
 impl AsRef<[u8]> for Output {

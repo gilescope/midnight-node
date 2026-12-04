@@ -125,18 +125,6 @@ fn parse_code(code: usize) -> SafeResult {
     }
 }
 
-/// Parse a content size value.
-///
-/// zstd uses 2 special content size values to indicate either unknown size or parsing error.
-fn parse_content_size(
-    content_size: u64,
-) -> Result<Option<u64>, ContentSizeError> { unreachable!() 
-
-
-
-
-
-}
 
 fn ptr_void(src: &[u8]) -> *const c_void {
     src.as_ptr() as *const c_void
@@ -146,36 +134,9 @@ fn ptr_mut_void(dst: &mut (impl WriteBuf + ?Sized)) -> *mut c_void {
     dst.as_mut_ptr() as *mut c_void
 }
 
-/// Returns the ZSTD version.
-///
-/// Returns `major * 10_000 + minor * 100 + patch`.
-/// So 1.5.3 would be returned as `10_503`.
-pub fn version_number() -> u32 { unreachable!() 
 
 
-}
 
-/// Returns a string representation of the ZSTD version.
-///
-/// For example "1.5.3".
-pub fn version_string() -> &'static str { unreachable!() 
-
-
-}
-
-/// Returns the minimum (fastest) compression level supported.
-///
-/// This is likely going to be a _very_ large negative number.
-pub fn min_c_level() -> CompressionLevel { unreachable!() 
-
-
-}
-
-/// Returns the maximum (slowest) compression level supported.
-pub fn max_c_level() -> CompressionLevel { unreachable!() 
-
-
-}
 
 /// Wraps the `ZSTD_compress` function.
 ///
@@ -214,50 +175,7 @@ pub fn compress<C: WriteBuf + ?Sized>(
 
 }
 
-/// Wraps the `ZSTD_decompress` function.
-///
-/// This is a one-step decompression (not streaming).
-///
-/// You will need to make sure `dst` is large enough to store all the decompressed content, or an
-/// error will be returned.
-///
-/// If decompression was a success, the number of bytes written will be returned.
-pub fn decompress<C: WriteBuf + ?Sized>(
-    dst: &mut C,
-    src: &[u8],
-) -> SafeResult { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Wraps the `ZSTD_getDecompressedSize` function.
-///
-/// Returns `None` if the size could not be found, or if the content is actually empty.
-#[deprecated(note = "Use get_frame_content_size instead.")]
-pub fn get_decompressed_size(src: &[u8]) -> Option<NonZeroU64> { unreachable!() 
-
-
-
-
-}
 
 /// Maximum compressed size in worst case single-pass scenario
 pub fn compress_bound(src_size: usize) -> usize { unreachable!() 
@@ -372,17 +290,6 @@ impl<'a> CCtx<'a> {
             .expect("zstd returned null pointer when creating new context")
     }
 
-    /// Ends the session of a one-shot compression, and passes `res` through.
-    ///
-    /// zstd.h has these calls imply a reset, but most of them leave the stream
-    /// stage alone (and their source size behind as the pledged one), while
-    /// `ZSTD_compress2()` stays mid-frame when it fails. A later stream call
-    /// would then carry on from a state that still points at buffers and
-    /// dictionaries borrowed for that one call. So reset explicitly: the next
-    /// stream starts from scratch.
-    fn finish_one_shot(&mut self, res: SafeResult) -> SafeResult { unreachable!() 
-
-}
 
     /// Wraps the `ZSTD_compressCCtx()` function
     pub fn compress<C: WriteBuf + ?Sized>(
@@ -407,101 +314,9 @@ impl<'a> CCtx<'a> {
 
 }
 
-    /// Wraps the `ZSTD_compress2()` function.
-    pub fn compress2<C: WriteBuf + ?Sized>(
-        &mut self,
-        dst: &mut C,
-        src: &[u8],
-    ) -> SafeResult { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Wraps the `ZSTD_compress_usingDict()` function.
-    pub fn compress_using_dict<C: WriteBuf + ?Sized>(
-        &mut self,
-        dst: &mut C,
-        src: &[u8],
-        dict: &[u8],
-        compression_level: CompressionLevel,
-    ) -> SafeResult { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Wraps the `ZSTD_compress_usingCDict()` function.
-    pub fn compress_using_cdict<C: WriteBuf + ?Sized>(
-        &mut self,
-        dst: &mut C,
-        src: &[u8],
-        cdict: &CDict<'_>,
-    ) -> SafeResult { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Initializes the context with the given compression level.
-    ///
-    /// This is equivalent to running:
-    /// * `reset()`
-    /// * `set_parameter(CompressionLevel, compression_level)`
-    ///
-    /// Fails while a multithreaded frame is left unfinished, see
-    /// [`CCtx::wait_for_workers()`].
-    pub fn init(&mut self, compression_level: CompressionLevel) -> SafeResult { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Wraps the `ZSTD_initCStream_srcSize()` function.
     #[cfg(feature = "experimental")]
@@ -607,63 +422,8 @@ impl<'a> CCtx<'a> {
         })
     }
 
-    /// Wraps the `ZSTD_CCtx_refCDict()` function.
-    ///
-    /// Dictionary must outlive the context.
-    ///
-    /// Fails while a multithreaded frame is left unfinished, see
-    /// [`CCtx::wait_for_workers()`].
-    pub fn ref_cdict<'b>(&mut self, cdict: &'a CDict<'b>) -> SafeResult
-    where
-        'b: 'a,
-    { unreachable!() 
 
 
-
-
-
-}
-
-    /// Return to "no-dictionary" mode.
-    ///
-    /// This will disable any dictionary/prefix previously registered for future frames.
-    ///
-    /// Fails while a multithreaded frame is left unfinished, see
-    /// [`CCtx::wait_for_workers()`].
-    pub fn disable_dictionary(&mut self) -> SafeResult { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Use some prefix as single-use dictionary for the next compressed frame.
-    ///
-    /// Just like a dictionary, decompression will need to be given the same prefix.
-    ///
-    /// This is best used if the "prefix" looks like the data to be compressed.
-    ///
-    /// Fails while a multithreaded frame is left unfinished, see
-    /// [`CCtx::wait_for_workers()`].
-    pub fn ref_prefix<'b>(&mut self, prefix: &'b [u8]) -> SafeResult
-    where
-        'b: 'a,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Performs a step of a streaming compression operation.
     ///
@@ -698,66 +458,7 @@ impl<'a> CCtx<'a> {
         res
     }
 
-    /// Performs a step of a streaming compression operation.
-    ///
-    /// This will read some data from `input` and/or write some data to `output`.
-    ///
-    /// The `end_op` directive can be used to specify what to do after: nothing special, flush
-    /// internal buffers, or end the frame.
-    ///
-    /// # Returns
-    ///
-    /// An lower bound for the amount of data that still needs to be flushed out.
-    ///
-    /// This is useful when flushing or ending the frame: you need to keep calling this function
-    /// until it returns 0.
-    ///
-    /// Wraps the `ZSTD_compressStream2()` function.
-    pub fn compress_stream2<C: WriteBuf + ?Sized>(
-        &mut self,
-        output: &mut OutBuffer<'_, C>,
-        input: &mut InBuffer<'_>,
-        end_op: zstd_sys::ZSTD_EndDirective,
-    ) -> SafeResult { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Flush any intermediate buffer.
-    ///
-    /// To fully flush, you should keep calling this function until it returns `Ok(0)`.
-    ///
-    /// Wraps the `ZSTD_flushStream()` function.
-    pub fn flush_stream<C: WriteBuf + ?Sized>(
-        &mut self,
-        output: &mut OutBuffer<'_, C>,
-    ) -> SafeResult { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Ends the stream.
     ///
@@ -795,50 +496,7 @@ impl<'a> CCtx<'a> {
         Ok(())
     }
 
-    /// Abandons the current frame, if any, and waits for the worker threads
-    /// to be done with it.
-    ///
-    /// When a multithreaded frame (see `CParameter::NbWorkers`) is left
-    /// unfinished - abandoned, or interrupted by an error - its jobs may
-    /// still be running, reading the dictionary. zstd only waits for them
-    /// when the next frame starts or when the context is dropped. Until then,
-    /// anything that would unload the dictionary or change `NbWorkers` fails
-    /// with a `stage_wrong` error instead: `load_dictionary()`,
-    /// `ref_cdict()`, `ref_prefix()`, `disable_dictionary()`, `init()`, and
-    /// `reset()` with parameters.
-    ///
-    /// Calling this first lets them succeed. Like `reset(SessionOnly)`, it
-    /// discards the current frame and any pledged source size, and keeps
-    /// parameters and dictionary. It does nothing if no multithreaded frame
-    /// is unfinished.
-    pub fn wait_for_workers(&mut self) -> SafeResult { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns the size currently used by this context.
-    ///
-    /// This may change over time.
-    pub fn sizeof(&self) -> usize { unreachable!() 
-
-
-}
 
     /// Resets the state of the context.
     ///
@@ -1130,21 +788,7 @@ impl<'a> CCtx<'a> {
 
 }
 
-    /// Returns the recommended input buffer size.
-    ///
-    /// Using this size may result in minor performance boost.
-    pub fn in_size() -> usize { unreachable!() 
 
-
-}
-
-    /// Returns the recommended output buffer size.
-    ///
-    /// Using this may result in minor performance boost.
-    pub fn out_size() -> usize { unreachable!() 
-
-
-}
 
     /// Use a shared thread pool for this context.
     ///
@@ -1285,124 +929,11 @@ impl<'a> DCtx<'a> {
         ))
     }
 
-    /// Creates a new decoding context.
-    ///
-    /// # Panics
-    ///
-    /// If the context creation fails.
-    pub fn create() -> Self { unreachable!() 
-
-
-}
-
-    /// Ends the session of a one-shot decompression, and passes `res` through.
-    ///
-    /// zstd.h has these calls imply a reset, but they leave the stream stage
-    /// alone. A stream they interrupted would then carry on from a state that
-    /// still points at buffers and dictionaries borrowed for that one call. So
-    /// reset explicitly: the next stream starts from scratch.
-    ///
-    /// Only an open stream can carry on, though: a new one starts by setting
-    /// everything up again from the context's own dictionary. So when no
-    /// streaming call ran since the last reset, there is nothing to end, and
-    /// skipping the reset saves a call per frame - which shows on tiny ones.
-    ///
-    /// Only the check is inlined: it runs once per frame.
-    #[inline]
-    fn finish_one_shot(&mut self, res: SafeResult) -> SafeResult { unreachable!() 
 
 
 
 
 
-}
-
-    #[cold]
-    #[inline(never)]
-    fn reset_after_one_shot(&mut self, res: SafeResult) -> SafeResult { unreachable!() 
-
-}
-
-    /// Fully decompress the given frame.
-    ///
-    /// This decompress an entire frame in-memory. If you can have enough memory to store both the
-    /// input and output buffer, then it may be faster that streaming decompression.
-    ///
-    /// Wraps the `ZSTD_decompressDCtx()` function.
-    pub fn decompress<C: WriteBuf + ?Sized>(
-        &mut self,
-        dst: &mut C,
-        src: &[u8],
-    ) -> SafeResult { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Fully decompress the given frame using a dictionary.
-    ///
-    /// Dictionary must be identical to the one used during compression.
-    ///
-    /// If you plan on using the same dictionary multiple times, it is faster to create a `DDict`
-    /// first and use `decompress_using_ddict`.
-    ///
-    /// Wraps `ZSTD_decompress_usingDict`
-    pub fn decompress_using_dict<C: WriteBuf + ?Sized>(
-        &mut self,
-        dst: &mut C,
-        src: &[u8],
-        dict: &[u8],
-    ) -> SafeResult { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Fully decompress the given frame using a dictionary.
-    ///
-    /// Dictionary must be identical to the one used during compression.
-    ///
-    /// Wraps the `ZSTD_decompress_usingDDict()` function.
-    pub fn decompress_using_ddict<C: WriteBuf + ?Sized>(
-        &mut self,
-        dst: &mut C,
-        src: &[u8],
-        ddict: &DDict<'_>,
-    ) -> SafeResult { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Initializes an existing `DStream` for decompression.
     ///
@@ -1500,56 +1031,8 @@ impl<'a> DCtx<'a> {
         })
     }
 
-    /// Return to "no-dictionary" mode.
-    ///
-    /// This will disable any dictionary/prefix previously registered for future frames.
-    pub fn disable_dictionary(&mut self) -> SafeResult { unreachable!() 
 
 
-
-
-
-
-
-}
-
-    /// References a dictionary.
-    ///
-    /// This will let this context decompress frames compressed with the same dictionary.
-    ///
-    /// It will apply to all frames decompressed by this context (until a new dictionary is set).
-    ///
-    /// Wraps the `ZSTD_DCtx_refDDict()` function.
-    ///
-    /// Dictionary must outlive the context.
-    pub fn ref_ddict<'b>(&mut self, ddict: &'a DDict<'b>) -> SafeResult
-    where
-        'b: 'a,
-    { unreachable!() 
-
-
-
-}
-
-    /// Use some prefix as single-use dictionary for the next frame.
-    ///
-    /// Just like a dictionary, this only works if compression was done with the same prefix.
-    ///
-    /// But unlike a dictionary, this only applies to the next frame.
-    ///
-    /// Wraps the `ZSTD_DCtx_refPrefix()` function.
-    pub fn ref_prefix<'b>(&mut self, prefix: &'b [u8]) -> SafeResult
-    where
-        'b: 'a,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Sets a decompression parameter.
     pub fn set_parameter(&mut self, param: DParameter) -> SafeResult { unreachable!() 
@@ -1629,17 +1112,7 @@ impl<'a> DCtx<'a> {
         unsafe { zstd_sys::ZSTD_DStreamInSize() }
     }
 
-    /// Wraps the `ZSTD_DStreamOutSize()` function.
-    ///
-    /// Returns a hint for the recommended size of the output buffer for decompression.
-    pub fn out_size() -> usize { unreachable!() 
 
-}
-
-    /// Wraps the `ZSTD_sizeof_DCtx()` function.
-    pub fn sizeof(&self) -> usize { unreachable!() 
-
-}
 
     /// Wraps the `ZSTD_decompressBlock()` function.
     ///
@@ -1805,50 +1278,7 @@ unsafe impl Sync for DCtx<'_> {}
 pub struct CDict<'a>(NonNull<zstd_sys::ZSTD_CDict>, PhantomData<&'a ()>);
 
 impl CDict<'static> {
-    /// Prepare a dictionary to compress data.
-    ///
-    /// This will make it easier for compression contexts to load this dictionary.
-    ///
-    /// The dictionary content will be copied internally, and does not need to be kept around.
-    ///
-    /// # Panics
-    ///
-    /// If loading this dictionary failed.
-    pub fn create(
-        dict_buffer: &[u8],
-        compression_level: CompressionLevel,
-    ) -> Self { unreachable!() 
 
-
-}
-
-    /// Prepare a dictionary to compress data.
-    ///
-    /// This will make it easier for compression contexts to load this dictionary.
-    ///
-    /// The dictionary content will be copied internally, and does not need to be kept around.
-    pub fn try_create(
-        dict_buffer: &[u8],
-        compression_level: CompressionLevel,
-    ) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a> CDict<'a> {
@@ -1897,30 +1327,9 @@ impl<'a> CDict<'a> {
 
 }
 
-    /// Returns the _current_ memory usage of this dictionary.
-    ///
-    /// Note that this may change over time.
-    pub fn sizeof(&self) -> usize { unreachable!() 
 
 }
 
-    /// Returns the dictionary ID for this dict.
-    ///
-    /// Returns `None` if this dictionary is empty or invalid.
-    pub fn get_dict_id(&self) -> Option<NonZeroU32> { unreachable!() 
-
-
-
-}
-}
-
-/// Wraps the `ZSTD_createCDict()` function.
-pub fn create_cdict(
-    dict_buffer: &[u8],
-    compression_level: CompressionLevel,
-) -> CDict<'static> { unreachable!() 
-
-}
 
 impl<'a> Drop for CDict<'a> {
     fn drop(&mut self) { unreachable!() 
@@ -1936,60 +1345,15 @@ impl<'a> Drop for CDict<'a> {
 unsafe impl<'a> Send for CDict<'a> {}
 unsafe impl<'a> Sync for CDict<'a> {}
 
-/// Wraps the `ZSTD_compress_usingCDict()` function.
-pub fn compress_using_cdict(
-    cctx: &mut CCtx<'_>,
-    dst: &mut [u8],
-    src: &[u8],
-    cdict: &CDict<'_>,
-) -> SafeResult { unreachable!() 
-
-}
 
 /// A digested decompression dictionary.
 pub struct DDict<'a>(NonNull<zstd_sys::ZSTD_DDict>, PhantomData<&'a ()>);
 
 impl DDict<'static> {
-    /// Prepare a dictionary to decompress data.
-    ///
-    /// The dictionary content will be copied internally, and does not need to be kept around.
-    ///
-    /// # Panics
-    ///
-    /// If loading this dictionary failed. See [`DDict::try_create`].
-    pub fn create(dict_buffer: &[u8]) -> Self { unreachable!() 
 
-
-}
-
-    /// Prepare a dictionary to decompress data.
-    ///
-    /// The dictionary content will be copied internally, and does not need to be kept around.
-    /// Returns `None` if zstd could not load the dictionary, for instance because it starts
-    /// with the dictionary magic number but its header is corrupt.
-    pub fn try_create(dict_buffer: &[u8]) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a> DDict<'a> {
-    pub fn sizeof(&self) -> usize { unreachable!() 
-
-}
 
     /// Wraps the `ZSTD_createDDict_byReference()` function.
     ///
@@ -2030,22 +1394,8 @@ impl<'a> DDict<'a> {
 
 }
 
-    /// Returns the dictionary ID for this dict.
-    ///
-    /// Returns `None` if this dictionary is empty or invalid.
-    pub fn get_dict_id(&self) -> Option<NonZeroU32> { unreachable!() 
-
-
-
-}
 }
 
-/// Wraps the `ZSTD_createDDict()` function.
-///
-/// It copies the dictionary internally, so the resulting `DDict` is `'static`.
-pub fn create_ddict(dict_buffer: &[u8]) -> DDict<'static> { unreachable!() 
-
-}
 
 impl<'a> Drop for DDict<'a> {
     fn drop(&mut self) { unreachable!() 
@@ -2123,15 +1473,6 @@ unsafe impl Send for ThreadPool {}
 // queue is guarded by an internal mutex.
 unsafe impl Sync for ThreadPool {}
 
-/// Wraps the `ZSTD_decompress_usingDDict()` function.
-pub fn decompress_using_ddict(
-    dctx: &mut DCtx<'_>,
-    dst: &mut [u8],
-    src: &[u8],
-    ddict: &DDict<'_>,
-) -> SafeResult { unreachable!() 
-
-}
 
 /// Compression stream.
 ///
@@ -2140,18 +1481,7 @@ pub type CStream<'a> = CCtx<'a>;
 
 // `CStream` is an alias for `CCtx`, and shares its `Send` and `Sync` impls.
 
-/// Allocates a new `CStream`.
-pub fn create_cstream<'a>() -> CStream<'a> { unreachable!() 
 
-}
-
-/// Prepares an existing `CStream` for compression at the given level.
-pub fn init_cstream(
-    zcs: &mut CStream<'_>,
-    compression_level: CompressionLevel,
-) -> SafeResult { unreachable!() 
-
-}
 
 #[derive(Debug)]
 /// Wrapper around an input buffer.
@@ -2479,36 +1809,6 @@ impl<'a, C: WriteBuf + ?Sized> OutBuffer<'a, C> {
         OutBuffer { dst, pos: 0 }
     }
 
-    /// Returns a new `OutBuffer` around the given slice, starting at the given position.
-    ///
-    /// If `pos` is past the initialized part of `dst` (for example a `Vec`
-    /// whose `len()` is smaller than `pos`), the gap is zero-filled, as a
-    /// `Cursor` would do.
-    ///
-    /// # Panics
-    ///
-    /// If `pos > dst.capacity()`.
-    pub fn around_pos(dst: &'a mut C, pos: usize) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns the current cursor position.
     ///
@@ -2685,32 +1985,7 @@ pub type DStream<'a> = DCtx<'a>;
 // Some other functions work on a dictionary (not CDict or DDict).
 // Same thing?
 
-/// Wraps the `ZSTD_findFrameCompressedSize()` function.
-///
-/// `src` should contain at least an entire frame.
-pub fn find_frame_compressed_size(src: &[u8]) -> SafeResult { unreachable!() 
 
-
-
-
-}
-
-/// Wraps the `ZSTD_getFrameContentSize()` function.
-///
-/// Args:
-/// * `src`: A prefix of the compressed frame. It should at least include the frame header.
-///
-/// Returns:
-/// * `Err(ContentSizeError)` if `src` is too small of a prefix, or if it appears corrupted.
-/// * `Ok(None)` if the frame does not include a content size.
-/// * `Ok(Some(content_size_in_bytes))` otherwise.
-pub fn get_frame_content_size(
-    src: &[u8],
-) -> Result<Option<u64>, ContentSizeError> { unreachable!() 
-
-
-
-}
 
 /// Wraps the `ZSTD_findDecompressedSize()` function.
 ///
@@ -2732,28 +2007,7 @@ pub fn is_frame(buffer: &[u8]) -> bool { unreachable!()
 
 }
 
-/// Wraps the `ZSTD_getDictID_fromDict()` function.
-///
-/// Returns `None` if the dictionary is not a valid zstd dictionary.
-pub fn get_dict_id_from_dict(dict: &[u8]) -> Option<NonZeroU32> { unreachable!() 
 
-
-
-}
-
-/// Wraps the `ZSTD_getDictID_fromFrame()` function.
-///
-/// Returns `None` if the dictionary ID could not be decoded. This may happen if:
-/// * The frame was not encoded with a dictionary.
-/// * The frame intentionally did not include dictionary ID.
-/// * The dictionary was non-conformant.
-/// * `src` is too small and does not include the frame header.
-/// * `src` is not a valid zstd frame prefix.
-pub fn get_dict_id_from_frame(src: &[u8]) -> Option<NonZeroU32> { unreachable!() 
-
-
-
-}
 
 /// What kind of context reset should be applied.
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]

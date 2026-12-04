@@ -64,33 +64,6 @@ use core::fmt;
 /// value of this constant will depend on that optional feature also.
 pub const MAX_DEGREE: usize = guts::MAX_DEGREE;
 
-/// The parallelism degree of the implementation, detected at runtime. If you
-/// hash your inputs in small batches, making the batch size a multiple of
-/// `degree` will generally give good performance.
-///
-/// For example, an x86 processor that supports AVX2 can compute four BLAKE2b
-/// hashes in parallel, so `degree` returns 4 on that machine. If you call
-/// [`hash_many`] with only three inputs, that's not enough to use the AVX2
-/// implementation, and your average throughput will be lower. Likewise if you
-/// call it with five inputs of equal length, the first four will be hashed in
-/// parallel with AVX2, but the last one will have to be hashed by itself, and
-/// again your average throughput will be lower.
-///
-/// As noted in the module level docs, performance is more complicated if your
-/// inputs are of different lengths. When parallelizing long and short inputs
-/// together, the longer ones will have bytes left over, and the implementation
-/// will try to parallelize those leftover bytes with subsequent inputs. The
-/// more inputs available in that case, the more the implementation will be
-/// able to parallelize.
-///
-/// If you need a constant batch size, for example to collect inputs in an
-/// array, see [`MAX_DEGREE`].
-///
-/// [`hash_many`]: fn.hash_many.html
-/// [`MAX_DEGREE`]: constant.MAX_DEGREE.html
-pub fn degree() -> usize { unreachable!() 
-
-}
 
 type JobsVec<'a, 'b> = ArrayVec<Job<'a, 'b>, { guts::MAX_DEGREE }>;
 
@@ -131,137 +104,7 @@ fn evict_finished<'a, 'b>(vec: &mut JobsVec<'a, 'b>, num_jobs: usize) {
     }
 }
 
-pub(crate) fn compress_many<'a, 'b, I>(
-    jobs: I,
-    imp: Implementation,
-    finalize: Finalize,
-    stride: Stride,
-) where
-    I: IntoIterator<Item = Job<'a, 'b>>,
-{ unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Update any number of `State` objects at once.
-///
-/// # Example
-///
-/// ```
-/// use blake2b_simd::{blake2b, State, many::update_many};
-///
-/// let mut states = [
-///     State::new(),
-///     State::new(),
-///     State::new(),
-///     State::new(),
-/// ];
-///
-/// let inputs = [
-///     &b"foo"[..],
-///     &b"bar"[..],
-///     &b"baz"[..],
-///     &b"bing"[..],
-/// ];
-///
-/// update_many(states.iter_mut().zip(inputs.iter()));
-///
-/// for (state, input) in states.iter_mut().zip(inputs.iter()) {
-///     assert_eq!(blake2b(input), state.finalize());
-/// }
-/// ```
-pub fn update_many<'a, 'b, I, T>(pairs: I)
-where
-    I: IntoIterator<Item = (&'a mut State, &'b T)>,
-    T: 'b + AsRef<[u8]> + ?Sized,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// A job for the [`hash_many`] function. After calling [`hash_many`] on a
 /// collection of `HashManyJob` objects, you can call [`to_hash`] on each job
@@ -318,18 +161,6 @@ impl<'a> HashManyJob<'a> {
 
 }
 
-    /// Get the hash from a finished job. If you call this before calling
-    /// [`hash_many`], it will panic in debug mode.
-    ///
-    /// [`hash_many`]: fn.hash_many.html
-    #[inline]
-    pub fn to_hash(&self) -> Hash { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<'a> fmt::Debug for HashManyJob<'a> {
@@ -346,77 +177,6 @@ impl<'a> fmt::Debug for HashManyJob<'a> {
 }
 }
 
-/// Hash any number of complete inputs all at once.
-///
-/// This is slightly more efficient than using `update_many` with `State`
-/// objects, because it doesn't need to do any buffering.
-///
-/// Running `hash_many` on the same `HashManyJob` object more than once has no
-/// effect.
-///
-/// # Example
-///
-/// ```
-/// use blake2b_simd::{blake2b, Params, many::{HashManyJob, hash_many}};
-///
-/// let inputs = [
-///     &b"foo"[..],
-///     &b"bar"[..],
-///     &b"baz"[..],
-///     &b"bing"[..],
-/// ];
-///
-/// let mut params = Params::new();
-/// params.hash_length(16);
-///
-/// let mut jobs = [
-///     HashManyJob::new(&params, inputs[0]),
-///     HashManyJob::new(&params, inputs[1]),
-///     HashManyJob::new(&params, inputs[2]),
-///     HashManyJob::new(&params, inputs[3]),
-/// ];
-///
-/// hash_many(jobs.iter_mut());
-///
-/// for (input, job) in inputs.iter().zip(jobs.iter()) {
-///     let expected = params.hash(input);
-///     assert_eq!(expected, job.to_hash());
-/// }
-/// ```
-pub fn hash_many<'a, 'b, I>(hash_many_jobs: I)
-where
-    'b: 'a,
-    I: IntoIterator<Item = &'a mut HashManyJob<'b>>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod test {

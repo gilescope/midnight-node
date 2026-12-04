@@ -143,50 +143,9 @@ impl SecretKey {
 }
 
 impl MiniSecretKey {
-    /// Vaguely BIP32-like "hard" derivation of a `MiniSecretKey` from a `SecretKey`
-    ///
-    /// We do not envision any "good reasons" why these "hard"
-    /// derivations should ever be used after the soft `Derivation`
-    /// trait.  We similarly do not believe hard derivations
-    /// make any sense for `ChainCode`s or `ExtendedKey`s types.
-    /// Yet, some existing BIP32 workflows might do these things,
-    /// due to BIP32's de facto standardization and poor design.
-    /// In consequence, we provide this method to do "hard" derivations
-    /// in a way that should work with all BIP32 workflows and any
-    /// permissible mutations of `SecretKey`.  This means only that
-    /// we hash the `SecretKey`'s scalar, but not its nonce because
-    /// the secret key remains valid if the nonce is changed.
-    pub fn hard_derive_mini_secret_key<B: AsRef<[u8]>>(
-        &self,
-        cc: Option<ChainCode>,
-        i: B,
-        mode: ExpansionMode,
-    ) -> (MiniSecretKey, ChainCode) { unreachable!() 
-
-}
 }
 
 impl Keypair {
-    /// Vaguely BIP32-like "hard" derivation of a `MiniSecretKey` from a `SecretKey`
-    ///
-    /// We do not envision any "good reasons" why these "hard"
-    /// derivations should ever be used after the soft `Derivation`
-    /// trait.  We similarly do not believe hard derivations
-    /// make any sense for `ChainCode`s or `ExtendedKey`s types.
-    /// Yet, some existing BIP32 workflows might do these things,
-    /// due to BIP32's de facto standardization and poor design.
-    /// In consequence, we provide this method to do "hard" derivations
-    /// in a way that should work with all BIP32 workflows and any
-    /// permissible mutations of `SecretKey`.  This means only that
-    /// we hash the `SecretKey`'s scalar, but not its nonce because
-    /// the secret key remains valid if the nonce is changed.
-    pub fn hard_derive_mini_secret_key<B: AsRef<[u8]>>(
-        &self,
-        cc: Option<ChainCode>,
-        i: B,
-    ) -> (MiniSecretKey, ChainCode) { unreachable!() 
-
-}
 
     /// Derive a secret key and new chain code from a key pair and chain code.
     ///
@@ -262,47 +221,10 @@ pub struct ExtendedKey<K> {
 // TODO: Serialization
 
 impl<K: Derivation> ExtendedKey<K> {
-    /// Derive key with subkey identified by a byte array
-    /// presented as a hash, and a chain code.
-    pub fn derived_key<T>(&self, t: T) -> ExtendedKey<K>
-    where
-        T: SigningTranscript,
-    { unreachable!() 
 
-
-}
-
-    /// Derive key with subkey identified by a byte array and
-    /// a chain code in the extended key.
-    pub fn derived_key_simple<B: AsRef<[u8]>>(&self, i: B) -> ExtendedKey<K> { unreachable!() 
-
-
-}
 }
 
 impl ExtendedKey<SecretKey> {
-    /// Vaguely BIP32-like "hard" derivation of a `MiniSecretKey` from a `SecretKey`
-    ///
-    /// We do not envision any "good reasons" why these "hard"
-    /// derivations should ever be used after the soft `Derivation`
-    /// trait.  We similarly do not believe hard derivations
-    /// make any sense for `ChainCode`s or `ExtendedKey`s types.
-    /// Yet, some existing BIP32 workflows might do these things,
-    /// due to BIP32's de facto standardization and poor design.
-    /// In consequence, we provide this method to do "hard" derivations
-    /// in a way that should work with all BIP32 workflows and any
-    /// permissible mutations of `SecretKey`.  This means only that
-    /// we hash the `SecretKey`'s scalar, but not its nonce because
-    /// the secret key remains valid if the nonce is changed.
-    pub fn hard_derive_mini_secret_key<B: AsRef<[u8]>>(
-        &self,
-        i: B,
-        mode: ExpansionMode,
-    ) -> ExtendedKey<SecretKey> { unreachable!() 
-
-
-
-}
 }
 
 #[cfg(test)]

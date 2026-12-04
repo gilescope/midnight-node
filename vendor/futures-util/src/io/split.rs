@@ -32,37 +32,15 @@ pub(super) fn split<T: AsyncRead + AsyncWrite>(t: T) -> (ReadHalf<T>, WriteHalf<
 }
 
 impl<T> ReadHalf<T> {
-    /// Checks if this `ReadHalf` and some `WriteHalf` were split from the same stream.
-    pub fn is_pair_of(&self, other: &WriteHalf<T>) -> bool { unreachable!() 
-
-}
 }
 
 impl<T: Unpin> ReadHalf<T> {
-    /// Attempts to put the two "halves" of a split `AsyncRead + AsyncWrite` back
-    /// together. Succeeds only if the `ReadHalf<T>` and `WriteHalf<T>` are
-    /// a matching pair originating from the same call to `AsyncReadExt::split`.
-    pub fn reunite(self, other: WriteHalf<T>) -> Result<T, ReuniteError<T>> { unreachable!() 
-
-
-
-}
 }
 
 impl<T> WriteHalf<T> {
-    /// Checks if this `WriteHalf` and some `ReadHalf` were split from the same stream.
-    pub fn is_pair_of(&self, other: &ReadHalf<T>) -> bool { unreachable!() 
-
-}
 }
 
 impl<T: Unpin> WriteHalf<T> {
-    /// Attempts to put the two "halves" of a split `AsyncRead + AsyncWrite` back
-    /// together. Succeeds only if the `ReadHalf<T>` and `WriteHalf<T>` are
-    /// a matching pair originating from the same call to `AsyncReadExt::split`.
-    pub fn reunite(self, other: ReadHalf<T>) -> Result<T, ReuniteError<T>> { unreachable!() 
-
-}
 }
 
 impl<R: AsyncRead> AsyncRead for ReadHalf<R> {

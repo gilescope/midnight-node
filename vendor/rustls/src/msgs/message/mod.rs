@@ -79,19 +79,6 @@ impl<'a> MessagePayload<'a> {
         }
     }
 
-    pub(crate) fn into_owned(self) -> MessagePayload<'static> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl From<Message<'_>> for PlainMessage {
@@ -126,21 +113,7 @@ pub struct PlainMessage {
 }
 
 impl PlainMessage {
-    pub fn into_unencrypted_opaque(self) -> OutboundOpaqueMessage { unreachable!() 
 
-
-
-
-
-}
-
-    pub fn borrow_inbound(&self) -> InboundPlainMessage<'_> { unreachable!() 
-
-
-
-
-
-}
 
     pub fn borrow_outbound(&self) -> OutboundPlainMessage<'_> {
         OutboundPlainMessage {

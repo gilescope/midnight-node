@@ -79,10 +79,6 @@ pub fn is(stream: Stream) -> bool {
     unsafe { msys_tty_on(fd) }
 }
 
-/// returns true if this is _not_ a tty
-pub fn isnt(stream: Stream) -> bool { unreachable!() 
-
-}
 
 /// Returns true if any of the given fds are on a console.
 #[cfg(windows)]

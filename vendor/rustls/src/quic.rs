@@ -553,12 +553,6 @@ impl Secrets {
         }
     }
 
-    /// Derive the next set of packet keys
-    pub fn next_packet_keys(&mut self) -> PacketKeySet { unreachable!() 
-
-
-
-}
 
     pub(crate) fn update(&mut self) { unreachable!() 
 
@@ -579,12 +573,6 @@ impl Secrets {
 
 }
 
-    fn local_remote(&self) -> (&OkmBlock, &OkmBlock) { unreachable!() 
-
-
-
-
-}
 }
 
 /// Keys used to communicate in a single direction
@@ -849,33 +837,7 @@ impl<'a> KeyBuilder<'a> {
 
 }
 
-    /// Derive packet keys
-    pub(crate) fn packet_key(&self) -> Box<dyn PacketKey> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Derive header protection keys
-    pub(crate) fn header_protection_key(&self) -> Box<dyn HeaderProtectionKey> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 /// Produces QUIC initial keys from a TLS 1.3 ciphersuite and a QUIC key generation algorithm.
@@ -888,16 +850,6 @@ pub struct Suite {
 }
 
 impl Suite {
-    /// Produce a set of initial keys given the connection ID, side and version
-    pub fn keys(&self, client_dst_connection_id: &[u8], side: Side, version: Version) -> Keys { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 /// Complete set of keys used to communicate with the peer
@@ -988,56 +940,10 @@ pub enum Version {
 }
 
 impl Version {
-    fn initial_salt(self) -> &'static [u8; 20] { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Key derivation label for packet keys.
-    pub(crate) fn packet_key_label(&self) -> &'static [u8] { unreachable!() 
-
-
-
-
-}
-
-    /// Key derivation label for packet "IV"s.
-    pub(crate) fn packet_iv_label(&self) -> &'static [u8] { unreachable!() 
-
-
-
-
-}
-
-    /// Key derivation for header keys.
-    pub(crate) fn header_key_label(&self) -> &'static [u8] { unreachable!() 
-
-
-
-
-}
-
-    fn key_update_label(&self) -> &'static [u8] { unreachable!() 
-
-
-
-
-}
 }
 
 #[cfg(test)]

@@ -119,35 +119,7 @@ where
 	Address<M, BitSlice<T, O>>: Referential<'a>,
 	Address<M, BitSlice<T::Unalias, O>>: Referential<'a>,
 {
-	/// Attempts to unpack the bit-domain as an [`Enclave`] variant. This is
-	/// just a shorthand for explicit destructuring.
-	///
-	/// [`Enclave`]: Self::Enclave
-	#[inline]
-	pub fn enclave(self) -> Option<Reference<'a, M, BitSlice<T, O>>> { unreachable!() 
 
-
-
-
-}
-
-	/// Attempts to unpack the bit-domain as a [`Region`] variant. This is just
-	/// a shorthand for explicit destructuring.
-	///
-	/// [`Region`]: Self::Region
-	#[inline]
-	pub fn region(
-		self,
-	) -> Option<(
-		Reference<'a, M, BitSlice<T, O>>,
-		Reference<'a, M, BitSlice<T::Unalias, O>>,
-		Reference<'a, M, BitSlice<T, O>>,
-	)> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<'a, M, T, O> Default for BitDomain<'a, M, T, O>
@@ -270,80 +242,8 @@ where
 	Address<M, T>: Referential<'a>,
 	Address<M, [T::Unalias]>: SliceReferential<'a>,
 {
-	/// Attempts to unpack the bit-domain as an [`Enclave`] variant. This is
-	/// just a shorthand for explicit destructuring.
-	///
-	/// [`Enclave`]: Self::Enclave
-	#[inline]
-	pub fn enclave(self) -> Option<PartialElement<'a, M, T, O>> { unreachable!() 
 
 
-
-
-}
-
-	/// Attempts to unpack the bit-domain as a [`Region`] variant. This is just
-	/// a shorthand for explicit destructuring.
-	///
-	/// [`Region`]: Self::Region
-	#[inline]
-	pub fn region(
-		self,
-	) -> Option<(
-		Option<PartialElement<'a, M, T, O>>,
-		Reference<'a, M, [T::Unalias]>,
-		Option<PartialElement<'a, M, T, O>>,
-	)> { unreachable!() 
-
-
-
-
-}
-
-	/// Converts the element-wise `Domain` into the equivalent `BitDomain`.
-	///
-	/// This transform replaces each memory reference with an equivalent
-	/// `BitSlice` reference.
-	#[inline]
-	pub fn into_bit_domain(self) -> BitDomain<'a, M, T, O>
-	where
-		Address<M, BitSlice<T, O>>: Referential<'a>,
-		Address<M, BitSlice<T::Unalias, O>>: Referential<'a>,
-		Reference<'a, M, BitSlice<T, O>>: Default,
-		Reference<'a, M, BitSlice<T::Unalias, O>>:
-			TryFrom<Reference<'a, M, [T::Unalias]>>,
-	{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /** Domain constructors.
@@ -403,108 +303,10 @@ where
 
 }
 
-	/// Produces a `Domain::Region` that contains both `head` and `tail` partial
-	/// elements as well as a `body` slice (which may be empty).
-	#[inline]
-	fn major(
-		addr: Address<M, T>,
-		elts: usize,
-		head: BitIdx<T::Mem>,
-		tail: BitEnd<T::Mem>,
-	) -> Self { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
-
-
-}
-
-	/// Produces a `Domain::Enclave`.
-	#[inline]
-	fn minor(
-		addr: Address<M, T>,
-		_: usize,
-		head: BitIdx<T::Mem>,
-		tail: BitEnd<T::Mem>,
-	) -> Self { unreachable!() 
-
-
-}
-
-	/// Produces a `Domain::Region` with a partial `head` and a `body`, but no
-	/// `tail`.
-	#[inline]
-	fn partial_head(
-		addr: Address<M, T>,
-		elts: usize,
-		head: BitIdx<T::Mem>,
-		_: BitEnd<T::Mem>,
-	) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Produces a `Domain::Region` with a partial `tail` and a `body`, but no
-	/// `head`.
-	#[inline]
-	fn partial_tail(
-		addr: Address<M, T>,
-		elts: usize,
-		_: BitIdx<T::Mem>,
-		tail: BitEnd<T::Mem>,
-	) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Produces a `Domain::Region` with neither `head` nor `tail`, but only a
-	/// `body`.
-	#[inline]
-	fn spanning(
-		addr: Address<M, T>,
-		elts: usize,
-		_: BitIdx<T::Mem>,
-		_: BitEnd<T::Mem>,
-	) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, M, T, O> Default for Domain<'a, M, T, O>
@@ -746,19 +548,6 @@ where
 
 }
 
-	/// Fetches the value stored through `self` and masks away extra bits.
-	///
-	/// ## Returns
-	///
-	/// A bit-map containing any bits set to `1` in the governed bits. All other
-	/// bits are cleared to `0`.
-	#[inline]
-	pub fn load_value(&self) -> T::Mem { unreachable!() 
-
-
-
-
-}
 
 	/// Gets the starting index of the live bits in the element.
 	#[inline]
@@ -810,26 +599,6 @@ where
 	O: BitOrder,
 	Address<Mut, T>: Referential<'a>,
 {
-	/// Stores a value through `self` after masking away extra bits.
-	///
-	/// ## Parameters
-	///
-	/// - `&mut self`
-	/// - `value`: A bit-map which will be written into the governed bits. This
-	///   is a bit-map store, not an integer store; the value will not be
-	///   shifted into position and will only be masked directly against the
-	///   bits that this partial-element governs.
-	///
-	/// ## Returns
-	///
-	/// The previous value of the governed bits.
-	#[inline]
-	pub fn store_value(&mut self, value: T::Mem) -> T::Mem { unreachable!() 
-
-
-
-
-}
 
 	/// Inverts the value of each bit governed by the partial-element.
 	///
@@ -878,15 +647,6 @@ where
 	O: BitOrder,
 	T: 'a + BitStore + radium::Radium,
 {
-	/// Performs a store operation on a partial-element whose bits might be
-	/// observed by another handle.
-	#[inline]
-	pub fn store_value_aliased(&self, value: T::Mem) -> T::Mem { unreachable!() 
-
-
-
-
-}
 }
 
 #[cfg(not(tarpaulin_include))]

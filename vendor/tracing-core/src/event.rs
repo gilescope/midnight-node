@@ -99,10 +99,6 @@ impl<'a> Event<'a> {
         self.metadata
     }
 
-    /// Returns true if the new event should be a root.
-    pub fn is_root(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns true if the new event's parent should be determined based on the
     /// current context.

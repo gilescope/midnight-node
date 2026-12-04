@@ -44,10 +44,6 @@ impl DeInteger<'_> {
 
 }
 
-    /// Numeric base of [`DeInteger::as_str`]
-    pub fn radix(&self) -> u32 { unreachable!() 
-
-}
 }
 
 impl Default for DeInteger<'_> {
@@ -147,33 +143,7 @@ impl<'i> DeValue<'i> {
 
 }
 
-    /// Parse a TOML value, with best effort recovery on error
-    pub fn parse_recoverable(input: &'i str) -> (Spanned<Self>, Vec<crate::de::Error>) { unreachable!() 
 
-
-
-
-}
-
-    /// Ensure no data is borrowed
-    pub fn make_owned(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Index into a TOML array or map. A string index can be used to access a
     /// value in a map, and a usize index can be used to access an element of an
@@ -187,44 +157,11 @@ impl<'i> DeValue<'i> {
 
 }
 
-    /// Extracts the integer value if it is an integer.
-    pub fn as_integer(&self) -> Option<&DeInteger<'i>> { unreachable!() 
 
 
 
 
-}
 
-    /// Tests whether this value is an integer.
-    pub fn is_integer(&self) -> bool { unreachable!() 
-
-}
-
-    /// Extracts the float value if it is a float.
-    pub fn as_float(&self) -> Option<&DeFloat<'i>> { unreachable!() 
-
-
-
-
-}
-
-    /// Tests whether this value is a float.
-    pub fn is_float(&self) -> bool { unreachable!() 
-
-}
-
-    /// Extracts the boolean value if it is a boolean.
-    pub fn as_bool(&self) -> Option<bool> { unreachable!() 
-
-
-
-
-}
-
-    /// Tests whether this value is a boolean.
-    pub fn is_bool(&self) -> bool { unreachable!() 
-
-}
 
     /// Extracts the string of this value if it is a string.
     pub fn as_str(&self) -> Option<&str> { unreachable!() 
@@ -234,38 +171,9 @@ impl<'i> DeValue<'i> {
 
 }
 
-    /// Tests if this value is a string.
-    pub fn is_str(&self) -> bool { unreachable!() 
-
-}
-
-    /// Extracts the datetime value if it is a datetime.
-    ///
-    /// Note that a parsed TOML value will only contain ISO 8601 dates. An
-    /// example date is:
-    ///
-    /// ```notrust
-    /// 1979-05-27T07:32:00Z
-    /// ```
-    pub fn as_datetime(&self) -> Option<&Datetime> { unreachable!() 
 
 
 
-
-}
-
-    /// Tests whether this value is a datetime.
-    pub fn is_datetime(&self) -> bool { unreachable!() 
-
-}
-
-    /// Extracts the array value if it is an array.
-    pub fn as_array(&self) -> Option<&DeArray<'i>> { unreachable!() 
-
-
-
-
-}
 
     pub(crate) fn as_array_mut(&mut self) -> Option<&mut DeArray<'i>> {
         match self {
@@ -274,18 +182,7 @@ impl<'i> DeValue<'i> {
         }
     }
 
-    /// Tests whether this value is an array.
-    pub fn is_array(&self) -> bool { unreachable!() 
 
-}
-
-    /// Extracts the table value if it is a table.
-    pub fn as_table(&self) -> Option<&DeTable<'i>> { unreachable!() 
-
-
-
-
-}
 
     pub(crate) fn as_table_mut(&mut self) -> Option<&mut DeTable<'i>> {
         match self {
@@ -294,15 +191,7 @@ impl<'i> DeValue<'i> {
         }
     }
 
-    /// Tests whether this value is a table.
-    pub fn is_table(&self) -> bool { unreachable!() 
 
-}
-
-    /// Tests whether this and another value have the same type.
-    pub fn same_type(&self, other: &DeValue<'_>) -> bool { unreachable!() 
-
-}
 
     /// Returns a human-readable representation of the type of this value.
     pub fn type_str(&self) -> &'static str {

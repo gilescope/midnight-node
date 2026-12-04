@@ -130,25 +130,6 @@ where R: BitRegister
 
 }
 
-	/// Decrements an index counter, wrapping at the front edge of the register.
-	///
-	/// ## Parameters
-	///
-	/// - `self`: The index to decrement.
-	///
-	/// ## Returns
-	///
-	/// - `.0`: The previous index before `self`.
-	/// - `.1`: Indicates whether the new index is in the previous memory
-	///   address.
-	#[inline]
-	pub fn prev(self) -> (Self, bool) { unreachable!() 
-
-
-
-
-
-}
 
 	/// Computes the bit position corresponding to `self` under some ordering.
 	///
@@ -235,66 +216,7 @@ where R: BitRegister
 		BitIdx::MIN.range(BitEnd::MAX)
 	}
 
-	/// Computes the jump distance for some number of bits away from a starting
-	/// index.
-	///
-	/// This computes the number of elements by which to adjust a base pointer,
-	/// and then the bit index of the destination bit in the new referent
-	/// register element.
-	///
-	/// # Parameters
-	///
-	/// - `self`: An index within some element, from which the offset is
-	///   computed.
-	/// - `by`: The distance by which to jump. Negative values move lower in the
-	///   index and element-pointer space; positive values move higher.
-	///
-	/// # Returns
-	///
-	/// - `.0`: The number of elements `R` by which to adjust a base pointer.
-	///   This value can be passed directly into [`ptr::offset`].
-	/// - `.1`: The index of the destination bit within the destination element.
-	///
-	/// [`ptr::offset`]: https://doc.rust-lang.org/stable/std/primitive.pointer.html#method.offset
-	pub(crate) fn offset(self, by: isize) -> (isize, Self) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Computes the span information for a region beginning at `self` for `len`
-	/// bits.
-	///
-	/// The span information is the number of elements in the region that hold
-	/// live bits, and the position of the tail marker after the live bits.
-	///
-	/// This forwards to [`BitEnd::span`], as the computation is identical for
-	/// the two types. Beginning a span at any `Idx` is equivalent to beginning
-	/// it at the tail of a previous span.
-	///
-	/// # Parameters
-	///
-	/// - `self`: The start bit of the span.
-	/// - `len`: The number of bits in the span.
-	///
-	/// # Returns
-	///
-	/// - `.0`: The number of elements, starting in the element that contains
-	///   `self`, that contain live bits of the span.
-	/// - `.1`: The tail counter of the span’s end point.
-	///
-	/// [`BitEnd::span`]: crate::index::BitEnd::span
-	pub(crate) fn span(self, len: usize) -> (usize, BitEnd<R>) { unreachable!() 
-
-}
 }
 
 impl<R> Binary for BitIdx<R>
@@ -516,54 +438,6 @@ where R: BitRegister
 			.map(|tail| unsafe { BitEnd::new_unchecked(tail) })
 	}
 
-	/// Computes the span information for a region.
-	///
-	/// The computed span of `len` bits begins at `self` and extends upwards in
-	/// memory. The return value is the number of memory elements that contain
-	/// bits of the span, and the first dead bit after the span.
-	///
-	/// ## Parameters
-	///
-	/// - `self`: A dead bit which is used as the first live bit of the new
-	///   span.
-	/// - `len`: The number of live bits in the span starting at `self`.
-	///
-	/// ## Returns
-	///
-	/// - `.0`: The number of `R` elements that contain live bits in the
-	///   computed span.
-	/// - `.1`: The dead-bit tail index ending the computed span.
-	///
-	/// ## Behavior
-	///
-	/// If `len` is `0`, this returns `(0, self)`, as the span has no live bits.
-	/// If `self` is [`BitEnd::MAX`], then the new region starts at
-	/// [`BitIdx::MIN`] in the next element.
-	///
-	/// [`BitEnd::MAX`]: Self::MAX
-	/// [`BitIdx::MIN`]: Self::MIN
-	pub(crate) fn span(self, len: usize) -> (usize, Self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<R> Binary for BitEnd<R>

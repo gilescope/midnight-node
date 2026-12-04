@@ -39,11 +39,6 @@ impl<T> Config for T where
 {
 }
 
-fn init_block<T: Config>(block_num: u32) { unreachable!() 
-
-
-
-}
 
 #[benchmarks]
 mod benchmarks {

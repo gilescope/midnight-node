@@ -48,58 +48,6 @@ impl<T> Single<T> {
         }
     }
 
-    /// Attempts to push an item into the queue, displacing another if necessary.
-    pub fn force_push(&self, value: T) -> Result<Option<T>, ForcePushError<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Attempts to pop an item from the queue.
     pub fn pop(&self) -> Result<T, PopError> {

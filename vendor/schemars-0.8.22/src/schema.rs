@@ -35,16 +35,6 @@ impl Schema {
         SchemaObject::new_ref(reference).into()
     }
 
-    /// Returns `true` if `self` is a `$ref` schema.
-    ///
-    /// If `self` is a [`SchemaObject`] with `Some` [`reference`](struct.SchemaObject.html#structfield.reference) set, this returns `true`.
-    /// Otherwise, returns `false`.
-    pub fn is_ref(&self) -> bool { unreachable!() 
-
-
-
-
-}
 
     /// Converts the given schema (if it is a boolean schema) into an equivalent schema object.
     ///
@@ -223,13 +213,6 @@ impl SchemaObject {
         }
     }
 
-    /// Returns `true` if `self` is a `$ref` schema.
-    ///
-    /// If `self` has `Some` [`reference`](struct.SchemaObject.html#structfield.reference) set, this returns `true`.
-    /// Otherwise, returns `false`.
-    pub fn is_ref(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns `true` if `self` accepts values of the given type, according to the [`instance_type`](struct.SchemaObject.html#structfield.instance_type) field.
     ///

@@ -11,19 +11,6 @@ use crate::version::TLS13;
 pub struct HkdfExpanderUsingHmac(Box<dyn hmac::Key>);
 
 impl HkdfExpanderUsingHmac {
-    fn expand_unchecked(&self, info: &[&[u8]], output: &mut [u8]) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl HkdfExpander for HkdfExpanderUsingHmac {

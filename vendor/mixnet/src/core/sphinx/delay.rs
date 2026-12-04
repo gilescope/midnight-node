@@ -42,27 +42,7 @@ impl Delay {
 
 }
 
-	/// Returns a random delay sampled from an exponential distribution with mean 1. `seed`
-	/// provides the entropy.
-	pub fn exp(seed: &DelaySeed) -> Self { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Convert the unitless delay into a [`Duration`] by multiplying by `unit`. For delays
-	/// calculated by different parties to match, they must all agree on `unit`!
-	pub fn to_duration(self, unit: Duration) -> Duration { unreachable!() 
-
-}
 }
 
 // Delays are never NaN

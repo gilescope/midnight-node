@@ -97,37 +97,4 @@ define_custom_string_owned! {
 }
 
 impl<S: Spec> RiQueryStr<S> {
-    /// Creates a new `&RiQueryStr` from the query part prefixed by `?`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::types::IriQueryStr;
-    /// assert!(IriQueryStr::from_prefixed("?").is_ok());
-    /// assert!(IriQueryStr::from_prefixed("?foo").is_ok());
-    /// assert!(IriQueryStr::from_prefixed("?foo/bar").is_ok());
-    /// assert!(IriQueryStr::from_prefixed("?/foo/bar").is_ok());
-    /// assert!(IriQueryStr::from_prefixed("?//foo/bar").is_ok());
-    /// assert!(IriQueryStr::from_prefixed("?https://user:pass@example.com:8080").is_ok());
-    /// assert!(IriQueryStr::from_prefixed("?https://example.com/").is_ok());
-    /// // Question sign `?` can appear in an IRI query.
-    /// assert!(IriQueryStr::from_prefixed("?query?again").is_ok());
-    ///
-    /// // `<` and `>` cannot directly appear in an IRI.
-    /// assert!(IriQueryStr::from_prefixed("?<not allowed>").is_err());
-    /// // Broken percent encoding cannot appear in an IRI.
-    /// assert!(IriQueryStr::new("?%").is_err());
-    /// assert!(IriQueryStr::new("?%GG").is_err());
-    /// // `?` prefix is expected.
-    /// assert!(IriQueryStr::from_prefixed("").is_err());
-    /// assert!(IriQueryStr::from_prefixed("foo").is_err());
-    /// // Hash sign `#` cannot appear in an IRI query.
-    /// assert!(IriQueryStr::from_prefixed("?#hash").is_err());
-    /// ```
-    pub fn from_prefixed(s: &str) -> Result<&Self, Error> { unreachable!() 
-
-
-
-
-}
 }

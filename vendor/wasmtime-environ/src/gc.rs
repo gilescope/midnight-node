@@ -288,14 +288,6 @@ impl GcLayout {
         }
     }
 
-    /// Get the underlying `GcExceptionLayout`, or panic.
-    #[track_caller]
-    pub fn unwrap_exception(&self) -> &GcExceptionLayout { unreachable!() 
-
-
-
-
-}
 }
 
 /// The layout of a GC-managed array.

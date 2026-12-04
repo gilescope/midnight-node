@@ -26,124 +26,18 @@ pub struct CircuitRunner;
 
 /// Circuit runner methods for Mock Prover
 impl CircuitRunner {
-    /// Preprocess inputs, synthesize, prove and verify the circuit using Mock Prover
-    pub fn mocked_preprocess_inputs_synthesize_prove_and_verify(
-        input: &String,
-        key: &String,
-        expected: &String,
-    ) { unreachable!() 
-
-
-
-
-
-}
-
-    /// Verify the circuit using Mock Prover
-    pub fn verify_mock_prover(prover: MockProver<Fq>) { unreachable!() 
-
-}
-
-    /// Create and run the Mock Prover using public inputs
-    pub fn mock_prove_with_public_inputs_ref(
-        expected_output_fields: &[Fq],
-        circuit: &Blake2bCircuit<Fq>,
-    ) -> MockProver<Fq> { unreachable!() 
-
-}
-
-    /// Create circuit for the given inputs
-    pub fn create_circuit_for_inputs(
-        input_values: Vec<Value<Fq>>,
-        input_size: usize,
-        key_values: Vec<Value<Fq>>,
-        key_size: usize,
-        output_size: usize,
-    ) -> Blake2bCircuit<Fq> { unreachable!() 
-
-}
-
-    /// Create circuit for the given inputs. In this function the inputs are packed in a
-    /// Blake2bCircuitInputs struct to avoid passing multiple parameters to the function
-    pub fn create_circuit_for_packed_inputs(ci: Blake2bCircuitInputs) -> Blake2bCircuit<Fq> { unreachable!() 
-
-}
-
-    /// Convert the input, key and expected output in byte blocks
-    /// For the input and key, blocks are made of values, since they are private inputs of the
-    /// circuit
-    pub fn prepare_parameters_for_test(
-        input: &String,
-        key: &String,
-        expected: &String,
-    ) -> Blake2bCircuitInputs { unreachable!() 
 
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Convert the expected output of the circuit in byte blocks
-    pub fn formed_output_block_for(output: &String) -> ([u8; 64], usize) { unreachable!() 
-
-
-
-}
 }
 
 /// Circuit runner methods for Real Prover
 impl CircuitRunner {
-    /// Preprocess inputs, synthesize, prove and verify the circuit using a real prover
-    pub fn real_preprocess_inputs_synthesize_prove_and_verify(
-        input: String,
-        out: String,
-        key: String,
-    ) -> Result<(), Error> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-}
-
-    /// Create the verifying key for the given circuit and parameters
-    pub fn create_vk(
-        circuit: &Blake2bCircuit<Fq>,
-        params: &ParamsKZG<Bls12>,
-    ) -> VerifyingKey<Fq, KZGCommitmentScheme<Bls12>> { unreachable!() 
-
-}
-
-    /// Create the proving key for the given circuit and parameters
-    pub fn create_pk(
-        circuit: &Blake2bCircuit<Fq>,
-        vk: VerifyingKey<Fq, KZGCommitmentScheme<Bls12>>,
-    ) -> ProvingKey<Fq, KZGCommitmentScheme<Bls12>> { unreachable!() 
-
-}
 
     /// Create the proof for the given circuit and parameters
     pub fn create_proof(
@@ -166,24 +60,4 @@ impl CircuitRunner {
 
 }
 
-    /// Verify the proof for the given circuit and parameters
-    pub fn verify(
-        expected_output_fields: &[Fq],
-        params: &ParamsKZG<Bls12>,
-        pk: ProvingKey<Fq, KZGCommitmentScheme<Bls12>>,
-        proof: &[u8],
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

@@ -47,63 +47,10 @@ impl LinesCodec {
 
 }
 
-    /// Returns a `LinesCodec` with a maximum line length limit.
-    ///
-    /// If this is set, calls to `LinesCodec::decode` will return a
-    /// [`LinesCodecError`] when a line exceeds the length limit. Subsequent calls
-    /// will discard up to `limit` bytes from that line until a newline
-    /// character is reached, returning `None` until the line over the limit
-    /// has been fully discarded. After that point, calls to `decode` will
-    /// function as normal.
-    ///
-    /// # Note
-    ///
-    /// Setting a length limit is highly recommended for any `LinesCodec` which
-    /// will be exposed to untrusted input. Otherwise, the size of the buffer
-    /// that holds the line currently being read is unbounded. An attacker could
-    /// exploit this unbounded buffer by sending an unbounded amount of input
-    /// without any `\n` characters, causing unbounded memory consumption.
-    ///
-    /// [`LinesCodecError`]: crate::codec::LinesCodecError
-    pub fn new_with_max_length(max_length: usize) -> Self { unreachable!() 
-
-
-
 
 }
 
-    /// Returns the maximum line length when decoding.
-    ///
-    /// ```
-    /// use std::usize;
-    /// use tokio_util::codec::LinesCodec;
-    ///
-    /// let codec = LinesCodec::new();
-    /// assert_eq!(codec.max_length(), usize::MAX);
-    /// ```
-    /// ```
-    /// use tokio_util::codec::LinesCodec;
-    ///
-    /// let codec = LinesCodec::new_with_max_length(256);
-    /// assert_eq!(codec.max_length(), 256);
-    /// ```
-    pub fn max_length(&self) -> usize { unreachable!() 
 
-}
-}
-
-fn utf8(buf: &[u8]) -> Result<&str, io::Error> { unreachable!() 
-
-
-}
-
-fn without_carriage_return(s: &[u8]) -> &[u8] { unreachable!() 
-
-
-
-
-
-}
 
 impl Decoder for LinesCodec {
     type Item = String;

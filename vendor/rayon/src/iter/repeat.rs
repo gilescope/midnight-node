@@ -35,29 +35,7 @@ impl<T> Repeat<T>
 where
     T: Clone + Send,
 {
-    /// Takes only `n` repeats of the element, similar to the general
-    /// [`take()`].
-    ///
-    /// The resulting `RepeatN` is an `IndexedParallelIterator`, allowing
-    /// more functionality than `Repeat` alone.
-    ///
-    /// [`take()`]: IndexedParallelIterator::take()
-    pub fn take(self, n: usize) -> RepeatN<T> { unreachable!() 
 
-}
-
-    /// Iterates tuples, repeating the element with items from another
-    /// iterator, similar to the general [`zip()`].
-    ///
-    /// [`zip()`]: IndexedParallelIterator::zip()
-    pub fn zip<Z>(self, zip_op: Z) -> Zip<RepeatN<T>, Z::Iter>
-    where
-        Z: IntoParallelIterator<Iter: IndexedParallelIterator>,
-    { unreachable!() 
-
-
-
-}
 }
 
 impl<T> ParallelIterator for Repeat<T>

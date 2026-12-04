@@ -47,23 +47,6 @@ impl fmt::Write for ByteBufWriter<'_> {
 }
 }
 
-/// Writes to the bytes buffer.
-pub fn write_to_slice<'a, T: fmt::Display>(
-    buf: &'a mut [u8],
-    value: &T,
-) -> Result<&'a str, CapacityOverflowError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Writer that fails (not panics) on OOM.
 #[cfg(feature = "alloc")]

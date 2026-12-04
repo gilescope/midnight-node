@@ -90,10 +90,6 @@ impl Lookup {
 
 }
 
-    /// Returns a borrowed iterator of the returned IPs
-    pub fn record_iter(&self) -> LookupRecordIter<'_> { unreachable!() 
-
-}
 
     /// Returns the `Instant` at which this `Lookup` is no longer valid.
     pub fn valid_until(&self) -> Instant {
@@ -333,19 +329,7 @@ impl SrvLookup {
 
 }
 
-    /// Returns the list of IPs associated with the SRV record.
-    ///
-    /// *Note*: That Hickory DNS performs a recursive lookup on SRV records for IPs if they were not included in the original request. If there are no IPs associated to the result, a subsequent query for the IPs via the `srv.target()` should not resolve to the IPs.
-    pub fn ip_iter(&self) -> LookupIpIter<'_> { unreachable!() 
 
-}
-
-    /// Return a reference to the inner lookup
-    ///
-    /// This can be useful for getting all records from the request
-    pub fn as_lookup(&self) -> &Lookup { unreachable!() 
-
-}
 }
 
 impl From<Lookup> for SrvLookup {

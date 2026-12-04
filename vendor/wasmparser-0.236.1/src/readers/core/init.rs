@@ -36,15 +36,7 @@ impl<'a> ConstExpr<'a> {
 
 }
 
-    /// Gets a binary reader for the initialization expression.
-    pub fn get_binary_reader(&self) -> BinaryReader<'a> { unreachable!() 
 
-}
-
-    /// Gets an operators parser for the initialization expression.
-    pub fn get_operators_reader(&self) -> OperatorsReader<'a> { unreachable!() 
-
-}
 }
 
 impl<'a> FromReader<'a> for ConstExpr<'a> {

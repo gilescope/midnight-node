@@ -66,19 +66,7 @@ where
 
 }
 
-    /// Extract the wrapped [`Service`].
-    pub(crate) fn take_service(self: Pin<&mut Self>) -> Svc { unreachable!() 
 
-
-
-
-}
-
-    pub(crate) fn unordered(mut self) -> super::CallAllUnordered<Svc, S> { unreachable!() 
-
-
-
-}
 }
 
 impl<Svc, S, Q> Stream for CallAll<Svc, S, Q>

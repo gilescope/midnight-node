@@ -388,9 +388,6 @@ impl core::default::Default for WasmMetadata {
 }
 }
 
-fn decode_field(field: &[u8]) -> &str { unreachable!() 
-
-}
 
 /// Span or Event Attributes
 #[derive(Encode, Decode, Clone, Debug)]

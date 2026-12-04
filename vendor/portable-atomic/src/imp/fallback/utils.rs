@@ -125,41 +125,5 @@ impl Backoff {
         Self { step: 0 }
     }
 
-    #[inline]
-    pub(crate) fn snooze(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
-#[inline]
-pub(crate) fn sc_fence() { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

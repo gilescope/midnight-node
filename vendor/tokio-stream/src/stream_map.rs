@@ -482,34 +482,6 @@ impl<K, V> StreamMap<K, V> {
         None
     }
 
-    /// Returns `true` if the map contains a stream for the specified key.
-    ///
-    /// The key may be any borrowed form of the map's key type, but `Hash` and
-    /// `Eq` on the borrowed form must match those for the key type.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use tokio_stream::{StreamMap, pending};
-    ///
-    /// let mut map = StreamMap::new();
-    /// map.insert(1, pending::<i32>());
-    /// assert_eq!(map.contains_key(&1), true);
-    /// assert_eq!(map.contains_key(&2), false);
-    /// ```
-    pub fn contains_key<Q>(&self, k: &Q) -> bool
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<K, V> StreamMap<K, V>
@@ -567,103 +539,7 @@ where
     K: Clone + Unpin,
     V: Stream + Unpin,
 {
-    /// Receives multiple items on this [`StreamMap`], extending the provided `buffer`.
-    ///
-    /// This method returns the number of items that is appended to the `buffer`.
-    ///
-    /// Note that this method does not guarantee that exactly `limit` items
-    /// are received. Rather, if at least one item is available, it returns
-    /// as many items as it can up to the given limit. This method returns
-    /// zero only if the `StreamMap` is empty (or if `limit` is zero).
-    ///
-    /// # Cancel safety
-    ///
-    /// This method is cancel safe. If `next_many` is used as the event in a
-    /// [`tokio::select!`](tokio::select) statement and some other branch
-    /// completes first, it is guaranteed that no items were received on any of
-    /// the underlying streams.
-    pub async fn next_many(&mut self, buffer: &mut Vec<(K, V::Item)>, limit: usize) -> usize { unreachable!() 
 
-}
-
-    /// Polls to receive multiple items on this `StreamMap`, extending the provided `buffer`.
-    ///
-    /// This method returns:
-    /// * `Poll::Pending` if no items are available but the `StreamMap` is not empty.
-    /// * `Poll::Ready(count)` where `count` is the number of items successfully received and
-    ///   stored in `buffer`. This can be less than, or equal to, `limit`.
-    /// * `Poll::Ready(0)` if `limit` is set to zero or when the `StreamMap` is empty.
-    ///
-    /// Note that this method does not guarantee that exactly `limit` items
-    /// are received. Rather, if at least one item is available, it returns
-    /// as many items as it can up to the given limit. This method returns
-    /// zero only if the `StreamMap` is empty (or if `limit` is zero).
-    pub fn poll_next_many(
-        &mut self,
-        cx: &mut Context<'_>,
-        buffer: &mut Vec<(K, V::Item)>,
-        limit: usize,
-    ) -> Poll<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<K, V> Stream for StreamMap<K, V>

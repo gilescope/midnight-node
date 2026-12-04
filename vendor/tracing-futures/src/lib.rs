@@ -386,25 +386,13 @@ where
 }
 
 impl<T> Instrumented<T> {
-    /// Borrows the `Span` that this type is instrumented by.
-    pub fn span(&self) -> &Span { unreachable!() 
 
-}
-
-    /// Mutably borrows the `Span` that this type is instrumented by.
-    pub fn span_mut(&mut self) -> &mut Span { unreachable!() 
-
-}
 
     /// Borrows the wrapped type.
     pub fn inner(&self) -> &T { unreachable!() 
 
 }
 
-    /// Mutably borrows the wrapped type.
-    pub fn inner_mut(&mut self) -> &mut T { unreachable!() 
-
-}
 
     /// Get a pinned reference to the wrapped type.
     #[cfg(feature = "std-future")]

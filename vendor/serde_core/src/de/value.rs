@@ -1025,21 +1025,6 @@ where
     I: Iterator,
     E: de::Error,
 {
-    /// Check for remaining elements after passing a `SeqDeserializer` to
-    /// `Visitor::visit_seq`.
-    pub fn end(self) -> Result<(), E> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'de, I, T, E> de::Deserializer<'de> for SeqDeserializer<I, E>
@@ -1259,21 +1244,6 @@ where
     I::Item: private::Pair,
     E: de::Error,
 {
-    /// Check for remaining elements after passing a `MapDeserializer` to
-    /// `Visitor::visit_map`.
-    pub fn end(self) -> Result<(), E> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'de, I, E> MapDeserializer<'de, I, E>
@@ -1281,15 +1251,6 @@ where
     I: Iterator,
     I::Item: private::Pair,
 {
-    fn next_pair(&mut self) -> Option<(First<I::Item>, Second<I::Item>)> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<'de, I, E> de::Deserializer<'de> for MapDeserializer<'de, I, E>
@@ -1739,14 +1700,6 @@ mod private {
         marker: PhantomData<E>,
     }
 
-    pub fn unit_only<T, E>(t: T) -> (T, UnitOnly<E>) { unreachable!() 
-
-
-
-
-
-
-}
 
     impl<'de, E> de::VariantAccess<'de> for UnitOnly<E>
     where
@@ -1797,9 +1750,6 @@ mod private {
         map: A,
     }
 
-    pub fn map_as_enum<A>(map: A) -> MapAsEnum<A> { unreachable!() 
-
-}
 
     impl<'de, A> VariantAccess<'de> for MapAsEnum<A>
     where

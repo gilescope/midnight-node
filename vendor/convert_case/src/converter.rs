@@ -149,46 +149,8 @@ impl Converter {
 
 }
 
-    /// Adds a boundary to the list of boundaries.
-    /// ```
-    /// # use convert_case::{Boundary, Case, Converter};
-    /// let conv = Converter::new()
-    ///     .from_case(Case::Title)
-    ///     .add_boundary(Boundary::Hyphen)
-    ///     .to_case(Case::Snake);
-    /// assert_eq!("my_biography___video_1", conv.convert("My Biography - Video 1"))
-    /// ```
-    pub fn add_boundary(mut self, b: Boundary) -> Self { unreachable!() 
 
 
-}
-
-    /// Adds a vector of boundaries to the list of boundaries.
-    /// ```
-    /// # use convert_case::{Boundary, Case, Converter};
-    /// let conv = Converter::new()
-    ///     .from_case(Case::Kebab)
-    ///     .to_case(Case::Title)
-    ///     .add_boundaries(&[Boundary::Underscore, Boundary::LowerUpper]);
-    /// assert_eq!("2020 10 First Day", conv.convert("2020-10_firstDay"));
-    /// ```
-    pub fn add_boundaries(mut self, bs: &[Boundary]) -> Self { unreachable!() 
-
-
-}
-
-    /// Removes a boundary from the list of boundaries if it exists.
-    /// ```
-    /// # use convert_case::{Boundary, Case, Converter};
-    /// let conv = Converter::new()
-    ///     .remove_boundary(Boundary::Acronym)
-    ///     .to_case(Case::Kebab);
-    /// assert_eq!("httprequest-parser", conv.convert("HTTPRequest_parser"));
-    /// ```
-    pub fn remove_boundary(mut self, b: Boundary) -> Self { unreachable!() 
-
-
-}
 
     /// Removes all the provided boundaries from the list of boundaries if it exists.
     /// ```
@@ -205,34 +167,7 @@ impl Converter {
 
 }
 
-    /// Sets the delimeter.
-    /// ```
-    /// # use convert_case::{Case, Converter};
-    /// let conv = Converter::new()
-    ///     .to_case(Case::Snake)
-    ///     .set_delim(".");
-    /// assert_eq!("lower.with.dots", conv.convert("LowerWithDots"));
-    /// ```
-    pub fn set_delim<T>(mut self, d: T) -> Self
-    where
-        T: ToString,
-    { unreachable!() 
 
-
-}
-
-    /// Sets the pattern.
-    /// ```
-    /// # use convert_case::{Case, Converter, Pattern};
-    /// let conv = Converter::new()
-    ///     .set_delim("_")
-    ///     .set_pattern(Pattern::Sentence);
-    /// assert_eq!("Bjarne_case", conv.convert("BJARNE CASE"));
-    /// ```
-    pub fn set_pattern(mut self, p: Pattern) -> Self { unreachable!() 
-
-
-}
 }
 
 #[cfg(test)]

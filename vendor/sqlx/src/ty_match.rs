@@ -118,9 +118,6 @@ impl<T, U> MatchBorrowExt for &'_ MatchBorrow<T, U> {
     type Matched = U;
 }
 
-pub fn conjure_value<T>() -> T { unreachable!() 
-
-}
 
 pub fn dupe_value<T>(_t: &T) -> T { unreachable!() 
 

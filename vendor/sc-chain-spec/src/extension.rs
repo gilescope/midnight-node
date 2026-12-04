@@ -191,18 +191,6 @@ where
 
 }
 
-	/// Return a set of parameters for `Group` including all forks up to `block` (inclusive).
-	pub fn at_block(&self, block: B) -> T { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<B, T> IsForks for Forks<B, T>
@@ -218,23 +206,6 @@ impl<B: Ord + Clone, T: Group + Extension> Forks<B, T>
 where
 	T::Fork: Extension,
 {
-	/// Get forks definition for a subset of this extension.
-	///
-	/// Returns the `Forks` struct, but limited to a particular type
-	/// within the extension.
-	pub fn for_type<X>(&self) -> Option<Forks<B, X>>
-	where
-		X: Group + 'static,
-	{ unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 impl<B, E> Extension for Forks<B, E>

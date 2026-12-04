@@ -101,10 +101,6 @@ impl EncodeError {
         }
     }
 
-    /// Returns the required buffer capacity to encode the message.
-    pub fn required_capacity(&self) -> usize { unreachable!() 
-
-}
 
     /// Returns the remaining length in the provided buffer at the time of encoding.
     pub fn remaining(&self) -> usize { unreachable!() 

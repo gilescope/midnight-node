@@ -96,10 +96,6 @@ pub struct TypedArenaKey<T: ?Sized, H: WellBehavedHasher> {
 }
 
 impl<T, H: WellBehavedHasher> TypedArenaKey<T, H> {
-    /// Returns the referenced children that are *not* directly embedded in this node.
-    pub fn refs(&self) -> Vec<&ArenaHash<H>> { unreachable!() 
-
-}
 }
 
 impl<T, H: WellBehavedHasher> From<TypedArenaKey<T, H>> for ArenaKey<H> {
@@ -287,20 +283,6 @@ impl<'de, H: Digest> serde::Deserialize<'de> for ArenaHash<H> {
 }
 
 impl<H: Digest> ArenaHash<H> {
-    /// Create an `ArenaHash` from bytes.
-    ///
-    /// Useful for `printf` debugging of tests.
-    ///
-    /// The bytes don't need to be as long as the key's internal byte array; the
-    /// unspecified values will be filled in with zeros.
-    pub(crate) fn _from_bytes(bs: &[u8]) -> Self { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 #[derive(Debug, Clone, Storable, Serializable)]
@@ -677,10 +659,6 @@ impl<D: DB> Arena<D> {
         RefCell::borrow_mut(sp_cache).insert(cache_key, Arc::downgrade(&arc));
     }
 
-    /// Returns the number of unique elements stored in the Arena
-    pub fn size(&self) -> usize { unreachable!() 
-
-}
 
     /// Try to build an eager Sp from the Sp cache, returning `None` if the
     /// needed object is not available.
@@ -1578,25 +1556,6 @@ impl<T: ?Sized, D: DB> Clone for Sp<T, D> {
 }
 
 impl<D: DB> Sp<dyn Any + Send + Sync, D> {
-    /// Downcasts this dynamically typed pointer to a concrete type, if possible.
-    pub fn downcast<T: Any + Send + Sync>(&self) -> Option<Sp<T, D>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Downcasts this dynamically typed pointer to a concrete type, but pushes through the cast
     /// regardless of the underlying type.
@@ -2244,26 +2203,7 @@ pub mod bin_tree {
 pub mod test_helpers {
     use super::*;
 
-    /// Get the root count of key.
-    pub fn get_root_count<D: DB>(arena: &Arena<D>, key: &ArenaHash<D::Hasher>) -> u32 { unreachable!() 
 
-}
-
-    /// Read the `sp_cache`.
-    ///
-    /// # Safety
-    ///
-    /// The `Arc` returned here *must* be dropped before the `Sp` itself is to ensure proper cache
-    /// cleanup. A failure to do so could lead to the de-allocation of the value *not* leading to
-    /// the value being removed from the cache, as `Sp`'s rely on the `Arc` reference count to
-    /// determine if this cleanup should be performed. This requires the last drop to be an `Sp`
-    /// drop, not just an `Arc` drop.
-    pub fn read_sp_cache<D: DB, T: Storable<D>>(
-        arena: &Arena<D>,
-        key: &ArenaHash<D::Hasher>,
-    ) -> Option<Arc<T>> { unreachable!() 
-
-}
 }
 
 #[cfg(test)]

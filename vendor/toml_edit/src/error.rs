@@ -57,15 +57,7 @@ impl TomlError {
 
 }
 
-    /// What went wrong
-    pub fn message(&self) -> &str { unreachable!() 
 
-}
-
-    /// The start/end index into the original document where the error occurred
-    pub fn span(&self) -> Option<std::ops::Range<usize>> { unreachable!() 
-
-}
 
     #[cfg(feature = "serde")]
     pub(crate) fn set_span(&mut self, span: Option<std::ops::Range<usize>>) { unreachable!() 
@@ -154,34 +146,6 @@ impl std::fmt::Display for TomlError {
 
 impl std::error::Error for TomlError {}
 
-fn translate_position(input: &[u8], index: usize) -> (usize, usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(feature = "parse")]
 pub(crate) struct TomlSink<'i, S> {

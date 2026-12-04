@@ -106,17 +106,7 @@ pub unsafe fn ioctl<F: AsFd, I: Ioctl>(fd: F, mut ioctl: I) -> Result<I::Output>
 
 }
 
-unsafe fn _ioctl(fd: BorrowedFd<'_>, request: Opcode, arg: *mut c::c_void) -> Result<IoctlOutput> { unreachable!() 
 
-}
-
-unsafe fn _ioctl_readonly(
-    fd: BorrowedFd<'_>,
-    request: Opcode,
-    arg: *mut c::c_void,
-) -> Result<IoctlOutput> { unreachable!() 
-
-}
 
 /// A trait defining the properties of an `ioctl` command.
 ///

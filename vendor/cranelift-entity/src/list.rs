@@ -115,25 +115,8 @@ impl<T: EntityRef + ReservedValue> Default for ListPool<T> {
 /// Each power of two is assigned a size class number, so the size is `4 << SizeClass`.
 type SizeClass = u8;
 
-/// Get the size of a given size class. The size includes the length field, so the maximum list
-/// length is one less than the class size.
-#[inline]
-fn sclass_size(sclass: SizeClass) -> usize { unreachable!() 
 
-}
 
-/// Get the size class to use for a given list length.
-/// This always leaves room for the length element in addition to the list elements.
-#[inline]
-fn sclass_for_length(len: usize) -> SizeClass { unreachable!() 
-
-}
-
-/// Is `len` the minimum length in its size class?
-#[inline]
-fn is_sclass_min_length(len: usize) -> bool { unreachable!() 
-
-}
 
 impl<T: EntityRef + ReservedValue> ListPool<T> {
     /// Create a new list pool.
@@ -144,13 +127,6 @@ impl<T: EntityRef + ReservedValue> ListPool<T> {
 
 }
 
-    /// Create a new list pool with the given capacity for data pre-allocated.
-    pub fn with_capacity(len: usize) -> Self { unreachable!() 
-
-
-
-
-}
 
     /// Get the capacity of this pool. This will be somewhat higher
     /// than the total length of lists that can be stored without
@@ -173,98 +149,10 @@ impl<T: EntityRef + ReservedValue> ListPool<T> {
 
 }
 
-    /// Read the length of a list field, if it exists.
-    fn len_of(&self, list: &EntityList<T>) -> Option<usize> { unreachable!() 
 
 
 
 
-
-
-
-
-}
-
-    /// Allocate a storage block with a size given by `sclass`.
-    ///
-    /// Returns the first index of an available segment of `self.data` containing
-    /// `sclass_size(sclass)` elements. The allocated memory is filled with reserved
-    /// values.
-    fn alloc(&mut self, sclass: SizeClass) -> usize { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Free a storage block with a size given by `sclass`.
-    ///
-    /// This must be a block that was previously allocated by `alloc()` with the same size class.
-    fn free(&mut self, block: usize, sclass: SizeClass) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns two mutable slices representing the two requested blocks.
-    ///
-    /// The two returned slices can be longer than the blocks. Each block is located at the front
-    /// of the respective slice.
-    fn mut_slices(&mut self, block0: usize, block1: usize) -> (&mut [T], &mut [T]) { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Reallocate a block to a different size class.
-    ///
-    /// Copy `elems_to_copy` elements from the old to the new block.
-    fn realloc(
-        &mut self,
-        block: usize,
-        from_sclass: SizeClass,
-        to_sclass: SizeClass,
-        elems_to_copy: usize,
-    ) -> usize { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T: EntityRef + ReservedValue> EntityList<T> {
@@ -303,11 +191,6 @@ impl<T: EntityRef + ReservedValue> EntityList<T> {
 
 }
 
-    /// Returns `true` if the list is valid
-    pub fn is_valid(&self, pool: &ListPool<T>) -> bool { unreachable!() 
-
-
-}
 
     /// Get the list as a slice.
     pub fn as_slice<'a>(&self, pool: &'a ListPool<T>) -> &'a [T] { unreachable!() 
@@ -323,14 +206,6 @@ impl<T: EntityRef + ReservedValue> EntityList<T> {
 
 }
 
-    /// Get the first element from the list.
-    pub fn first(&self, pool: &ListPool<T>) -> Option<T> { unreachable!() 
-
-
-
-
-
-}
 
     /// Get the list as a mutable slice.
     pub fn as_mut_slice<'a>(&'a mut self, pool: &'a mut ListPool<T>) -> &'a mut [T] { unreachable!() 
@@ -346,23 +221,6 @@ impl<T: EntityRef + ReservedValue> EntityList<T> {
 
 }
 
-    /// Create a deep clone of the list, which does not alias the original list.
-    pub fn deep_clone(&self, pool: &mut ListPool<T>) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Removes all elements from the list.
     ///
@@ -377,12 +235,6 @@ impl<T: EntityRef + ReservedValue> EntityList<T> {
 
 }
 
-    /// Take all elements from this list and return them as a new list. Leave this list empty.
-    ///
-    /// This is the equivalent of `Option::take()`.
-    pub fn take(&mut self) -> Self { unreachable!() 
-
-}
 
     /// Appends an element to the back of the list.
     /// Returns the index where the element was inserted.
@@ -417,50 +269,7 @@ impl<T: EntityRef + ReservedValue> EntityList<T> {
 
 }
 
-    /// Grow list by adding `count` reserved-value elements at the end.
-    ///
-    /// Returns a mutable slice representing the whole list.
-    fn grow<'a>(&'a mut self, count: usize, pool: &'a mut ListPool<T>) -> &'a mut [T] { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Constructs a list from an iterator.
-    pub fn from_iter<I>(elements: I, pool: &mut ListPool<T>) -> Self
-    where
-        I: IntoIterator<Item = T>,
-    { unreachable!() 
-
-
-
-}
 
     /// Appends multiple elements to the back of the list.
     pub fn extend<I>(&mut self, elements: I, pool: &mut ListPool<T>)
@@ -483,47 +292,6 @@ impl<T: EntityRef + ReservedValue> EntityList<T> {
 
 }
 
-    /// Copies a slice from an entity list in the same pool to a position in this one.
-    ///
-    /// Will panic if `self` is the same list as `other`.
-    pub fn copy_from(
-        &mut self,
-        other: &Self,
-        slice: impl core::ops::RangeBounds<usize>,
-        index: usize,
-        pool: &mut ListPool<T>,
-    ) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Inserts an element as position `index` in the list, shifting all elements after it to the
     /// right.
@@ -544,25 +312,6 @@ impl<T: EntityRef + ReservedValue> EntityList<T> {
 
 }
 
-    /// Removes the last element from the list.
-    fn remove_last(&mut self, len: usize, pool: &mut ListPool<T>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Removes the element at position `index` from the list. Potentially linear complexity.
     pub fn remove(&mut self, index: usize, pool: &mut ListPool<T>) { unreachable!() 
@@ -625,19 +374,6 @@ impl<T: EntityRef + ReservedValue> EntityList<T> {
 
 }
 
-    /// Grow the list by inserting `count` elements at `index`.
-    ///
-    /// The new elements are not initialized, they will contain whatever happened to be in memory.
-    /// Since the memory comes from the pool, this will be either zero entity references or
-    /// whatever where in a previously deallocated list.
-    pub fn grow_at(&mut self, index: usize, count: usize, pool: &mut ListPool<T>) { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

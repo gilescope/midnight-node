@@ -175,24 +175,6 @@ impl HandshakeState {
         Ok(dh_out)
     }
 
-    /// This method will return `true` if the *previous* write payload was encrypted.
-    ///
-    /// See [Payload Security Properties](https://noiseprotocol.org/noise.html#payload-security-properties)
-    /// for more information on the specific properties of your chosen handshake pattern.
-    ///
-    /// # Examples
-    ///
-    /// ```rust,ignore
-    /// let mut session = Builder::new("Noise_NN_25519_AESGCM_SHA256".parse()?)
-    ///     .build_initiator()?;
-    ///
-    /// // write message...
-    ///
-    /// assert!(session.was_write_payload_encrypted());
-    /// ```
-    pub fn was_write_payload_encrypted(&self) -> bool { unreachable!() 
-
-}
 
     /// Construct a message from `payload` (and pending handshake tokens if in handshake state),
     /// and writes it to the `message` buffer.
@@ -451,24 +433,6 @@ impl HandshakeState {
         Ok(payload_len)
     }
 
-    /// Set the preshared key at the specified location. It is up to the caller
-    /// to correctly set the location based on the specified handshake - Snow
-    /// won't stop you from placing a PSK in an unused slot.
-    ///
-    /// # Errors
-    ///
-    /// Will result in `Error::Input` if the PSK is not the right length or the location is out of bounds.
-    pub fn set_psk(&mut self, location: usize, key: &[u8]) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Get the remote party's static public key, if available.
     ///
@@ -480,12 +444,6 @@ impl HandshakeState {
         self.rs.get().map(|rs| &rs[..self.dh_len()])
     }
 
-    /// Get the handshake hash.
-    ///
-    /// Returns a slice of length `Hasher.hash_len()` (i.e. HASHLEN for the chosen Hash function).
-    pub fn get_handshake_hash(&self) -> &[u8] { unreachable!() 
-
-}
 
     /// Check if this session was started with the "initiator" role.
     pub fn is_initiator(&self) -> bool {
@@ -497,10 +455,6 @@ impl HandshakeState {
         self.pattern_position == self.message_patterns.len()
     }
 
-    /// Check whether it is our turn to send in the handshake state machine
-    pub fn is_my_turn(&self) -> bool { unreachable!() 
-
-}
 
     /// Perform the split calculation and return the resulting keys.
     ///
@@ -518,10 +472,6 @@ impl HandshakeState {
         self.try_into()
     }
 
-    /// Convert this `HandshakeState` into a `StatelessTransportState` without an internally stored nonce.
-    pub fn into_stateless_transport_mode(self) -> Result<StatelessTransportState, Error> { unreachable!() 
-
-}
 }
 
 impl fmt::Debug for HandshakeState {

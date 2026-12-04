@@ -34,15 +34,7 @@ where
         &self.value
     }
 
-    /// The wrapped value
-    pub fn into_value(self) -> T { unreachable!() 
 
-}
-
-    /// Returns the raw representation, if available.
-    pub fn as_repr(&self) -> Option<&Repr> { unreachable!() 
-
-}
 
     /// Returns the default raw representation.
     #[cfg(feature = "display")]
@@ -80,10 +72,6 @@ where
         &mut self.decor
     }
 
-    /// Returns the surrounding whitespace
-    pub fn decor(&self) -> &Decor { unreachable!() 
-
-}
 
     /// Auto formats the value.
     pub fn fmt(&mut self) { unreachable!() 
@@ -148,10 +136,6 @@ impl Repr {
         }
     }
 
-    /// Access the underlying value
-    pub fn as_raw(&self) -> &RawString { unreachable!() 
-
-}
 
     /// The location within the original document
     ///
@@ -206,10 +190,6 @@ impl Decor {
         self.suffix = None;
     }
 
-    /// Get the prefix.
-    pub fn prefix(&self) -> Option<&RawString> { unreachable!() 
-
-}
 
     #[cfg(feature = "display")]
     pub(crate) fn prefix_encode(
@@ -230,10 +210,6 @@ impl Decor {
         self.prefix = Some(prefix.into());
     }
 
-    /// Get the suffix.
-    pub fn suffix(&self) -> Option<&RawString> { unreachable!() 
-
-}
 
     #[cfg(feature = "display")]
     pub(crate) fn suffix_encode(

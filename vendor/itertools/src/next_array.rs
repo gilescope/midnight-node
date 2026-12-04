@@ -63,29 +63,6 @@ impl<T, const N: usize> ArrayBuilder<T, N> {
         self.len += 1;
     }
 
-    /// Consumes the elements in the `ArrayBuilder` and returns them as an array
-    /// `[T; N]`.
-    ///
-    /// If `self.len() < N`, this returns `None`.
-    pub fn take(&mut self) -> Option<[T; N]> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T, const N: usize> AsMut<[T]> for ArrayBuilder<T, N> {
@@ -119,31 +96,7 @@ impl<T, const N: usize> Drop for ArrayBuilder<T, N> {
 }
 }
 
-/// Assuming all the elements are initialized, get a mutable slice to them.
-///
-/// # Safety
-///
-/// The caller guarantees that the elements `T` referenced by `slice` are in a
-/// valid state.
-unsafe fn slice_assume_init_mut<T>(slice: &mut [MaybeUninit<T>]) -> &mut [T] { unreachable!() 
 
-
-
-
-
-}
-
-/// Equivalent to `it.next_array()`.
-pub(crate) fn next_array<I, const N: usize>(it: &mut I) -> Option<[I::Item; N]>
-where
-    I: Iterator,
-{ unreachable!() 
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod test {

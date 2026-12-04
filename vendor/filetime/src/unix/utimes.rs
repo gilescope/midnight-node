@@ -5,20 +5,8 @@ use std::io;
 use std::os::unix::prelude::*;
 use std::path::Path;
 
-#[allow(dead_code)]
-pub fn set_file_times(p: &Path, atime: FileTime, mtime: FileTime) -> io::Result<()> { unreachable!() 
 
-}
 
-#[allow(dead_code)]
-pub fn set_file_mtime(p: &Path, mtime: FileTime) -> io::Result<()> { unreachable!() 
-
-}
-
-#[allow(dead_code)]
-pub fn set_file_atime(p: &Path, atime: FileTime) -> io::Result<()> { unreachable!() 
-
-}
 
 #[cfg(not(target_env = "uclibc"))]
 #[allow(dead_code)]
@@ -80,10 +68,6 @@ fn get_times(
     Ok(Some(pair))
 }
 
-#[allow(dead_code)]
-pub fn set_symlink_file_times(p: &Path, atime: FileTime, mtime: FileTime) -> io::Result<()> { unreachable!() 
-
-}
 
 pub fn set_times(
     p: &Path,

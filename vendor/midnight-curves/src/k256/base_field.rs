@@ -61,11 +61,6 @@ impl Fp {
 
 }
 
-    /// Normalizes in place.
-    #[inline]
-    pub fn normalize_mut(&mut self) { unreachable!() 
-
-}
 }
 
 // ============================================================================
@@ -73,26 +68,8 @@ impl Fp {
 // ============================================================================
 
 impl Fp {
-    /// Returns true if this element is zero.
-    /// Normalizes before checking to ensure correct result.
-    #[inline]
-    pub fn is_zero(&self) -> Choice { unreachable!() 
 
-}
 
-    /// Returns true if this element is odd.
-    /// Normalizes before checking to ensure correct result.
-    #[inline]
-    pub fn is_odd(&self) -> Choice { unreachable!() 
-
-}
-
-    /// Returns true if this element is even.
-    /// Normalizes before checking to ensure correct result.
-    #[inline]
-    pub fn is_even(&self) -> Choice { unreachable!() 
-
-}
 }
 
 // ============================================================================

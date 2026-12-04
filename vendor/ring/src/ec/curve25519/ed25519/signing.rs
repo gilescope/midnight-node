@@ -37,57 +37,7 @@ pub struct Ed25519KeyPair {
 derive_debug_via_field!(Ed25519KeyPair, stringify!(Ed25519KeyPair), public_key);
 
 impl Ed25519KeyPair {
-    /// Generates a new key pair and returns the key pair serialized as a
-    /// PKCS#8 document.
-    ///
-    /// The PKCS#8 document will be a v2 `OneAsymmetricKey` with the public key,
-    /// as described in [RFC 5958 Section 2]; see [RFC 8410 Section 10.3] for an
-    /// example.
-    ///
-    /// [RFC 5958 Section 2]: https://tools.ietf.org/html/rfc5958#section-2
-    /// [RFC 8410 Section 10.3]: https://tools.ietf.org/html/rfc8410#section-10.3
-    pub fn generate_pkcs8(
-        rng: &dyn rand::SecureRandom,
-    ) -> Result<pkcs8::Document, error::Unspecified> { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-    /// Constructs an Ed25519 key pair by parsing an unencrypted PKCS#8 v2
-    /// Ed25519 private key.
-    ///
-    /// `openssl genpkey -algorithm ED25519` generates PKCS# v1 keys, which
-    /// require the use of `Ed25519KeyPair::from_pkcs8_maybe_unchecked()`
-    /// instead of `Ed25519KeyPair::from_pkcs8()`.
-    ///
-    /// The input must be in PKCS#8 v2 format, and in particular it must contain
-    /// the public key in addition to the private key. `from_pkcs8()` will
-    /// verify that the public key and the private key are consistent with each
-    /// other.
-    ///
-    /// Some early implementations of PKCS#8 v2, including earlier versions of
-    /// *ring* and other implementations, wrapped the public key in the wrong
-    /// ASN.1 tags. Both that incorrect form and the standardized form are
-    /// accepted.
-    ///
-    /// If you need to parse PKCS#8 v1 files (without the public key) then use
-    /// `Ed25519KeyPair::from_pkcs8_maybe_unchecked()` instead.
-    pub fn from_pkcs8(pkcs8: &[u8]) -> Result<Self, error::KeyRejected> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Constructs an Ed25519 key pair by parsing an unencrypted PKCS#8 v1 or v2
     /// Ed25519 private key.

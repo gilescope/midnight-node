@@ -58,41 +58,7 @@ impl<T> NonEmpty<T> {
         &self.head
     }
 
-    /// Get the mutable reference to the first element. Never fails.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use nonempty::NonEmpty;
-    ///
-    /// let mut non_empty = NonEmpty::new(42);
-    /// let head = non_empty.first_mut();
-    /// *head += 1;
-    /// assert_eq!(non_empty.first(), &43);
-    ///
-    /// let mut non_empty = NonEmpty::from((1, vec![4, 2, 3]));
-    /// let head = non_empty.first_mut();
-    /// *head *= 42;
-    /// assert_eq!(non_empty.first(), &42);
-    /// ```
-    pub fn first_mut(&mut self) -> &mut T { unreachable!() 
 
-}
-
-    /// Get the possibly-empty tail of the list.
-    ///
-    /// ```
-    /// use nonempty::NonEmpty;
-    ///
-    /// let non_empty = NonEmpty::new(42);
-    /// assert_eq!(non_empty.tail(), &[]);
-    ///
-    /// let non_empty = NonEmpty::from((1, vec![4, 2, 3]));
-    /// assert_eq!(non_empty.tail(), &[4, 2, 3]);
-    /// ```
-    pub fn tail(&self) -> &[T] { unreachable!() 
-
-}
 
     /// Push an element to the end of the list.
     pub fn push(&mut self, e: T) { unreachable!() 
@@ -145,38 +111,8 @@ impl<T> NonEmpty<T> {
 
 }
 
-    /// Get the last element. Never fails.
-    pub fn last(&self) -> &T { unreachable!() 
 
 
-
-
-}
-
-    /// Get the last element mutably.
-    pub fn last_mut(&mut self) -> &mut T { unreachable!() 
-
-
-
-
-}
-
-    /// Check whether an element is contained in the list.
-    ///
-    /// ```
-    /// use nonempty::NonEmpty;
-    ///
-    /// let mut l = NonEmpty::from((42, vec![36, 58]));
-    ///
-    /// assert!(l.contains(&42));
-    /// assert!(!l.contains(&101));
-    /// ```
-    pub fn contains(&self, x: &T) -> bool
-    where
-        T: PartialEq,
-    { unreachable!() 
-
-}
 
     /// Get an element by index.
     pub fn get(&self, index: usize) -> Option<&T> { unreachable!() 
@@ -294,28 +230,6 @@ impl<T> NonEmpty<T> {
         }
     }
 
-    /// Deconstruct a `NonEmpty` into its head and tail.
-    /// This operation never fails since we are guranteed
-    /// to have a head element.
-    ///
-    /// # Example Use
-    ///
-    /// ```
-    /// use nonempty::NonEmpty;
-    ///
-    /// let mut non_empty = NonEmpty::from((1, vec![2, 3, 4, 5]));
-    ///
-    /// // Guaranteed to have the head and we also get the tail.
-    /// assert_eq!(non_empty.split_first(), (&1, &[2, 3, 4, 5][..]));
-    ///
-    /// let non_empty = NonEmpty::new(1);
-    ///
-    /// // Guaranteed to have the head element.
-    /// assert_eq!(non_empty.split_first(), (&1, &[][..]));
-    /// ```
-    pub fn split_first(&self) -> (&T, &[T]) { unreachable!() 
-
-}
 
     /// Deconstruct a `NonEmpty` into its first, last, and
     /// middle elements, in that order.
@@ -345,24 +259,6 @@ impl<T> NonEmpty<T> {
 
 }
 
-    /// Append a `Vec` to the tail of the `NonEmpty`.
-    ///
-    /// # Example Use
-    ///
-    /// ```
-    /// use nonempty::NonEmpty;
-    ///
-    /// let mut non_empty = NonEmpty::new(1);
-    /// let mut vec = vec![2, 3, 4, 5];
-    /// non_empty.append(&mut vec);
-    ///
-    /// let mut expected = NonEmpty::from((1, vec![2, 3, 4, 5]));
-    ///
-    /// assert_eq!(non_empty, expected);
-    /// ```
-    pub fn append(&mut self, other: &mut Vec<T>) { unreachable!() 
-
-}
 
     /// A structure preserving `map`. This is useful for when
     /// we wish to keep the `NonEmpty` structure guaranteeing
@@ -392,136 +288,6 @@ impl<T> NonEmpty<T> {
 
 }
 
-    /// When we have a function that goes from some `T` to a `NonEmpty<U>`,
-    /// we may want to apply it to a `NonEmpty<T>` but keep the structure flat.
-    /// This is where `flat_map` shines.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use nonempty::NonEmpty;
-    ///
-    /// let non_empty = NonEmpty::from((1, vec![2, 3, 4, 5]));
-    ///
-    /// let windows = non_empty.flat_map(|i| {
-    ///     let mut next = NonEmpty::new(i + 5);
-    ///     next.push(i + 6);
-    ///     next
-    /// });
-    ///
-    /// let expected = NonEmpty::from((6, vec![7, 7, 8, 8, 9, 9, 10, 10, 11]));
-    ///
-    /// assert_eq!(windows, expected);
-    /// ```
-    pub fn flat_map<U, F>(self, mut f: F) -> NonEmpty<U>
-    where
-        F: FnMut(T) -> NonEmpty<U>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Flatten nested `NonEmpty`s into a single one.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use nonempty::NonEmpty;
-    ///
-    /// let non_empty = NonEmpty::from((
-    ///     NonEmpty::from((1, vec![2, 3])),
-    ///     vec![NonEmpty::from((4, vec![5]))],
-    /// ));
-    ///
-    /// let expected = NonEmpty::from((1, vec![2, 3, 4, 5]));
-    ///
-    /// assert_eq!(NonEmpty::flatten(non_empty), expected);
-    /// ```
-    pub fn flatten(full: NonEmpty<NonEmpty<T>>) -> Self { unreachable!() 
-
-}
-
-    /// Binary searches this sorted non-empty vector for a given element.
-    ///
-    /// If the value is found then Result::Ok is returned, containing the index of the matching element.
-    /// If there are multiple matches, then any one of the matches could be returned.
-    ///
-    /// If the value is not found then Result::Err is returned, containing the index where a
-    /// matching element could be inserted while maintaining sorted order.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use nonempty::NonEmpty;
-    ///
-    /// let non_empty = NonEmpty::from((0, vec![1, 1, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]));
-    /// assert_eq!(non_empty.binary_search(&0),   Ok(0));
-    /// assert_eq!(non_empty.binary_search(&13),  Ok(9));
-    /// assert_eq!(non_empty.binary_search(&4),   Err(7));
-    /// assert_eq!(non_empty.binary_search(&100), Err(13));
-    /// let r = non_empty.binary_search(&1);
-    /// assert!(match r { Ok(1..=4) => true, _ => false, });
-    /// ```
-    ///
-    /// If you want to insert an item to a sorted non-empty vector, while maintaining sort order:
-    ///
-    /// ```
-    /// use nonempty::NonEmpty;
-    ///
-    /// let mut non_empty = NonEmpty::from((0, vec![1, 1, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]));
-    /// let num = 42;
-    /// let idx = non_empty.binary_search(&num).unwrap_or_else(|x| x);
-    /// non_empty.insert(idx, num);
-    /// assert_eq!(non_empty, NonEmpty::from((0, vec![1, 1, 1, 1, 2, 3, 5, 8, 13, 21, 34, 42, 55])));
-    /// ```
-    pub fn binary_search(&self, x: &T) -> Result<usize, usize>
-    where
-        T: Ord,
-    { unreachable!() 
-
-}
-
-    /// Binary searches this sorted non-empty with a comparator function.
-    ///
-    /// The comparator function should implement an order consistent with the sort order of the underlying slice,
-    /// returning an order code that indicates whether its argument is Less, Equal or Greater the desired target.
-    ///
-    /// If the value is found then Result::Ok is returned, containing the index of the matching element.
-    /// If there are multiple matches, then any one of the matches could be returned.
-    /// If the value is not found then Result::Err is returned, containing the index where a matching element could be
-    /// inserted while maintaining sorted order.
-    ///
-    /// # Examples
-    ///
-    /// Looks up a series of four elements. The first is found, with a uniquely determined
-    /// position; the second and third are not found; the fourth could match any position in [1,4].
-    ///
-    /// ```
-    /// use nonempty::NonEmpty;
-    ///
-    /// let non_empty = NonEmpty::from((0, vec![1, 1, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]));
-    /// let seek = 0;
-    /// assert_eq!(non_empty.binary_search_by(|probe| probe.cmp(&seek)), Ok(0));
-    /// let seek = 13;
-    /// assert_eq!(non_empty.binary_search_by(|probe| probe.cmp(&seek)), Ok(9));
-    /// let seek = 4;
-    /// assert_eq!(non_empty.binary_search_by(|probe| probe.cmp(&seek)), Err(7));
-    /// let seek = 100;
-    /// assert_eq!(non_empty.binary_search_by(|probe| probe.cmp(&seek)), Err(13));
-    /// let seek = 1;
-    /// let r = non_empty.binary_search_by(|probe| probe.cmp(&seek));
-    /// assert!(match r { Ok(1..=4) => true, _ => false, });
-    /// ```
-    pub fn binary_search_by<'a, F>(&'a self, mut f: F) -> Result<usize, usize>
-    where
-        F: FnMut(&'a T) -> Ordering,
-    { unreachable!() 
 
 
 
@@ -531,186 +297,7 @@ impl<T> NonEmpty<T> {
 
 
 
-}
 
-    /// Binary searches this sorted non-empty vector with a key extraction function.
-    ///
-    /// Assumes that the vector is sorted by the key.
-    ///
-    /// If the value is found then Result::Ok is returned, containing the index of the matching element. If there are multiple matches,
-    /// then any one of the matches could be returned. If the value is not found then Result::Err is returned,
-    /// containing the index where a matching element could be inserted while maintaining sorted order.
-    ///
-    /// # Examples
-    ///
-    /// Looks up a series of four elements in a non-empty vector of pairs sorted by their second elements.
-    /// The first is found, with a uniquely determined position; the second and third are not found;
-    /// the fourth could match any position in [1, 4].
-    ///
-    /// ```
-    /// use nonempty::NonEmpty;
-    ///
-    /// let non_empty = NonEmpty::from((
-    ///     (0, 0),
-    ///     vec![(2, 1), (4, 1), (5, 1), (3, 1),
-    ///          (1, 2), (2, 3), (4, 5), (5, 8), (3, 13),
-    ///          (1, 21), (2, 34), (4, 55)]
-    /// ));
-    ///
-    /// assert_eq!(non_empty.binary_search_by_key(&0, |&(a,b)| b),  Ok(0));
-    /// assert_eq!(non_empty.binary_search_by_key(&13, |&(a,b)| b),  Ok(9));
-    /// assert_eq!(non_empty.binary_search_by_key(&4, |&(a,b)| b),   Err(7));
-    /// assert_eq!(non_empty.binary_search_by_key(&100, |&(a,b)| b), Err(13));
-    /// let r = non_empty.binary_search_by_key(&1, |&(a,b)| b);
-    /// assert!(match r { Ok(1..=4) => true, _ => false, });
-    /// ```
-    pub fn binary_search_by_key<'a, B, F>(&'a self, b: &B, mut f: F) -> Result<usize, usize>
-    where
-        B: Ord,
-        F: FnMut(&'a T) -> B,
-    { unreachable!() 
-
-}
-
-    /// Returns the maximum element in the non-empty vector.
-    ///
-    /// This will return the first item in the vector if the tail is empty.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use nonempty::NonEmpty;
-    ///
-    /// let non_empty = NonEmpty::new(42);
-    /// assert_eq!(non_empty.maximum(), &42);
-    ///
-    /// let non_empty = NonEmpty::from((1, vec![-34, 42, 76, 4, 5]));
-    /// assert_eq!(non_empty.maximum(), &76);
-    /// ```
-    pub fn maximum(&self) -> &T
-    where
-        T: Ord,
-    { unreachable!() 
-
-}
-
-    /// Returns the minimum element in the non-empty vector.
-    ///
-    /// This will return the first item in the vector if the tail is empty.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use nonempty::NonEmpty;
-    ///
-    /// let non_empty = NonEmpty::new(42);
-    /// assert_eq!(non_empty.minimum(), &42);
-    ///
-    /// let non_empty = NonEmpty::from((1, vec![-34, 42, 76, 4, 5]));
-    /// assert_eq!(non_empty.minimum(), &-34);
-    /// ```
-    pub fn minimum(&self) -> &T
-    where
-        T: Ord,
-    { unreachable!() 
-
-}
-
-    /// Returns the element that gives the maximum value with respect to the specified comparison function.
-    ///
-    /// This will return the first item in the vector if the tail is empty.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use nonempty::NonEmpty;
-    ///
-    /// let non_empty = NonEmpty::new((0, 42));
-    /// assert_eq!(non_empty.maximum_by(|(k, _), (l, _)| k.cmp(l)), &(0, 42));
-    ///
-    /// let non_empty = NonEmpty::from(((2, 1), vec![(2, -34), (4, 42), (0, 76), (1, 4), (3, 5)]));
-    /// assert_eq!(non_empty.maximum_by(|(k, _), (l, _)| k.cmp(l)), &(4, 42));
-    /// ```
-    pub fn maximum_by<F>(&self, compare: F) -> &T
-    where
-        F: Fn(&T, &T) -> Ordering,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns the element that gives the minimum value with respect to the specified comparison function.
-    ///
-    /// This will return the first item in the vector if the tail is empty.
-    ///
-    /// ```
-    /// use nonempty::NonEmpty;
-    ///
-    /// let non_empty = NonEmpty::new((0, 42));
-    /// assert_eq!(non_empty.minimum_by(|(k, _), (l, _)| k.cmp(l)), &(0, 42));
-    ///
-    /// let non_empty = NonEmpty::from(((2, 1), vec![(2, -34), (4, 42), (0, 76), (1, 4), (3, 5)]));
-    /// assert_eq!(non_empty.minimum_by(|(k, _), (l, _)| k.cmp(l)), &(0, 76));
-    /// ```
-    pub fn minimum_by<F>(&self, compare: F) -> &T
-    where
-        F: Fn(&T, &T) -> Ordering,
-    { unreachable!() 
-
-}
-
-    /// Returns the element that gives the maximum value with respect to the specified function.
-    ///
-    /// This will return the first item in the vector if the tail is empty.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use nonempty::NonEmpty;
-    ///
-    /// let non_empty = NonEmpty::new((0, 42));
-    /// assert_eq!(non_empty.maximum_by_key(|(k, _)| k), &(0, 42));
-    ///
-    /// let non_empty = NonEmpty::from(((2, 1), vec![(2, -34), (4, 42), (0, 76), (1, 4), (3, 5)]));
-    /// assert_eq!(non_empty.maximum_by_key(|(k, _)| k), &(4, 42));
-    /// ```
-    pub fn maximum_by_key<U, F>(&self, f: F) -> &T
-    where
-        U: Ord,
-        F: Fn(&T) -> &U,
-    { unreachable!() 
-
-}
-
-    /// Returns the element that gives the minimum value with respect to the specified function.
-    ///
-    /// This will return the first item in the vector if the tail is empty.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use nonempty::NonEmpty;
-    ///
-    /// let non_empty = NonEmpty::new((0, 42));
-    /// assert_eq!(non_empty.minimum_by_key(|(k, _)| k), &(0, 42));
-    ///
-    /// let non_empty = NonEmpty::from(((2, 1), vec![(2, -34), (4, 42), (0, 76), (1, 4), (3, 5)]));
-    /// assert_eq!(non_empty.minimum_by_key(|(k, _)| k), &(0, 76));
-    /// ```
-    pub fn minimum_by_key<U, F>(&self, f: F) -> &T
-    where
-        U: Ord,
-        F: Fn(&T) -> &U,
-    { unreachable!() 
-
-}
 }
 
 impl<T> From<NonEmpty<T>> for Vec<T> {

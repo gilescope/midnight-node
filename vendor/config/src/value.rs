@@ -218,15 +218,7 @@ impl Value {
         }
     }
 
-    /// Get the description of the original location of the value.
-    pub fn origin(&self) -> Option<&str> { unreachable!() 
 
-}
-
-    /// Attempt to deserialize this value into the requested type.
-    pub fn try_deserialize<'de, T: Deserialize<'de>>(self) -> Result<T> { unreachable!() 
-
-}
 
     /// Returns `self` as a bool, if possible.
     // FIXME: Should this not be `try_into_*` ?
@@ -272,124 +264,7 @@ impl Value {
         }
     }
 
-    /// Returns `self` into an i64, if possible.
-    // FIXME: Should this not be `try_into_*` ?
-    pub fn into_int(self) -> Result<i64> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns `self` into an i128, if possible.
-    pub fn into_int128(self) -> Result<i128> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns `self` into an u64, if possible.
     // FIXME: Should this not be `try_into_*` ?
@@ -457,64 +332,6 @@ impl Value {
         }
     }
 
-    /// Returns `self` into an u128, if possible.
-    pub fn into_uint128(self) -> Result<u128> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns `self` into a f64, if possible.
     // FIXME: Should this not be `try_into_*` ?
@@ -596,60 +413,6 @@ impl Value {
         }
     }
 
-    /// Returns `self` into an array, if possible
-    // FIXME: Should this not be `try_into_*` ?
-    pub fn into_array(self) -> Result<Vec<Self>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// If the `Value` is a Table, returns the associated Map.
     // FIXME: Should this not be `try_into_*` ?

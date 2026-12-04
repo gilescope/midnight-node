@@ -115,44 +115,8 @@ impl<A, C> ProposerFactory<A, C> {
 		}
 	}
 
-	/// Deprecated, use [`Self::new`] instead.
-	#[deprecated(note = "Proof recording is now handled differently. Use `new` instead.")]
-	pub fn with_proof_recording(
-		spawn_handle: impl SpawnNamed + 'static,
-		client: Arc<C>,
-		transaction_pool: Arc<A>,
-		prometheus: Option<&PrometheusRegistry>,
-		telemetry: Option<TelemetryHandle>,
-	) -> Self { unreachable!() 
 
-}
 
-	/// Set the default block size limit in bytes.
-	///
-	/// The default value for the block size limit is:
-	/// [`DEFAULT_BLOCK_SIZE_LIMIT`].
-	///
-	/// If there is no block size limit passed to [`sp_consensus::Proposer::propose`], this value
-	/// will be used.
-	pub fn set_default_block_size_limit(&mut self, limit: usize) { unreachable!() 
-
-}
-
-	/// Set soft deadline percentage.
-	///
-	/// The value is used to compute soft deadline during block production.
-	/// The soft deadline indicates where we should stop attempting to add transactions
-	/// to the block, which exhaust resources. After soft deadline is reached,
-	/// we switch to a fixed-amount mode, in which after we see `MAX_SKIPPED_TRANSACTIONS`
-	/// transactions which exhaust resources, we will conclude that the block is full.
-	///
-	/// Setting the value too low will significantly limit the amount of transactions
-	/// we try in case they exhaust resources. Setting the value too high can
-	/// potentially open a DoS vector, where many "exhaust resources" transactions
-	/// are being tried with no success, hence block producer ends up creating an empty block.
-	pub fn set_soft_deadline(&mut self, percent: Percent) { unreachable!() 
-
-}
 }
 
 impl<Block, C, A> ProposerFactory<A, C>

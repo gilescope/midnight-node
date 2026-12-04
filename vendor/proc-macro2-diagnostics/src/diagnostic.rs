@@ -150,10 +150,6 @@ impl Diagnostic {
         self.children.iter()
     }
 
-    /// Return the `level` of `self`.
-    pub fn level(&self) -> Level { unreachable!() 
-
-}
 
     fn stable_emit_as_tokens(self, item: bool) -> TokenStream {
         let error: syn::parse::Error = self.into();
@@ -193,12 +189,6 @@ impl Diagnostic {
         self.emit_as_tokens(true, TokenStream::new())
     }
 
-    /// Emit tokens, suitable for item contexts, to generate a comple-time
-    /// diagnostic corresponding to `self`. On nightly, this directly emits the
-    /// error and returns `default`.
-    pub fn emit_as_item_tokens_or(self, default: TokenStream) -> TokenStream { unreachable!() 
-
-}
 
     /// Emit tokens, suitable for expression contexts, to generate a comple-time
     /// diagnostic corresponding to `self`. On nightly, this directly emits the
@@ -207,12 +197,6 @@ impl Diagnostic {
         self.emit_as_tokens(false, quote::quote!({}))
     }
 
-    /// Emit tokens, suitable for expressioon contexts, to generate a
-    /// comple-time diagnostic corresponding to `self`. On nightly, this
-    /// directly emits the error and returns `default`.
-    pub fn emit_as_expr_tokens_or(self, default: TokenStream) -> TokenStream { unreachable!() 
-
-}
 }
 
 impl From<Diagnostic> for syn::parse::Error {

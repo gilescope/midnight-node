@@ -57,17 +57,6 @@ impl<R: Reader> DebugStr<R> {
 }
 
 impl<T> DebugStr<T> {
-    /// Create a `DebugStr` section that references the data in `self`.
-    ///
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// Used by `DwarfSections::borrow`.
-    pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugStr<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-}
 }
 
 impl<R> Section<R> for DebugStr<R> {
@@ -125,17 +114,6 @@ impl<R: Reader> DebugStrOffsets<R> {
 }
 
 impl<T> DebugStrOffsets<T> {
-    /// Create a `DebugStrOffsets` section that references the data in `self`.
-    ///
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// Used by `DwarfSections::borrow`.
-    pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugStrOffsets<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-}
 }
 
 impl<R> Section<R> for DebugStrOffsets<R> {
@@ -218,17 +196,6 @@ impl<R: Reader> DebugLineStr<R> {
 }
 
 impl<T> DebugLineStr<T> {
-    /// Create a `DebugLineStr` section that references the data in `self`.
-    ///
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// Used by `DwarfSections::borrow`.
-    pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugLineStr<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-}
 }
 
 impl<R> Section<R> for DebugLineStr<R> {

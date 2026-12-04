@@ -67,10 +67,6 @@ impl Signals {
 		))
 	}
 
-	/// A dummy signal that never returns.
-	pub fn dummy() -> Self { unreachable!() 
-
-}
 
 	/// Run a future task until receive a signal.
 	pub async fn run_until_signal<F, E>(self, func: F) -> Result<(), E>
@@ -90,18 +86,4 @@ impl Signals {
 		Ok(())
 	}
 
-	/// Execute the future task and returns it's value if it completes before the signal.
-	pub async fn try_until_signal<F, T>(self, func: F) -> Result<T, ()>
-	where
-		F: Future<Output = T> + future::FusedFuture,
-	{ unreachable!() 
-
-
-
-
-
-
-
-
-}
 }

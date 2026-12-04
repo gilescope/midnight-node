@@ -183,54 +183,10 @@ impl<K, V, S> fmt::Debug for RawEntryBuilder<'_, K, V, S> {
 }
 
 impl<'a, K, V, S> RawEntryBuilder<'a, K, V, S> {
-    /// Access an entry by key.
-    pub fn from_key<Q>(self, key: &Q) -> Option<(&'a K, &'a V)>
-    where
-        S: BuildHasher,
-        Q: ?Sized + Hash + Equivalent<K>,
-    { unreachable!() 
-
-}
-
-    /// Access an entry by a key and its hash.
-    pub fn from_key_hashed_nocheck<Q>(self, hash: u64, key: &Q) -> Option<(&'a K, &'a V)>
-    where
-        Q: ?Sized + Equivalent<K>,
-    { unreachable!() 
-
-
-
-}
-
-    /// Access an entry by hash.
-    pub fn from_hash<F>(self, hash: u64, is_match: F) -> Option<(&'a K, &'a V)>
-    where
-        F: FnMut(&K) -> bool,
-    { unreachable!() 
-
-
-
-}
-
-    /// Access an entry by hash, including its index.
-    pub fn from_hash_full<F>(self, hash: u64, is_match: F) -> Option<(usize, &'a K, &'a V)>
-    where
-        F: FnMut(&K) -> bool,
-    { unreachable!() 
 
 
 
 
-}
-
-    /// Access the index of an entry by hash.
-    pub fn index_from_hash<F>(self, hash: u64, is_match: F) -> Option<usize>
-    where
-        F: FnMut(&K) -> bool,
-    { unreachable!() 
-
-
-}
 }
 
 /// A builder for computing where in an [`IndexMap`] a key-value pair would be stored.
@@ -248,41 +204,8 @@ impl<K, V, S> fmt::Debug for RawEntryBuilderMut<'_, K, V, S> {
 }
 
 impl<'a, K, V, S> RawEntryBuilderMut<'a, K, V, S> {
-    /// Access an entry by key.
-    pub fn from_key<Q>(self, key: &Q) -> RawEntryMut<'a, K, V, S>
-    where
-        S: BuildHasher,
-        Q: ?Sized + Hash + Equivalent<K>,
-    { unreachable!() 
 
 
-}
-
-    /// Access an entry by a key and its hash.
-    pub fn from_key_hashed_nocheck<Q>(self, hash: u64, key: &Q) -> RawEntryMut<'a, K, V, S>
-    where
-        Q: ?Sized + Equivalent<K>,
-    { unreachable!() 
-
-}
-
-    /// Access an entry by hash.
-    pub fn from_hash<F>(self, hash: u64, is_match: F) -> RawEntryMut<'a, K, V, S>
-    where
-        F: FnMut(&K) -> bool,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Raw entry for an existing key-value pair or a vacant location to
@@ -315,47 +238,8 @@ impl<'a, K, V, S> RawEntryMut<'a, K, V, S> {
 
 }
 
-    /// Inserts the given default key and value in the entry if it is vacant and returns mutable
-    /// references to them. Otherwise mutable references to an already existent pair are returned.
-    pub fn or_insert(self, default_key: K, default_value: V) -> (&'a mut K, &'a mut V)
-    where
-        K: Hash,
-        S: BuildHasher,
-    { unreachable!() 
 
 
-
-
-}
-
-    /// Inserts the result of the `call` function in the entry if it is vacant and returns mutable
-    /// references to them. Otherwise mutable references to an already existent pair are returned.
-    pub fn or_insert_with<F>(self, call: F) -> (&'a mut K, &'a mut V)
-    where
-        F: FnOnce() -> (K, V),
-        K: Hash,
-        S: BuildHasher,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Modifies the entry if it is occupied.
-    pub fn and_modify<F>(mut self, f: F) -> Self
-    where
-        F: FnOnce(&mut K, &mut V),
-    { unreachable!() 
-
-
-
-
-
-}
 }
 
 /// A raw view into an occupied entry in an [`IndexMap`].
@@ -390,24 +274,7 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
 
 }
 
-    /// Gets a mutable reference to the entry's key in the map.
-    ///
-    /// Note that this is not the key that was used to find the entry. There may be an observable
-    /// difference if the key type has any distinguishing features outside of `Hash` and `Eq`, like
-    /// extra fields or the memory address of an allocation.
-    pub fn key_mut(&mut self) -> &mut K { unreachable!() 
 
-}
-
-    /// Converts into a mutable reference to the entry's key in the map,
-    /// with a lifetime bound to the map itself.
-    ///
-    /// Note that this is not the key that was used to find the entry. There may be an observable
-    /// difference if the key type has any distinguishing features outside of `Hash` and `Eq`, like
-    /// extra fields or the memory address of an allocation.
-    pub fn into_key(self) -> &'a mut K { unreachable!() 
-
-}
 
     /// Gets a reference to the entry's value in the map.
     pub fn get(&self) -> &V { unreachable!() 
@@ -428,31 +295,14 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
 
 }
 
-    /// Gets a reference to the entry's key and value in the map.
-    pub fn get_key_value(&self) -> (&K, &V) { unreachable!() 
 
-}
 
-    /// Gets a reference to the entry's key and value in the map.
-    pub fn get_key_value_mut(&mut self) -> (&mut K, &mut V) { unreachable!() 
-
-}
-
-    /// Converts into a mutable reference to the entry's key and value in the map,
-    /// with a lifetime bound to the map itself.
-    pub fn into_key_value_mut(self) -> (&'a mut K, &'a mut V) { unreachable!() 
-
-}
 
     /// Sets the value of the entry, and returns the entry's old value.
     pub fn insert(&mut self, value: V) -> V { unreachable!() 
 
 }
 
-    /// Sets the key of the entry, and returns the entry's old key.
-    pub fn insert_key(&mut self, key: K) -> K { unreachable!() 
-
-}
 
     /// Remove the key, value pair stored in the map for this entry, and return the value.
     ///
@@ -477,80 +327,11 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
 
 }
 
-    /// Remove the key, value pair stored in the map for this entry, and return the value.
-    ///
-    /// Like [`Vec::remove`][alloc::vec::Vec::remove], the pair is removed by shifting all of the
-    /// elements that follow it, preserving their relative order.
-    /// **This perturbs the index of all of those elements!**
-    ///
-    /// Computes in **O(n)** time (average).
-    pub fn shift_remove(self) -> V { unreachable!() 
 
-}
 
-    /// Remove and return the key, value pair stored in the map for this entry
-    ///
-    /// **NOTE:** This is equivalent to [`.swap_remove_entry()`][Self::swap_remove_entry],
-    /// replacing this entry's position with the last element, and it is deprecated in favor of
-    /// calling that explicitly. If you need to preserve the relative order of the keys in the map,
-    /// use [`.shift_remove_entry()`][Self::shift_remove_entry] instead.
-    #[deprecated(note = "`remove_entry` disrupts the map order -- \
-        use `swap_remove_entry` or `shift_remove_entry` for explicit behavior.")]
-    pub fn remove_entry(self) -> (K, V) { unreachable!() 
 
-}
 
-    /// Remove and return the key, value pair stored in the map for this entry
-    ///
-    /// Like [`Vec::swap_remove`][alloc::vec::Vec::swap_remove], the pair is removed by swapping it
-    /// with the last element of the map and popping it off.
-    /// **This perturbs the position of what used to be the last element!**
-    ///
-    /// Computes in **O(1)** time (average).
-    pub fn swap_remove_entry(self) -> (K, V) { unreachable!() 
 
-}
-
-    /// Remove and return the key, value pair stored in the map for this entry
-    ///
-    /// Like [`Vec::remove`][alloc::vec::Vec::remove], the pair is removed by shifting all of the
-    /// elements that follow it, preserving their relative order.
-    /// **This perturbs the index of all of those elements!**
-    ///
-    /// Computes in **O(n)** time (average).
-    pub fn shift_remove_entry(self) -> (K, V) { unreachable!() 
-
-}
-
-    /// Moves the position of the entry to a new index
-    /// by shifting all other entries in-between.
-    ///
-    /// This is equivalent to [`IndexMap::move_index`]
-    /// coming `from` the current [`.index()`][Self::index].
-    ///
-    /// * If `self.index() < to`, the other pairs will shift down while the targeted pair moves up.
-    /// * If `self.index() > to`, the other pairs will shift up while the targeted pair moves down.
-    ///
-    /// ***Panics*** if `to` is out of bounds.
-    ///
-    /// Computes in **O(n)** time (average).
-    #[track_caller]
-    pub fn move_index(self, to: usize) { unreachable!() 
-
-}
-
-    /// Swaps the position of entry with another.
-    ///
-    /// This is equivalent to [`IndexMap::swap_indices`]
-    /// with the current [`.index()`][Self::index] as one of the two being swapped.
-    ///
-    /// ***Panics*** if the `other` index is out of bounds.
-    ///
-    /// Computes in **O(1)** time (average).
-    #[track_caller]
-    pub fn swap_indices(self, other: usize) { unreachable!() 
-
-}
 }
 
 /// A view into a vacant raw entry in an [`IndexMap`].
@@ -583,46 +364,8 @@ impl<'a, K, V, S> RawVacantEntryMut<'a, K, V, S> {
 
 }
 
-    /// Inserts the given key and value into the map with the provided hash,
-    /// and returns mutable references to them.
-    pub fn insert_hashed_nocheck(self, hash: u64, key: K, value: V) -> (&'a mut K, &'a mut V) { unreachable!() 
 
 
-}
-
-    /// Inserts the given key and value into the map at the given index,
-    /// shifting others to the right, and returns mutable references to them.
-    ///
-    /// ***Panics*** if `index` is out of bounds.
-    ///
-    /// Computes in **O(n)** time (average).
-    #[track_caller]
-    pub fn shift_insert(self, index: usize, key: K, value: V) -> (&'a mut K, &'a mut V)
-    where
-        K: Hash,
-        S: BuildHasher,
-    { unreachable!() 
-
-
-}
-
-    /// Inserts the given key and value into the map with the provided hash
-    /// at the given index, and returns mutable references to them.
-    ///
-    /// ***Panics*** if `index` is out of bounds.
-    ///
-    /// Computes in **O(n)** time (average).
-    #[track_caller]
-    pub fn shift_insert_hashed_nocheck(
-        self,
-        index: usize,
-        hash: u64,
-        key: K,
-        value: V,
-    ) -> (&'a mut K, &'a mut V) { unreachable!() 
-
-
-}
 }
 
 trait Sealed {}

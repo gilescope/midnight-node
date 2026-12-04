@@ -332,103 +332,26 @@ unsafe impl<'buf> PreallocatedContext<'buf> for SignOnlyPreallocated<'buf> {}
 unsafe impl<'buf> PreallocatedContext<'buf> for VerifyOnlyPreallocated<'buf> {}
 
 impl<'buf, C: Context + PreallocatedContext<'buf>> Secp256k1<C> {
-    /// Lets you create a context with a preallocated buffer in a generic manner (sign/verify/all).
-    pub fn preallocated_gen_new(buf: &'buf mut [AlignedType]) -> Result<Secp256k1<C>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'buf> Secp256k1<AllPreallocated<'buf>> {
-    /// Creates a new Secp256k1 context with all capabilities.
-    pub fn preallocated_new(
-        buf: &'buf mut [AlignedType],
-    ) -> Result<Secp256k1<AllPreallocated<'buf>>, Error> { unreachable!() 
-
-}
     /// Uses the ffi `secp256k1_context_preallocated_size` to check the memory size needed for a context.
     pub fn preallocate_size() -> usize { Self::preallocate_size_gen() }
 
-    /// Creates a context from a raw context.
-    ///
-    /// The returned [`core::mem::ManuallyDrop`] context will never deallocate the memory pointed to
-    /// by `raw_ctx` nor destroy the context. This may lead to memory leaks. `ManuallyDrop::drop`
-    /// (or [`core::ptr::drop_in_place`]) will only destroy the context; the caller is required to
-    /// free the memory.
-    ///
-    /// # Safety
-    ///
-    /// This is highly unsafe due to a number of conditions that aren't checked, specifically:
-    ///
-    /// * `raw_ctx` must be a valid pointer (live, aligned...) to memory that was initialized by
-    ///   `secp256k1_context_preallocated_create` (either called directly or from this library by
-    ///   one of the context creation methods - all of which call it internally).
-    /// * The version of `libsecp256k1` used to create `raw_ctx` must be **exactly the one linked
-    ///   into this library**.
-    /// * The lifetime of the `raw_ctx` pointer must outlive `'buf`.
-    /// * `raw_ctx` must point to writable memory (cannot be `ffi::secp256k1_context_no_precomp`).
-    pub unsafe fn from_raw_all(
-        raw_ctx: NonNull<ffi::Context>,
-    ) -> ManuallyDrop<Secp256k1<AllPreallocated<'buf>>> { unreachable!() 
-
-}
 }
 
 impl<'buf> Secp256k1<SignOnlyPreallocated<'buf>> {
-    /// Creates a new Secp256k1 context that can only be used for signing.
-    pub fn preallocated_signing_only(
-        buf: &'buf mut [AlignedType],
-    ) -> Result<Secp256k1<SignOnlyPreallocated<'buf>>, Error> { unreachable!() 
-
-}
 
     /// Uses the ffi `secp256k1_context_preallocated_size` to check the memory size needed for the context.
     #[inline]
     pub fn preallocate_signing_size() -> usize { Self::preallocate_size_gen() }
 
-    /// Creates a context from a raw context that can only be used for signing.
-    ///
-    /// # Safety
-    ///
-    /// Please see [`Secp256k1::from_raw_all`] for full documentation and safety requirements.
-    pub unsafe fn from_raw_signing_only(
-        raw_ctx: NonNull<ffi::Context>,
-    ) -> ManuallyDrop<Secp256k1<SignOnlyPreallocated<'buf>>> { unreachable!() 
-
-}
 }
 
 impl<'buf> Secp256k1<VerifyOnlyPreallocated<'buf>> {
-    /// Creates a new Secp256k1 context that can only be used for verification
-    pub fn preallocated_verification_only(
-        buf: &'buf mut [AlignedType],
-    ) -> Result<Secp256k1<VerifyOnlyPreallocated<'buf>>, Error> { unreachable!() 
-
-}
 
     /// Uses the ffi `secp256k1_context_preallocated_size` to check the memory size needed for the context.
     #[inline]
     pub fn preallocate_verification_size() -> usize { Self::preallocate_size_gen() }
 
-    /// Creates a context from a raw context that can only be used for verification.
-    ///
-    /// # Safety
-    ///
-    /// Please see [`Secp256k1::from_raw_all`] for full documentation and safety requirements.
-    pub unsafe fn from_raw_verification_only(
-        raw_ctx: NonNull<ffi::Context>,
-    ) -> ManuallyDrop<Secp256k1<VerifyOnlyPreallocated<'buf>>> { unreachable!() 
-
-}
 }

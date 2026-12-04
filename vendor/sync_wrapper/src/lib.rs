@@ -106,38 +106,6 @@ impl<T> SyncWrapper<T> {
 
 }
 
-    /// Acquires a pinned reference to the protected value.
-    ///
-    /// See [`Self::get_mut`] for why this method is safe.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::future::Future;
-    /// use std::pin::Pin;
-    /// use std::task::{Context, Poll};
-    ///
-    /// use pin_project_lite::pin_project;
-    /// use sync_wrapper::SyncWrapper;
-    ///
-    /// pin_project! {
-    ///     struct FutureWrapper<F> {
-    ///         #[pin]
-    ///         inner: SyncWrapper<F>,
-    ///     }
-    /// }
-    ///
-    /// impl<F: Future> Future for FutureWrapper<F> {
-    ///     type Output = F::Output;
-    ///
-    ///     fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-    ///         self.project().inner.get_pin_mut().poll(cx)
-    ///     }
-    /// }
-    /// ```
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> { unreachable!() 
-
-}
 
     /// Consumes this mutex, returning the underlying data.
     ///

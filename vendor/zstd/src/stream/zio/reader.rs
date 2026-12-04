@@ -47,40 +47,19 @@ impl<R, D> Reader<R, D> {
         }
     }
 
-    /// Sets `self` to stop after the first decoded frame.
-    pub fn set_single_frame(&mut self) { unreachable!() 
-
-}
 
     /// Returns a mutable reference to the underlying operation.
     pub fn operation_mut(&mut self) -> &mut D { unreachable!() 
 
 }
 
-    /// Returns a mutable reference to the underlying reader.
-    pub fn reader_mut(&mut self) -> &mut R { unreachable!() 
 
-}
-
-    /// Returns a reference to the underlying reader.
-    pub fn reader(&self) -> &R { unreachable!() 
-
-}
 
     /// Returns the inner reader.
     pub fn into_inner(self) -> R { unreachable!() 
 
 }
 
-    /// Flush any internal buffer.
-    ///
-    /// For encoders, this ensures all input consumed so far is compressed.
-    pub fn flush(&mut self, output: &mut [u8]) -> io::Result<usize>
-    where
-        D: Operation,
-    { unreachable!() 
-
-}
 }
 
 impl<R, D> Reader<R, D>
@@ -88,67 +67,6 @@ where
     R: BufRead,
     D: Operation,
 {
-    /// Consume the rest of the current frame from the underlying reader.
-    ///
-    /// Once all the decoded data has been read, zstd may still not have
-    /// consumed the tail of the frame: it can produce the last of the output
-    /// before reading the frame epilogue. The underlying reader is then left
-    /// pointing somewhere inside the frame rather than just after it.
-    ///
-    /// This feeds zstd the input it still needs, with no room for output, so
-    /// the reader ends up positioned exactly at the end of the frame.
-    ///
-    /// It stops there: it will not start decoding whatever follows, so a
-    /// stream of concatenated frames keeps its remaining frames, and trailing
-    /// non-zstd data is left untouched.
-    ///
-    /// This is a no-op if the current frame is already complete, or if no
-    /// frame has been started yet, so it will not read from the underlying
-    /// reader in those cases.
-    pub fn finish_frame(&mut self) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 // Read and retry on Interrupted errors.
 fn fill_buf<R>(reader: &mut R) -> io::Result<&[u8]>

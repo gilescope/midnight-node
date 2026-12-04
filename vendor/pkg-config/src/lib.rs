@@ -436,36 +436,9 @@ fn format_output(output: &Output, f: &mut fmt::Formatter<'_>) -> fmt::Result {
     Ok(())
 }
 
-/// Deprecated in favor of the probe_library function
-#[doc(hidden)]
-pub fn find_library(name: &str) -> Result<Library, String> { unreachable!() 
-
-}
-
-/// Simple shortcut for using all default options for finding a library.
-pub fn probe_library(name: &str) -> Result<Library, Error> { unreachable!() 
-
-}
-
-#[doc(hidden)]
-#[deprecated(note = "use config.target_supported() instance method instead")]
-pub fn target_supported() -> bool { unreachable!() 
-
-}
-
-/// Run `pkg-config` to get the value of a variable from a package using
-/// `--variable`.
-///
-/// The content of `PKG_CONFIG_SYSROOT_DIR` is not injected in paths that are
-/// returned by `pkg-config --variable`, which makes them unsuitable to use
-/// during cross-compilation unless specifically designed to be used
-/// at that time.
-pub fn get_variable(package: &str, variable: &str) -> Result<String, Error> { unreachable!() 
 
 
 
-
-}
 
 impl Config {
     /// Creates a new set of configuration options which are all initially set
@@ -492,37 +465,8 @@ impl Config {
         self
     }
 
-    /// Indicate that the library must be at least version `vers`.
-    pub fn atleast_version(&mut self, vers: &str) -> &mut Config { unreachable!() 
 
 
-
-}
-
-    /// Indicate that the library must be equal to version `vers`.
-    pub fn exactly_version(&mut self, vers: &str) -> &mut Config { unreachable!() 
-
-
-
-}
-
-    /// Indicate that the library's version must be in `range`.
-    pub fn range_version<'a, R>(&mut self, range: R) -> &mut Config
-    where
-        R: RangeBounds<&'a str>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Add an argument to pass to pkg-config.
     ///
@@ -539,31 +483,8 @@ impl Config {
         self
     }
 
-    /// Define whether metadata should be emitted for cargo allowing to
-    /// automatically rebuild when environment variables change. Defaults to
-    /// `true`.
-    pub fn env_metadata(&mut self, env_metadata: bool) -> &mut Config { unreachable!() 
 
 
-}
-
-    /// Enable or disable the `PKG_CONFIG_ALLOW_SYSTEM_LIBS` environment
-    /// variable.
-    ///
-    /// This env var is enabled by default.
-    pub fn print_system_libs(&mut self, print: bool) -> &mut Config { unreachable!() 
-
-
-}
-
-    /// Enable or disable the `PKG_CONFIG_ALLOW_SYSTEM_CFLAGS` environment
-    /// variable.
-    ///
-    /// This env var is enabled by default.
-    pub fn print_system_cflags(&mut self, print: bool) -> &mut Config { unreachable!() 
-
-
-}
 
     /// Deprecated in favor fo the `probe` function
     #[doc(hidden)]
@@ -629,11 +550,6 @@ impl Config {
         }
     }
 
-    /// Deprecated in favor of the top level `get_variable` function
-    #[doc(hidden)]
-    pub fn get_variable(package: &str, variable: &str) -> Result<String, String> { unreachable!() 
-
-}
 
     fn targeted_env_var(&self, var_base: &str) -> Option<OsString> {
         match (env::var("TARGET"), env::var("HOST")) {

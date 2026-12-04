@@ -55,14 +55,3 @@ impl<T: Config> OnRuntimeUpgrade for CleanupSetIdSessionMap<T> {
 }
 }
 
-fn cleanup_set_id_sesion_map<T: Config>() -> Weight { unreachable!() 
-
-
-
-
-
-
-
-
-
-}

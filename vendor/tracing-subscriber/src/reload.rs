@@ -330,24 +330,7 @@ impl<L, S> Handle<L, S> {
         Ok(())
     }
 
-    /// Returns a clone of the layer or filter's current value if it still exists.
-    /// Otherwise, if the subscriber has been dropped, returns `None`.
-    pub fn clone_current(&self) -> Option<L>
-    where
-        L: Clone,
-    { unreachable!() 
 
-}
-
-    /// Invokes a closure with a borrowed reference to the current layer or filter,
-    /// returning the result (or an error if the subscriber no longer exists).
-    pub fn with_current<T>(&self, f: impl FnOnce(&L) -> T) -> Result<T, Error> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<L, S> Clone for Handle<L, S> {
@@ -368,17 +351,7 @@ impl Error {
         }
     }
 
-    /// Returns `true` if this error occurred because the layer was poisoned by
-    /// a panic on another thread.
-    pub fn is_poisoned(&self) -> bool { unreachable!() 
 
-}
-
-    /// Returns `true` if this error occurred because the `Subscriber`
-    /// containing the reloadable layer was dropped.
-    pub fn is_dropped(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl fmt::Display for Error {

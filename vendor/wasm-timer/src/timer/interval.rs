@@ -35,28 +35,7 @@ impl Interval {
 
 }
 
-    /// Creates a new interval which will fire at the time specified by `at`,
-    /// and then will repeat every `dur` interval after
-    ///
-    /// The returned object will be bound to the default timer for this thread.
-    /// The default timer will be spun up in a helper thread on first use.
-    pub fn new_at(at: Instant, dur: Duration) -> Interval { unreachable!() 
 
-
-
-
-}
-
-    /// Creates a new interval which will fire at the time specified by `at`,
-    /// and then will repeat every `dur` interval after
-    ///
-    /// The returned object will be bound to the timer specified by `handle`.
-    pub fn new_handle(at: Instant, dur: Duration, handle: TimerHandle) -> Interval { unreachable!() 
-
-
-
-
-}
 }
 
 impl Stream for Interval {
@@ -72,40 +51,7 @@ impl Stream for Interval {
 }
 }
 
-/// Converts Duration object to raw nanoseconds if possible
-///
-/// This is useful to divide intervals.
-///
-/// While technically for large duration it's impossible to represent any
-/// duration as nanoseconds, the largest duration we can represent is about
-/// 427_000 years. Large enough for any interval we would use or calculate in
-/// tokio.
-fn duration_to_nanos(dur: Duration) -> Option<u64> { unreachable!() 
 
-
-
-}
-
-fn next_interval(prev: Instant, now: Instant, interval: Duration) -> Instant { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod test {

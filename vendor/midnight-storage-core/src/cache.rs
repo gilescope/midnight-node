@@ -84,10 +84,6 @@ impl<K: Eq + Hash + Clone, V> Cache<K, V> {
         self.cache.pop_entry(key)
     }
 
-    /// Gets object with `key`, moving it to the front of the cache.
-    pub(crate) fn _get(&mut self, key: &K) -> Option<&V> { unreachable!() 
-
-}
 
     /// Like `get`, but doesn't update the cache's LRU ordering.
     pub(crate) fn peek(&self, key: &K) -> Option<&V> {

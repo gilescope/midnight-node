@@ -60,9 +60,6 @@ where
         indices.iter().map(|i| self.buffer[*i].clone()).collect()
     }
 
-    pub fn get_array<const K: usize>(&self, indices: [usize; K]) -> [I::Item; K] { unreachable!() 
-
-}
 }
 
 impl<I, J> Index<J> for LazyBuffer<I>

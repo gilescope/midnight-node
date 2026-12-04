@@ -163,10 +163,6 @@ impl DenseBits {
         Ok(DenseBits::from(bits))
     }
 
-    /// coverts a number represented in bits to a field element
-    pub(super) fn to_field<F: PrimeField>(&self) -> F { unreachable!() 
-
-}
 
     /// Creates a spread representation of a value
     pub(super) fn spread(&self) -> SpreadBits {
@@ -182,11 +178,6 @@ impl DenseBits {
         SpreadBits(bits)
     }
 
-    /// converts dense bits to a u64 representing a lane
-    pub fn to_lane(&self) -> u64 { unreachable!() 
-
-
-}
 }
 
 /// Wrapper type representing spread bits (base 2)
@@ -216,155 +207,18 @@ impl SpreadBits {
 
 }
 
-    /// creates the zero [`SpreadBits`] representation
-    pub(super) fn rotate_right(&self, rot: usize) -> Self { unreachable!() 
 
 
 
-
-
-
-}
-
-    /// Convertes a spread word (with no errors) to little endian bytes.
-    /// The bytes are represented as u64 values
-    pub(super) fn try_to_le_bytes(&self) -> Result<[u64; 8], Error> { unreachable!() 
-
-
-}
-
-    /// Given the spread form that is possibly "noisy", it creates a vector
-    /// of [`DenseBits`] where the i-th element contains the
-    /// bits in positions i + k * SPREAD_BASE_BITS
-    fn dense_parts(&self) -> Vec<DenseBits> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Given the spread form that is possibly "noisy", it creates a vector
-    /// of [`SpreadBits`] where the i-th element contains the
-    /// bits in positions i + k * SPREAD_BASE_BITS
-    ///
-    /// This is the spread representation of the output of
-    /// [`SpreadBits::dense_parts`].
-    pub(super) fn spread_parts(&self) -> Vec<SpreadBits> { unreachable!() 
-
-}
 
     /// coverts a number represented in bits to a field element
     pub(super) fn to_field<F: PrimeField>(&self) -> F {
         self.0.to_field()
     }
 
-    /// Converts spread bits to a u64 representing a lane.
-    ///
-    /// # Errors
-    ///
-    /// Returns [`Error::InvalidInstances`] if the spread bits have error, i.e.
-    /// if any bit group apart from the rightmost are non-zero.
-    pub(super) fn try_to_lane(&self) -> Result<u64, Error> { unreachable!() 
 
 
 
-
-
-
-
-}
-
-    /// Bitwise add two [`SpreadBits`].
-    ///
-    /// # Errors
-    ///
-    /// Returns [`Error::InvalidInstances`] if the inputs are of different
-    /// lengths.
-    ///
-    /// # Notes
-    ///
-    /// The accumulated error *is not checked*. The caller should be cautious to
-    /// only call when the operation can be done without introducing too much
-    /// error that will lose information.
-    pub(super) fn try_add(&self, other: &SpreadBits) -> Result<SpreadBits, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Multiply by two [`SpreadBits`]. This shifts the bits.
-    ///
-    /// # Notes
-    ///
-    /// The accumulated error *is not checked*. The caller should be cautious to
-    /// only call when the operation can be done without introducing too much
-    /// error that will lose information.
-    pub(super) fn mul2(&self) -> Result<SpreadBits, Error> { unreachable!() 
-
-
-}
-
-    /// Negate [`SpreadBits`]. The lsbs of the input are inverted.
-    ///
-    /// # Notes
-    ///
-    /// The accumulated error *is not checked*. The caller should be cautious to
-    /// only call when the operation can be done without introducing too much
-    /// error that will lose information.
-    pub(super) fn negate(&self) -> Result<SpreadBits, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Type alias for the assigned version of [`SpreadBits`]

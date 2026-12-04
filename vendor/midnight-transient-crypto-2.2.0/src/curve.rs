@@ -362,29 +362,7 @@ impl Fr {
 }
 
 impl EmbeddedFr {
-    /// Interpret a little-endiang byte-string as an [`EmbeddedFr`].
-    pub fn from_le_bytes(bytes: &[u8]) -> Option<Self> { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    /// Interpret a little-endian byte-string of at most 32 bytes as an [`EmbeddedFr`],
-    /// reducing modulo the embedded scalar field order via wide reduction.
-    ///
-    /// Returns `None` if `bytes.len() > FR_BYTES`.
-    pub fn from_le_bytes_wide(bytes: &[u8]) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Output an [`EmbeddedFr`] as a little-endian bytes-string
     pub fn as_le_bytes(&self) -> Vec<u8> {
@@ -509,10 +487,6 @@ impl EmbeddedGroupAffine {
         EmbeddedGroupAffine(embedded::Affine::identity())
     }
 
-    /// Returns if the curve point is the additive identity.
-    pub fn is_identity(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns if the curve point is the point at infinity.
     pub fn is_infinity(&self) -> bool {

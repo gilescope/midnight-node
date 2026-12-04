@@ -174,54 +174,14 @@ impl StatementAllowance {
 		}
 	}
 
-	/// Returns `true` if the allowance is exhausted on either axis — that is, if `max_count` or
-	/// `max_size` has reached zero.
-	pub fn is_depleted(&self) -> bool { unreachable!() 
-
-}
 }
 
 /// Storage key prefix for per-account statement allowances.
 pub const STATEMENT_ALLOWANCE_PREFIX: &[u8] = b":statement_allowance:";
 
-/// Constructs a per-account statement allowance storage key.
-///
-/// # Arguments
-/// * `account_id` - Account identifier as byte slice
-///
-/// # Returns
-/// Storage key: `":statement_allowance:" ++ account_id`
-pub fn statement_allowance_key(account_id: impl AsRef<[u8]>) -> Vec<u8> { unreachable!() 
 
 
 
-}
-
-/// Increase the statement allowance by the given amount.
-pub fn increase_allowance_by(account_id: impl AsRef<[u8]>, by: StatementAllowance) { unreachable!() 
-
-
-
-
-}
-
-/// Decrease the statement allowance by the given amount.
-pub fn decrease_allowance_by(account_id: impl AsRef<[u8]>, by: StatementAllowance) { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-/// Get the statement allowance for the given account.
-pub fn get_allowance(account_id: impl AsRef<[u8]>) -> StatementAllowance { unreachable!() 
-
-
-}
 
 pub use event::{
 	AddFilterResponse, LimitReachedResult, LimitReachedTag, NewStatementEntry, SubscribeEvent,
@@ -304,16 +264,6 @@ pub enum Proof {
 }
 
 impl Proof {
-	/// Return account id for the proof creator.
-	pub fn account_id(&self) -> AccountId { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 /// Statement attributes. Each statement is a list of 0 or more fields. Fields may only appear once
@@ -457,36 +407,8 @@ impl Statement {
 
 }
 
-	/// Create a new statement with a proof.
-	pub fn new_with_proof(proof: Proof) -> Statement { unreachable!() 
 
 
-
-}
-
-	/// Sign with a key that matches given public key in the keystore.
-	///
-	/// Returns `true` if signing worked (private key present etc).
-	///
-	/// NOTE: This can only be called from the runtime.
-	pub fn sign_sr25519_public(&mut self, key: &sr25519::Public) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Returns slice of all topics set in the statement.
-	pub fn topics(&self) -> &[Topic] { unreachable!() 
-
-}
 
 	/// Sign with a given private key and add the signature proof field.
 	#[cfg(feature = "std")]
@@ -497,24 +419,6 @@ impl Statement {
 
 }
 
-	/// Sign with a key that matches given public key in the keystore.
-	///
-	/// Returns `true` if signing worked (private key present etc).
-	///
-	/// NOTE: This can only be called from the runtime.
-	pub fn sign_ed25519_public(&mut self, key: &ed25519::Public) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Sign with a given private key and add the signature proof field.
 	#[cfg(feature = "std")]
@@ -525,24 +429,6 @@ impl Statement {
 
 }
 
-	/// Sign with a key that matches given public key in the keystore.
-	///
-	/// Returns `true` if signing worked (private key present etc).
-	///
-	/// NOTE: This can only be called from the runtime.
-	pub fn sign_ecdsa_public(&mut self, key: &ecdsa::Public) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Sign with a given private key and add the signature proof field.
 	#[cfg(feature = "std")]
@@ -553,51 +439,6 @@ impl Statement {
 
 }
 
-	/// Verify the proof's signature over the statement's signature material (all fields except the
-	/// proof itself).
-	///
-	/// Returns [`SignatureVerificationResult::NoSignature`] when there is no proof. On success the
-	/// returned account is the signer for sr25519/ed25519, but for ECDSA it is the BLAKE2-256 hash
-	/// of the signer key, not the key itself.
-	pub fn verify_signature(&self) -> SignatureVerificationResult { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// The statement's hash: the BLAKE2-256 hash of its SCALE encoding.
 	///
@@ -609,126 +450,29 @@ impl Statement {
 
 }
 
-	/// Returns a topic by topic index.
-	pub fn topic(&self, index: usize) -> Option<Topic> { unreachable!() 
 
 
 
 
 
-}
 
-	/// Returns decryption key if any.
-	#[allow(deprecated)]
-	pub fn decryption_key(&self) -> Option<DecryptionKey> { unreachable!() 
 
-}
 
-	/// Consume the statement and return its data field (see [`data`](Self::data)).
-	pub fn into_data(self) -> Option<Vec<u8>> { unreachable!() 
 
-}
 
-	/// Get a reference to the statement proof, if any.
-	pub fn proof(&self) -> Option<&Proof> { unreachable!() 
-
-}
-
-	/// Get proof account id, if any
-	pub fn account_id(&self) -> Option<AccountId> { unreachable!() 
-
-}
-
-	/// Returns the statement's data field, if any. The bytes are plaintext when set via
-	/// [`set_plain_data`](Self::set_plain_data) or ciphertext when set via
-	/// [`encrypt`](Self::encrypt).
-	pub fn data(&self) -> Option<&Vec<u8>> { unreachable!() 
-
-}
-
-	/// Length in bytes of the statement's data field (`0` if absent).
-	///
-	/// This is the size the per-account quota ([`StatementAllowance::max_size`]) is measured
-	/// against — the data length, not the full SCALE-encoded statement size.
-	pub fn data_len(&self) -> usize { unreachable!() 
-
-}
-
-	/// Get channel, if any.
-	pub fn channel(&self) -> Option<Channel> { unreachable!() 
-
-}
-
-	/// Get expiry.
-	pub fn expiry(&self) -> u64 { unreachable!() 
-
-}
-
-	/// Get expiration timestamp in seconds.
-	///
-	/// The expiration timestamp in seconds is stored in the most significant 32 bits of the expiry
-	/// field.
-	pub fn get_expiration_timestamp_secs(&self) -> u32 { unreachable!() 
-
-}
-
-	/// Whether the statement has expired at `now_secs`, a unix timestamp in seconds.
-	///
-	/// Expired once `now_secs` reaches the expiration timestamp.
-	pub fn is_expired(&self, now_secs: u64) -> bool { unreachable!() 
-
-}
 
 	
 
 
 
 
-	/// Remove the proof of this statement.
-	pub fn remove_proof(&mut self) { unreachable!() 
-
-}
-
-	/// Set statement proof. Any existing proof is overwritten.
-	pub fn set_proof(&mut self, proof: Proof) { unreachable!() 
-
-}
-
-	/// Set statement expiry.
-	pub fn set_expiry(&mut self, expiry: u64) { unreachable!() 
-
-}
-
-	/// Set statement expiry from its parts. See [`Statement::expiry`] for details on the format.
-	pub fn set_expiry_from_parts(&mut self, expiration_timestamp_secs: u32, sequence_number: u32) { unreachable!() 
-
-}
-
-	/// Set statement channel.
-	pub fn set_channel(&mut self, channel: Channel) { unreachable!() 
-
-}
-
-	/// Set topic by index. Does nothing if `index` is at or beyond [`MAX_TOPICS`].
-	///
-	/// Grows the statement's topic count so that `index` becomes addressable.
-	pub fn set_topic(&mut self, index: usize, topic: Topic) { unreachable!() 
 
 
 
 
-}
 
-	/// Set decryption key.
-	#[allow(deprecated)]
-	pub fn set_decryption_key(&mut self, key: DecryptionKey) { unreachable!() 
 
-}
 
-	/// Set unencrypted statement data.
-	pub fn set_plain_data(&mut self, data: Vec<u8>) { unreachable!() 
-
-}
 
 	
 

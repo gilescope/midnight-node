@@ -491,42 +491,6 @@ impl Node {
 		}
 	}
 
-	pub fn seek(
-		self,
-		seek_to: SeekTo,
-		values: TablesRef,
-		log: &impl LogQuery,
-		mut depth: u32,
-		stack: &mut Vec<(LastIndex, Self)>,
-	) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	#[cfg(test)]
 	pub fn is_balanced(
@@ -637,9 +601,6 @@ impl Node {
 		self.separators[at].separator.is_some()
 	}
 
-	pub fn separator_key(&self, at: usize) -> Option<Vec<u8>> { unreachable!() 
-
-}
 
 	pub fn separator_address(&self, at: usize) -> Option<Address> {
 		self.separators[at].separator.as_ref().map(|s| s.value)

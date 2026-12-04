@@ -6,16 +6,6 @@ use subtle::{Choice, ConditionallySelectable};
 
 use super::{fp12::Fp12, G1Affine, G2Affine, Gt};
 
-/// Execute a complete pairing operation `(p, q)`.
-pub fn pairing(p: &G1Affine, q: &G2Affine) -> Gt { unreachable!() 
-
-
-
-
-
-
-
-}
 
 macro_rules! impl_pairing {
     ($name:ident, $p:ty, $q:ty, $aggregate:ident, $aggregated:ident) => {

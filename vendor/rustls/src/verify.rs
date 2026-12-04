@@ -57,10 +57,6 @@ impl ServerCertVerified {
 pub struct ClientCertVerified(());
 
 impl ClientCertVerified {
-    /// Make a `ClientCertVerified`
-    pub fn assertion() -> Self { unreachable!() 
-
-}
 }
 
 /// Something that can verify a server certificate chain, and verify

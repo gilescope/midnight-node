@@ -110,43 +110,7 @@ pub mod pallet {
 }
 
 impl<T: Config> Pallet<T> {
-	/// Prune historical stored session roots up to (but not including)
-	/// `up_to`.
-	pub fn prune_up_to(up_to: SessionIndex) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn full_id_validators() -> Vec<(T::ValidatorId, T::FullIdentification)> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<T: Config> ValidatorSet<T::AccountId> for Pallet<T> {
@@ -189,42 +153,6 @@ pub trait SessionManager<ValidatorId, FullIdentification>:
 pub struct NoteHistoricalRoot<T, I>(core::marker::PhantomData<(T, I)>);
 
 impl<T: Config, I: SessionManager<T::ValidatorId, T::FullIdentification>> NoteHistoricalRoot<T, I> {
-	fn do_new_session(new_index: SessionIndex, is_genesis: bool) -> Option<Vec<T::ValidatorId>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T: Config, I> pallet_session::SessionManager<T::ValidatorId> for NoteHistoricalRoot<T, I>
@@ -260,58 +188,9 @@ pub struct ProvingTrie<T: Config> {
 }
 
 impl<T: Config> ProvingTrie<T> {
-	fn generate_for<I>(validators: I) -> Result<Self, &'static str>
-	where
-		I: IntoIterator<Item = (T::ValidatorId, T::FullIdentification)>,
-	{ unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn from_proof(root: T::Hash, proof: StorageProof) -> Self { unreachable!() 
-
-}
-
-	/// Prove the full verification data for a given key and key ID.
-	pub fn prove(&self, key_id: KeyTypeId, key_data: &[u8]) -> Option<Vec<Vec<u8>>> { unreachable!() 
-
-
-
-
-}
-
-	/// Access the underlying trie root.
-	pub fn root(&self) -> &T::Hash { unreachable!() 
-
-}
 
 	/// Search for a key inside the proof.
 	fn query(

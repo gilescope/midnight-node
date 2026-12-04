@@ -197,40 +197,8 @@ impl FieldElement5x52 {
         Self::conditional_select(&res, &res_corrected, overflow)
     }
 
-    /// Checks if the field element becomes zero if normalized.
-    pub fn normalizes_to_zero(&self) -> Choice { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Determine if this `FieldElement5x52` is zero.
-    ///
-    /// # Returns
-    ///
-    /// If zero, return `Choice(1)`.  Otherwise, return `Choice(0)`.
-    pub fn is_zero(&self) -> Choice { unreachable!() 
-
-}
-
-    /// Determine if this `FieldElement5x52` is odd in the SEC1 sense: `self mod 2 == 1`.
-    ///
-    /// # Returns
-    ///
-    /// If odd, return `Choice(1)`.  Otherwise, return `Choice(0)`.
-    pub fn is_odd(&self) -> Choice { unreachable!() 
-
-}
 
     /// The maximum number `m` for which `0xFFFFFFFFFFFFF * 2 * (m + 1) < 2^64`
     #[cfg(debug_assertions)]
@@ -448,12 +416,6 @@ impl FieldElement5x52 {
         self.mul_inner(rhs)
     }
 
-    /// Returns self * self
-    /// Brings the magnitude to 1 (but doesn't normalize the result).
-    /// The magnitudes of arguments should be <= 8.
-    pub fn square(&self) -> Self { unreachable!() 
-
-}
 }
 
 impl Default for FieldElement5x52 {

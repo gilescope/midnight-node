@@ -93,21 +93,6 @@ impl RecoverableSignature {
         (RecoveryId(recid), ret)
     }
 
-    /// Converts a recoverable signature to a non-recoverable one (this is needed
-    /// for verification).
-    #[inline]
-    pub fn to_standard(&self) -> Signature { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Determines the public key for which this [`Signature`] is valid for `msg`. Requires a
     /// verify-capable context.
@@ -168,20 +153,6 @@ impl<C: Signing> Secp256k1<C> {
         self.sign_ecdsa_recoverable_with_noncedata_pointer(msg, sk, ptr::null())
     }
 
-    /// Constructs a signature for `msg` using the secret key `sk` and RFC6979 nonce
-    /// and includes 32 bytes of noncedata in the nonce generation via inclusion in
-    /// one of the hash operations during nonce generation. This is useful when multiple
-    /// signatures are needed for the same Message and SecretKey while still using RFC6979.
-    /// Requires a signing-capable context.
-    pub fn sign_ecdsa_recoverable_with_noncedata(
-        &self,
-        msg: &Message,
-        sk: &key::SecretKey,
-        noncedata: &[u8; 32],
-    ) -> RecoverableSignature { unreachable!() 
-
-
-}
 }
 
 impl<C: Verification> Secp256k1<C> {

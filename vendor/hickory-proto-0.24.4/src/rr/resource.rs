@@ -104,24 +104,6 @@ impl<R: RecordData> Record<R> {
         Self::default()
     }
 
-    /// Create a record with the specified initial values.
-    ///
-    /// # Arguments
-    ///
-    /// * `name` - name of the resource records
-    /// * `rr_type` - the record type
-    /// * `ttl` - time-to-live is the amount of time this record should be cached before refreshing
-    pub fn with(name: Name, rr_type: RecordType, ttl: u32) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Create a record with the specified initial values.
     ///
@@ -186,30 +168,6 @@ impl<R: RecordData> Record<R> {
 
 }
 
-    /// Converts this Record into a generic version of RData
-    pub fn into_record_of_rdata(self) -> Record<RData> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// ```text
     /// NAME            a domain name to which this resource record pertains.
@@ -230,15 +188,6 @@ impl<R: RecordData> Record<R> {
         self
     }
 
-    /// ```text
-    /// TYPE            two octets containing one of the RR type codes.  This
-    ///                 field specifies the meaning of the data in the RDATA
-    ///                 field.
-    /// ```
-    pub fn set_record_type(&mut self, rr_type: RecordType) -> &mut Self { unreachable!() 
-
-
-}
 
     /// ```text
     /// CLASS           two octets which specify the class of the data in the
@@ -324,11 +273,6 @@ impl<R: RecordData> Record<R> {
         self.rdata.as_ref()
     }
 
-    /// Returns a mutable reference to the Record Data
-    #[inline]
-    pub fn data_mut(&mut self) -> Option<&mut R> { unreachable!() 
-
-}
 
     /// Returns the RData consuming the Record
     #[inline]
@@ -760,17 +704,7 @@ impl<R: RecordData> RecordRef<'_, R> {
 
 }
 
-    /// Returns the type of the RecordData in the record
-    #[inline]
-    pub fn record_type(&self) -> RecordType { unreachable!() 
 
-}
-
-    /// Returns the DNSClass of the Record, generally IN fro internet
-    #[inline]
-    pub fn dns_class(&self) -> DNSClass { unreachable!() 
-
-}
 
     /// Returns the time-to-live of the record, for caching purposes
     #[inline]
@@ -778,11 +712,6 @@ impl<R: RecordData> RecordRef<'_, R> {
 
 }
 
-    /// Returns the Record Data, i.e. the record information
-    #[inline]
-    pub fn data(&self) -> Option<&R> { unreachable!() 
-
-}
 
     /// Returns if the mDNS cache-flush bit is set or not
     /// See [RFC 6762](https://tools.ietf.org/html/rfc6762#section-10.2)

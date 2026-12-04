@@ -111,10 +111,6 @@ impl Slot {
 		slot_duration.as_millis().checked_mul(self.0).map(Timestamp::new)
 	}
 
-	/// Saturating addition.
-	pub fn saturating_add<T: Into<u64>>(self, rhs: T) -> Self { unreachable!() 
-
-}
 
 	/// Saturating subtraction.
 	pub fn saturating_sub<T: Into<u64>>(self, rhs: T) -> Self {

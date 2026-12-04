@@ -380,16 +380,6 @@ impl Algorithm {
         self.block_len.into()
     }
 
-    /// The size of the chaining value of the digest function, in bytes.
-    ///
-    /// For non-truncated algorithms (SHA-1, SHA-256, SHA-512), this is equal
-    /// to [`Self::output_len()`]. For truncated algorithms (e.g. SHA-384,
-    /// SHA-512/256), this is equal to the length before truncation. This is
-    /// mostly helpful for determining the size of an HMAC key that is
-    /// appropriate for the digest algorithm.
-    pub fn chaining_len(&self) -> usize { unreachable!() 
-
-}
 
     /// The length of a finalized digest.
     pub fn output_len(&self) -> usize {

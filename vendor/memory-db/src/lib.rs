@@ -225,25 +225,6 @@ impl<H: KeyHasher> KeyFunction<H> for LegacyPrefixedKey<H> {
 }
 }
 
-/// Legacy method for db using previous version of prefix encoding.
-/// Only for trie radix 16 trie.
-#[deprecated(since = "0.22.0")]
-pub fn legacy_prefixed_key<H: KeyHasher>(key: &H::Out, prefix: Prefix) -> Vec<u8> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl<H, KF, T> Default for MemoryDB<H, KF, T, RandomState>
 where
@@ -264,38 +245,7 @@ where
 	KF: KeyFunction<H>,
 	S: BuildHasher + Default,
 {
-	/// Remove an element and delete it from storage if reference count reaches zero.
-	/// If the value was purged, return the old value.
-	pub fn remove_and_purge(&mut self, key: &<H as KeyHasher>::Out, prefix: Prefix) -> Option<T> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Shrinks the capacity of the map as much as possible. It will drop
-	/// down as much as possible while maintaining the internal rules
-	/// and possibly leaving some space in accordance with the resize policy.
-	#[inline]
-	pub fn shrink_to_fit(&mut self) { unreachable!() 
-
-
-}
 }
 
 impl<H, KF, T, S> MemoryDB<H, KF, T, S>
@@ -325,13 +275,6 @@ where
 		Self::from_null_node(data, data.into())
 	}
 
-	/// Create a new default instance of `Self` and returns `Self` and the root hash.
-	pub fn default_with_root() -> (Self, H::Out) { unreachable!() 
-
-
-
-
-}
 
 	/// Create a new instance of `Self` with a custom hasher.
 	pub fn with_hasher(hasher: S) -> Self {
@@ -363,30 +306,12 @@ where
 
 }
 
-	/// Purge all zero-referenced data from the database.
-	pub fn purge(&mut self) { unreachable!() 
-
-
-
-
-}
 
 	/// Return the internal key-value Map, clearing the current state.
 	pub fn drain(&mut self) -> Map<KF::Key, (T, i32), S> {
 		mem::take(&mut self.data)
 	}
 
-	/// Grab the raw information associated with a key. Returns None if the key
-	/// doesn't exist.
-	///
-	/// Even when Some is returned, the data is only guaranteed to be useful
-	/// when the refs > 0.
-	pub fn raw(&self, key: &<H as KeyHasher>::Out, prefix: Prefix) -> Option<(&T, i32)> { unreachable!() 
-
-
-
-
-}
 
 	/// Consolidate all the entries of `other` into `self`.
 	pub fn consolidate(&mut self, mut other: Self) {
@@ -406,13 +331,6 @@ where
 		}
 	}
 
-	/// Get the keys in the database together with number of underlying references.
-	pub fn keys(&self) -> Map<KF::Key, i32> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<H, KF, T, S> PlainDB<H::Out, T> for MemoryDB<H, KF, T, S>

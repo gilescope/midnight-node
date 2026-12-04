@@ -26,37 +26,9 @@ impl MigrationType {
         }
     }
 
-    pub fn is_reversible(&self) -> bool { unreachable!() 
 
 
 
-
-
-}
-
-    pub fn is_up_migration(&self) -> bool { unreachable!() 
-
-
-
-
-
-}
-
-    pub fn is_down_migration(&self) -> bool { unreachable!() 
-
-
-
-
-
-}
-
-    pub fn label(&self) -> &'static str { unreachable!() 
-
-
-
-
-
-}
 
     pub fn suffix(&self) -> &'static str {
         match self {
@@ -66,24 +38,5 @@ impl MigrationType {
         }
     }
 
-    pub fn file_content(&self) -> &'static str { unreachable!() 
 
-
-
-
-
-}
-
-    pub fn infer(migrator: &Migrator, reversible: bool) -> MigrationType { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }

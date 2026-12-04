@@ -42,14 +42,6 @@ impl<S, F> Then<S, F> {
         Then { f, inner }
     }
 
-    /// Returns a new [`Layer`] that produces [`Then`] services.
-    ///
-    /// This is a convenience function that simply calls [`ThenLayer::new`].
-    ///
-    /// [`Layer`]: tower_layer::Layer
-    pub fn layer(f: F) -> ThenLayer<F> { unreachable!() 
-
-}
 }
 
 opaque_future! {

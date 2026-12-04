@@ -630,21 +630,8 @@ where
 		self.network_service.behaviour().user_protocol().num_sync_peers()
 	}
 
-	/// Adds an address for a node.
-	pub fn add_known_address(&mut self, peer_id: PeerId, addr: Multiaddr) { unreachable!() 
 
-}
 
-	/// Return a `NetworkService` that can be shared through the code base and can be used to
-	/// manipulate the worker.
-	pub fn service(&self) -> &Arc<NetworkService<B, H>> { unreachable!() 
-
-}
-
-	/// Returns the local `PeerId`.
-	pub fn local_peer_id(&self) -> &PeerId { unreachable!() 
-
-}
 
 	/// Returns the list of addresses we are listening on.
 	///
@@ -765,37 +752,10 @@ where
 		}
 	}
 
-	/// Removes a `PeerId` from the list of reserved peers.
-	pub fn remove_reserved_peer(&self, peer: PeerId) { unreachable!() 
 
-}
-
-	/// Adds a `PeerId` and its `Multiaddr` as reserved.
-	pub fn add_reserved_peer(&self, peer: MultiaddrWithPeerId) -> Result<(), String> { unreachable!() 
-
-}
 }
 
 impl<B: BlockT + 'static, H: ExHashT> NetworkService<B, H> {
-	/// Get network state.
-	///
-	/// **Note**: Use this only for debugging. This API is unstable. There are warnings literally
-	/// everywhere about this. Please don't use this function to retrieve actual information.
-	///
-	/// Returns an error if the `NetworkWorker` is no longer running.
-	pub async fn network_state(&self) -> Result<NetworkState, ()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Utility function to extract `PeerId` from each `Multiaddr` for peer set updates.
 	///

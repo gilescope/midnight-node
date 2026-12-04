@@ -662,17 +662,6 @@ fn set_code_checks_works() {
 	}
 }
 
-fn assert_runtime_updated_digest(num: usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
 #[test]
 fn set_code_with_real_wasm_blob() {
@@ -852,16 +841,7 @@ fn ensure_signed_stuff_works() {
 	}
 }
 
-pub fn from_actual_ref_time(ref_time: Option<u64>) -> PostDispatchInfo { unreachable!() 
 
-
-
-
-}
-
-pub fn from_post_weight_info(ref_time: Option<u64>, pays_fee: Pays) -> PostDispatchInfo { unreachable!() 
-
-}
 
 #[docify::export]
 #[test]

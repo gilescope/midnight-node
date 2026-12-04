@@ -71,30 +71,7 @@ pub fn sign<R: Rng + CryptoRng>(rng: &mut R, sk: EmbeddedFr, msg: &[Fr]) -> Schn
 
 }
 
-/// Verifies a Schnorr signature over the Jubjub curve.
-pub fn verify(pk: EmbeddedGroupAffine, msg: &[Fr], sig: &SchnorrSignature) -> bool { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Computes the verifying key from a secret key.
-pub fn vk(sk: EmbeddedFr) -> EmbeddedGroupAffine { unreachable!() 
-
-}
 
 #[cfg(test)]
 mod tests {

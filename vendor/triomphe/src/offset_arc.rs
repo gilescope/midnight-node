@@ -83,20 +83,6 @@ impl<T: PartialEq> PartialEq for OffsetArc<T> {
 }
 
 impl<T> OffsetArc<T> {
-    /// Temporarily converts |self| into a bonafide Arc and exposes it to the
-    /// provided callback. The refcount is not modified.
-    #[inline]
-    pub fn with_arc<F, U>(&self, f: F) -> U
-    where
-        F: FnOnce(&Arc<T>) -> U,
-    { unreachable!() 
-
-
-
-
-
-
-}
 
     /// If uniquely owned, provide a mutable reference
     /// Else create a copy, and mutate that
@@ -126,29 +112,6 @@ impl<T> OffsetArc<T> {
 
 }
 
-    /// Clone it as an `Arc`
-    #[inline]
-    pub fn clone_arc(&self) -> Arc<T> { unreachable!() 
 
-}
 
-    /// Produce a pointer to the data that can be converted back
-    /// to an `Arc`
-    #[inline]
-    pub fn borrow_arc(&self) -> ArcBorrow<'_, T> { unreachable!() 
-
-}
-
-    /// The reference count of this `Arc`.
-    ///
-    /// The number does not include borrowed pointers,
-    /// or temporary `Arc` pointers created with functions like
-    /// [`ArcBorrow::with_arc`].
-    ///
-    /// The function is called `strong_count` to mirror `std::sync::Arc::strong_count`,
-    /// however `triomphe::Arc` does not support weak references.
-    #[inline]
-    pub fn strong_count(this: &Self) -> usize { unreachable!() 
-
-}
 }

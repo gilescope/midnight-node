@@ -216,9 +216,6 @@ impl WideScalar {
         self.reduce_impl(false)
     }
 
-    pub(super) fn reduce_nonzero(&self) -> Scalar { unreachable!() 
-
-}
 }
 
 /// Add a to the number defined by (c0,c1,c2). c2 must never overflow.

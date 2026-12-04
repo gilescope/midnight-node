@@ -127,36 +127,9 @@ impl Version {
 
 
 
-    /// Increments the patch number for this Version (Must be mutable)
-    pub fn increment_patch(&mut self) { unreachable!() 
-
-
-}
-
-    /// Increments the minor version number for this Version (Must be mutable)
-    ///
-    /// As instructed by section 7 of the spec, the patch number is reset to 0.
-    pub fn increment_minor(&mut self) { unreachable!() 
 
 
 
-}
-
-    /// Increments the major version number for this Version (Must be mutable)
-    ///
-    /// As instructed by section 8 of the spec, the minor and patch numbers are
-    /// reset to 0
-    pub fn increment_major(&mut self) { unreachable!() 
-
-
-
-
-}
-
-    /// Checks to see if the current Version is in pre-release status
-    pub fn is_prerelease(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl str::FromStr for Version {

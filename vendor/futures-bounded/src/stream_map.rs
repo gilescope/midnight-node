@@ -40,33 +40,6 @@ where
     ID: Clone + PartialEq + Send + Unpin + 'static,
     O: Send + 'static,
 {
-    /// Push a stream into the map.
-    pub fn try_push<F>(&mut self, id: ID, stream: F) -> Result<(), PushError<BoxStream<O>>>
-    where
-        F: Stream<Item = O> + Send + 'static,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub fn remove(&mut self, id: ID) -> Option<BoxStream<'static, O>> { unreachable!() 
 
@@ -85,35 +58,7 @@ where
 
 }
 
-    #[allow(unknown_lints, clippy::needless_pass_by_ref_mut)] // &mut Context is idiomatic.
-    pub fn poll_ready_unpin(&mut self, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    pub fn poll_next_unpin(
-        &mut self,
-        cx: &mut Context<'_>,
-    ) -> Poll<(ID, Option<Result<O, Timeout>>)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 struct TimeoutStream<S> {

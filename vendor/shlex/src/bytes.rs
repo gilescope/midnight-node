@@ -180,13 +180,6 @@ impl Quoter {
 
 }
 
-    /// Set whether to allow [nul bytes](quoting_warning#nul-bytes).  By default they are not
-    /// allowed and will result in an error of [`QuoteError::Nul`].
-    #[inline]
-    pub fn allow_nul(mut self, allow: bool) -> Self { unreachable!() 
-
-
-}
 
     /// Convenience function that consumes an iterable of words and turns it into a single byte string,
     /// quoting words when necessary. Consecutive words will be separated by a single space.
@@ -197,37 +190,6 @@ impl Quoter {
 
 }
 
-    /// Given a single word, return a byte string suitable to encode it as a shell argument.
-    ///
-    /// If given valid UTF-8, this will never produce invalid UTF-8. This is because it only
-    /// ever inserts valid ASCII characters before or after existing ASCII characters (or
-    /// returns two single quotes if the input was an empty string). It will never modify a
-    /// multibyte UTF-8 character.
-    pub fn quote<'a>(&self, mut in_bytes: &'a [u8]) -> Result<Cow<'a, [u8]>, QuoteError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 }
 
@@ -300,50 +262,8 @@ const fn unquoted_ok(c: u8) -> bool {
     //  => Well, that's just silly, since the endpoints can only be numbers or single letters.
 }
 
-/// Optimized version of `unquoted_ok`.
-fn unquoted_ok_fast(c: u8) -> bool { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Is this ASCII byte okay to emit in single quotes?
-fn single_quoted_ok(c: u8) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Is this ASCII byte okay to emit in double quotes?
-fn double_quoted_ok(c: u8) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 /// Given an input, return a quoting strategy that can cover some prefix of the string, along with
 /// the size of that prefix.
@@ -413,34 +333,6 @@ fn quoting_strategy(in_bytes: &[u8]) -> (usize, QuotingStrategy) { unreachable!(
 
 }
 
-fn append_quoted_chunk(out: &mut Vec<u8>, cur_chunk: &[u8], strategy: QuotingStrategy) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Convenience function that consumes an iterable of words and turns it into a single byte string,
 /// quoting words when necessary. Consecutive words will be separated by a single space.
@@ -458,45 +350,8 @@ pub fn join<'a, I: IntoIterator<Item = &'a [u8]>>(words: I) -> Vec<u8> { unreach
 
 }
 
-/// Convenience function that consumes an iterable of words and turns it into a single byte string,
-/// quoting words when necessary. Consecutive words will be separated by a single space.
-///
-/// Uses default settings.  The only error that can be returned is [`QuoteError::Nul`].
-///
-/// Equivalent to [`Quoter::new().join(words)`](Quoter).
-///
-/// The string equivalent is [shlex::try_join].
-pub fn try_join<'a, I: IntoIterator<Item = &'a [u8]>>(words: I) -> Result<Vec<u8>, QuoteError> { unreachable!() 
 
-}
 
-/// Given a single word, return a string suitable to encode it as a shell argument.
-///
-/// Uses default settings except that nul bytes are passed through, which [may be
-/// dangerous](quoting_warning#nul-bytes), leading to this function being deprecated.
-///
-/// Equivalent to [`Quoter::new().allow_nul(true).quote(in_bytes).unwrap()`](Quoter).
-///
-/// (That configuration never returns `Err`, so this function does not panic.)
-///
-/// The string equivalent is [shlex::quote].
-#[deprecated(since = "1.3.0", note = "replace with `try_quote(str)?` to avoid nul byte danger")]
-pub fn quote(in_bytes: &[u8]) -> Cow<[u8]> { unreachable!() 
-
-}
-
-/// Given a single word, return a string suitable to encode it as a shell argument.
-///
-/// Uses default settings.  The only error that can be returned is [`QuoteError::Nul`].
-///
-/// Equivalent to [`Quoter::new().quote(in_bytes)`](Quoter).
-///
-/// (That configuration never returns `Err`, so this function does not panic.)
-///
-/// The string equivalent is [shlex::try_quote].
-pub fn try_quote(in_bytes: &[u8]) -> Result<Cow<[u8]>, QuoteError> { unreachable!() 
-
-}
 
 #[cfg(test)]
 const INVALID_UTF8: &[u8] = b"\xa1";

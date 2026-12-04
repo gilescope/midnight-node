@@ -45,34 +45,9 @@ impl<F> MemoryBuilder<F>
 where
 	F: Invoke<MemoryDefinition>,
 {
-	/// New memory builder with callback (in chained context)
-	pub fn with_callback(callback: F) -> Self { unreachable!() 
-
-}
-
-	/// Set/override minimum size
-	pub fn with_min(mut self, min: u32) -> Self { unreachable!() 
-
-
-}
-
-	/// Set/override maximum size
-	pub fn with_max(mut self, max: Option<u32>) -> Self { unreachable!() 
-
-
-}
-
-	/// Push new static region with initialized offset expression and raw bytes
-	pub fn with_data(mut self, index: u32, values: Vec<u8>) -> Self { unreachable!() 
 
 
 
-
-
-
-
-
-}
 
 	/// Finalize current builder, spawning resulting struct
 	pub fn build(self) -> F::Result { unreachable!() 

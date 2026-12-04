@@ -43,10 +43,6 @@ pub(crate) struct WithRecGroup<T> {
 }
 
 impl<T> WithRecGroup<T> {
-    #[inline]
-    fn rec_group(x: Self) -> RecGroupId { unreachable!() 
-
-}
 }
 
 impl<T> core::ops::Deref for WithRecGroup<T> {

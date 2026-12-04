@@ -442,26 +442,6 @@ impl Alignment {
         Alignment(iter.into_iter().flat_map(|a| a.0.clone()).collect())
     }
 
-    /// Samples a default value for this alignment. Guaranteed to be aligned,
-    /// except if the alignment contains an empty disjoint union.
-    pub fn default(&self) -> Value { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[derive(Serialize, Deserialize)]
@@ -602,11 +582,6 @@ impl From<AlignedValueSlice<'_>> for Value {
 }
 
 impl AlignedValueSlice<'_> {
-    /// Clones this borrowed aligned value.
-    pub fn to_owned_aligned(&self) -> AlignedValue { unreachable!() 
-
-
-}
 }
 
 impl Deref for AlignedValueSlice<'_> {

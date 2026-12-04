@@ -506,31 +506,6 @@ where
 	}
 }
 
-/** Asserts that a bit-slice is not longer than a memory element.
-
-## Type Parameters
-
-- `I`: The integer type being stored into or loaded out of a bit-slice.
-
-## Parameters
-
-- `action`: the verb being performed. One of `"load"` or `"store"`.
-- `len`: the length of the bit-slice under test.
-
-## Panics
-
-This panics if `len` is not in `1 ..= U::BITS`.
-**/
-fn check<I>(action: &'static str, len: usize)
-where I: Integral { unreachable!() 
-
-
-
-
-
-
-
-}
 
 /// Shifts a value to the left, if it can support the shift amount.
 fn maybe_shift_left<T: Integral>(elem: &mut T, shamt: usize) { unreachable!() 

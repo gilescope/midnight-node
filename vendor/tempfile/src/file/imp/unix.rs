@@ -26,22 +26,6 @@ pub fn create_named(
 
 }
 
-fn create_unlinked(path: &Path) -> io::Result<File> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(target_os = "linux")]
 pub fn create(dir: &Path) -> io::Result<File> {
@@ -78,62 +62,5 @@ fn create_unix(dir: &Path) -> io::Result<File> { unreachable!()
 
 }
 
-pub fn reopen(file: &File, path: &Path) -> io::Result<File> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-}
-
-pub fn persist(old_path: &Path, new_path: &Path, overwrite: bool) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-pub fn keep(_: &Path) -> io::Result<()> { unreachable!() 
-
-}

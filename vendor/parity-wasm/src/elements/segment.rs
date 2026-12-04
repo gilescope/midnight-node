@@ -39,34 +39,14 @@ impl ElementSegment {
 
 }
 
-	/// Sequence of function indices.
-	pub fn members(&self) -> &[u32] { unreachable!() 
 
-}
-
-	/// Sequence of function indices (mutable)
-	pub fn members_mut(&mut self) -> &mut Vec<u32> { unreachable!() 
-
-}
 
 	/// Table index (currently valid only value of `0`)
 	pub fn index(&self) -> u32 { unreachable!() 
 
 }
 
-	/// An i32 initializer expression that computes the offset at which to place the elements.
-	///
-	/// Note that this return `None` if the segment is `passive`.
-	pub fn offset(&self) -> &Option<InitExpr> { unreachable!() 
 
-}
-
-	/// An i32 initializer expression that computes the offset at which to place the elements (mutable)
-	///
-	/// Note that this return `None` if the segment is `passive`.
-	pub fn offset_mut(&mut self) -> &mut Option<InitExpr> { unreachable!() 
-
-}
 }
 
 #[cfg(feature = "bulk")]
@@ -186,29 +166,13 @@ impl DataSegment {
 
 }
 
-	/// An i32 initializer expression that computes the offset at which to place the data.
-	///
-	/// Note that this return `None` if the segment is `passive`.
-	pub fn offset(&self) -> &Option<InitExpr> { unreachable!() 
 
-}
-
-	/// An i32 initializer expression that computes the offset at which to place the data (mutable)
-	///
-	/// Note that this return `None` if the segment is `passive`.
-	pub fn offset_mut(&mut self) -> &mut Option<InitExpr> { unreachable!() 
-
-}
 
 	/// Initial value of the data segment.
 	pub fn value(&self) -> &[u8] { unreachable!() 
 
 }
 
-	/// Initial value of the data segment (mutable).
-	pub fn value_mut(&mut self) -> &mut Vec<u8> { unreachable!() 
-
-}
 }
 
 #[cfg(feature = "bulk")]

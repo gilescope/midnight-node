@@ -73,12 +73,6 @@ impl<'a, H: Hasher, B: 'a + Backend<H>> ReadOnlyExternalities<'a, H, B>
 where
 	H::Out: Encode,
 {
-	/// Execute the given closure while `self` is set as externalities.
-	///
-	/// Returns the result of the given closure.
-	pub fn execute_with<R>(&mut self, f: impl FnOnce() -> R) -> R { unreachable!() 
-
-}
 }
 
 impl<'a, H: Hasher, B: 'a + Backend<H>> Externalities for ReadOnlyExternalities<'a, H, B>

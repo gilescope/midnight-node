@@ -119,60 +119,6 @@ impl Finder {
 
 }
 
-    /// Like `find`, but accepts and returns raw pointers.
-    ///
-    /// When a match is found, the pointer returned is guaranteed to be
-    /// `>= start` and `<= end`. The pointer returned is only ever equivalent
-    /// to `end` when both the needle and haystack are empty. (That is, the
-    /// empty string matches the empty string.)
-    ///
-    /// This routine is useful if you're already using raw pointers and would
-    /// like to avoid converting back to a slice before executing a search.
-    ///
-    /// # Safety
-    ///
-    /// Note that `start` and `end` below refer to both pairs of pointers given
-    /// to this routine. That is, the conditions apply to both `hstart`/`hend`
-    /// and `nstart`/`nend`.
-    ///
-    /// * Both `start` and `end` must be valid for reads.
-    /// * Both `start` and `end` must point to an initialized value.
-    /// * Both `start` and `end` must point to the same allocated object and
-    /// must either be in bounds or at most one byte past the end of the
-    /// allocated object.
-    /// * Both `start` and `end` must be _derived from_ a pointer to the same
-    /// object.
-    /// * The distance between `start` and `end` must not overflow `isize`.
-    /// * The distance being in bounds must not rely on "wrapping around" the
-    /// address space.
-    /// * It must be the case that `start <= end`.
-    #[inline]
-    pub unsafe fn find_raw(
-        &self,
-        hstart: *const u8,
-        hend: *const u8,
-        nstart: *const u8,
-        nend: *const u8,
-    ) -> Option<*const u8> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A reverse substring searcher using the Rabin-Karp algorithm.
@@ -196,26 +142,6 @@ impl FinderRev {
 
 }
 
-    /// Return the last occurrence of the `needle` in the `haystack`
-    /// given. If no such occurrence exists, then `None` is returned.
-    ///
-    /// The `needle` provided must match the needle given to this finder at
-    /// construction time.
-    ///
-    /// The maximum value this can return is `haystack.len()`, which can only
-    /// occur when the needle and haystack both have length zero. Otherwise,
-    /// for non-empty haystacks, the maximum value is `haystack.len() - 1`.
-    #[inline]
-    pub fn rfind(&self, haystack: &[u8], needle: &[u8]) -> Option<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Like `rfind`, but accepts and returns raw pointers.
     ///
@@ -273,11 +199,6 @@ impl FinderRev {
 }
 }
 
-/// Whether RK is believed to be very fast for the given needle/haystack.
-#[inline]
-pub(crate) fn is_fast(haystack: &[u8], _needle: &[u8]) -> bool { unreachable!() 
-
-}
 
 /// A Rabin-Karp hash. This might represent the hash of a needle, or the hash
 /// of a rolling window in the haystack.
@@ -347,21 +268,6 @@ impl Hash {
     }
 }
 
-/// Returns true when `x[i] == y[i]` for all `0 <= i < n`.
-///
-/// We forcefully don't inline this to hint at the compiler that it is unlikely
-/// to be called. This causes the inner rabinkarp loop above to be a bit
-/// tighter and leads to some performance improvement. See the
-/// memmem/krate/prebuilt/sliceslice-words/words benchmark.
-///
-/// # Safety
-///
-/// Same as `crate::arch::all::is_equal_raw`.
-#[cold]
-#[inline(never)]
-unsafe fn is_equal_raw(x: *const u8, y: *const u8, n: usize) -> bool { unreachable!() 
-
-}
 
 #[cfg(test)]
 mod tests {

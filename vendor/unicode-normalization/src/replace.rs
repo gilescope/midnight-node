@@ -19,10 +19,6 @@ pub struct Replacements<I> {
     buffer: Option<char>,
 }
 
-#[inline]
-pub fn new_cjk_compat_variants<I: Iterator<Item = char>>(iter: I) -> Replacements<I> { unreachable!() 
-
-}
 
 impl<I: Iterator<Item = char>> Iterator for Replacements<I> {
     type Item = char;

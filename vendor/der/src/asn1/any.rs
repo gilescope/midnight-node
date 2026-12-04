@@ -47,10 +47,6 @@ impl<'a> AnyRef<'a> {
         }
     }
 
-    /// Infallible creation of an [`AnyRef`] from a [`BytesRef`].
-    pub(crate) fn from_tag_and_value(tag: Tag, value: &'a BytesRef) -> Self { unreachable!() 
-
-}
 
     /// Get the raw value for this [`AnyRef`] type as a byte slice.
     #[must_use]
@@ -75,26 +71,6 @@ impl<'a> AnyRef<'a> {
 
 }
 
-    /// Attempt to decode this [`AnyRef`] type into the inner value.
-    ///
-    /// # Errors
-    /// Returns `T::Error` if a decoding error occurred.
-    pub fn decode_as_encoding<T>(
-        self,
-        encoding: EncodingRules,
-    ) -> Result<T, <T as DecodeValue<'a>>::Error>
-    where
-        T: Choice<'a> + DecodeValue<'a>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Is this value an ASN.1 `NULL` value?
     #[must_use]
@@ -102,22 +78,6 @@ impl<'a> AnyRef<'a> {
 
 }
 
-    /// Attempt to decode this value an ASN.1 `SEQUENCE`, creating a new
-    /// nested reader and calling the provided argument with it.
-    ///
-    /// # Errors
-    /// Returns `E` in the event an error is returned from `F` or if a decoding error occurs.
-    pub fn sequence<F, T, E>(self, f: F) -> Result<T, E>
-    where
-        F: FnOnce(&mut SliceReader<'a>) -> Result<T, E>,
-        E: From<Error>,
-    { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<'a> Choice<'a> for AnyRef<'a> {

@@ -52,10 +52,6 @@ impl Timestamp {
 		self.0
 	}
 
-	/// Checked subtraction that returns `None` on an underflow.
-	pub fn checked_sub(self, other: Self) -> Option<Self> { unreachable!() 
-
-}
 
 	/// The current timestamp using the system time.
 	#[cfg(feature = "std")]

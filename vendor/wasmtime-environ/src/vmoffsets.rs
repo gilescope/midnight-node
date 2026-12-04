@@ -665,23 +665,8 @@ impl<P: PtrSize> From<VMOffsetsFields<P>> for VMOffsets<P> {
 }
 
 impl<P: PtrSize> VMOffsets<P> {
-    /// The offset of the `wasm_call` field.
-    #[inline]
-    pub fn vmfunction_import_wasm_call(&self) -> u8 { unreachable!() 
 
-}
 
-    /// The offset of the `array_call` field.
-    #[inline]
-    pub fn vmfunction_import_array_call(&self) -> u8 { unreachable!() 
-
-}
-
-    /// The offset of the `vmctx` field.
-    #[inline]
-    pub fn vmfunction_import_vmctx(&self) -> u8 { unreachable!() 
-
-}
 
     /// Return the size of `VMFunctionImport`.
     #[inline]
@@ -692,31 +677,12 @@ impl<P: PtrSize> VMOffsets<P> {
 
 /// Offsets for `*const VMFunctionBody`.
 impl<P: PtrSize> VMOffsets<P> {
-    /// The size of the `current_elements` field.
-    pub fn size_of_vmfunction_body_ptr(&self) -> u8 { unreachable!() 
-
-}
 }
 
 /// Offsets for `VMTableImport`.
 impl<P: PtrSize> VMOffsets<P> {
-    /// The offset of the `from` field.
-    #[inline]
-    pub fn vmtable_import_from(&self) -> u8 { unreachable!() 
 
-}
 
-    /// The offset of the `vmctx` field.
-    #[inline]
-    pub fn vmtable_import_vmctx(&self) -> u8 { unreachable!() 
-
-}
-
-    /// The offset of the `index` field.
-    #[inline]
-    pub fn vmtable_import_index(&self) -> u8 { unreachable!() 
-
-}
 
     /// Return the size of `VMTableImport`.
     #[inline]
@@ -727,22 +693,8 @@ impl<P: PtrSize> VMOffsets<P> {
 
 /// Offsets for `VMTableDefinition`.
 impl<P: PtrSize> VMOffsets<P> {
-    /// The offset of the `base` field.
-    #[inline]
-    pub fn vmtable_definition_base(&self) -> u8 { unreachable!() 
 
-}
 
-    /// The offset of the `current_elements` field.
-    pub fn vmtable_definition_current_elements(&self) -> u8 { unreachable!() 
-
-}
-
-    /// The size of the `current_elements` field.
-    #[inline]
-    pub fn size_of_vmtable_definition_current_elements(&self) -> u8 { unreachable!() 
-
-}
 
     /// Return the size of `VMTableDefinition`.
     #[inline]
@@ -753,23 +705,8 @@ impl<P: PtrSize> VMOffsets<P> {
 
 /// Offsets for `VMMemoryImport`.
 impl<P: PtrSize> VMOffsets<P> {
-    /// The offset of the `from` field.
-    #[inline]
-    pub fn vmmemory_import_from(&self) -> u8 { unreachable!() 
 
-}
 
-    /// The offset of the `vmctx` field.
-    #[inline]
-    pub fn vmmemory_import_vmctx(&self) -> u8 { unreachable!() 
-
-}
-
-    /// The offset of the `index` field.
-    #[inline]
-    pub fn vmmemory_import_index(&self) -> u8 { unreachable!() 
-
-}
 
     /// Return the size of `VMMemoryImport`.
     #[inline]
@@ -780,11 +717,6 @@ impl<P: PtrSize> VMOffsets<P> {
 
 /// Offsets for `VMGlobalImport`.
 impl<P: PtrSize> VMOffsets<P> {
-    /// The offset of the `from` field.
-    #[inline]
-    pub fn vmglobal_import_from(&self) -> u8 { unreachable!() 
-
-}
 
     /// Return the size of `VMGlobalImport`.
     #[inline]
@@ -796,20 +728,10 @@ impl<P: PtrSize> VMOffsets<P> {
 
 /// Offsets for `VMSharedTypeIndex`.
 impl<P: PtrSize> VMOffsets<P> {
-    /// Return the size of `VMSharedTypeIndex`.
-    #[inline]
-    pub fn size_of_vmshared_type_index(&self) -> u8 { unreachable!() 
-
-}
 }
 
 /// Offsets for `VMTagImport`.
 impl<P: PtrSize> VMOffsets<P> {
-    /// The offset of the `from` field.
-    #[inline]
-    pub fn vmtag_import_from(&self) -> u8 { unreachable!() 
-
-}
 
     /// Return the size of `VMTagImport`.
     #[inline]
@@ -946,13 +868,6 @@ impl<P: PtrSize> VMOffsets<P> {
             + index.as_u32() * u32::from(self.ptr.size_of_vmmemory_pointer())
     }
 
-    /// Return the offset to the owned `VMMemoryDefinition` at index `index`.
-    #[inline]
-    pub fn vmctx_vmmemory_definition(&self, index: OwnedMemoryIndex) -> u32 { unreachable!() 
-
-
-
-}
 
     /// Return the offset to the `VMGlobalDefinition` index `index`.
     #[inline]
@@ -978,112 +893,29 @@ impl<P: PtrSize> VMOffsets<P> {
         self.vmctx_func_refs_begin() + index.as_u32() * u32::from(self.ptr.size_of_vm_func_ref())
     }
 
-    /// Return the offset to the `wasm_call` field in `*const VMFunctionBody` index `index`.
-    #[inline]
-    pub fn vmctx_vmfunction_import_wasm_call(&self, index: FuncIndex) -> u32 { unreachable!() 
-
-}
-
-    /// Return the offset to the `array_call` field in `*const VMFunctionBody` index `index`.
-    #[inline]
-    pub fn vmctx_vmfunction_import_array_call(&self, index: FuncIndex) -> u32 { unreachable!() 
-
-}
-
-    /// Return the offset to the `vmctx` field in `*const VMFunctionBody` index `index`.
-    #[inline]
-    pub fn vmctx_vmfunction_import_vmctx(&self, index: FuncIndex) -> u32 { unreachable!() 
-
-}
-
-    /// Return the offset to the `from` field in the imported `VMTable` at index
-    /// `index`.
-    #[inline]
-    pub fn vmctx_vmtable_from(&self, index: TableIndex) -> u32 { unreachable!() 
-
-}
-
-    /// Return the offset to the `base` field in `VMTableDefinition` index `index`.
-    #[inline]
-    pub fn vmctx_vmtable_definition_base(&self, index: DefinedTableIndex) -> u32 { unreachable!() 
-
-}
-
-    /// Return the offset to the `current_elements` field in `VMTableDefinition` index `index`.
-    #[inline]
-    pub fn vmctx_vmtable_definition_current_elements(&self, index: DefinedTableIndex) -> u32 { unreachable!() 
-
-}
-
-    /// Return the offset to the `from` field in `VMMemoryImport` index `index`.
-    #[inline]
-    pub fn vmctx_vmmemory_import_from(&self, index: MemoryIndex) -> u32 { unreachable!() 
-
-}
-
-    /// Return the offset to the `base` field in `VMMemoryDefinition` index `index`.
-    #[inline]
-    pub fn vmctx_vmmemory_definition_base(&self, index: OwnedMemoryIndex) -> u32 { unreachable!() 
-
-}
-
-    /// Return the offset to the `current_length` field in `VMMemoryDefinition` index `index`.
-    #[inline]
-    pub fn vmctx_vmmemory_definition_current_length(&self, index: OwnedMemoryIndex) -> u32 { unreachable!() 
 
 
-}
 
-    /// Return the offset to the `from` field in `VMGlobalImport` index `index`.
-    #[inline]
-    pub fn vmctx_vmglobal_import_from(&self, index: GlobalIndex) -> u32 { unreachable!() 
 
-}
 
-    /// Return the offset to the `from` field in `VMTagImport` index `index`.
-    #[inline]
-    pub fn vmctx_vmtag_import_from(&self, index: TagIndex) -> u32 { unreachable!() 
 
-}
+
+
+
+
 }
 
 /// Offsets for `VMGcHeader`.
 impl<P: PtrSize> VMOffsets<P> {
-    /// Return the offset for the `VMGcHeader::kind` field.
-    #[inline]
-    pub fn vm_gc_header_kind(&self) -> u32 { unreachable!() 
-
-}
-
-    /// Return the offset for the `VMGcHeader`'s reserved bits.
-    #[inline]
-    pub fn vm_gc_header_reserved_bits(&self) -> u32 { unreachable!() 
 
 
-}
-
-    /// Return the offset for the `VMGcHeader::ty` field.
-    #[inline]
-    pub fn vm_gc_header_ty(&self) -> u32 { unreachable!() 
-
-}
 }
 
 /// Offsets for `VMDrcHeader`.
 ///
 /// Should only be used when the DRC collector is enabled.
 impl<P: PtrSize> VMOffsets<P> {
-    /// Return the offset for `VMDrcHeader::ref_count`.
-    #[inline]
-    pub fn vm_drc_header_ref_count(&self) -> u32 { unreachable!() 
 
-}
-
-    /// Return the offset for `VMDrcHeader::next_over_approximated_stack_root`.
-    #[inline]
-    pub fn vm_drc_header_next_over_approximated_stack_root(&self) -> u32 { unreachable!() 
-
-}
 }
 
 /// Magic value for core Wasm VM contexts.

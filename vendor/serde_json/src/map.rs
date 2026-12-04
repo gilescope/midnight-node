@@ -78,18 +78,6 @@ impl Map<String, Value> {
         self.map.get(key)
     }
 
-    /// Returns true if the map contains a value for the specified key.
-    ///
-    /// The key may be any borrowed form of the map's key type, but the ordering
-    /// on the borrowed form *must* match the ordering on the key type.
-    #[inline]
-    pub fn contains_key<Q>(&self, key: &Q) -> bool
-    where
-        String: Borrow<Q>,
-        Q: ?Sized + Ord + Eq + Hash,
-    { unreachable!() 
-
-}
 
     /// Returns a mutable reference to the value corresponding to the key.
     ///
@@ -104,18 +92,6 @@ impl Map<String, Value> {
 
 }
 
-    /// Returns the key-value pair matching the given key.
-    ///
-    /// The key may be any borrowed form of the map's key type, but the ordering
-    /// on the borrowed form *must* match the ordering on the key type.
-    #[inline]
-    pub fn get_key_value<Q>(&self, key: &Q) -> Option<(&String, &Value)>
-    where
-        String: Borrow<Q>,
-        Q: ?Sized + Ord + Eq + Hash,
-    { unreachable!() 
-
-}
 
     /// Inserts a key-value pair into the map.
     ///
@@ -164,28 +140,6 @@ impl Map<String, Value> {
 
 }
 
-    /// Removes a key from the map, returning the stored key and value if the
-    /// key was previously in the map.
-    ///
-    /// The key may be any borrowed form of the map's key type, but the ordering
-    /// on the borrowed form *must* match the ordering on the key type.
-    ///
-    /// If serde_json's "preserve_order" is enabled, `.remove_entry(key)` is
-    /// equivalent to [`.swap_remove_entry(key)`][Self::swap_remove_entry],
-    /// replacing this entry's position with the last element. If you need to
-    /// preserve the relative order of the keys in the map, use
-    /// [`.shift_remove_entry(key)`][Self::shift_remove_entry] instead.
-    #[inline]
-    pub fn remove_entry<Q>(&mut self, key: &Q) -> Option<(String, Value)>
-    where
-        String: Borrow<Q>,
-        Q: ?Sized + Ord + Eq + Hash,
-    { unreachable!() 
-
-
-
-
-}
 
     /// Removes and returns the value corresponding to the key from the map.
     ///
@@ -306,13 +260,6 @@ impl Map<String, Value> {
 
 }
 
-    /// Gets a mutable iterator over the entries of the map.
-    #[inline]
-    pub fn iter_mut(&mut self) -> IterMut { unreachable!() 
-
-
-
-}
 
     /// Gets an iterator over the keys of the map.
     #[inline]
@@ -322,29 +269,8 @@ impl Map<String, Value> {
         }
     }
 
-    /// Gets an iterator over the values of the map.
-    #[inline]
-    pub fn values(&self) -> Values { unreachable!() 
 
 
-
-}
-
-    /// Gets an iterator over mutable values of the map.
-    #[inline]
-    pub fn values_mut(&mut self) -> ValuesMut { unreachable!() 
-
-
-
-}
-
-    /// Gets an iterator over the values of the map.
-    #[inline]
-    pub fn into_values(self) -> IntoValues { unreachable!() 
-
-
-
-}
 
     /// Retains only the elements specified by the predicate.
     ///
@@ -358,28 +284,6 @@ impl Map<String, Value> {
 
 }
 
-    /// Sorts this map's entries in-place using `str`'s usual ordering.
-    ///
-    /// If serde_json's "preserve_order" feature is not enabled, this method
-    /// does no work because all JSON maps are always kept in a sorted state.
-    ///
-    /// If serde_json's "preserve_order" feature is enabled, this method
-    /// destroys the original source order or insertion order of this map in
-    /// favor of an alphanumerical order that matches how a BTreeMap with the
-    /// same contents would be ordered. This takes **O(n log n + c)** time where
-    /// _n_ is the length of the map and _c_ is the capacity.
-    ///
-    /// Other maps nested within the values of this map are not sorted. If you
-    /// need the entire data structure to be sorted at all levels, you must also
-    /// call
-    /// <code>map.[values_mut]\().for_each([Value::sort_all_objects])</code>.
-    ///
-    /// [values_mut]: Map::values_mut
-    #[inline]
-    pub fn sort_keys(&mut self) { unreachable!() 
-
-
-}
 }
 
 #[allow(clippy::derivable_impls)] // clippy bug: https://github.com/rust-lang/rust-clippy/issues/7655
@@ -683,63 +587,7 @@ impl<'a> Entry<'a> {
         }
     }
 
-    /// Ensures a value is in the entry by inserting the result of the default
-    /// function if empty, and returns a mutable reference to the value in the
-    /// entry.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use serde_json::json;
-    /// #
-    /// let mut map = serde_json::Map::new();
-    /// map.entry("serde").or_insert_with(|| json!("hoho"));
-    ///
-    /// assert_eq!(map["serde"], "hoho".to_owned());
-    /// ```
-    pub fn or_insert_with<F>(self, default: F) -> &'a mut Value
-    where
-        F: FnOnce() -> Value,
-    { unreachable!() 
 
-
-
-
-}
-
-    /// Provides in-place mutable access to an occupied entry before any
-    /// potential inserts into the map.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use serde_json::json;
-    /// #
-    /// let mut map = serde_json::Map::new();
-    /// map.entry("serde")
-    ///     .and_modify(|e| *e = json!("rust"))
-    ///     .or_insert(json!("cpp"));
-    ///
-    /// assert_eq!(map["serde"], "cpp");
-    ///
-    /// map.entry("serde")
-    ///     .and_modify(|e| *e = json!("rust"))
-    ///     .or_insert(json!("cpp"));
-    ///
-    /// assert_eq!(map["serde"], "rust");
-    /// ```
-    pub fn and_modify<F>(self, f: F) -> Self
-    where
-        F: FnOnce(&mut Value),
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<'a> VacantEntry<'a> {
@@ -978,40 +826,6 @@ impl<'a> OccupiedEntry<'a> {
 
 }
 
-    /// Removes the entry from the map, returning the stored key and value.
-    ///
-    /// If serde_json's "preserve_order" is enabled, `.remove_entry()` is
-    /// equivalent to [`.swap_remove_entry()`][Self::swap_remove_entry],
-    /// replacing this entry's position with the last element. If you need to
-    /// preserve the relative order of the keys in the map, use
-    /// [`.shift_remove_entry()`][Self::shift_remove_entry] instead.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use serde_json::json;
-    /// #
-    /// use serde_json::map::Entry;
-    ///
-    /// let mut map = serde_json::Map::new();
-    /// map.insert("serde".to_owned(), json!(12));
-    ///
-    /// match map.entry("serde") {
-    ///     Entry::Occupied(occupied) => {
-    ///         let (key, value) = occupied.remove_entry();
-    ///         assert_eq!(key, "serde");
-    ///         assert_eq!(value, 12);
-    ///     }
-    ///     Entry::Vacant(_) => unimplemented!(),
-    /// }
-    /// ```
-    #[inline]
-    pub fn remove_entry(self) -> (String, Value) { unreachable!() 
-
-
-
-
-}
 
     /// Removes the entry from the map, returning the stored key and value.
     ///

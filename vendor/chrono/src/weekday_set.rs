@@ -216,29 +216,6 @@ impl WeekdaySet {
         Self(bit).single_day()
     }
 
-    /// Get the last day in the collection, starting from Sunday.
-    ///
-    /// Returns `None` if the collection is empty.
-    ///
-    /// # Example
-    /// ```
-    /// # use chrono::WeekdaySet;
-    /// use chrono::Weekday::*;
-    /// assert_eq!(WeekdaySet::single(Mon).last(), Some(Mon));
-    /// assert_eq!(WeekdaySet::single(Sun).last(), Some(Sun));
-    /// assert_eq!(WeekdaySet::from_array([Mon, Tue]).last(), Some(Tue));
-    /// assert_eq!(WeekdaySet::EMPTY.last(), None);
-    /// ```
-    pub fn last(self) -> Option<Weekday> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Split the collection in two at the given day.
     ///

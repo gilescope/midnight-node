@@ -53,13 +53,6 @@ impl<T: PartialEq + Eq> FlatSet<T> {
 
 }
 
-    pub(crate) fn sort_by_key<K, F>(&mut self, f: F)
-    where
-        F: FnMut(&T) -> K,
-        K: Ord,
-    { unreachable!() 
-
-}
 
     pub(crate) fn into_vec(self) -> Vec<T> {
         self.inner

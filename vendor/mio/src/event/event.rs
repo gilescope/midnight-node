@@ -151,37 +151,7 @@ impl Event {
         sys::event::is_priority(&self.inner)
     }
 
-    /// Returns true if the event contains AIO readiness.
-    ///
-    /// # Notes
-    ///
-    /// Method is available on all platforms, but not all platforms support AIO.
-    ///
-    /// The table below shows what flags are checked on what OS.
-    ///
-    /// | [OS selector] | Flag(s) checked |
-    /// |---------------|-----------------|
-    /// | [epoll]       | *Not supported* |
-    /// | [kqueue]<sup>1</sup> | `EVFILT_AIO` |
-    ///
-    /// 1: Only supported on DragonFly BSD, FreeBSD, iOS and macOS.
-    ///
-    /// [OS selector]: ../struct.Poll.html#implementation-notes
-    /// [epoll]: https://man7.org/linux/man-pages/man7/epoll.7.html
-    /// [kqueue]: https://www.freebsd.org/cgi/man.cgi?query=kqueue&sektion=2
-    pub fn is_aio(&self) -> bool { unreachable!() 
 
-}
-
-    /// Returns true if the event contains LIO readiness.
-    ///
-    /// # Notes
-    ///
-    /// Method is available on all platforms, but only FreeBSD supports LIO. On
-    /// FreeBSD this method checks the `EVFILT_LIO` flag.
-    pub fn is_lio(&self) -> bool { unreachable!() 
-
-}
 
     /// Create a reference to an `Event` from a platform specific event.
     pub(crate) fn from_sys_event_ref(sys_event: &sys::Event) -> &Event {

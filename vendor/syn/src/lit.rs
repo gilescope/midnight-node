@@ -305,9 +305,6 @@ impl LitByteStr {
         self.repr.token.set_span(span);
     }
 
-    pub fn suffix(&self) -> &str { unreachable!() 
-
-}
 
     pub fn token(&self) -> Literal {
         self.repr.token.clone()
@@ -340,9 +337,6 @@ impl LitCStr {
         self.repr.token.set_span(span);
     }
 
-    pub fn suffix(&self) -> &str { unreachable!() 
-
-}
 
     pub fn token(&self) -> Literal {
         self.repr.token.clone()
@@ -375,9 +369,6 @@ impl LitByte {
         self.repr.token.set_span(span);
     }
 
-    pub fn suffix(&self) -> &str { unreachable!() 
-
-}
 
     pub fn token(&self) -> Literal {
         self.repr.token.clone()
@@ -410,9 +401,6 @@ impl LitChar {
         self.repr.token.set_span(span);
     }
 
-    pub fn suffix(&self) -> &str { unreachable!() 
-
-}
 
     pub fn token(&self) -> Literal {
         self.repr.token.clone()
@@ -598,13 +586,7 @@ impl LitBool {
         self.value
     }
 
-    pub fn span(&self) -> Span { unreachable!() 
 
-}
-
-    pub fn set_span(&mut self, span: Span) { unreachable!() 
-
-}
 
     pub fn token(&self) -> Ident {
         let s = if self.value { "true" } else { "false" };
@@ -1251,18 +1233,6 @@ mod value {
             Lit::Verbatim(token)
         }
 
-        pub fn suffix(&self) -> &str { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
         pub fn span(&self) -> Span {
             match self {
@@ -1278,19 +1248,6 @@ mod value {
             }
         }
 
-        pub fn set_span(&mut self, span: Span) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
     }
 
     /// Get the byte at offset idx, or a default of `b'\0'` if we're looking

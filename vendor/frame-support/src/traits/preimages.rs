@@ -69,16 +69,6 @@ impl<T, H: Hash> Bounded<T, H> {
 
 }
 
-	/// Returns the hash of the preimage.
-	///
-	/// The hash is re-calculated every time if the preimage is inlined.
-	pub fn hash(&self) -> H::Output { unreachable!() 
-
-
-
-
-
-}
 
 	/// Returns the hash to lookup the preimage.
 	///
@@ -100,13 +90,6 @@ impl<T, H: Hash> Bounded<T, H> {
 
 }
 
-	/// Returns whether the image will require a lookup to be peeked.
-	pub fn lookup_needed(&self) -> bool { unreachable!() 
-
-
-
-
-}
 
 	/// The maximum length of the lookup that is needed to peek `Self`.
 	pub fn lookup_len(&self) -> Option<u32> {
@@ -117,16 +100,7 @@ impl<T, H: Hash> Bounded<T, H> {
 		}
 	}
 
-	/// Constructs a `Lookup` bounded item.
-	pub fn unrequested(hash: H::Output, len: u32) -> Self { unreachable!() 
 
-}
-
-	/// Constructs a `Legacy` bounded item.
-	#[deprecated = "This API is only for transitioning to Scheduler v3 API"]
-	pub fn from_legacy_hash(hash: impl Into<H::Output>) -> Self { unreachable!() 
-
-}
 }
 
 pub type FetchResult = Result<Cow<'static, [u8]>, DispatchError>;

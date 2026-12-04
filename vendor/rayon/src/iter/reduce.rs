@@ -1,19 +1,6 @@
 use super::plumbing::*;
 use super::ParallelIterator;
 
-pub(super) fn reduce<PI, R, ID, T>(pi: PI, identity: ID, reduce_op: R) -> T
-where
-    PI: ParallelIterator<Item = T>,
-    R: Fn(T, T) -> T + Sync,
-    ID: Fn() -> T + Sync,
-    T: Send,
-{ unreachable!() 
-
-
-
-
-
-}
 
 struct ReduceConsumer<'r, R, ID> {
     identity: &'r ID,

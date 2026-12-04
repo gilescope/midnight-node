@@ -71,59 +71,24 @@ pub trait ModuleArity {
 }
 
 impl Operator<'_> {
-    /// Compute the arity (param and result counts) of the operator, given
-    /// an impl ModuleArity, which stores the necessary module state.
-    pub fn operator_arity(&self, module: &impl ModuleArity) -> Option<(u32, u32)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
-fn visit_block(module: &dyn ModuleArity, block: BlockType) -> Option<(u32, u32)> { unreachable!() 
 
 
-}
 
-fn visit_loop(module: &dyn ModuleArity, block: BlockType) -> Option<(u32, u32)> { unreachable!() 
 
-}
 
-fn visit_if(module: &dyn ModuleArity, block: BlockType) -> Option<(u32, u32)> { unreachable!() 
 
 
-}
 
-fn visit_else(module: &dyn ModuleArity) -> Option<(u32, u32)> { unreachable!() 
 
 
 
-}
 
-fn visit_end(module: &dyn ModuleArity) -> Option<(u32, u32)> { unreachable!() 
 
 
 
-}
 
-fn visit_br(module: &dyn ModuleArity, depth: u32) -> Option<(u32, u32)> { unreachable!() 
 
 
 
@@ -131,161 +96,12 @@ fn visit_br(module: &dyn ModuleArity, depth: u32) -> Option<(u32, u32)> { unreac
 
 
 
-}
 
-fn visit_br_if(module: &dyn ModuleArity, depth: u32) -> Option<(u32, u32)> { unreachable!() 
 
 
-}
 
-fn visit_br_table(module: &dyn ModuleArity, table: BrTable<'_>) -> Option<(u32, u32)> { unreachable!() 
 
 
-}
 
-fn visit_return(module: &dyn ModuleArity) -> Option<(u32, u32)> { unreachable!() 
 
 
-
-
-}
-
-fn visit_call(module: &dyn ModuleArity, func: u32) -> Option<(u32, u32)> { unreachable!() 
-
-}
-
-fn visit_call_indirect(module: &dyn ModuleArity, ty: u32, _table: u32) -> Option<(u32, u32)> { unreachable!() 
-
-
-}
-
-fn visit_struct_new(module: &dyn ModuleArity, ty: u32) -> Option<(u32, u32)> { unreachable!() 
-
-
-}
-
-fn visit_array_new_fixed(_module: &dyn ModuleArity, _ty: u32, size: u32) -> Option<(u32, u32)> { unreachable!() 
-
-}
-
-fn visit_br_on_cast(
-    module: &dyn ModuleArity,
-    depth: u32,
-    _from: RefType,
-    _to: RefType,
-) -> Option<(u32, u32)> { unreachable!() 
-
-
-}
-
-fn visit_br_on_cast_fail(
-    module: &dyn ModuleArity,
-    depth: u32,
-    _from: RefType,
-    _to: RefType,
-) -> Option<(u32, u32)> { unreachable!() 
-
-
-}
-
-fn visit_typed_select_multi(_module: &dyn ModuleArity, tys: Vec<ValType>) -> Option<(u32, u32)> { unreachable!() 
-
-
-}
-
-fn visit_return_call(module: &dyn ModuleArity, func: u32) -> Option<(u32, u32)> { unreachable!() 
-
-
-}
-
-fn visit_return_call_indirect(module: &dyn ModuleArity, ty: u32, table: u32) -> Option<(u32, u32)> { unreachable!() 
-
-
-}
-
-fn visit_try_table(module: &dyn ModuleArity, table: TryTable) -> Option<(u32, u32)> { unreachable!() 
-
-
-}
-
-fn visit_throw(module: &dyn ModuleArity, tag: u32) -> Option<(u32, u32)> { unreachable!() 
-
-
-}
-
-fn visit_try(module: &dyn ModuleArity, ty: BlockType) -> Option<(u32, u32)> { unreachable!() 
-
-}
-
-fn visit_catch(module: &dyn ModuleArity, tag: u32) -> Option<(u32, u32)> { unreachable!() 
-
-
-
-}
-
-fn visit_delegate(module: &dyn ModuleArity, _depth: u32) -> Option<(u32, u32)> { unreachable!() 
-
-}
-
-fn visit_catch_all(module: &dyn ModuleArity) -> Option<(u32, u32)> { unreachable!() 
-
-
-}
-
-fn visit_call_ref(module: &dyn ModuleArity, ty: u32) -> Option<(u32, u32)> { unreachable!() 
-
-
-}
-
-fn visit_return_call_ref(module: &dyn ModuleArity, ty: u32) -> Option<(u32, u32)> { unreachable!() 
-
-
-}
-
-fn visit_br_on_null(module: &dyn ModuleArity, depth: u32) -> Option<(u32, u32)> { unreachable!() 
-
-
-}
-
-fn visit_br_on_non_null(module: &dyn ModuleArity, depth: u32) -> Option<(u32, u32)> { unreachable!() 
-
-
-}
-
-fn visit_cont_bind(module: &dyn ModuleArity, arg: u32, result: u32) -> Option<(u32, u32)> { unreachable!() 
-
-
-
-}
-
-fn visit_suspend(module: &dyn ModuleArity, tag: u32) -> Option<(u32, u32)> { unreachable!() 
-
-}
-
-fn visit_resume(module: &dyn ModuleArity, cont: u32, _table: ResumeTable) -> Option<(u32, u32)> { unreachable!() 
-
-
-}
-
-fn visit_resume_throw(
-    module: &dyn ModuleArity,
-    cont: u32,
-    tag: u32,
-    _table: ResumeTable,
-) -> Option<(u32, u32)> { unreachable!() 
-
-
-
-}
-
-fn visit_switch(module: &dyn ModuleArity, cont: u32, _tag: u32) -> Option<(u32, u32)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}

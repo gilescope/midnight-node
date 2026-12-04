@@ -122,23 +122,8 @@ impl Opts {
         }
     }
 
-    /// `namespace` sets the namespace.
-    pub fn namespace<S: Into<String>>(mut self, namespace: S) -> Self { unreachable!() 
 
 
-}
-
-    /// `subsystem` sets the sub system.
-    pub fn subsystem<S: Into<String>>(mut self, subsystem: S) -> Self { unreachable!() 
-
-
-}
-
-    /// `const_labels` sets the const labels.
-    pub fn const_labels(mut self, const_labels: HashMap<String, String>) -> Self { unreachable!() 
-
-
-}
 
     /// `const_label` adds a const label.
     pub fn const_label<S1: Into<String>, S2: Into<String>>(mut self, name: S1, value: S2) -> Self {

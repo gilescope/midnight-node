@@ -7,59 +7,7 @@ use BaseDirs;
 use UserDirs;
 use ProjectDirs;
 
-pub fn base_dirs() -> Option<BaseDirs> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-pub fn user_dirs() -> Option<UserDirs> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 pub fn project_dirs_from_path(project_path: PathBuf) -> Option<ProjectDirs> {
     if let Some(home_dir)    = dirs_sys::home_dir() {

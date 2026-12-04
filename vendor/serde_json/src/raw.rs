@@ -127,9 +127,6 @@ impl RawValue {
         unsafe { mem::transmute::<Box<str>, Box<RawValue>>(json) }
     }
 
-    fn into_owned(raw_value: Box<Self>) -> Box<str> { unreachable!() 
-
-}
 }
 
 impl Clone for Box<RawValue> {

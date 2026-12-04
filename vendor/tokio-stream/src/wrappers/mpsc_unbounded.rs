@@ -46,13 +46,6 @@ impl<T> UnboundedReceiverStream<T> {
 
 }
 
-    /// Closes the receiving half of a channel without dropping it.
-    ///
-    /// This prevents any further messages from being sent on the channel while
-    /// still enabling the receiver to drain messages that are buffered.
-    pub fn close(&mut self) { unreachable!() 
-
-}
 }
 
 impl<T> Stream for UnboundedReceiverStream<T> {

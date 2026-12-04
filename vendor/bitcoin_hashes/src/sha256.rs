@@ -100,10 +100,6 @@ impl crate::HashEngine for HashEngine {
 }
 
 impl Hash {
-    /// Iterate the sha256 algorithm to turn a sha256 hash into a sha256d hash
-    pub fn hash_again(&self) -> sha256d::Hash { unreachable!() 
-
-}
 
     /// Computes hash from `bytes` in `const` context.
     ///
@@ -425,21 +421,6 @@ impl Midstate {
 }
 
 impl HashEngine {
-    /// Create a new [`HashEngine`] from a [`Midstate`].
-    ///
-    /// # Panics
-    ///
-    /// If `length` is not a multiple of the block size.
-    pub fn from_midstate(midstate: Midstate, length: usize) -> HashEngine { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     fn process_block(&mut self) {
         #[cfg(all(feature = "std", any(target_arch = "x86", target_arch = "x86_64")))]

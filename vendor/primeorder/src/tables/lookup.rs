@@ -64,19 +64,4 @@ where
 
 }
 
-    /// Given `-8 <= x <= 8`, returns `x * p` in variable time.
-    #[allow(clippy::cast_sign_loss)]
-    #[inline]
-    pub fn select_vartime(&self, x: i8) -> Point { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }

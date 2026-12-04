@@ -15,13 +15,7 @@ pub(crate) fn inside_proc_macro() -> bool {
     inside_proc_macro()
 }
 
-pub(crate) fn force_fallback() { unreachable!() 
 
-}
-
-pub(crate) fn unforce_fallback() { unreachable!() 
-
-}
 
 #[cfg(not(no_is_available))]
 fn initialize() {

@@ -61,50 +61,7 @@ impl<'de> Deserialize<'de> for G2Affine {
 }
 }
 
-/// Serialize a group element using its compressed representation.
-fn serialize_affine<S: Serializer, C: PrimeCurveAffine>(c: &C, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
 
-
-
-
-
-
-
-}
-
-/// Deserializes the compressed representation of a group element.
-fn deserialize_affine<'de, D: Deserializer<'de>, C: PrimeCurveAffine>(d: D) -> Result<C, D::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl Serialize for Fq {
     fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 

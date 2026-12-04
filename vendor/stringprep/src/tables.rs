@@ -55,14 +55,6 @@ pub fn commonly_mapped_to_nothing(c: char) -> bool {
     )
 }
 
-/// B.2 Mapping for case-folding used with NFKC.
-pub fn case_fold_for_nfkc(c: char) -> CaseFoldForNfkc { unreachable!() 
-
-
-
-
-
-}
 
 enum FoldInner {
     Chars(Chars<'static>),
@@ -83,10 +75,6 @@ impl Iterator for CaseFoldForNfkc {
 }
 }
 
-/// C.1.1 ASCII space characters
-pub fn ascii_space_character(c: char) -> bool { unreachable!() 
-
-}
 
 /// C.1.2 Non-ASCII space characters
 pub fn non_ascii_space_character(c: char) -> bool {
@@ -224,28 +212,4 @@ pub fn bidi_l(c: char) -> bool {
     matches!(bidi_class(c), BidiClass::L)
 }
 
-/// Determines if `c` is to be removed according to section 7.2 of
-/// [ITU-T Recommendation X.520 (2019)](https://www.itu.int/rec/T-REC-X.520-201910-I/en).
-pub fn x520_mapped_to_nothing(c: char) -> bool { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Determines if `c` is to be replaced by SPACE (0x20) according to section 7.2 of
-/// [ITU-T Recommendation X.520 (2019)](https://www.itu.int/rec/T-REC-X.520-201910-I/en).
-pub fn x520_mapped_to_space(c: char) -> bool { unreachable!() 
-
-
-
-
-}

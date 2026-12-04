@@ -91,29 +91,9 @@ impl HistogramOpts {
         }
     }
 
-    /// `namespace` sets the namespace.
-    pub fn namespace<S: Into<String>>(mut self, namespace: S) -> Self { unreachable!() 
 
 
-}
 
-    /// `subsystem` sets the sub system.
-    pub fn subsystem<S: Into<String>>(mut self, subsystem: S) -> Self { unreachable!() 
-
-
-}
-
-    /// `const_labels` sets the const labels.
-    pub fn const_labels(mut self, const_labels: HashMap<String, String>) -> Self { unreachable!() 
-
-
-}
-
-    /// `const_label` adds a const label.
-    pub fn const_label<S1: Into<String>, S2: Into<String>>(mut self, name: S1, value: S2) -> Self { unreachable!() 
-
-
-}
 
     /// `variable_labels` sets the variable labels.
     pub fn variable_labels(mut self, variable_labels: Vec<String>) -> Self {
@@ -121,16 +101,7 @@ impl HistogramOpts {
         self
     }
 
-    /// `variable_label` adds a variable label.
-    pub fn variable_label<S: Into<String>>(mut self, name: S) -> Self { unreachable!() 
 
-
-}
-
-    /// `fq_name` returns the fq_name.
-    pub fn fq_name(&self) -> String { unreachable!() 
-
-}
 
     /// `buckets` set the buckets.
     pub fn buckets(mut self, buckets: Vec<f64>) -> Self {
@@ -464,18 +435,7 @@ impl HistogramCore {
         h
     }
 
-    fn sample_sum(&self) -> f64 { unreachable!() 
 
-
-
-
-
-
-}
-
-    fn sample_count(&self) -> u64 { unreachable!() 
-
-}
 }
 
 // We have to wrap libc::timespec in order to implement std::fmt::Debug.
@@ -605,31 +565,8 @@ impl HistogramTimer {
 
 }
 
-    /// Observe and record timer duration (in seconds).
-    ///
-    /// It observes the floating-point number of seconds elapsed since the timer
-    /// started, and it records that value to the attached histogram.
-    pub fn observe_duration(self) { unreachable!() 
-
-}
-
-    /// Observe, record and return timer duration (in seconds).
-    ///
-    /// It observes and returns a floating-point number for seconds elapsed since
-    /// the timer started, recording that value to the attached histogram.
-    pub fn stop_and_record(self) -> f64 { unreachable!() 
 
 
-}
-
-    /// Observe and return timer duration (in seconds).
-    ///
-    /// It returns a floating-point number of seconds elapsed since the timer started,
-    /// without recording to any histogram.
-    pub fn stop_and_discard(self) -> f64 { unreachable!() 
-
-
-}
 
     fn observe(&mut self, record: bool) -> f64 {
         let v = self.start.elapsed_sec();
@@ -707,17 +644,6 @@ impl Histogram {
 
 }
 
-    /// Observe execution time of a closure, in second.
-    pub fn observe_closure_duration<F, T>(&self, f: F) -> T
-    where
-        F: FnOnce() -> T,
-    { unreachable!() 
-
-
-
-
-
-}
 
     /// Observe execution time of a closure, in second.
     #[cfg(feature = "nightly")]
@@ -732,20 +658,8 @@ impl Histogram {
 
 }
 
-    /// Return a [`LocalHistogram`] for single thread usage.
-    pub fn local(&self) -> LocalHistogram { unreachable!() 
 
-}
 
-    /// Return accumulated sum of all samples.
-    pub fn get_sample_sum(&self) -> f64 { unreachable!() 
-
-}
-
-    /// Return count of all samples.
-    pub fn get_sample_count(&self) -> u64 { unreachable!() 
-
-}
 }
 
 impl Metric for Histogram {
@@ -807,11 +721,6 @@ impl HistogramVec {
         Ok(metric_vec as HistogramVec)
     }
 
-    /// Return a `LocalHistogramVec` for single thread usage.
-    pub fn local(&self) -> LocalHistogramVec { unreachable!() 
-
-
-}
 }
 
 /// Create `count` buckets, each `width` wide, where the lowest
@@ -942,40 +851,9 @@ impl LocalHistogramTimer {
 
 }
 
-    /// Observe and record timer duration (in seconds).
-    ///
-    /// It observes the floating-point number of seconds elapsed since the timer
-    /// started, and it records that value to the attached histogram.
-    pub fn observe_duration(self) { unreachable!() 
-
-}
-
-    /// Observe, record and return timer duration (in seconds).
-    ///
-    /// It observes and returns a floating-point number for seconds elapsed since
-    /// the timer started, recording that value to the attached histogram.
-    pub fn stop_and_record(self) -> f64 { unreachable!() 
-
-
-}
-
-    /// Observe and return timer duration (in seconds).
-    ///
-    /// It returns a floating-point number of seconds elapsed since the timer started,
-    /// without recording to any histogram.
-    pub fn stop_and_discard(self) -> f64 { unreachable!() 
-
-
-}
-
-    fn observe(&mut self, record: bool) -> f64 { unreachable!() 
 
 
 
-
-
-
-}
 }
 
 impl Drop for LocalHistogramTimer {
@@ -998,22 +876,6 @@ impl LocalHistogramCore {
 
 }
 
-    pub fn observe(&mut self, v: f64) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub fn clear(&mut self) { unreachable!() 
 
@@ -1024,49 +886,8 @@ impl LocalHistogramCore {
 
 }
 
-    pub fn flush(&mut self) { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn sample_sum(&self) -> f64 { unreachable!() 
-
-}
-
-    fn sample_count(&self) -> u64 { unreachable!() 
-
-}
 }
 
 impl LocalHistogram {
@@ -1077,15 +898,7 @@ impl LocalHistogram {
 
 }
 
-    /// Add a single observation to the [`Histogram`].
-    pub fn observe(&self, v: f64) { unreachable!() 
 
-}
-
-    /// Return a `LocalHistogramTimer` to track a duration.
-    pub fn start_timer(&self) -> LocalHistogramTimer { unreachable!() 
-
-}
 
     /// Return a `LocalHistogramTimer` to track a duration.
     /// It is faster but less precise.
@@ -1094,17 +907,6 @@ impl LocalHistogram {
 
 }
 
-    /// Observe execution time of a closure, in second.
-    pub fn observe_closure_duration<F, T>(&self, f: F) -> T
-    where
-        F: FnOnce() -> T,
-    { unreachable!() 
-
-
-
-
-
-}
 
     /// Observe execution time of a closure, in second.
     #[cfg(feature = "nightly")]
@@ -1124,20 +926,8 @@ impl LocalHistogram {
 
 }
 
-    /// Flush the local metrics to the [`Histogram`] metric.
-    pub fn flush(&self) { unreachable!() 
 
-}
 
-    /// Return accumulated sum of local samples.
-    pub fn get_sample_sum(&self) -> f64 { unreachable!() 
-
-}
-
-    /// Return count of local samples.
-    pub fn get_sample_count(&self) -> u64 { unreachable!() 
-
-}
 }
 
 impl LocalMetric for LocalHistogram {
@@ -1166,30 +956,8 @@ impl LocalHistogramVec {
 
 }
 
-    /// Get a [`LocalHistogram`] by label values.
-    /// See more [`MetricVec::with_label_values`].
-    pub fn with_label_values<'a>(&'a mut self, vals: &[&str]) -> &'a LocalHistogram { unreachable!() 
 
 
-
-
-
-}
-
-    /// Remove a [`LocalHistogram`] by label values.
-    /// See more [`MetricVec::remove_label_values`].
-    pub fn remove_label_values(&mut self, vals: &[&str]) -> Result<()> { unreachable!() 
-
-
-
-}
-
-    /// Flush the local metrics to the [`HistogramVec`] metric.
-    pub fn flush(&self) { unreachable!() 
-
-
-
-}
 }
 
 impl LocalMetric for LocalHistogramVec {

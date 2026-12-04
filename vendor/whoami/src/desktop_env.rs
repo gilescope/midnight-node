@@ -75,18 +75,5 @@ impl Display for DesktopEnv {
 }
 
 impl DesktopEnv {
-    /// Returns true if the desktop environment is based on GTK.
-    pub fn is_gtk(&self) -> bool { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Returns true if the desktop environment is based on KDE.
-    pub fn is_kde(&self) -> bool { unreachable!() 
-
-}
 }

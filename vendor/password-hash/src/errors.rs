@@ -144,15 +144,7 @@ pub enum InvalidValue {
 }
 
 impl InvalidValue {
-    /// Create an [`Error::ParamValueInvalid`] which warps this error.
-    pub fn param_error(self) -> Error { unreachable!() 
 
-}
-
-    /// Create an [`Error::SaltInvalid`] which wraps this error.
-    pub fn salt_error(self) -> Error { unreachable!() 
-
-}
 }
 
 impl fmt::Display for InvalidValue {

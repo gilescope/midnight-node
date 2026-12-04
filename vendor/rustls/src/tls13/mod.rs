@@ -58,11 +58,6 @@ impl Tls13CipherSuite {
             && quic.map(|q| q.fips()).unwrap_or(true)
     }
 
-    /// Returns a `quic::Suite` for the ciphersuite, if supported.
-    pub fn quic_suite(&'static self) -> Option<crate::quic::Suite> { unreachable!() 
-
-
-}
 }
 
 impl From<&'static Tls13CipherSuite> for SupportedCipherSuite {

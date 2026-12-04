@@ -36,14 +36,6 @@ impl<'data> ImportTable<'data> {
 
 }
 
-    /// Return an iterator for the import descriptors.
-    pub fn descriptors(&self) -> Result<ImportDescriptorIterator<'data>> { unreachable!() 
-
-
-
-
-
-}
 
     /// Return a library name given its address.
     ///
@@ -54,17 +46,6 @@ impl<'data> ImportTable<'data> {
 
 }
 
-    /// Return a list of thunks given its address.
-    ///
-    /// This address may be from [`pe::ImageImportDescriptor::original_first_thunk`]
-    /// or [`pe::ImageImportDescriptor::first_thunk`].
-    pub fn thunks(&self, address: u32) -> Result<ImportThunkList<'data>> { unreachable!() 
-
-
-
-
-
-}
 
     /// Parse a thunk.
     pub fn import<Pe: ImageNtHeaders>(&self, thunk: Pe::ImageThunkData) -> Result<Import<'data>> { unreachable!() 
@@ -76,25 +57,6 @@ impl<'data> ImportTable<'data> {
 
 }
 
-    /// Return the hint and name at the given address.
-    ///
-    /// This address may be from [`pe::ImageThunkData32`] or [`pe::ImageThunkData64`].
-    ///
-    /// The hint is an index into the export name pointer table in the target library.
-    pub fn hint_name(&self, address: u32) -> Result<(u16, &'data [u8])> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A fallible iterator for the descriptors in the import data directory.
@@ -271,14 +233,6 @@ impl<'data> DelayLoadImportTable<'data> {
 
 }
 
-    /// Return an iterator for the import descriptors.
-    pub fn descriptors(&self) -> Result<DelayLoadDescriptorIterator<'data>> { unreachable!() 
-
-
-
-
-
-}
 
     /// Return a library name given its address.
     ///
@@ -289,21 +243,6 @@ impl<'data> DelayLoadImportTable<'data> {
 
 }
 
-    /// Return a list of thunks given its address.
-    ///
-    /// This address may be from the INT, i.e. from
-    /// [`pe::ImageDelayloadDescriptor::import_name_table_rva`].
-    ///
-    /// Please note that others RVA values from [`pe::ImageDelayloadDescriptor`] are used
-    /// by the delay loader at runtime to store values, and thus do not point inside the same
-    /// section as the INT. Calling this function on those addresses will fail.
-    pub fn thunks(&self, address: u32) -> Result<ImportThunkList<'data>> { unreachable!() 
-
-
-
-
-
-}
 
     /// Parse a thunk.
     pub fn import<Pe: ImageNtHeaders>(&self, thunk: Pe::ImageThunkData) -> Result<Import<'data>> { unreachable!() 
@@ -315,25 +254,6 @@ impl<'data> DelayLoadImportTable<'data> {
 
 }
 
-    /// Return the hint and name at the given address.
-    ///
-    /// This address may be from [`pe::ImageThunkData32`] or [`pe::ImageThunkData64`].
-    ///
-    /// The hint is an index into the export name pointer table in the target library.
-    pub fn hint_name(&self, address: u32) -> Result<(u16, &'data [u8])> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A fallible iterator for the descriptors in the delay-load data directory.

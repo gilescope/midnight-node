@@ -256,12 +256,6 @@ impl Display for Value {
     }
 }
 
-fn parse_index(s: &str) -> Option<usize> { unreachable!() 
-
-
-
-
-}
 
 impl Value {
     /// Index into a JSON array or map. A string index can be used to access a
@@ -328,26 +322,6 @@ impl Value {
 
 }
 
-    /// Returns true if the `Value` is an Object. Returns false otherwise.
-    ///
-    /// For any Value on which `is_object` returns true, `as_object` and
-    /// `as_object_mut` are guaranteed to return the map representation of the
-    /// object.
-    ///
-    /// ```
-    /// # use serde_json::json;
-    /// #
-    /// let obj = json!({ "a": { "nested": true }, "b": ["an", "array"] });
-    ///
-    /// assert!(obj.is_object());
-    /// assert!(obj["a"].is_object());
-    ///
-    /// // array, not an object
-    /// assert!(!obj["b"].is_object());
-    /// ```
-    pub fn is_object(&self) -> bool { unreachable!() 
-
-}
 
     /// If the `Value` is an Object, returns the associated Map. Returns None
     /// otherwise.
@@ -388,25 +362,6 @@ impl Value {
         }
     }
 
-    /// Returns true if the `Value` is an Array. Returns false otherwise.
-    ///
-    /// For any Value on which `is_array` returns true, `as_array` and
-    /// `as_array_mut` are guaranteed to return the vector representing the
-    /// array.
-    ///
-    /// ```
-    /// # use serde_json::json;
-    /// #
-    /// let obj = json!({ "a": ["an", "array"], "b": { "an": "object" } });
-    ///
-    /// assert!(obj["a"].is_array());
-    ///
-    /// // an object, not an array
-    /// assert!(!obj["b"].is_array());
-    /// ```
-    pub fn is_array(&self) -> bool { unreachable!() 
-
-}
 
     /// If the `Value` is an Array, returns the associated vector. Returns None
     /// otherwise.
@@ -429,42 +384,7 @@ impl Value {
         }
     }
 
-    /// If the `Value` is an Array, returns the associated mutable vector.
-    /// Returns None otherwise.
-    ///
-    /// ```
-    /// # use serde_json::json;
-    /// #
-    /// let mut v = json!({ "a": ["an", "array"] });
-    ///
-    /// v["a"].as_array_mut().unwrap().clear();
-    /// assert_eq!(v, json!({ "a": [] }));
-    /// ```
-    pub fn as_array_mut(&mut self) -> Option<&mut Vec<Value>> { unreachable!() 
 
-
-
-
-}
-
-    /// Returns true if the `Value` is a String. Returns false otherwise.
-    ///
-    /// For any Value on which `is_string` returns true, `as_str` is guaranteed
-    /// to return the string slice.
-    ///
-    /// ```
-    /// # use serde_json::json;
-    /// #
-    /// let v = json!({ "a": "some string", "b": false });
-    ///
-    /// assert!(v["a"].is_string());
-    ///
-    /// // The boolean `false` is not a string.
-    /// assert!(!v["b"].is_string());
-    /// ```
-    pub fn is_string(&self) -> bool { unreachable!() 
-
-}
 
     /// If the `Value` is a String, returns the associated str. Returns None
     /// otherwise.
@@ -515,54 +435,7 @@ impl Value {
 
 }
 
-    /// If the `Value` is a Number, returns the associated [`Number`]. Returns
-    /// None otherwise.
-    ///
-    /// ```
-    /// # use serde_json::{json, Number};
-    /// #
-    /// let v = json!({ "a": 1, "b": 2.2, "c": -3, "d": "4" });
-    ///
-    /// assert_eq!(v["a"].as_number(), Some(&Number::from(1u64)));
-    /// assert_eq!(v["b"].as_number(), Some(&Number::from_f64(2.2).unwrap()));
-    /// assert_eq!(v["c"].as_number(), Some(&Number::from(-3i64)));
-    ///
-    /// // The string `"4"` is not a number.
-    /// assert_eq!(v["d"].as_number(), None);
-    /// ```
-    pub fn as_number(&self) -> Option<&Number> { unreachable!() 
 
-
-
-
-}
-
-    /// Returns true if the `Value` is an integer between `i64::MIN` and
-    /// `i64::MAX`.
-    ///
-    /// For any Value on which `is_i64` returns true, `as_i64` is guaranteed to
-    /// return the integer value.
-    ///
-    /// ```
-    /// # use serde_json::json;
-    /// #
-    /// let big = i64::max_value() as u64 + 10;
-    /// let v = json!({ "a": 64, "b": big, "c": 256.0 });
-    ///
-    /// assert!(v["a"].is_i64());
-    ///
-    /// // Greater than i64::MAX.
-    /// assert!(!v["b"].is_i64());
-    ///
-    /// // Numbers with a decimal point are not considered integers.
-    /// assert!(!v["c"].is_i64());
-    /// ```
-    pub fn is_i64(&self) -> bool { unreachable!() 
-
-
-
-
-}
 
     /// Returns true if the `Value` is an integer between zero and `u64::MAX`.
     ///
@@ -589,51 +462,7 @@ impl Value {
 
 }
 
-    /// Returns true if the `Value` is a number that can be represented by f64.
-    ///
-    /// For any Value on which `is_f64` returns true, `as_f64` is guaranteed to
-    /// return the floating point value.
-    ///
-    /// Currently this function returns true if and only if both `is_i64` and
-    /// `is_u64` return false but this is not a guarantee in the future.
-    ///
-    /// ```
-    /// # use serde_json::json;
-    /// #
-    /// let v = json!({ "a": 256.0, "b": 64, "c": -64 });
-    ///
-    /// assert!(v["a"].is_f64());
-    ///
-    /// // Integers.
-    /// assert!(!v["b"].is_f64());
-    /// assert!(!v["c"].is_f64());
-    /// ```
-    pub fn is_f64(&self) -> bool { unreachable!() 
 
-
-
-
-}
-
-    /// If the `Value` is an integer, represent it as i64 if possible. Returns
-    /// None otherwise.
-    ///
-    /// ```
-    /// # use serde_json::json;
-    /// #
-    /// let big = i64::max_value() as u64 + 10;
-    /// let v = json!({ "a": 64, "b": big, "c": 256.0 });
-    ///
-    /// assert_eq!(v["a"].as_i64(), Some(64));
-    /// assert_eq!(v["b"].as_i64(), None);
-    /// assert_eq!(v["c"].as_i64(), None);
-    /// ```
-    pub fn as_i64(&self) -> Option<i64> { unreachable!() 
-
-
-
-
-}
 
     /// If the `Value` is an integer, represent it as u64 if possible. Returns
     /// None otherwise.
@@ -654,63 +483,8 @@ impl Value {
         }
     }
 
-    /// If the `Value` is a number, represent it as f64 if possible. Returns
-    /// None otherwise.
-    ///
-    /// ```
-    /// # use serde_json::json;
-    /// #
-    /// let v = json!({ "a": 256.0, "b": 64, "c": -64 });
-    ///
-    /// assert_eq!(v["a"].as_f64(), Some(256.0));
-    /// assert_eq!(v["b"].as_f64(), Some(64.0));
-    /// assert_eq!(v["c"].as_f64(), Some(-64.0));
-    /// ```
-    pub fn as_f64(&self) -> Option<f64> { unreachable!() 
 
 
-
-
-}
-
-    /// Returns true if the `Value` is a Boolean. Returns false otherwise.
-    ///
-    /// For any Value on which `is_boolean` returns true, `as_bool` is
-    /// guaranteed to return the boolean value.
-    ///
-    /// ```
-    /// # use serde_json::json;
-    /// #
-    /// let v = json!({ "a": false, "b": "false" });
-    ///
-    /// assert!(v["a"].is_boolean());
-    ///
-    /// // The string `"false"` is a string, not a boolean.
-    /// assert!(!v["b"].is_boolean());
-    /// ```
-    pub fn is_boolean(&self) -> bool { unreachable!() 
-
-}
-
-    /// If the `Value` is a Boolean, returns the associated bool. Returns None
-    /// otherwise.
-    ///
-    /// ```
-    /// # use serde_json::json;
-    /// #
-    /// let v = json!({ "a": false, "b": "false" });
-    ///
-    /// assert_eq!(v["a"].as_bool(), Some(false));
-    ///
-    /// // The string `"false"` is a string, not a boolean.
-    /// assert_eq!(v["b"].as_bool(), None);
-    /// ```
-    pub fn as_bool(&self) -> Option<bool> { unreachable!() 
-
-
-
-
-}
 
     /// Returns true if the `Value` is a Null. Returns false otherwise.
     ///
@@ -731,162 +505,10 @@ impl Value {
 
 }
 
-    /// If the `Value` is a Null, returns (). Returns None otherwise.
-    ///
-    /// ```
-    /// # use serde_json::json;
-    /// #
-    /// let v = json!({ "a": null, "b": false });
-    ///
-    /// assert_eq!(v["a"].as_null(), Some(()));
-    ///
-    /// // The boolean `false` is not null.
-    /// assert_eq!(v["b"].as_null(), None);
-    /// ```
-    pub fn as_null(&self) -> Option<()> { unreachable!() 
 
 
 
 
-}
-
-    /// Looks up a value by a JSON Pointer.
-    ///
-    /// JSON Pointer defines a string syntax for identifying a specific value
-    /// within a JavaScript Object Notation (JSON) document.
-    ///
-    /// A Pointer is a Unicode string with the reference tokens separated by `/`.
-    /// Inside tokens `/` is replaced by `~1` and `~` is replaced by `~0`. The
-    /// addressed value is returned and if there is no such value `None` is
-    /// returned.
-    ///
-    /// For more information read [RFC6901](https://tools.ietf.org/html/rfc6901).
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use serde_json::json;
-    /// #
-    /// let data = json!({
-    ///     "x": {
-    ///         "y": ["z", "zz"]
-    ///     }
-    /// });
-    ///
-    /// assert_eq!(data.pointer("/x/y/1").unwrap(), &json!("zz"));
-    /// assert_eq!(data.pointer("/a/b/c"), None);
-    /// ```
-    pub fn pointer(&self, pointer: &str) -> Option<&Value> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Looks up a value by a JSON Pointer and returns a mutable reference to
-    /// that value.
-    ///
-    /// JSON Pointer defines a string syntax for identifying a specific value
-    /// within a JavaScript Object Notation (JSON) document.
-    ///
-    /// A Pointer is a Unicode string with the reference tokens separated by `/`.
-    /// Inside tokens `/` is replaced by `~1` and `~` is replaced by `~0`. The
-    /// addressed value is returned and if there is no such value `None` is
-    /// returned.
-    ///
-    /// For more information read [RFC6901](https://tools.ietf.org/html/rfc6901).
-    ///
-    /// # Example of Use
-    ///
-    /// ```
-    /// use serde_json::Value;
-    ///
-    /// fn main() {
-    ///     let s = r#"{"x": 1.0, "y": 2.0}"#;
-    ///     let mut value: Value = serde_json::from_str(s).unwrap();
-    ///
-    ///     // Check value using read-only pointer
-    ///     assert_eq!(value.pointer("/x"), Some(&1.0.into()));
-    ///     // Change value with direct assignment
-    ///     *value.pointer_mut("/x").unwrap() = 1.5.into();
-    ///     // Check that new value was written
-    ///     assert_eq!(value.pointer("/x"), Some(&1.5.into()));
-    ///     // Or change the value only if it exists
-    ///     value.pointer_mut("/x").map(|v| *v = 1.5.into());
-    ///
-    ///     // "Steal" ownership of a value. Can replace with any valid Value.
-    ///     let old_x = value.pointer_mut("/x").map(Value::take).unwrap();
-    ///     assert_eq!(old_x, 1.5);
-    ///     assert_eq!(value.pointer("/x").unwrap(), &Value::Null);
-    /// }
-    /// ```
-    pub fn pointer_mut(&mut self, pointer: &str) -> Option<&mut Value> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Takes the value out of the `Value`, leaving a `Null` in its place.
-    ///
-    /// ```
-    /// # use serde_json::json;
-    /// #
-    /// let mut v = json!({ "x": "y" });
-    /// assert_eq!(v["x"].take(), json!("y"));
-    /// assert_eq!(v, json!({ "x": null }));
-    /// ```
-    pub fn take(&mut self) -> Value { unreachable!() 
-
-}
-
-    /// Reorders the entries of all `Value::Object` nested within this JSON
-    /// value according to `str`'s usual ordering.
-    ///
-    /// If serde_json's "preserve_order" feature is not enabled, this method
-    /// does no work because all JSON maps are always kept in a sorted state.
-    ///
-    /// If serde_json's "preserve_order" feature is enabled, this method
-    /// destroys the original source order or insertion order of the JSON
-    /// objects in favor of an alphanumerical order that matches how a BTreeMap
-    /// with the same contents would be ordered.
-    pub fn sort_all_objects(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// The default value is `Value::Null`.

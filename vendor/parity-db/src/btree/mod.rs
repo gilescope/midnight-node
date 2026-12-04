@@ -177,16 +177,6 @@ impl BTreeTable {
 		Ok(BTreeHeader { root, depth })
 	}
 
-	fn get_at_value_index(
-		&self,
-		key: TableKeyQuery,
-		address: Address,
-		log: &impl LogQuery,
-	) -> Result<Option<(u8, Value)>> { unreachable!() 
-
-
-
-}
 
 	pub fn flush(&self) -> Result<()> {
 		let tables = self.tables.read();

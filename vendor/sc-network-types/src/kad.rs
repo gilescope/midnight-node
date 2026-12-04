@@ -88,10 +88,6 @@ impl Record {
 
 }
 
-	/// Checks whether the record is expired w.r.t. the given `Instant`.
-	pub fn is_expired(&self, now: Instant) -> bool { unreachable!() 
-
-}
 }
 
 impl From<libp2p_kad::Record> for Record {
@@ -148,9 +144,6 @@ impl SigningError {
 
 }
 
-	pub(crate) fn source(self, source: impl Error + Send + Sync + 'static) -> Self { unreachable!() 
-
-}
 }
 
 impl fmt::Display for SigningError {

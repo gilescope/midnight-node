@@ -26,37 +26,6 @@ pub struct PeerRecord {
 }
 
 impl PeerRecord {
-    /// Attempt to re-construct a [`PeerRecord`] from a [`SignedEnvelope`].
-    ///
-    /// If this function succeeds, the [`SignedEnvelope`] contained a peer record with a valid signature and can hence be considered authenticated.
-    pub fn from_signed_envelope(envelope: SignedEnvelope) -> Result<Self, FromEnvelopeError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Construct a new [`PeerRecord`] by authenticating the provided addresses with the given key.
     ///
@@ -106,25 +75,13 @@ impl PeerRecord {
 
 }
 
-    pub fn to_signed_envelope(&self) -> SignedEnvelope { unreachable!() 
 
-}
-
-    pub fn into_signed_envelope(self) -> SignedEnvelope { unreachable!() 
-
-}
 
     pub fn peer_id(&self) -> PeerId { unreachable!() 
 
 }
 
-    pub fn seq(&self) -> u64 { unreachable!() 
 
-}
-
-    pub fn addresses(&self) -> &[Multiaddr] { unreachable!() 
-
-}
 }
 
 #[derive(thiserror::Error, Debug)]

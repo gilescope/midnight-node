@@ -472,59 +472,6 @@ impl NaiveDate {
         NaiveDate::from_ymd_opt(year, month, day)
     }
 
-    /// Parses a string with the specified format string and returns a new `NaiveDate`.
-    /// See the [`format::strftime` module](crate::format::strftime)
-    /// on the supported escape sequences.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use chrono::NaiveDate;
-    ///
-    /// let parse_from_str = NaiveDate::parse_from_str;
-    ///
-    /// assert_eq!(
-    ///     parse_from_str("2015-09-05", "%Y-%m-%d"),
-    ///     Ok(NaiveDate::from_ymd_opt(2015, 9, 5).unwrap())
-    /// );
-    /// assert_eq!(
-    ///     parse_from_str("5sep2015", "%d%b%Y"),
-    ///     Ok(NaiveDate::from_ymd_opt(2015, 9, 5).unwrap())
-    /// );
-    /// ```
-    ///
-    /// Time and offset is ignored for the purpose of parsing.
-    ///
-    /// ```
-    /// # use chrono::NaiveDate;
-    /// # let parse_from_str = NaiveDate::parse_from_str;
-    /// assert_eq!(
-    ///     parse_from_str("2014-5-17T12:34:56+09:30", "%Y-%m-%dT%H:%M:%S%z"),
-    ///     Ok(NaiveDate::from_ymd_opt(2014, 5, 17).unwrap())
-    /// );
-    /// ```
-    ///
-    /// Out-of-bound dates or insufficient fields are errors.
-    ///
-    /// ```
-    /// # use chrono::NaiveDate;
-    /// # let parse_from_str = NaiveDate::parse_from_str;
-    /// assert!(parse_from_str("2015/9", "%Y/%m").is_err());
-    /// assert!(parse_from_str("2015/9/31", "%Y/%m/%d").is_err());
-    /// ```
-    ///
-    /// All parsed fields should be consistent to each other, otherwise it's an error.
-    ///
-    /// ```
-    /// # use chrono::NaiveDate;
-    /// # let parse_from_str = NaiveDate::parse_from_str;
-    /// assert!(parse_from_str("Sat, 09 Aug 2013", "%a, %d %b %Y").is_err());
-    /// ```
-    pub fn parse_from_str(s: &str, fmt: &str) -> ParseResult<NaiveDate> { unreachable!() 
-
-
-
-}
 
     /// Parses a string from a user-specified format into a new `NaiveDate` value, and a slice with
     /// the remaining portion of the string.

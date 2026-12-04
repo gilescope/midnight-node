@@ -43,37 +43,6 @@ pub struct Lcg64Xsh32 {
 pub type Pcg32 = Lcg64Xsh32;
 
 impl Lcg64Xsh32 {
-    /// Multi-step advance functions (jump-ahead, jump-back)
-    ///
-    /// The method used here is based on Brown, "Random Number Generation
-    /// with Arbitrary Stride,", Transactions of the American Nuclear
-    /// Society (Nov. 1994).  The algorithm is very similar to fast
-    /// exponentiation.
-    ///
-    /// Even though delta is an unsigned integer, we can pass a
-    /// signed integer to go backwards, it just goes "the long way round".
-    ///
-    /// Using this function is equivalent to calling `next_32()` `delta`
-    /// number of times.
-    #[inline]
-    pub fn advance(&mut self, delta: u64) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Construct an instance compatible with PCG seed and stream.
     ///

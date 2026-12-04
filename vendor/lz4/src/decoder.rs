@@ -42,10 +42,6 @@ impl<R: Read> Decoder<R> {
 
 }
 
-    /// Immutable reader reference.
-    pub fn reader(&self) -> &R { unreachable!() 
-
-}
 
     pub fn finish(self) -> (R, Result<()>) { unreachable!() 
 

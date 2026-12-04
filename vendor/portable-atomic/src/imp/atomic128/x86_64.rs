@@ -303,59 +303,6 @@ macro_rules! load_store_detect {
     }};
 }
 
-#[inline]
-unsafe fn atomic_load(src: *mut u128, _order: Ordering) -> u128 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 // See cmpxchg16b() for target_feature(enable).
 #[cfg_attr(
     not(portable_atomic_no_cmpxchg16b_target_feature),
@@ -412,84 +359,6 @@ unsafe fn _atomic_load_cmpxchg16b(src: *mut u128) -> u128 { unreachable!()
 
 }
 
-#[inline]
-unsafe fn atomic_store(dst: *mut u128, val: u128, order: Ordering) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 // See cmpxchg16b() for target_feature(enable).
 #[cfg_attr(
     not(portable_atomic_no_cmpxchg16b_target_feature),
@@ -504,34 +373,6 @@ unsafe fn _atomic_store_cmpxchg16b(dst: *mut u128, val: u128) { unreachable!()
 
 }
 
-#[inline]
-unsafe fn atomic_compare_exchange(
-    dst: *mut u128,
-    old: u128,
-    new: u128,
-    _success: Ordering,
-    _failure: Ordering,
-) -> Result<u128, u128> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 // cmpxchg16b is always strong.
 use self::atomic_compare_exchange as atomic_compare_exchange_weak;

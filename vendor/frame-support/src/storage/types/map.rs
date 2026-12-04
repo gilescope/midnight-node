@@ -172,17 +172,7 @@ where
 		<Self as crate::storage::StorageMap<Key, Value>>::get(key)
 	}
 
-	/// Try to get the value for the given key from the map.
-	///
-	/// Returns `Ok` if it exists, `Err` if not.
-	pub fn try_get<KeyArg: EncodeLike<Key>>(key: KeyArg) -> Result<Value, ()> { unreachable!() 
 
-}
-
-	/// Swap the values of two keys.
-	pub fn swap<KeyArg1: EncodeLike<Key>, KeyArg2: EncodeLike<Key>>(key1: KeyArg1, key2: KeyArg2) { unreachable!() 
-
-}
 
 	/// Store or remove the value to be associated with `key` so that `get` returns the `query`.
 	pub fn set<KeyArg: EncodeLike<Key>>(key: KeyArg, q: QueryKind::Query) { unreachable!() 
@@ -216,13 +206,6 @@ where
 		<Self as crate::storage::StorageMap<Key, Value>>::try_mutate(key, f)
 	}
 
-	/// Mutate the value under a key iff it exists. Do nothing and return the default value if not.
-	pub fn mutate_extant<KeyArg: EncodeLike<Key>, R: Default, F: FnOnce(&mut Value) -> R>(
-		key: KeyArg,
-		f: F,
-	) -> R { unreachable!() 
-
-}
 
 	/// Mutate the value under a key. Deletes the item if mutated to a `None`.
 	pub fn mutate_exists<KeyArg: EncodeLike<Key>, R, F: FnOnce(&mut Option<Value>) -> R>(
@@ -267,72 +250,9 @@ where
 		<Self as crate::storage::StorageMap<Key, Value>>::append(key, item)
 	}
 
-	/// Read the length of the storage value without decoding the entire value under the
-	/// given `key`.
-	///
-	/// `Value` is required to implement [`StorageDecodeLength`].
-	///
-	/// If the value does not exists or it fails to decode the length, `None` is returned.
-	/// Otherwise `Some(len)` is returned.
-	///
-	/// # Warning
-	///
-	/// `None` does not mean that `get()` does not return a value. The default value is completely
-	/// ignored by this function.
-	pub fn decode_len<KeyArg: EncodeLike<Key>>(key: KeyArg) -> Option<usize>
-	where
-		Value: StorageDecodeLength,
-	{ unreachable!() 
-
-}
-
-	/// Read the length of the storage value without decoding the entire value.
-	///
-	/// `Value` is required to implement [`StorageDecodeNonDedupLength`].
-	///
-	/// If the value does not exists or it fails to decode the length, `None` is returned.
-	/// Otherwise `Some(len)` is returned.
-	///
-	/// # Warning
-	///
-	///  - `None` does not mean that `get()` does not return a value. The default value is
-	///    completely
-	/// ignored by this function.
-	///
-	/// - The value returned is the non-deduplicated length of the underlying Vector in storage.This
-	/// means that any duplicate items are included.
-	pub fn decode_non_dedup_len<KeyArg: EncodeLike<Key>>(key: KeyArg) -> Option<usize>
-	where
-		Value: StorageDecodeNonDedupLength,
-	{ unreachable!() 
-
-}
-
-	/// Migrate an item with the given `key` from a defunct `OldHasher` to the current hasher.
-	///
-	/// If the key doesn't exist, then it's a no-op. If it does, then it returns its value.
-	pub fn migrate_key<OldHasher: crate::hash::StorageHasher, KeyArg: EncodeLike<Key>>(
-		key: KeyArg,
-	) -> Option<Value> { unreachable!() 
-
-}
-
-	/// Remove all values of the storage in the overlay and up to `limit` in the backend.
-	///
-	/// All values in the client overlay will be deleted, if there is some `limit` then up to
-	/// `limit` values are deleted from the client backend, if `limit` is none then all values in
-	/// the client backend are deleted.
-	///
-	/// # Note
-	///
-	/// Calling this multiple times per block with a `limit` set leads always to the same keys being
-	/// removed and the same result being returned. This happens because the keys to delete in the
-	/// overlay are not taken into account when deleting keys in the backend.
-	#[deprecated = "Use `clear` instead"]
-	pub fn remove_all(limit: Option<u32>) -> sp_io::KillStorageResult { unreachable!() 
 
 
-}
+
 
 	/// Attempt to remove all items from the map.
 	///
@@ -361,30 +281,7 @@ where
 		<Self as crate::storage::StoragePrefixedMap<Value>>::clear(limit, maybe_cursor)
 	}
 
-	/// Iter over all value of the storage.
-	///
-	/// NOTE: If a value failed to decode because storage is corrupted then it is skipped.
-	pub fn iter_values() -> crate::storage::PrefixIterator<Value> { unreachable!() 
 
-}
-
-	/// Translate the values of all elements by a function `f`, in the map in no particular order.
-	///
-	/// By returning `None` from `f` for an element, you'll remove it from the map.
-	///
-	/// NOTE: If a value fail to decode because storage is corrupted then it is skipped.
-	///
-	/// # Warning
-	///
-	/// This function must be used with care, before being updated the storage still contains the
-	/// old type, thus other calls (such as `get`) will fail at decoding it.
-	///
-	/// # Usage
-	///
-	/// This would typically be called inside the module implementation of on_runtime_upgrade.
-	pub fn translate_values<OldValue: Decode, F: FnMut(OldValue) -> Option<Value>>(f: F) { unreachable!() 
-
-}
 
 	/// Try and append the given item to the value in the storage.
 	///
@@ -418,23 +315,7 @@ where
 		<Self as crate::storage::IterableStorageMap<Key, Value>>::iter()
 	}
 
-	/// Enumerate all elements in the map after a specified `starting_raw_key` in no
-	/// particular order.
-	///
-	/// If you alter the map while doing this, you'll get undefined results.
-	pub fn iter_from(starting_raw_key: Vec<u8>) -> crate::storage::PrefixIterator<(Key, Value)> { unreachable!() 
 
-}
-
-	/// Enumerate all elements in the map after a specified `starting_key` in no
-	/// particular order.
-	///
-	/// If you alter the map while doing this, you'll get undefined results.
-	pub fn iter_from_key(
-		starting_key: impl EncodeLike<Key>,
-	) -> crate::storage::PrefixIterator<(Key, Value)> { unreachable!() 
-
-}
 
 	/// Enumerate all keys in the map in no particular order.
 	///
@@ -443,23 +324,7 @@ where
 		<Self as crate::storage::IterableStorageMap<Key, Value>>::iter_keys()
 	}
 
-	/// Enumerate all keys in the map after a specified `starting_raw_key` in no particular
-	/// order.
-	///
-	/// If you alter the map while doing this, you'll get undefined results.
-	pub fn iter_keys_from(starting_raw_key: Vec<u8>) -> crate::storage::KeyPrefixIterator<Key> { unreachable!() 
 
-}
-
-	/// Enumerate all keys in the map after a specified `starting_key` in no particular
-	/// order.
-	///
-	/// If you alter the map while doing this, you'll get undefined results.
-	pub fn iter_keys_from_key(
-		starting_key: impl EncodeLike<Key>,
-	) -> crate::storage::KeyPrefixIterator<Key> { unreachable!() 
-
-}
 
 	/// Remove all elements from the map and iterate through them in no particular order.
 	///

@@ -162,13 +162,6 @@ impl DateTime {
         })
     }
 
-    /// Compute a [`DateTime`] from the given [`Duration`] since the `UNIX_EPOCH`.
-    ///
-    /// # Errors
-    /// Returns error if the value is outside the supported date range.
-    // TODO(tarcieri): checked arithmetic
-    #[allow(clippy::arithmetic_side_effects)]
-    pub fn from_unix_duration(unix_duration: Duration) -> Result<Self> { unreachable!() 
 
 
 
@@ -176,115 +169,6 @@ impl DateTime {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Get the year.
-    #[must_use]
-    pub fn year(&self) -> u16 { unreachable!() 
-
-}
-
-    /// Get the month.
-    #[must_use]
-    pub fn month(&self) -> u8 { unreachable!() 
-
-}
-
-    /// Get the day.
-    #[must_use]
-    pub fn day(&self) -> u8 { unreachable!() 
-
-}
-
-    /// Get the hour.
-    #[must_use]
-    pub fn hour(&self) -> u8 { unreachable!() 
-
-}
-
-    /// Get the minutes.
-    #[must_use]
-    pub fn minutes(&self) -> u8 { unreachable!() 
-
-}
-
-    /// Get the seconds.
-    #[must_use]
-    pub fn seconds(&self) -> u8 { unreachable!() 
-
-}
-
-    /// Compute [`Duration`] since `UNIX_EPOCH` from the given calendar date.
-    #[must_use]
-    pub fn unix_duration(&self) -> Duration { unreachable!() 
-
-}
 
     /// Instantiate from [`SystemTime`].
     ///
@@ -434,41 +318,8 @@ impl<'a> arbitrary::Arbitrary<'a> for DateTime {
 }
 }
 
-/// Decode 2-digit decimal value
-// TODO(tarcieri): checked arithmetic
-#[allow(clippy::arithmetic_side_effects)]
-pub(crate) fn decode_decimal(tag: Tag, hi: u8, lo: u8) -> Result<u8> { unreachable!() 
 
 
-
-
-
-}
-
-/// Encode 2-digit decimal value
-pub(crate) fn encode_decimal<W>(writer: &mut W, tag: Tag, value: u8) -> Result<()>
-where
-    W: Writer + ?Sized,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-/// Decode 4-digit year.
-// TODO(tarcieri): checked arithmetic
-#[allow(clippy::arithmetic_side_effects)]
-fn decode_year(year: [u8; 4]) -> Result<u16> { unreachable!() 
-
-
-
-
-}
 
 mod const_range {
     use core::ops::RangeInclusive;

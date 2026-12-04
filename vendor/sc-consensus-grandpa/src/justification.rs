@@ -152,21 +152,6 @@ impl<Block: BlockT> GrandpaJustification<Block> {
 		self.verify_with_voter_set(set_id, voters)
 	}
 
-	/// Decode a GRANDPA justification and validate the commit and the votes'
-	/// ancestry proofs finalize the given block.
-	pub fn decode_and_verify_finalizes(
-		encoded: &[u8],
-		finalized_target: (Block::Hash, NumberFor<Block>),
-		set_id: u64,
-		voters: &VoterSet<AuthorityId>,
-	) -> Result<Self, ClientError>
-	where
-		NumberFor<Block>: finality_grandpa::BlockNumberOps,
-	{ unreachable!() 
-
-
-
-}
 
 	/// Validate the commit and the votes' ancestry proofs.
 	pub fn verify(&self, set_id: u64, authorities: &AuthorityList) -> Result<(), ClientError>

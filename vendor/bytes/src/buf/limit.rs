@@ -35,25 +35,7 @@ impl<T> Limit<T> {
         &mut self.inner
     }
 
-    /// Returns the maximum number of bytes that can be written
-    ///
-    /// # Note
-    ///
-    /// If the inner `BufMut` has fewer bytes than indicated by this method then
-    /// that is the actual number of available bytes.
-    pub fn limit(&self) -> usize { unreachable!() 
 
-}
-
-    /// Sets the maximum number of bytes that can be written.
-    ///
-    /// # Note
-    ///
-    /// If the inner `BufMut` has fewer bytes than `lim` then that is the actual
-    /// number of available bytes.
-    pub fn set_limit(&mut self, lim: usize) { unreachable!() 
-
-}
 }
 
 unsafe impl<T: BufMut> BufMut for Limit<T> {

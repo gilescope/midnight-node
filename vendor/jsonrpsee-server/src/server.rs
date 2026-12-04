@@ -110,22 +110,6 @@ where
 	<Body as http_body::Body>::Error: Into<BoxError>,
 	<Body as http_body::Body>::Data: Send,
 {
-	/// Start responding to connections requests.
-	///
-	/// This will run on the tokio runtime until the server is stopped or the `ServerHandle` is dropped.
-	pub fn start(mut self, methods: impl Into<Methods>) -> ServerHandle { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	
 
@@ -355,10 +339,6 @@ impl Default for ServerConfig {
 }
 
 impl ServerConfig {
-	/// Create a new builder for the [`ServerConfig`].
-	pub fn builder() -> ServerConfigBuilder { unreachable!() 
-
-}
 }
 
 impl Default for ServerConfigBuilder {
@@ -386,73 +366,16 @@ impl ServerConfigBuilder {
 
 }
 
-	/// See [`Builder::max_request_body_size`] for documentation.
-	pub fn max_request_body_size(mut self, size: u32) -> Self { unreachable!() 
-
-
-}
-
-	/// See [`Builder::max_response_body_size`] for documentation.
-	pub fn max_response_body_size(mut self, size: u32) -> Self { unreachable!() 
-
-
-}
-
-	/// See [`Builder::max_connections`] for documentation.
-	pub fn max_connections(mut self, max: u32) -> Self { unreachable!() 
-
-
-}
-
-	/// See [`Builder::set_batch_request_config`] for documentation.
-	pub fn set_batch_request_config(mut self, cfg: BatchRequestConfig) -> Self { unreachable!() 
-
-
-}
-
-	/// See [`Builder::max_subscriptions_per_connection`] for documentation.
-	pub fn max_subscriptions_per_connection(mut self, max: u32) -> Self { unreachable!() 
-
-
-}
-
-	/// See [`Builder::http_only`] for documentation.
-	pub fn http_only(mut self) -> Self { unreachable!() 
 
 
 
-}
-
-	/// See [`Builder::ws_only`] for documentation.
-	pub fn ws_only(mut self) -> Self { unreachable!() 
 
 
 
-}
-
-	/// See [`Builder::set_message_buffer_capacity`] for documentation.
-	pub fn set_message_buffer_capacity(mut self, c: u32) -> Self { unreachable!() 
 
 
-}
-
-	/// See [`Builder::enable_ws_ping`] for documentation.
-	pub fn enable_ws_ping(mut self, config: PingConfig) -> Self { unreachable!() 
 
 
-}
-
-	/// See [`Builder::disable_ws_ping`] for documentation.
-	pub fn disable_ws_ping(mut self) -> Self { unreachable!() 
-
-
-}
-
-	/// See [`Builder::set_id_provider`] for documentation.
-	pub fn set_id_provider<I: IdProvider + 'static>(mut self, id_provider: I) -> Self { unreachable!() 
-
-
-}
 }
 
 /// Builder to configure and create a JSON-RPC server
@@ -504,19 +427,7 @@ impl<RpcMiddleware, HttpMiddleware> TowerServiceBuilder<RpcMiddleware, HttpMiddl
 		TowerService { rpc_middleware, http_middleware: self.http_middleware }
 	}
 
-	/// Configure the connection id.
-	///
-	/// This is incremented every time `build` is called.
-	pub fn connection_id(mut self, id: u32) -> Self { unreachable!() 
 
-
-}
-
-	/// Configure the max allowed connections on the server.
-	pub fn max_connections(mut self, limit: u32) -> Self { unreachable!() 
-
-
-}
 
 	/// Configure rpc middleware.
 	pub fn set_rpc_middleware<T>(self, rpc_middleware: RpcServiceBuilder<T>) -> TowerServiceBuilder<T, HttpMiddleware> {
@@ -529,19 +440,6 @@ impl<RpcMiddleware, HttpMiddleware> TowerServiceBuilder<RpcMiddleware, HttpMiddl
 		}
 	}
 
-	/// Configure http middleware.
-	pub fn set_http_middleware<T>(
-		self,
-		http_middleware: tower::ServiceBuilder<T>,
-	) -> TowerServiceBuilder<RpcMiddleware, T> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<HttpMiddleware, RpcMiddleware> Builder<HttpMiddleware, RpcMiddleware> {
@@ -578,67 +476,6 @@ impl<HttpMiddleware, RpcMiddleware> Builder<HttpMiddleware, RpcMiddleware> {
 		self
 	}
 
-	/// Enable middleware that is invoked on every JSON-RPC call.
-	///
-	/// The middleware itself is very similar to the `tower middleware` but
-	/// it has a different service trait which takes &self instead &mut self
-	/// which means that you can't use built-in middleware from tower.
-	///
-	/// Another consequence of `&self` is that you must wrap any of the middleware state in
-	/// a type which is Send and provides interior mutability such `Arc<Mutex>`.
-	///
-	/// The builder itself exposes a similar API as the [`tower::ServiceBuilder`]
-	/// where it is possible to compose layers to the middleware.
-	///
-	/// To add a middleware [`crate::middleware::rpc::RpcServiceBuilder`] exposes a few different layer APIs that
-	/// is wrapped on top of the [`tower::ServiceBuilder`].
-	///
-	/// When the server is started these layers are wrapped in the [`crate::middleware::rpc::RpcService`] and
-	/// that's why the service APIs is not exposed.
-	/// ```
-	///
-	/// use std::{time::Instant, net::SocketAddr, sync::Arc};
-	/// use std::sync::atomic::{Ordering, AtomicUsize};
-	///
-	/// use jsonrpsee_server::middleware::rpc::{RpcServiceT, RpcService, RpcServiceBuilder};
-	/// use jsonrpsee_server::{ServerBuilder, MethodResponse};
-	/// use jsonrpsee_core::async_trait;
-	/// use jsonrpsee_types::Request;
-	/// use futures_util::future::BoxFuture;
-	///
-	/// #[derive(Clone)]
-	/// struct MyMiddleware<S> {
-	///     service: S,
-	///     count: Arc<AtomicUsize>,
-	/// }
-	///
-	/// impl<'a, S> RpcServiceT<'a> for MyMiddleware<S>
-	/// where S: RpcServiceT<'a> + Send + Sync + Clone + 'static,
-	/// {
-	///    type Future = BoxFuture<'a, MethodResponse>;
-	///
-	///    fn call(&self, req: Request<'a>) -> Self::Future {
-	///         tracing::info!("MyMiddleware processed call {}", req.method);
-	///         let count = self.count.clone();
-	///         let service = self.service.clone();
-	///
-	///         Box::pin(async move {
-	///             let rp = service.call(req).await;
-	///             // Modify the state.
-	///             count.fetch_add(1, Ordering::Relaxed);
-	///             rp
-	///         })
-	///    }
-	/// }
-	///
-	/// // Create a state per connection
-	/// // NOTE: The service type can be omitted once `start` is called on the server.
-	/// let m = RpcServiceBuilder::new().layer_fn(move |service: ()| MyMiddleware { service, count: Arc::new(AtomicUsize::new(0)) });
-	/// let builder = ServerBuilder::default().set_rpc_middleware(m);
-	/// ```
-	pub fn set_rpc_middleware<T>(self, rpc_middleware: RpcServiceBuilder<T>) -> Builder<HttpMiddleware, T> { unreachable!() 
-
-}
 
 	/// Configure a custom [`tokio::runtime::Handle`] to run the server on.
 	///
@@ -667,13 +504,6 @@ impl<HttpMiddleware, RpcMiddleware> Builder<HttpMiddleware, RpcMiddleware> {
 		self
 	}
 
-	/// Disable WebSocket ping/pong on the server.
-	///
-	/// Default: pings are disabled.
-	pub fn disable_ws_ping(mut self) -> Self { unreachable!() 
-
-
-}
 
 	/// Configure custom `subscription ID` provider for the server to use
 	/// to when getting new subscription calls.
@@ -726,33 +556,8 @@ impl<HttpMiddleware, RpcMiddleware> Builder<HttpMiddleware, RpcMiddleware> {
 		Builder { server_cfg: self.server_cfg, http_middleware, rpc_middleware: self.rpc_middleware }
 	}
 
-	/// Configure `TCP_NODELAY` on the socket to the supplied value `nodelay`.
-	///
-	/// Default is `true`.
-	pub fn set_tcp_no_delay(mut self, no_delay: bool) -> Self { unreachable!() 
 
 
-}
-
-	/// Configure the server to only serve JSON-RPC HTTP requests.
-	///
-	/// Default: both http and ws are enabled.
-	pub fn http_only(mut self) -> Self { unreachable!() 
-
-
-
-}
-
-	/// Configure the server to only serve JSON-RPC WebSocket requests.
-	///
-	/// That implies that server just denies HTTP requests which isn't a WebSocket upgrade request
-	///
-	/// Default: both http and ws are enabled.
-	pub fn ws_only(mut self) -> Self { unreachable!() 
-
-
-
-}
 
 	/// The server enforces backpressure which means that
 	/// `n` messages can be buffered and if the client
@@ -889,42 +694,6 @@ impl<HttpMiddleware, RpcMiddleware> Builder<HttpMiddleware, RpcMiddleware> {
 
 }
 
-	/// Finalizes the configuration of the server with customized TCP settings on the socket.
-	///
-	///
-	/// ```rust
-	/// use jsonrpsee_server::Server;
-	/// use socket2::{Domain, Socket, Type};
-	/// use std::time::Duration;
-	///
-	/// #[tokio::main]
-	/// async fn main() {
-	///   let addr = "127.0.0.1:0".parse().unwrap();
-	///   let domain = Domain::for_address(addr);
-	///   let socket = Socket::new(domain, Type::STREAM, None).unwrap();
-	///   socket.set_nonblocking(true).unwrap();
-	///
-	///   let address = addr.into();
-	///   socket.bind(&address).unwrap();
-	///
-	///   socket.listen(4096).unwrap();
-	///
-	///   let server = Server::builder().build_from_tcp(socket).unwrap();
-	/// }
-	/// ```
-	pub fn build_from_tcp(
-		self,
-		listener: impl Into<StdTcpListener>,
-	) -> std::io::Result<Server<HttpMiddleware, RpcMiddleware>> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 /// Data required by the server to handle requests.

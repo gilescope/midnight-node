@@ -41,15 +41,6 @@ pub enum Code {
 }
 
 impl Code {
-	/// Calculate digest using this [`Code`]'s hashing algorithm.
-	pub fn digest(&self, input: &[u8]) -> Multihash { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 /// Error generated when converting to [`Code`].

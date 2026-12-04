@@ -111,20 +111,7 @@ impl<const LIMBS: usize> Int<LIMBS> {
 
 /// Squaring operations.
 impl<const LIMBS: usize> Int<LIMBS> {
-    /// Square self, returning a concatenated "wide" result.
-    #[must_use]
-    pub fn concatenating_square<const WIDE_LIMBS: usize>(&self) -> Uint<WIDE_LIMBS>
-    where
-        Uint<LIMBS>: Concat<LIMBS, Output = Uint<WIDE_LIMBS>>,
-    { unreachable!() 
 
-}
-
-    /// Square self, checking that the result fits in the original [`Uint`] size.
-    #[must_use]
-    pub fn checked_square(&self) -> CtOption<Uint<LIMBS>> { unreachable!() 
-
-}
 
     /// Perform wrapping square, discarding overflow.
     #[must_use]

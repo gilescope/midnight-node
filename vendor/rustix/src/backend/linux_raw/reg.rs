@@ -117,43 +117,9 @@ impl<Num: RetNumber> RetReg<Num> {
 
 }
 
-    #[inline]
-    pub(super) fn decode_raw_fd(self) -> RawFd { unreachable!() 
 
 
 
-
-
-
-
-}
-
-    #[inline]
-    pub(super) fn decode_c_int(self) -> c::c_int { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    pub(super) fn decode_c_uint(self) -> c::c_uint { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    pub(super) fn decode_void_star(self) -> *mut c::c_void { unreachable!() 
-
-}
 
     #[cfg(target_pointer_width = "64")]
     #[inline]
@@ -161,11 +127,6 @@ impl<Num: RetNumber> RetReg<Num> {
         self.decode_usize() as u64
     }
 
-    #[inline]
-    pub(super) fn decode_void(self) { unreachable!() 
-
-
-}
 
     #[inline]
     pub(super) fn decode_error_code(self) -> u16 { unreachable!() 
@@ -178,15 +139,7 @@ impl<Num: RetNumber> RetReg<Num> {
 
 }
 
-    #[inline]
-    pub(super) fn is_nonzero(&self) -> bool { unreachable!() 
 
-}
-
-    #[inline]
-    pub(super) fn is_negative(&self) -> bool { unreachable!() 
-
-}
 
     #[inline]
     pub(super) fn is_in_range(&self, range: Range<isize>) -> bool { unreachable!() 

@@ -24,20 +24,7 @@ pub struct LocalFutureObj<'a, T> {
 // and move their values.
 impl<T> Unpin for LocalFutureObj<'_, T> {}
 
-#[allow(single_use_lifetimes)]
-#[allow(clippy::transmute_ptr_to_ptr)]
-unsafe fn remove_future_lifetime<'a, T>(
-    ptr: *mut (dyn Future<Output = T> + 'a),
-) -> *mut (dyn Future<Output = T> + 'static) { unreachable!() 
 
-}
-
-#[allow(single_use_lifetimes)]
-unsafe fn remove_drop_lifetime<'a, T>(
-    ptr: unsafe fn(*mut (dyn Future<Output = T> + 'a)),
-) -> unsafe fn(*mut (dyn Future<Output = T> + 'static)) { unreachable!() 
-
-}
 
 impl<'a, T> LocalFutureObj<'a, T> {
     /// Create a `LocalFutureObj` from a custom trait object representation.
@@ -50,17 +37,6 @@ impl<'a, T> LocalFutureObj<'a, T> {
 
 }
 
-    /// Converts the `LocalFutureObj` into a `FutureObj`.
-    ///
-    /// # Safety
-    ///
-    /// To make this operation safe one has to ensure that the `UnsafeFutureObj`
-    /// instance from which this `LocalFutureObj` was created actually
-    /// implements `Send`.
-    #[inline]
-    pub unsafe fn into_future_obj(self) -> FutureObj<'a, T> { unreachable!() 
-
-}
 }
 
 impl<T> fmt::Debug for LocalFutureObj<'_, T> {

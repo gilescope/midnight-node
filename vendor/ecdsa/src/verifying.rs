@@ -87,26 +87,7 @@ where
             .map_err(|_| Error::new())
     }
 
-    /// Initialize [`VerifyingKey`] from an affine point.
-    ///
-    /// # Errors
-    /// Returns [`Error`] if the `affine` point is the additive identity (a.k.a. point at infinity).
-    pub fn from_affine(affine: AffinePoint<C>) -> Result<Self> { unreachable!() 
 
-
-
-}
-
-    /// Initialize [`VerifyingKey`] from an [`Sec1Point`].
-    ///
-    /// # Errors
-    /// Returns [`Error`] if `public_key` does not represent a valid elliptic curve point for `C`.
-    pub fn from_sec1_point(public_key: &Sec1Point<C>) -> Result<Self> { unreachable!() 
-
-
-
-
-}
 
     /// Serialize this [`VerifyingKey`] as a SEC1 [`Sec1Point`], optionally
     /// applying point compression.
@@ -128,10 +109,6 @@ where
 
 }
 
-    /// Borrow the inner [`AffinePoint`] for this public key.
-    pub fn as_affine(&self) -> &AffinePoint<C> { unreachable!() 
-
-}
 }
 
 //

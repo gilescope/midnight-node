@@ -223,29 +223,7 @@ impl Builder {
         Self { filter, ..self }
     }
 
-    /// Configures the `LogTracer` to ignore all log records whose target
-    /// starts with the given string.
-    ///
-    /// This should be used when a crate enables the `tracing/log` feature to
-    /// emit log records for tracing events. Otherwise, those events will be
-    /// recorded twice.
-    pub fn ignore_crate(mut self, name: impl Into<String>) -> Self { unreachable!() 
 
-
-}
-
-    /// Configures the `LogTracer` to ignore all log records whose target
-    /// starts with any of the given the given strings.
-    ///
-    /// This should be used when a crate enables the `tracing/log` feature to
-    /// emit log records for tracing events. Otherwise, those events will be
-    /// recorded twice.
-    pub fn ignore_all<I>(self, crates: impl IntoIterator<Item = I>) -> Self
-    where
-        I: Into<String>,
-    { unreachable!() 
-
-}
 
     /// Configures the `LogTracer` to either disable or enable the interest cache.
     ///

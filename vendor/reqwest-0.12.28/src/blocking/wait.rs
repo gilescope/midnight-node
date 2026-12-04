@@ -6,51 +6,6 @@ use std::time::Duration;
 
 use tokio::time::Instant;
 
-pub(crate) fn timeout<F, I, E>(fut: F, timeout: Option<Duration>) -> Result<I, Waited<E>>
-where
-    F: Future<Output = Result<I, E>>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[derive(Debug)]
 pub(crate) enum Waited<E> {
@@ -70,13 +25,3 @@ impl Wake for ThreadWaker {
 }
 }
 
-fn enter() { unreachable!() 
-
-
-
-
-
-
-
-
-}

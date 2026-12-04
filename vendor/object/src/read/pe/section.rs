@@ -69,15 +69,7 @@ where
     Pe: ImageNtHeaders,
     R: ReadRef<'data>,
 {
-    /// Get the PE file containing this segment.
-    pub fn pe_file(&self) -> &'file PeFile<'data, Pe, R> { unreachable!() 
 
-}
-
-    /// Get the raw PE section header.
-    pub fn pe_section(&self) -> &'data pe::ImageSectionHeader { unreachable!() 
-
-}
 }
 
 impl<'data, 'file, Pe, R> read::private::Sealed for PeSegment<'data, 'file, Pe, R>
@@ -210,15 +202,7 @@ where
     Pe: ImageNtHeaders,
     R: ReadRef<'data>,
 {
-    /// Get the PE file containing this segment.
-    pub fn pe_file(&self) -> &'file PeFile<'data, Pe, R> { unreachable!() 
 
-}
-
-    /// Get the raw PE section header.
-    pub fn pe_section(&self) -> &'data pe::ImageSectionHeader { unreachable!() 
-
-}
 }
 
 impl<'data, 'file, Pe, R> read::private::Sealed for PeSection<'data, 'file, Pe, R>
@@ -332,131 +316,18 @@ where
 }
 
 impl<'data> SectionTable<'data> {
-    /// Return the file offset of the given virtual address, and the size up
-    /// to the end of the section containing it.
-    ///
-    /// Returns `None` if no section contains the address.
-    pub fn pe_file_range_at(&self, va: u32) -> Option<(u32, u32)> { unreachable!() 
-
-}
-
-    /// Return the data starting at the given virtual address, up to the end of the
-    /// section containing it.
-    ///
-    /// Ignores sections with invalid data.
-    ///
-    /// Returns `None` if no section contains the address.
-    pub fn pe_data_at<R: ReadRef<'data>>(&self, data: R, va: u32) -> Option<&'data [u8]> { unreachable!() 
-
-}
-
-    /// Return the data of the section that contains the given virtual address in a PE file.
-    ///
-    /// Also returns the virtual address of that section.
-    ///
-    /// Ignores sections with invalid data.
-    pub fn pe_data_containing<R: ReadRef<'data>>(
-        &self,
-        data: R,
-        va: u32,
-    ) -> Option<(&'data [u8], u32)> { unreachable!() 
 
 
-}
 
-    /// Return the section that contains a given virtual address.
-    pub fn section_containing(&self, va: u32) -> Option<&'data ImageSectionHeader> { unreachable!() 
-
-}
 }
 
 impl pe::ImageSectionHeader {
-    /// Return the offset and size of the section in a PE file.
-    ///
-    /// The size of the range will be the minimum of the file size and virtual size.
-    pub fn pe_file_range(&self) -> (u32, u32) { unreachable!() 
-
-
-
-
-}
-
-    /// Return the file offset of the given virtual address, and the remaining size up
-    /// to the end of the section.
-    ///
-    /// Returns `None` if the section does not contain the address.
-    pub fn pe_file_range_at(&self, va: u32) -> Option<(u32, u32)> { unreachable!() 
 
 
 
 
 
 
-
-
-
-}
-
-    /// Return the virtual address and size of the section.
-    pub fn pe_address_range(&self) -> (u32, u32) { unreachable!() 
-
-}
-
-    /// Return the section data in a PE file.
-    ///
-    /// The length of the data will be the minimum of the file size and virtual size.
-    pub fn pe_data<'data, R: ReadRef<'data>>(&self, data: R) -> Result<&'data [u8]> { unreachable!() 
-
-
-
-}
-
-    /// Return the data starting at the given virtual address, up to the end of the
-    /// section.
-    ///
-    /// Ignores sections with invalid data.
-    ///
-    /// Returns `None` if the section does not contain the address.
-    pub fn pe_data_at<'data, R: ReadRef<'data>>(&self, data: R, va: u32) -> Option<&'data [u8]> { unreachable!() 
-
-
-}
-
-    /// Tests whether a given RVA is part of this section
-    pub fn contains_rva(&self, va: u32) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Return the section data if it contains the given virtual address.
-    ///
-    /// Also returns the virtual address of that section.
-    ///
-    /// Ignores sections with invalid data.
-    pub fn pe_data_containing<'data, R: ReadRef<'data>>(
-        &self,
-        data: R,
-        va: u32,
-    ) -> Option<(&'data [u8], u32)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// An iterator for the relocations in an [`PeSection`].

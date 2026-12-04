@@ -60,16 +60,6 @@ impl Extern {
         }
     }
 
-    /// Returns the underlying `Table`, if this external is a table.
-    ///
-    /// Returns `None` if this is not a table.
-    #[inline]
-    pub fn into_table(self) -> Option<Table> { unreachable!() 
-
-
-
-
-}
 
     /// Returns the underlying `Memory`, if this external is a memory.
     ///
@@ -82,48 +72,8 @@ impl Extern {
         }
     }
 
-    /// Returns the underlying `SharedMemory`, if this external is a shared
-    /// memory.
-    ///
-    /// Returns `None` if this is not a shared memory.
-    #[inline]
-    pub fn into_shared_memory(self) -> Option<SharedMemory> { unreachable!() 
 
 
-
-
-}
-
-    /// Returns the underlying `Tag`, if this external is a tag.
-    ///
-    /// Returns `None` if this is not a tag.
-    #[inline]
-    pub fn into_tag(self) -> Option<Tag> { unreachable!() 
-
-
-
-
-}
-
-    /// Returns the type associated with this `Extern`.
-    ///
-    /// The `store` argument provided must own this `Extern` and is used to look
-    /// up type information.
-    ///
-    /// # Panics
-    ///
-    /// Panics if this item does not belong to the `store` provided.
-    pub fn ty(&self, store: impl AsContext) -> ExternType { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     pub(crate) unsafe fn from_wasmtime_export(
         wasmtime_export: crate::runtime::vm::Export,
@@ -220,47 +170,10 @@ impl<'instance> Export<'instance> {
 
 }
 
-    /// Return the `ExternType` of this export.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `store` does not own this `Extern`.
-    pub fn ty(&self, store: impl AsContext) -> ExternType { unreachable!() 
 
-}
 
-    /// Consume this `Export` and return the contained `Extern`.
-    pub fn into_extern(self) -> Extern { unreachable!() 
 
-}
 
-    /// Consume this `Export` and return the contained `Func`, if it's a function,
-    /// or `None` otherwise.
-    pub fn into_func(self) -> Option<Func> { unreachable!() 
 
-}
 
-    /// Consume this `Export` and return the contained `Table`, if it's a table,
-    /// or `None` otherwise.
-    pub fn into_table(self) -> Option<Table> { unreachable!() 
-
-}
-
-    /// Consume this `Export` and return the contained `Memory`, if it's a memory,
-    /// or `None` otherwise.
-    pub fn into_memory(self) -> Option<Memory> { unreachable!() 
-
-}
-
-    /// Consume this `Export` and return the contained `Global`, if it's a global,
-    /// or `None` otherwise.
-    pub fn into_global(self) -> Option<Global> { unreachable!() 
-
-}
-
-    /// Consume this `Export` and return the contained `Tag`, if it's a tag,
-    /// or `None` otherwise.
-    pub fn into_tag(self) -> Option<Tag> { unreachable!() 
-
-}
 }

@@ -634,10 +634,6 @@ impl VMGlobalDefinition {
         unsafe { &*(self.storage.as_ref().as_ptr().cast::<u32>()) }
     }
 
-    /// Return a mutable reference to the value as an u32.
-    pub unsafe fn as_u32_mut(&mut self) -> &mut u32 { unreachable!() 
-
-}
 
     /// Return a reference to the value as an i64.
     pub unsafe fn as_i64(&self) -> &i64 {
@@ -654,20 +650,8 @@ impl VMGlobalDefinition {
         unsafe { &*(self.storage.as_ref().as_ptr().cast::<u64>()) }
     }
 
-    /// Return a mutable reference to the value as an u64.
-    pub unsafe fn as_u64_mut(&mut self) -> &mut u64 { unreachable!() 
 
-}
 
-    /// Return a reference to the value as an f32.
-    pub unsafe fn as_f32(&self) -> &f32 { unreachable!() 
-
-}
-
-    /// Return a mutable reference to the value as an f32.
-    pub unsafe fn as_f32_mut(&mut self) -> &mut f32 { unreachable!() 
-
-}
 
     /// Return a reference to the value as f32 bits.
     pub unsafe fn as_f32_bits(&self) -> &u32 {
@@ -679,15 +663,7 @@ impl VMGlobalDefinition {
         unsafe { &mut *(self.storage.as_mut().as_mut_ptr().cast::<u32>()) }
     }
 
-    /// Return a reference to the value as an f64.
-    pub unsafe fn as_f64(&self) -> &f64 { unreachable!() 
 
-}
-
-    /// Return a mutable reference to the value as an f64.
-    pub unsafe fn as_f64_mut(&mut self) -> &mut f64 { unreachable!() 
-
-}
 
     /// Return a reference to the value as f64 bits.
     pub unsafe fn as_f64_bits(&self) -> &u64 {
@@ -717,15 +693,7 @@ impl VMGlobalDefinition {
         }
     }
 
-    /// Return a reference to the value as u128 bits.
-    pub unsafe fn as_u128_bits(&self) -> &[u8; 16] { unreachable!() 
 
-}
-
-    /// Return a mutable reference to the value as u128 bits.
-    pub unsafe fn as_u128_bits_mut(&mut self) -> &mut [u8; 16] { unreachable!() 
-
-}
 
     /// Return a reference to the global value as a borrowed GC reference.
     pub unsafe fn as_gc_ref(&self) -> Option<&VMGcRef> {
@@ -750,15 +718,6 @@ impl VMGlobalDefinition {
         gc_store.init_gc_ref(dest, gc_ref)
     }
 
-    /// Write a GC reference into this global value.
-    pub unsafe fn write_gc_ref(&mut self, gc_store: &mut GcStore, gc_ref: Option<&VMGcRef>) { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Return a reference to the value as a `VMFuncRef`.
     pub unsafe fn as_func_ref(&self) -> *mut VMFuncRef {

@@ -84,15 +84,7 @@ impl HINFO {
 
 }
 
-    /// A <character-string> which specifies the CPU type.
-    pub fn cpu(&self) -> &[u8] { unreachable!() 
 
-}
-
-    /// A <character-string> which specifies the operating system type.
-    pub fn os(&self) -> &[u8] { unreachable!() 
-
-}
 }
 
 impl BinEncodable for HINFO {

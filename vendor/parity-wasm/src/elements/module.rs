@@ -58,15 +58,7 @@ impl Module {
 
 }
 
-	/// Serialize a module to a vector.
-	pub fn into_bytes(self) -> Result<Vec<u8>, Error> { unreachable!() 
 
-}
-
-	/// Destructure the module, yielding sections
-	pub fn into_sections(self) -> Vec<Section> { unreachable!() 
-
-}
 
 	/// Version of module.
 	pub fn version(&self) -> u32 { unreachable!() 
@@ -80,12 +72,6 @@ impl Module {
 		&self.sections
 	}
 
-	/// Sections list (mutable).
-	///
-	/// Each known section is optional and may appear at most once.
-	pub fn sections_mut(&mut self) -> &mut Vec<Section> { unreachable!() 
-
-}
 
 	/// Insert a section, in the correct section ordering. This will fail with an error,
 	/// if the section can only appear once.
@@ -123,45 +109,9 @@ impl Module {
 		None
 	}
 
-	/// Code section mutable reference, if any.
-	pub fn code_section_mut(&mut self) -> Option<&mut CodeSection> { unreachable!() 
 
 
 
-
-
-
-}
-
-	/// Types section reference, if any.
-	pub fn type_section(&self) -> Option<&TypeSection> { unreachable!() 
-
-
-
-
-
-
-}
-
-	/// Types section mutable reference, if any.
-	pub fn type_section_mut(&mut self) -> Option<&mut TypeSection> { unreachable!() 
-
-
-
-
-
-
-}
-
-	/// Imports section reference, if any.
-	pub fn import_section(&self) -> Option<&ImportSection> { unreachable!() 
-
-
-
-
-
-
-}
 
 	/// Imports section mutable reference, if any.
 	pub fn import_section_mut(&mut self) -> Option<&mut ImportSection> { unreachable!() 
@@ -173,35 +123,8 @@ impl Module {
 
 }
 
-	/// Globals section reference, if any.
-	pub fn global_section(&self) -> Option<&GlobalSection> { unreachable!() 
 
 
-
-
-
-
-}
-
-	/// Globals section mutable reference, if any.
-	pub fn global_section_mut(&mut self) -> Option<&mut GlobalSection> { unreachable!() 
-
-
-
-
-
-
-}
-
-	/// Exports section reference, if any.
-	pub fn export_section(&self) -> Option<&ExportSection> { unreachable!() 
-
-
-
-
-
-
-}
 
 	/// Exports section mutable reference, if any.
 	pub fn export_section_mut(&mut self) -> Option<&mut ExportSection> { unreachable!() 
@@ -213,75 +136,12 @@ impl Module {
 
 }
 
-	/// Table section reference, if any.
-	pub fn table_section(&self) -> Option<&TableSection> { unreachable!() 
 
 
 
 
 
 
-}
-
-	/// Table section mutable reference, if any.
-	pub fn table_section_mut(&mut self) -> Option<&mut TableSection> { unreachable!() 
-
-
-
-
-
-
-}
-
-	/// Data section reference, if any.
-	pub fn data_section(&self) -> Option<&DataSection> { unreachable!() 
-
-
-
-
-
-
-}
-
-	/// Data section mutable reference, if any.
-	pub fn data_section_mut(&mut self) -> Option<&mut DataSection> { unreachable!() 
-
-
-
-
-
-
-}
-
-	/// Element section reference, if any.
-	pub fn elements_section(&self) -> Option<&ElementSection> { unreachable!() 
-
-
-
-
-
-
-}
-
-	/// Element section mutable reference, if any.
-	pub fn elements_section_mut(&mut self) -> Option<&mut ElementSection> { unreachable!() 
-
-
-
-
-
-
-}
-
-	/// Memory section reference, if any.
-	pub fn memory_section(&self) -> Option<&MemorySection> { unreachable!() 
-
-
-
-
-
-
-}
 
 	/// Memory section mutable reference, if any.
 	pub fn memory_section_mut(&mut self) -> Option<&mut MemorySection> { unreachable!() 
@@ -303,53 +163,9 @@ impl Module {
 		None
 	}
 
-	/// Functions signatures section mutable reference, if any.
-	pub fn function_section_mut(&mut self) -> Option<&mut FunctionSection> { unreachable!() 
 
 
 
-
-
-
-}
-
-	/// Start section, if any.
-	pub fn start_section(&self) -> Option<u32> { unreachable!() 
-
-
-
-
-
-
-}
-
-	/// Changes the module's start section.
-	pub fn set_start_section(&mut self, new_start: u32) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-	/// Removes the module's start section.
-	pub fn clear_start_section(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Returns an iterator over the module's custom sections
 	pub fn custom_sections(&self) -> impl Iterator<Item = &CustomSection> {
@@ -358,9 +174,6 @@ impl Module {
 			.filter_map(|s| if let Section::Custom(s) = s { Some(s) } else { None })
 	}
 
-	/// Sets the payload associated with the given custom section, or adds a new custom section,
-	/// as appropriate.
-	pub fn set_custom_section(&mut self, name: impl Into<String>, payload: Vec<u8>) { unreachable!() 
 
 
 
@@ -371,206 +184,7 @@ impl Module {
 
 
 
-}
 
-	/// Removes the given custom section, if it exists.
-	/// Returns the removed section if it existed, or None otherwise.
-	pub fn clear_custom_section(&mut self, name: impl AsRef<str>) -> Option<CustomSection> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// True if a name section is present.
-	///
-	/// NOTE: this can return true even if the section was not parsed, hence `names_section()` may return `None`
-	///       even if this returns `true`
-	pub fn has_names_section(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-	/// Functions signatures section reference, if any.
-	///
-	/// NOTE: name section is not parsed by default so `names_section` could return None even if name section exists.
-	/// Call `parse_names` to parse name section
-	pub fn names_section(&self) -> Option<&NameSection> { unreachable!() 
-
-
-
-
-
-
-}
-
-	/// Functions signatures section mutable reference, if any.
-	///
-	/// NOTE: name section is not parsed by default so `names_section` could return None even if name section exists.
-	/// Call `parse_names` to parse name section
-	pub fn names_section_mut(&mut self) -> Option<&mut NameSection> { unreachable!() 
-
-
-
-
-
-
-}
-
-	/// Try to parse name section in place.
-	///
-	/// Corresponding custom section with proper header will convert to name sections
-	/// If some of them will fail to be decoded, Err variant is returned with the list of
-	/// (index, Error) tuples of failed sections.
-	pub fn parse_names(mut self) -> Result<Self, (Vec<(usize, Error)>, Self)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Try to parse reloc section in place.
-	///
-	/// Corresponding custom section with proper header will convert to reloc sections
-	/// If some of them will fail to be decoded, Err variant is returned with the list of
-	/// (index, Error) tuples of failed sections.
-	pub fn parse_reloc(mut self) -> Result<Self, (Vec<(usize, Error)>, Self)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Count imports by provided type.
-	pub fn import_count(&self, count_type: ImportCountType) -> usize { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Query functions space.
-	pub fn functions_space(&self) -> usize { unreachable!() 
-
-
-}
-
-	/// Query globals space.
-	pub fn globals_space(&self) -> usize { unreachable!() 
-
-
-}
-
-	/// Query table space.
-	pub fn table_space(&self) -> usize { unreachable!() 
-
-
-}
-
-	/// Query memory space.
-	pub fn memory_space(&self) -> usize { unreachable!() 
-
-
-}
 }
 
 impl Deserialize for Module {

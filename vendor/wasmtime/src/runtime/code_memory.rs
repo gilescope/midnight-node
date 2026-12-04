@@ -59,10 +59,6 @@ impl Drop for CodeMemory {
     }
 }
 
-fn _assert() { unreachable!() 
-
-
-}
 
 /// Interface implemented by an embedder to provide custom
 /// implementations of code-memory protection and execute permissions.
@@ -220,11 +216,6 @@ impl CodeMemory {
         &self.mmap[self.text.clone()]
     }
 
-    /// Returns the contents of the `ELF_WASMTIME_DWARF` section.
-    #[inline]
-    pub fn wasm_dwarf(&self) -> &[u8] { unreachable!() 
-
-}
 
     /// Returns the data in the `ELF_NAME_DATA` section.
     #[inline]

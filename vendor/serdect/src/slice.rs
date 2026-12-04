@@ -19,25 +19,7 @@ use crate::common::{StrIntoVecVisitor, VecVisitor};
 #[cfg(feature = "zeroize")]
 use zeroize::Zeroize;
 
-/// Serialize the given type as lower case hex when using human-readable
-/// formats or binary if the format is binary.
-pub fn serialize_hex_lower_or_bin<S, T>(value: &T, serializer: S) -> Result<S::Ok, S::Error>
-where
-    S: Serializer,
-    T: AsRef<[u8]>,
-{ unreachable!() 
 
-}
-
-/// Serialize the given type as upper case hex when using human-readable
-/// formats or binary if the format is binary.
-pub fn serialize_hex_upper_or_bin<S, T>(value: &T, serializer: S) -> Result<S::Ok, S::Error>
-where
-    S: Serializer,
-    T: AsRef<[u8]>,
-{ unreachable!() 
-
-}
 
 struct UpperBound;
 
@@ -57,19 +39,6 @@ impl LengthCheck for UpperBound {
 }
 }
 
-/// Deserialize from hex when using human-readable formats or binary if the
-/// format is binary. Fails if the `buffer` is smaller then the resulting
-/// slice.
-pub fn deserialize_hex_or_bin<'de, D>(buffer: &mut [u8], deserializer: D) -> Result<&[u8], D::Error>
-where
-    D: Deserializer<'de>,
-{ unreachable!() 
-
-
-
-
-
-}
 
 /// Deserialize from hex when using human-readable formats or binary if the
 /// format is binary.

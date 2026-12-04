@@ -240,10 +240,6 @@ where
 	S: TrieBackendStorage<H>,
 	H: Hasher,
 {
-	/// Create a new builder instance.
-	pub fn new_with_cache(storage: S, root: H::Out, cache: C) -> Self { unreachable!() 
-
-}
 	/// Wrap the given [`TrieBackend`].
 	///
 	/// This can be used for example if all accesses to the trie should
@@ -260,10 +256,6 @@ where
 		}
 	}
 
-	/// Use the given optional `recorder` for the to be configured [`TrieBackend`].
-	pub fn with_optional_recorder(self, recorder: Option<R>) -> Self { unreachable!() 
-
-}
 
 	/// Use the given `recorder` for the to be configured [`TrieBackend`].
 	pub fn with_recorder(self, recorder: R) -> Self {
@@ -280,15 +272,6 @@ where
 		}
 	}
 
-	/// Use the given `cache` for the to be configured [`TrieBackend`].
-	pub fn with_cache<LC>(self, cache: LC) -> TrieBackendBuilder<S, H, LC, R> { unreachable!() 
-
-
-
-
-
-
-}
 
 	/// Build the configured [`TrieBackend`].
 	pub fn build(self) -> TrieBackend<S, H, C, R> {
@@ -363,30 +346,10 @@ where
 		Self { essence, next_storage_key_cache: Default::default() }
 	}
 
-	/// Get backend essence reference.
-	pub fn essence(&self) -> &TrieBackendEssence<S, H, C, R> { unreachable!() 
 
-}
 
-	/// Get backend storage reference.
-	pub fn backend_storage_mut(&mut self) -> &mut S { unreachable!() 
 
-}
 
-	/// Get backend storage reference.
-	pub fn backend_storage(&self) -> &S { unreachable!() 
-
-}
-
-	/// Set trie root.
-	pub fn set_root(&mut self, root: H::Out) { unreachable!() 
-
-}
-
-	/// Get trie root.
-	pub fn root(&self) -> &H::Out { unreachable!() 
-
-}
 
 	/// Consumes self and returns underlying storage.
 	pub fn into_storage(self) -> S {

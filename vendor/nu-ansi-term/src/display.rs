@@ -106,10 +106,6 @@ impl<'a, S: 'a + ToOwned + ?Sized> AnsiGenericString<'a, S>
 where
     <S as ToOwned>::Owned: fmt::Debug,
 {
-    /// Directly access the style
-    pub fn style_ref(&self) -> &Style { unreachable!() 
-
-}
 
     /// Directly access the style mutably
     pub fn style_ref_mut(&mut self) -> &mut Style {
@@ -129,21 +125,11 @@ where
 /// minimum of control characters.
 pub type AnsiStrings<'a> = AnsiGenericStrings<'a, str>;
 
-/// A function to construct an `AnsiStrings` instance.
-#[allow(non_snake_case)]
-pub fn AnsiStrings<'a>(arg: &'a [AnsiString<'a>]) -> AnsiStrings<'a> { unreachable!() 
-
-}
 
 /// A set of `AnsiByteString`s collected together, in order to be
 /// written with a minimum of control characters.
 pub type AnsiByteStrings<'a> = AnsiGenericStrings<'a, [u8]>;
 
-/// A function to construct an `AnsiByteStrings` instance.
-#[allow(non_snake_case)]
-pub fn AnsiByteStrings<'a>(arg: &'a [AnsiByteString<'a>]) -> AnsiByteStrings<'a> { unreachable!() 
-
-}
 
 // ---- paint functions ----
 
@@ -194,12 +180,6 @@ impl<'a> fmt::Display for AnsiString<'a> {
 }
 
 impl<'a> AnsiByteString<'a> {
-    /// Write an `AnsiByteString` to an `io::Write`.  This writes the escape
-    /// sequences for the associated `Style` around the bytes.
-    pub fn write_to<W: io::Write>(&self, w: &mut W) -> io::Result<()> { unreachable!() 
-
-
-}
 }
 
 impl<'a, S: 'a + ToOwned + ?Sized> AnsiGenericString<'a, S>
@@ -224,13 +204,6 @@ impl<'a> fmt::Display for AnsiStrings<'a> {
 }
 
 impl<'a> AnsiByteStrings<'a> {
-    /// Write `AnsiByteStrings` to an `io::Write`.  This writes the minimal
-    /// escape sequences for the associated `Style`s around each set of
-    /// bytes.
-    pub fn write_to<W: io::Write>(&self, w: &mut W) -> io::Result<()> { unreachable!() 
-
-
-}
 }
 
 impl<'a, S: 'a + ToOwned + ?Sized + PartialEq> AnsiGenericStrings<'a, S>
@@ -238,38 +211,6 @@ where
     <S as ToOwned>::Owned: fmt::Debug,
     &'a S: AsRef<[u8]>,
 {
-    fn write_to_any<W: AnyWrite<Wstr = S> + ?Sized>(&self, w: &mut W) -> Result<(), W::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 // ---- tests ----

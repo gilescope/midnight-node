@@ -415,12 +415,6 @@ impl TaskManager {
 		self.keep_alive = Box::new((to_keep_alive, old));
 	}
 
-	/// Register another TaskManager to terminate and gracefully shutdown when the parent
-	/// terminates and gracefully shutdown. Also ends the parent `future()` if a child's essential
-	/// task fails. (But don't end the parent if a child's normal task fails.)
-	pub fn add_child(&mut self, child: TaskManager) { unreachable!() 
-
-}
 
 	/// Consume `self` and return the [`TaskRegistry`].
 	///

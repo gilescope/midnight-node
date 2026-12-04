@@ -9,29 +9,6 @@ use alloc::string::{FromUtf8Error, String};
 
 use crate::parser::str::strip_decode_xdigits2;
 
-/// Returns the result of [`percent-decode`] algorithm in the WHATWG URL Standard.
-///
-/// [`percent-decode`]: https://url.spec.whatwg.org/#percent-decode
-///
-/// # Examples
-///
-/// ```
-/// use iri_string::percent_encode::decode::decode_whatwg_bytes;
-///
-/// let decoded = decode_whatwg_bytes(b"hello%20world");
-///
-/// assert_eq!(decoded.not_yet_decoded(), &b"hello%20world"[..]);
-///
-/// // This requires `alloc` feature since
-/// // `into_bytes()` returns `Cow<'_, [u8]>`.
-/// # #[cfg(feature = "alloc")]
-/// assert_eq!(decoded.into_bytes(), &b"hello world"[..]);
-/// ```
-#[inline]
-#[must_use]
-pub fn decode_whatwg_bytes(bytes: &[u8]) -> PercentDecodedWhatwgBytes<'_> { unreachable!() 
-
-}
 
 /// A percent-decoded string based on [`percent-decode`] algorithm of the WHATWG URL standard.
 ///
@@ -57,22 +34,6 @@ impl<'a> PercentDecodedWhatwgBytes<'a> {
 
 }
 
-    /// Returns the not-yet-decoded input bytes.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use iri_string::percent_encode::decode::decode_whatwg_bytes;
-    ///
-    /// let decoded = decode_whatwg_bytes(b"hello%20world");
-    ///
-    /// assert_eq!(decoded.not_yet_decoded(), &b"hello%20world"[..]);
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn not_yet_decoded(&self) -> &'a [u8] { unreachable!() 
-
-}
 
     
 
@@ -198,32 +159,6 @@ impl<'a> PercentDecodedWhatwgBytes<'a> {
 
 }
 
-    /// Returns an iterator of decoded fragments.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use iri_string::percent_encode::decode::{
-    ///     decode_whatwg_bytes, DecodedFragment,
-    /// };
-    ///
-    /// let mut i = decode_whatwg_bytes(b"100% hello%20world")
-    ///     .bytes_fragments();
-    ///
-    /// assert_eq!(i.next(), Some(DecodedFragment::Direct(b"100")));
-    /// assert_eq!(i.next(), Some(DecodedFragment::StrayPercent));
-    /// assert_eq!(i.next(), Some(DecodedFragment::Direct(b" hello")));
-    /// assert_eq!(i.next(), Some(DecodedFragment::DecodedByte(b' ')));
-    /// assert_eq!(i.next(), Some(DecodedFragment::Direct(b"world")));
-    /// assert_eq!(i.next(), None);
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn bytes_fragments(&self) -> PercentDecodedBytesFragments<'a> { unreachable!() 
-
-
-
-}
 }
 
 impl fmt::Debug for PercentDecodedWhatwgBytes<'_> {
@@ -271,26 +206,6 @@ impl fmt::Debug for PercentDecodedBytesFragments<'_> {
 }
 
 impl<'a> PercentDecodedBytesFragments<'a> {
-    /// Returns the remaining not-yet-decoded bytes.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use iri_string::percent_encode::decode::{
-    ///     decode_whatwg_bytes, DecodedFragment,
-    /// };
-    ///
-    /// let mut i = decode_whatwg_bytes(b"hello%20world")
-    ///     .bytes_fragments();
-    ///
-    /// assert_eq!(i.next(), Some(DecodedFragment::Direct(b"hello")));
-    /// assert_eq!(i.not_yet_decoded(), &b"%20world"[..]);
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn not_yet_decoded(&self) -> &'a [u8] { unreachable!() 
-
-}
 }
 
 impl<'a> Iterator for PercentDecodedBytesFragments<'a> {

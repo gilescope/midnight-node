@@ -156,89 +156,9 @@ impl RoundingMode {
 
 }
 
-    /// Round digits, and if rounded up to 10, store 1 in carry and return zero
-    pub(crate) fn round_pair_with_carry(
-        &self,
-        sign: Sign,
-        pair: (u8, u8),
-        trailing_zeros: bool,
-        carry: &mut u8,
-    ) -> u8 { unreachable!() 
-
-
-}
-
-    /// Round value at particular digit, returning replacement digit
-    ///
-    /// Parameters
-    /// ----------
-    /// * at_digit (NonZeroU8) - 0-based index of digit at which to round.
-    ///                  0 would be the first digit, and would
-    ///
-    /// * sign (Sign) - Sign of the number to be rounded
-    /// * value (u32) - The number containing digits to be rounded.
-    /// * trailing_zeros (bool) - True if all digits after the value are zero.
-    ///
-    /// Returns
-    /// -------
-    /// Returns the first number of the pair, rounded. The sign is not preserved.
-    ///
-    /// Examples
-    /// --------
-    /// - To round 823418, at digit-index 3: `3, Plus, 823418, true` → 823000 or 824000, depending on scheme
-    /// - To round -100205, at digit-index 1: `1, Minus, 100205, true` → 100200 or 100210
-    ///
-    /// Calculation of pair of digits from full number, and the replacement of that number
-    /// should be handled separately
-    ///
-    pub fn round_u32(
-        &self,
-        at_digit: stdlib::num::NonZeroU8,
-        sign: Sign,
-        value: u32,
-        trailing_zeros: bool,
-    ) -> u32 { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Round the bigint to prec digits
-    pub(crate) fn round_bigint_to_prec(
-        self, n: num_bigint::BigInt, prec: NonZeroU64
-    ) -> WithScale<num_bigint::BigInt> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Hint used to skip calculating trailing_zeros if they don't matter
-    fn needs_trailing_zeros(&self, insig_digit: u8) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 }
 
@@ -271,27 +191,8 @@ impl NonDigitRoundingData {
 
 }
 
-    /// round-pair with carry-digits
-    pub fn round_pair_with_carry(&self, pair: (u8, u8), trailing_zeros: bool, carry: &mut u8) -> u8 { unreachable!() 
-
-}
-
-    /// Use sign and default rounding mode
-    pub fn default_with_sign(sign: Sign) -> Self { unreachable!() 
-
-}
-
-    /// Round BigUint to requested precision, using mode and sign in self
-    ///
-    /// Returns the biguint with at most 'prec' digits, and scale
-    /// indicating how many decimal digits were removed.
-    ///
-    pub(crate) fn round_biguint_to_prec(
-        self, mut n: num_bigint::BigUint, prec: NonZeroU64
-    ) -> WithScale<num_bigint::BigUint> { unreachable!() 
 
 
-}
 
 }
 
@@ -325,29 +226,6 @@ pub(crate) struct InsigData {
 
 #[allow(dead_code)]
 impl InsigData {
-    /// Build from insig data and lazily calculated trailing-zeros callable
-    pub fn from_digit_and_lazy_trailing_zeros(
-        rounder: NonDigitRoundingData,
-        insig_digit: u8,
-        calc_trailing_zeros: impl FnOnce() -> bool
-    ) -> Self { unreachable!() 
-
-
-
-
-
-}
-
-    /// Build from slice of insignificant little-endian digits
-    pub fn from_digit_slice(rounder: NonDigitRoundingData, digits: &[u8]) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
 
 
 
@@ -356,156 +234,6 @@ impl InsigData {
 
 }
 
-    /// from sum of overlapping digits, (a is longer than b)
-    pub fn from_overlapping_digits_backward_sum(
-        rounder: NonDigitRoundingData,
-        mut a_digits: stdlib::iter::Rev<stdlib::slice::Iter<u8>>,
-        mut b_digits: stdlib::iter::Rev<stdlib::slice::Iter<u8>>,
-        carry: &mut u8,
-    ) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub fn round_digit(&self, digit: u8) -> u8 { unreachable!() 
-
-}
-
-    pub fn round_digit_with_carry(&self, digit: u8, carry: &mut u8) -> u8 { unreachable!() 
-
-}
-
-    pub fn round_slice_into(&self, dest: &mut Vec<u8>, digits: &[u8]) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    #[allow(dead_code)]
-    pub fn round_slice_into_with_carry(&self, dest: &mut Vec<u8>, digits: &[u8], carry: &mut u8) { unreachable!() 
-
-
-
-
-
-
-}
-}
-
-/// Round BigUint n to 'prec' digits
-fn round_biguint_inplace(
-    n: &mut num_bigint::BigUint,
-    prec: NonZeroU64,
-    rounder: NonDigitRoundingData,
-) -> i64 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 
 #[cfg(test)]

@@ -67,28 +67,7 @@ impl fmt::Display for Cfg {
 }
 
 impl CfgExpr {
-    /// Utility function to check if the key, "cfg(..)" matches the `target_cfg`
-    pub fn matches_key(key: &str, target_cfg: &[Cfg]) -> bool { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-    pub fn matches(&self, cfg: &[Cfg]) -> bool { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl FromStr for CfgExpr {

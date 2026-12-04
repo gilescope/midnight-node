@@ -74,16 +74,6 @@ impl<'a> ModuleOrComponent<'a> {
 }
 
 impl ModuleRegistry {
-    /// Get a previously-registered module by id.
-    pub fn lookup_module_by_id(&self, id: RegisteredModuleId) -> Option<&Module> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Fetches a registered module given a program counter value.
     #[cfg(feature = "gc")]

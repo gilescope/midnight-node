@@ -17,17 +17,7 @@ impl<R: Reader> PubTypesEntry<R> {
 
 }
 
-    /// Returns the offset into the .debug_info section for the header of the compilation unit
-    /// which contains the type with this name.
-    pub fn unit_header_offset(&self) -> DebugInfoOffset<R::Offset> { unreachable!() 
 
-}
-
-    /// Returns the offset into the compilation unit for the debugging information entry which
-    /// the type with this name.
-    pub fn die_offset(&self) -> UnitOffset<R::Offset> { unreachable!() 
-
-}
 }
 
 impl<R: Reader> PubStuffEntry<R> for PubTypesEntry<R> {
@@ -74,24 +64,6 @@ where
 }
 
 impl<R: Reader> DebugPubTypes<R> {
-    /// Iterate the pubtypes in the `.debug_pubtypes` section.
-    ///
-    /// ```
-    /// use gimli::{DebugPubTypes, EndianSlice, LittleEndian};
-    ///
-    /// # let buf = [];
-    /// # let read_debug_pubtypes_section_somehow = || &buf;
-    /// let debug_pubtypes =
-    ///     DebugPubTypes::new(read_debug_pubtypes_section_somehow(), LittleEndian);
-    ///
-    /// let mut iter = debug_pubtypes.items();
-    /// while let Some(pubtype) = iter.next().unwrap() {
-    ///   println!("pubtype {} found!", pubtype.name().to_string_lossy());
-    /// }
-    /// ```
-    pub fn items(&self) -> PubTypesEntryIter<R> { unreachable!() 
-
-}
 }
 
 impl<R: Reader> Section<R> for DebugPubTypes<R> {

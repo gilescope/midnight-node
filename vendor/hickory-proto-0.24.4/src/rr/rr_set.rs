@@ -54,30 +54,6 @@ impl RecordSet {
 
 }
 
-    /// Creates a new Resource Record Set.
-    ///
-    /// # Arguments
-    ///
-    /// * `name` - The label for the `RecordSet`
-    /// * `record_type` - `RecordType` of this `RecordSet`, all records in the `RecordSet` must be of the
-    ///                   specified `RecordType`.
-    /// * `ttl` - time-to-live for the `RecordSet` in seconds.
-    ///
-    /// # Return value
-    ///
-    /// The newly created Resource Record Set
-    /// TODO: make all cloned params pass by value
-    pub fn with_ttl(name: Name, record_type: RecordType, ttl: u32) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// # Return value
     ///
@@ -86,27 +62,8 @@ impl RecordSet {
 
 }
 
-    /// # Return value
-    ///
-    /// `RecordType` of the Resource Record Set
-    pub fn record_type(&self) -> RecordType { unreachable!() 
-
-}
-
-    /// Sets the DNSClass to the specified value
-    ///
-    /// This will traverse every record and associate with it the specified dns_class
-    pub fn set_dns_class(&mut self, dns_class: DNSClass) { unreachable!() 
 
 
-
-
-}
-
-    /// Returns the `DNSClass` of the RecordSet
-    pub fn dns_class(&self) -> DNSClass { unreachable!() 
-
-}
 
     /// Sets the TTL, in seconds, to the specified value
     ///
@@ -169,14 +126,6 @@ impl RecordSet {
 
 }
 
-    /// Returns a Vec of all records in the set, without any RRSIGs.
-    pub fn records_without_rrsigs(&self) -> RrsetRecords<'_> { unreachable!() 
-
-
-
-
-
-}
 
     /// Returns an iterator over the records in the set
     #[deprecated(note = "see `records_without_rrsigs`")]
@@ -189,57 +138,12 @@ impl RecordSet {
 
 }
 
-    /// Returns the serial number at which the record was updated.
-    pub fn serial(&self) -> u32 { unreachable!() 
-
-}
-
-    /// Returns a slice of all the Records signatures in the RecordSet
-    pub fn rrsigs(&self) -> &[Record] { unreachable!() 
-
-}
-
-    /// Inserts a Signature for the Record set
-    ///
-    /// Many can be associated with the RecordSet. Once added, the RecordSet should not be changed
-    ///
-    /// # Arguments
-    ///
-    /// * `rrsig` - A signature which covers the RecordSet.
-    pub fn insert_rrsig(&mut self, rrsig: Record) { unreachable!() 
-
-}
-
-    /// Useful for clearing all signatures when the RecordSet is updated, or keys are rotated.
-    pub fn clear_rrsigs(&mut self) { unreachable!() 
-
-}
-
-    fn updated(&mut self, serial: u32) { unreachable!() 
-
-
-}
-
-    /// creates a new Record as part of this RecordSet, adding the associated RData
-    ///
-    /// this interface may be deprecated in the future.
-    pub fn new_record(&mut self, rdata: &RData) -> &Record { unreachable!() 
 
 
 
 
 
 
-}
-
-    /// creates a new Record as part of this RecordSet, adding the associated RData
-    pub fn add_rdata(&mut self, rdata: RData) -> bool { unreachable!() 
-
-
-
-
-
-}
 
     /// Inserts a new Resource Record into the Set.
     ///

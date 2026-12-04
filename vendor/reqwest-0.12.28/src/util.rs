@@ -47,34 +47,6 @@ pub(crate) fn fast_random() -> u64 {
     })
 }
 
-pub(crate) fn replace_headers(dst: &mut HeaderMap, src: HeaderMap) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(feature = "cookies")]
 #[cfg(not(target_arch = "wasm32"))]

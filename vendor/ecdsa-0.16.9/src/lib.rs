@@ -239,29 +239,7 @@ where
 
 }
 
-    /// Create a [`Signature`] from the serialized `r` and `s` scalar values
-    /// which comprise the signature.
-    ///
-    /// # Returns
-    /// - `Ok(signature)` if the `r` and `s` components are both in the valid
-    ///   range `1..n` when serialized as concatenated big endian integers.
-    /// - `Err(err)` if the `r` and/or `s` component of the signature is
-    ///   out-of-range when interpreted as a big endian integer.
-    pub fn from_scalars(r: impl Into<FieldBytes<C>>, s: impl Into<FieldBytes<C>>) -> Result<Self> { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-    /// Split the signature into its `r` and `s` components, represented as bytes.
-    pub fn split_bytes(&self) -> (FieldBytes<C>, FieldBytes<C>) { unreachable!() 
-
-}
 
     /// Serialize this signature as bytes.
     pub fn to_bytes(&self) -> SignatureBytes<C> { unreachable!() 

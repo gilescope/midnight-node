@@ -30,14 +30,6 @@ impl<S, F> MapRequest<S, F> {
         MapRequest { inner, f }
     }
 
-    /// Returns a new [`Layer`] that produces [`MapRequest`] services.
-    ///
-    /// This is a convenience function that simply calls [`MapRequestLayer::new`].
-    ///
-    /// [`Layer`]: tower_layer::Layer
-    pub fn layer(f: F) -> MapRequestLayer<F> { unreachable!() 
-
-}
 }
 
 impl<S, F, R1, R2> Service<R1> for MapRequest<S, F>

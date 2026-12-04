@@ -54,37 +54,13 @@ pub enum Keyring {
 }
 
 impl Keyring {
-	pub fn from_public(who: &Public) -> Option<Keyring> { unreachable!() 
 
-}
 
-	pub fn from_account_id(who: &AccountId32) -> Option<Keyring> { unreachable!() 
 
-}
 
-	pub fn from_raw_public(who: [u8; 32]) -> Option<Keyring> { unreachable!() 
 
-}
 
-	pub fn to_raw_public(self) -> [u8; 32] { unreachable!() 
 
-}
-
-	pub fn from_h256_public(who: H256) -> Option<Keyring> { unreachable!() 
-
-}
-
-	pub fn to_h256_public(self) -> H256 { unreachable!() 
-
-}
-
-	pub fn to_raw_public_vec(self) -> Vec<u8> { unreachable!() 
-
-}
-
-	pub fn to_account_id(self) -> AccountId32 { unreachable!() 
-
-}
 
 	#[cfg(feature = "std")]
 	pub fn sign(self, msg: &[u8]) -> Signature { unreachable!() 
@@ -105,19 +81,8 @@ impl Keyring {
 		Public::from(self)
 	}
 
-	pub fn to_seed(self) -> String { unreachable!() 
 
-}
 
-	/// Create a crypto `Pair` from a numeric value.
-	pub fn numeric(idx: usize) -> Pair { unreachable!() 
-
-}
-
-	/// Get account id of a `numeric` account.
-	pub fn numeric_id(idx: usize) -> AccountId32 { unreachable!() 
-
-}
 
 	pub fn well_known() -> impl Iterator<Item = Keyring> {
 		Self::iter().take(12)

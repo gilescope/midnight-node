@@ -17,51 +17,7 @@ pub struct BmpString {
 }
 
 impl BmpString {
-    /// Create a new [`BmpString`] from its UCS-2 encoding.
-    ///
-    /// # Errors
-    /// If `bytes` contains out-of-range characters.
-    pub fn from_ucs2(bytes: impl Into<Box<[u8]>>) -> Result<Self> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Create a new [`BmpString`] from a UTF-8 string.
-    ///
-    /// # Errors
-    /// If a length calculation overflowed or an internal conversion failed.
-    pub fn from_utf8(utf8: &str) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Borrow the encoded UCS-2 as bytes.
     #[must_use]
@@ -69,12 +25,6 @@ impl BmpString {
 
 }
 
-    /// Obtain the inner bytes.
-    #[inline]
-    #[must_use]
-    pub fn into_bytes(self) -> Box<[u8]> { unreachable!() 
-
-}
 
     /// Get an iterator over characters in the string.
     #[allow(clippy::missing_panics_doc)]

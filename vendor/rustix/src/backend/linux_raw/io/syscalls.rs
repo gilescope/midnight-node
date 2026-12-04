@@ -269,11 +269,6 @@ pub(crate) fn pwritev2(
 
 }
 
-#[inline]
-pub(crate) unsafe fn close(fd: RawFd) { unreachable!() 
-
-
-}
 
 #[cfg(feature = "try_close")]
 #[inline]
@@ -290,14 +285,6 @@ pub(crate) unsafe fn ioctl(
 
 }
 
-#[inline]
-pub(crate) unsafe fn ioctl_readonly(
-    fd: BorrowedFd<'_>,
-    request: Opcode,
-    arg: *mut c::c_void,
-) -> io::Result<IoctlOutput> { unreachable!() 
-
-}
 
 #[inline]
 pub(crate) fn dup(fd: BorrowedFd<'_>) -> io::Result<OwnedFd> { unreachable!() 
@@ -327,31 +314,7 @@ pub(crate) fn dup3(fd: BorrowedFd<'_>, new: &mut OwnedFd, flags: DupFlags) -> io
 
 }
 
-#[inline]
-pub(crate) fn fcntl_getfd(fd: BorrowedFd<'_>) -> io::Result<FdFlags> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-#[inline]
-pub(crate) fn fcntl_setfd(fd: BorrowedFd<'_>, flags: FdFlags) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 #[inline]
 pub(crate) fn fcntl_dupfd_cloexec(fd: BorrowedFd<'_>, min: RawFd) -> io::Result<OwnedFd> { unreachable!() 

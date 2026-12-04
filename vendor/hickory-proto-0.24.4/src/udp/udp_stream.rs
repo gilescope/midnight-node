@@ -147,29 +147,6 @@ impl<S: UdpSocket + Send + 'static> UdpStream<S> {
 }
 
 impl<S: DnsUdpSocket + Send + 'static> UdpStream<S> {
-    /// Initialize the Stream with an already bound socket. Generally this should be only used for
-    ///  server listening sockets. See `new` for a client oriented socket. Specifically, this there
-    ///  is already a bound socket in this context, whereas `new` makes sure to randomize ports
-    ///  for additional cache poison prevention.
-    ///
-    /// # Arguments
-    ///
-    /// * `socket` - an already bound UDP socket
-    /// * `remote_addr` - remote side of this connection
-    ///
-    /// # Return
-    ///
-    /// a tuple of a Future Stream which will handle sending and receiving messages, and a
-    ///  handle which can be used to send messages into the stream.
-    pub fn with_bound(socket: S, remote_addr: SocketAddr) -> (Self, BufDnsStreamHandle) { unreachable!() 
-
-
-
-
-
-
-
-}
 
     #[allow(unused)]
     pub(crate) fn from_parts(socket: S, outbound_messages: StreamReceiver) -> Self { unreachable!() 
@@ -181,10 +158,6 @@ impl<S: DnsUdpSocket + Send + 'static> UdpStream<S> {
 }
 
 impl<S: Send> UdpStream<S> {
-    #[allow(clippy::type_complexity)]
-    fn pollable_split(&mut self) -> (&mut S, &mut StreamReceiver) { unreachable!() 
-
-}
 }
 
 impl<S: DnsUdpSocket + Send + 'static> Stream for UdpStream<S> {

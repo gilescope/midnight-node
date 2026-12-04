@@ -33,55 +33,17 @@ impl<F> SignatureBuilder<F>
 where
 	F: Invoke<elements::FunctionType>,
 {
-	/// New builder with callback function specified
-	pub fn with_callback(callback: F) -> Self { unreachable!() 
-
-}
-
-	/// Add argument to signature builder
-	pub fn with_param(mut self, value_type: elements::ValueType) -> Self { unreachable!() 
 
 
-}
 
-	/// Add multiple arguments to signature builder
-	pub fn with_params<I>(mut self, value_types: I) -> Self
-	where
-		I: IntoIterator<Item = elements::ValueType>,
-	{ unreachable!() 
-
-
-}
-
-	/// Start build new argument
-	pub fn param(self) -> ValueTypeBuilder<Self> { unreachable!() 
-
-}
 
 	/// Start build multiple arguments
 	pub fn params(self) -> ValueTypesBuilder<Self> { unreachable!() 
 
 }
 
-	/// Add result to signature builder
-	pub fn with_result(mut self, value_type: elements::ValueType) -> Self { unreachable!() 
 
 
-}
-
-	/// Add multiple results to signature builder
-	pub fn with_results<I>(mut self, value_types: I) -> Self
-	where
-		I: IntoIterator<Item = elements::ValueType>,
-	{ unreachable!() 
-
-
-}
-
-	/// Start building new result
-	pub fn result(self) -> ValueTypeBuilder<Self> { unreachable!() 
-
-}
 
 	/// Start building multiple results
 	pub fn results(self) -> ValueTypeBuilder<Self> { unreachable!() 
@@ -93,10 +55,6 @@ where
 
 }
 
-	/// Finish current builder returning intermediate `Signature` struct
-	pub fn build_sig(self) -> Signature { unreachable!() 
-
-}
 }
 
 impl<F, I> Invoke<I> for SignatureBuilder<F>
@@ -132,16 +90,7 @@ impl<F> TypeRefBuilder<F>
 where
 	F: Invoke<u32>,
 {
-	/// New builder chained with specified callback
-	pub fn with_callback(callback: F) -> Self { unreachable!() 
 
-}
-
-	/// Set/override of type reference
-	pub fn val(mut self, val: u32) -> Self { unreachable!() 
-
-
-}
 
 	/// Finish current builder
 	pub fn build(self) -> F::Result { unreachable!() 
@@ -169,21 +118,8 @@ impl Default for SignaturesBuilder {
 }
 
 impl<F> SignaturesBuilder<F> {
-	/// New builder chained with specified callback
-	pub fn with_callback(callback: F) -> Self { unreachable!() 
-
-}
-
-	/// Push new signature into the builder output
-	pub fn with_signature(mut self, signature: Signature) -> Self { unreachable!() 
 
 
-}
-
-	/// Start building new signature with `TypeRefBuilder`
-	pub fn type_ref(self) -> TypeRefBuilder<Self> { unreachable!() 
-
-}
 }
 
 impl<F> SignaturesBuilder<F>
@@ -250,39 +186,14 @@ pub struct FuncBodyBuilder<F = Identity> {
 }
 
 impl<F> FuncBodyBuilder<F> {
-	/// New body (code) builder given the chain callback
-	pub fn with_callback(callback: F) -> Self { unreachable!() 
-
-
-
-
-}
 }
 
 impl<F> FuncBodyBuilder<F>
 where
 	F: Invoke<elements::FuncBody>,
 {
-	/// Set/override entirely with FuncBody struct
-	pub fn with_func(mut self, func: elements::FuncBody) -> Self { unreachable!() 
 
 
-}
-
-	/// Extend function local list with new entries
-	pub fn with_locals<I>(mut self, locals: I) -> Self
-	where
-		I: IntoIterator<Item = elements::Local>,
-	{ unreachable!() 
-
-
-}
-
-	/// Set code of the function
-	pub fn with_instructions(mut self, instructions: elements::Instructions) -> Self { unreachable!() 
-
-
-}
 
 	/// Finish current builder spawning resulting struct
 	pub fn build(self) -> F::Result { unreachable!() 
@@ -333,38 +244,19 @@ impl<F> FunctionBuilder<F>
 where
 	F: Invoke<FunctionDefinition>,
 {
-	/// New function builder with chained callback
-	pub fn with_callback(callback: F) -> Self { unreachable!() 
 
-}
-
-	/// Set that this function is main entry point
-	pub fn main(mut self) -> Self { unreachable!() 
-
-
-}
 
 	/// Start signature builder of the function
 	pub fn signature(self) -> SignatureBuilder<Self> { unreachable!() 
 
 }
 
-	/// Override current signature entirely with new one from known struct
-	pub fn with_signature(mut self, signature: Signature) -> Self { unreachable!() 
-
-
-}
 
 	/// Start code (body) builder
 	pub fn body(self) -> FuncBodyBuilder<Self> { unreachable!() 
 
 }
 
-	/// Set body (code) for this function
-	pub fn with_body(mut self, body: elements::FuncBody) -> Self { unreachable!() 
-
-
-}
 
 	/// Finalize current builder spawning resulting struct in the callback
 	pub fn build(self) -> F::Result { unreachable!() 

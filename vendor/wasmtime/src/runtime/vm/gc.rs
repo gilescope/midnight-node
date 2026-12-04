@@ -154,59 +154,9 @@ impl GcStore {
         raw
     }
 
-    /// Allocate a new `externref`.
-    ///
-    /// Returns:
-    ///
-    /// * `Ok(Ok(_))`: Successfully allocated the `externref`.
-    ///
-    /// * `Ok(Err((value, n)))`: Failed to allocate the `externref`, but doing a GC
-    ///   and then trying again may succeed. Returns the given `value` as the
-    ///   error payload, along with the size of the failed allocation.
-    ///
-    /// * `Err(_)`: Unrecoverable allocation failure.
-    pub fn alloc_externref(
-        &mut self,
-        value: Box<dyn Any + Send + Sync>,
-    ) -> Result<Result<VMExternRef, (Box<dyn Any + Send + Sync>, u64)>> { unreachable!() 
 
 
 
-
-
-}
-
-    /// Get a shared borrow of the given `externref`'s host data.
-    ///
-    /// Passing invalid `VMExternRef`s (eg garbage values or `externref`s
-    /// associated with a different heap is memory safe but will lead to general
-    /// incorrectness such as panics and wrong results.
-    pub fn externref_host_data(&self, externref: &VMExternRef) -> &(dyn Any + Send + Sync) { unreachable!() 
-
-
-}
-
-    /// Get a mutable borrow of the given `externref`'s host data.
-    ///
-    /// Passing invalid `VMExternRef`s (eg garbage values or `externref`s
-    /// associated with a different heap is memory safe but will lead to general
-    /// incorrectness such as panics and wrong results.
-    pub fn externref_host_data_mut(
-        &mut self,
-        externref: &VMExternRef,
-    ) -> &mut (dyn Any + Send + Sync) { unreachable!() 
-
-
-}
-
-    /// Allocate a raw object with the given header and layout.
-    pub fn alloc_raw(
-        &mut self,
-        header: VMGcHeader,
-        layout: Layout,
-    ) -> Result<Result<VMGcRef, u64>> { unreachable!() 
-
-}
 
     /// Allocate an uninitialized struct with the given type index and layout.
     ///
@@ -234,17 +184,6 @@ impl GcStore {
         self.gc_heap.gc_object_data_mut(gc_ref)
     }
 
-    /// Get the object datas for the given pair of object references.
-    ///
-    /// Panics if `a` and `b` are the same reference or either is out of bounds.
-    pub fn gc_object_data_pair(
-        &mut self,
-        a: &VMGcRef,
-        b: &VMGcRef,
-    ) -> (&mut VMGcObjectData, &mut VMGcObjectData) { unreachable!() 
-
-
-}
 
     /// Allocate an uninitialized array with the given type index.
     ///
@@ -271,23 +210,5 @@ impl GcStore {
         self.gc_heap.array_len(arrayref)
     }
 
-    /// Allocate an uninitialized exception object with the given type
-    /// index.
-    ///
-    /// This does NOT check that the index is currently allocated in the types
-    /// registry or that the layout matches the index's type. Failure to uphold
-    /// those invariants is memory safe, but will lead to general incorrectness
-    /// such as panics and wrong results.
-    pub fn alloc_uninit_exn(
-        &mut self,
-        ty: VMSharedTypeIndex,
-        layout: &GcExceptionLayout,
-    ) -> Result<Result<VMExnRef, u64>> { unreachable!() 
 
-}
-
-    /// Deallocate an uninitialized exception object.
-    pub fn dealloc_uninit_exn(&mut self, exnref: VMExnRef) { unreachable!() 
-
-}
 }

@@ -73,59 +73,7 @@ impl Idna {
 
 }
 
-    /// [UTS 46 ToASCII](http://www.unicode.org/reports/tr46/#ToASCII)
-    #[allow(clippy::wrong_self_convention)] // Retain old weirdness in deprecated API
-    pub fn to_ascii(&mut self, domain: &str, out: &mut String) -> Result<(), Errors> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// [UTS 46 ToUnicode](http://www.unicode.org/reports/tr46/#ToUnicode)
-    #[allow(clippy::wrong_self_convention)] // Retain old weirdness in deprecated API
-    pub fn to_unicode(&mut self, domain: &str, out: &mut String) -> Result<(), Errors> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Deprecated configuration API.
@@ -153,96 +101,12 @@ impl Default for Config {
 }
 
 impl Config {
-    /// Whether to enforce STD3 or WHATWG URL Standard ASCII deny list.
-    ///
-    /// `true` for STD3, `false` for no deny list.
-    ///
-    /// Note that `true` rejects pseudo-hosts used by various TXT record-based protocols.
-    #[inline]
-    pub fn use_std3_ascii_rules(mut self, value: bool) -> Self { unreachable!() 
-
-
-}
-
-    /// Whether to enable (deprecated) transitional processing.
-    ///
-    /// Note that Firefox, Safari, and Chrome do not use transitional
-    /// processing.
-    #[inline]
-    pub fn transitional_processing(mut self, value: bool) -> Self { unreachable!() 
-
-
-}
-
-    /// Whether the _VerifyDNSLength_ operation should be performed
-    /// by `to_ascii`.
-    ///
-    /// For compatibility with previous behavior, even when set to `true`,
-    /// the trailing root label dot is allowed contrary to the spec.
-    #[inline]
-    pub fn verify_dns_length(mut self, value: bool) -> Self { unreachable!() 
-
-
-}
-
-    /// Whether to enforce STD3 rules for hyphen placement.
-    ///
-    /// `true` to deny hyphens in the first and last positions.
-    /// `false` to not enforce hyphen placement.
-    ///
-    /// Note that for backward compatibility this is not the same as
-    /// UTS 46 _CheckHyphens_, which also disallows hyphens in the
-    /// third and fourth positions.
-    ///
-    /// Note that `true` rejects real-world names, including some GitHub user pages.
-    #[inline]
-    pub fn check_hyphens(mut self, value: bool) -> Self { unreachable!() 
-
-
-}
-
-    /// Obsolete method retained to ease migration. The argument must be `false`.
-    ///
-    /// Panics
-    ///
-    /// If the argument is `true`.
-    #[inline]
-    #[allow(unused_mut)]
-    pub fn use_idna_2008_rules(mut self, value: bool) -> Self { unreachable!() 
-
-
-}
-
-    /// Compute the deny list
-    fn deny_list(&self) -> AsciiDenyList { unreachable!() 
 
 
 
 
 
-}
-
-    /// Compute the hyphen mode
-    fn hyphens(&self) -> Hyphens { unreachable!() 
 
 
 
-
-
-}
-
-    /// [UTS 46 ToASCII](http://www.unicode.org/reports/tr46/#ToASCII)
-    pub fn to_ascii(self, domain: &str) -> Result<String, Errors> { unreachable!() 
-
-
-
-}
-
-    /// [UTS 46 ToUnicode](http://www.unicode.org/reports/tr46/#ToUnicode)
-    pub fn to_unicode(self, domain: &str) -> (String, Result<(), Errors>) { unreachable!() 
-
-
-
-
-}
 }

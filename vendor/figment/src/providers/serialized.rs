@@ -83,40 +83,8 @@ impl<T> Serialized<T> {
 
 }
 
-    /// Emits `value`, which must serialize to a [`Dict`], to the `Default`
-    /// profile.
-    ///
-    /// Equivalent to `Serialized::from(value, Profile::Default)`.
-    ///
-    /// See [`Serialized::from()`].
-    #[track_caller]
-    pub fn defaults(value: T) -> Serialized<T> { unreachable!() 
 
-}
 
-    /// Emits `value`, which must serialize to a [`Dict`], to the `Global`
-    /// profile.
-    ///
-    /// Equivalent to `Serialized::from(value, Profile::Global)`.
-    ///
-    /// See [`Serialized::from()`].
-    #[track_caller]
-    pub fn globals(value: T) -> Serialized<T> { unreachable!() 
-
-}
-
-    /// Emits a nested dictionary to the `Default` profile keyed by `key`
-    /// key path with the final key mapping to `value`.
-    ///
-    /// See [Data (keyed)](#provider-details) for key path details.
-    ///
-    /// Equivalent to `Serialized::from(value, Profile::Default).key(key)`.
-    ///
-    /// See [`Serialized::from()`] and [`Serialized::key()`].
-    #[track_caller]
-    pub fn default(key: &str, value: T) -> Serialized<T> { unreachable!() 
-
-}
 
     /// Emits a nested dictionary to the `Global` profile keyed by `key` with
     /// the final key mapping to `value`.
@@ -131,30 +99,6 @@ impl<T> Serialized<T> {
 
 }
 
-    /// Sets the profile to emit the serialized value to.
-    ///
-    /// ```rust
-    /// use figment::{Figment, Jail, providers::Serialized};
-    ///
-    /// Jail::expect_with(|jail| {
-    ///     // This is also `Serialized::defaults(&map)`;
-    ///     let figment = Figment::new()
-    ///         .join(Serialized::default("key", "hey").profile("debug"))
-    ///         .join(Serialized::default("key", "hi"));
-    ///
-    ///     let value: String = figment.extract_inner("key")?;
-    ///     assert_eq!(value, "hi");
-    ///
-    ///     let value: String = figment.select("debug").extract_inner("key")?;
-    ///     assert_eq!(value, "hey");
-    ///
-    ///     Ok(())
-    /// });
-    /// ```
-    pub fn profile<P: Into<Profile>>(mut self, profile: P) -> Self { unreachable!() 
-
-
-}
 
     /// Sets the key path to emit the serialized value to.
     ///

@@ -112,11 +112,6 @@ pub fn read(decoder: &mut BinDecoder<'_>) -> ProtoResult<AAAA> { unreachable!()
 
 }
 
-/// Write the RData from the given Decoder
-#[deprecated(note = "use the BinEncodable::emit method instead")]
-pub fn emit(encoder: &mut BinEncoder<'_>, address: &Ipv6Addr) -> ProtoResult<()> { unreachable!() 
-
-}
 
 impl From<Ipv6Addr> for AAAA {
     fn from(aaaa: Ipv6Addr) -> Self {

@@ -80,11 +80,6 @@ where
         })
     }
 
-    /// Return the string table used for the symbol names.
-    #[inline]
-    pub fn strings(&self) -> StringTable<'data, R> { unreachable!() 
-
-}
 
     /// Iterate over the symbols.
     ///
@@ -97,14 +92,6 @@ where
 
 }
 
-    /// Empty symbol iterator.
-    #[inline]
-    pub(super) fn iter_none<'table>(&'table self) -> SymbolIterator<'data, 'table, Xcoff, R> { unreachable!() 
-
-
-
-
-}
 
     /// Return the symbol entry at the given index and offset.
     pub fn get<T: Pod>(&self, index: SymbolIndex, offset: usize) -> Result<&'data T> { unreachable!() 
@@ -124,17 +111,6 @@ where
         self.get::<Xcoff::Symbol>(index, 0)
     }
 
-    /// Get the symbol at the given index.
-    ///
-    /// Returns an error for null symbols and out of bounds indices.
-    /// Note that this is unable to check whether the index is an auxiliary symbol.
-    pub fn symbol(&self, index: SymbolIndex) -> Result<&'data Xcoff::Symbol> { unreachable!() 
-
-
-
-
-
-}
 
     /// Return a file auxiliary symbol.
     pub fn aux_file(&self, index: SymbolIndex, offset: usize) -> Result<&'data Xcoff::FileAux> {
@@ -320,15 +296,7 @@ where
     Xcoff: FileHeader,
     R: ReadRef<'data>,
 {
-    /// Get the XCOFF file containing this symbol.
-    pub fn xcoff_file(&self) -> &'file XcoffFile<'data, Xcoff, R> { unreachable!() 
 
-}
-
-    /// Get the raw XCOFF symbol structure.
-    pub fn xcoff_symbol(&self) -> &'data Xcoff::Symbol { unreachable!() 
-
-}
 }
 
 impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> read::private::Sealed

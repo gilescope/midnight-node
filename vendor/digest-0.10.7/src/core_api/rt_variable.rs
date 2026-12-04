@@ -27,26 +27,6 @@ where
     T::BlockSize: IsLess<U256>,
     Le<T::BlockSize, U256>: NonZero,
 {
-    #[inline]
-    fn finalize_dirty(&mut self, out: &mut [u8]) -> Result<(), InvalidBufferSize> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T> HashMarker for RtVariableCoreWrapper<T>

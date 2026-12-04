@@ -22,43 +22,9 @@ pub const VERSION_0: Fe32 = Fe32::Q;
 /// The field element representing segwit version 1 (taproot).
 pub const VERSION_1: Fe32 = Fe32::P;
 
-/// Returns true if given field element represents a valid segwit version.
-pub fn is_valid_witness_version(witness_version: Fe32) -> bool { unreachable!() 
-
-}
-
-/// Returns true if `length` represents a valid witness program length for `witness_version`.
-pub fn is_valid_witness_program_length(length: usize, witness_version: Fe32) -> bool { unreachable!() 
-
-}
-
-/// Checks that the given field element represents a valid segwit witness version.
-pub fn validate_witness_version(witness_version: Fe32) -> Result<(), InvalidWitnessVersionError> { unreachable!() 
 
 
 
-
-
-}
-
-/// Validates the segwit witness program `length` rules for witness `version`.
-pub fn validate_witness_program_length(
-    length: usize,
-    version: Fe32,
-) -> Result<(), WitnessLengthError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Field element does not represent a valid witness version.
 #[derive(Debug, Clone, PartialEq, Eq)]

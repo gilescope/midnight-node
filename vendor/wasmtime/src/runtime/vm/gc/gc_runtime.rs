@@ -701,11 +701,6 @@ pub struct GcRoot<'a> {
 }
 
 impl GcRoot<'_> {
-    /// Is this root from inside a Wasm stack frame?
-    #[inline]
-    pub fn is_on_wasm_stack(&self) -> bool { unreachable!() 
-
-}
 
     /// Get this GC root.
     ///

@@ -38,10 +38,6 @@ impl<'a, I: Input> MemTrackingInput<'a, I> {
 
 }
 
-	/// Get the `used_mem` field.
-	pub fn used_mem(&self) -> usize { unreachable!() 
-
-}
 }
 
 impl<I: Input> Input for MemTrackingInput<'_, I> {

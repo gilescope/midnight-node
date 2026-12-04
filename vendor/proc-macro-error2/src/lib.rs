@@ -310,49 +310,10 @@ pub struct SpanRange {
 }
 
 impl SpanRange {
-    /// Create a range with the `first` and `last` spans being the same.
-    pub fn single_span(span: Span) -> Self { unreachable!() 
 
 
 
 
-}
-
-    /// Create a `SpanRange` resolving at call site.
-    pub fn call_site() -> Self { unreachable!() 
-
-}
-
-    /// Construct span range from a `TokenStream`. This method always preserves all the
-    /// range.
-    ///
-    /// ### Note
-    ///
-    /// If the stream is empty, the result is `SpanRange::call_site()`. If the stream
-    /// consists of only one `TokenTree`, the result is `SpanRange::single_span(tt.span())`
-    /// that doesn't lose anything.
-    pub fn from_tokens(ts: &dyn ToTokens) -> Self { unreachable!() 
-
-
-
-
-
-}
-
-    /// Join two span ranges. The resulting range will start at `self.first` and end at
-    /// `other.last`.
-    pub fn join_range(self, other: SpanRange) -> Self { unreachable!() 
-
-
-
-
-}
-
-    /// Collapse the range into single span, preserving as much information as possible.
-    #[must_use]
-    pub fn collapse(self) -> Span { unreachable!() 
-
-}
 }
 
 /// This traits expands `Result<T, Into<Diagnostic>>` with some handy shortcuts.
@@ -381,12 +342,6 @@ pub trait OptionExt {
     fn expect_or_abort(self, msg: &str) -> Self::Some;
 }
 
-/// Abort macro execution and display all the emitted errors, if any.
-///
-/// Does nothing if no errors were emitted (warnings do not count).
-pub fn abort_if_dirty() { unreachable!() 
-
-}
 
 impl<T, E: Into<Diagnostic>> ResultExt for Result<T, E> {
     type Ok = T;

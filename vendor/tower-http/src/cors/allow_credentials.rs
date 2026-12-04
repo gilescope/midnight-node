@@ -16,28 +16,7 @@ use http::{
 pub struct AllowCredentials(AllowCredentialsInner);
 
 impl AllowCredentials {
-    /// Allow credentials for all requests
-    ///
-    /// See [`CorsLayer::allow_credentials`] for more details.
-    ///
-    /// [`CorsLayer::allow_credentials`]: super::CorsLayer::allow_credentials
-    pub fn yes() -> Self { unreachable!() 
 
-}
-
-    /// Allow credentials for some requests, based on a given predicate
-    ///
-    /// The first argument to the predicate is the request origin.
-    ///
-    /// See [`CorsLayer::allow_credentials`] for more details.
-    ///
-    /// [`CorsLayer::allow_credentials`]: super::CorsLayer::allow_credentials
-    pub fn predicate<F>(f: F) -> Self
-    where
-        F: Fn(&HeaderValue, &RequestParts) -> bool + Send + Sync + 'static,
-    { unreachable!() 
-
-}
 
     pub(super) fn is_true(&self) -> bool {
         matches!(&self.0, AllowCredentialsInner::Yes)

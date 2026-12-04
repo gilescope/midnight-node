@@ -50,20 +50,6 @@ where
 	Hashing: sp_core::Hasher,
 	Key: Encode,
 {
-	/// Create a compact merkle proof needed to prove all `keys` and their values are in the trie.
-	///
-	/// When verifying the proof created by this function, you must include all of the keys and
-	/// values of the proof, else the verifier will complain that extra nodes are provided in the
-	/// proof that are not needed.
-	pub fn create_multi_proof(&self, keys: &[Key]) -> Result<Vec<u8>, DispatchError> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<Hashing, Key, Value> ProvingTrie<Hashing, Key, Value> for BasicProvingTrie<Hashing, Key, Value>
@@ -144,53 +130,7 @@ where
 }
 }
 
-/// Verify the existence of `key` and `value` in a given trie root and proof.
-pub fn verify_proof<Hashing, Key, Value>(
-	root: &Hashing::Out,
-	proof: &[u8],
-	key: &Key,
-	value: &Value,
-) -> Result<(), DispatchError>
-where
-	Hashing: sp_core::Hasher,
-	Key: Encode,
-	Value: Encode,
-{ unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-/// Verify the existence of multiple `items` in a given trie root and proof.
-pub fn verify_multi_proof<Hashing, Key, Value>(
-	root: &Hashing::Out,
-	proof: &[u8],
-	items: &[(Key, Value)],
-) -> Result<(), DispatchError>
-where
-	Hashing: sp_core::Hasher,
-	Key: Encode,
-	Value: Encode,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

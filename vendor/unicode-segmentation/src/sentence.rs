@@ -78,97 +78,21 @@ mod fwd {
 
 }
 
-        fn end(&self) -> SentenceBreaksState { unreachable!() 
-
-
-}
 
         // Helper function to check if state head matches a single `StatePart`
-        fn match1(&self, part: StatePart) -> bool { unreachable!() 
-
-
-}
 
         // Helper function to check if first two `StateParts` in state match
         // the given two
-        fn match2(&self, part1: StatePart, part2: StatePart) -> bool { unreachable!() 
-
-
-}
     }
 
     // https://unicode.org/reports/tr29/#SB8
     // TODO cache this, it is currently quadratic
-    fn match_sb8(state: &SentenceBreaksState, ahead: &str) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     // https://unicode.org/reports/tr29/#SB8a
-    fn match_sb8a(state: &SentenceBreaksState) -> bool { unreachable!() 
-
-
-
-
-
-
-
-}
 
     // https://unicode.org/reports/tr29/#SB9
-    fn match_sb9(state: &SentenceBreaksState) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     // https://unicode.org/reports/tr29/#SB11
-    fn match_sb11(state: &SentenceBreaksState) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     impl<'a> Iterator for SentenceBreaks<'a> {
         // Returns the index of the character which follows a break
@@ -273,13 +197,6 @@ mod fwd {
 }
     }
 
-    pub fn new_sentence_breaks(source: &str) -> SentenceBreaks<'_> { unreachable!() 
-
-
-
-
-
-}
 }
 
 /// An iterator over the substrings of a string which, after splitting the string on
@@ -326,36 +243,8 @@ pub struct USentenceBoundIndices<'a> {
     iter: USentenceBounds<'a>,
 }
 
-#[inline]
-pub fn new_sentence_bounds(source: &str) -> USentenceBounds<'_> { unreachable!() 
 
 
-
-
-}
-
-#[inline]
-pub fn new_sentence_bound_indices(source: &str) -> USentenceBoundIndices<'_> { unreachable!() 
-
-
-
-
-}
-
-#[inline]
-pub fn new_unicode_sentences(s: &str) -> UnicodeSentences<'_> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl<'a> Iterator for UnicodeSentences<'a> {
     type Item = &'a str;

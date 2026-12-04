@@ -414,11 +414,6 @@ impl<T> RawTable<T, Global> {
         Self::try_with_capacity_in(capacity, Global)
     }
 
-    /// Allocates a new hash table with at least enough capacity for inserting
-    /// the given number of elements without reallocating.
-    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
-
-}
 }
 
 impl<T, A: Allocator + Clone> RawTable<T, A> {
@@ -486,21 +481,7 @@ impl<T, A: Allocator + Clone> RawTable<T, A> {
         Self::fallible_with_capacity(alloc, capacity, Fallibility::Fallible)
     }
 
-    /// Allocates a new hash table using the given allocator, with at least enough capacity for
-    /// inserting the given number of elements without reallocating.
-    pub fn with_capacity_in(capacity: usize, alloc: A) -> Self { unreachable!() 
 
-
-
-
-
-}
-
-    /// Returns a reference to the underlying allocator.
-    #[inline]
-    pub fn allocator(&self) -> &A { unreachable!() 
-
-}
 
     /// Deallocates the table without dropping any entries.
     #[cfg_attr(feature = "inline-more", inline)]
@@ -866,62 +847,8 @@ impl<T, A: Allocator + Clone> RawTable<T, A> {
 
 }
 
-    /// Attempts to get mutable references to `N` entries in the table at once.
-    ///
-    /// Returns an array of length `N` with the results of each query.
-    ///
-    /// At most one mutable reference will be returned to any entry. `None` will be returned if any
-    /// of the hashes are duplicates. `None` will be returned if the hash is not found.
-    ///
-    /// The `eq` argument should be a closure such that `eq(i, k)` returns true if `k` is equal to
-    /// the `i`th key to be looked up.
-    pub fn get_many_mut<const N: usize>(
-        &mut self,
-        hashes: [u64; N],
-        eq: impl FnMut(usize, &T) -> bool,
-    ) -> Option<[&'_ mut T; N]> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub unsafe fn get_many_unchecked_mut<const N: usize>(
-        &mut self,
-        hashes: [u64; N],
-        eq: impl FnMut(usize, &T) -> bool,
-    ) -> Option<[&'_ mut T; N]> { unreachable!() 
-
-
-}
-
-    unsafe fn get_many_mut_pointers<const N: usize>(
-        &mut self,
-        hashes: [u64; N],
-        mut eq: impl FnMut(usize, &T) -> bool,
-    ) -> Option<[*mut T; N]> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns the number of elements the map can hold without reallocating.
     ///
@@ -1016,24 +943,6 @@ impl<T, A: Allocator + Clone> RawTable<T, A> {
 
 }
 
-    /// Returns an iterator which consumes all elements from the table.
-    ///
-    /// Iteration starts at the provided iterator's current location.
-    ///
-    /// It is up to the caller to ensure that the iterator is valid for this
-    /// `RawTable` and covers all items that remain in the table.
-    pub unsafe fn into_iter_from(self, iter: RawIter<T>) -> RawIntoIter<T, A> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Converts the table into a raw allocation. The contents of the table
     /// should be dropped using a `RawIter` before freeing the allocation.
@@ -2182,13 +2091,6 @@ impl<T> RawIter<T> {
 
 }
 
-    unsafe fn drop_elements(&mut self) { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<T> Clone for RawIter<T> {

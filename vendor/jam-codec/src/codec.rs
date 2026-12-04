@@ -830,43 +830,6 @@ macro_rules! impl_for_non_zero {
 	}
 }
 
-/// Encode the slice without prepending the len.
-///
-/// This is equivalent to encoding all the element one by one, but it is optimized for some types.
-pub(crate) fn encode_slice_no_len<T: Encode, W: Output + ?Sized>(slice: &[T], dest: &mut W) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl_for_non_zero! {
 	NonZeroI8,
@@ -1114,84 +1077,8 @@ impl<T: Encode> Encode for [T] {
 }
 }
 
-fn decode_vec_chunked<T, I: Input, F>(
-	input: &mut I,
-	len: usize,
-	mut decode_chunk: F,
-) -> Result<Vec<T>, Error>
-where
-	F: FnMut(&mut I, &mut Vec<T>, usize) -> Result<(), Error>,
-{ unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Create a `Vec<T>` by casting directly from a buffer of read `u8`s
-///
-/// The encoding of `T` must be equal to its binary representation, and size of `T` must be less
-/// or equal to [`INITIAL_PREALLOCATION`].
-fn read_vec_from_u8s<T, I>(input: &mut I, len: usize) -> Result<Vec<T>, Error>
-where
-	T: ToMutByteSlice + Default + Clone,
-	I: Input,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn decode_vec_from_items<T, I>(input: &mut I, len: usize) -> Result<Vec<T>, Error>
-where
-	T: Decode,
-	I: Input,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Decode the vec (without a prepended len).
 ///

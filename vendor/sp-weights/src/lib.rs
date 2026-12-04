@@ -100,30 +100,6 @@ impl<Balance> WeightToFeeCoefficient<Balance>
 where
 	Balance: BaseArithmetic + From<u32> + Copy + Unsigned,
 {
-	/// Evaluate the term at `x` and saturatingly amalgamate into `result`.
-	///
-	/// The unsigned value for the term is calculated as:
-	/// ```ignore
-	/// (frac * x^(degree) + integer * x^(degree))
-	/// ```
-	/// Depending on the value of `negative`, it is added or subtracted from the `result`.
-	pub fn saturating_eval(&self, mut result: Balance, x: Balance) -> Balance { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A list of coefficients that represent a polynomial.
@@ -159,12 +135,6 @@ impl<Balance> FeePolynomial<Balance>
 where
 	Balance: BaseArithmetic + From<u32> + Copy + Unsigned,
 {
-	/// Evaluate the polynomial at a specific `x`.
-	pub fn eval(&self, x: u64) -> Balance { unreachable!() 
-
-
-
-}
 }
 
 /// A trait that describes the weight to fee calculation.

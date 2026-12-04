@@ -554,18 +554,6 @@ impl StandardStream {
         StandardStream { wtr: LossyStandardStream::new(wtr) }
     }
 
-    /// Create a new `StandardStream` with the given color preferences that
-    /// writes to standard error.
-    ///
-    /// On Windows, if coloring is desired and a Windows console could not be
-    /// found, then ANSI escape sequences are used instead.
-    ///
-    /// The specific color/style settings can be configured when writing via
-    /// the `WriteColor` trait.
-    pub fn stderr(choice: ColorChoice) -> StandardStream { unreachable!() 
-
-
-}
 
     /// Lock the underlying writer.
     ///
@@ -615,33 +603,7 @@ impl<'a> StandardStreamLock<'a> {
 }
 
 impl BufferedStandardStream {
-    /// Create a new `BufferedStandardStream` with the given color preferences
-    /// that writes to standard output via a buffered writer.
-    ///
-    /// On Windows, if coloring is desired and a Windows console could not be
-    /// found, then ANSI escape sequences are used instead.
-    ///
-    /// The specific color/style settings can be configured when writing via
-    /// the `WriteColor` trait.
-    pub fn stdout(choice: ColorChoice) -> BufferedStandardStream { unreachable!() 
 
-
-
-}
-
-    /// Create a new `BufferedStandardStream` with the given color preferences
-    /// that writes to standard error via a buffered writer.
-    ///
-    /// On Windows, if coloring is desired and a Windows console could not be
-    /// found, then ANSI escape sequences are used instead.
-    ///
-    /// The specific color/style settings can be configured when writing via
-    /// the `WriteColor` trait.
-    pub fn stderr(choice: ColorChoice) -> BufferedStandardStream { unreachable!() 
-
-
-
-}
 }
 
 impl WriterInner<IoStandardStream> {
@@ -1082,29 +1044,7 @@ impl BufferWriter {
         }
     }
 
-    /// Create a new `BufferWriter` that writes to stdout with the given
-    /// color preferences.
-    ///
-    /// On Windows, if coloring is desired and a Windows console could not be
-    /// found, then ANSI escape sequences are used instead.
-    ///
-    /// The specific color/style settings can be configured when writing to
-    /// the buffers themselves.
-    pub fn stdout(choice: ColorChoice) -> BufferWriter { unreachable!() 
 
-}
-
-    /// Create a new `BufferWriter` that writes to stderr with the given
-    /// color preferences.
-    ///
-    /// On Windows, if coloring is desired and a Windows console could not be
-    /// found, then ANSI escape sequences are used instead.
-    ///
-    /// The specific color/style settings can be configured when writing to
-    /// the buffers themselves.
-    pub fn stderr(choice: ColorChoice) -> BufferWriter { unreachable!() 
-
-}
 
     /// If set, the separator given is printed between buffers. By default, no
     /// separator is printed.
@@ -1132,40 +1072,6 @@ impl BufferWriter {
         Buffer::new(self.color_choice, self.console.is_some())
     }
 
-    /// Prints the contents of the given buffer.
-    ///
-    /// It is safe to call this from multiple threads simultaneously. In
-    /// particular, all buffers are written atomically. No interleaving will
-    /// occur.
-    pub fn print(&self, buf: &Buffer) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Write colored text to memory.
@@ -1857,10 +1763,6 @@ impl ColorSpec {
         ColorSpec::default()
     }
 
-    /// Get the foreground color.
-    pub fn fg(&self) -> Option<&Color> { unreachable!() 
-
-}
 
     /// Set the foreground color.
     pub fn set_fg(&mut self, color: Option<Color>) -> &mut ColorSpec {
@@ -1868,23 +1770,8 @@ impl ColorSpec {
         self
     }
 
-    /// Get the background color.
-    pub fn bg(&self) -> Option<&Color> { unreachable!() 
-
-}
-
-    /// Set the background color.
-    pub fn set_bg(&mut self, color: Option<Color>) -> &mut ColorSpec { unreachable!() 
 
 
-}
-
-    /// Get whether this is bold or not.
-    ///
-    /// Note that the bold setting has no effect in a Windows console.
-    pub fn bold(&self) -> bool { unreachable!() 
-
-}
 
     /// Set whether the text is bolded or not.
     ///
@@ -1894,65 +1781,13 @@ impl ColorSpec {
         self
     }
 
-    /// Get whether this is dimmed or not.
-    ///
-    /// Note that the dimmed setting has no effect in a Windows console.
-    pub fn dimmed(&self) -> bool { unreachable!() 
-
-}
-
-    /// Set whether the text is dimmed or not.
-    ///
-    /// Note that the dimmed setting has no effect in a Windows console.
-    pub fn set_dimmed(&mut self, yes: bool) -> &mut ColorSpec { unreachable!() 
 
 
-}
-
-    /// Get whether this is italic or not.
-    ///
-    /// Note that the italic setting has no effect in a Windows console.
-    pub fn italic(&self) -> bool { unreachable!() 
-
-}
-
-    /// Set whether the text is italicized or not.
-    ///
-    /// Note that the italic setting has no effect in a Windows console.
-    pub fn set_italic(&mut self, yes: bool) -> &mut ColorSpec { unreachable!() 
 
 
-}
-
-    /// Get whether this is underline or not.
-    ///
-    /// Note that the underline setting has no effect in a Windows console.
-    pub fn underline(&self) -> bool { unreachable!() 
-
-}
-
-    /// Set whether the text is underlined or not.
-    ///
-    /// Note that the underline setting has no effect in a Windows console.
-    pub fn set_underline(&mut self, yes: bool) -> &mut ColorSpec { unreachable!() 
 
 
-}
 
-    /// Get whether this is strikethrough or not.
-    ///
-    /// Note that the strikethrough setting has no effect in a Windows console.
-    pub fn strikethrough(&self) -> bool { unreachable!() 
-
-}
-
-    /// Set whether the text is strikethrough or not.
-    ///
-    /// Note that the strikethrough setting has no effect in a Windows console.
-    pub fn set_strikethrough(&mut self, yes: bool) -> &mut ColorSpec { unreachable!() 
-
-
-}
 
     /// Get whether reset is enabled or not.
     ///
@@ -1965,58 +1800,9 @@ impl ColorSpec {
 
 }
 
-    /// Set whether to reset the terminal whenever color settings are applied.
-    ///
-    /// reset is enabled by default. When disabled and using ANSI escape
-    /// sequences, a "reset" code will be emitted every time a `ColorSpec`'s
-    /// settings are applied.
-    ///
-    /// Typically this is useful if callers have a requirement to more
-    /// scrupulously manage the exact sequence of escape codes that are emitted
-    /// when using ANSI for colors.
-    ///
-    /// Note that the reset setting has no effect in a Windows console.
-    pub fn set_reset(&mut self, yes: bool) -> &mut ColorSpec { unreachable!() 
-
-
-}
-
-    /// Get whether this is intense or not.
-    ///
-    /// On Unix-like systems, this will output the ANSI escape sequence
-    /// that will print a high-intensity version of the color
-    /// specified.
-    ///
-    /// On Windows systems, this will output the ANSI escape sequence
-    /// that will print a brighter version of the color specified.
-    pub fn intense(&self) -> bool { unreachable!() 
-
-}
-
-    /// Set whether the text is intense or not.
-    ///
-    /// On Unix-like systems, this will output the ANSI escape sequence
-    /// that will print a high-intensity version of the color
-    /// specified.
-    ///
-    /// On Windows systems, this will output the ANSI escape sequence
-    /// that will print a brighter version of the color specified.
-    pub fn set_intense(&mut self, yes: bool) -> &mut ColorSpec { unreachable!() 
-
-
-}
-
-    /// Returns true if this color specification has no colors or styles.
-    pub fn is_none(&self) -> bool { unreachable!() 
 
 
 
-
-
-
-
-
-}
 
     /// Clears this color specification so that it has no color/style settings.
     pub fn clear(&mut self) { unreachable!() 
@@ -2125,65 +1911,6 @@ impl Color {
         Some((intense, color))
     }
 
-    /// Parses a numeric color string, either ANSI or RGB.
-    fn from_str_numeric(s: &str) -> Result<Color, ParseColorError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// An error from parsing an invalid color specification.
@@ -2201,10 +1928,6 @@ enum ParseColorErrorKind {
 }
 
 impl ParseColorError {
-    /// Return the string that couldn't be parsed as a valid color.
-    pub fn invalid(&self) -> &str { unreachable!() 
-
-}
 }
 
 impl error::Error for ParseColorError {
@@ -2271,20 +1994,8 @@ pub struct HyperlinkSpec<'a> {
 }
 
 impl<'a> HyperlinkSpec<'a> {
-    /// Creates a new hyperlink specification.
-    pub fn open(uri: &'a [u8]) -> HyperlinkSpec<'a> { unreachable!() 
 
-}
 
-    /// Creates a hyperlink specification representing no hyperlink.
-    pub fn close() -> HyperlinkSpec<'a> { unreachable!() 
-
-}
-
-    /// Returns the URI of the hyperlink if one is attached to this spec.
-    pub fn uri(&self) -> Option<&'a [u8]> { unreachable!() 
-
-}
 }
 
 #[derive(Debug)]

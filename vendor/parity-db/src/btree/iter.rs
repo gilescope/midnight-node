@@ -89,180 +89,18 @@ impl<'a> BTreeIterator<'a> {
 
 }
 
-	pub fn seek(&mut self, key: &[u8]) -> Result<()> { unreachable!() 
 
 
-
-
-
-
-}
-
-	pub fn seek_to_first(&mut self) -> Result<()> { unreachable!() 
-
-}
-
-	pub fn seek_to_last(&mut self) -> Result<()> { unreachable!() 
-
-
-
-
-}
 
 	#[allow(clippy::should_implement_trait)]
 	pub fn next(&mut self) -> IterResult { unreachable!() 
 
 }
 
-	pub fn prev(&mut self) -> IterResult { unreachable!() 
 
-}
 
-	fn iter_inner(&mut self, direction: IterDirection) -> IterResult { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn next_backend(
-		&mut self,
-		record_id: u64,
-		col: &BTreeTable,
-		log: &impl LogQuery,
-		direction: IterDirection,
-	) -> Result<Option<(Vec<u8>, Value)>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn seek_backend(
-		&mut self,
-		seek_to: SeekTo,
-		record_id: u64,
-		col: &BTreeTable,
-		log: &impl LogQuery,
-	) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-	fn seek_backend_to_last(
-		&mut self,
-		record_id: u64,
-		col: &BTreeTable,
-		log: &impl LogQuery,
-	) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 #[derive(Debug)]
@@ -276,27 +114,6 @@ impl BTreeIterState {
 
 }
 
-	fn exit(&mut self, direction: IterDirection) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	pub fn next(
 		&mut self,
@@ -391,39 +208,6 @@ impl BTreeIterState {
 
 }
 
-	pub fn seek(
-		&mut self,
-		seek_to: SeekTo,
-		btree: &mut BTree,
-		col: &BTreeTable,
-		log: &impl LogQuery,
-	) -> Result<()> { unreachable!() 
-
-
-
-
 
 }
 
-	pub fn seek_to_last(
-		&mut self,
-		btree: &mut BTree,
-		col: &BTreeTable,
-		log: &impl LogQuery,
-	) -> Result<()> { unreachable!() 
-
-}
-}
-
-fn node_start(node: &Node, direction: IterDirection, is_leaf: bool) -> LastIndex { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}

@@ -537,45 +537,11 @@ pub const DYLD_CACHE_SLIDE_V3_PAGE_ATTR_NO_REBASE: u16 = 0xFFFF;
 pub struct DyldCacheSlidePointer3(pub u64);
 
 impl DyldCacheSlidePointer3 {
-    /// Whether the pointer is authenticated.
-    pub fn is_auth(&self) -> bool { unreachable!() 
 
-}
 
-    /// The target of the pointer.
-    ///
-    /// Only valid if `is_auth` is false.
-    pub fn target(&self) -> u64 { unreachable!() 
 
-}
 
-    /// The high 8 bits of the pointer.
-    ///
-    /// Only valid if `is_auth` is false.
-    pub fn high8(&self) -> u64 { unreachable!() 
 
-}
-
-    /// The target of the pointer as an offset from the start of the shared cache.
-    ///
-    /// Only valid if `is_auth` is true.
-    pub fn runtime_offset(&self) -> u64 { unreachable!() 
-
-}
-
-    /// The diversity value for authentication.
-    ///
-    /// Only valid if `is_auth` is true.
-    pub fn diversity(&self) -> u16 { unreachable!() 
-
-}
-
-    /// Whether to use address diversity for authentication.
-    ///
-    /// Only valid if `is_auth` is true.
-    pub fn addr_div(&self) -> bool { unreachable!() 
-
-}
 
     /// The key for authentication.
     ///
@@ -611,43 +577,11 @@ pub const DYLD_CACHE_SLIDE_V5_PAGE_ATTR_NO_REBASE: u16 = 0xFFFF;
 pub struct DyldCacheSlidePointer5(pub u64);
 
 impl DyldCacheSlidePointer5 {
-    /// Whether the pointer is authenticated.
-    pub fn is_auth(&self) -> bool { unreachable!() 
 
-}
 
-    /// The target of the pointer as an offset from the start of the shared cache.
-    pub fn runtime_offset(&self) -> u64 { unreachable!() 
 
-}
 
-    /// The high 8 bits of the pointer.
-    ///
-    /// Only valid if `is_auth` is false.
-    pub fn high8(&self) -> u64 { unreachable!() 
 
-}
-
-    /// The diversity value for authentication.
-    ///
-    /// Only valid if `is_auth` is true.
-    pub fn diversity(&self) -> u16 { unreachable!() 
-
-}
-
-    /// Whether to use address diversity for authentication.
-    ///
-    /// Only valid if `is_auth` is true.
-    pub fn addr_div(&self) -> bool { unreachable!() 
-
-}
-
-    /// Whether the key is IA or DA.
-    ///
-    /// Only valid if `is_auth` is true.
-    pub fn key_is_data(&self) -> bool { unreachable!() 
-
-}
 
     /// The offset to the next slide pointer in 8-byte units.
     ///
@@ -2999,53 +2933,8 @@ pub struct Relocation<E: Endian> {
 }
 
 impl<E: Endian> Relocation<E> {
-    /// Determine whether this is a scattered relocation.
-    #[inline]
-    pub fn r_scattered(self, endian: E, cputype: u32) -> bool { unreachable!() 
 
 
-
-
-
-}
-
-    /// Return the fields of a plain relocation.
-    pub fn info(self, endian: E) -> RelocationInfo { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Return the fields of a scattered relocation.
-    pub fn scattered_info(self, endian: E) -> ScatteredRelocationInfo { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 /*
@@ -3074,27 +2963,6 @@ pub struct RelocationInfo {
 }
 
 impl RelocationInfo {
-    /// Combine the fields into a `Relocation`.
-    pub fn relocation<E: Endian>(self, endian: E) -> Relocation<E> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// absolute relocation type for Mach-O files
@@ -3181,19 +3049,6 @@ pub struct ScatteredRelocationInfo {
 }
 
 impl ScatteredRelocationInfo {
-    /// Combine the fields into a `Relocation`.
-    pub fn relocation<E: Endian>(self, endian: E) -> Relocation<E> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /*

@@ -63,35 +63,8 @@ impl Response {
 
 }
 
-    /// Get the `Headers` of this `Response`.
-    #[inline]
-    pub fn headers(&self) -> &HeaderMap { unreachable!() 
-
-}
-
-    /// Get a mutable reference to the `Headers` of this `Response`.
-    #[inline]
-    pub fn headers_mut(&mut self) -> &mut HeaderMap { unreachable!() 
-
-}
-
-    /// Get the content length of the response, if it is known.
-    ///
-    /// This value does not directly represents the value of the `Content-Length`
-    /// header, but rather the size of the response's body. To read the header's
-    /// value, please use the [`Response::headers`] method instead.
-    ///
-    /// Reasons it may not be known:
-    ///
-    /// - The response does not include a body (e.g. it responds to a `HEAD`
-    ///   request).
-    /// - The response is gzipped and automatically decoded (thus changing the
-    ///   actual decoded length).
-    pub fn content_length(&self) -> Option<u64> { unreachable!() 
 
 
-
-}
 
     /// Retrieve the cookies contained in the response.
     ///
@@ -106,29 +79,9 @@ impl Response {
         cookie::extract_response_cookies(self.res.headers()).filter_map(Result::ok)
     }
 
-    /// Get the final `Url` of this `Response`.
-    #[inline]
-    pub fn url(&self) -> &Url { unreachable!() 
-
-}
-
-    /// Get the remote address used to get this `Response`.
-    pub fn remote_addr(&self) -> Option<SocketAddr> { unreachable!() 
 
 
 
-
-}
-
-    /// Returns a reference to the associated extensions.
-    pub fn extensions(&self) -> &http::Extensions { unreachable!() 
-
-}
-
-    /// Returns a mutable reference to the associated extensions.
-    pub fn extensions_mut(&mut self) -> &mut http::Extensions { unreachable!() 
-
-}
 
     // body methods
 
@@ -296,38 +249,6 @@ impl Response {
             .map_err(crate::error::decode)
     }
 
-    /// Stream a chunk of the response body.
-    ///
-    /// When the response body has been exhausted, this will return `None`.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # async fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let mut res = reqwest::get("https://hyper.rs").await?;
-    ///
-    /// while let Some(chunk) = res.chunk().await? {
-    ///     println!("Chunk: {chunk:?}");
-    /// }
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub async fn chunk(&mut self) -> crate::Result<Option<Bytes>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Convert the response into a `Stream` of `Bytes` from the body.
     ///
@@ -359,67 +280,7 @@ impl Response {
 
     // util methods
 
-    /// Turn a response into an error if the server returned an error.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use reqwest::Response;
-    /// fn on_response(res: Response) {
-    ///     match res.error_for_status() {
-    ///         Ok(_res) => (),
-    ///         Err(err) => {
-    ///             // asserting a 400 as an example
-    ///             // it could be any status between 400...599
-    ///             assert_eq!(
-    ///                 err.status(),
-    ///                 Some(reqwest::StatusCode::BAD_REQUEST)
-    ///             );
-    ///         }
-    ///     }
-    /// }
-    /// # fn main() {}
-    /// ```
-    pub fn error_for_status(self) -> crate::Result<Self> { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    /// Turn a reference to a response into an error if the server returned an error.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use reqwest::Response;
-    /// fn on_response(res: &Response) {
-    ///     match res.error_for_status_ref() {
-    ///         Ok(_res) => (),
-    ///         Err(err) => {
-    ///             // asserting a 400 as an example
-    ///             // it could be any status between 400...599
-    ///             assert_eq!(
-    ///                 err.status(),
-    ///                 Some(reqwest::StatusCode::BAD_REQUEST)
-    ///             );
-    ///         }
-    ///     }
-    /// }
-    /// # fn main() {}
-    /// ```
-    pub fn error_for_status_ref(&self) -> crate::Result<&Self> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     // private
 

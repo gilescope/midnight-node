@@ -202,13 +202,6 @@ impl Default for LogSettings {
 }
 
 impl LogSettings {
-    pub fn log_statements(&mut self, level: LevelFilter) { unreachable!() 
-
-}
-    pub fn log_slow_statements(&mut self, level: LevelFilter, duration: Duration) { unreachable!() 
-
-
-}
 }
 
 pub trait ConnectOptions: 'static + Send + Sync + FromStr<Err = Error> + Debug + Clone {

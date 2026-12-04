@@ -93,41 +93,20 @@ where
         &self.inner
     }
 
-    /// Borrow the inner limbs as a slice.
-    pub fn as_limbs(&self) -> &[Limb] { unreachable!() 
-
-}
 
     /// Is this [`ScalarValue`] value equal to zero?
     pub fn is_zero(&self) -> Choice {
         self.inner.is_zero().into()
     }
 
-    /// Is this [`ScalarValue`] value even?
-    pub fn is_even(&self) -> Choice { unreachable!() 
 
-}
-
-    /// Is this [`ScalarValue`] value odd?
-    pub fn is_odd(&self) -> Choice { unreachable!() 
-
-}
 
     /// Encode [`ScalarValue`] as a serialized field element.
     pub fn to_bytes(&self) -> FieldBytes<C> {
         field::uint_to_bytes::<C>(&self.inner)
     }
 
-    /// Convert to a `C::Uint`.
-    pub fn to_uint(&self) -> C::Uint { unreachable!() 
 
-}
-
-    /// Deprecated: Generate a random [`ScalarValue`].
-    #[deprecated(since = "0.14.0", note = "use the `Generate` trait instead")]
-    pub fn random<R: CryptoRng + ?Sized>(rng: &mut R) -> Self { unreachable!() 
-
-}
 }
 
 impl<C> From<u64> for ScalarValue<C>

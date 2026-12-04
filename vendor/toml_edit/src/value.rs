@@ -50,36 +50,10 @@ impl Value {
         }
     }
 
-    /// Returns true if `self` is a string.
-    pub fn is_str(&self) -> bool { unreachable!() 
-
-}
-
-    /// Casts `self` to integer.
-    pub fn as_integer(&self) -> Option<i64> { unreachable!() 
 
 
 
 
-}
-
-    /// Returns true if `self` is an integer.
-    pub fn is_integer(&self) -> bool { unreachable!() 
-
-}
-
-    /// Casts `self` to float.
-    pub fn as_float(&self) -> Option<f64> { unreachable!() 
-
-
-
-
-}
-
-    /// Returns true if `self` is a float.
-    pub fn is_float(&self) -> bool { unreachable!() 
-
-}
 
     /// Casts `self` to boolean.
     pub fn as_bool(&self) -> Option<bool> {
@@ -89,44 +63,11 @@ impl Value {
         }
     }
 
-    /// Returns true if `self` is a boolean.
-    pub fn is_bool(&self) -> bool { unreachable!() 
-
-}
-
-    /// Casts `self` to date-time.
-    pub fn as_datetime(&self) -> Option<&Datetime> { unreachable!() 
 
 
 
 
-}
 
-    /// Returns true if `self` is a date-time.
-    pub fn is_datetime(&self) -> bool { unreachable!() 
-
-}
-
-    /// Casts `self` to array.
-    pub fn as_array(&self) -> Option<&Array> { unreachable!() 
-
-
-
-
-}
-
-    /// Casts `self` to mutable array.
-    pub fn as_array_mut(&mut self) -> Option<&mut Array> { unreachable!() 
-
-
-
-
-}
-
-    /// Returns true if `self` is an array.
-    pub fn is_array(&self) -> bool { unreachable!() 
-
-}
 
     /// Casts `self` to inline table.
     pub fn as_inline_table(&self) -> Option<&InlineTable> {
@@ -144,10 +85,6 @@ impl Value {
         }
     }
 
-    /// Returns true if `self` is an inline table.
-    pub fn is_inline_table(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl Value {
@@ -169,38 +106,7 @@ impl Value {
         }
     }
 
-    /// Get the decoration of the value.
-    /// # Example
-    /// ```rust
-    /// let v = toml_edit::Value::from(true);
-    /// assert_eq!(v.decor().suffix(), None);
-    ///```
-    pub fn decor(&self) -> &Decor { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-    /// Sets the prefix and the suffix for value.
-    /// # Example
-    /// ```rust
-    /// # #[cfg(feature = "display")] {
-    /// let mut v = toml_edit::Value::from(42);
-    /// assert_eq!(&v.to_string(), "42");
-    /// let d = v.decorated(" ", " ");
-    /// assert_eq!(&d.to_string(), " 42 ");
-    /// # }
-    /// ```
-    pub fn decorated(mut self, prefix: impl Into<RawString>, suffix: impl Into<RawString>) -> Self { unreachable!() 
-
-
-}
 
     pub(crate) fn decorate(&mut self, prefix: impl Into<RawString>, suffix: impl Into<RawString>) {
         let decor = self.decor_mut();

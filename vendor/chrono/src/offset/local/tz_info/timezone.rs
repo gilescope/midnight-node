@@ -101,15 +101,6 @@ impl TimeZone {
         parser::parse(bytes)
     }
 
-    /// Construct a time zone with the specified UTC offset in seconds
-    fn fixed(ut_offset: i32) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Construct the time zone associated to UTC
     pub(crate) fn utc() -> Self {

@@ -156,16 +156,6 @@ impl Deserializable for Value {
     }
 }
 
-/// Returns integer's size.
-pub fn int_size(int: usize) -> usize { unreachable!() 
-
-
-
-
-
-
-
-}
 
 impl Serializable for Alignment {
     fn serialize(&self, writer: &mut impl Write) -> io::Result<()> {

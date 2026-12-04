@@ -51,43 +51,8 @@ use crate::io::{read, Errno};
 use core::mem::{align_of, size_of, MaybeUninit};
 use linux_raw_sys::general::inotify_event;
 
-/// `inotify_init1(flags)`—Creates a new inotify object.
-///
-/// Use the [`CreateFlags::CLOEXEC`] flag to prevent the resulting file
-/// descriptor from being implicitly passed across `exec` boundaries.
-#[doc(alias = "inotify_init1")]
-#[inline]
-pub fn init(flags: inotify::CreateFlags) -> io::Result<OwnedFd> { unreachable!() 
 
-}
 
-/// `inotify_add_watch(self, path, flags)`—Adds a watch to inotify.
-///
-/// This registers or updates a watch for the filesystem path `path` and
-/// returns a watch descriptor corresponding to this watch.
-///
-/// Note: Due to the existence of hardlinks, providing two different paths to
-/// this method may result in it returning the same watch descriptor. An
-/// application should keep track of this externally to avoid logic errors.
-#[doc(alias = "inotify_add_watch")]
-#[inline]
-pub fn add_watch<P: crate::path::Arg, Fd: AsFd>(
-    inot: Fd,
-    path: P,
-    flags: inotify::WatchFlags,
-) -> io::Result<i32> { unreachable!() 
-
-}
-
-/// `inotify_rm_watch(self, wd)`—Removes a watch from this inotify.
-///
-/// The watch descriptor provided should have previously been returned by
-/// [`inotify::add_watch`] and not previously have been removed.
-#[doc(alias = "inotify_rm_watch")]
-#[inline]
-pub fn remove_watch<Fd: AsFd>(inot: Fd, wd: i32) -> io::Result<()> { unreachable!() 
-
-}
 
 /// An inotify event iterator implemented with the read syscall.
 ///
@@ -132,30 +97,9 @@ pub struct Event<'a> {
 }
 
 impl<'a> Event<'a> {
-    /// Returns the watch for which this event occurs.
-    #[inline]
-    pub fn wd(&self) -> i32 { unreachable!() 
 
-}
 
-    /// Returns a description of the events.
-    #[inline]
-    #[doc(alias = "mask")]
-    pub fn events(&self) -> ReadFlags { unreachable!() 
 
-}
-
-    /// Returns the unique cookie associating related events.
-    #[inline]
-    pub fn cookie(&self) -> u32 { unreachable!() 
-
-}
-
-    /// Returns the file name of this event, if any.
-    #[inline]
-    pub fn file_name(&self) -> Option<&CStr> { unreachable!() 
-
-}
 }
 
 impl<'buf, Fd: AsFd> Reader<'buf, Fd> {
@@ -209,11 +153,4 @@ impl<'buf, Fd: AsFd> Reader<'buf, Fd> {
 
 }
 
-    /// Returns true if the internal buffer is empty and will be refilled when
-    /// calling [`next`]. This is useful to avoid further blocking reads.
-    ///
-    /// [`next`]: Self::next
-    pub fn is_buffer_empty(&self) -> bool { unreachable!() 
-
-}
 }

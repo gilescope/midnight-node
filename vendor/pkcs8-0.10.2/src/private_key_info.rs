@@ -156,18 +156,6 @@ impl<'a> PrivateKeyInfo<'a> {
 
 }
 
-    /// Get a `BIT STRING` representation of the public key, if present.
-    fn public_key_bit_string(&self) -> der::Result<Option<ContextSpecific<BitStringRef<'a>>>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a> DecodeValue<'a> for PrivateKeyInfo<'a> {

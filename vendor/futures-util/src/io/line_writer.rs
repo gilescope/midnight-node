@@ -29,24 +29,8 @@ impl<W: AsyncWrite> LineWriter<W> {
 
 }
 
-    /// Creates a new `LineWriter` with the specified buffer capacity.
-    pub fn with_capacity(capacity: usize, inner: W) -> Self { unreachable!() 
-
-}
-
-    /// Flush `buf_writer` if last char is "new line"
-    fn flush_if_completed_line(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> { unreachable!() 
 
 
-
-
-
-}
-
-    /// Returns a reference to `buf_writer`'s internally buffered data.
-    pub fn buffer(&self) -> &[u8] { unreachable!() 
-
-}
 
     /// Acquires a reference to the underlying sink or stream that this combinator is
     /// pulling from.

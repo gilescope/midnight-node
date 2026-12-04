@@ -43,11 +43,6 @@ where
     S: std::io::Write,
     S: IsTerminal,
 {
-    /// Returns `true` if the descriptor/handle refers to a terminal/tty.
-    #[inline]
-    pub fn is_terminal(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl StripStream<std::io::Stdout> {

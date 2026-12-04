@@ -632,29 +632,7 @@ impl<B: BlockT> BabeWorkerHandle<B> {
 
 
 
-	/// Fetch all available epoch data.
-	pub async fn epoch_data(&self) -> Result<EpochChangesFor<B, Epoch>, Error<B>> { unreachable!() 
 
-
-
-
-}
-
-	/// Fetch the epoch that a child of the given block, with the given slot number would have.
-	///
-	/// The parent block is identified by its hash and number.
-	pub async fn epoch_data_for_child_of(
-		&self,
-		parent_hash: B::Hash,
-		parent_number: NumberFor<B>,
-		slot: Slot,
-	) -> Result<Epoch, Error<B>> { unreachable!() 
-
-
-
-
-
-}
 }
 
 /// Worker for Babe which implements `Future<Output=()>`. This must be polled.
@@ -665,17 +643,6 @@ pub struct BabeWorker<B: BlockT> {
 }
 
 impl<B: BlockT> BabeWorker<B> {
-	/// Return an event stream of notifications for when new slot happens, and the corresponding
-	/// epoch descriptor.
-	pub fn slot_notification_stream(
-		&self,
-	) -> Receiver<(Slot, ViableEpochDescriptor<B::Hash, NumberFor<B>, Epoch>)> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<B: BlockT> Future for BabeWorker<B> {
@@ -915,10 +882,6 @@ pub fn find_pre_digest<B: BlockT>(header: &B::Header) -> Result<PreDigest, Error
 	pre_digest.ok_or_else(|| babe_err(Error::NoPreRuntimeDigest))
 }
 
-/// Check whether the given header contains a BABE epoch change digest.
-pub fn contains_epoch_change<B: BlockT>(header: &B::Header) -> bool { unreachable!() 
-
-}
 
 /// Extract the BABE epoch change digest from the given header, if it exists.
 pub fn find_next_epoch_digest<B: BlockT>(
@@ -1956,82 +1919,6 @@ where
 
 }
 
-/// Reverts protocol aux data to at most the last finalized block.
-/// In particular, epoch-changes and block weights announced after the revert
-/// point are removed.
-pub fn revert<Block, Client, Backend>(
-	client: Arc<Client>,
-	backend: Arc<Backend>,
-	blocks: NumberFor<Block>,
-) -> ClientResult<()>
-where
-	Block: BlockT,
-	Client: AuxStore
-		+ HeaderMetadata<Block, Error = sp_blockchain::Error>
-		+ HeaderBackend<Block>
-		+ ProvideRuntimeApi<Block>
-		+ UsageProvider<Block>,
-	Client::Api: BabeApi<Block>,
-	Backend: BackendT<Block>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 fn query_epoch_changes<Block, Client>(
 	epoch_changes: &SharedEpochChanges<Block, Epoch>,

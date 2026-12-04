@@ -217,24 +217,7 @@ enum TryReserveErrorKind {
 
 // These are not `From` so we don't expose them in our public API.
 impl TryReserveError {
-    fn from_alloc(error: alloc::collections::TryReserveError) -> Self { unreachable!() 
 
-
-
-}
-
-    fn from_hashbrown(error: hashbrown::TryReserveError) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl core::fmt::Display for TryReserveError {

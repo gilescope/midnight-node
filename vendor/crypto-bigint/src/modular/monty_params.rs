@@ -66,17 +66,6 @@ impl<U: Unsigned> MontyParams<U> {
         self.mod_leading_zeros
     }
 
-    /// Core implementation of the debug impl which lets us customize it for various types/type
-    /// aliases.
-    pub(crate) fn debug_struct(&self, mut debug: fmt::DebugStruct<'_, '_>) -> fmt::Result { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<U: Unsigned> AsRef<Self> for MontyParams<U> {

@@ -129,17 +129,6 @@ impl Env {
         }
     }
 
-    fn chain<F: Clone + 'static>(self, f: F) -> Self
-        where F: for<'a> Fn(Option<Uncased<'a>>) -> Option<Uncased<'a>>
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Constructs and `Env` provider that does not filter or map any
     /// environment variables.
@@ -207,33 +196,6 @@ impl Env {
 
 }
 
-    /// Applys an additional filter to the keys of environment variables being
-    /// considered.
-    ///
-    /// ```rust
-    /// use figment::{Jail, providers::Env};
-    ///
-    /// Jail::expect_with(|jail| {
-    ///     jail.set_env("FOO_FOO", 100);
-    ///     jail.set_env("BAR_BAR", "hi");
-    ///     jail.set_env("foobar", "hi");
-    ///
-    ///     // We'll be left with `FOO_FOO=100` and `foobar=hi`.
-    ///     let env = Env::raw().filter(|k| k.starts_with("foo"));
-    ///     assert_eq!(env.iter().count(), 2);
-    ///
-    ///     // Filters chain, like iterator adapters. `FOO_FOO=100` remains.
-    ///     let env = env.filter(|k| k.as_str().contains('_'));
-    ///     assert_eq!(env.iter().count(), 1);
-    ///
-    ///     Ok(())
-    /// });
-    /// ```
-    pub fn filter<F: Clone + 'static>(self, filter: F) -> Self
-        where F: Fn(&UncasedStr) -> bool
-    { unreachable!() 
-
-}
 
     /// Applys an additional mapping to the keys of environment variables being
     /// considered.
@@ -272,86 +234,7 @@ impl Env {
 
 }
 
-    /// Simultanously filters and maps the keys of environment variables being
-    /// considered.
-    ///
-    /// The returned `Env` only yields values for which `f` returns `Some`.
-    ///
-    /// ```rust
-    /// use std::collections::HashMap;
-    /// use figment::{Jail, providers::Env};
-    /// use uncased::AsUncased;
-    ///
-    /// Jail::expect_with(|jail| {
-    ///     jail.clear_env();
-    ///     jail.set_env("FOO_FOO", 100);
-    ///     jail.set_env("BAR_BAR", "hi");
-    ///     jail.set_env("BAZ_BAZ", "200");
-    ///
-    ///     // We starts with all three variables in `Env::raw();
-    ///     let env = Env::raw();
-    ///     assert_eq!(env.iter().count(), 3);
-    ///
-    ///     // This is like `prefixed("foo_")` but with two prefixes.
-    ///     let env = env.filter_map(|k| {
-    ///         if k.starts_with("foo_") {
-    ///             Some(k["foo_".len()..].into())
-    ///         } else if k.starts_with("baz_") {
-    ///             Some(k["baz_".len()..].into())
-    ///         } else {
-    ///             None
-    ///         }
-    ///     });
-    ///
-    ///     // Now we have `FOO=100`, `BAZ="200"`.
-    ///     let values = env.iter().collect::<HashMap<_, _>>();
-    ///     assert_eq!(values.len(), 2);
-    ///     assert_eq!(values["foo".as_uncased()], "100");
-    ///     assert_eq!(values["baz".as_uncased()], "200");
-    ///     Ok(())
-    /// });
-    /// ```
-    pub fn filter_map<F: Clone + 'static>(self, f: F) -> Self
-        where F: Fn(&UncasedStr) -> Option<Uncased<'_>>
-    { unreachable!() 
 
-}
-
-    /// Whether to lowercase keys before emitting them. Defaults to `true`.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use std::collections::HashMap;
-    ///
-    /// use figment::{Jail, Profile, Provider};
-    /// use figment::providers::Env;
-    ///
-    /// Jail::expect_with(|jail| {
-    ///     jail.clear_env();
-    ///     jail.set_env("FOO_BAR_BAZ", 1);
-    ///     jail.set_env("FOO_barBaz", 2);
-    ///
-    ///     // The default is to lower-case variable name keys.
-    ///     let env = Env::prefixed("FOO_");
-    ///     let data = env.data().unwrap();
-    ///     assert!(data[&Profile::Default].contains_key("bar_baz"));
-    ///     assert!(data[&Profile::Default].contains_key("barbaz"));
-    ///
-    ///     // This can be changed with `lowercase(false)`. You'll need to
-    ///     // arrange for deserialization to account for casing.
-    ///     let env = Env::prefixed("FOO_").lowercase(false);
-    ///     let data = env.data().unwrap();
-    ///     assert!(data[&Profile::Default].contains_key("BAR_BAZ"));
-    ///     assert!(data[&Profile::Default].contains_key("barBaz"));
-    ///
-    ///     Ok(())
-    /// });
-    /// ```
-    pub fn lowercase(mut self, lowercase: bool) -> Self { unreachable!() 
-
-
-}
 
     /// Splits each environment variable key at `pattern`, creating nested
     /// dictionaries for each split. Specifically, nested dictionaries are
@@ -411,59 +294,7 @@ impl Env {
 
 }
 
-    /// Filters out all environment variable keys contained in `keys`.
-    ///
-    /// ```rust
-    /// use figment::{Jail, providers::Env};
-    ///
-    /// Jail::expect_with(|jail| {
-    ///     jail.set_env("FOO_FOO", 1);
-    ///     jail.set_env("FOO_BAR", 2);
-    ///     jail.set_env("FOO_BAZ", 3);
-    ///     jail.set_env("FOO_BAM", 4);
-    ///
-    ///     let env = Env::prefixed("FOO_").ignore(&["bar", "baz"]);
-    ///     assert_eq!(env.clone().iter().count(), 2);
-    ///
-    ///     // Ignores chain.
-    ///     let env = env.ignore(&["bam"]);
-    ///     assert_eq!(env.iter().count(), 1);
-    ///     Ok(())
-    /// });
-    /// ```
-    pub fn ignore(self, keys: &[&str]) -> Self { unreachable!() 
 
-
-}
-
-    /// Filters out all environment variables keys _not_ contained in `keys`.
-    ///
-    /// ```rust
-    /// use figment::{Jail, providers::Env};
-    ///
-    /// Jail::expect_with(|jail| {
-    ///     jail.set_env("FOO_FOO", 1);
-    ///     jail.set_env("FOO_BAR", 2);
-    ///     jail.set_env("FOO_BAZ_BOB", 3);
-    ///     jail.set_env("FOO_BAM_BOP", 4);
-    ///
-    ///     let env = Env::prefixed("FOO_").only(&["bar", "baz_bob", "zoo"]);
-    ///     assert_eq!(env.iter().count(), 2);
-    ///
-    ///     jail.set_env("FOO_ZOO", 5);
-    ///     assert_eq!(env.iter().count(), 3);
-    ///
-    ///     let env = Env::prefixed("FOO_").split("_");
-    ///     assert_eq!(env.clone().only(&["bar", "baz.bob"]).iter().count(), 2);
-    ///     assert_eq!(env.clone().only(&["bar", "bam_bop"]).iter().count(), 1);
-    ///
-    ///     Ok(())
-    /// });
-    /// ```
-    pub fn only(self, keys: &[&str]) -> Self { unreachable!() 
-
-
-}
 
     /// Returns an iterator over all of the environment variable `(key, value)`
     /// pairs that will be considered by `self`. The order is not specified.
@@ -519,21 +350,6 @@ impl Env {
             })
     }
 
-    /// Sets the profile config data will be emitted to.
-    ///
-    /// ```rust
-    /// use figment::{Profile, providers::Env};
-    ///
-    /// let env = Env::raw();
-    /// assert_eq!(env.profile, Profile::Default);
-    ///
-    /// let env = env.profile("debug");
-    /// assert_eq!(env.profile, Profile::from("debug"));
-    /// ```
-    pub fn profile<P: Into<Profile>>(mut self, profile: P) -> Self { unreachable!() 
-
-
-}
 
     /// Sets the profile config data will be emitted to to `global`.
     ///
@@ -551,46 +367,7 @@ impl Env {
 
 }
 
-    /// A convenience method to retrieve the value for an environment variable
-    /// with name `name`. Retrieval is case-insensitive.
-    ///
-    /// ```rust
-    /// use figment::{Jail, providers::Env};
-    ///
-    /// Jail::expect_with(|jail| {
-    ///     jail.set_env("TESTING", 123);
-    ///     assert_eq!(Env::var("testing"), Some("123".to_string()));
-    ///     Ok(())
-    /// });
-    /// ```
-    pub fn var(name: &str) -> Option<String> { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-    /// A convenience method to retrieve the value for an environment variable
-    /// with name `name` or a default `default` if one is not set. Retrieval
-    /// is case-insensitive.
-    ///
-    /// ```rust
-    /// use figment::{Jail, providers::Env};
-    ///
-    /// Jail::expect_with(|jail| {
-    ///     jail.set_env("TESTING", 123);
-    ///     assert_eq!(Env::var_or("testing", "whoops"), "123");
-    ///     assert_eq!(Env::var_or("hi", "whoops"), "whoops");
-    ///     Ok(())
-    /// });
-    /// ```
-    pub fn var_or<S: Into<String>>(name: &str, default: S) -> String { unreachable!() 
-
-}
 }
 
 impl Provider for Env {

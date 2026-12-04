@@ -243,13 +243,6 @@ where
             UnitSectionOffset::DebugTypesOffset(_) => None,
         }
     }
-    /// Returns the `DebugTypesOffset` inside, or `None` otherwise.
-    pub fn as_debug_types_offset(&self) -> Option<DebugTypesOffset<T>> { unreachable!() 
-
-
-
-
-}
 }
 
 /// An identifier for a DWARF section.
@@ -330,52 +323,8 @@ impl SectionId {
 
 }
 
-    /// Returns the ELF section name for this kind, when found in a .dwo or .dwp file.
-    pub fn dwo_name(self) -> Option<&'static str> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns the XCOFF section name for this kind.
-    pub fn xcoff_name(self) -> Option<&'static str> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns true if this is a mergeable string section.
-    ///
-    /// This is useful for determining the correct section flags.
-    pub fn is_string(self) -> bool { unreachable!() 
-
-}
 }
 
 /// An optionally-provided implementation-defined compilation unit ID to enable

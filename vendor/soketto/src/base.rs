@@ -343,10 +343,6 @@ impl Codec {
 
 }
 
-	/// Get the configured maximum payload length.
-	pub fn max_data_size(&self) -> usize { unreachable!() 
-
-}
 
 	/// Limit the maximum size of payload data to `size` bytes.
 	pub fn set_max_data_size(&mut self, size: usize) -> &mut Self {
@@ -354,11 +350,6 @@ impl Codec {
 		self
 	}
 
-	/// The reserved bits currently configured.
-	pub fn reserved_bits(&self) -> (bool, bool, bool) { unreachable!() 
-
-
-}
 
 	/// Add to the reserved bits in use.
 	pub fn add_reserved_bits(&mut self, bits: (bool, bool, bool)) -> &mut Self {
@@ -367,10 +358,6 @@ impl Codec {
 		self
 	}
 
-	/// Reset the reserved bits.
-	pub fn clear_reserved_bits(&mut self) { unreachable!() 
-
-}
 
 	/// Decode a websocket frame header.
 	pub fn decode_header(&self, bytes: &[u8]) -> Result<Parsing<Header, usize>, Error> {

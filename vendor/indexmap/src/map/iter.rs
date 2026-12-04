@@ -116,12 +116,6 @@ impl<'a, K, V> IterMut<'a, K, V> {
 
 }
 
-    /// Returns a mutable slice of the remaining entries in the iterator.
-    ///
-    /// To avoid creating `&mut` references that alias, this is forced to consume the iterator.
-    pub fn into_slice(self) -> &'a mut Slice<K, V> { unreachable!() 
-
-}
 }
 
 impl<'a, K, V> Iterator for IterMut<'a, K, V> {
@@ -177,12 +171,6 @@ impl<'a, K, V> IterMut2<'a, K, V> {
 
 }
 
-    /// Returns a mutable slice of the remaining entries in the iterator.
-    ///
-    /// To avoid creating `&mut` references that alias, this is forced to consume the iterator.
-    pub fn into_slice(self) -> &'a mut Slice<K, V> { unreachable!() 
-
-}
 }
 
 impl<'a, K, V> Iterator for IterMut2<'a, K, V> {

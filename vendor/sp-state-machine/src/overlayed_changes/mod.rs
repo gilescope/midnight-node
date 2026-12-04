@@ -70,10 +70,6 @@ pub type OffchainChangesCollection = Vec<((Vec<u8>, Vec<u8>), OffchainOverlayedC
 pub struct Extrinsics(Vec<u32>);
 
 impl Extrinsics {
-	/// Extracts extrinsics into a `BTreeSets`.
-	fn copy_extrinsics_into(&self, dest: &mut BTreeSet<u32>) { unreachable!() 
-
-}
 
 	/// Add an extrinsics.
 	fn insert(&mut self, ext: u32) {
@@ -284,10 +280,6 @@ impl<H: Hasher> OverlayedChanges<H> {
 
 }
 
-	/// Ask to collect/not to collect extrinsics indices where key(s) has been changed.
-	pub fn set_collect_extrinsics(&mut self, collect_extrinsics: bool) { unreachable!() 
-
-}
 
 	/// Returns a double-Option: None if the key is unknown (i.e. and the query should be referred
 	/// to the backend); Some(None) if the key has been deleted. Some(Some(...)) for a key whose
@@ -570,10 +562,6 @@ impl<H: Hasher> OverlayedChanges<H> {
 			.map(|(overlay, info)| (overlay.changes_mut(), &*info))
 	}
 
-	/// Get an list of all index operations.
-	pub fn transaction_index_ops(&self) -> &[IndexOperation] { unreachable!() 
-
-}
 
 	/// Drain all changes into a [`StorageChanges`] instance. Leave empty overlay in place.
 	pub fn drain_storage_changes<B: Backend<H>>(
@@ -759,10 +747,6 @@ impl<H: Hasher> OverlayedChanges<H> {
 			.flatten()
 	}
 
-	/// Read only access ot offchain overlay.
-	pub fn offchain(&self) -> &OffchainOverlayedChanges { unreachable!() 
-
-}
 
 	/// Write a key value pair to the offchain storage overlay.
 	pub fn set_offchain_storage(&mut self, key: &[u8], value: Option<&[u8]>) {

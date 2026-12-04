@@ -148,56 +148,7 @@ impl Certificate {
 
 }
 
-    /// Create a `Certificate` from a PEM encoded certificate
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use std::fs::File;
-    /// # use std::io::Read;
-    /// # fn cert() -> Result<(), Box<dyn std::error::Error>> {
-    /// let mut buf = Vec::new();
-    /// File::open("my_cert.pem")?
-    ///     .read_to_end(&mut buf)?;
-    /// let cert = reqwest::Certificate::from_pem(&buf)?;
-    /// # drop(cert);
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn from_pem(pem: &[u8]) -> crate::Result<Certificate> { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Create a collection of `Certificate`s from a PEM encoded certificate bundle.
-    /// Example byte sources may be `.crt`, `.cer` or `.pem` files.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use std::fs::File;
-    /// # use std::io::Read;
-    /// # fn cert() -> Result<(), Box<dyn std::error::Error>> {
-    /// let mut buf = Vec::new();
-    /// File::open("ca-bundle.crt")?
-    ///     .read_to_end(&mut buf)?;
-    /// let certs = reqwest::Certificate::from_pem_bundle(&buf)?;
-    /// # drop(certs);
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn from_pem_bundle(pem_bundle: &[u8]) -> crate::Result<Vec<Certificate>> { unreachable!() 
-
-
-
-
-
-
-}
 
     #[cfg(feature = "default-tls")]
     pub(crate) fn add_to_native_tls(self, tls: &mut native_tls_crate::TlsConnectorBuilder) { unreachable!() 
@@ -730,10 +681,6 @@ pub struct TlsInfo {
 }
 
 impl TlsInfo {
-    /// Get the DER encoded leaf certificate of the peer.
-    pub fn peer_certificate(&self) -> Option<&[u8]> { unreachable!() 
-
-}
 }
 
 impl std::fmt::Debug for TlsInfo {

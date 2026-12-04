@@ -103,16 +103,6 @@ where
 
 }
 
-    /// Borrow the secret [`NonZeroScalar`] value for this key.
-    ///
-    /// <div class="warning">
-    /// <b>Security Warning</b>
-    ///
-    /// This value is key material. Please treat it with the care it deserves!
-    /// </div>
-    pub fn as_nonzero_scalar(&self) -> &NonZeroScalar<C> { unreachable!() 
-
-}
 
     /// Get the [`VerifyingKey`] which corresponds to this [`SigningKey`].
     #[cfg(feature = "algorithm")]
@@ -120,11 +110,6 @@ where
 
 }
 
-    /// DEPRECATED: Generate a cryptographically random [`SigningKey`].
-    #[deprecated(since = "0.17.0", note = "use the `Generate` trait instead")]
-    pub fn random<R: CryptoRng + ?Sized>(rng: &mut R) -> Self { unreachable!() 
-
-}
 }
 
 impl<C> Generate for SigningKey<C>

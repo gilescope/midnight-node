@@ -186,16 +186,6 @@ impl<T: AsRef<[u8]>> Cursor<T> {
     #[inline]
     pub fn position(&self) -> u64 { self.pos }
 
-    /// Sets the internal position.
-    ///
-    /// This method allows seeking within the wrapped memory by setting the position.
-    ///
-    /// Note that setting a position that is larger than the buffer length will cause reads to
-    /// return no bytes (EOF).
-    #[inline]
-    pub fn set_position(&mut self, position: u64) { unreachable!() 
-
-}
 
     /// Returns the inner buffer.
     ///

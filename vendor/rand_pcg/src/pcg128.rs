@@ -43,37 +43,6 @@ pub struct Lcg128Xsl64 {
 pub type Pcg64 = Lcg128Xsl64;
 
 impl Lcg128Xsl64 {
-    /// Multi-step advance functions (jump-ahead, jump-back)
-    ///
-    /// The method used here is based on Brown, "Random Number Generation
-    /// with Arbitrary Stride,", Transactions of the American Nuclear
-    /// Society (Nov. 1994).  The algorithm is very similar to fast
-    /// exponentiation.
-    ///
-    /// Even though delta is an unsigned integer, we can pass a
-    /// signed integer to go backwards, it just goes "the long way round".
-    ///
-    /// Using this function is equivalent to calling `next_64()` `delta`
-    /// number of times.
-    #[inline]
-    pub fn advance(&mut self, delta: u128) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Construct an instance compatible with PCG seed and stream.
     ///
@@ -178,37 +147,6 @@ pub struct Mcg128Xsl64 {
 pub type Pcg64Mcg = Mcg128Xsl64;
 
 impl Mcg128Xsl64 {
-    /// Multi-step advance functions (jump-ahead, jump-back)
-    ///
-    /// The method used here is based on Brown, "Random Number Generation
-    /// with Arbitrary Stride,", Transactions of the American Nuclear
-    /// Society (Nov. 1994).  The algorithm is very similar to fast
-    /// exponentiation.
-    ///
-    /// Even though delta is an unsigned integer, we can pass a
-    /// signed integer to go backwards, it just goes "the long way round".
-    ///
-    /// Using this function is equivalent to calling `next_64()` `delta`
-    /// number of times.
-    #[inline]
-    pub fn advance(&mut self, delta: u128) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Construct an instance compatible with PCG seed.
     ///

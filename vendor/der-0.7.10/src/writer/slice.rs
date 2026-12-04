@@ -47,10 +47,6 @@ impl<'a> SliceWriter<'a> {
 
 }
 
-    /// Did the decoding operation fail due to an error?
-    pub fn is_failed(&self) -> bool { unreachable!() 
-
-}
 
     /// Finish encoding to the buffer, returning a slice containing the data
     /// written to the buffer.
@@ -66,64 +62,8 @@ impl<'a> SliceWriter<'a> {
 
 }
 
-    /// Encode a `CONTEXT-SPECIFIC` field with the provided tag number and mode.
-    pub fn context_specific<T>(
-        &mut self,
-        tag_number: TagNumber,
-        tag_mode: TagMode,
-        value: &T,
-    ) -> Result<()>
-    where
-        T: EncodeValue + Tagged,
-    { unreachable!() 
 
 
-
-
-
-
-}
-
-    /// Encode an ASN.1 `SEQUENCE` of the given length.
-    ///
-    /// Spawns a nested slice writer which is expected to be exactly the
-    /// specified length upon completion.
-    pub fn sequence<F>(&mut self, length: Length, f: F) -> Result<()>
-    where
-        F: FnOnce(&mut SliceWriter<'_>) -> Result<()>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Reserve a portion of the internal buffer, updating the internal cursor
-    /// position and returning a mutable slice.
-    fn reserve(&mut self, len: impl TryInto<Length>) -> Result<&mut [u8]> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a> Writer for SliceWriter<'a> {

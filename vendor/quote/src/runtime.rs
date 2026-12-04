@@ -235,10 +235,6 @@ mod get_span {
     }
 
     impl<T> GetSpanBase<T> {
-        #[allow(clippy::unused_self)]
-        pub fn __into_span(&self) -> T { unreachable!() 
-
-}
     }
 
     impl<T> Deref for GetSpan<T> {

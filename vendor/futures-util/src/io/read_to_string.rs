@@ -27,25 +27,6 @@ impl<'a, R: AsyncRead + ?Sized + Unpin> ReadToString<'a, R> {
 }
 }
 
-fn read_to_string_internal<R: AsyncRead + ?Sized>(
-    reader: Pin<&mut R>,
-    cx: &mut Context<'_>,
-    buf: &mut String,
-    bytes: &mut Vec<u8>,
-    start_len: usize,
-) -> Poll<io::Result<usize>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl<A> Future for ReadToString<'_, A>
 where

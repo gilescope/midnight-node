@@ -53,10 +53,6 @@ impl ByteBuf {
 
 }
 
-    /// Construct a new, empty `ByteBuf` with the specified capacity.
-    pub fn with_capacity(cap: usize) -> Self { unreachable!() 
-
-}
 
     /// Wrap existing bytes in a `ByteBuf`.
     pub fn from<T: Into<Vec<u8>>>(bytes: T) -> Self {
@@ -70,23 +66,10 @@ impl ByteBuf {
         self.bytes
     }
 
-    #[allow(missing_docs)]
-    pub fn into_boxed_bytes(self) -> Box<Bytes> { unreachable!() 
-
-}
 
     // This would hit "cannot move out of borrowed content" if invoked through
     // the Deref impl; make it just work.
-    #[doc(hidden)]
-    pub fn into_boxed_slice(self) -> Box<[u8]> { unreachable!() 
 
-}
-
-    #[doc(hidden)]
-    #[allow(clippy::should_implement_trait)]
-    pub fn into_iter(self) -> <Vec<u8> as IntoIterator>::IntoIter { unreachable!() 
-
-}
 }
 
 impl Debug for ByteBuf {

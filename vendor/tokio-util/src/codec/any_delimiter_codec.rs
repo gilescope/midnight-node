@@ -82,53 +82,7 @@ impl AnyDelimiterCodec {
 
 }
 
-    /// Returns a `AnyDelimiterCodec` with a maximum chunk length limit.
-    ///
-    /// If this is set, calls to `AnyDelimiterCodec::decode` will return a
-    /// [`AnyDelimiterCodecError`] when a chunk exceeds the length limit. Subsequent calls
-    /// will discard up to `limit` bytes from that chunk until a delimiter
-    /// character is reached, returning `None` until the delimiter over the limit
-    /// has been fully discarded. After that point, calls to `decode` will
-    /// function as normal.
-    ///
-    /// # Note
-    ///
-    /// Setting a length limit is highly recommended for any `AnyDelimiterCodec` which
-    /// will be exposed to untrusted input. Otherwise, the size of the buffer
-    /// that holds the chunk currently being read is unbounded. An attacker could
-    /// exploit this unbounded buffer by sending an unbounded amount of input
-    /// without any delimiter characters, causing unbounded memory consumption.
-    ///
-    /// [`AnyDelimiterCodecError`]: crate::codec::AnyDelimiterCodecError
-    pub fn new_with_max_length(
-        seek_delimiters: Vec<u8>,
-        sequence_writer: Vec<u8>,
-        max_length: usize,
-    ) -> Self { unreachable!() 
 
-
-
-
-}
-
-    /// Returns the maximum chunk length when decoding.
-    ///
-    /// ```
-    /// use std::usize;
-    /// use tokio_util::codec::AnyDelimiterCodec;
-    ///
-    /// let codec = AnyDelimiterCodec::new(b",;\n".to_vec(), b";".to_vec());
-    /// assert_eq!(codec.max_length(), usize::MAX);
-    /// ```
-    /// ```
-    /// use tokio_util::codec::AnyDelimiterCodec;
-    ///
-    /// let codec = AnyDelimiterCodec::new_with_max_length(b",;\n".to_vec(), b";".to_vec(), 256);
-    /// assert_eq!(codec.max_length(), 256);
-    /// ```
-    pub fn max_length(&self) -> usize { unreachable!() 
-
-}
 }
 
 impl Decoder for AnyDelimiterCodec {

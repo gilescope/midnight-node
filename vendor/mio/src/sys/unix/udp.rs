@@ -20,17 +20,3 @@ pub fn bind(addr: SocketAddr) -> io::Result<net::UdpSocket> {
     Ok(socket)
 }
 
-pub(crate) fn only_v6(socket: &net::UdpSocket) -> io::Result<bool> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}

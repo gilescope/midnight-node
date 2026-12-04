@@ -599,41 +599,7 @@ impl BigInt {
 
 }
 
-    /// Reinitializes a [`BigInt`].
-    ///
-    /// The base 2<sup>32</sup> digits are ordered least significant digit first.
-    #[inline]
-    pub fn assign_from_slice(&mut self, sign: Sign, slice: &[u32]) { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Creates and initializes a [`BigInt`].
-    ///
-    /// The bytes are in big-endian byte order.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use num_bigint::{BigInt, Sign};
-    ///
-    /// assert_eq!(BigInt::from_bytes_be(Sign::Plus, b"A"),
-    ///            BigInt::parse_bytes(b"65", 10).unwrap());
-    /// assert_eq!(BigInt::from_bytes_be(Sign::Plus, b"AA"),
-    ///            BigInt::parse_bytes(b"16705", 10).unwrap());
-    /// assert_eq!(BigInt::from_bytes_be(Sign::Plus, b"AB"),
-    ///            BigInt::parse_bytes(b"16706", 10).unwrap());
-    /// assert_eq!(BigInt::from_bytes_be(Sign::Plus, b"Hello world!"),
-    ///            BigInt::parse_bytes(b"22405534230753963835153736737", 10).unwrap());
-    /// ```
-    #[inline]
-    pub fn from_bytes_be(sign: Sign, bytes: &[u8]) -> BigInt { unreachable!() 
-
-}
 
     /// Creates and initializes a [`BigInt`].
     ///
@@ -643,22 +609,7 @@ impl BigInt {
         BigInt::from_biguint(sign, BigUint::from_bytes_le(bytes))
     }
 
-    /// Creates and initializes a [`BigInt`] from an array of bytes in
-    /// two's complement binary representation.
-    ///
-    /// The digits are in big-endian base 2<sup>8</sup>.
-    #[inline]
-    pub fn from_signed_bytes_be(digits: &[u8]) -> BigInt { unreachable!() 
 
-}
-
-    /// Creates and initializes a [`BigInt`] from an array of bytes in two's complement.
-    ///
-    /// The digits are in little-endian base 2<sup>8</sup>.
-    #[inline]
-    pub fn from_signed_bytes_le(digits: &[u8]) -> BigInt { unreachable!() 
-
-}
 
     /// Creates and initializes a [`BigInt`].
     ///
@@ -734,39 +685,7 @@ impl BigInt {
         (self.sign, self.data.to_bytes_be())
     }
 
-    /// Returns the sign and the byte representation of the [`BigInt`] in little-endian byte order.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use num_bigint::{ToBigInt, Sign};
-    ///
-    /// let i = -1125.to_bigint().unwrap();
-    /// assert_eq!(i.to_bytes_le(), (Sign::Minus, vec![101, 4]));
-    /// ```
-    #[inline]
-    pub fn to_bytes_le(&self) -> (Sign, Vec<u8>) { unreachable!() 
 
-}
-
-    /// Returns the sign and the `u32` digits representation of the [`BigInt`] ordered least
-    /// significant digit first.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use num_bigint::{BigInt, Sign};
-    ///
-    /// assert_eq!(BigInt::from(-1125).to_u32_digits(), (Sign::Minus, vec![1125]));
-    /// assert_eq!(BigInt::from(4294967295u32).to_u32_digits(), (Sign::Plus, vec![4294967295]));
-    /// assert_eq!(BigInt::from(4294967296u64).to_u32_digits(), (Sign::Plus, vec![0, 1]));
-    /// assert_eq!(BigInt::from(-112500000000i64).to_u32_digits(), (Sign::Minus, vec![830850304, 26]));
-    /// assert_eq!(BigInt::from(112500000000i64).to_u32_digits(), (Sign::Plus, vec![830850304, 26]));
-    /// ```
-    #[inline]
-    pub fn to_u32_digits(&self) -> (Sign, Vec<u32>) { unreachable!() 
-
-}
 
     /// Returns the sign and the `u64` digits representation of the [`BigInt`] ordered least
     /// significant digit first.
@@ -788,74 +707,9 @@ impl BigInt {
         (self.sign, self.data.to_u64_digits())
     }
 
-    /// Returns an iterator of `u32` digits representation of the [`BigInt`] ordered least
-    /// significant digit first.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use num_bigint::BigInt;
-    ///
-    /// assert_eq!(BigInt::from(-1125).iter_u32_digits().collect::<Vec<u32>>(), vec![1125]);
-    /// assert_eq!(BigInt::from(4294967295u32).iter_u32_digits().collect::<Vec<u32>>(), vec![4294967295]);
-    /// assert_eq!(BigInt::from(4294967296u64).iter_u32_digits().collect::<Vec<u32>>(), vec![0, 1]);
-    /// assert_eq!(BigInt::from(-112500000000i64).iter_u32_digits().collect::<Vec<u32>>(), vec![830850304, 26]);
-    /// assert_eq!(BigInt::from(112500000000i64).iter_u32_digits().collect::<Vec<u32>>(), vec![830850304, 26]);
-    /// ```
-    #[inline]
-    pub fn iter_u32_digits(&self) -> U32Digits<'_> { unreachable!() 
 
-}
 
-    /// Returns an iterator of `u64` digits representation of the [`BigInt`] ordered least
-    /// significant digit first.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use num_bigint::BigInt;
-    ///
-    /// assert_eq!(BigInt::from(-1125).iter_u64_digits().collect::<Vec<u64>>(), vec![1125u64]);
-    /// assert_eq!(BigInt::from(4294967295u32).iter_u64_digits().collect::<Vec<u64>>(), vec![4294967295u64]);
-    /// assert_eq!(BigInt::from(4294967296u64).iter_u64_digits().collect::<Vec<u64>>(), vec![4294967296u64]);
-    /// assert_eq!(BigInt::from(-112500000000i64).iter_u64_digits().collect::<Vec<u64>>(), vec![112500000000u64]);
-    /// assert_eq!(BigInt::from(112500000000i64).iter_u64_digits().collect::<Vec<u64>>(), vec![112500000000u64]);
-    /// assert_eq!(BigInt::from(1u128 << 64).iter_u64_digits().collect::<Vec<u64>>(), vec![0, 1]);
-    /// ```
-    #[inline]
-    pub fn iter_u64_digits(&self) -> U64Digits<'_> { unreachable!() 
 
-}
-
-    /// Returns the two's-complement byte representation of the [`BigInt`] in big-endian byte order.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use num_bigint::ToBigInt;
-    ///
-    /// let i = -1125.to_bigint().unwrap();
-    /// assert_eq!(i.to_signed_bytes_be(), vec![251, 155]);
-    /// ```
-    #[inline]
-    pub fn to_signed_bytes_be(&self) -> Vec<u8> { unreachable!() 
-
-}
-
-    /// Returns the two's-complement byte representation of the [`BigInt`] in little-endian byte order.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use num_bigint::ToBigInt;
-    ///
-    /// let i = -1125.to_bigint().unwrap();
-    /// assert_eq!(i.to_signed_bytes_le(), vec![155, 251]);
-    /// ```
-    #[inline]
-    pub fn to_signed_bytes_le(&self) -> Vec<u8> { unreachable!() 
-
-}
 
     /// Returns the integer formatted as a string in the given radix.
     /// `radix` must be in the range `2...36`.
@@ -985,103 +839,16 @@ impl BigInt {
         }
     }
 
-    #[inline]
-    pub fn checked_add(&self, v: &BigInt) -> Option<BigInt> { unreachable!() 
-
-}
-
-    #[inline]
-    pub fn checked_sub(&self, v: &BigInt) -> Option<BigInt> { unreachable!() 
-
-}
-
-    #[inline]
-    pub fn checked_mul(&self, v: &BigInt) -> Option<BigInt> { unreachable!() 
-
-}
-
-    #[inline]
-    pub fn checked_div(&self, v: &BigInt) -> Option<BigInt> { unreachable!() 
 
 
 
-
-}
 
     /// Returns `self ^ exponent`.
     pub fn pow(&self, exponent: u32) -> Self {
         Pow::pow(self, exponent)
     }
 
-    /// Returns `(self ^ exponent) mod modulus`
-    ///
-    /// Note that this rounds like `mod_floor`, not like the `%` operator,
-    /// which makes a difference when given a negative `self` or `modulus`.
-    /// The result will be in the interval `[0, modulus)` for `modulus > 0`,
-    /// or in the interval `(modulus, 0]` for `modulus < 0`
-    ///
-    /// Panics if the exponent is negative or the modulus is zero.
-    pub fn modpow(&self, exponent: &Self, modulus: &Self) -> Self { unreachable!() 
 
-}
-
-    /// Returns the modular multiplicative inverse if it exists, otherwise `None`.
-    ///
-    /// This solves for `x` such that `self * x ≡ 1 (mod modulus)`.
-    /// Note that this rounds like `mod_floor`, not like the `%` operator,
-    /// which makes a difference when given a negative `self` or `modulus`.
-    /// The solution will be in the interval `[0, modulus)` for `modulus > 0`,
-    /// or in the interval `(modulus, 0]` for `modulus < 0`,
-    /// and it exists if and only if `gcd(self, modulus) == 1`.
-    ///
-    /// ```
-    /// use num_bigint::BigInt;
-    /// use num_integer::Integer;
-    /// use num_traits::{One, Zero};
-    ///
-    /// let m = BigInt::from(383);
-    ///
-    /// // Trivial cases
-    /// assert_eq!(BigInt::zero().modinv(&m), None);
-    /// assert_eq!(BigInt::one().modinv(&m), Some(BigInt::one()));
-    /// let neg1 = &m - 1u32;
-    /// assert_eq!(neg1.modinv(&m), Some(neg1));
-    ///
-    /// // Positive self and modulus
-    /// let a = BigInt::from(271);
-    /// let x = a.modinv(&m).unwrap();
-    /// assert_eq!(x, BigInt::from(106));
-    /// assert_eq!(x.modinv(&m).unwrap(), a);
-    /// assert_eq!((&a * x).mod_floor(&m), BigInt::one());
-    ///
-    /// // Negative self and positive modulus
-    /// let b = -&a;
-    /// let x = b.modinv(&m).unwrap();
-    /// assert_eq!(x, BigInt::from(277));
-    /// assert_eq!((&b * x).mod_floor(&m), BigInt::one());
-    ///
-    /// // Positive self and negative modulus
-    /// let n = -&m;
-    /// let x = a.modinv(&n).unwrap();
-    /// assert_eq!(x, BigInt::from(-277));
-    /// assert_eq!((&a * x).mod_floor(&n), &n + 1);
-    ///
-    /// // Negative self and modulus
-    /// let x = b.modinv(&n).unwrap();
-    /// assert_eq!(x, BigInt::from(-106));
-    /// assert_eq!((&b * x).mod_floor(&n), &n + 1);
-    /// ```
-    pub fn modinv(&self, modulus: &Self) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns the truncated principal square root of `self` --
     /// see [`num_integer::Roots::sqrt()`].
@@ -1107,52 +874,7 @@ impl BigInt {
         self.data.trailing_zeros()
     }
 
-    /// Returns whether the bit in position `bit` is set,
-    /// using the two's complement for negative numbers
-    pub fn bit(&self, bit: u64) -> bool { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Sets or clears the bit in the given position,
-    /// using the two's complement for negative numbers
-    ///
-    /// Note that setting/clearing a bit (for positive/negative numbers,
-    /// respectively) greater than the current bit length, a reallocation
-    /// may be needed to store the new digits
-    pub fn set_bit(&mut self, bit: u64, value: bool) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl num_traits::FromBytes for BigInt {

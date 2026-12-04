@@ -45,50 +45,7 @@ pub use self::{
 	span::BitSpanError,
 };
 
-#[inline]
-#[doc = include_str!("../doc/ptr/copy.md")]
-pub unsafe fn copy<T1, T2, O1, O2>(
-	src: BitPtr<Const, T1, O1>,
-	dst: BitPtr<Mut, T2, O2>,
-	count: usize,
-) where
-	O1: BitOrder,
-	O2: BitOrder,
-	T1: BitStore,
-	T2: BitStore,
-{ unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-#[inline]
-#[doc = include_str!("../doc/ptr/copy_nonoverlapping.md")]
-pub unsafe fn copy_nonoverlapping<T1, T2, O1, O2>(
-	src: BitPtr<Const, T1, O1>,
-	dst: BitPtr<Mut, T2, O2>,
-	count: usize,
-) where
-	O1: BitOrder,
-	O2: BitOrder,
-	T1: BitStore,
-	T2: BitStore,
-{ unreachable!() 
-
-
-
-}
 
 #[inline]
 #[doc = include_str!("../doc/ptr/drop_in_place.md")]
@@ -222,39 +179,7 @@ where
 
 }
 
-#[inline]
-#[doc = include_str!("../doc/ptr/swap.md")]
-pub unsafe fn swap<T1, T2, O1, O2>(
-	one: BitPtr<Mut, T1, O1>,
-	two: BitPtr<Mut, T2, O2>,
-) where
-	T1: BitStore,
-	T2: BitStore,
-	O1: BitOrder,
-	O2: BitOrder,
-{ unreachable!() 
 
-}
-
-#[inline]
-#[doc = include_str!("../doc/ptr/swap_nonoverlapping.md")]
-pub unsafe fn swap_nonoverlapping<T1, T2, O1, O2>(
-	mut one: BitPtr<Mut, T1, O1>,
-	mut two: BitPtr<Mut, T2, O2>,
-	count: usize,
-) where
-	O1: BitOrder,
-	O2: BitOrder,
-	T1: BitStore,
-	T2: BitStore,
-{ unreachable!() 
-
-
-
-
-
-
-}
 
 #[inline]
 #[cfg(not(tarpaulin_include))]
@@ -336,14 +261,3 @@ where
 
 }
 
-#[inline]
-#[doc = include_str!("../doc/ptr/write_bits.md")]
-pub unsafe fn write_bits<T, O>(dst: BitPtr<Mut, T, O>, value: bool, count: usize)
-where
-	T: BitStore,
-	O: BitOrder,
-{ unreachable!() 
-
-
-
-}

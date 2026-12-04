@@ -28,47 +28,10 @@ impl VMContinuationStack {
 
 }
 
-    /// Returns a stack of size 0.
-    pub fn unallocated() -> Self { unreachable!() 
-
-}
-
-    /// Is this stack unallocated/of size 0?
-    pub fn is_unallocated(&self) -> bool { unreachable!() 
-
-}
-
-    /// Creates a new fiber stack with the given pointer to the bottom of the
-    /// stack plus the byte length of the stack.
-    ///
-    /// The `bottom` pointer should be addressable for `len` bytes. The page
-    /// beneath `bottom` should be unmapped as a guard page.
-    ///
-    /// # Safety
-    ///
-    /// This is unsafe because there is no validation of the given pointer.
-    ///
-    /// The caller must properly allocate the stack space with a guard page and
-    /// make the pages accessible for correct behavior.
-    pub unsafe fn from_raw_parts(bottom: *mut u8, guard_size: usize, len: usize) -> Result<Self> { unreachable!() 
 
 
 
-}
 
-    /// Is this a manually-managed stack created from raw parts? If so, it is up
-    /// to whoever created it to manage the stack's memory allocation.
-    pub fn is_from_raw_parts(&self) -> bool { unreachable!() 
-
-}
-
-    /// Gets the top of the stack.
-    ///
-    /// Returns `None` if the platform does not support getting the top of the
-    /// stack.
-    pub fn top(&self) -> Option<*mut u8> { unreachable!() 
-
-}
 
     /// Returns the range of where this stack resides in memory if the platform
     /// supports it.
@@ -86,32 +49,5 @@ impl VMContinuationStack {
         self.0.control_context_frame_pointer()
     }
 
-    /// Returns the stack pointer stored in the Fiber's ControlContext.
-    pub fn control_context_stack_pointer(&self) -> usize { unreachable!() 
 
-}
-
-    /// Initializes this stack, such that it will execute the function denoted
-    /// by `func_ref`. `parameter_count` and `return_value_count` must be the
-    /// corresponding number of parameters and return values of `func_ref`.
-    /// `args` must point to the `args` field of the `VMContRef` owning this pointer.
-    ///
-    /// It will be updated by this function to correctly describe
-    /// the buffer used by this function for its arguments and return values.
-    pub fn initialize(
-        &self,
-        func_ref: *const VMFuncRef,
-        caller_vmctx: *mut VMContext,
-        args: *mut VMHostArray<ValRaw>,
-        parameter_count: u32,
-        return_value_count: u32,
-    ) { unreachable!() 
-
-
-
-
-
-
-
-}
 }

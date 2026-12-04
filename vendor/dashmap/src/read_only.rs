@@ -55,20 +55,6 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> ReadOnlyView<K, V, S>
 
 }
 
-    /// Returns `true` if the map contains a value for the specified key.
-    pub fn contains_key<Q>(&'a self, key: &Q) -> bool
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Returns a reference to the value corresponding to the key.
     pub fn get<Q>(&'a self, key: &Q) -> Option<&'a V>
@@ -85,20 +71,6 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> ReadOnlyView<K, V, S>
 
 }
 
-    /// Returns the key-value pair corresponding to the supplied key.
-    pub fn get_key_value<Q>(&'a self, key: &Q) -> Option<(&'a K, &'a V)>
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 
     fn shard_read_iter(&'a self) -> impl Iterator<Item = &'a HashMap<K, V, S>> + 'a {
         (0..self.map._shard_count())

@@ -81,9 +81,6 @@ impl ForwardPacketQueue {
 
 
 
-	pub fn has_space(&self) -> bool { unreachable!() 
-
-}
 
 	/// Insert a packet into the queue. Returns `true` iff the deadline of the item at the head of
 	/// the queue changed. Should only be called if there is space in the queue (see
@@ -130,19 +127,6 @@ impl AuthoredPacketQueue {
 
 }
 
-	pub fn check_space(&self, num_packets: usize) -> Result<(), CheckSpaceErr> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	
 

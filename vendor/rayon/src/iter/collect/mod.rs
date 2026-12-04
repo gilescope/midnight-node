@@ -7,18 +7,6 @@ use super::unzip::unzip_indexed;
 
 mod test;
 
-/// Collects the results of the exact iterator into the specified vector.
-///
-/// This is called by `IndexedParallelIterator::collect_into_vec`.
-pub(super) fn collect_into_vec<I, T>(pi: I, v: &mut Vec<T>)
-where
-    I: IndexedParallelIterator<Item = T>,
-    T: Send,
-{ unreachable!() 
-
-
-
-}
 
 /// Collects the results of the iterator into the specified vector.
 ///
@@ -39,30 +27,6 @@ where
     collect_with_consumer(v, len, |consumer| pi.drive_unindexed(consumer));
 }
 
-/// Unzips the results of the exact iterator into the specified vectors.
-///
-/// This is called by `IndexedParallelIterator::unzip_into_vecs`.
-pub(super) fn unzip_into_vecs<I, A, B>(pi: I, left: &mut Vec<A>, right: &mut Vec<B>)
-where
-    I: IndexedParallelIterator<Item = (A, B)>,
-    A: Send,
-    B: Send,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Create a consumer on the slice of memory we are collecting into.
 ///

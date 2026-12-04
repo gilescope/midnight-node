@@ -28,42 +28,10 @@ pub fn sizeof_len(len: usize) -> usize {
     sizeof_varint(len as u64) + len
 }
 
-/// Computes the binary size of the varint encoded i32
-pub fn sizeof_int32(v: i32) -> usize { unreachable!() 
 
-}
 
-/// Computes the binary size of the varint encoded i64
-pub fn sizeof_int64(v: i64) -> usize { unreachable!() 
 
-}
 
-/// Computes the binary size of the varint encoded uint32
-pub fn sizeof_uint32(v: u32) -> usize { unreachable!() 
 
-}
 
-/// Computes the binary size of the varint encoded uint64
-pub fn sizeof_uint64(v: u64) -> usize { unreachable!() 
 
-}
-
-/// Computes the binary size of the varint encoded sint32
-pub fn sizeof_sint32(v: i32) -> usize { unreachable!() 
-
-}
-
-/// Computes the binary size of the varint encoded sint64
-pub fn sizeof_sint64(v: i64) -> usize { unreachable!() 
-
-}
-
-/// Computes the binary size of the varint encoded bool (always = 1)
-pub fn sizeof_bool(_: bool) -> usize { unreachable!() 
-
-}
-
-/// Computes the binary size of the varint encoded enum
-pub fn sizeof_enum(v: i32) -> usize { unreachable!() 
-
-}

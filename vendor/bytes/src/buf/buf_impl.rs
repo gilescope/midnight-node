@@ -85,10 +85,6 @@ macro_rules! buf_get_impl {
 }
 
 // https://en.wikipedia.org/wiki/Sign_extension
-fn sign_extend(val: u64, nbytes: usize) -> i64 { unreachable!() 
-
-
-}
 
 /// Read bytes from a buffer.
 ///

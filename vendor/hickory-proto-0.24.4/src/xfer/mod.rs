@@ -99,15 +99,6 @@ impl BufDnsStreamHandle {
         (this, receiver)
     }
 
-    /// Associates a different remote address for any responses.
-    ///
-    /// This is mainly useful in server use cases where the incoming address is only known after receiving a packet.
-    pub fn with_remote_addr(&self, remote_addr: SocketAddr) -> Self { unreachable!() 
-
-
-
-
-}
 }
 
 impl DnsStreamHandle for BufDnsStreamHandle {

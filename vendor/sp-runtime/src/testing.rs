@@ -73,17 +73,7 @@ impl From<UintAuthorityId> for u64 {
 }
 
 impl UintAuthorityId {
-	/// Convert this authority ID into a public key.
-	pub fn to_public_key<T: ByteArray>(&self) -> T { unreachable!() 
 
-
-
-}
-
-	/// Set the list of keys returned by the runtime call for all keys of that type.
-	pub fn set_all_keys<T: Into<UintAuthorityId>>(keys: impl IntoIterator<Item = T>) { unreachable!() 
-
-}
 }
 
 impl CryptoType for UintAuthorityId {
@@ -240,16 +230,6 @@ pub type Digest = generic::Digest;
 pub type Header = generic::Header<u64, BlakeTwo256>;
 
 impl Header {
-	/// A new header with the given number and default hash for all other fields.
-	pub fn new_from_number(number: <Self as traits::Header>::Number) -> Self { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 /// Testing block

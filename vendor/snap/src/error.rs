@@ -29,12 +29,6 @@ impl<W> IntoInnerError<W> {
 
 }
 
-    /// Returns the error which caused the call to `into_inner` to fail.
-    ///
-    /// This error was returned when attempting to flush the internal buffer.
-    pub fn into_error(self) -> io::Error { unreachable!() 
-
-}
 
     /// Returns the underlying writer which generated the error.
     ///

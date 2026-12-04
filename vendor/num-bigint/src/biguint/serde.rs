@@ -10,14 +10,6 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 // `cautious` is based on the function of the same name in `serde`, but specialized to `u32`:
 // https://github.com/dtolnay/serde/blob/399ef081ecc36d2f165ff1f6debdcbf6a1dc7efb/serde/src/private/size_hint.rs#L11-L22
-fn cautious(hint: Option<usize>) -> usize { unreachable!() 
-
-
-
-
-
-
-}
 
 impl Serialize for BigUint {
     cfg_digit!(

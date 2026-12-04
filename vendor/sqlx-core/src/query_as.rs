@@ -61,20 +61,6 @@ impl<'q, DB, O, A> QueryAs<'q, DB, O, A>
 where
     DB: Database + HasStatementCache,
 {
-    /// If `true`, the statement will get prepared once and cached to the
-    /// connection's statement cache.
-    ///
-    /// If queried once with the flag set to `true`, all subsequent queries
-    /// matching the one with the flag will use the cached statement until the
-    /// cache is cleared.
-    ///
-    /// If `false`, the prepared statement will be closed after execution.
-    ///
-    /// Default: `true`.
-    pub fn persistent(mut self, value: bool) -> Self { unreachable!() 
-
-
-}
 }
 
 // FIXME: This is very close, nearly 1:1 with `Map`
@@ -366,22 +352,6 @@ where
 
 }
 
-/// Same as [`query_as_with`] but takes arguments as a Result
-#[inline]
-pub fn query_as_with_result<'q, DB, O, A>(
-    sql: &'q str,
-    arguments: Result<A, BoxDynError>,
-) -> QueryAs<'q, DB, O, A>
-where
-    DB: Database,
-    A: IntoArguments<'q, DB>,
-    O: for<'r> FromRow<'r, DB::Row>,
-{ unreachable!() 
-
-
-
-
-}
 
 // Make a SQL query from a statement, that is mapped to a concrete type.
 pub fn query_statement_as<'q, DB, O>(

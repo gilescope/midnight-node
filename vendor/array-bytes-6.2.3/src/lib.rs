@@ -315,80 +315,6 @@ pub enum Error {
 	ParseIntError(core::num::ParseIntError),
 }
 
-/// `&[T]` to `[T; N]`.
-///
-/// # Examples
-/// ```
-/// assert_eq!(array_bytes::slice2array::<_, 8>(&[0; 8]), Ok([0; 8]));
-/// ```
-pub fn slice2array<T, const N: usize>(slice: &[T]) -> Result<[T; N]>
-where
-	T: Copy,
-{ unreachable!() 
-
-}
-
-/// Just like [`slice2array`] but without the checking.
-///
-/// # Examples
-/// ```
-/// assert_eq!(array_bytes::slice2array_unchecked::<_, 8>(&[0; 8]), [0; 8]);
-/// ```
-pub fn slice2array_unchecked<T, const N: usize>(slice: &[T]) -> [T; N]
-where
-	T: Copy,
-{ unreachable!() 
-
-}
-
-/// `&[T]` to `&[T; N]`.
-///
-/// # Examples
-/// ```
-/// assert_eq!(array_bytes::slice2array::<_, 8>(&[0; 8]), Ok(&[0; 8]));
-/// ```
-pub fn slice2array_ref<T, const N: usize>(slice: &[T]) -> Result<&[T; N]>
-where
-	T: Copy,
-{ unreachable!() 
-
-}
-
-/// Just like [`slice2array_ref`] but without the checking.
-///
-/// # Examples
-/// ```
-/// assert_eq!(array_bytes::slice2array_unchecked::<_, 8>(&[0; 8]), &[0; 8]);
-/// ```
-pub fn slice2array_ref_unchecked<T, const N: usize>(slice: &[T]) -> &[T; N]
-where
-	T: Copy,
-{ unreachable!() 
-
-}
-
-/// Prefixes the given element to the given array/slice/vector to make it a fixed-size array of
-/// length `N`.
-///
-/// If the length of the array/slice/vector is already equal to `N`, it returns the
-/// array/slice/vector as a fixed-size array.
-/// If the length of the array/slice/vector is greater than `N`, it returns the first `N` elements
-/// of the array/slice/vector as a fixed-size array.
-/// If the length of the array/slice/vector is less than `N`, it creates a new fixed-size array of
-/// length `N` and copies the array/slice/vector into it, padding the remaining elements with the
-/// given element.
-///
-/// # Examples
-/// ```
-/// assert_eq!(array_bytes::prefix_with::<_, _, 4>([1, 2, 3, 4], 0), [1, 2, 3, 4]);
-/// assert_eq!(array_bytes::prefix_with::<_, _, 4>([1, 2, 3, 4, 5, 6], 0), [1, 2, 3, 4]);
-/// assert_eq!(array_bytes::prefix_with::<_, _, 5>([1, 2, 3], 0), [0, 0, 1, 2, 3]);
-/// ```
-pub fn prefix_with<A, T, const N: usize>(any: A, element: T) -> [T; N]
-where
-	A: AsRef<[T]>,
-	T: Copy,
-{ unreachable!() 
 
 
 
@@ -400,165 +326,6 @@ where
 
 
 
-
-
-}
-
-/// Suffixes the given element to the given array/slice/vector to make it a fixed-size array of
-/// length `N`.
-///
-/// If the length of the array/slice/vector is already equal to `N`, it returns the
-/// array/slice/vector as a fixed-size array.
-/// If the length of the array/slice/vector is greater than `N`, it returns the first `N` elements
-/// of the array/slice/vector as a fixed-size array.
-/// If the length of the array/slice/vector is less than `N`, it creates a new fixed-size array of
-/// length `N` and copies the array/slice/vector into it, padding the remaining elements with the
-/// given element.
-///
-/// # Examples
-/// ```
-/// assert_eq!(array_bytes::suffix_with::<_, _, 4>([1, 2, 3, 4], 0), [1, 2, 3, 4]);
-/// assert_eq!(array_bytes::suffix_with::<_, _, 4>([1, 2, 3, 4, 5, 6], 0), [1, 2, 3, 4]);
-/// assert_eq!(array_bytes::suffix_with::<_, _, 5>([1, 2, 3], 0), [1, 2, 3, 0, 0]);
-/// ```
-pub fn suffix_with<A, T, const N: usize>(any: A, element: T) -> [T; N]
-where
-	A: AsRef<[T]>,
-	T: Copy,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Convert `&[T]` to a type directly.
-///
-/// # Examples
-/// ```
-/// #[derive(Debug, PartialEq)]
-/// struct LJF([u8; 17]);
-/// impl From<[u8; 17]> for LJF {
-/// 	fn from(array: [u8; 17]) -> Self {
-/// 		Self(array)
-/// 	}
-/// }
-///
-/// assert_eq!(
-/// 	array_bytes::slice_n_into::<u8, LJF, 17>(b"Love Jane Forever"),
-/// 	Ok(LJF(*b"Love Jane Forever"))
-/// );
-/// ```
-pub fn slice_n_into<T, V, const N: usize>(slice: &[T]) -> Result<V>
-where
-	T: Copy,
-	V: From<[T; N]>,
-{ unreachable!() 
-
-}
-
-/// Just like [`slice_n_into`] but without the checking.
-///
-/// # Examples
-/// ```
-/// #[derive(Debug, PartialEq)]
-/// struct LJF([u8; 17]);
-/// impl From<[u8; 17]> for LJF {
-/// 	fn from(array: [u8; 17]) -> Self {
-/// 		Self(array)
-/// 	}
-/// }
-///
-/// assert_eq!(
-/// 	array_bytes::slice_n_into_unchecked::<u8, LJF, 17>(b"Love Jane Forever"),
-/// 	LJF(*b"Love Jane Forever")
-/// );
-/// ```
-pub fn slice_n_into_unchecked<T, V, const N: usize>(slice: &[T]) -> V
-where
-	T: Copy,
-	V: From<[T; N]>,
-{ unreachable!() 
-
-}
-
-/// [`Vec<T>`] to `[T; N]`.
-///
-/// # Examples
-/// ```
-/// assert_eq!(array_bytes::vec2array::<_, 8>(vec![0; 8]), Ok([0; 8]));
-/// ```
-pub fn vec2array<T, const N: usize>(vec: Vec<T>) -> Result<[T; N]> { unreachable!() 
-
-}
-
-/// Just like [`vec2array`] but without the checking.
-///
-/// # Examples
-/// ```
-/// assert_eq!(array_bytes::vec2array_unchecked::<_, 8>(vec![0; 8]), [0; 8]);
-/// ```
-pub fn vec2array_unchecked<T, const N: usize>(vec: Vec<T>) -> [T; N] { unreachable!() 
-
-}
-
-/// Convert [`Vec<T>`] to a type directly.
-///
-/// # Examples
-///
-/// ```
-/// #[derive(Debug, PartialEq)]
-/// struct LJF([u8; 17]);
-/// impl From<[u8; 17]> for LJF {
-/// 	fn from(array: [u8; 17]) -> Self {
-/// 		Self(array)
-/// 	}
-/// }
-///
-/// assert_eq!(
-/// 	array_bytes::vec_n_into::<u8, LJF, 17>(b"Love Jane Forever".to_vec()),
-/// 	Ok(LJF(*b"Love Jane Forever"))
-/// );
-/// ```
-pub fn vec_n_into<T, V, const N: usize>(vec: Vec<T>) -> Result<V>
-where
-	V: From<[T; N]>,
-{ unreachable!() 
-
-}
-
-/// Just like [`vec_n_into`] but without the checking.
-///
-/// # Examples
-/// ```
-/// #[derive(Debug, PartialEq)]
-/// struct LJF([u8; 17]);
-/// impl From<[u8; 17]> for LJF {
-/// 	fn from(array: [u8; 17]) -> Self {
-/// 		Self(array)
-/// 	}
-/// }
-///
-/// assert_eq!(
-/// 	array_bytes::vec_n_into_unchecked::<u8, LJF, 17>(b"Love Jane Forever".to_vec()),
-/// 	LJF(*b"Love Jane Forever")
-/// );
-/// ```
-pub fn vec_n_into_unchecked<T, V, const N: usize>(vec: Vec<T>) -> V
-where
-	V: From<[T; N]>,
-{ unreachable!() 
-
-}
 
 /// Convert hex bytes to hex string.
 ///
@@ -584,23 +351,6 @@ pub fn hex_bytes2hex_str(bytes: &[u8]) -> Result<&str> { unreachable!()
 
 }
 
-/// Just like [`hex_bytes2hex_str`] but without the checking.
-///
-/// # Safety
-/// See the [`str::from_utf8_unchecked`].
-///
-/// # Examples
-/// ```
-/// unsafe {
-/// 	assert_eq!(
-/// 		array_bytes::hex_bytes2hex_str_unchecked(b"0x4c6f7665204a616e6520466f7265766572"),
-/// 		"0x4c6f7665204a616e6520466f7265766572",
-/// 	);
-/// }
-/// ```
-pub unsafe fn hex_bytes2hex_str_unchecked(bytes: &[u8]) -> &str { unreachable!() 
-
-}
 
 /// `AsRef<[u8]>` to [`String`].
 ///
@@ -643,21 +393,6 @@ where
 
 }
 
-/// Just like [`hex2array`] but without the checking.
-///
-/// # Examples
-/// ```
-/// assert_eq!(
-/// 	array_bytes::hex2array_unchecked("0x4c6f7665204a616e6520466f7265766572"),
-/// 	*b"Love Jane Forever"
-/// );
-/// ```
-pub fn hex2array_unchecked<H, const N: usize>(hex: H) -> [u8; N]
-where
-	H: AsRef<[u8]>,
-{ unreachable!() 
-
-}
 
 /// `AsRef<[u8]>` to [`Vec<u8>`].
 ///
@@ -691,191 +426,12 @@ where
 	Ok(bytes)
 }
 
-/// Just like [`hex2bytes`] but without checking.
-///
-/// # Examples
-/// ```
-/// assert_eq!(
-/// 	array_bytes::hex2bytes_unchecked("0x4c6f7665204a616e6520466f7265766572"),
-/// 	*b"Love Jane Forever"
-/// );
-/// ```
-pub fn hex2bytes_unchecked<H>(hex: H) -> Vec<u8>
-where
-	H: AsRef<[u8]>,
-{ unreachable!() 
-
-
-
-}
-
-/// `AsRef<[u8]>` to `&[u8]`.
-///
-/// This function will modify the given slice's source and return the revised result.
-///
-/// Return error if:
-/// - length is odd
-/// - encounter invalid hex ascii
-/// - mismatched slice size
-///
-/// # Examples
-/// ```
-/// let mut bytes = [0; 17];
-///
-/// assert_eq!(
-/// 	array_bytes::hex2slice("0x4c6f7665204a616e6520466f7265766572", &mut bytes),
-/// 	Ok(b"Love Jane Forever".as_slice())
-/// );
-/// assert_eq!(bytes, *b"Love Jane Forever");
-/// ```
-pub fn hex2slice<H>(hex: H, slice: &mut [u8]) -> Result<&[u8]>
-where
-	H: AsRef<[u8]>,
-{ unreachable!() 
 
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Just like [`hex2slice`] but without checking.
-///
-/// # Examples
-/// ```
-/// let mut bytes = [0; 17];
-///
-/// assert_eq!(
-/// 	array_bytes::hex2slice_unchecked("0x4c6f7665204a616e6520466f7265766572", &mut bytes),
-/// 	b"Love Jane Forever"
-/// );
-/// assert_eq!(bytes, *b"Love Jane Forever");
-/// ```
-pub fn hex2slice_unchecked<H>(hex: H, slice: &mut [u8]) -> &[u8]
-where
-	H: AsRef<[u8]>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-/// Try to convert `AsRef<[u8]>` to `T` directly, where `T: From<Vec<u8>>`.
-///
-/// # Examples
-/// ```
-/// #[derive(Debug, PartialEq)]
-/// struct LJF(Vec<u8>);
-/// impl From<Vec<u8>> for LJF {
-/// 	fn from(vec: Vec<u8>) -> Self {
-/// 		Self(vec)
-/// 	}
-/// }
-///
-/// assert_eq!(
-/// 	array_bytes::hex_into::<_, LJF>("0x4c6f7665204a616e6520466f7265766572"),
-/// 	Ok(LJF(b"Love Jane Forever".to_vec()))
-/// );
-/// ```
-pub fn hex_into<H, T>(hex: H) -> Result<T>
-where
-	H: AsRef<[u8]>,
-	T: From<Vec<u8>>,
-{ unreachable!() 
-
-}
-
-/// Just like [`hex_into`] but without the checking.
-///
-/// # Examples
-/// ```
-/// #[derive(Debug, PartialEq)]
-/// struct LJF(Vec<u8>);
-/// impl From<Vec<u8>> for LJF {
-/// 	fn from(vec: Vec<u8>) -> Self {
-/// 		Self(vec)
-/// 	}
-/// }
-///
-/// assert_eq!(
-/// 	array_bytes::hex_into_unchecked::<_, LJF>("0x4c6f7665204a616e6520466f7265766572"),
-/// 	LJF(b"Love Jane Forever".to_vec())
-/// );
-/// ```
-pub fn hex_into_unchecked<H, T>(hex: H) -> T
-where
-	H: AsRef<[u8]>,
-	T: From<Vec<u8>>,
-{ unreachable!() 
-
-}
-
-/// Try to convert `AsRef<[u8]>` to `T` directly, where `T: From<[u8; N]>`.
-///
-/// # Examples
-/// ```
-/// #[derive(Debug, PartialEq)]
-/// struct LJF([u8; 17]);
-/// impl From<[u8; 17]> for LJF {
-/// 	fn from(array: [u8; 17]) -> Self {
-/// 		Self(array)
-/// 	}
-/// }
-///
-/// assert_eq!(
-/// 	array_bytes::hex_n_into::<_, LJF, 17>("0x4c6f7665204a616e6520466f7265766572"),
-/// 	Ok(LJF(*b"Love Jane Forever"))
-/// );
-/// ```
-pub fn hex_n_into<H, T, const N: usize>(hex: H) -> Result<T>
-where
-	H: AsRef<[u8]>,
-	T: From<[u8; N]>,
-{ unreachable!() 
-
-}
-
-/// Just like [`hex_n_into`] but without the checking.
-///
-/// # Examples
-/// ```
-/// #[derive(Debug, PartialEq)]
-/// struct LJF([u8; 17]);
-/// impl From<[u8; 17]> for LJF {
-/// 	fn from(array: [u8; 17]) -> Self {
-/// 		Self(array)
-/// 	}
-/// }
-///
-/// assert_eq!(
-/// 	array_bytes::hex_n_into_unchecked::<_, LJF, 17>("0x4c6f7665204a616e6520466f7265766572"),
-/// 	LJF(*b"Love Jane Forever")
-/// );
-/// ```
-pub fn hex_n_into_unchecked<H, T, const N: usize>(hex: H) -> T
-where
-	H: AsRef<[u8]>,
-	T: From<[u8; N]>,
-{ unreachable!() 
-
-}
 
 /// Deserialize hex to `T`, where `T: From<Vec<u8>>`.
 ///
@@ -1033,12 +589,6 @@ fn strip_0x(hex: &[u8]) -> &[u8] {
 	}
 }
 
-fn is_hex_ascii(byte: &u8) -> bool { unreachable!() 
-
-
-
-
-}
 
 fn hex_ascii2digit(hex_ascii: &u8) -> Option<u8> {
 	// Convert to lowercase.
@@ -1060,6 +610,3 @@ fn hex2byte(hex_ascii_1: (&u8, usize), hex_ascii_2: (&u8, usize)) -> Result<u8> 
 	Ok(byte)
 }
 
-fn hex2byte_unchecked(hex_ascii_1: &u8, hex_ascii_2: &u8) -> u8 { unreachable!() 
-
-}

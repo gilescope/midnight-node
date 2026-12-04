@@ -120,41 +120,6 @@ where
 }
 }
 
-/// Verify the existence of `key` and `value` in a given trie root and proof.
-pub fn verify_proof<Hashing, Key, Value>(
-	root: &Hashing::Out,
-	proof: &[u8],
-	key: &Key,
-	value: &Value,
-) -> Result<(), DispatchError>
-where
-	Hashing: sp_core::Hasher,
-	Hashing::Out: Decode,
-	Key: Encode + Decode,
-	Value: Encode + Decode,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

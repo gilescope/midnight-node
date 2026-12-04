@@ -322,10 +322,4 @@ impl RawMutex {
         }
     }
 
-    #[cold]
-    fn bump_slow(&self) { unreachable!() 
-
-
-
-}
 }

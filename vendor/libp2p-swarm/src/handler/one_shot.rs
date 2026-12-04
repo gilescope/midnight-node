@@ -63,31 +63,9 @@ where
 
 }
 
-    /// Returns the number of pending requests.
-    pub fn pending_requests(&self) -> u32 { unreachable!() 
 
-}
 
-    /// Returns a reference to the listen protocol configuration.
-    ///
-    /// > **Note**: If you modify the protocol, modifications will only applies to future inbound
-    /// >           substreams, not the ones already being negotiated.
-    pub fn listen_protocol_ref(&self) -> &SubstreamProtocol<TInbound, ()> { unreachable!() 
 
-}
-
-    /// Returns a mutable reference to the listen protocol configuration.
-    ///
-    /// > **Note**: If you modify the protocol, modifications will only applies to future inbound
-    /// >           substreams, not the ones already being negotiated.
-    pub fn listen_protocol_mut(&mut self) -> &mut SubstreamProtocol<TInbound, ()> { unreachable!() 
-
-}
-
-    /// Opens an outbound substream with `upgrade`.
-    pub fn send_request(&mut self, upgrade: TOutbound) { unreachable!() 
-
-}
 }
 
 impl<TInbound, TOutbound, TEvent> Default for OneShotHandler<TInbound, TOutbound, TEvent>

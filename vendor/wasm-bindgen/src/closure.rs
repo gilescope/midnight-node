@@ -184,9 +184,6 @@ pub type Closure<T> = ScopedClosure<'static, T>;
 // referenced through a raw pointer (borrowed), neither of which is stored inline.
 impl<T: ?Sized> Unpin for ScopedClosure<'_, T> {}
 
-fn _assert_compiles<T>(pin: core::pin::Pin<&mut ScopedClosure<'static, T>>) { unreachable!() 
-
-}
 
 impl<T: ?Sized> Drop for ScopedClosure<'_, T> {
     fn drop(&mut self) { unreachable!() 
@@ -209,10 +206,6 @@ impl<'a, T> ScopedClosure<'a, T>
 where
     T: ?Sized + WasmClosure,
 {
-    /// Obtain a `&JsValue` reference for this closure
-    pub fn as_js_value(&self) -> &JsValue { unreachable!() 
-
-}
 }
 
 /// Methods for creating and managing `'static` closures.
@@ -246,209 +239,6 @@ where
 
 }
 
-    /// Creates a new static owned `ScopedClosure<'static, T>` from the provided
-    /// Rust function, with panic unwind support.
-    ///
-    /// The type parameter `T` determines whether the closure is `Fn` or `FnMut`.
-    ///
-    /// Supports unwind via its UnwindSafe bound when building with panic=unwind.
-    /// Alternatively, pass `Closure::own(AssertUnwindSafe(...))` to assert unwind
-    /// safety, or use [`own_assert_unwind_safe`](Self::own_assert_unwind_safe) or
-    /// [`own_aborting`](Self::own_aborting).
-    ///
-    /// When provided to a JS function as an own value, to be managed by the JS GC.
-    ///
-    /// See [`borrow`](Self::borrow) for creating a borrowed `ScopedClosure` with
-    /// an associated lifetime (defaults to immutable `Fn`).
-    pub fn own<F>(t: F) -> Self
-    where
-        F: IntoWasmClosure<T> + MaybeUnwindSafe + 'static,
-    { unreachable!() 
-
-}
-
-    /// Creates a new owned `'static` closure that aborts on panic.
-    ///
-    /// Unlike [`own`](Self::own), this version does NOT catch panics and does NOT
-    /// require `UnwindSafe`. If the closure panics, the process will abort.
-    ///
-    /// The type parameter `T` determines whether the closure is `Fn` or `FnMut`.
-    ///
-    /// When provided to a JS function as an own value, to be managed by the JS GC.
-    ///
-    /// See [`borrow_aborting`](Self::borrow_aborting) for creating a borrowed
-    /// `ScopedClosure` with an associated lifetime.
-    ///
-    /// **Note: Not unwind safe. Prefer [`own`](Self::own) or `own` with
-    /// [`AssertUnwindSafe`](core::panic::AssertUnwindSafe) when possible.**
-    pub fn own_aborting<F>(t: F) -> Self
-    where
-        F: IntoWasmClosure<T> + 'static,
-    { unreachable!() 
-
-}
-
-    /// Creates a new static owned `ScopedClosure<'static, T>` from the provided
-    /// Rust function, with panic unwind support.
-    ///
-    /// The type parameter `T` determines whether the closure is `Fn` or `FnMut`.
-    ///
-    /// When provided to a JS function as an own value, to be managed by the JS GC.
-    ///
-    /// **Safety: Unwind safety is assumed when using this function, like using
-    /// `AssertUnwindSafe(...)`, this must be verified explicitly.**
-    ///
-    /// See [`borrow_aborting`](Self::borrow_aborting) for creating a borrowed
-    /// `ScopedClosure` with an associated lifetime.
-    pub fn own_assert_unwind_safe<F>(t: F) -> Self
-    where
-        F: IntoWasmClosure<T> + 'static,
-    { unreachable!() 
-
-}
-
-    /// A more direct version of `Closure::new` which creates a `Closure` from
-    /// a `Box<dyn Fn>`/`Box<dyn FnMut>`, which is how it's kept internally.
-    ///
-    /// Supports unwind via its UnwindSafe bound when building with panic=unwind.
-    /// Alternatively, use [`wrap_assert_unwind_safe`](Self::wrap_assert_unwind_safe)
-    /// to assert unwind safety, or use [`wrap_aborting`](Self::wrap_aborting).
-    ///
-    pub fn wrap<F>(data: Box<F>) -> Self
-    where
-        F: IntoWasmClosure<T> + ?Sized + MaybeUnwindSafe,
-    { unreachable!() 
-
-}
-
-    /// A more direct version of `Closure::new` which creates a `Closure` from
-    /// a `Box<dyn Fn>`/`Box<dyn FnMut>`, which is how it's kept internally.
-    ///
-    /// This version aborts on panics.
-    pub fn wrap_aborting<F>(data: Box<F>) -> Self
-    where
-        F: IntoWasmClosure<T> + ?Sized,
-    { unreachable!() 
-
-}
-
-    /// A more direct version of `Closure::new` which creates a `Closure` from
-    /// a `Box<dyn Fn>`/`Box<dyn FnMut>`, which is how it's kept internally.
-    ///
-    /// **Safety: Unwind safety is assumed when using this function, like using
-    /// `AssertUnwindSafe(...)`, this must be verified explicitly.**
-    ///
-    /// This version catches panics when unwinding is available.
-    pub fn wrap_assert_unwind_safe<F>(data: Box<F>) -> Self
-    where
-        F: IntoWasmClosure<T> + ?Sized,
-    { unreachable!() 
-
-}
-
-    fn wrap_maybe_aborting<const UNWIND_SAFE: bool>(
-        data: Box<impl IntoWasmClosure<T> + ?Sized>,
-    ) -> Self { unreachable!() 
-
-
-
-
-
-}
-
-    /// Creates a scoped closure by borrowing an immutable `Fn` closure with
-    /// panic unwind support.
-    ///
-    /// This is the recommended way to pass closures to JavaScript for immediate/
-    /// synchronous use. Unlike [`Closure::own`], this does not require the closure
-    /// to be `'static`, allowing you to capture references to local variables.
-    ///
-    /// Use [`borrow_mut`](Self::borrow_mut) when you need to mutate captured state.
-    ///
-    /// The returned `ScopedClosure<'a, _>` has lifetime `'a` from the closure
-    /// reference, which means it cannot outlive the closure or any data the
-    /// closure captures.
-    ///
-    /// Supports unwind via its UnwindSafe bound when building with panic=unwind.
-    /// Wrap with `AssertUnwindSafe` if necessary to achieve this bound, or
-    /// use [`borrow_assert_unwind_safe`](Self::borrow_assert_unwind_safe) or
-    /// [`borrow_aborting`](Self::borrow_aborting) for non-unwind-safe functions.
-    ///
-    /// The resulting closure can be upcasted to `FnMut` using [`upcast_ref`](crate::Upcast::upcast_ref).
-    ///
-    /// # When to use scoped closures
-    ///
-    /// Use `ScopedClosure::borrow` or `ScopedClosure::borrow_mut` when:
-    /// - JavaScript will call the closure immediately and not retain it
-    /// - You need to capture non-`'static` references
-    /// - You want automatic cleanup when the `ScopedClosure` is dropped
-    ///
-    /// # Closure lifetime
-    ///
-    /// The JavaScript function is only valid while the `ScopedClosure` exists.
-    /// Once dropped, the JavaScript function is invalidated. If JavaScript retains
-    /// a reference and calls it later, it will throw: "closure invoked recursively
-    /// or after being dropped".
-    ///
-    /// Rust's borrow checker ensures `ScopedClosure` cannot outlive the closure's
-    /// captured data, preventing use-after-free bugs.
-    ///
-    /// # Example
-    ///
-    /// ```ignore
-    /// use wasm_bindgen::prelude::*;
-    ///
-    /// #[wasm_bindgen]
-    /// extern "C" {
-    ///     fn call_with_value(cb: &ScopedClosure<dyn Fn(u32)>, value: u32);
-    ///     fn call_fnmut(cb: &ScopedClosure<dyn FnMut(u32)>, value: u32);
-    /// }
-    ///
-    /// let data = vec![1, 2, 3];
-    /// let f = |x| {
-    ///     println!("data len: {}, x: {}", data.len(), x);
-    /// };
-    /// let closure = ScopedClosure::borrow(&f);
-    /// call_with_value(&closure, 42);
-    /// // Can also upcast to FnMut
-    /// call_fnmut(closure.upcast_ref(), 42);
-    /// ```
-    pub fn borrow<'a, F>(t: &'a F) -> ScopedClosure<'a, T::Static>
-    where
-        F: IntoWasmClosureRef<T> + MaybeUnwindSafe + ?Sized,
-    { unreachable!() 
-
-}
-
-    /// Like [`borrow`](Self::borrow), but does not catch panics.
-    ///
-    /// If the closure panics, the process will abort. This variant does not
-    /// require `UnwindSafe`.
-    ///
-    /// **Note: Not unwind safe. Prefer [`borrow`](Self::borrow) or
-    /// [`borrow_assert_unwind_safe`](Self::borrow_assert_unwind_safe) when possible.**
-    pub fn borrow_aborting<'a, F>(t: &'a F) -> ScopedClosure<'a, T::Static>
-    where
-        F: IntoWasmClosureRef<T> + ?Sized,
-    { unreachable!() 
-
-}
-
-    /// Like [`borrow`](Self::borrow), but catches panics without requiring `MaybeUnwindSafe`.
-    ///
-    /// **Safety: Unwind safety is assumed when using this function, like using
-    /// `AssertUnwindSafe(...)`, this must be verified explicitly.**
-    pub fn borrow_assert_unwind_safe<'a, F>(t: &'a F) -> ScopedClosure<'a, T::Static>
-    where
-        F: IntoWasmClosureRef<T> + ?Sized,
-    { unreachable!() 
-
-}
-
-    fn wrap_borrow<'a, F, const UNWIND_SAFE: bool>(t: &'a F) -> ScopedClosure<'a, T::Static>
-    where
-        F: IntoWasmClosureRef<T> + ?Sized,
-    { unreachable!() 
 
 
 
@@ -459,125 +249,12 @@ where
 
 
 
-}
-
-    /// Creates a scoped closure by mutably borrowing a `FnMut` closure.
-    ///
-    /// Use this for closures that need to mutate captured state. For closures that
-    /// don't need mutation, prefer [`borrow`](Self::borrow) which creates an immutable
-    /// `Fn` closure that is more likely to satisfy `UnwindSafe` automatically.
-    ///
-    /// Supports unwind via its UnwindSafe bound when building with panic=unwind.
-    /// Wrap with `AssertUnwindSafe` if necessary to achieve this bound, or
-    /// use [`borrow_mut_assert_unwind_safe`](Self::borrow_mut_assert_unwind_safe) or
-    /// [`borrow_mut_aborting`](Self::borrow_mut_aborting) for non-unwind-safe functions.
-    ///
-    /// See [`borrow`](Self::borrow) for full documentation on scoped closures.
-    ///
-    /// # Example
-    ///
-    /// ```ignore
-    /// use wasm_bindgen::prelude::*;
-    ///
-    /// #[wasm_bindgen]
-    /// extern "C" {
-    ///     fn call_three_times(cb: &ScopedClosure<dyn FnMut(u32)>);
-    /// }
-    ///
-    /// let mut sum = 0;
-    /// let closure = ScopedClosure::borrow_mut(&mut |x: u32| {
-    ///     sum += x;
-    /// });
-    /// call_three_times(&closure);
-    /// // closure dropped, `sum` is accessible again
-    /// assert_eq!(sum, 6); // 1 + 2 + 3
-    /// ```
-    pub fn borrow_mut<'a, F>(t: &'a mut F) -> ScopedClosure<'a, T::Static>
-    where
-        F: IntoWasmClosureRefMut<T> + MaybeUnwindSafe + ?Sized,
-    { unreachable!() 
-
-}
-
-    /// Like [`borrow_mut`](Self::borrow_mut), but does not catch panics.
-    ///
-    /// If the closure panics, the process will abort. This variant does not
-    /// require `UnwindSafe`.
-    ///
-    /// **Note: Not unwind safe. Prefer [`borrow_mut`](Self::borrow_mut) or
-    /// [`borrow_mut_assert_unwind_safe`](Self::borrow_mut_assert_unwind_safe) when possible.**
-    pub fn borrow_mut_aborting<'a, F>(t: &'a mut F) -> ScopedClosure<'a, T::Static>
-    where
-        F: IntoWasmClosureRefMut<T> + ?Sized,
-    { unreachable!() 
-
-}
-
-    /// Like [`borrow_mut`](Self::borrow_mut), but catches panics without requiring `MaybeUnwindSafe`.
-    ///
-    /// **Safety: Unwind safety is assumed when using this function, like using
-    /// `AssertUnwindSafe(...)`, this must be verified explicitly.**
-    pub fn borrow_mut_assert_unwind_safe<'a, F>(t: &'a mut F) -> ScopedClosure<'a, T::Static>
-    where
-        F: IntoWasmClosureRefMut<T> + ?Sized,
-    { unreachable!() 
-
-}
-
-    fn wrap_borrow_mut<'a, F, const UNWIND_SAFE: bool>(t: &'a mut F) -> ScopedClosure<'a, T::Static>
-    where
-        F: IntoWasmClosureRefMut<T> + ?Sized,
-    { unreachable!() 
 
 
 
 
 
 
-
-
-
-
-}
-
-    /// Release memory management of this closure from Rust to the JS GC.
-    ///
-    /// When a `Closure` is dropped it will release the Rust memory and
-    /// invalidate the associated JS closure, but this isn't always desired.
-    /// Some callbacks are alive for the entire duration of the program or for a
-    /// lifetime dynamically managed by the JS GC. This function can be used
-    /// to drop this `Closure` while keeping the associated JS function still
-    /// valid.
-    ///
-    /// If the platform supports weak references, the Rust memory will be
-    /// reclaimed when the JS closure is GC'd. If weak references is not
-    /// supported, this can be dangerous if this function is called many times
-    /// in an application because the memory leak will overwhelm the page
-    /// quickly and crash the wasm.
-    ///
-    /// # Safety Note
-    ///
-    /// This method is only available on `'static` closures. Calling it on a
-    /// borrowed `ScopedClosure` would be unsound because the closure data
-    /// would become invalid when the borrow ends.
-    pub fn into_js_value(self) -> JsValue { unreachable!() 
-
-
-
-}
-
-    /// Same as `mem::forget(self)`.
-    ///
-    /// This can be used to fully relinquish closure ownership to the JS.
-    ///
-    /// # Safety Note
-    ///
-    /// This method is only available on `'static` closures. Calling it on a borrowed
-    /// `ScopedClosure` would be unsound because the closure data would become invalid
-    /// when the borrow ends.
-    pub fn forget(self) { unreachable!() 
-
-}
 
     /// Create a `Closure` from a function that can only be called once.
     ///
@@ -616,89 +293,11 @@ where
 
 }
 
-    /// Create a `Closure` from a function that can only be called once.
-    ///
-    /// Unlike `once`, this version does NOT catch panics and does NOT require `UnwindSafe`.
-    /// If the closure panics, the process will abort.
-    ///
-    /// Use this when:
-    /// - Your closure captures types that aren't `UnwindSafe` (like `Rc<Cell<T>>`)
-    /// - You don't need panic catching across the JS boundary
-    /// - You prefer abort-on-panic behavior
-    ///
-    /// Since we have no way of enforcing that JS cannot attempt to call this
-    /// `FnOnce(A...) -> R` more than once, this produces a `Closure<dyn FnMut(A...)
-    /// -> R>` that will dynamically throw a JavaScript error if called more
-    /// than once.
-    ///
-    /// **Note: Not unwind safe. Prefer [`once`](Self::once) or `once` with
-    /// [`AssertUnwindSafe`](core::panic::AssertUnwindSafe) when possible.**
-    ///
-    /// Note: the `A` and `R` type parameters are here just for backward compat
-    /// and will be removed in the future.
-    pub fn once_aborting<F, A, R>(fn_once: F) -> Self
-    where
-        F: WasmClosureFnOnceAbort<T, A, R>,
-    { unreachable!() 
 
-}
-
-    /// Create a `Closure` from a function that can only be called once,
-    /// with panic unwind support.
-    ///
-    /// **Safety: Unwind safety is assumed when using this function, like using
-    /// `AssertUnwindSafe(...)`, this must be verified explicitly.**
-    ///
-    /// Use this when:
-    /// - Your closure captures types that aren't `UnwindSafe` (like `Rc<Cell<T>>`)
-    /// - You still want panics to be caught and converted to JS exceptions
-    ///
-    /// Since we have no way of enforcing that JS cannot attempt to call this
-    /// `FnOnce(A...) -> R` more than once, this produces a `Closure<dyn FnMut(A...)
-    /// -> R>` that will dynamically throw a JavaScript error if called more
-    /// than once.
-    ///
-    /// Note: the `A` and `R` type parameters are here just for backward compat
-    /// and will be removed in the future.
-    pub fn once_assert_unwind_safe<F, A, R>(fn_once: F) -> Self
-    where
-        F: WasmClosureFnOnceAbort<T, A, R>,
-    { unreachable!() 
-
-}
 
     // TODO: Update once closures to be generated on construction as once
     // closures instead of using wrap(). Then we can share the same into_js()
     // function between all closures, and deprecate this method.
-    /// Convert a `FnOnce(A...) -> R` into a JavaScript `Function` object.
-    ///
-    /// If the JavaScript function is invoked more than once, it will throw an
-    /// exception.
-    ///
-    /// Unlike `Closure::once`, this does *not* return a `Closure` that can be
-    /// dropped before the function is invoked to deallocate the closure. The
-    /// only way the `FnOnce` is deallocated is by calling the JavaScript
-    /// function. If the JavaScript function is never called then the `FnOnce`
-    /// and everything it closes over will leak.
-    ///
-    /// ```rust,ignore
-    /// use wasm_bindgen::{prelude::*, JsCast};
-    ///
-    /// let f = Closure::once_into_js(move || {
-    ///     // ...
-    /// });
-    ///
-    /// assert!(f.is_instance_of::<js_sys::Function>());
-    /// ```
-    ///
-    /// Note: the `A` and `R` type parameters are here just for backward compat
-    /// and will be removed in the future.
-    pub fn once_into_js<F, A, R>(fn_once: F) -> JsValue
-    where
-        F: WasmClosureFnOnce<T, A, R> + MaybeUnwindSafe,
-    { unreachable!() 
-
-}
 }
 
 /// A trait for converting an `FnOnce(A...) -> R` into a `FnMut(A...) -> R` that
@@ -885,21 +484,6 @@ where
 }
 }
 
-fn _check() { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl<T> fmt::Debug for ScopedClosure<'_, T>
 where

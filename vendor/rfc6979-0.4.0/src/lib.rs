@@ -53,37 +53,6 @@ use hmac::{
 /// Array of bytes representing a scalar serialized as a big endian integer.
 pub type ByteArray<Size> = GenericArray<u8, Size>;
 
-/// Deterministically generate ephemeral scalar `k`.
-///
-/// Accepts the following parameters and inputs:
-///
-/// - `x`: secret key
-/// - `n`: field modulus
-/// - `h`: hash/digest of input message: must be reduced modulo `n` in advance
-/// - `data`: additional associated data, e.g. CSRNG output used as added entropy
-#[inline]
-pub fn generate_k<D, N>(
-    x: &ByteArray<N>,
-    n: &ByteArray<N>,
-    h: &ByteArray<N>,
-    data: &[u8],
-) -> ByteArray<N>
-where
-    D: Digest + BlockSizeUser + FixedOutput<OutputSize = N> + FixedOutputReset,
-    N: ArrayLength<u8>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Internal implementation of `HMAC_DRBG` as described in NIST SP800-90A.
 ///

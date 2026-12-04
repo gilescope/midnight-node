@@ -387,31 +387,7 @@ impl Fp6 {
         Fp2(self.0.fp2[2])
     }
 
-    /// Multiply by quadratic nonresidue v.
-    pub fn mul_by_nonresidue(&mut self) { unreachable!() 
 
-
-
-
-
-
-}
-
-    pub fn frobenius_map(&mut self, power: usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

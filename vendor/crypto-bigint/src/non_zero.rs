@@ -147,15 +147,7 @@ impl<T> NonZero<T>
 where
     T: Zero + One + CtAssign + Encoding,
 {
-    /// Decode from big endian bytes.
-    pub fn from_be_bytes(bytes: T::Repr) -> CtOption<Self> { unreachable!() 
 
-}
-
-    /// Decode from little endian bytes.
-    pub fn from_le_bytes(bytes: T::Repr) -> CtOption<Self> { unreachable!() 
-
-}
 }
 
 impl<T> ConstOne for NonZero<T>
@@ -403,10 +395,6 @@ impl<T: AsRef<UintRef> + ?Sized> NonZero<T> {
 }
 
 impl<T: ToUnsigned + ?Sized> NonZero<T> {
-    /// Convert from a reference into an owned `NonZero<T: Unsigned>`.
-    pub fn to_unsigned(&self) -> NonZero<T::Unsigned> { unreachable!() 
-
-}
 }
 
 #[cfg(feature = "hybrid-array")]

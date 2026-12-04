@@ -378,14 +378,6 @@ impl<T> Slab<T> {
 
 }
 
-    /// Returns a new slab with the provided configuration parameters.
-    pub fn new_with_config<C: cfg::Config>() -> Slab<T, C> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<T, C: cfg::Config> Slab<T, C> {
@@ -429,42 +421,6 @@ impl<T, C: cfg::Config> Slab<T, C> {
 
 }
 
-    /// Return a handle to a vacant entry allowing for further manipulation.
-    ///
-    /// This function is useful when creating values that must contain their
-    /// slab index. The returned [`VacantEntry`] reserves a slot in the slab and
-    /// is able to return the index of the entry.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use sharded_slab::Slab;
-    /// let mut slab = Slab::new();
-    ///
-    /// let hello = {
-    ///     let entry = slab.vacant_entry().unwrap();
-    ///     let key = entry.key();
-    ///
-    ///     entry.insert((key, "hello"));
-    ///     key
-    /// };
-    ///
-    /// assert_eq!(hello, slab.get(hello).unwrap().0);
-    /// assert_eq!("hello", slab.get(hello).unwrap().1);
-    /// ```
-    pub fn vacant_entry(&self) -> Option<VacantEntry<'_, T, C>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Remove the value at the given index in the slab, returning `true` if a
     /// value was removed.
@@ -524,71 +480,6 @@ impl<T, C: cfg::Config> Slab<T, C> {
 
 }
 
-    /// Removes the value associated with the given key from the slab, returning
-    /// it.
-    ///
-    /// If the slab does not contain a value for that key, `None` is returned
-    /// instead.
-    ///
-    /// If the value associated with the given key is currently being
-    /// accessed by another thread, this method will block the current thread
-    /// until the item is no longer accessed. If this is not desired, use
-    /// [`remove`] instead.
-    ///
-    /// **Note**: This method blocks the calling thread by spinning until the
-    /// currently outstanding references are released. Spinning for long periods
-    /// of time can result in high CPU time and power consumption. Therefore,
-    /// `take` should only be called when other references to the slot are
-    /// expected to be dropped soon (e.g., when all accesses are relatively
-    /// short).
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// let slab = sharded_slab::Slab::new();
-    /// let key = slab.insert("hello world").unwrap();
-    ///
-    /// // Remove the item from the slab, returning it.
-    /// assert_eq!(slab.take(key), Some("hello world"));
-    ///
-    /// // Now, the slot is empty.
-    /// assert!(!slab.contains(key));
-    /// ```
-    ///
-    /// ```rust
-    /// use std::sync::Arc;
-    ///
-    /// let slab = Arc::new(sharded_slab::Slab::new());
-    /// let key = slab.insert("hello world").unwrap();
-    ///
-    /// let slab2 = slab.clone();
-    /// let thread2 = std::thread::spawn(move || {
-    ///     // Depending on when this thread begins executing, the item may
-    ///     // or may not have already been removed...
-    ///     if let Some(item) = slab2.get(key) {
-    ///         assert_eq!(item, "hello world");
-    ///     }
-    /// });
-    ///
-    /// // The item will only be removed when the other thread finishes
-    /// // accessing it.
-    /// assert_eq!(slab.take(key), Some("hello world"));
-    ///
-    /// thread2.join().unwrap();
-    /// assert!(!slab.contains(key));
-    /// ```
-    /// [`remove`]: Slab::remove
-    pub fn take(&self, idx: usize) -> Option<T> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Return a reference to the value associated with the given key.
     ///
@@ -622,144 +513,8 @@ impl<T, C: cfg::Config> Slab<T, C> {
 
 }
 
-    /// Return an owned reference to the value at the given index.
-    ///
-    /// If the slab does not contain a value for the given key, `None` is
-    /// returned instead.
-    ///
-    /// Unlike [`get`], which borrows the slab, this method _clones_ the [`Arc`]
-    /// around the slab. This means that the returned [`OwnedEntry`] can be held
-    /// for an arbitrary lifetime. However,  this method requires that the slab
-    /// itself be wrapped in an `Arc`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use sharded_slab::Slab;
-    /// use std::sync::Arc;
-    ///
-    /// let slab: Arc<Slab<&'static str>> = Arc::new(Slab::new());
-    /// let key = slab.insert("hello world").unwrap();
-    ///
-    /// // Look up the created key, returning an `OwnedEntry`.
-    /// let value = slab.clone().get_owned(key).unwrap();
-    ///
-    /// // Now, the original `Arc` clone of the slab may be dropped, but the
-    /// // returned `OwnedEntry` can still access the value.
-    /// assert_eq!(value, "hello world");
-    /// ```
-    ///
-    /// Unlike [`Entry`], an `OwnedEntry` may be stored in a struct which must live
-    /// for the `'static` lifetime:
-    ///
-    /// ```
-    /// # use sharded_slab::Slab;
-    /// use sharded_slab::OwnedEntry;
-    /// use std::sync::Arc;
-    ///
-    /// pub struct MyStruct {
-    ///     entry: OwnedEntry<&'static str>,
-    ///     // ... other fields ...
-    /// }
-    ///
-    /// // Suppose this is some arbitrary function which requires a value that
-    /// // lives for the 'static lifetime...
-    /// fn function_requiring_static<T: 'static>(t: &T) {
-    ///     // ... do something extremely important and interesting ...
-    /// }
-    ///
-    /// let slab: Arc<Slab<&'static str>> = Arc::new(Slab::new());
-    /// let key = slab.insert("hello world").unwrap();
-    ///
-    /// // Look up the created key, returning an `OwnedEntry`.
-    /// let entry = slab.clone().get_owned(key).unwrap();
-    /// let my_struct = MyStruct {
-    ///     entry,
-    ///     // ...
-    /// };
-    ///
-    /// // We can use `my_struct` anywhere where it is required to have the
-    /// // `'static` lifetime:
-    /// function_requiring_static(&my_struct);
-    /// ```
-    ///
-    /// [`OwnedEntry`]s may be sent between threads:
-    ///
-    /// ```
-    /// # use sharded_slab::Slab;
-    /// use std::{thread, sync::Arc};
-    ///
-    /// let slab: Arc<Slab<&'static str>> = Arc::new(Slab::new());
-    /// let key = slab.insert("hello world").unwrap();
-    ///
-    /// // Look up the created key, returning an `OwnedEntry`.
-    /// let value = slab.clone().get_owned(key).unwrap();
-    ///
-    /// thread::spawn(move || {
-    ///     assert_eq!(value, "hello world");
-    ///     // ...
-    /// }).join().unwrap();
-    /// ```
-    ///
-    /// [`get`]: Slab::get
-    /// [`Arc`]: std::sync::Arc
-    pub fn get_owned(self: Arc<Self>, key: usize) -> Option<OwnedEntry<T, C>> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns `true` if the slab contains a value for the given key.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// let slab = sharded_slab::Slab::new();
-    ///
-    /// let key = slab.insert("hello world").unwrap();
-    /// assert!(slab.contains(key));
-    ///
-    /// slab.take(key).unwrap();
-    /// assert!(!slab.contains(key));
-    /// ```
-    pub fn contains(&self, key: usize) -> bool { unreachable!() 
-
-}
-
-    /// Returns an iterator over all the items in the slab.
-    ///
-    /// Because this iterator exclusively borrows the slab (i.e. it holds an
-    /// `&mut Slab<T>`), elements will not be added or removed while the
-    /// iteration is in progress.
-    pub fn unique_iter(&mut self) -> iter::UniqueIter<'_, T, C> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T> Default for Slab<T> {

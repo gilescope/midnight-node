@@ -28,22 +28,9 @@ pub struct ExternRefHostDataTable {
 #[repr(transparent)]
 pub struct ExternRefHostDataId(Id);
 
-fn deref_box<T: ?Sized>(b: &Box<T>) -> &T { unreachable!() 
 
-}
-
-fn deref_box_mut<T: ?Sized>(b: &mut Box<T>) -> &mut T { unreachable!() 
-
-}
 
 impl ExternRefHostDataTable {
-    /// Allocate a new `externref` host data value.
-    pub fn alloc(&mut self, value: Box<dyn Any + Send + Sync>) -> ExternRefHostDataId { unreachable!() 
-
-
-
-
-}
 
     /// Deallocate an `externref` host data value.
     pub fn dealloc(&mut self, id: ExternRefHostDataId) -> Box<dyn Any + Send + Sync> { unreachable!() 

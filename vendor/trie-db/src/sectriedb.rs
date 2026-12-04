@@ -40,15 +40,7 @@ where
 
 }
 
-	/// Get a reference to the underlying raw `TrieDB` struct.
-	pub fn raw(&self) -> &TrieDB<'db, 'cache, L> { unreachable!() 
 
-}
-
-	/// Get a mutable reference to the underlying raw `TrieDB` struct.
-	pub fn raw_mut(&mut self) -> &mut TrieDB<'db, 'cache, L> { unreachable!() 
-
-}
 }
 
 impl<'db, 'cache, L> Trie<L> for SecTrieDB<'db, 'cache, L>

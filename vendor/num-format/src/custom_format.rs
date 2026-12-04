@@ -39,31 +39,13 @@ pub struct CustomFormat {
 }
 
 impl CustomFormat {
-    /// Constructs a [`CustomFormatBuilder`].
-    ///
-    /// [`CustomFormatBuilder`]: struct.CustomFormatBuilder.html
-    pub fn builder() -> CustomFormatBuilder { unreachable!() 
 
-}
-
-    /// Turns `self` into a [`CustomFormatBuilder`].
-    ///
-    /// [`CustomFormatBuilder`]: struct.CustomFormatBuilder.html
-    pub fn into_builder(self) -> CustomFormatBuilder { unreachable!() 
-
-}
 
     /// Returns this format's representation of decimal points.
     pub fn decimal(&self) -> &str { unreachable!() 
 
 }
 
-    /// Returns this format's [`Grouping`], which governs how digits are separated (see [`Grouping`]).
-    ///
-    /// [`Grouping`]: enum.Grouping.html
-    pub fn grouping(&self) -> Grouping { unreachable!() 
-
-}
 
     /// Returns this format's representation of infinity.
     pub fn infinity(&self) -> &str { unreachable!() 

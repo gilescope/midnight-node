@@ -179,31 +179,7 @@ impl<Hasher: Hash> BenchmarkingState<Hasher> {
 
 }
 
-	/// Get the proof recorder for this state
-	pub fn recorder(&self) -> Option<sp_trie::recorder::Recorder<Hasher>> { unreachable!() 
 
-}
-
-	fn reopen(&self) -> Result<(), String> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	
 

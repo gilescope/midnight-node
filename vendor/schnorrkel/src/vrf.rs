@@ -201,13 +201,6 @@ impl PublicKey {
         vrf_malleable_hash(t.transcript_with_malleability_addressed(self))
     }
 
-    /// Pair a non-malleable VRF output with the hash of the given transcript.
-    pub fn vrf_attach_hash<T>(&self, output: VRFPreOut, t: T) -> SignatureResult<VRFInOut>
-    where
-        T: VRFSigningTranscript,
-    { unreachable!() 
-
-}
 }
 
 /// VRF pre-output, possibly unverified.
@@ -296,16 +289,6 @@ impl SecretKey {
         VRFInOut { input, output }
     }
 
-    /// Evaluate the VRF-like multiplication on a compressed point,
-    /// useful for proving key exchanges, OPRFs, or sequential VRFs.
-    ///
-    /// We caution that such protocols could provide signing oracles
-    /// and note that `vrf_create_from_point` cannot check for
-    /// problematic inputs like `attach_input_hash` does.
-    pub fn vrf_create_from_compressed_point(&self, input: &VRFPreOut) -> SignatureResult<VRFInOut> { unreachable!() 
-
-
-}
 }
 
 impl Keypair {
@@ -316,10 +299,6 @@ impl Keypair {
 }
 
 impl VRFInOut {
-    /// VRF output point bytes for serialization.
-    pub fn as_output_bytes(&self) -> &[u8; 32] { unreachable!() 
-
-}
 
     /// VRF output point bytes for serialization.
     pub fn to_preout(&self) -> VRFPreOut {
@@ -359,14 +338,6 @@ impl VRFInOut {
         seed
     }
 
-    /// VRF output converted into any `SeedableRng`.
-    ///
-    /// If you are not the signer then you must verify the VRF before calling this method.
-    ///
-    /// We expect most users would prefer the less generic `VRFInOut::make_chacharng` method.
-    pub fn make_rng<R: rand_core::SeedableRng>(&self, context: &[u8]) -> R { unreachable!() 
-
-}
 
     /// VRF output converted into a `ChaChaRng`.
     ///
@@ -615,24 +586,6 @@ impl VRFProofBatchable {
         }
     }
 
-    /// Return the shortened `VRFProof` for retransmitting in non-batched situations
-    ///
-    /// TODO: Avoid the error path here by avoiding decompressing,
-    /// either locally here, or more likely by decompressing
-    /// `VRFPreOut` in deserialization.
-    pub fn shorten_vrf<T>(
-        &self,
-        public: &PublicKey,
-        t: T,
-        out: &VRFPreOut,
-    ) -> SignatureResult<VRFProof>
-    where
-        T: VRFSigningTranscript,
-    { unreachable!() 
-
-
-
-}
 }
 
 serde_boilerplate!(VRFProofBatchable);
@@ -675,78 +628,9 @@ impl Keypair {
         (VRFProof { c, s }, VRFProofBatchable { R, Hr, s })
     }
 
-    /// Run VRF on one single input transcript, producing the outpus
-    /// and corresponding short proof.
-    ///
-    /// There are schemes like Ouroboros Praos in which nodes evaluate
-    /// VRFs repeatedly until they win some contest.  In these case,
-    /// you should probably use vrf_sign_n_check to gain access to the
-    /// `VRFInOut` from `vrf_create_hash` first, and then avoid computing
-    /// the proof whenever you do not win.
-    pub fn vrf_sign<T>(&self, t: T) -> (VRFInOut, VRFProof, VRFProofBatchable)
-    where
-        T: VRFSigningTranscript,
-    { unreachable!() 
-
-
-}
-
-    /// Run VRF on one single input transcript and an extra message transcript,
-    /// producing the outpus and corresponding short proof.
-    pub fn vrf_sign_extra<T, E>(&self, t: T, extra: E) -> (VRFInOut, VRFProof, VRFProofBatchable)
-    where
-        T: VRFSigningTranscript,
-        E: SigningTranscript,
-    { unreachable!() 
 
 
 
-}
-
-    /// Run VRF on one single input transcript, producing the outpus
-    /// and corresponding short proof only if the result first passes
-    /// some check.
-    ///
-    /// There are schemes like Ouroboros Praos in which nodes evaluate
-    /// VRFs repeatedly until they win some contest.  In these case,
-    /// you might use this function to short circuit computing the full
-    /// proof.
-    pub fn vrf_sign_after_check<T, F>(
-        &self,
-        t: T,
-        mut check: F,
-    ) -> Option<(VRFInOut, VRFProof, VRFProofBatchable)>
-    where
-        T: VRFSigningTranscript,
-        F: FnMut(&VRFInOut) -> bool,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Run VRF on one single input transcript, producing the outpus
-    /// and corresponding short proof only if the result first passes
-    /// some check, which itself returns an extra message transcript.
-    pub fn vrf_sign_extra_after_check<T, E, F>(
-        &self,
-        t: T,
-        mut check: F,
-    ) -> Option<(VRFInOut, VRFProof, VRFProofBatchable)>
-    where
-        T: VRFSigningTranscript,
-        E: SigningTranscript,
-        F: FnMut(&VRFInOut) -> Option<E>,
-    { unreachable!() 
-
-
-
-
-}
 
     /// Run VRF on several input transcripts, producing their outputs
     /// and a common short proof.
@@ -851,32 +735,7 @@ impl PublicKey {
         }
     }
 
-    /// Verify VRF proof for one single input transcript and corresponding output.
-    pub fn vrf_verify<T: VRFSigningTranscript>(
-        &self,
-        t: T,
-        out: &VRFPreOut,
-        proof: &VRFProof,
-    ) -> SignatureResult<(VRFInOut, VRFProofBatchable)> { unreachable!() 
 
-}
-
-    /// Verify VRF proof for one single input transcript and corresponding output.
-    pub fn vrf_verify_extra<T, E>(
-        &self,
-        t: T,
-        out: &VRFPreOut,
-        proof: &VRFProof,
-        extra: E,
-    ) -> SignatureResult<(VRFInOut, VRFProofBatchable)>
-    where
-        T: VRFSigningTranscript,
-        E: SigningTranscript,
-    { unreachable!() 
-
-
-
-}
 
     /// Verify a common VRF short proof for several input transcripts and corresponding outputs.
     #[cfg(feature = "alloc")]

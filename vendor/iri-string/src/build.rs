@@ -464,79 +464,8 @@ impl<'a> Builder<'a> {
 // let qux = builder.qux("qux").build();
 // ```
 impl<'a> Builder<'a> {
-    /// Sets the scheme.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::build::Builder;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let mut builder = Builder::new();
-    /// builder.scheme("foo");
-    ///
-    /// let iri = builder.build::<IriReferenceStr>()?;
-    /// # #[cfg(feature = "alloc")] {
-    /// assert_eq!(iri.to_string(), "foo:");
-    /// # }
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    pub fn scheme(&mut self, v: &'a str) { unreachable!() 
 
-}
 
-    /// Unsets the scheme.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::build::Builder;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let mut builder = Builder::new();
-    /// builder.scheme("foo");
-    /// builder.unset_scheme();
-    ///
-    /// let iri = builder.build::<IriReferenceStr>()?;
-    /// # #[cfg(feature = "alloc")] {
-    /// assert_eq!(iri.to_string(), "");
-    /// # }
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    pub fn unset_scheme(&mut self) { unreachable!() 
-
-}
-
-    /// Sets the path.
-    ///
-    /// Note that no methods are provided to "unset" path since every IRI
-    /// references has a path component (although it can be empty).
-    /// If you want to "unset" the path, just set the empty string.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::build::Builder;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let mut builder = Builder::new();
-    /// builder.path("foo/bar");
-    ///
-    /// let iri = builder.build::<IriReferenceStr>()?;
-    /// # #[cfg(feature = "alloc")] {
-    /// assert_eq!(iri.to_string(), "foo/bar");
-    /// # }
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    pub fn path(&mut self, v: &'a str) { unreachable!() 
-
-}
 
     
 
@@ -544,182 +473,9 @@ impl<'a> Builder<'a> {
 
 
 
-    /// Unsets the authority.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::build::Builder;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let mut builder = Builder::new();
-    /// builder.host("example.com");
-    /// builder.unset_authority();
-    ///
-    /// let iri = builder.build::<IriReferenceStr>()?;
-    /// # #[cfg(feature = "alloc")] {
-    /// assert_eq!(iri.to_string(), "");
-    /// # }
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    pub fn unset_authority(&mut self) { unreachable!() 
 
-}
 
-    /// Sets the userinfo.
-    ///
-    /// `userinfo` component always have `user` part (but it can be empty).
-    ///
-    /// Note that `("", None)` is considered as an empty userinfo, rather than
-    /// unset userinfo.
-    /// Also note that the user part cannot have colon characters.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::build::Builder;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let mut builder = Builder::new();
-    /// builder.userinfo("user:pass");
-    ///
-    /// let iri = builder.build::<IriReferenceStr>()?;
-    /// # #[cfg(feature = "alloc")] {
-    /// assert_eq!(iri.to_string(), "//user:pass@");
-    /// # }
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// You can specify `(user, password)` pair.
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::build::Builder;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let mut builder = Builder::new();
-    ///
-    /// builder.userinfo(("user", Some("pass")));
-    /// # #[cfg(feature = "alloc")] {
-    /// assert_eq!(
-    ///     builder.clone().build::<IriReferenceStr>()?.to_string(),
-    ///     "//user:pass@"
-    /// );
-    /// # }
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// `("", None)` is considered as an empty userinfo.
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::build::Builder;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let mut builder = Builder::new();
-    /// builder.userinfo(("", None));
-    ///
-    /// let iri = builder.build::<IriReferenceStr>()?;
-    /// # #[cfg(feature = "alloc")] {
-    /// assert_eq!(iri.to_string(), "//@");
-    /// # }
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    pub fn userinfo<T: Into<UserinfoBuilder<'a>>>(&mut self, v: T) { unreachable!() 
 
-}
-
-    /// Unsets the port.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::build::Builder;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let mut builder = Builder::new();
-    /// builder.userinfo("user:pass");
-    /// // Note that this does not unset the entire authority.
-    /// // Now empty authority is set.
-    /// builder.unset_userinfo();
-    ///
-    /// let iri = builder.build::<IriReferenceStr>()?;
-    /// # #[cfg(feature = "alloc")] {
-    /// assert_eq!(iri.to_string(), "//");
-    /// # }
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    pub fn unset_userinfo(&mut self) { unreachable!() 
-
-}
-
-    /// Sets the reg-name or IP address (i.e. host) without port.
-    ///
-    /// Note that no methods are provided to "unset" host.
-    /// Depending on your situation, set empty string as a reg-name, or unset
-    /// the authority entirely by [`unset_authority`][`Self::unset_authority`]
-    /// method.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::build::Builder;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let mut builder = Builder::new();
-    /// builder.host("example.com");
-    ///
-    /// let iri = builder.build::<IriReferenceStr>()?;
-    /// # #[cfg(feature = "alloc")] {
-    /// assert_eq!(iri.to_string(), "//example.com");
-    /// # }
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// The builder does **not** convert or encode the values automatically, so
-    /// the caller need to encode the host by yourself if they won't be valid
-    /// without additional encoding.
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::build::Builder;
-    /// use iri_string::percent_encode::PercentEncodedForUri;
-    /// use iri_string::types::UriReferenceStr;
-    ///
-    /// let mut builder = Builder::new();
-    /// builder.host("\u{03B1}.example.com");
-    /// assert!(
-    ///     builder.build::<UriReferenceStr>().is_err(),
-    ///     "a URI cannot have non-ASCII characters"
-    /// );
-    ///
-    /// let mut builder = Builder::new();
-    /// // Encode by yourself.
-    /// //
-    /// // Using percent-encoding here, but of course you can use another
-    /// // encoding such as IDNA.
-    /// let encoded_host =
-    ///     PercentEncodedForUri::from_reg_name("\u{03B1}.example.com")
-    ///         .to_string();
-    /// assert_eq!(encoded_host, "%CE%B1.example.com");
-    /// builder.host(&encoded_host);
-    /// let uri = builder.build::<UriReferenceStr>()?;
-    /// # #[cfg(feature = "alloc")] {
-    /// assert_eq!(uri.to_string(), "//%CE%B1.example.com");
-    /// # }
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    pub fn host(&mut self, v: &'a str) { unreachable!() 
-
-}
 
     /// Sets the IP address as a host.
     ///
@@ -752,57 +508,7 @@ impl<'a> Builder<'a> {
 
 }
 
-    /// Sets the port.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::build::Builder;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let mut builder = Builder::new();
-    /// builder.port(80_u16);
-    /// // Accepts other types that implements `Into<PortBuilder<'a>>`.
-    /// //builder.port(80_u8);
-    /// //builder.port("80");
-    ///
-    /// let iri = builder.build::<IriReferenceStr>()?;
-    /// # #[cfg(feature = "alloc")] {
-    /// assert_eq!(iri.to_string(), "//:80");
-    /// # }
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    pub fn port<T: Into<PortBuilder<'a>>>(&mut self, v: T) { unreachable!() 
 
-}
-
-    /// Unsets the port.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::build::Builder;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let mut builder = Builder::new();
-    /// builder.port(80_u16);
-    /// // Note that this does not unset the entire authority.
-    /// // Now empty authority is set.
-    /// builder.unset_port();
-    ///
-    /// let iri = builder.build::<IriReferenceStr>()?;
-    /// # #[cfg(feature = "alloc")] {
-    /// assert_eq!(iri.to_string(), "//");
-    /// # }
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    pub fn unset_port(&mut self) { unreachable!() 
-
-}
 
     /// Sets the query.
     ///
@@ -829,29 +535,6 @@ impl<'a> Builder<'a> {
 
 }
 
-    /// Unsets the query.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::build::Builder;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let mut builder = Builder::new();
-    /// builder.query("q=example");
-    /// builder.unset_query();
-    ///
-    /// let iri = builder.build::<IriReferenceStr>()?;
-    /// # #[cfg(feature = "alloc")] {
-    /// assert_eq!(iri.to_string(), "");
-    /// # }
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    pub fn unset_query(&mut self) { unreachable!() 
-
-}
 
     /// Sets the fragment.
     ///
@@ -878,62 +561,7 @@ impl<'a> Builder<'a> {
 
 }
 
-    /// Unsets the fragment.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::build::Builder;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let mut builder = Builder::new();
-    /// builder.fragment("anchor");
-    /// builder.unset_fragment();
-    ///
-    /// let iri = builder.build::<IriReferenceStr>()?;
-    /// # #[cfg(feature = "alloc")] {
-    /// assert_eq!(iri.to_string(), "");
-    /// # }
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    pub fn unset_fragment(&mut self) { unreachable!() 
 
-}
-
-    /// Stop normalizing the result.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::validate::Error;
-    /// use iri_string::build::Builder;
-    /// use iri_string::types::IriReferenceStr;
-    ///
-    /// let mut builder = Builder::new();
-    /// builder.scheme("http");
-    /// // `%75%73%65%72` is "user".
-    /// builder.userinfo("%75%73%65%72");
-    /// builder.host("EXAMPLE.COM");
-    /// builder.port("");
-    /// builder.path("/foo/../%2e%2e/bar/%2e/baz/.");
-    ///
-    /// builder.unset_normalize();
-    ///
-    /// let iri = builder.build::<IriReferenceStr>()?;
-    /// # #[cfg(feature = "alloc")] {
-    /// assert_eq!(
-    ///     iri.to_string(),
-    ///     "http://%75%73%65%72@EXAMPLE.COM:/foo/../%2e%2e/bar/%2e/baz/."
-    /// );
-    /// # }
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    pub fn unset_normalize(&mut self) { unreachable!() 
-
-}
 
     /// Normalizes the result using RFC 3986 syntax-based normalization and
     /// WHATWG URL Standard algorithm.

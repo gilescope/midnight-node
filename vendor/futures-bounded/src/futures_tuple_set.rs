@@ -59,9 +59,6 @@ where
 
 }
 
-    pub fn poll_ready_unpin(&mut self, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
-
-}
 
     pub fn poll_unpin(&mut self, cx: &mut Context<'_>) -> Poll<(Result<O, Timeout>, D)> {
         let (id, res) = ready!(self.inner.poll_unpin(cx));

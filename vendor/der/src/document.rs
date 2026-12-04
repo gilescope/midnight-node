@@ -68,23 +68,7 @@ impl Document {
 
 }
 
-    /// Try to decode the inner ASN.1 DER message contained in this
-    /// [`Document`] as the given type.
-    ///
-    /// # Errors
-    /// If a decoding error occurred.
-    pub fn decode_msg<'a, T: Decode<'a>>(&'a self) -> Result<T, T::Error> { unreachable!() 
 
-}
-
-    /// Encode the provided type as ASN.1 DER, storing the resulting encoded DER
-    /// as a [`Document`].
-    ///
-    /// # Errors
-    /// If an encoding error occurred.
-    pub fn encode_msg<T: Encode>(msg: &T) -> Result<Self, Error> { unreachable!() 
-
-}
 
     /// Decode ASN.1 DER document from PEM.
     ///
@@ -377,15 +361,6 @@ impl TryFrom<Vec<u8>> for SecretDocument {
 #[cfg(feature = "zeroize")]
 impl ZeroizeOnDrop for SecretDocument {}
 
-/// Attempt to decode a ASN.1 `SEQUENCE` from the given decoder, returning the
-/// entire sequence including the header.
-fn decode_sequence<'a>(decoder: &mut SliceReader<'a>) -> Result<&'a [u8], Error> { unreachable!() 
-
-
-
-
-
-}
 
 /// Write a file containing secret data to the filesystem, restricting the
 /// file permissions so it's only readable by the owner

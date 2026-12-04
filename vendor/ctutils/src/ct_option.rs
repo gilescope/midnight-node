@@ -61,16 +61,6 @@ impl<T> CtOption<T> {
         Self::new(value, Choice::TRUE)
     }
 
-    /// Construct a new [`CtOption`] with the [`Default`] value, and where `self.is_some()` is
-    /// [`Choice::FALSE`].
-    #[inline]
-    #[must_use]
-    pub fn none() -> CtOption<T>
-    where
-        T: Default,
-    { unreachable!() 
-
-}
 
     /// Convert from a `&mut CtOption<T>` to `CtOption<&mut T>`.
     #[inline]
@@ -92,40 +82,8 @@ impl<T> CtOption<T> {
         }
     }
 
-    /// Convert from `CtOption<T>` (or `&CtOption<T>`) to `CtOption<&T::Target>`, for types which
-    /// impl the [`Deref`] trait.
-    #[inline]
-    #[must_use]
-    pub fn as_deref(&self) -> CtOption<&T::Target>
-    where
-        T: Deref,
-    { unreachable!() 
-
-}
-
-    /// Convert from `CtOption<T>` (or `&mut CtOption<T>`) to `CtOption<&mut T::Target>`, for types
-    /// which impl the [`DerefMut`] trait.
-    #[inline]
-    #[must_use]
-    pub fn as_deref_mut(&mut self) -> CtOption<&mut T::Target>
-    where
-        T: DerefMut,
-    { unreachable!() 
-
-}
-
-    /// Return the contained value, consuming the `self` value.
-    ///
-    /// # Panics
-    /// In the event `self.is_some()` is [`Choice::FALSE`], panics with a custom panic message
-    /// provided as the `msg` argument.
-    #[inline]
-    #[must_use]
-    #[track_caller]
-    pub fn expect(self, msg: &str) -> T { unreachable!() 
 
 
-}
 
     /// Return the contained value, consuming the `self` value, with `const fn` support.
     ///
@@ -171,14 +129,6 @@ impl<T> CtOption<T> {
 
 }
 
-    /// Conditionally inserts `value` into the [`CtOption`] if the given condition holds.
-    pub fn insert_if(&mut self, value: &T, condition: Choice)
-    where
-        T: CtAssign,
-    { unreachable!() 
-
-
-}
 
     /// Convert the [`CtOption`] wrapper into an [`Option`], depending on whether
     /// [`CtOption::is_some`] is a truthy or falsy [`Choice`].
@@ -242,14 +192,6 @@ impl<T> CtOption<T> {
         self.is_some.not()
     }
 
-    /// Returns `optb` if `self.is_some()` is [`Choice::TRUE`], otherwise returns a [`CtOption`]
-    /// where `self.is_some()` is [`Choice::FALSE`].
-    #[inline]
-    #[must_use]
-    pub fn and<U>(self, mut optb: CtOption<U>) -> CtOption<U> { unreachable!() 
-
-
-}
 
     /// Calls the provided callback with the wrapped inner value, returning the resulting
     /// [`CtOption`] value in the event that `self.is_some()` is [`Choice::TRUE`], or if not
@@ -289,20 +231,6 @@ impl<T> CtOption<T> {
         &self.value
     }
 
-    /// Calls the provided callback with the wrapped inner value, which computes a [`Choice`],
-    /// and updates `self.is_some()`.
-    ///
-    /// It updates it to be [`Choice::FALSE`] in the event the returned choice is also false.
-    /// If it was [`Choice::FALSE`] to begin with, it will unconditionally remain that way.
-    #[inline]
-    #[must_use]
-    pub fn filter<P>(mut self, predicate: P) -> Self
-    where
-        P: FnOnce(&T) -> Choice,
-    { unreachable!() 
-
-
-}
 
     /// Apply an additional [`Choice`] requirement to `is_some`.
     #[inline]
@@ -323,82 +251,10 @@ impl<T> CtOption<T> {
 
 }
 
-    /// Maps a `CtOption<T>` to a `U` value, eagerly evaluating the provided function, and returning
-    /// the supplied `default` in the event `self.is_some()` is [`Choice::FALSE`].
-    #[inline]
-    #[must_use = "if you don't need the returned value, use `if let` instead"]
-    pub fn map_or<U, F>(self, default: U, f: F) -> U
-    where
-        U: CtSelect,
-        F: FnOnce(T) -> U,
-    { unreachable!() 
-
-}
-
-    /// Maps a `CtOption<T>` to a `U` value, eagerly evaluating the provided function, precomputing
-    /// `U::default()` using the [`Default`] trait, and returning it in the event `self.is_some()`
-    /// is [`Choice::FALSE`].
-    #[inline]
-    #[must_use]
-    pub fn map_or_default<U, F>(self, f: F) -> U
-    where
-        U: CtSelect + Default,
-        F: FnOnce(T) -> U,
-    { unreachable!() 
-
-}
-
-    /// Transforms a `CtOption<T>` into a `Result<T, E>`, mapping to `Ok(T)` if `self.is_some()` is
-    /// [`Choice::TRUE`], or mapping to the provided `err` in the event `self.is_some()` is
-    /// [`Choice::FALSE`].
-    ///
-    /// <div class="warning">
-    /// <b>Warning: variable-time!</b>
-    ///
-    /// This implementation doesn't intend to be constant-time nor try to protect the leakage of the
-    /// `T` value since the [`Result`] will do it anyway.
-    /// </div>
-    ///
-    /// # Errors
-    /// - Returns `err` in the event `self.is_some()` is [`Choice::FALSE`].
-    #[inline]
-    pub fn ok_or<E>(self, err: E) -> Result<T, E> { unreachable!() 
-
-}
-
-    /// Transforms a `CtOption<T>` into a `Result<T, E>` by unconditionally calling the provided
-    /// callback value and using its result in the event `self.is_some()` is [`Choice::FALSE`].
-    ///
-    /// <div class="warning">
-    /// <b>Warning: variable-time!</b>
-    ///
-    /// This implementation doesn't intend to be constant-time nor try to protect the leakage of the
-    /// `T` value since the [`Result`] will do it anyway.
-    /// </div>
-    ///
-    /// # Errors
-    /// - Returns `err` in the event `self.is_some()` is [`Choice::FALSE`].
-    #[inline]
-    #[allow(clippy::missing_errors_doc)]
-    pub fn ok_or_else<E, F>(self, err: F) -> Result<T, E>
-    where
-        F: FnOnce() -> E,
-    { unreachable!() 
-
-}
-
-    /// Returns `self` if `self.is_some()` is [`Choice::TRUE`], otherwise returns `optb`.
-    #[inline]
-    #[must_use]
-    pub fn or(self, optb: CtOption<T>) -> CtOption<T>
-    where
-        T: CtSelect,
-    { unreachable!() 
 
 
 
 
-}
 
     /// Obtain a copy of the inner value without first checking that `self.is_some()` is
     /// [`Choice::TRUE`].
@@ -458,17 +314,6 @@ impl<T> CtOption<T> {
 
 }
 
-    /// Unconditionally computes `T::default()` using the [`Default`] trait, then returns either
-    /// the contained value if `self.is_some()` is [`Choice::TRUE`], or if it's [`Choice::FALSE`]
-    /// returns the previously computed default.
-    #[inline]
-    #[must_use]
-    pub fn unwrap_or_default(self) -> T
-    where
-        T: CtSelect + Default,
-    { unreachable!() 
-
-}
 
     /// Returns an "is some" [`CtOption`] with the contained value from either `self` or `optb` in
     /// the event exactly one of them has `self.is_some()` set to [`Choice::TRUE`], or else returns
@@ -485,31 +330,7 @@ impl<T> CtOption<T> {
 
 }
 
-    /// Zips `self` with another [`CtOption`].
-    ///
-    /// If `self.is_some() && other.is_some()`, this method returns a new [`CtOption`] for a 2-tuple
-    /// of their contents where `is_some()` is [`Choice::TRUE`].
-    ///
-    /// Otherwise, a [`CtOption`] where `is_some()` is [`Choice::FALSE`] is returned.
-    pub fn zip<U>(self, other: CtOption<U>) -> CtOption<(T, U)> { unreachable!() 
 
-
-
-
-}
-
-    /// Zips `self` and another `CtOption` with function `f`.
-    ///
-    /// If `self.is_some() && other.is_some()`, this method returns a new [`CtOption`] for
-    /// the result of `f` applied to their inner values where `is_some()` is [`Choice::TRUE`].
-    ///
-    /// Otherwise, a [`CtOption`] where `is_some()` is [`Choice::FALSE`] is returned.
-    pub fn zip_with<U, F, R>(self, other: CtOption<U>, f: F) -> CtOption<R>
-    where
-        F: FnOnce(T, U) -> R,
-    { unreachable!() 
-
-}
 }
 
 impl<T> CtOption<&T> {
@@ -525,17 +346,6 @@ impl<T> CtOption<&T> {
         }
     }
 
-    /// Maps a `CtOption<&T>` to `CtOption<T>` by cloning the contents of the option.
-    #[must_use = "`self` will be dropped if the result is not used"]
-    pub fn cloned(self) -> CtOption<T>
-    where
-        T: Clone,
-    { unreachable!() 
-
-
-
-
-}
 }
 
 impl<T> CtOption<&mut T> {
@@ -551,17 +361,6 @@ impl<T> CtOption<&mut T> {
         }
     }
 
-    /// Maps a `CtOption<&mut T>` to `CtOption<T>` by cloning the contents of the option.
-    #[must_use = "`self` will be dropped if the result is not used"]
-    pub fn cloned(self) -> CtOption<T>
-    where
-        T: Clone,
-    { unreachable!() 
-
-
-
-
-}
 }
 
 impl<T: CtAssign> CtAssign for CtOption<T> {

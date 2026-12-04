@@ -46,19 +46,6 @@ pub fn maybe_done<Fut: Future>(future: Fut) -> MaybeDone<Fut> {
 }
 
 impl<Fut: Future> MaybeDone<Fut> {
-    /// Returns an [`Option`] containing a mutable reference to the output of the future.
-    /// The output of this method will be [`Some`] if and only if the inner
-    /// future has been completed and [`take_output`](MaybeDone::take_output)
-    /// has not yet been called.
-    #[inline]
-    pub fn output_mut(self: Pin<&mut Self>) -> Option<&mut Fut::Output> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Attempt to take the output of a `MaybeDone` without driving it
     /// towards completion.

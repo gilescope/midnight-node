@@ -66,34 +66,7 @@ impl MutexState {
 
 }
 
-    /// Returns the `Waker` associated with the up the last waiter
-    ///
-    /// If the Mutex is not fair, removes the associated wait node also from
-    /// the wait queue
-    fn return_last_waiter(&mut self) -> Option<Waker> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn is_locked(&self) -> bool { unreachable!() 
-
-}
 
     /// Unlocks the mutex
     ///
@@ -112,163 +85,9 @@ impl MutexState {
 
 }
 
-    /// Tries to lock the mutex synchronously.
-    ///
-    /// Returns true if the lock obtained and false otherwise.
-    fn try_lock_sync(&mut self) -> bool { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-}
-
-    /// Tries to acquire the Mutex from a WaitQueueEntry.
-    ///
-    /// If it isn't available, the WaitQueueEntry gets added to the wait
-    /// queue at the Mutex, and will be signalled once ready.
-    /// This function is only safe as long as the `wait_node`s address is guaranteed
-    /// to be stable until it gets removed from the queue.
-    unsafe fn try_lock(
-        &mut self,
-        wait_node: &mut ListNode<WaitQueueEntry>,
-        cx: &mut Context<'_>,
-    ) -> Poll<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Tries to remove a waiter from the wait queue, and panics if the
-    /// waiter is no longer valid.
-    unsafe fn force_remove_waiter(
-        &mut self,
-        wait_node: &mut ListNode<WaitQueueEntry>,
-    ) { unreachable!() 
-
-
-
-
-
-}
-
-    /// Removes the waiter from the list.
-    ///
-    /// This function is only safe as long as the reference that is passed here
-    /// equals the reference/address under which the waiter was added.
-    /// The waiter must not have been moved in between.
-    ///
-    /// Returns the `Waker` of another task which might get ready to run due to
-    /// this.
-    fn remove_waiter(
-        &mut self,
-        wait_node: &mut ListNode<WaitQueueEntry>,
-    ) -> Option<Waker> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// An RAII guard returned by the `lock` and `try_lock` methods.
@@ -456,24 +275,7 @@ impl<MutexType: RawMutex, T> GenericMutex<MutexType, T> {
 
 }
 
-    /// Tries to acquire the mutex
-    ///
-    /// If acquiring the mutex is successful, a [`GenericMutexGuard`]
-    /// will be returned, which allows to access the contained data.
-    ///
-    /// Otherwise `None` will be returned.
-    pub fn try_lock(&self) -> Option<GenericMutexGuard<'_, MutexType, T>> { unreachable!() 
 
-
-
-
-
-}
-
-    /// Returns whether the mutex is locked.
-    pub fn is_locked(&self) -> bool { unreachable!() 
-
-}
 }
 
 // Export a non thread-safe version using NoopLock

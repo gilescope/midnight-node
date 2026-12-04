@@ -207,10 +207,6 @@ enum RegionalState {
     Unknown,
 }
 
-fn is_emoji(ch: char) -> bool { unreachable!() 
-
-
-}
 
 impl<'a> Iterator for UWordBounds<'a> {
     type Item = &'a str;
@@ -724,28 +720,7 @@ impl<'a> UWordBounds<'a> {
 
 }
 
-    #[inline]
-    fn get_next_cat(&self, idx: usize) -> Option<WordCat> { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    fn get_prev_cat(&self, idx: usize) -> Option<WordCat> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 /// ASCII‑fast‑path word‑boundary iterator for strings that contain only ASCII characters.
@@ -784,28 +759,7 @@ impl<'a> AsciiWordBoundIter<'a> {
 
 }
 
-    #[inline]
-    fn is_core(b: u8) -> bool { unreachable!() 
 
-}
-
-    #[inline]
-    fn is_infix(b: u8, prev: u8, next: u8) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a> Iterator for AsciiWordBoundIter<'a> {
@@ -939,14 +893,6 @@ impl<'a> DoubleEndedIterator for AsciiWordBoundIter<'a> {
 }
 }
 
-#[inline]
-fn ascii_word_ok(t: &(usize, &str)) -> bool { unreachable!() 
-
-}
-#[inline]
-fn unicode_word_ok(t: &(usize, &str)) -> bool { unreachable!() 
-
-}
 
 type AsciiWordsIter<'a> = Filter<
     core::iter::Map<AsciiWordBoundIter<'a>, fn((usize, &'a str)) -> &'a str>,
@@ -968,76 +914,19 @@ enum IndicesIter<'a> {
     Unicode(UnicodeIndicesIter<'a>),
 }
 
-#[inline]
-pub fn new_unicode_words(s: &str) -> UnicodeWords<'_> { unreachable!() 
 
 
 
 
 
 
-}
-
-#[inline]
-pub fn new_unicode_word_indices(s: &str) -> UnicodeWordIndices<'_> { unreachable!() 
-
-
-
-
-
-
-}
-
-#[inline]
-pub fn new_word_bounds(s: &str) -> UWordBounds<'_> { unreachable!() 
-
-
-
-
-
-}
-
-#[inline]
-pub fn new_word_bound_indices(s: &str) -> UWordBoundIndices<'_> { unreachable!() 
-
-
-
-
-}
-
-#[inline]
-fn new_ascii_word_bound_indices(s: &str) -> AsciiWordBoundIter<'_> { unreachable!() 
-
-}
-
-#[inline]
-fn has_alphanumeric(s: &&str) -> bool { unreachable!() 
-
-
-
-}
-
-#[inline]
-fn has_ascii_alphanumeric(s: &&str) -> bool { unreachable!() 
-
-}
 
 #[inline(always)]
 fn strip_pos((_, w): (usize, &str)) -> &str {
     w
 }
 
-#[inline]
-fn new_unicode_words_ascii<'a>(s: &'a str) -> AsciiWordsIter<'a> { unreachable!() 
 
-
-
-}
-
-#[inline]
-fn new_unicode_words_general<'a>(s: &'a str) -> UnicodeWordsIter<'a> { unreachable!() 
-
-}
 
 #[cfg(test)]
 mod tests {

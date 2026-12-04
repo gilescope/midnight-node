@@ -42,13 +42,4 @@ const _: () = assert!(mem::size_of::<InterpreterRef<'_>>() == 0);
 const _: () = assert!(mem::size_of::<Option<InterpreterRef<'_>>>() == 0);
 
 impl InterpreterRef<'_> {
-    pub unsafe fn call(
-        self,
-        _bytecode: NonNull<u8>,
-        _callee: NonNull<VMOpaqueContext>,
-        _caller: NonNull<VMContext>,
-        _args_and_results: NonNull<[ValRaw]>,
-    ) -> bool { unreachable!() 
-
-}
 }

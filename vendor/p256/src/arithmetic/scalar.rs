@@ -179,15 +179,7 @@ impl Scalar {
         res
     }
 
-    /// Is integer representing equivalence class odd?
-    pub fn is_odd(&self) -> Choice { unreachable!() 
 
-}
-
-    /// Is integer representing equivalence class even?
-    pub fn is_even(&self) -> Choice { unreachable!() 
-
-}
 }
 
 impl AsRef<Scalar> for Scalar {

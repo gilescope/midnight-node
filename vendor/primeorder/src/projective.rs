@@ -70,12 +70,6 @@ where
         z: C::FieldElement::ONE,
     };
 
-    /// Returns the affine representation of this point, or `None` if it is the identity.
-    pub fn to_affine(&self) -> AffinePoint<C> { unreachable!() 
-
-
-
-}
 
     
 
@@ -85,15 +79,6 @@ where
 
 
 
-    /// Returns `-self`.
-    #[must_use]
-    pub fn neg(&self) -> Self { unreachable!() 
-
-
-
-
-
-}
 
     /// Returns `self + other`.
     #[inline]
@@ -113,12 +98,6 @@ where
 
 
 
-    /// Returns `self - other`.
-    #[inline]
-    #[must_use]
-    pub fn sub(&self, other: &Self) -> Self { unreachable!() 
-
-}
 
     
 
@@ -136,12 +115,6 @@ where
 
 }
 
-    /// Returns `[k] self` computed in variable time.
-    #[inline]
-    #[must_use]
-    pub fn mul_vartime(&self, k: &Scalar<C>) -> Self { unreachable!() 
-
-}
 }
 
 impl<C> ConditionallySelectable for ProjectivePoint<C>
@@ -529,32 +502,6 @@ where
 }
 }
 
-fn lincomb<C: PrimeCurveParams>(
-    tables: &[LookupTable<ProjectivePoint<C>>],
-    digits: &[Radix16Decomposition<Radix16Digits<C>>],
-) -> ProjectivePoint<C> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl<C> PartialEq for ProjectivePoint<C>
 where

@@ -11,40 +11,9 @@ pub struct FfdheGroup<'a> {
 }
 
 impl FfdheGroup<'static> {
-    /// Return the `FfdheGroup` corresponding to the provided `NamedGroup`
-    /// if it is indeed an FFDHE group
-    #[deprecated(
-        since = "0.23.13",
-        note = "This function is linker-unfriendly.  Use `SupportedKxGroup::ffdhe_group()` instead"
-    )]
-    pub fn from_named_group(named_group: NamedGroup) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a> FfdheGroup<'a> {
-    /// Return the `NamedGroup` for the `FfdheGroup` if it represents one.
-    #[deprecated(
-        since = "0.23.13",
-        note = "This function is linker-unfriendly.  Use `SupportedKxGroup::name()` instead"
-    )]
-    pub fn named_group(&self) -> Option<NamedGroup> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Construct an `FfdheGroup` from the given `p` and `g`, trimming any potential leading zeros.
     pub fn from_params_trimming_leading_zeros(p: &'a [u8], g: &'a [u8]) -> Self {

@@ -68,10 +68,6 @@ impl Generics {
         Ok(None)
     }
 
-    /// Returns `true` if any of the generics is a [`Generic::Lifetime`]
-    pub fn has_lifetime(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns an iterator which contains only the simple type generics
     pub fn iter_generics(&self) -> impl Iterator<Item = &SimpleGeneric> {

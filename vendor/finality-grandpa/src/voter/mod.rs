@@ -219,25 +219,9 @@ pub struct BadCommit {
 }
 
 impl BadCommit {
-	/// Get the number of precommits
-	pub fn num_precommits(&self) -> usize { unreachable!() 
 
-}
 
-	/// Get the number of duplicated precommits
-	pub fn num_duplicated(&self) -> usize { unreachable!() 
 
-}
-
-	/// Get the number of equivocations in the precommits
-	pub fn num_equivocations(&self) -> usize { unreachable!() 
-
-}
-
-	/// Get the number of invalid voters in the precommits
-	pub fn num_invalid_voters(&self) -> usize { unreachable!() 
-
-}
 }
 
 impl From<CommitValidationResult> for BadCommit {

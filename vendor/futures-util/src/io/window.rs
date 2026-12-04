@@ -50,17 +50,7 @@ impl<T: AsRef<[u8]>> Window<T> {
 
 }
 
-    /// Returns the starting index of this window into the underlying buffer
-    /// `T`.
-    pub fn start(&self) -> usize { unreachable!() 
 
-}
-
-    /// Returns the end index of this window into the underlying buffer
-    /// `T`.
-    pub fn end(&self) -> usize { unreachable!() 
-
-}
 
     /// Changes the range of this window to the range specified.
     ///

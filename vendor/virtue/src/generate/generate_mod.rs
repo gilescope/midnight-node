@@ -25,47 +25,10 @@ impl<'a, P: Parent> GenerateMod<'a, P> {
 
 
 
-    /// Add a `use ...;` to the current mod
-    ///
-    /// `generator.impl_mod("foo").add_use("bar")` will generate:
-    ///
-    /// ```ignore
-    /// mod foo {
-    ///     use bar;
-    /// }
-    /// ```
-    ///
-    /// This is especially useful with `.add_use("super::*");`, which will pull all parent imports into scope
-    pub fn add_use(&mut self, r#use: impl AsRef<str>) -> Result { unreachable!() 
 
 
 
 
-}
-
-    /// Generate a struct with the given name. See [`GenStruct`] for more info.
-    pub fn generate_struct(&mut self, name: impl Into<String>) -> GenStruct<Self> { unreachable!() 
-
-}
-
-    /// Generate an enum with the given name. See [`GenEnum`] for more info.
-    pub fn generate_enum(&mut self, name: impl Into<String>) -> GenEnum<Self> { unreachable!() 
-
-}
-
-    /// Generate an `impl <name>` implementation. See [`Impl`] for more information.
-    pub fn r#impl(&mut self, name: impl Into<String>) -> Impl<Self> { unreachable!() 
-
-}
-
-    /// Generate an `impl <name>` implementation. See [`Impl`] for more information.
-    ///
-    /// Alias for [`impl`] which doesn't need a `r#` prefix.
-    ///
-    /// [`impl`]: #method.impl
-    pub fn generate_impl(&mut self, name: impl Into<String>) -> Impl<Self> { unreachable!() 
-
-}
 }
 
 impl<'a, P: Parent> Drop for GenerateMod<'a, P> {

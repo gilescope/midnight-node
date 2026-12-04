@@ -39,10 +39,6 @@ impl<T> OptionalTransport<T> {
         OptionalTransport(Some(inner))
     }
 
-    /// Builds a disabled `OptionalTransport`.
-    pub fn none() -> OptionalTransport<T> { unreachable!() 
-
-}
 }
 
 impl<T> From<T> for OptionalTransport<T> {

@@ -52,10 +52,6 @@ pub enum MockedMigrationKind {
 }
 use MockedMigrationKind::*; // C style
 
-/// Creates a migration identifier with a specific `kind` and `steps`.
-pub fn mocked_id(kind: MockedMigrationKind, steps: u32) -> MockedIdentifier { unreachable!() 
-
-}
 
 frame_support::parameter_types! {
 	/// The configs for the migrations to run.

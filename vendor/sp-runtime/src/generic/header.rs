@@ -142,11 +142,6 @@ where
 		+ TryFrom<U256>,
 	Hash: HashT,
 {
-	/// Convenience helper for computing the hash of the header without having
-	/// to import the trait.
-	pub fn hash(&self) -> Hash::Output { unreachable!() 
-
-}
 }
 
 #[cfg(all(test, feature = "std"))]

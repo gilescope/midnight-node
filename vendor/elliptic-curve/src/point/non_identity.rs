@@ -47,97 +47,29 @@ impl<P> NonIdentity<P>
 where
     P: ConditionallySelectable + ConstantTimeEq + Default + GroupEncoding,
 {
-    /// Decode a [`NonIdentity`] from its encoding.
-    pub fn from_repr(repr: &P::Repr) -> CtOption<Self> { unreachable!() 
-
-}
 }
 
 impl<P> NonIdentity<P> {
-    /// Transform array reference containing [`NonIdentity`] points to an array reference to the
-    /// inner point type.
-    pub fn array_as_inner<const N: usize>(points: &[Self; N]) -> &[P; N] { unreachable!() 
 
 
 
-
-
-
-}
-
-    /// Transform slice containing [`NonIdentity`] points to a slice of the inner point type.
-    pub fn slice_as_inner(points: &[Self]) -> &[P] { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Transform array reference containing [`NonIdentity`] points to an array reference to the
-    /// inner point type.
-    #[deprecated(since = "0.14.0", note = "use `NonIdentity::array_as_inner` instead")]
-    pub fn cast_array_as_inner<const N: usize>(points: &[Self; N]) -> &[P; N] { unreachable!() 
-
-}
-
-    /// Transform slice containing [`NonIdentity`] points to a slice of the inner point type.
-    #[deprecated(since = "0.14.0", note = "use `NonIdentity::slice_as_inner` instead")]
-    pub fn cast_slice_as_inner(points: &[Self]) -> &[P] { unreachable!() 
-
-}
 }
 
 impl<P: Copy> NonIdentity<P> {
-    /// Return wrapped point.
-    pub fn to_point(self) -> P { unreachable!() 
-
-}
 }
 
 impl<P> NonIdentity<P>
 where
     P: ConditionallySelectable + ConstantTimeEq + CurveGroup + Default,
 {
-    /// Generate a random `NonIdentity<ProjectivePoint>`.
-    #[deprecated(since = "0.14.0", note = "use the `Generate` trait instead")]
-    pub fn random<R: CryptoRng + ?Sized>(rng: &mut R) -> Self { unreachable!() 
 
 
-
-
-
-}
-
-    /// Converts this element into its affine representation.
-    pub fn to_affine(self) -> NonIdentity<P::Affine> { unreachable!() 
-
-
-
-}
-
-    /// Multiply by the generator of the prime-order subgroup.
-    pub fn mul_by_generator<C: CurveArithmetic>(scalar: &NonZeroScalar<C>) -> Self
-    where
-        P: Group<Scalar = C::Scalar>,
-    { unreachable!() 
-
-
-
-}
 }
 
 impl<P> NonIdentity<P>
 where
     P: PrimeCurveAffine,
 {
-    /// Converts this element to its curve representation.
-    pub fn to_curve(self) -> NonIdentity<P::Curve> { unreachable!() 
-
-
-
-}
 }
 
 impl<P> AsRef<P> for NonIdentity<P> {

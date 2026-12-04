@@ -33,17 +33,8 @@ pub struct KxPair {
 }
 
 impl KxPair {
-	pub fn gen(rng: &mut (impl Rng + CryptoRng)) -> Self { unreachable!() 
 
-}
 
-	pub fn public(&self) -> &KxPublic { unreachable!() 
-
-}
-
-	pub fn exchange(&self, their_public: &KxPublic) -> SharedSecret { unreachable!() 
-
-}
 }
 
 impl From<KxSecret> for KxPair {

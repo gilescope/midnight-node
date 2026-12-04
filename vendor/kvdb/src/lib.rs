@@ -50,14 +50,6 @@ impl DBOp {
 
 }
 
-	/// Returns the column associated with this operation.
-	pub fn col(&self) -> u32 { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl DBTransaction {
@@ -66,33 +58,10 @@ impl DBTransaction {
 
 }
 
-	/// Create new transaction with capacity.
-	pub fn with_capacity(cap: usize) -> DBTransaction { unreachable!() 
-
-}
-
-	/// Insert a key-value pair in the transaction. Any existing value will be overwritten upon write.
-	pub fn put(&mut self, col: u32, key: &[u8], value: &[u8]) { unreachable!() 
 
 
-}
 
-	/// Insert a key-value pair in the transaction. Any existing value will be overwritten upon write.
-	pub fn put_vec(&mut self, col: u32, key: &[u8], value: Vec<u8>) { unreachable!() 
 
-}
-
-	/// Delete value by key.
-	pub fn delete(&mut self, col: u32, key: &[u8]) { unreachable!() 
-
-}
-
-	/// Delete all values with the given key prefix.
-	/// Using an empty prefix here will remove all keys
-	/// (all keys start with the empty prefix).
-	pub fn delete_prefix(&mut self, col: u32, prefix: &[u8]) { unreachable!() 
-
-}
 }
 
 /// Generic key-value database.
@@ -151,22 +120,6 @@ pub trait KeyValueDB: Sync + Send {
 }
 }
 
-/// For a given start prefix (inclusive), returns the correct end prefix (non-inclusive).
-/// This assumes the key bytes are ordered in lexicographical order.
-/// Since key length is not limited, for some case we return `None` because there is
-/// no bounded limit (every keys in the serie `[]`, `[255]`, `[255, 255]` ...).
-pub fn end_prefix(prefix: &[u8]) -> Option<Vec<u8>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod test {

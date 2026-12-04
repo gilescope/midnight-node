@@ -75,21 +75,9 @@ impl CipherState {
         self.decrypt_ad(&[0u8; 0], ciphertext, out)
     }
 
-    pub fn rekey(&mut self) { unreachable!() 
 
-}
 
-    pub fn rekey_manually(&mut self, key: &[u8]) { unreachable!() 
 
-}
-
-    pub fn nonce(&self) -> u64 { unreachable!() 
-
-}
-
-    pub fn set_nonce(&mut self, nonce: u64) { unreachable!() 
-
-}
 }
 
 pub(crate) struct CipherStates(pub CipherState, pub CipherState);
@@ -103,21 +91,9 @@ impl CipherStates {
         Ok(CipherStates(initiator, responder))
     }
 
-    pub fn rekey_initiator(&mut self) { unreachable!() 
 
-}
 
-    pub fn rekey_initiator_manually(&mut self, key: &[u8]) { unreachable!() 
 
-}
-
-    pub fn rekey_responder(&mut self) { unreachable!() 
-
-}
-
-    pub fn rekey_responder_manually(&mut self, key: &[u8]) { unreachable!() 
-
-}
 }
 
 pub(crate) struct StatelessCipherState {
@@ -126,41 +102,7 @@ pub(crate) struct StatelessCipherState {
 }
 
 impl StatelessCipherState {
-    pub fn encrypt_ad(
-        &self,
-        nonce: u64,
-        authtext: &[u8],
-        plaintext: &[u8],
-        out: &mut [u8],
-    ) -> Result<usize, Error> { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    pub fn decrypt_ad(
-        &self,
-        nonce: u64,
-        authtext: &[u8],
-        ciphertext: &[u8],
-        out: &mut [u8],
-    ) -> Result<usize, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub fn encrypt(&self, nonce: u64, plaintext: &[u8], out: &mut [u8]) -> Result<usize, Error> { unreachable!() 
 
@@ -170,13 +112,7 @@ impl StatelessCipherState {
 
 }
 
-    pub fn rekey(&mut self) { unreachable!() 
 
-}
-
-    pub fn rekey_manually(&mut self, key: &[u8]) { unreachable!() 
-
-}
 }
 
 /// Validates that a nonce value has not exceeded the maximum
@@ -207,19 +143,7 @@ impl From<CipherStates> for StatelessCipherStates {
 }
 
 impl StatelessCipherStates {
-    pub fn rekey_initiator(&mut self) { unreachable!() 
 
-}
 
-    pub fn rekey_initiator_manually(&mut self, key: &[u8]) { unreachable!() 
 
-}
-
-    pub fn rekey_responder(&mut self) { unreachable!() 
-
-}
-
-    pub fn rekey_responder_manually(&mut self, key: &[u8]) { unreachable!() 
-
-}
 }

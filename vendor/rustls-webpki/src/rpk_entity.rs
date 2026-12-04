@@ -30,23 +30,6 @@ impl<'a> TryFrom<&'a SubjectPublicKeyInfoDer<'a>> for RawPublicKeyEntity<'a> {
 }
 
 impl RawPublicKeyEntity<'_> {
-    /// Verifies the signature `signature` of message `msg` using a raw public key,
-    /// supporting RFC 7250.
-    ///
-    /// For more information on `signature_alg` and `signature` see the documentation for [`crate::end_entity::EndEntityCert::verify_signature`].
-    pub fn verify_signature(
-        &self,
-        signature_alg: &dyn SignatureVerificationAlgorithm,
-        msg: &[u8],
-        signature: &[u8],
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 #[cfg(feature = "alloc")]

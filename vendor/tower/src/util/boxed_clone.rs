@@ -73,17 +73,6 @@ impl<T, U, E> BoxCloneService<T, U, E> {
 
 }
 
-    /// Returns a [`Layer`] for wrapping a [`Service`] in a [`BoxCloneService`]
-    /// middleware.
-    ///
-    /// [`Layer`]: crate::Layer
-    pub fn layer<S>() -> LayerFn<fn(S) -> Self>
-    where
-        S: Service<T, Response = U, Error = E> + Clone + Send + 'static,
-        S::Future: Send + 'static,
-    { unreachable!() 
-
-}
 }
 
 impl<T, U, E> Service<T> for BoxCloneService<T, U, E> {

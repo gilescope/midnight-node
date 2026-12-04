@@ -56,16 +56,7 @@ where
     R: Reader,
     Parser: LookupParser<R>,
 {
-    pub fn items(&self) -> LookupEntryIter<R, Parser> { unreachable!() 
 
-
-
-
-}
-
-    pub fn reader(&self) -> &R { unreachable!() 
-
-}
 }
 
 #[derive(Clone, Debug)]

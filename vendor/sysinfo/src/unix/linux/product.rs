@@ -3,11 +3,6 @@
 pub(crate) struct ProductInner;
 
 impl ProductInner {
-    pub(crate) fn family() -> Option<String> { unreachable!() 
-
-
-
-}
 
     pub(crate) fn name() -> Option<String> { unreachable!() 
 
@@ -24,28 +19,8 @@ impl ProductInner {
 
 }
 
-    pub(crate) fn serial_number() -> Option<String> { unreachable!() 
 
 
-
-
-
-
-
-
-}
-
-    pub(crate) fn stock_keeping_unit() -> Option<String> { unreachable!() 
-
-
-
-}
-
-    pub(crate) fn uuid() -> Option<String> { unreachable!() 
-
-
-
-}
 
     pub(crate) fn version() -> Option<String> { unreachable!() 
 
@@ -53,9 +28,4 @@ impl ProductInner {
 
 }
 
-    pub(crate) fn vendor_name() -> Option<String> { unreachable!() 
-
-
-
-}
 }

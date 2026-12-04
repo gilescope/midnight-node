@@ -95,44 +95,11 @@ impl Value {
 
 }
 
-    /// Extracts the integer value if it is an integer.
-    pub fn as_integer(&self) -> Option<i64> { unreachable!() 
 
 
 
 
-}
 
-    /// Tests whether this value is an integer.
-    pub fn is_integer(&self) -> bool { unreachable!() 
-
-}
-
-    /// Extracts the float value if it is a float.
-    pub fn as_float(&self) -> Option<f64> { unreachable!() 
-
-
-
-
-}
-
-    /// Tests whether this value is a float.
-    pub fn is_float(&self) -> bool { unreachable!() 
-
-}
-
-    /// Extracts the boolean value if it is a boolean.
-    pub fn as_bool(&self) -> Option<bool> { unreachable!() 
-
-
-
-
-}
-
-    /// Tests whether this value is a boolean.
-    pub fn is_bool(&self) -> bool { unreachable!() 
-
-}
 
     /// Extracts the string of this value if it is a string.
     pub fn as_str(&self) -> Option<&str> {
@@ -142,30 +109,8 @@ impl Value {
         }
     }
 
-    /// Tests if this value is a string.
-    pub fn is_str(&self) -> bool { unreachable!() 
-
-}
-
-    /// Extracts the datetime value if it is a datetime.
-    ///
-    /// Note that a parsed TOML value will only contain ISO 8601 dates. An
-    /// example date is:
-    ///
-    /// ```notrust
-    /// 1979-05-27T07:32:00Z
-    /// ```
-    pub fn as_datetime(&self) -> Option<&Datetime> { unreachable!() 
 
 
-
-
-}
-
-    /// Tests whether this value is a datetime.
-    pub fn is_datetime(&self) -> bool { unreachable!() 
-
-}
 
     /// Extracts the array value if it is an array.
     pub fn as_array(&self) -> Option<&Vec<Self>> {
@@ -209,23 +154,7 @@ impl Value {
         self.as_table().is_some()
     }
 
-    /// Tests whether this and another value have the same type.
-    pub fn same_type(&self, other: &Self) -> bool { unreachable!() 
 
-}
-
-    /// Returns a human-readable representation of the type of this value.
-    pub fn type_str(&self) -> &'static str { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<I> ops::Index<I> for Value
@@ -1146,25 +1075,9 @@ pub(crate) struct ValueSerializeVariant<T> {
 }
 
 impl ValueSerializeVariant<ValueSerializeVec> {
-    pub(crate) fn tuple(variant: &'static str, len: usize) -> Self { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl ValueSerializeVariant<ValueSerializeMap> {
-    pub(crate) fn struct_(variant: &'static str, len: usize) -> Self { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl ser::SerializeTupleVariant for ValueSerializeVariant<ValueSerializeVec> {

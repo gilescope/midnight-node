@@ -171,10 +171,6 @@ impl<const N: usize, T> CryptoBytes<N, T> {
 
 }
 
-	/// Return a slice filled with raw data.
-	pub fn as_array_ref(&self) -> &[u8; N] { unreachable!() 
-
-}
 }
 
 impl<const N: usize, T> crate::ByteArray for CryptoBytes<N, T> {
@@ -208,17 +204,9 @@ impl<T> UncheckedFrom<H256> for CryptoBytes<32, T> {
 }
 
 impl<T> CryptoBytes<32, T> {
-	/// A new instance from an H256.
-	pub fn from_h256(x: H256) -> Self { unreachable!() 
-
-}
 }
 
 impl<T> CryptoBytes<64, T> {
-	/// A new instance from an H512.
-	pub fn from_h512(x: H512) -> Self { unreachable!() 
-
-}
 }
 
 mod public_bytes {

@@ -27,19 +27,6 @@ impl ExposeHeaders {
         Self(ExposeHeadersInner::Const(Some(WILDCARD)))
     }
 
-    /// Set multiple exposed header names
-    ///
-    /// See [`CorsLayer::expose_headers`] for more details.
-    ///
-    /// [`CorsLayer::expose_headers`]: super::CorsLayer::expose_headers
-    pub fn list<I>(headers: I) -> Self
-    where
-        I: IntoIterator<Item = HeaderName>,
-    { unreachable!() 
-
-
-
-}
 
     #[allow(clippy::borrow_interior_mutable_const)]
     pub(super) fn is_wildcard(&self) -> bool {

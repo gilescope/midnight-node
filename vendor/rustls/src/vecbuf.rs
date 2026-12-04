@@ -35,16 +35,6 @@ impl ChunkVecBuffer {
         }
     }
 
-    /// Sets the upper limit on how many bytes this
-    /// object can store.
-    ///
-    /// Setting a lower limit than the currently stored
-    /// data is not an error.
-    ///
-    /// A [`None`] limit is interpreted as no limit.
-    pub(crate) fn set_limit(&mut self, new_limit: Option<usize>) { unreachable!() 
-
-}
 
     /// If we're empty
     pub(crate) fn is_empty(&self) -> bool {

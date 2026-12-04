@@ -79,22 +79,8 @@ where
     Mach: MachHeader,
     R: ReadRef<'data>,
 {
-    /// Get the Mach-O file containing this section.
-    pub fn macho_file(&self) -> &'file MachOFile<'data, Mach, R> { unreachable!() 
-
-}
-
-    /// Get the raw Mach-O section structure.
-    pub fn macho_section(&self) -> &'data Mach::Section { unreachable!() 
-
-}
-
-    /// Get the raw Mach-O relocation entries.
-    pub fn macho_relocations(&self) -> Result<&'data [macho::Relocation<Mach::Endian>]> { unreachable!() 
 
 
-
-}
 
     fn bytes(&self) -> Result<&'data [u8]> {
         self.internal
@@ -104,19 +90,6 @@ where
     }
 
     // Try GNU-style "ZLIB" header decompression.
-    fn maybe_compressed_gnu(&self) -> Result<Option<CompressedFileRange>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'data, 'file, Mach, R> read::private::Sealed for MachOSection<'data, 'file, Mach, R>

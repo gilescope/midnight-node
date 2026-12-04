@@ -207,11 +207,6 @@ impl ProtocolHandle {
 		let _ = self.actions_tx.unbounded_send(Action::SetReservedOnly(reserved));
 	}
 
-	/// Disconnect peer. You should remove the `PeerId` from the `PeerStore` first
-	/// to not connect to the peer again during the next slot allocation.
-	pub fn disconnect_peer(&self, peer_id: PeerId) { unreachable!() 
-
-}
 
 	/// Get the list of reserved peers.
 	pub fn reserved_peers(&self, pending_response: oneshot::Sender<Vec<PeerId>>) {

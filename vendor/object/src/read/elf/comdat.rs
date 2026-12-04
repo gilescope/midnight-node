@@ -97,15 +97,7 @@ where
 
 }
 
-    /// Get the ELF file containing this COMDAT section group.
-    pub fn elf_file(&self) -> &'file ElfFile<'data, Elf, R> { unreachable!() 
 
-}
-
-    /// Get the raw ELF section header for the COMDAT section group.
-    pub fn elf_section_header(&self) -> &'data Elf::SectionHeader { unreachable!() 
-
-}
 }
 
 impl<'data, 'file, Elf, R> read::private::Sealed for ElfComdat<'data, 'file, Elf, R>

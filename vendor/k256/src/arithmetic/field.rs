@@ -183,17 +183,6 @@ impl FieldElement {
         CtOption::from(inv).map(|uint| Self(FieldElementImpl::from_u256_unchecked(uint)))
     }
 
-    /// Returns the multiplicative inverse of self in variable-time, if self is non-zero.
-    ///
-    /// The result has magnitude 1 and is normalized.
-    #[inline]
-    pub fn invert_vartime(&self) -> CtOption<Self> { unreachable!() 
-
-
-
-
-
-}
 
     /// Returns the square root of self mod p, or `None` if no square root exists.
     /// The result has magnitude 1, but is not normalized.

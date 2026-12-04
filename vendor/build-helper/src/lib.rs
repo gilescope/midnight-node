@@ -102,12 +102,6 @@ Error type indicating a string parse failed due to invalid input.
 pub struct InvalidInput(String);
 
 impl InvalidInput {
-    /**
-    Returns the input which caused the error.
-    */
-    pub fn input(&self) -> &str { unreachable!() 
-
-}
 }
 
 impl Display for InvalidInput {
@@ -341,44 +335,9 @@ impl Triple {
 
 }
 
-    /**
-    Platform processor architecture.
-
-    Values include `"i686"`, `"x86_64"`, `"arm"`, *etc.*
-    */
-    pub fn arch(&self) -> &str { unreachable!() 
-
-}
-
-    /**
-    Platform toolchain environment.
-
-    Values include `"gnu"`, `"msvc"`, `"musl"`, `"android"` *etc.*  Value is `None` if the platform doesn't specify an environment.
-    */
-    pub fn env(&self) -> Option<&str> { unreachable!() 
 
 
-}
 
-    /**
-    Platform machine family.
-
-    Values include `"apple"`, `"pc"`, `"unknown"`, *etc.*
-
-    <!-- Definitive proof that Apples aren't PCs.  *mic drop* -->
-    */
-    pub fn family(&self) -> &str { unreachable!() 
-
-}
-
-    /**
-    Platform operating system.
-
-    Values include `"linux"`, `"windows"`, `"ios"`, *etc.*
-    */
-    pub fn os(&self) -> &str { unreachable!() 
-
-}
 }
 
 impl Display for Triple {
@@ -402,22 +361,8 @@ pub mod bin {
     
     use std::path::PathBuf;
 
-    /// Path to Cargo binary.
-    pub fn cargo() -> PathBuf { unreachable!() 
 
 
-
-}
-
-    /// Path to `rustc` as selected by Cargo.
-    pub fn rustc() -> PathBuf { unreachable!() 
-
-}
-
-    /// Path to `rustdoc` as selected by Cargo.
-    pub fn rustdoc() -> PathBuf { unreachable!() 
-
-}
 }
 
 /**
@@ -464,31 +409,8 @@ pub mod cargo {
 
 }
 
-        /// Determine if a specific feature is enabled.
-        pub fn enabled(name: &str) -> bool { unreachable!() 
 
 
-}
-
-        fn canon_feature_name(name: &str) -> String { unreachable!() 
-
-
-
-
-
-
-
-}
-
-        fn env_feature_name(name: &str) -> String { unreachable!() 
-
-
-
-
-
-
-
-}
     }
 
     /**
@@ -498,15 +420,7 @@ pub mod cargo {
         
         use std::path::PathBuf;
 
-        /// Path to the directory in which the manifest is stored.
-        pub fn dir() -> PathBuf { unreachable!() 
 
-}
-
-        /// The `package.links` field, if set.
-        pub fn links() -> Option<String> { unreachable!() 
-
-}
     }
 
     /**
@@ -515,33 +429,8 @@ pub mod cargo {
     pub mod pkg {
         use semver::Version;
 
-        /// A list of authors.
-        pub fn authors() -> Vec<String> { unreachable!() 
 
 
-
-
-}
-
-        /// The package description.
-        pub fn description() -> Option<String> { unreachable!() 
-
-
-
-
-
-
-}
-
-        /// URL to the package's homepage.
-        pub fn homepage() -> Option<String> { unreachable!() 
-
-
-
-
-
-
-}
 
         /// Name of the package.
         pub fn name() -> String { unreachable!() 
@@ -561,16 +450,7 @@ Inter-dependency metadata.
 pub mod metadata {
     
 
-    /// Emit a metadata field for dependents of this package.
-    pub fn emit_raw(key: &str, value: &str) { unreachable!() 
 
-}
-
-    /// Read a metadata field from the specified dependency of this package.
-    pub fn get_raw(dep: &str, key: &str) -> Option<String> { unreachable!() 
-
-
-}
 }
 
 /**
@@ -580,37 +460,9 @@ pub mod rustc {
     use std::path::Path;
     use ::{LibKind, SearchKind};
 
-    /// Link a library into the output.
-    pub fn link_lib<P: AsRef<Path>>(link_kind: Option<LibKind>, name: P) { unreachable!() 
 
 
 
-
-}
-
-    /// Add a search directory.
-    pub fn link_search<P: AsRef<Path>>(link_kind: Option<SearchKind>, path: P) { unreachable!() 
-
-
-
-
-}
-
-    /**
-    Pass a flag to `rustc`.
-
-    # Note
-
-    Cargo restricts the set of permissable flags.  See the [Cargo documentation on build script outputs](http://doc.crates.io/build-script.html#outputs-of-the-build-script) for more details.
-    */
-    pub fn flags(flags: &str) { unreachable!() 
-
-}
-
-    /// Define a conditional compilation flag.
-    pub fn cfg(cfg: &str) { unreachable!() 
-
-}
 }
 
 /**
@@ -619,14 +471,6 @@ Target platform information.
 pub mod target {
     use super::*;
 
-    /**
-    Platform endianness.
-
-    **Requires**: Rust 1.14.
-    */
-    pub fn endian() -> Option<Endianness> { unreachable!() 
-
-}
 
     /**
     Platform processor features.
@@ -660,23 +504,7 @@ pub mod target {
 
 }
 
-    /**
-    Width, in bits, of a pointer on this platform.
 
-    **Requires**: Rust 1.14.
-    */
-    pub fn pointer_width() -> Option<u8> { unreachable!() 
-
-}
-
-    /**
-    Platform triple.
-
-    A list of target triples can be obtained using `rustc --print target-list`.
-    */
-    pub fn triple() -> Triple { unreachable!() 
-
-}
 }
 
 /// Is this a debug build?
@@ -684,35 +512,14 @@ pub fn debug() -> bool { unreachable!()
 
 }
 
-/// Host platform triple.
-pub fn host() -> Triple { unreachable!() 
 
-}
 
-/// Number of top-level parallel jobs.
-pub fn num_jobs() -> u32 { unreachable!() 
-
-}
-
-/// Optimisation level.
-pub fn opt_level() -> u32 { unreachable!() 
-
-}
 
 /// Output directory for build script outputs.
 pub fn out_dir() -> PathBuf {
     env_var_os!("OUT_DIR").into()
 }
 
-/// Build profile.
-pub fn profile() -> Profile { unreachable!() 
-
-
-
-
-
-
-}
 
 /// Specify a file or directory which, if changed, should trigger a rebuild.
 pub fn rerun_if_changed<P: AsRef<Path>>(path: P) {
@@ -728,23 +535,5 @@ pub fn warning<S: AsRef<str>>(msg: S) {
     println!("cargo:warning={}", msg.as_ref());
 }
 
-/// Is this build targeting a UNIX platform?
-pub fn unix() -> bool { unreachable!() 
-
-}
-
-/// Is this build targetting Microsoft Windows?
-pub fn windows() -> bool { unreachable!() 
-
-}
-
-/// Offset of slice within a base string.
-fn subslice_offset(base: &str, inner: &str) -> usize { unreachable!() 
 
 
-
-
-
-
-
-}

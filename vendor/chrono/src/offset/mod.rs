@@ -109,31 +109,7 @@ impl<T> MappedLocalTime<T> {
 
 }
 
-    /// Returns the earliest possible result of the time zone mapping.
-    ///
-    /// # Errors
-    ///
-    /// Returns `None` if local time falls in a _gap_ in the local time, or if there was an error.
-    #[must_use]
-    pub fn earliest(self) -> Option<T> { unreachable!() 
 
-
-
-
-}
-
-    /// Returns the latest possible result of the time zone mapping.
-    ///
-    /// # Errors
-    ///
-    /// Returns `None` if local time falls in a _gap_ in the local time, or if there was an error.
-    #[must_use]
-    pub fn latest(self) -> Option<T> { unreachable!() 
-
-
-
-
-}
 
     /// Maps a `MappedLocalTime<T>` into `MappedLocalTime<U>` with given function.
     #[must_use]
@@ -166,101 +142,10 @@ impl<T> MappedLocalTime<T> {
 
 #[allow(deprecated)]
 impl<Tz: TimeZone> MappedLocalTime<Date<Tz>> {
-    /// Makes a new `DateTime` from the current date and given `NaiveTime`.
-    /// The offset in the current date is preserved.
-    ///
-    /// Propagates any error. Ambiguous result would be discarded.
-    #[inline]
-    #[must_use]
-    pub fn and_time(self, time: NaiveTime) -> MappedLocalTime<DateTime<Tz>> { unreachable!() 
 
 
 
 
-
-
-}
-
-    /// Makes a new `DateTime` from the current date, hour, minute and second.
-    /// The offset in the current date is preserved.
-    ///
-    /// Propagates any error. Ambiguous result would be discarded.
-    #[inline]
-    #[must_use]
-    pub fn and_hms_opt(self, hour: u32, min: u32, sec: u32) -> MappedLocalTime<DateTime<Tz>> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Makes a new `DateTime` from the current date, hour, minute, second and millisecond.
-    /// The millisecond part can exceed 1,000 in order to represent the leap second.
-    /// The offset in the current date is preserved.
-    ///
-    /// Propagates any error. Ambiguous result would be discarded.
-    #[inline]
-    #[must_use]
-    pub fn and_hms_milli_opt(
-        self,
-        hour: u32,
-        min: u32,
-        sec: u32,
-        milli: u32,
-    ) -> MappedLocalTime<DateTime<Tz>> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Makes a new `DateTime` from the current date, hour, minute, second and microsecond.
-    /// The microsecond part can exceed 1,000,000 in order to represent the leap second.
-    /// The offset in the current date is preserved.
-    ///
-    /// Propagates any error. Ambiguous result would be discarded.
-    #[inline]
-    #[must_use]
-    pub fn and_hms_micro_opt(
-        self,
-        hour: u32,
-        min: u32,
-        sec: u32,
-        micro: u32,
-    ) -> MappedLocalTime<DateTime<Tz>> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Makes a new `DateTime` from the current date, hour, minute, second and nanosecond.
-    /// The nanosecond part can exceed 1,000,000,000 in order to represent the leap second.
-    /// The offset in the current date is preserved.
-    ///
-    /// Propagates any error. Ambiguous result would be discarded.
-    #[inline]
-    #[must_use]
-    pub fn and_hms_nano_opt(
-        self,
-        hour: u32,
-        min: u32,
-        sec: u32,
-        nano: u32,
-    ) -> MappedLocalTime<DateTime<Tz>> { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl<T: fmt::Debug> MappedLocalTime<T> {

@@ -127,29 +127,9 @@ struct Buffer {
 }
 
 impl Buffer {
-    fn data(&self) -> &[u8] { unreachable!() 
-
-}
-
-    /// Consumes as much of the parameter as it can, returning the unused part.
-    fn consume<'a>(&mut self, data: &'a [u8]) -> &'a [u8] { unreachable!() 
 
 
 
-
-
-}
-
-    fn set_data(&mut self, data: &[u8]) { unreachable!() 
-
-
-
-
-}
-
-    fn available(&self) -> usize { unreachable!() 
-
-}
 
     fn is_empty(&self) -> bool { unreachable!() 
 
@@ -184,20 +164,6 @@ impl XxHash32 {
     // Consume bytes and try to make `self.buffer` empty.
     // If there are not enough bytes, `self.buffer` can be non-empty, and this
     // function returns an empty slice.
-    fn maybe_consume_bytes<'a>(&mut self, data: &'a [u8]) -> &'a [u8] { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub(crate) fn finish(&self) -> u32 { unreachable!() 
 
@@ -235,20 +201,8 @@ impl XxHash32 {
 
 }
 
-    pub fn seed(&self) -> u32 { unreachable!() 
 
-}
 
-    /// Get the total number of bytes hashed, truncated to 32 bits.
-    /// For the full 64-bit byte count, use `total_len_64`
-    pub fn total_len(&self) -> u32 { unreachable!() 
-
-}
-
-    /// Get the total number of bytes hashed.
-    pub fn total_len_64(&self) -> u64 { unreachable!() 
-
-}
 }
 
 impl Default for XxHash32 {

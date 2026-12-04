@@ -134,29 +134,8 @@ impl TagNumber {
         Self(byte)
     }
 
-    /// Create an `APPLICATION` tag with this tag number.
-    pub fn application(self, constructed: bool) -> Tag { unreachable!() 
 
 
-
-
-}
-
-    /// Create a `CONTEXT-SPECIFIC` tag with this tag number.
-    pub fn context_specific(self, constructed: bool) -> Tag { unreachable!() 
-
-
-
-
-}
-
-    /// Create a `PRIVATE` tag with this tag number.
-    pub fn private(self, constructed: bool) -> Tag { unreachable!() 
-
-
-
-
-}
 
     /// Get the inner value.
     pub fn value(self) -> u8 { unreachable!() 

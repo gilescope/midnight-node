@@ -195,41 +195,10 @@ impl PgArgumentBuffer {
     }
 
     // Adds a callback to be invoked later when we know the parameter type
-    #[allow(dead_code)]
-    pub(crate) fn patch<F>(&mut self, callback: F)
-    where
-        F: Fn(&mut [u8], &PgTypeInfo) + 'static + Send + Sync,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     // Extends the inner buffer by enough space to have an OID
     // Remembers where the OID goes and type name for the OID
-    pub(crate) fn patch_type_by_name(&mut self, type_name: &UStr) { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-    pub(crate) fn patch_array_type(&mut self, array: Arc<PgArrayOf>) { unreachable!() 
-
-
-
-
-}
 
     fn snapshot(&self) -> PgArgumentBufferSnapshot {
         let Self {

@@ -191,68 +191,7 @@ trait RawPasswordInput {
     }
 }
 
-/// Reads a password from `impl BufRead`.
-///
-/// **Deprecated**: This method is deprecated. Use `read_password_with_config` with a temporary file instead.
-/// See the example below for updated usage.
-///
-/// # Example of Updated Usage
-/// ```
-/// use std::io::{Cursor, Write};
-/// use rpassword::{read_password_with_config, ConfigBuilder};
-///
-/// let config = ConfigBuilder::new()
-///     .input_reader(Cursor::new("my-password\n")) // anything that implements Read is OK here
-///     .output_discard()
-///     .build();
-///
-/// let password = read_password_with_config(config).unwrap();
-/// println!("The typed password is: {}", password);
-/// ```
-#[deprecated(
-    since = "7.5.0",
-    note = "Use `read_password_with_config` with `ConfigBuilder::input_reader` instead."
-)]
-pub fn read_password_from_bufread(reader: &mut impl BufRead) -> std::io::Result<String> { unreachable!() 
 
-
-
-
-}
-
-/// Prompts on `impl Write` and then reads a password from `impl BufRead`.
-///
-/// **Deprecated**: This method is deprecated. Use `prompt_password_with_config` with a temporary file instead.
-/// See the example below for updated usage.
-///
-/// # Example of Updated Usage
-/// ```
-/// use std::io::{Cursor, Write};
-/// use rpassword::{prompt_password_with_config, ConfigBuilder};
-///
-/// let mut input = Cursor::new(b"my-password\n".to_vec());
-///
-/// let config = ConfigBuilder::new()
-///     .input_reader(Cursor::new("my-password\n")) // anything that implements Read is OK here
-///     .output_writer(Cursor::new(Vec::<u8>::new())) // anything that implements Write is OK here
-///     .build();
-///
-/// let password = prompt_password_with_config("Your password: ", config).unwrap();
-/// println!("The typed password is: {}", password);
-/// ```
-#[deprecated(
-    since = "7.5.0",
-    note = "Use `prompt_password_with_config` with `ConfigBuilder::input_reader` and `ConfigBuilder::output_writer()` instead."
-)]
-#[allow(deprecated)]
-pub fn prompt_password_from_bufread(
-    reader: &mut impl BufRead,
-    writer: &mut impl Write,
-    prompt: impl ToString,
-) -> std::io::Result<String> { unreachable!() 
-
-
-}
 
 /// Reads a password from TTY using the given config
 pub fn read_password_with_config(config: Config) -> std::io::Result<String> {
@@ -261,10 +200,6 @@ pub fn read_password_with_config(config: Config) -> std::io::Result<String> {
     raw_mode_input.read_password(password_feedback)
 }
 
-/// Reads a password from the TTY
-pub fn read_password() -> std::io::Result<String> { unreachable!() 
-
-}
 
 /// Prompts on the TTY and then reads a password from TTY
 pub fn prompt_password(prompt: impl ToString) -> std::io::Result<String> {

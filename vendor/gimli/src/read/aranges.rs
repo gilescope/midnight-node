@@ -57,17 +57,6 @@ impl<R: Reader> DebugAranges<R> {
 }
 
 impl<T> DebugAranges<T> {
-    /// Create a `DebugAranges` section that references the data in `self`.
-    ///
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// Used by `DwarfSections::borrow`.
-    pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugAranges<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-}
 }
 
 impl<R> Section<R> for DebugAranges<R> {
@@ -197,11 +186,6 @@ where
         })
     }
 
-    /// Return the offset of this header within the `.debug_aranges` section.
-    #[inline]
-    pub fn offset(&self) -> DebugArangesOffset<Offset> { unreachable!() 
-
-}
 
     /// Return the length of this set of entries, including the header.
     #[inline]
@@ -215,11 +199,6 @@ where
 
 }
 
-    /// Return the offset into the .debug_info section for this set of arange entries.
-    #[inline]
-    pub fn debug_info_offset(&self) -> DebugInfoOffset<Offset> { unreachable!() 
-
-}
 
     /// Return the arange entries in this set.
     #[inline]
@@ -344,11 +323,6 @@ impl ArangeEntry {
         }
     }
 
-    /// Return the beginning address of this arange.
-    #[inline]
-    pub fn address(&self) -> u64 { unreachable!() 
-
-}
 
     /// Return the length of this arange.
     #[inline]
@@ -356,11 +330,6 @@ impl ArangeEntry {
 
 }
 
-    /// Return the range.
-    #[inline]
-    pub fn range(&self) -> Range { unreachable!() 
-
-}
 }
 
 #[cfg(test)]

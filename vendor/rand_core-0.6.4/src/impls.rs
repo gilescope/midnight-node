@@ -20,13 +20,6 @@
 use crate::RngCore;
 use core::cmp::min;
 
-/// Implement `next_u64` via `next_u32`, little-endian order.
-pub fn next_u64_via_u32<R: RngCore + ?Sized>(rng: &mut R) -> u64 { unreachable!() 
-
-
-
-
-}
 
 /// Implement `fill_bytes` via `next_u64` and `next_u32`, little-endian order.
 ///

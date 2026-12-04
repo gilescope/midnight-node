@@ -189,20 +189,6 @@ impl Timespec {
         }
     }
 
-    /// Convert from `Timespec` to `c::c_int` milliseconds, rounded up.
-    pub(crate) fn as_c_int_millis(&self) -> Option<c::c_int> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl TryFrom<Timespec> for Duration {

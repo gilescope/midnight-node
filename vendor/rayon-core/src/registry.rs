@@ -171,16 +171,6 @@ pub(super) fn global_registry() -> &'static Arc<Registry> {
         .expect("The global thread pool has not been initialized.")
 }
 
-/// Starts the worker threads (if that has not already happened) with
-/// the given builder.
-pub(super) fn init_global_registry<S>(
-    builder: ThreadPoolBuilder<S>,
-) -> Result<&'static Arc<Registry>, ThreadPoolBuildError>
-where
-    S: ThreadSpawn,
-{ unreachable!() 
-
-}
 
 /// Starts the worker threads (if that has not already happened)
 /// by creating a registry with the given callback.
@@ -347,17 +337,6 @@ impl Registry {
         }
     }
 
-    /// Returns the current `WorkerThread` if it's part of this `Registry`.
-    pub(super) fn current_thread(&self) -> Option<&WorkerThread> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Returns an opaque identifier for this registry.
     pub(super) fn id(&self) -> RegistryId {
@@ -383,15 +362,6 @@ impl Registry {
         }
     }
 
-    /// Waits for the worker threads to get up and running.  This is
-    /// meant to be used for benchmarking purposes, primarily, so that
-    /// you can get more consistent numbers by having everything
-    /// "ready to go".
-    pub(super) fn wait_until_primed(&self) { unreachable!() 
-
-
-
-}
 
     /// Waits for the worker threads to stop. This is used for testing
     /// -- so we can check that termination actually works.
@@ -457,36 +427,6 @@ impl Registry {
         }
     }
 
-    /// Push a job into each thread's own "external jobs" queue; it will be
-    /// executed only on that thread, when it has nothing else to do locally,
-    /// before it tries to steal other work.
-    ///
-    /// **Panics** if not given exactly as many jobs as there are threads.
-    pub(super) fn inject_broadcast(&self, injected_jobs: impl ExactSizeIterator<Item = JobRef>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// If already in a worker-thread of this registry, just execute `op`.
     /// Otherwise, inject `op` in this thread pool. Either way, block until `op`
@@ -562,31 +502,6 @@ impl Registry {
         job.into_result()
     }
 
-    /// Increments the terminate counter. This increment should be
-    /// balanced by a call to `terminate`, which will decrement. This
-    /// is used when spawning asynchronous work, which needs to
-    /// prevent the registry from terminating so long as it is active.
-    ///
-    /// Note that blocking functions such as `join` and `scope` do not
-    /// need to concern themselves with this fn; their context is
-    /// responsible for ensuring the current thread pool will not
-    /// terminate until they return.
-    ///
-    /// The global thread pool always has an outstanding reference
-    /// (the initial one). Custom thread pools have one outstanding
-    /// reference that is dropped when the `ThreadPool` is dropped:
-    /// since installing the thread pool blocks until any joins/scopes
-    /// complete, this ensures that joins/scopes are covered.
-    ///
-    /// The exception is `::spawn()`, which can create a job outside
-    /// of any blocking scope. In that case, the job itself holds a
-    /// terminate count and is responsible for invoking `terminate()`
-    /// when finished.
-    pub(super) fn increment_terminate_count(&self) { unreachable!() 
-
-
-
-}
 
     /// Signals that the thread pool which owns this registry has been
     /// dropped. The worker threads will gradually terminate, once any
@@ -731,10 +646,6 @@ impl WorkerThread {
         self.registry.sleep.new_internal_jobs(1, queue_was_empty);
     }
 
-    #[inline]
-    pub(super) unsafe fn push_fifo(&self, job: JobRef) { unreachable!() 
-
-}
 
     #[inline]
     pub(super) fn local_deque_is_empty(&self) -> bool {

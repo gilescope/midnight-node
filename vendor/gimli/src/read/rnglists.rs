@@ -39,17 +39,6 @@ where
 }
 
 impl<T> DebugRanges<T> {
-    /// Create a `DebugRanges` section that references the data in `self`.
-    ///
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// Used by `DwarfSections::borrow`.
-    pub(crate) fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugRanges<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-}
 }
 
 impl<R> Section<R> for DebugRanges<R> {
@@ -100,17 +89,6 @@ where
 }
 
 impl<T> DebugRngLists<T> {
-    /// Create a `DebugRngLists` section that references the data in `self`.
-    ///
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// Used by `DwarfSections::borrow`.
-    pub(crate) fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugRngLists<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-}
 }
 
 impl<R> Section<R> for DebugRngLists<R> {
@@ -182,27 +160,9 @@ impl<R> RangeLists<R> {
         self.debug_ranges = debug_ranges;
     }
 
-    /// Return the `.debug_rnglists` section.
-    pub fn debug_rnglists(&self) -> &DebugRngLists<R> { unreachable!() 
-
-}
 }
 
 impl<T> RangeLists<T> {
-    /// Create a `RangeLists` that references the data in `self`.
-    ///
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// Used by `Dwarf::borrow`.
-    pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> RangeLists<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-
-
-
-}
 }
 
 impl<R: Reader> RangeLists<R> {
@@ -282,12 +242,6 @@ impl<R: Reader> RangeLists<R> {
             .map(|x| RangeListsOffset(base.0 + x))
     }
 
-    /// Call `Reader::lookup_offset_id` for each section, and return the first match.
-    pub fn lookup_offset_id(&self, id: ReaderOffsetId) -> Option<(SectionId, R::Offset)> { unreachable!() 
-
-
-
-}
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -514,13 +468,6 @@ impl<R: Reader> RngListIter<R> {
         }
     }
 
-    /// Return the next raw range.
-    ///
-    /// The raw range should be passed to `convert_range`.
-    #[doc(hidden)]
-    pub fn next_raw(&mut self) -> Result<Option<RawRngListEntry<R::Offset>>> { unreachable!() 
-
-}
 
     /// Convert a raw range into a range, and update the state of the iterator.
     ///

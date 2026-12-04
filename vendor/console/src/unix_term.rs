@@ -36,41 +36,8 @@ pub(crate) fn is_a_color_terminal(out: &Term) -> bool {
     }
 }
 
-pub(crate) fn is_a_true_color_terminal(out: &Term) -> bool { unreachable!() 
 
 
-
-
-}
-
-fn c_result<F: FnOnce() -> libc::c_int>(f: F) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-}
-
-pub(crate) fn terminal_size(out: &Term) -> Option<(u16, u16)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 enum Input<T> {
     Stdin(io::Stdin),
@@ -78,37 +45,13 @@ enum Input<T> {
 }
 
 impl Input<BufReader<fs::File>> {
-    fn buffered() -> io::Result<Self> { unreachable!() 
-
-
-
-
-}
 }
 
 impl Input<fs::File> {
-    fn unbuffered() -> io::Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 // NB: this is not a full BufRead implementation because io::Stdin does not implement BufRead.
 impl<T: BufRead> Input<T> {
-    fn read_line(&mut self, buf: &mut String) -> io::Result<usize> { unreachable!() 
-
-
-
-
-}
 }
 
 impl AsRawFd for Input<fs::File> {
@@ -129,41 +72,7 @@ impl AsRawFd for Input<BufReader<fs::File>> {
 }
 }
 
-pub(crate) fn read_secure() -> io::Result<String> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn poll_fd(fd: RawFd, timeout: i32) -> io::Result<bool> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(target_os = "macos")]
 fn select_fd(fd: RawFd, timeout: i32) -> io::Result<bool> {
@@ -198,187 +107,14 @@ fn select_fd(fd: RawFd, timeout: i32) -> io::Result<bool> {
     }
 }
 
-fn select_or_poll_term_fd(fd: RawFd, timeout: i32) -> io::Result<bool> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-fn read_single_char(fd: RawFd) -> io::Result<Option<char>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 // Similar to libc::read. Read count bytes into slice buf from descriptor fd.
 // If successful, return the number of bytes read.
 // Will return an error if nothing was read, i.e when called at end of file.
-fn read_bytes(fd: RawFd, buf: &mut [u8], count: u8) -> io::Result<u8> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn read_single_key_impl(fd: RawFd) -> Result<Key, io::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-pub(crate) fn read_single_key(ctrlc_key: bool) -> io::Result<Key> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn key_from_utf8(buf: &[u8]) -> Key { unreachable!() 
-
-
-
-
-
-
-}
 
 #[cfg(target_os = "macos")]
 pub(crate) fn wants_emoji() -> bool {
@@ -395,9 +131,6 @@ pub(crate) fn wants_emoji() -> bool {
     })
 }
 
-pub(crate) fn set_title<T: Display>(title: T) { unreachable!() 
-
-}
 
 #[cfg(target_os = "nto")]
 fn make_raw(termios: &mut libc::termios) {

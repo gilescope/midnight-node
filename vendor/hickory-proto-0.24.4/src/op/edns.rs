@@ -76,10 +76,6 @@ impl Edns {
         self.max_payload
     }
 
-    /// Returns the Option associated with the code
-    pub fn option(&self, code: EdnsCode) -> Option<&EdnsOption> { unreachable!() 
-
-}
 
     /// Returns the options portion of EDNS
     pub fn options(&self) -> &OPT {
@@ -103,11 +99,6 @@ impl Edns {
         self
     }
 
-    /// Set to true if DNSSEC is supported
-    pub fn set_dnssec_ok(&mut self, dnssec_ok: bool) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Set the maximum payload which can be supported
     /// From RFC 6891: `Values lower than 512 MUST be treated as equal to 512`
@@ -116,11 +107,6 @@ impl Edns {
         self
     }
 
-    /// Set the specified EDNS option
-    #[deprecated(note = "Please use options_mut().insert() to modify")]
-    pub fn set_option(&mut self, option: EdnsOption) { unreachable!() 
-
-}
 }
 
 // FIXME: this should be a TryFrom

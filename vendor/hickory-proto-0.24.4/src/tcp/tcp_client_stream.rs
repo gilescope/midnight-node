@@ -50,50 +50,10 @@ impl<S: Connect> TcpClientStream<S> {
 
 }
 
-    /// Constructs a new TcpStream for a client to the specified SocketAddr.
-    ///
-    /// # Arguments
-    ///
-    /// * `name_server` - the IP and Port of the DNS server to connect to
-    /// * `timeout` - connection timeout
-    pub fn with_timeout(
-        name_server: SocketAddr,
-        timeout: Duration,
-    ) -> (TcpClientConnect<S>, BufDnsStreamHandle) { unreachable!() 
 
-}
-
-    /// Constructs a new TcpStream for a client to the specified SocketAddr.
-    ///
-    /// # Arguments
-    ///
-    /// * `name_server` - the IP and Port of the DNS server to connect to
-    /// * `bind_addr` - the IP and port to connect from
-    /// * `timeout` - connection timeout
-    #[allow(clippy::new_ret_no_self)]
-    pub fn with_bind_addr_and_timeout(
-        name_server: SocketAddr,
-        bind_addr: Option<SocketAddr>,
-        timeout: Duration,
-    ) -> (TcpClientConnect<S>, BufDnsStreamHandle) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<S: DnsTcpStream> TcpClientStream<S> {
-    /// Wraps the TcpStream in TcpClientStream
-    pub fn from_stream(tcp_stream: TcpStream<S>) -> Self { unreachable!() 
-
-}
 
     /// Constructs a new TcpStream for a client to the specified SocketAddr.
     ///

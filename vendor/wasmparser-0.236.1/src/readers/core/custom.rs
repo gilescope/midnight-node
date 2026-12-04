@@ -21,83 +21,9 @@ impl<'a> CustomSectionReader<'a> {
 
 }
 
-    /// The offset, relative to the start of the original module or component,
-    /// that the `data` payload for this custom section starts at.
-    pub fn data_offset(&self) -> usize { unreachable!() 
-
-}
-
-    /// The actual contents of the custom section.
-    pub fn data(&self) -> &'a [u8] { unreachable!() 
-
-}
-
-    /// The range of bytes that specify this whole custom section (including
-    /// both the name of this custom section and its data) specified in
-    /// offsets relative to the start of the byte stream.
-    pub fn range(&self) -> Range<usize> { unreachable!() 
-
-}
-
-    /// Attempts to match and see if this custom section is statically known to
-    /// `wasmparser` with any known section reader.
-    ///
-    /// This will inspect `self.name()` and return a [`KnownCustom`] if the name
-    /// matches a known custom section where there is a parser available for it.
-    /// This can also be used as a convenience function for creating such
-    /// parsers.
-    ///
-    /// If the custom section name is not known, or if a reader could not be
-    /// created, then `KnownCustom::Unknown` is returned.
-    pub fn as_known(&self) -> KnownCustom<'a> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Return value of [`CustomSectionReader::as_known`].

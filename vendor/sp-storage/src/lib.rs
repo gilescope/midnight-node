@@ -62,35 +62,6 @@ impl TrackedStorageKey {
 
 }
 
-	/// Create a `TrackedStorageKey` for a child trie.
-	pub fn new_child(child_trie_key: Vec<u8>, key: Vec<u8>) -> Self { unreachable!() 
-
-}
-	/// Check if this key has been "read", i.e. it exists in the memory overlay.
-	///
-	/// Can be true if the key has been read, has been written to, or has been
-	/// whitelisted.
-	pub fn has_been_read(&self) -> bool { unreachable!() 
-
-}
-	/// Check if this key has been "written", i.e. a new value will be committed to the database.
-	///
-	/// Can be true if the key has been written to, or has been whitelisted.
-	pub fn has_been_written(&self) -> bool { unreachable!() 
-
-}
-	/// Add a storage read to this key.
-	pub fn add_read(&mut self) { unreachable!() 
-
-}
-	/// Add a storage write to this key.
-	pub fn add_write(&mut self) { unreachable!() 
-
-}
-	/// Whitelist this key.
-	pub fn whitelist(&mut self) { unreachable!() 
-
-}
 }
 
 // Easily convert a key to a `TrackedStorageKey` that has been whitelisted.
@@ -229,13 +200,6 @@ pub mod well_known_keys {
 	/// Prefix of the default child storage keys in the top trie.
 	pub const DEFAULT_CHILD_STORAGE_KEY_PREFIX: &[u8] = b":child_storage:default:";
 
-	/// Whether a key is a default child storage key.
-	///
-	/// This is convenience function which basically checks if the given `key` starts
-	/// with `DEFAULT_CHILD_STORAGE_KEY_PREFIX` and doesn't do anything apart from that.
-	pub fn is_default_child_storage_key(key: &[u8]) -> bool { unreachable!() 
-
-}
 
 	/// Whether a key is a child storage key.
 	///
@@ -465,16 +429,6 @@ impl TryFrom<u8> for StateVersion {
 }
 
 impl StateVersion {
-	/// If defined, values in state of size bigger or equal
-	/// to this threshold will use a separate trie node.
-	/// Otherwise, value will be inlined in branch or leaf
-	/// node.
-	pub fn state_value_threshold(&self) -> Option<u32> { unreachable!() 
-
-
-
-
-}
 }
 
 #[cfg(test)]

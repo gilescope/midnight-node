@@ -64,12 +64,6 @@ where
     /// Scalar modulus.
     pub const MODULUS: C::Uint = C::ORDER;
 
-    /// Generate a random [`ScalarPrimitive`].
-    pub fn random(rng: &mut impl CryptoRngCore) -> Self { unreachable!() 
-
-
-
-}
 
     /// Create a new scalar from [`Curve::Uint`].
     pub fn new(uint: C::Uint) -> CtOption<Self> { unreachable!() 
@@ -90,40 +84,16 @@ where
 
 }
 
-    /// Borrow the inner `C::Uint`.
-    pub fn as_uint(&self) -> &C::Uint { unreachable!() 
 
-}
 
-    /// Borrow the inner limbs as a slice.
-    pub fn as_limbs(&self) -> &[Limb] { unreachable!() 
 
-}
 
-    /// Is this [`ScalarPrimitive`] value equal to zero?
-    pub fn is_zero(&self) -> Choice { unreachable!() 
-
-}
-
-    /// Is this [`ScalarPrimitive`] value even?
-    pub fn is_even(&self) -> Choice { unreachable!() 
-
-}
-
-    /// Is this [`ScalarPrimitive`] value odd?
-    pub fn is_odd(&self) -> Choice { unreachable!() 
-
-}
 
     /// Encode [`ScalarPrimitive`] as a serialized field element.
     pub fn to_bytes(&self) -> FieldBytes<C> { unreachable!() 
 
 }
 
-    /// Convert to a `C::Uint`.
-    pub fn to_uint(&self) -> C::Uint { unreachable!() 
-
-}
 }
 
 impl<C> FromUintUnchecked for ScalarPrimitive<C>

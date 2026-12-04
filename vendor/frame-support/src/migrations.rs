@@ -250,16 +250,6 @@ impl PalletVersionToStorageVersionHelper for T {
 }
 }
 
-/// Migrate from the `PalletVersion` struct to the new [`StorageVersion`] struct.
-///
-/// This will remove all `PalletVersion's` from the state and insert the in-code storage version.
-pub fn migrate_from_pallet_version_to_storage_version<
-	Pallets: PalletVersionToStorageVersionHelper,
->(
-	db_weight: &RuntimeDbWeight,
-) -> Weight { unreachable!() 
-
-}
 
 /// `RemovePallet` is a utility struct used to remove all storage items associated with a specific
 /// pallet.

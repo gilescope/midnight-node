@@ -42,10 +42,6 @@ where
 
 }
 
-	/// Get the backing database.
-	pub fn db(&self) -> &dyn HashDBRef<L::Hash, DBValue> { unreachable!() 
-
-}
 }
 
 impl<'db, 'cache, L> Trie<L> for FatDB<'db, 'cache, L>

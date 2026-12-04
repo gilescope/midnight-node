@@ -528,77 +528,10 @@ impl<R: RawRwLock, T: ?Sized> RwLock<R, T> {
         self.raw.is_locked()
     }
 
-    /// Check if this `RwLock` is currently exclusively locked.
-    #[inline]
-    #[track_caller]
-    pub fn is_locked_exclusive(&self) -> bool { unreachable!() 
 
-}
 
-    /// Forcibly unlocks a read lock.
-    ///
-    /// This is useful when combined with `mem::forget` to hold a lock without
-    /// the need to maintain a `RwLockReadGuard` object alive, for example when
-    /// dealing with FFI.
-    ///
-    /// # Safety
-    ///
-    /// This method must only be called if the current thread logically owns a
-    /// `RwLockReadGuard` but that guard has be discarded using `mem::forget`.
-    /// Behavior is undefined if a rwlock is read-unlocked when not read-locked.
-    #[inline]
-    #[track_caller]
-    pub unsafe fn force_unlock_read(&self) { unreachable!() 
 
-}
 
-    /// Forcibly unlocks a write lock.
-    ///
-    /// This is useful when combined with `mem::forget` to hold a lock without
-    /// the need to maintain a `RwLockWriteGuard` object alive, for example when
-    /// dealing with FFI.
-    ///
-    /// # Safety
-    ///
-    /// This method must only be called if the current thread logically owns a
-    /// `RwLockWriteGuard` but that guard has be discarded using `mem::forget`.
-    /// Behavior is undefined if a rwlock is write-unlocked when not write-locked.
-    #[inline]
-    #[track_caller]
-    pub unsafe fn force_unlock_write(&self) { unreachable!() 
-
-}
-
-    /// Returns the underlying raw reader-writer lock object.
-    ///
-    /// Note that you will most likely need to import the `RawRwLock` trait from
-    /// `lock_api` to be able to call functions on the raw
-    /// reader-writer lock.
-    ///
-    /// # Safety
-    ///
-    /// This method is unsafe because it allows unlocking a mutex while
-    /// still holding a reference to a lock guard.
-    pub unsafe fn raw(&self) -> &R { unreachable!() 
-
-}
-
-    /// Returns a raw pointer to the underlying data.
-    ///
-    /// This is useful when combined with `mem::forget` to hold a lock without
-    /// the need to maintain a `RwLockReadGuard` or `RwLockWriteGuard` object
-    /// alive, for example when dealing with FFI.
-    ///
-    /// # Safety
-    ///
-    /// You must ensure that there are no data races when dereferencing the
-    /// returned pointer, for example if the current thread logically owns a
-    /// `RwLockReadGuard` or `RwLockWriteGuard` but that guard has been discarded
-    /// using `mem::forget`.
-    #[inline]
-    pub fn data_ptr(&self) -> *mut T { unreachable!() 
-
-}
 
     /// Creates a new `RwLockReadGuard` without checking if the lock is held.
     ///
@@ -695,75 +628,11 @@ impl<R: RawRwLock, T: ?Sized> RwLock<R, T> {
 }
 
 impl<R: RawRwLockFair, T: ?Sized> RwLock<R, T> {
-    /// Forcibly unlocks a read lock using a fair unlock protocol.
-    ///
-    /// This is useful when combined with `mem::forget` to hold a lock without
-    /// the need to maintain a `RwLockReadGuard` object alive, for example when
-    /// dealing with FFI.
-    ///
-    /// # Safety
-    ///
-    /// This method must only be called if the current thread logically owns a
-    /// `RwLockReadGuard` but that guard has be discarded using `mem::forget`.
-    /// Behavior is undefined if a rwlock is read-unlocked when not read-locked.
-    #[inline]
-    #[track_caller]
-    pub unsafe fn force_unlock_read_fair(&self) { unreachable!() 
 
-}
-
-    /// Forcibly unlocks a write lock using a fair unlock protocol.
-    ///
-    /// This is useful when combined with `mem::forget` to hold a lock without
-    /// the need to maintain a `RwLockWriteGuard` object alive, for example when
-    /// dealing with FFI.
-    ///
-    /// # Safety
-    ///
-    /// This method must only be called if the current thread logically owns a
-    /// `RwLockWriteGuard` but that guard has be discarded using `mem::forget`.
-    /// Behavior is undefined if a rwlock is write-unlocked when not write-locked.
-    #[inline]
-    #[track_caller]
-    pub unsafe fn force_unlock_write_fair(&self) { unreachable!() 
-
-}
 }
 
 impl<R: RawRwLockTimed, T: ?Sized> RwLock<R, T> {
-    /// Attempts to acquire this `RwLock` with shared read access until a timeout
-    /// is reached.
-    ///
-    /// If the access could not be granted before the timeout expires, then
-    /// `None` is returned. Otherwise, an RAII guard is returned which will
-    /// release the shared access when it is dropped.
-    #[inline]
-    #[track_caller]
-    pub fn try_read_for(&self, timeout: R::Duration) -> Option<RwLockReadGuard<'_, R, T>> { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Attempts to acquire this `RwLock` with shared read access until a timeout
-    /// is reached.
-    ///
-    /// If the access could not be granted before the timeout expires, then
-    /// `None` is returned. Otherwise, an RAII guard is returned which will
-    /// release the shared access when it is dropped.
-    #[inline]
-    #[track_caller]
-    pub fn try_read_until(&self, timeout: R::Instant) -> Option<RwLockReadGuard<'_, R, T>> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Attempts to acquire this `RwLock` with exclusive write access until a
     /// timeout is reached.
@@ -782,22 +651,6 @@ impl<R: RawRwLockTimed, T: ?Sized> RwLock<R, T> {
         }
     }
 
-    /// Attempts to acquire this `RwLock` with exclusive write access until a
-    /// timeout is reached.
-    ///
-    /// If the access could not be granted before the timeout expires, then
-    /// `None` is returned. Otherwise, an RAII guard is returned which will
-    /// release the exclusive access when it is dropped.
-    #[inline]
-    #[track_caller]
-    pub fn try_write_until(&self, timeout: R::Instant) -> Option<RwLockWriteGuard<'_, R, T>> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Attempts to acquire this `RwLock` with read access until a timeout is reached, through an `Arc`.
     ///
@@ -877,49 +730,7 @@ impl<R: RawRwLockTimed, T: ?Sized> RwLock<R, T> {
 }
 
 impl<R: RawRwLockRecursive, T: ?Sized> RwLock<R, T> {
-    /// Locks this `RwLock` with shared read access, blocking the current thread
-    /// until it can be acquired.
-    ///
-    /// The calling thread will be blocked until there are no more writers which
-    /// hold the lock. There may be other readers currently inside the lock when
-    /// this method returns.
-    ///
-    /// Unlike `read`, this method is guaranteed to succeed without blocking if
-    /// another read lock is held at the time of the call. This allows a thread
-    /// to recursively lock a `RwLock`. However using this method can cause
-    /// writers to starve since readers no longer block if a writer is waiting
-    /// for the lock.
-    ///
-    /// Returns an RAII guard which will release this thread's shared access
-    /// once it is dropped.
-    #[inline]
-    #[track_caller]
-    pub fn read_recursive(&self) -> RwLockReadGuard<'_, R, T> { unreachable!() 
 
-
-
-}
-
-    /// Attempts to acquire this `RwLock` with shared read access.
-    ///
-    /// If the access could not be granted at this time, then `None` is returned.
-    /// Otherwise, an RAII guard is returned which will release the shared access
-    /// when it is dropped.
-    ///
-    /// This method is guaranteed to succeed if another read lock is held at the
-    /// time of the call. See the documentation for `read_recursive` for details.
-    ///
-    /// This function does not block.
-    #[inline]
-    #[track_caller]
-    pub fn try_read_recursive(&self) -> Option<RwLockReadGuard<'_, R, T>> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Locks this `RwLock` with shared read access, through an `Arc`.
     ///
@@ -952,49 +763,7 @@ impl<R: RawRwLockRecursive, T: ?Sized> RwLock<R, T> {
 }
 
 impl<R: RawRwLockRecursiveTimed, T: ?Sized> RwLock<R, T> {
-    /// Attempts to acquire this `RwLock` with shared read access until a timeout
-    /// is reached.
-    ///
-    /// If the access could not be granted before the timeout expires, then
-    /// `None` is returned. Otherwise, an RAII guard is returned which will
-    /// release the shared access when it is dropped.
-    ///
-    /// This method is guaranteed to succeed without blocking if another read
-    /// lock is held at the time of the call. See the documentation for
-    /// `read_recursive` for details.
-    #[inline]
-    #[track_caller]
-    pub fn try_read_recursive_for(
-        &self,
-        timeout: R::Duration,
-    ) -> Option<RwLockReadGuard<'_, R, T>> { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Attempts to acquire this `RwLock` with shared read access until a timeout
-    /// is reached.
-    ///
-    /// If the access could not be granted before the timeout expires, then
-    /// `None` is returned. Otherwise, an RAII guard is returned which will
-    /// release the shared access when it is dropped.
-    #[inline]
-    #[track_caller]
-    pub fn try_read_recursive_until(
-        &self,
-        timeout: R::Instant,
-    ) -> Option<RwLockReadGuard<'_, R, T>> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Attempts to lock this `RwLock` with read access until a timeout is reached, through an `Arc`.
     ///
@@ -1070,23 +839,6 @@ impl<R: RawRwLockUpgrade, T: ?Sized> RwLock<R, T> {
         unsafe { self.make_upgradable_guard_unchecked() }
     }
 
-    /// Attempts to acquire this `RwLock` with upgradable read access.
-    ///
-    /// If the access could not be granted at this time, then `None` is returned.
-    /// Otherwise, an RAII guard is returned which will release the shared access
-    /// when it is dropped.
-    ///
-    /// This function does not block.
-    #[inline]
-    #[track_caller]
-    pub fn try_upgradable_read(&self) -> Option<RwLockUpgradableReadGuard<'_, R, T>> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Creates a new `ArcRwLockUpgradableReadGuard` without checking if the lock is held.
     ///
@@ -1139,45 +891,7 @@ impl<R: RawRwLockUpgrade, T: ?Sized> RwLock<R, T> {
 }
 
 impl<R: RawRwLockUpgradeTimed, T: ?Sized> RwLock<R, T> {
-    /// Attempts to acquire this `RwLock` with upgradable read access until a timeout
-    /// is reached.
-    ///
-    /// If the access could not be granted before the timeout expires, then
-    /// `None` is returned. Otherwise, an RAII guard is returned which will
-    /// release the shared access when it is dropped.
-    #[inline]
-    #[track_caller]
-    pub fn try_upgradable_read_for(
-        &self,
-        timeout: R::Duration,
-    ) -> Option<RwLockUpgradableReadGuard<'_, R, T>> { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Attempts to acquire this `RwLock` with upgradable read access until a timeout
-    /// is reached.
-    ///
-    /// If the access could not be granted before the timeout expires, then
-    /// `None` is returned. Otherwise, an RAII guard is returned which will
-    /// release the shared access when it is dropped.
-    #[inline]
-    #[track_caller]
-    pub fn try_upgradable_read_until(
-        &self,
-        timeout: R::Instant,
-    ) -> Option<RwLockUpgradableReadGuard<'_, R, T>> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Attempts to lock this `RwLock` with upgradable access until a timeout is reached, through an `Arc`.
     ///
@@ -1258,10 +972,6 @@ pub struct RwLockReadGuard<'a, R: RawRwLock, T: ?Sized> {
 unsafe impl<R: RawRwLock + Sync, T: Sync + ?Sized> Sync for RwLockReadGuard<'_, R, T> {}
 
 impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> RwLockReadGuard<'a, R, T> {
-    /// Returns a reference to the original reader-writer lock object.
-    pub fn rwlock(s: &Self) -> &'a RwLock<R, T> { unreachable!() 
-
-}
 
     /// Make a new `MappedRwLockReadGuard` for a component of the locked data.
     ///
@@ -1313,112 +1023,12 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> RwLockReadGuard<'a, R, T> {
         })
     }
 
-    /// Attempts to make  a new `MappedRwLockReadGuard` for a component of the
-    /// locked data. The original guard is returned alongside arbitrary user data
-    /// if the closure returns `Err`.
-    ///
-    /// This operation cannot fail as the `RwLockReadGuard` passed
-    /// in already locked the data.
-    ///
-    /// This is an associated function that needs to be
-    /// used as `RwLockReadGuard::try_map_or_err(...)`. A method would interfere with methods of
-    /// the same name on the contents of the locked data.
-    #[inline]
-    pub fn try_map_or_err<U: ?Sized, F, E>(
-        s: Self,
-        f: F,
-    ) -> Result<MappedRwLockReadGuard<'a, R, U>, (Self, E)>
-    where
-        F: FnOnce(&T) -> Result<&U, E>,
-    { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Temporarily unlocks the `RwLock` to execute the given function.
-    ///
-    /// This is safe because `&mut` guarantees that there exist no other
-    /// references to the data protected by the `RwLock`.
-    #[inline]
-    #[track_caller]
-    pub fn unlocked<F, U>(s: &mut Self, f: F) -> U
-    where
-        F: FnOnce() -> U,
-    { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl<'a, R: RawRwLockFair + 'a, T: ?Sized + 'a> RwLockReadGuard<'a, R, T> {
-    /// Unlocks the `RwLock` using a fair unlock protocol.
-    ///
-    /// By default, `RwLock` is unfair and allow the current thread to re-lock
-    /// the `RwLock` before another has the chance to acquire the lock, even if
-    /// that thread has been blocked on the `RwLock` for a long time. This is
-    /// the default because it allows much higher throughput as it avoids
-    /// forcing a context switch on every `RwLock` unlock. This can result in one
-    /// thread acquiring a `RwLock` many more times than other threads.
-    ///
-    /// However in some cases it can be beneficial to ensure fairness by forcing
-    /// the lock to pass on to a waiting thread if there is one. This is done by
-    /// using this method instead of dropping the `RwLockReadGuard` normally.
-    #[inline]
-    #[track_caller]
-    pub fn unlock_fair(s: Self) { unreachable!() 
 
 
-
-
-
-}
-
-    /// Temporarily unlocks the `RwLock` to execute the given function.
-    ///
-    /// The `RwLock` is unlocked a fair unlock protocol.
-    ///
-    /// This is safe because `&mut` guarantees that there exist no other
-    /// references to the data protected by the `RwLock`.
-    #[inline]
-    #[track_caller]
-    pub fn unlocked_fair<F, U>(s: &mut Self, f: F) -> U
-    where
-        F: FnOnce() -> U,
-    { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Temporarily yields the `RwLock` to a waiting thread if there is one.
-    ///
-    /// This method is functionally equivalent to calling `unlock_fair` followed
-    /// by `read`, however it can be much more efficient in the case where there
-    /// are no waiting threads.
-    #[inline]
-    #[track_caller]
-    pub fn bump(s: &mut Self) { unreachable!() 
-
-
-
-
-}
 }
 
 impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> Deref for RwLockReadGuard<'a, R, T> {
@@ -1602,10 +1212,6 @@ pub struct RwLockWriteGuard<'a, R: RawRwLock, T: ?Sized> {
 unsafe impl<R: RawRwLock + Sync, T: Sync + ?Sized> Sync for RwLockWriteGuard<'_, R, T> {}
 
 impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> RwLockWriteGuard<'a, R, T> {
-    /// Returns a reference to the original reader-writer lock object.
-    pub fn rwlock(s: &Self) -> &'a RwLock<R, T> { unreachable!() 
-
-}
 
     /// Make a new `MappedRwLockWriteGuard` for a component of the locked data.
     ///
@@ -1630,81 +1236,8 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> RwLockWriteGuard<'a, R, T> {
 
 }
 
-    /// Attempts to make  a new `MappedRwLockWriteGuard` for a component of the
-    /// locked data. The original guard is return if the closure returns `None`.
-    ///
-    /// This operation cannot fail as the `RwLockWriteGuard` passed
-    /// in already locked the data.
-    ///
-    /// This is an associated function that needs to be
-    /// used as `RwLockWriteGuard::try_map(...)`. A method would interfere with methods of
-    /// the same name on the contents of the locked data.
-    #[inline]
-    pub fn try_map<U: ?Sized, F>(s: Self, f: F) -> Result<MappedRwLockWriteGuard<'a, R, U>, Self>
-    where
-        F: FnOnce(&mut T) -> Option<&mut U>,
-    { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Attempts to make  a new `MappedRwLockWriteGuard` for a component of the
-    /// locked data. The original guard is returned alongside arbitrary user data
-    /// if the closure returns `Err`.
-    ///
-    /// This operation cannot fail as the `RwLockWriteGuard` passed
-    /// in already locked the data.
-    ///
-    /// This is an associated function that needs to be
-    /// used as `RwLockWriteGuard::try_map_or_err(...)`. A method would interfere with methods of
-    /// the same name on the contents of the locked data.
-    #[inline]
-    pub fn try_map_or_err<U: ?Sized, F, E>(
-        s: Self,
-        f: F,
-    ) -> Result<MappedRwLockWriteGuard<'a, R, U>, (Self, E)>
-    where
-        F: FnOnce(&mut T) -> Result<&mut U, E>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Temporarily unlocks the `RwLock` to execute the given function.
-    ///
-    /// This is safe because `&mut` guarantees that there exist no other
-    /// references to the data protected by the `RwLock`.
-    #[inline]
-    #[track_caller]
-    pub fn unlocked<F, U>(s: &mut Self, f: F) -> U
-    where
-        F: FnOnce() -> U,
-    { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl<'a, R: RawRwLockDowngrade + 'a, T: ?Sized + 'a> RwLockWriteGuard<'a, R, T> {
@@ -1752,47 +1285,7 @@ impl<'a, R: RawRwLockUpgradeDowngrade + 'a, T: ?Sized + 'a> RwLockWriteGuard<'a,
 }
 
 impl<'a, R: RawRwLockFair + 'a, T: ?Sized + 'a> RwLockWriteGuard<'a, R, T> {
-    /// Unlocks the `RwLock` using a fair unlock protocol.
-    ///
-    /// By default, `RwLock` is unfair and allow the current thread to re-lock
-    /// the `RwLock` before another has the chance to acquire the lock, even if
-    /// that thread has been blocked on the `RwLock` for a long time. This is
-    /// the default because it allows much higher throughput as it avoids
-    /// forcing a context switch on every `RwLock` unlock. This can result in one
-    /// thread acquiring a `RwLock` many more times than other threads.
-    ///
-    /// However in some cases it can be beneficial to ensure fairness by forcing
-    /// the lock to pass on to a waiting thread if there is one. This is done by
-    /// using this method instead of dropping the `RwLockWriteGuard` normally.
-    #[inline]
-    #[track_caller]
-    pub fn unlock_fair(s: Self) { unreachable!() 
 
-
-
-
-
-}
-
-    /// Temporarily unlocks the `RwLock` to execute the given function.
-    ///
-    /// The `RwLock` is unlocked a fair unlock protocol.
-    ///
-    /// This is safe because `&mut` guarantees that there exist no other
-    /// references to the data protected by the `RwLock`.
-    #[inline]
-    #[track_caller]
-    pub fn unlocked_fair<F, U>(s: &mut Self, f: F) -> U
-    where
-        F: FnOnce() -> U,
-    { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Temporarily yields the `RwLock` to a waiting thread if there is one.
     ///
@@ -2055,28 +1548,7 @@ unsafe impl<'a, R: RawRwLockUpgrade + 'a, T: ?Sized + Sync + 'a> Sync
 }
 
 impl<'a, R: RawRwLockUpgrade + 'a, T: ?Sized + 'a> RwLockUpgradableReadGuard<'a, R, T> {
-    /// Returns a reference to the original reader-writer lock object.
-    pub fn rwlock(s: &Self) -> &'a RwLock<R, T> { unreachable!() 
 
-}
-
-    /// Temporarily unlocks the `RwLock` to execute the given function.
-    ///
-    /// This is safe because `&mut` guarantees that there exist no other
-    /// references to the data protected by the `RwLock`.
-    #[inline]
-    #[track_caller]
-    pub fn unlocked<F, U>(s: &mut Self, f: F) -> U
-    where
-        F: FnOnce() -> U,
-    { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Atomically upgrades an upgradable read lock lock into an exclusive write lock,
     /// blocking the current thread until it can be acquired.
@@ -2094,273 +1566,26 @@ impl<'a, R: RawRwLockUpgrade + 'a, T: ?Sized + 'a> RwLockUpgradableReadGuard<'a,
         }
     }
 
-    /// Tries to atomically upgrade an upgradable read lock into an exclusive write lock.
-    ///
-    /// If the access could not be granted at this time, then the current guard is returned.
-    #[track_caller]
-    pub fn try_upgrade(s: Self) -> Result<RwLockWriteGuard<'a, R, T>, Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, R: RawRwLockUpgradeFair + 'a, T: ?Sized + 'a> RwLockUpgradableReadGuard<'a, R, T> {
-    /// Unlocks the `RwLock` using a fair unlock protocol.
-    ///
-    /// By default, `RwLock` is unfair and allow the current thread to re-lock
-    /// the `RwLock` before another has the chance to acquire the lock, even if
-    /// that thread has been blocked on the `RwLock` for a long time. This is
-    /// the default because it allows much higher throughput as it avoids
-    /// forcing a context switch on every `RwLock` unlock. This can result in one
-    /// thread acquiring a `RwLock` many more times than other threads.
-    ///
-    /// However in some cases it can be beneficial to ensure fairness by forcing
-    /// the lock to pass on to a waiting thread if there is one. This is done by
-    /// using this method instead of dropping the `RwLockUpgradableReadGuard` normally.
-    #[inline]
-    #[track_caller]
-    pub fn unlock_fair(s: Self) { unreachable!() 
 
 
-
-
-
-}
-
-    /// Temporarily unlocks the `RwLock` to execute the given function.
-    ///
-    /// The `RwLock` is unlocked a fair unlock protocol.
-    ///
-    /// This is safe because `&mut` guarantees that there exist no other
-    /// references to the data protected by the `RwLock`.
-    #[inline]
-    #[track_caller]
-    pub fn unlocked_fair<F, U>(s: &mut Self, f: F) -> U
-    where
-        F: FnOnce() -> U,
-    { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Temporarily yields the `RwLock` to a waiting thread if there is one.
-    ///
-    /// This method is functionally equivalent to calling `unlock_fair` followed
-    /// by `upgradable_read`, however it can be much more efficient in the case where there
-    /// are no waiting threads.
-    #[inline]
-    #[track_caller]
-    pub fn bump(s: &mut Self) { unreachable!() 
-
-
-
-
-}
 }
 
 impl<'a, R: RawRwLockUpgradeDowngrade + 'a, T: ?Sized + 'a> RwLockUpgradableReadGuard<'a, R, T> {
-    /// Atomically downgrades an upgradable read lock lock into a shared read lock
-    /// without allowing any writers to take exclusive access of the lock in the
-    /// meantime.
-    ///
-    /// Note that if there are any writers currently waiting to take the lock
-    /// then other readers may not be able to acquire the lock even if it was
-    /// downgraded.
-    #[track_caller]
-    pub fn downgrade(s: Self) -> RwLockReadGuard<'a, R, T> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-}
-
-    /// First, atomically upgrades an upgradable read lock lock into an exclusive write lock,
-    /// blocking the current thread until it can be acquired.
-    ///
-    /// Then, calls the provided closure with an exclusive reference to the lock's data.
-    ///
-    /// Finally, atomically downgrades the lock back to an upgradable read lock.
-    /// The closure's return value is wrapped in `Some` and returned.
-    ///
-    /// This function only requires a mutable reference to the guard, unlike
-    /// `upgrade` which takes the guard by value.
-    #[track_caller]
-    pub fn with_upgraded<Ret, F: FnOnce(&mut T) -> Ret>(&mut self, f: F) -> Ret { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// First, tries to atomically upgrade an upgradable read lock into an exclusive write lock.
-    ///
-    /// If the access could not be granted at this time, then `None` is returned.
-    ///
-    /// Otherwise, calls the provided closure with an exclusive reference to the lock's data,
-    /// and finally downgrades the lock back to an upgradable read lock.
-    /// The closure's return value is wrapped in `Some` and returned.
-    ///
-    /// This function only requires a mutable reference to the guard, unlike
-    /// `try_upgrade` which takes the guard by value.
-    #[track_caller]
-    pub fn try_with_upgraded<Ret, F: FnOnce(&mut T) -> Ret>(&mut self, f: F) -> Option<Ret> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, R: RawRwLockUpgradeTimed + 'a, T: ?Sized + 'a> RwLockUpgradableReadGuard<'a, R, T> {
-    /// Tries to atomically upgrade an upgradable read lock into an exclusive
-    /// write lock, until a timeout is reached.
-    ///
-    /// If the access could not be granted before the timeout expires, then
-    /// the current guard is returned.
-    #[track_caller]
-    pub fn try_upgrade_for(
-        s: Self,
-        timeout: R::Duration,
-    ) -> Result<RwLockWriteGuard<'a, R, T>, Self> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Tries to atomically upgrade an upgradable read lock into an exclusive
-    /// write lock, until a timeout is reached.
-    ///
-    /// If the access could not be granted before the timeout expires, then
-    /// the current guard is returned.
-    #[inline]
-    #[track_caller]
-    pub fn try_upgrade_until(
-        s: Self,
-        timeout: R::Instant,
-    ) -> Result<RwLockWriteGuard<'a, R, T>, Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, R: RawRwLockUpgradeTimed + RawRwLockUpgradeDowngrade + 'a, T: ?Sized + 'a>
     RwLockUpgradableReadGuard<'a, R, T>
 {
-    /// Tries to atomically upgrade an upgradable read lock into an exclusive
-    /// write lock, until a timeout is reached.
-    ///
-    /// If the access could not be granted before the timeout expires, then
-    /// `None` is returned.
-    ///
-    /// Otherwise, calls the provided closure with an exclusive reference to the lock's data,
-    /// and finally downgrades the lock back to an upgradable read lock.
-    /// The closure's return value is wrapped in `Some` and returned.
-    ///
-    /// This function only requires a mutable reference to the guard, unlike
-    /// `try_upgrade_for` which takes the guard by value.
-    #[track_caller]
-    pub fn try_with_upgraded_for<Ret, F: FnOnce(&mut T) -> Ret>(
-        &mut self,
-        timeout: R::Duration,
-        f: F,
-    ) -> Option<Ret> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Tries to atomically upgrade an upgradable read lock into an exclusive
-    /// write lock, until a timeout is reached.
-    ///
-    /// If the access could not be granted before the timeout expires, then
-    /// `None` is returned.
-    ///
-    /// Otherwise, calls the provided closure with an exclusive reference to the lock's data,
-    /// and finally downgrades the lock back to an upgradable read lock.
-    /// The closure's return value is wrapped in `Some` and returned.
-    ///
-    /// This function only requires a mutable reference to the guard, unlike
-    /// `try_upgrade_until` which takes the guard by value.
-    #[track_caller]
-    pub fn try_with_upgraded_until<Ret, F: FnOnce(&mut T) -> Ret>(
-        &mut self,
-        timeout: R::Instant,
-        f: F,
-    ) -> Option<Ret> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, R: RawRwLockUpgrade + 'a, T: ?Sized + 'a> Deref for RwLockUpgradableReadGuard<'a, R, T> {
@@ -2828,87 +2053,10 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> MappedRwLockReadGuard<'a, R, T> {
 
 }
 
-    /// Attempts to make  a new `MappedRwLockReadGuard` for a component of the
-    /// locked data. The original guard is return if the closure returns `None`.
-    ///
-    /// This operation cannot fail as the `MappedRwLockReadGuard` passed
-    /// in already locked the data.
-    ///
-    /// This is an associated function that needs to be
-    /// used as `MappedRwLockReadGuard::try_map(...)`. A method would interfere with methods of
-    /// the same name on the contents of the locked data.
-    #[inline]
-    pub fn try_map<U: ?Sized, F>(s: Self, f: F) -> Result<MappedRwLockReadGuard<'a, R, U>, Self>
-    where
-        F: FnOnce(&T) -> Option<&U>,
-    { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Attempts to make  a new `MappedRwLockReadGuard` for a component of the
-    /// locked data. The original guard is returned alongside arbitrary user data
-    /// if the closure returns `Err`.
-    ///
-    /// This operation cannot fail as the `MappedRwLockReadGuard` passed
-    /// in already locked the data.
-    ///
-    /// This is an associated function that needs to be
-    /// used as `MappedRwLockReadGuard::try_map_or_err(...)`. A method would interfere with methods of
-    /// the same name on the contents of the locked data.
-    #[inline]
-    pub fn try_map_or_else<U: ?Sized, F, E>(
-        s: Self,
-        f: F,
-    ) -> Result<MappedRwLockReadGuard<'a, R, U>, (Self, E)>
-    where
-        F: FnOnce(&T) -> Result<&U, E>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, R: RawRwLockFair + 'a, T: ?Sized + 'a> MappedRwLockReadGuard<'a, R, T> {
-    /// Unlocks the `RwLock` using a fair unlock protocol.
-    ///
-    /// By default, `RwLock` is unfair and allow the current thread to re-lock
-    /// the `RwLock` before another has the chance to acquire the lock, even if
-    /// that thread has been blocked on the `RwLock` for a long time. This is
-    /// the default because it allows much higher throughput as it avoids
-    /// forcing a context switch on every `RwLock` unlock. This can result in one
-    /// thread acquiring a `RwLock` many more times than other threads.
-    ///
-    /// However in some cases it can be beneficial to ensure fairness by forcing
-    /// the lock to pass on to a waiting thread if there is one. This is done by
-    /// using this method instead of dropping the `MappedRwLockReadGuard` normally.
-    #[inline]
-    #[track_caller]
-    pub fn unlock_fair(s: Self) { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> Deref for MappedRwLockReadGuard<'a, R, T> {
@@ -2999,87 +2147,10 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> MappedRwLockWriteGuard<'a, R, T> {
 
 }
 
-    /// Attempts to make  a new `MappedRwLockWriteGuard` for a component of the
-    /// locked data. The original guard is return if the closure returns `None`.
-    ///
-    /// This operation cannot fail as the `MappedRwLockWriteGuard` passed
-    /// in already locked the data.
-    ///
-    /// This is an associated function that needs to be
-    /// used as `MappedRwLockWriteGuard::try_map(...)`. A method would interfere with methods of
-    /// the same name on the contents of the locked data.
-    #[inline]
-    pub fn try_map<U: ?Sized, F>(s: Self, f: F) -> Result<MappedRwLockWriteGuard<'a, R, U>, Self>
-    where
-        F: FnOnce(&mut T) -> Option<&mut U>,
-    { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Attempts to make  a new `MappedRwLockWriteGuard` for a component of the
-    /// locked data. The original guard is returned alongside arbitrary user data
-    /// if the closure returns `Err`.
-    ///
-    /// This operation cannot fail as the `MappedRwLockWriteGuard` passed
-    /// in already locked the data.
-    ///
-    /// This is an associated function that needs to be
-    /// used as `MappedRwLockWriteGuard::try_map_or_err(...)`. A method would interfere with methods of
-    /// the same name on the contents of the locked data.
-    #[inline]
-    pub fn try_map_or_err<U: ?Sized, F, E>(
-        s: Self,
-        f: F,
-    ) -> Result<MappedRwLockWriteGuard<'a, R, U>, (Self, E)>
-    where
-        F: FnOnce(&mut T) -> Result<&mut U, E>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, R: RawRwLockFair + 'a, T: ?Sized + 'a> MappedRwLockWriteGuard<'a, R, T> {
-    /// Unlocks the `RwLock` using a fair unlock protocol.
-    ///
-    /// By default, `RwLock` is unfair and allow the current thread to re-lock
-    /// the `RwLock` before another has the chance to acquire the lock, even if
-    /// that thread has been blocked on the `RwLock` for a long time. This is
-    /// the default because it allows much higher throughput as it avoids
-    /// forcing a context switch on every `RwLock` unlock. This can result in one
-    /// thread acquiring a `RwLock` many more times than other threads.
-    ///
-    /// However in some cases it can be beneficial to ensure fairness by forcing
-    /// the lock to pass on to a waiting thread if there is one. This is done by
-    /// using this method instead of dropping the `MappedRwLockWriteGuard` normally.
-    #[inline]
-    #[track_caller]
-    pub fn unlock_fair(s: Self) { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> Deref for MappedRwLockWriteGuard<'a, R, T> {

@@ -544,139 +544,9 @@ pub mod unsync {
 
 }
 
-        /// Like [`set`](Self::set), but also returns a reference to the final cell value.
-        ///
-        /// # Example
-        /// ```
-        /// use once_cell::unsync::OnceCell;
-        ///
-        /// let cell = OnceCell::new();
-        /// assert!(cell.get().is_none());
-        ///
-        /// assert_eq!(cell.try_insert(92), Ok(&92));
-        /// assert_eq!(cell.try_insert(62), Err((&92, 62)));
-        ///
-        /// assert!(cell.get().is_some());
-        /// ```
-        pub fn try_insert(&self, value: T) -> Result<&T, (&T, T)> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-}
-
-        /// Gets the contents of the cell, initializing it with `f`
-        /// if the cell was empty.
-        ///
-        /// # Panics
-        ///
-        /// If `f` panics, the panic is propagated to the caller, and the cell
-        /// remains uninitialized.
-        ///
-        /// It is an error to reentrantly initialize the cell from `f`. Doing
-        /// so results in a panic.
-        ///
-        /// # Example
-        /// ```
-        /// use once_cell::unsync::OnceCell;
-        ///
-        /// let cell = OnceCell::new();
-        /// let value = cell.get_or_init(|| 92);
-        /// assert_eq!(value, &92);
-        /// let value = cell.get_or_init(|| unreachable!());
-        /// assert_eq!(value, &92);
-        /// ```
-        pub fn get_or_init<F>(&self, f: F) -> &T
-        where
-            F: FnOnce() -> T,
-        { unreachable!() 
-
-
-
-
-
-}
-
-        /// Gets the contents of the cell, initializing it with `f` if
-        /// the cell was empty. If the cell was empty and `f` failed, an
-        /// error is returned.
-        ///
-        /// # Panics
-        ///
-        /// If `f` panics, the panic is propagated to the caller, and the cell
-        /// remains uninitialized.
-        ///
-        /// It is an error to reentrantly initialize the cell from `f`. Doing
-        /// so results in a panic.
-        ///
-        /// # Example
-        /// ```
-        /// use once_cell::unsync::OnceCell;
-        ///
-        /// let cell = OnceCell::new();
-        /// assert_eq!(cell.get_or_try_init(|| Err(())), Err(()));
-        /// assert!(cell.get().is_none());
-        /// let value = cell.get_or_try_init(|| -> Result<i32, ()> {
-        ///     Ok(92)
-        /// });
-        /// assert_eq!(value, Ok(&92));
-        /// assert_eq!(cell.get(), Some(&92))
-        /// ```
-        pub fn get_or_try_init<F, E>(&self, f: F) -> Result<&T, E>
-        where
-            F: FnOnce() -> Result<T, E>,
-        { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-        /// Takes the value out of this `OnceCell`, moving it back to an uninitialized state.
-        ///
-        /// Has no effect and returns `None` if the `OnceCell` hasn't been initialized.
-        ///
-        /// # Examples
-        ///
-        /// ```
-        /// use once_cell::unsync::OnceCell;
-        ///
-        /// let mut cell: OnceCell<String> = OnceCell::new();
-        /// assert_eq!(cell.take(), None);
-        ///
-        /// let mut cell = OnceCell::new();
-        /// cell.set("hello".to_string()).unwrap();
-        /// assert_eq!(cell.take(), Some("hello".to_string()));
-        /// assert_eq!(cell.get(), None);
-        /// ```
-        ///
-        /// This method is allowed to violate the invariant of writing to a `OnceCell`
-        /// at most once because it requires `&mut` access to `self`. As with all
-        /// interior mutability, `&mut` access permits arbitrary modification:
-        ///
-        /// ```
-        /// use once_cell::unsync::OnceCell;
-        ///
-        /// let mut cell: OnceCell<u32> = OnceCell::new();
-        /// cell.set(92).unwrap();
-        /// cell = OnceCell::new();
-        /// ```
-        pub fn take(&mut self) -> Option<T> { unreachable!() 
-
-}
 
         /// Consumes the `OnceCell`, returning the wrapped value.
         ///
@@ -753,64 +623,10 @@ pub mod unsync {
             Lazy { cell: OnceCell::new(), init: Cell::new(Some(init)) }
         }
 
-        /// Consumes this `Lazy` returning the stored value.
-        ///
-        /// Returns `Ok(value)` if `Lazy` is initialized and `Err(f)` otherwise.
-        pub fn into_value(this: Lazy<T, F>) -> Result<T, F> { unreachable!() 
-
-
-
-
-
-}
     }
 
     impl<T, F: FnOnce() -> T> Lazy<T, F> {
-        /// Forces the evaluation of this lazy value and returns a reference to
-        /// the result.
-        ///
-        /// This is equivalent to the `Deref` impl, but is explicit.
-        ///
-        /// # Example
-        /// ```
-        /// use once_cell::unsync::Lazy;
-        ///
-        /// let lazy = Lazy::new(|| 92);
-        ///
-        /// assert_eq!(Lazy::force(&lazy), &92);
-        /// assert_eq!(&*lazy, &92);
-        /// ```
-        pub fn force(this: &Lazy<T, F>) -> &T { unreachable!() 
 
-
-
-
-}
-
-        /// Forces the evaluation of this lazy value and returns a mutable reference to
-        /// the result.
-        ///
-        /// This is equivalent to the `DerefMut` impl, but is explicit.
-        ///
-        /// # Example
-        /// ```
-        /// use once_cell::unsync::Lazy;
-        ///
-        /// let mut lazy = Lazy::new(|| 92);
-        ///
-        /// assert_eq!(Lazy::force_mut(&mut lazy), &92);
-        /// assert_eq!(*lazy, 92);
-        /// ```
-        pub fn force_mut(this: &mut Lazy<T, F>) -> &mut T { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
         /// Gets the reference to the result of this lazy value if
         /// it was initialized, otherwise returns `None`.

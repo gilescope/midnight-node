@@ -378,21 +378,7 @@ where
 }
 
 // A helper function to handle branch offsets.
-fn compute_pc<R: Reader>(pc: &R, bytecode: &R, offset: i16) -> Result<R> { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-fn generic_type<O: ReaderOffset>() -> UnitOffset<O> { unreachable!() 
-
-}
 
 impl<R, Offset> Operation<R, Offset>
 where
@@ -948,13 +934,6 @@ impl<R: Reader> Expression<R> {
 
 }
 
-    /// Return an iterator for the operations in the expression.
-    pub fn operations(self, encoding: Encoding) -> OperationIter<R> { unreachable!() 
-
-
-
-
-}
 }
 
 /// An iterator for the operations in an expression.
@@ -979,10 +958,6 @@ impl<R: Reader> OperationIter<R> {
 
 }
 
-    /// Return the current byte offset of the iterator.
-    pub fn offset_from(&self, expression: &Expression<R>) -> R::Offset { unreachable!() 
-
-}
 }
 
 #[cfg(feature = "fallible-iterator")]
@@ -1155,73 +1130,9 @@ impl<R: Reader> Evaluation<R> {
 }
 
 impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
-    /// Create a new DWARF expression evaluator.
-    ///
-    /// The new evaluator is created without an initial value, without
-    /// an object address, and without a maximum number of iterations.
-    pub fn new_in(bytecode: R, encoding: Encoding) -> Self { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Set an initial value to be pushed on the DWARF expression
-    /// evaluator's stack.  This can be used in cases like
-    /// `DW_AT_vtable_elem_location`, which require a value on the
-    /// stack before evaluation commences.  If no initial value is
-    /// set, and the expression uses an opcode requiring the initial
-    /// value, then evaluation will fail with an error.
-    ///
-    /// # Panics
-    /// Panics if `set_initial_value()` has already been called, or if
-    /// `evaluate()` has already been called.
-    pub fn set_initial_value(&mut self, value: u64) { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Set the enclosing object's address, as used by
-    /// `DW_OP_push_object_address`.  If no object address is set, and
-    /// the expression uses an opcode requiring the object address,
-    /// then evaluation will fail with an error.
-    pub fn set_object_address(&mut self, value: u64) { unreachable!() 
-
-}
-
-    /// Set the maximum number of iterations to be allowed by the
-    /// expression evaluator.
-    ///
-    /// An iteration corresponds approximately to the evaluation of a
-    /// single operation in an expression ("approximately" because the
-    /// implementation may allow two such operations in some cases).
-    /// The default is not to have a maximum; once set, it's not
-    /// possible to go back to this default state.  This value can be
-    /// set to avoid denial of service attacks by bad DWARF bytecode.
-    pub fn set_max_iterations(&mut self, value: u32) { unreachable!() 
-
-}
 
     fn pop(&mut self) -> Result<Value> { unreachable!() 
 
@@ -1605,36 +1516,7 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
 
 
 
-    /// Get the result if this is an evaluation for a value.
-    ///
-    /// Returns `None` if the evaluation contained operations that are only
-    /// valid for location descriptions.
-    ///
-    /// # Panics
-    /// Panics if this `Evaluation` has not been driven to completion.
-    pub fn value_result(&self) -> Option<Value> { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Get the result of this `Evaluation`.
-    ///
-    /// # Panics
-    /// Panics if this `Evaluation` has not been driven to completion.
-    pub fn as_result(&self) -> &[Piece<R>] { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Evaluate a DWARF expression.  This method should only ever be called
     /// once.  If the returned `EvaluationResult` is not
@@ -1664,14 +1546,6 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
 
 }
 
-    /// Resume the `Evaluation` with the provided memory `value`.  This will apply
-    /// the provided memory value to the evaluation and continue evaluating
-    /// opcodes until the evaluation is completed, reaches an error, or needs
-    /// more information again.
-    ///
-    /// # Panics
-    /// Panics if this `Evaluation` did not previously stop with `EvaluationResult::RequiresMemory`.
-    pub fn resume_with_memory(&mut self, value: Value) -> Result<EvaluationResult<R>> { unreachable!() 
 
 
 
@@ -1682,238 +1556,6 @@ impl<R: Reader, S: EvaluationStorage<R>> Evaluation<R, S> {
 
 
 
-
-}
-
-    /// Resume the `Evaluation` with the provided `register` value.  This will apply
-    /// the provided register value to the evaluation and continue evaluating
-    /// opcodes until the evaluation is completed, reaches an error, or needs
-    /// more information again.
-    ///
-    /// # Panics
-    /// Panics if this `Evaluation` did not previously stop with `EvaluationResult::RequiresRegister`.
-    pub fn resume_with_register(&mut self, value: Value) -> Result<EvaluationResult<R>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Resume the `Evaluation` with the provided `frame_base`.  This will
-    /// apply the provided frame base value to the evaluation and continue
-    /// evaluating opcodes until the evaluation is completed, reaches an error,
-    /// or needs more information again.
-    ///
-    /// # Panics
-    /// Panics if this `Evaluation` did not previously stop with `EvaluationResult::RequiresFrameBase`.
-    pub fn resume_with_frame_base(&mut self, frame_base: u64) -> Result<EvaluationResult<R>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Resume the `Evaluation` with the provided `value`.  This will apply
-    /// the provided TLS value to the evaluation and continue evaluating
-    /// opcodes until the evaluation is completed, reaches an error, or needs
-    /// more information again.
-    ///
-    /// # Panics
-    /// Panics if this `Evaluation` did not previously stop with `EvaluationResult::RequiresTls`.
-    pub fn resume_with_tls(&mut self, value: u64) -> Result<EvaluationResult<R>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Resume the `Evaluation` with the provided `cfa`.  This will
-    /// apply the provided CFA value to the evaluation and continue evaluating
-    /// opcodes until the evaluation is completed, reaches an error, or needs
-    /// more information again.
-    ///
-    /// # Panics
-    /// Panics if this `Evaluation` did not previously stop with `EvaluationResult::RequiresCallFrameCfa`.
-    pub fn resume_with_call_frame_cfa(&mut self, cfa: u64) -> Result<EvaluationResult<R>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Resume the `Evaluation` with the provided `bytes`.  This will
-    /// continue processing the evaluation with the new expression provided
-    /// until the evaluation is completed, reaches an error, or needs more
-    /// information again.
-    ///
-    /// # Panics
-    /// Panics if this `Evaluation` did not previously stop with `EvaluationResult::RequiresAtLocation`.
-    pub fn resume_with_at_location(&mut self, mut bytes: R) -> Result<EvaluationResult<R>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Resume the `Evaluation` with the provided `entry_value`.  This will
-    /// apply the provided entry value to the evaluation and continue evaluating
-    /// opcodes until the evaluation is completed, reaches an error, or needs
-    /// more information again.
-    ///
-    /// # Panics
-    /// Panics if this `Evaluation` did not previously stop with `EvaluationResult::RequiresEntryValue`.
-    pub fn resume_with_entry_value(&mut self, entry_value: Value) -> Result<EvaluationResult<R>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Resume the `Evaluation` with the provided `parameter_value`.  This will
-    /// apply the provided parameter value to the evaluation and continue evaluating
-    /// opcodes until the evaluation is completed, reaches an error, or needs
-    /// more information again.
-    ///
-    /// # Panics
-    /// Panics if this `Evaluation` did not previously stop with `EvaluationResult::RequiresParameterRef`.
-    pub fn resume_with_parameter_ref(
-        &mut self,
-        parameter_value: u64,
-    ) -> Result<EvaluationResult<R>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Resume the `Evaluation` with the provided relocated `address`.  This will use the
-    /// provided relocated address for the operation that required it, and continue evaluating
-    /// opcodes until the evaluation is completed, reaches an error, or needs
-    /// more information again.
-    ///
-    /// # Panics
-    /// Panics if this `Evaluation` did not previously stop with
-    /// `EvaluationResult::RequiresRelocatedAddress`.
-    pub fn resume_with_relocated_address(&mut self, address: u64) -> Result<EvaluationResult<R>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Resume the `Evaluation` with the provided indexed `address`.  This will use the
-    /// provided indexed address for the operation that required it, and continue evaluating
-    /// opcodes until the evaluation is completed, reaches an error, or needs
-    /// more information again.
-    ///
-    /// # Panics
-    /// Panics if this `Evaluation` did not previously stop with
-    /// `EvaluationResult::RequiresIndexedAddress`.
-    pub fn resume_with_indexed_address(&mut self, address: u64) -> Result<EvaluationResult<R>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Resume the `Evaluation` with the provided `base_type`.  This will use the
-    /// provided base type for the operation that required it, and continue evaluating
-    /// opcodes until the evaluation is completed, reaches an error, or needs
-    /// more information again.
-    ///
-    /// # Panics
-    /// Panics if this `Evaluation` did not previously stop with `EvaluationResult::RequiresBaseType`.
-    pub fn resume_with_base_type(&mut self, base_type: ValueType) -> Result<EvaluationResult<R>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     
 

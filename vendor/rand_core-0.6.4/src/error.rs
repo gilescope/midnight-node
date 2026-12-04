@@ -78,41 +78,7 @@ impl Error {
 
 }
 
-    /// Extract the raw OS error code (if this error came from the OS)
-    ///
-    /// This method is identical to `std::io::Error::raw_os_error()`, except
-    /// that it works in `no_std` contexts. If this method returns `None`, the
-    /// error value can still be formatted via the `Display` implementation.
-    #[inline]
-    pub fn raw_os_error(&self) -> Option<i32> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Retrieve the error code, if any.
-    ///
-    /// If this `Error` was constructed via `From<NonZeroU32>`, then this method
-    /// will return this `NonZeroU32` code (for `no_std` this is always the
-    /// case). Otherwise, this method will return `None`.
-    #[inline]
-    pub fn code(&self) -> Option<NonZeroU32> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 impl fmt::Debug for Error {

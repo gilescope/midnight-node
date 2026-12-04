@@ -89,10 +89,6 @@ impl Drop for StorageLayerGuard {
 	}
 }
 
-/// Check if the current call is within a transactional layer.
-pub fn is_transactional() -> bool { unreachable!() 
-
-}
 
 /// Execute the supplied function in a new storage transaction.
 ///

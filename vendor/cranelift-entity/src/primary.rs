@@ -57,10 +57,6 @@ where
         }
     }
 
-    /// Check if `k` is a valid key in the map.
-    pub fn is_valid(&self, k: K) -> bool { unreachable!() 
-
-}
 
     /// Get the element at `k` if it exists.
     pub fn get(&self, k: K) -> Option<&V> {
@@ -124,39 +120,15 @@ where
         k
     }
 
-    /// Returns the last element that was inserted in the map.
-    pub fn last(&self) -> Option<(K, &V)> { unreachable!() 
 
-
-
-}
-
-    /// Returns the last element that was inserted in the map.
-    pub fn last_mut(&mut self) -> Option<(K, &mut V)> { unreachable!() 
-
-
-
-}
 
     /// Reserves capacity for at least `additional` more elements to be inserted.
     pub fn reserve(&mut self, additional: usize) {
         self.elems.reserve(additional)
     }
 
-    /// Reserves the minimum capacity for exactly `additional` more elements to be inserted.
-    pub fn reserve_exact(&mut self, additional: usize) { unreachable!() 
 
-}
 
-    /// Shrinks the capacity of the `PrimaryMap` as much as possible.
-    pub fn shrink_to_fit(&mut self) { unreachable!() 
-
-}
-
-    /// Consumes this `PrimaryMap` and produces a `BoxedSlice`.
-    pub fn into_boxed_slice(self) -> BoxedSlice<K, V> { unreachable!() 
-
-}
 
     /// Returns mutable references to many elements at once.
     ///
@@ -191,24 +163,6 @@ where
             .map_err(|i| K::new(i))
     }
 
-    /// Analog of `get_raw` except that a raw pointer is returned rather than a
-    /// mutable reference.
-    ///
-    /// The default accessors of items in [`PrimaryMap`] will invalidate all
-    /// previous borrows obtained from the map according to miri. This function
-    /// can be used to acquire a pointer and then subsequently acquire a second
-    /// pointer later on without invalidating the first one. In other words
-    /// this is only here to help borrow two elements simultaneously with miri.
-    pub fn get_raw_mut(&mut self, k: K) -> Option<*mut V> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 impl<K, V> Default for PrimaryMap<K, V>

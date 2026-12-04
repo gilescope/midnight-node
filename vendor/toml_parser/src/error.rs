@@ -65,9 +65,6 @@ impl ParseError {
         self
     }
 
-    pub fn context(&self) -> Option<Span> { unreachable!() 
-
-}
     pub fn description(&self) -> &str {
         &self.description
     }

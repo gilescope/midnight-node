@@ -26,23 +26,6 @@ impl Position {
 
 }
 
-    /// Advance the current position by the given amount.
-    ///
-    /// Returns the new current position.
-    pub(super) fn advance(&mut self, amount: Length) -> Result<Length> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Get the current position.
     pub(super) fn current(&self) -> Length { unreachable!() 
@@ -54,46 +37,9 @@ impl Position {
 
 }
 
-    /// Get the input length.
-    pub(super) fn input_len(&self) -> Length { unreachable!() 
-
-}
-
-    /// Get the remaining length.
-    pub(super) fn remaining_len(&self) -> Length { unreachable!() 
-
-
-}
-
-    /// Split a nested position tracker of the given size.
-    ///
-    /// # Returns
-    ///
-    /// A [`Resumption`] value which can be used to continue parsing the outer message.
-    pub(super) fn split_nested(&mut self, len: Length) -> Result<Resumption> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Resume processing the rest of a message after processing a nested inner portion.
-    pub(super) fn resume_nested(&mut self, resumption: Resumption) { unreachable!() 
-
-
-}
 }
 
 /// Resumption state needed to continue processing a message after handling a nested inner portion.

@@ -90,59 +90,8 @@ impl<F: CircuitField> ComposableChip<F> for KeccakSha3Wrapper<F> {
 }
 
 impl<F: CircuitField> KeccakSha3Wrapper<F> {
-    /// Wrapper for the main method of Keccak/Sha3. The argument `keccak` is set
-    /// to true to invoke the `keccak256` variant of the hash, and `sha3` is
-    /// called otherwise.
-    fn digest(
-        &self,
-        keccak: bool,
-        layouter: &mut impl Layouter<F>,
-        input: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Wrapper for the main method of Keccak.
-    pub fn keccak_256_digest(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
-
-}
-
-    /// Wrapper for the main method of sha3.
-    pub fn sha3_256_digest(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        input: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
-
-}
 }
 
 #[cfg(test)]

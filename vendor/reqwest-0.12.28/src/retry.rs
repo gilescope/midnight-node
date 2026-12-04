@@ -67,127 +67,19 @@ pub(crate) struct Policy {
 //#[derive(Debug)]
 //struct Backoff;
 
-/// Create a retry builder with a request scope.
-///
-/// To provide a scope that isn't a closure, use the more general
-/// [`Builder::scoped()`].
-pub fn for_host<S>(host: S) -> Builder
-where
-    S: for<'a> PartialEq<&'a str> + Send + Sync + 'static,
-{ unreachable!() 
 
-}
 
-/// Create a retry policy that will never retry any request.
-///
-/// This is useful for disabling the `Client`s default behavior of retrying
-/// protocol nacks.
-pub fn never() -> Builder { unreachable!() 
-
-}
-
-fn scoped<F>(func: F) -> Builder
-where
-    F: Fn(&Req) -> bool + Send + Sync + 'static,
-{ unreachable!() 
-
-}
 
 // ===== impl Builder =====
 
 impl Builder {
-    /// Create a scoped retry policy.
-    ///
-    /// For a more convenient constructor, see [`for_host()`].
-    pub fn scoped(scope: impl scope::Scope) -> Self { unreachable!() 
 
 
-
-
-
-
-}
-
-    /// Set no retry budget.
-    ///
-    /// Sets that no budget will be enforced. This could also be considered
-    /// to be an infinite budget.
-    ///
-    /// This is NOT recommended. Disabling the budget can make your system more
-    /// susceptible to retry storms.
-    pub fn no_budget(mut self) -> Self { unreachable!() 
-
-
-}
-
-    /// Sets the max extra load the budget will allow.
-    ///
-    /// Think of the amount of requests your client generates, and how much
-    /// load that puts on the server. This option configures as a percentage
-    /// how much extra load is allowed via retries.
-    ///
-    /// For example, if you send 1,000 requests per second, setting a maximum
-    /// extra load value of `0.3` would allow 300 more requests per second
-    /// in retries. A value of `2.5` would allow 2,500 more requests.
-    ///
-    /// # Panics
-    ///
-    /// The `extra_percent` value must be within reasonable values for a
-    /// percentage. This method will panic if it is less than `0.0`, or greater
-    /// than `1000.0`.
-    pub fn max_extra_load(mut self, extra_percent: f32) -> Self { unreachable!() 
-
-
-
-
-}
 
     // pub fn max_replay_body
 
-    /// Set the max retries allowed per request.
-    ///
-    /// For each logical (initial) request, only retry up to `max` times.
-    ///
-    /// This value is used in combination with a token budget that is applied
-    /// to all requests. Even if the budget would allow more requests, this
-    /// limit will prevent. Likewise, the budget may prevent retrying up to
-    /// `max` times. This setting prevents a single request from consuming
-    /// the entire budget.
-    ///
-    /// Default is currently 2 retries.
-    pub fn max_retries_per_request(mut self, max: u32) -> Self { unreachable!() 
 
 
-}
-
-    /// Provide a classifier to determine if a request should be retried.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// # fn with_builder(builder: reqwest::retry::Builder) -> reqwest::retry::Builder {
-    /// builder.classify_fn(|req_rep| {
-    ///     match (req_rep.method(), req_rep.status()) {
-    ///         (&http::Method::GET, Some(http::StatusCode::SERVICE_UNAVAILABLE)) => {
-    ///             req_rep.retryable()
-    ///         },
-    ///         _ => req_rep.success()
-    ///     }
-    /// })
-    /// # }
-    /// ```
-    pub fn classify_fn<F>(self, func: F) -> Self
-    where
-        F: Fn(classify::ReqRep<'_>) -> classify::Action + Send + Sync + 'static,
-    { unreachable!() 
-
-}
-
-    /// Provide a classifier to determine if a request should be retried.
-    pub fn classify(mut self, classifier: impl classify::Classify) -> Self { unreachable!() 
-
-
-}
 
     pub(crate) fn default() -> Builder {
         Self {
@@ -397,29 +289,14 @@ mod classify {
     pub struct ReqRep<'a>(&'a super::Req, Result<http::StatusCode, &'a crate::Error>);
 
     impl ReqRep<'_> {
-        pub fn method(&self) -> &http::Method { unreachable!() 
 
-}
 
-        pub fn uri(&self) -> &http::Uri { unreachable!() 
-
-}
-
-        pub fn status(&self) -> Option<http::StatusCode> { unreachable!() 
-
-}
 
         pub fn error(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
 
 }
 
-        pub fn retryable(self) -> Action { unreachable!() 
 
-}
-
-        pub fn success(self) -> Action { unreachable!() 
-
-}
 
         fn is_protocol_nack(&self) -> bool {
             self.1

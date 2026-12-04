@@ -825,15 +825,7 @@ impl<H: Hasher> SharedTrieCache<H> {
 		node_cache_size + value_cache_size
 	}
 
-	/// Reset the node cache.
-	pub fn reset_node_cache(&self) { unreachable!() 
 
-}
-
-	/// Reset the value cache.
-	pub fn reset_value_cache(&self) { unreachable!() 
-
-}
 
 	/// Reset the entire cache.
 	pub fn reset(&self) { unreachable!() 

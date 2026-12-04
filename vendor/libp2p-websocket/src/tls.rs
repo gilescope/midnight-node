@@ -89,13 +89,6 @@ impl Config {
         }
     }
 
-    /// Create a new TLS configuration builder.
-    pub fn builder() -> Builder { unreachable!() 
-
-
-
-
-}
 }
 
 /// Setup the rustls client configuration.
@@ -112,30 +105,7 @@ pub struct Builder {
 }
 
 impl Builder {
-    /// Set server key and certificate chain.
-    pub fn server<I>(&mut self, key: PrivateKey, certs: I) -> Result<&mut Self, Error>
-    where
-        I: IntoIterator<Item = Certificate>,
-    { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Add an additional trust anchor.
-    pub fn add_trust(&mut self, cert: &Certificate) -> Result<&mut Self, Error> { unreachable!() 
-
-
-
-
-}
 
     /// Finish configuration.
     pub fn finish(self) -> Config { unreachable!() 

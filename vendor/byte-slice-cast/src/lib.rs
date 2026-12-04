@@ -155,22 +155,6 @@ where
 
 }
 
-fn check_length<T, U>(data: &T) -> Result<usize, Error>
-where
-    U: TypeName,
-    T: AsRef<[u8]> + ?Sized,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
 fn check_constraints<U>(data: &[u8]) -> Result<usize, Error>
 where

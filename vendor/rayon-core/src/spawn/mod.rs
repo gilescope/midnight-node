@@ -63,41 +63,7 @@ where
 
 }
 
-/// Spawns an asynchronous job in `registry.`
-///
-/// Unsafe because `registry` must not yet have terminated.
-pub(super) unsafe fn spawn_in<F>(func: F, registry: &Arc<Registry>)
-where
-    F: FnOnce() + Send + 'static,
-{ unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-unsafe fn spawn_job<F>(func: F, registry: &Arc<Registry>) -> JobRef
-where
-    F: FnOnce() + Send + 'static,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Fires off a task into the Rayon thread pool in the "static" or
 /// "global" scope.  Just like a standard thread, this task is not
@@ -135,29 +101,6 @@ where
 
 }
 
-/// Spawns an asynchronous FIFO job in `registry.`
-///
-/// Unsafe because `registry` must not yet have terminated.
-pub(super) unsafe fn spawn_fifo_in<F>(func: F, registry: &Arc<Registry>)
-where
-    F: FnOnce() + Send + 'static,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod test;

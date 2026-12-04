@@ -84,18 +84,3 @@ pub fn from_last_access_time(meta: &fs::Metadata) -> FileTime {
     }
 }
 
-pub fn from_creation_time(meta: &fs::Metadata) -> Option<FileTime> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

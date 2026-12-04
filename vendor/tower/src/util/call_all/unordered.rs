@@ -57,18 +57,6 @@ where
 
 }
 
-    /// Extract the wrapped `Service`.
-    ///
-    /// This [`CallAllUnordered`] can no longer be used after this function has been called.
-    ///
-    /// # Panics
-    ///
-    /// Panics if [`take_service`] was already called.
-    ///
-    /// [`take_service`]: crate::util::CallAllUnordered::take_service
-    pub fn take_service(self: Pin<&mut Self>) -> Svc { unreachable!() 
-
-}
 }
 
 impl<Svc, S> Stream for CallAllUnordered<Svc, S>

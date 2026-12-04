@@ -739,14 +739,6 @@ impl RData {
         }
     }
 
-    /// If this is an A or AAAA record type, then an IpAddr will be returned
-    pub fn ip_addr(&self) -> Option<IpAddr> { unreachable!() 
-
-
-
-
-
-}
 
     /// Read data from the decoder
     pub fn read(

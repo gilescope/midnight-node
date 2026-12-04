@@ -183,11 +183,6 @@ impl StatusCode {
         (200..300).contains(&self.0.get())
     }
 
-    /// Check if status is within 300-399.
-    #[inline]
-    pub fn is_redirection(&self) -> bool { unreachable!() 
-
-}
 
     /// Check if status is within 400-499.
     #[inline]

@@ -51,20 +51,6 @@ use {
     linux_raw_sys::general::timespec as __kernel_old_timespec,
 };
 
-#[inline]
-pub(crate) fn open(path: &CStr, flags: OFlags, mode: Mode) -> io::Result<OwnedFd> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[inline]
 pub(crate) fn openat(
@@ -224,29 +210,6 @@ pub(crate) fn mknodat(
 
 }
 
-#[inline]
-pub(crate) fn seek(fd: BorrowedFd<'_>, pos: SeekFrom) -> io::Result<u64> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[inline]
 pub(crate) fn _seek(fd: BorrowedFd<'_>, offset: i64, whence: c::c_uint) -> io::Result<u64> { unreachable!() 
@@ -276,58 +239,7 @@ pub(crate) fn _seek(fd: BorrowedFd<'_>, offset: i64, whence: c::c_uint) -> io::R
 
 }
 
-#[inline]
-pub(crate) fn tell(fd: BorrowedFd<'_>) -> io::Result<u64> { unreachable!() 
 
-}
-
-#[inline]
-pub(crate) fn ftruncate(fd: BorrowedFd<'_>, length: u64) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[inline]
 pub(crate) fn fallocate(
@@ -453,10 +365,6 @@ pub(crate) fn fadvise(
 
 }
 
-#[inline]
-pub(crate) fn fsync(fd: BorrowedFd<'_>) -> io::Result<()> { unreachable!() 
-
-}
 
 #[inline]
 pub(crate) fn fdatasync(fd: BorrowedFd<'_>) -> io::Result<()> { unreachable!() 
@@ -474,10 +382,6 @@ pub(crate) fn flock(fd: BorrowedFd<'_>, operation: FlockOperation) -> io::Result
 
 }
 
-#[inline]
-pub(crate) fn syncfs(fd: BorrowedFd<'_>) -> io::Result<()> { unreachable!() 
-
-}
 
 #[inline]
 pub(crate) fn sync() { unreachable!() 
@@ -542,44 +446,6 @@ fn fstat_old(fd: BorrowedFd<'_>) -> io::Result<Stat> {
     }
 }
 
-#[inline]
-pub(crate) fn stat(path: &CStr) -> io::Result<Stat> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(any(
     target_pointer_width = "32",
@@ -663,36 +529,6 @@ fn statat_old(dirfd: BorrowedFd<'_>, path: &CStr, flags: AtFlags) -> io::Result<
     }
 }
 
-#[inline]
-pub(crate) fn lstat(path: &CStr) -> io::Result<Stat> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(any(target_pointer_width = "32", target_arch = "mips64"))]
 fn lstat_old(path: &CStr) -> io::Result<Stat> {
@@ -814,44 +650,6 @@ fn stat_to_stat(s: linux_raw_sys::general::stat) -> io::Result<Stat> {
     })
 }
 
-#[inline]
-pub(crate) fn statx(
-    dirfd: BorrowedFd<'_>,
-    path: &CStr,
-    flags: AtFlags,
-    mask: StatxFlags,
-) -> io::Result<Statx> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(not(feature = "linux_4_11"))]
 #[inline]
@@ -935,30 +733,6 @@ pub(crate) fn statvfs(path: &CStr) -> io::Result<StatVfs> { unreachable!()
 
 }
 
-fn statfs_to_statvfs(statfs: StatFs) -> StatVfs { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(feature = "alloc")]
 #[inline]
@@ -1003,20 +777,6 @@ pub(crate) fn fcntl_getfl(fd: BorrowedFd<'_>) -> io::Result<OFlags> { unreachabl
 
 }
 
-#[inline]
-pub(crate) fn fcntl_setfl(fd: BorrowedFd<'_>, flags: OFlags) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[inline]
 pub(crate) fn fcntl_get_seals(fd: BorrowedFd<'_>) -> io::Result<SealFlags> { unreachable!() 
@@ -1130,35 +890,6 @@ pub(crate) fn rename(old_path: &CStr, new_path: &CStr) -> io::Result<()> { unrea
 
 }
 
-#[inline]
-pub(crate) fn renameat(
-    old_dirfd: BorrowedFd<'_>,
-    old_path: &CStr,
-    new_dirfd: BorrowedFd<'_>,
-    new_path: &CStr,
-) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[inline]
 pub(crate) fn renameat2(
@@ -1197,31 +928,7 @@ pub(crate) fn unlinkat(dirfd: BorrowedFd<'_>, path: &CStr, flags: AtFlags) -> io
 
 }
 
-#[inline]
-pub(crate) fn rmdir(path: &CStr) -> io::Result<()> { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-#[inline]
-pub(crate) fn link(old_path: &CStr, new_path: &CStr) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
 #[inline]
 pub(crate) fn linkat(
@@ -1243,34 +950,12 @@ pub(crate) fn linkat(
 
 }
 
-#[inline]
-pub(crate) fn symlink(old_path: &CStr, new_path: &CStr) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 #[inline]
 pub(crate) fn symlinkat(old_path: &CStr, dirfd: BorrowedFd<'_>, new_path: &CStr) -> io::Result<()> { unreachable!() 
 
 }
 
-#[inline]
-pub(crate) fn mkdir(path: &CStr, mode: Mode) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 #[inline]
 pub(crate) fn mkdirat(dirfd: BorrowedFd<'_>, path: &CStr, mode: Mode) -> io::Result<()> { unreachable!() 
@@ -1305,39 +990,6 @@ pub(crate) fn utimensat(
 
 }
 
-#[inline]
-fn _utimensat(
-    dirfd: BorrowedFd<'_>,
-    path: Option<&CStr>,
-    times: &Timestamps,
-    flags: AtFlags,
-) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(target_pointer_width = "32")]
 unsafe fn _utimensat_old(
@@ -1451,10 +1103,6 @@ pub(crate) fn accessat(
 
 }
 
-#[inline]
-fn accessat_noflags(dirfd: BorrowedFd<'_>, path: &CStr, access: Access) -> io::Result<()> { unreachable!() 
-
-}
 
 #[inline]
 pub(crate) fn copy_file_range(
@@ -1482,13 +1130,6 @@ pub(crate) fn memfd_create(name: &CStr, flags: MemfdFlags) -> io::Result<OwnedFd
 
 }
 
-#[inline]
-pub(crate) fn sendfile(
-    out_fd: BorrowedFd<'_>,
-    in_fd: BorrowedFd<'_>,
-    offset: Option<&mut u64>,
-    count: usize,
-) -> io::Result<usize> { unreachable!() 
 
 
 
@@ -1504,166 +1145,6 @@ pub(crate) fn sendfile(
 
 
 
-
-
-
-
-
-}
-
-#[inline]
-pub(crate) fn inotify_init1(flags: inotify::CreateFlags) -> io::Result<OwnedFd> { unreachable!() 
-
-}
-
-#[inline]
-pub(crate) fn inotify_add_watch(
-    infd: BorrowedFd<'_>,
-    path: &CStr,
-    flags: inotify::WatchFlags,
-) -> io::Result<i32> { unreachable!() 
-
-}
-
-#[inline]
-pub(crate) fn inotify_rm_watch(infd: BorrowedFd<'_>, wfd: i32) -> io::Result<()> { unreachable!() 
-
-}
-
-#[inline]
-pub(crate) unsafe fn getxattr(
-    path: &CStr,
-    name: &CStr,
-    value: (*mut u8, usize),
-) -> io::Result<usize> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-#[inline]
-pub(crate) unsafe fn lgetxattr(
-    path: &CStr,
-    name: &CStr,
-    value: (*mut u8, usize),
-) -> io::Result<usize> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-#[inline]
-pub(crate) unsafe fn fgetxattr(
-    fd: BorrowedFd<'_>,
-    name: &CStr,
-    value: (*mut u8, usize),
-) -> io::Result<usize> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-#[inline]
-pub(crate) fn setxattr(
-    path: &CStr,
-    name: &CStr,
-    value: &[u8],
-    flags: XattrFlags,
-) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-#[inline]
-pub(crate) fn lsetxattr(
-    path: &CStr,
-    name: &CStr,
-    value: &[u8],
-    flags: XattrFlags,
-) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-#[inline]
-pub(crate) fn fsetxattr(
-    fd: BorrowedFd<'_>,
-    name: &CStr,
-    value: &[u8],
-    flags: XattrFlags,
-) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-#[inline]
-pub(crate) unsafe fn listxattr(path: &CStr, list: (*mut u8, usize)) -> io::Result<usize> { unreachable!() 
-
-}
-
-#[inline]
-pub(crate) unsafe fn llistxattr(path: &CStr, list: (*mut u8, usize)) -> io::Result<usize> { unreachable!() 
-
-}
-
-#[inline]
-pub(crate) unsafe fn flistxattr(fd: BorrowedFd<'_>, list: (*mut u8, usize)) -> io::Result<usize> { unreachable!() 
-
-}
-
-#[inline]
-pub(crate) fn removexattr(path: &CStr, name: &CStr) -> io::Result<()> { unreachable!() 
-
-}
-
-#[inline]
-pub(crate) fn lremovexattr(path: &CStr, name: &CStr) -> io::Result<()> { unreachable!() 
-
-}
-
-#[inline]
-pub(crate) fn fremovexattr(fd: BorrowedFd<'_>, name: &CStr) -> io::Result<()> { unreachable!() 
-
-}
 
 // Some linux_raw_sys structs have unsigned types for values which are
 // interpreted as signed. This defines a utility or casting to the

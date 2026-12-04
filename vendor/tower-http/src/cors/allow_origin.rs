@@ -33,14 +33,6 @@ impl AllowOrigin {
         Self(OriginInner::Const(WILDCARD))
     }
 
-    /// Set a single allowed origin
-    ///
-    /// See [`CorsLayer::allow_origin`] for more details.
-    ///
-    /// [`CorsLayer::allow_origin`]: super::CorsLayer::allow_origin
-    pub fn exact(origin: HeaderValue) -> Self { unreachable!() 
-
-}
 
     /// Set multiple allowed origins
     ///
@@ -67,44 +59,8 @@ impl AllowOrigin {
         Self(OriginInner::List(origins))
     }
 
-    /// Set the allowed origins from a predicate
-    ///
-    /// See [`CorsLayer::allow_origin`] for more details.
-    ///
-    /// [`CorsLayer::allow_origin`]: super::CorsLayer::allow_origin
-    pub fn predicate<F>(f: F) -> Self
-    where
-        F: Fn(&HeaderValue, &RequestParts) -> bool + Send + Sync + 'static,
-    { unreachable!() 
-
-}
-
-    /// Set the allowed origins from an async predicate
-    ///
-    /// See [`CorsLayer::allow_origin`] for more details.
-    ///
-    /// [`CorsLayer::allow_origin`]: super::CorsLayer::allow_origin
-    pub fn async_predicate<F, Fut>(f: F) -> Self
-    where
-        F: FnOnce(HeaderValue, &RequestParts) -> Fut + Send + Sync + 'static + Clone,
-        Fut: Future<Output = bool> + Send + 'static,
-    { unreachable!() 
 
 
-
-}
-
-    /// Allow any origin, by mirroring the request origin
-    ///
-    /// This is equivalent to
-    /// [`AllowOrigin::predicate(|_, _| true)`][Self::predicate].
-    ///
-    /// See [`CorsLayer::allow_origin`] for more details.
-    ///
-    /// [`CorsLayer::allow_origin`]: super::CorsLayer::allow_origin
-    pub fn mirror_request() -> Self { unreachable!() 
-
-}
 
     #[allow(clippy::borrow_interior_mutable_const)]
     pub(super) fn is_wildcard(&self) -> bool {

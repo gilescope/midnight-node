@@ -447,13 +447,7 @@ impl serde::ser::SerializeMap for SerializeMap {
 
 struct MapKeySerializer;
 
-fn key_must_be_a_string() -> Error { unreachable!() 
 
-}
-
-fn float_key_must_be_finite() -> Error { unreachable!() 
-
-}
 
 impl serde::Serializer for MapKeySerializer {
     type Ok = String;

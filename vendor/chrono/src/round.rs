@@ -217,89 +217,8 @@ impl DurationRound for NaiveDateTime {
 }
 }
 
-fn duration_round<T>(
-    naive: NaiveDateTime,
-    original: T,
-    duration: TimeDelta,
-) -> Result<T, RoundingError>
-where
-    T: Timelike + Add<TimeDelta, Output = T> + Sub<TimeDelta, Output = T>,
-{ unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn duration_trunc<T>(
-    naive: NaiveDateTime,
-    original: T,
-    duration: TimeDelta,
-) -> Result<T, RoundingError>
-where
-    T: Timelike + Add<TimeDelta, Output = T> + Sub<TimeDelta, Output = T>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn duration_round_up<T>(
-    naive: NaiveDateTime,
-    original: T,
-    duration: TimeDelta,
-) -> Result<T, RoundingError>
-where
-    T: Timelike + Add<TimeDelta, Output = T> + Sub<TimeDelta, Output = T>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// An error from rounding by `TimeDelta`
 ///

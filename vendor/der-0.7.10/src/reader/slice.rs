@@ -32,15 +32,7 @@ impl<'a> SliceReader<'a> {
 
 }
 
-    /// Return an error for an invalid value with the given tag.
-    pub fn value_error(&mut self, tag: Tag) -> Error { unreachable!() 
 
-}
-
-    /// Did the decoding operation fail due to an error?
-    pub fn is_failed(&self) -> bool { unreachable!() 
-
-}
 
     /// Obtain the remaining bytes in this slice reader from the current cursor
     /// position.

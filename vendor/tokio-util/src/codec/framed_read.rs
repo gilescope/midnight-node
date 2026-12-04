@@ -48,22 +48,6 @@ impl<T, D> FramedRead<T, D> {
         }
     }
 
-    /// Creates a new `FramedRead` with the given `decoder` and a buffer of `capacity`
-    /// initial size.
-    pub fn with_capacity(inner: T, decoder: D, capacity: usize) -> FramedRead<T, D> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns a reference to the underlying I/O stream wrapped by
     /// `FramedRead`.
@@ -85,15 +69,6 @@ impl<T, D> FramedRead<T, D> {
         &mut self.inner.inner
     }
 
-    /// Returns a pinned mutable reference to the underlying I/O stream wrapped by
-    /// `FramedRead`.
-    ///
-    /// Note that care should be taken to not tamper with the underlying stream
-    /// of data coming in as it may corrupt the stream of frames otherwise
-    /// being worked with.
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> { unreachable!() 
-
-}
 
     /// Consumes the `FramedRead`, returning its underlying I/O stream.
     ///
@@ -114,41 +89,9 @@ impl<T, D> FramedRead<T, D> {
         &mut self.inner.codec
     }
 
-    /// Maps the decoder `D` to `C`, preserving the read buffer
-    /// wrapped by `Framed`.
-    pub fn map_decoder<C, F>(self, map: F) -> FramedRead<T, C>
-    where
-        F: FnOnce(D) -> C,
-    { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns a mutable reference to the underlying decoder.
-    pub fn decoder_pin_mut(self: Pin<&mut Self>) -> &mut D { unreachable!() 
-
-}
-
-    /// Returns a reference to the read buffer.
-    pub fn read_buffer(&self) -> &BytesMut { unreachable!() 
-
-}
-
-    /// Returns a mutable reference to the read buffer.
-    pub fn read_buffer_mut(&mut self) -> &mut BytesMut { unreachable!() 
-
-}
 
     /// Consumes the `FramedRead`, returning its underlying I/O stream, the buffer
     /// with unprocessed data, and the codec.

@@ -231,28 +231,7 @@ impl Config {
         }
     }
 
-    /// Returns the default configuration.
-    #[deprecated(note = "Use `Config::new` instead")]
-    #[allow(clippy::should_implement_trait)]
-    pub fn default() -> Self { unreachable!() 
 
-}
-
-    /// Sets custom protocol names.
-    ///
-    /// Kademlia nodes only communicate with other nodes using the same protocol
-    /// name. Using custom name(s) therefore allows to segregate the DHT from
-    /// others, if that is desired.
-    ///
-    /// More than one protocol name can be supplied. In this case the node will
-    /// be able to talk to other nodes supporting any of the provided names.
-    /// Multiple names must be used with caution to avoid network partitioning.
-    #[deprecated(note = "Use `Config::new` instead")]
-    #[allow(deprecated)]
-    pub fn set_protocol_names(&mut self, names: Vec<StreamProtocol>) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Sets the timeout for a single query.
     ///
@@ -274,22 +253,6 @@ impl Config {
         self
     }
 
-    /// Sets the allowed level of parallelism for iterative queries.
-    ///
-    /// The `α` parameter in the Kademlia paper. The maximum number of peers
-    /// that an iterative query is allowed to wait for in parallel while
-    /// iterating towards the closest nodes to a target. Defaults to
-    /// `ALPHA_VALUE`.
-    ///
-    /// This only controls the level of parallelism of an iterative query, not
-    /// the level of parallelism of a query to a fixed set of peers.
-    ///
-    /// When used with [`Config::disjoint_query_paths`] it equals
-    /// the amount of disjoint paths used.
-    pub fn set_parallelism(&mut self, parallelism: NonZeroUsize) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Require iterative queries to use disjoint paths for increased resiliency
     /// in the presence of potentially adversarial nodes.
@@ -304,19 +267,6 @@ impl Config {
         self
     }
 
-    /// Sets the TTL for stored records.
-    ///
-    /// The TTL should be significantly longer than the (re-)publication
-    /// interval, to avoid premature expiration of records. The default is 36
-    /// hours.
-    ///
-    /// `None` means records never expire.
-    ///
-    /// Does not apply to provider records.
-    pub fn set_record_ttl(&mut self, record_ttl: Option<Duration>) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Sets whether or not records should be filtered before being stored.
     ///
@@ -327,45 +277,7 @@ impl Config {
         self
     }
 
-    /// Sets the (re-)replication interval for stored records.
-    ///
-    /// Periodic replication of stored records ensures that the records
-    /// are always replicated to the available nodes closest to the key in the
-    /// context of DHT topology changes (i.e. nodes joining and leaving), thus
-    /// ensuring persistence until the record expires. Replication does not
-    /// prolong the regular lifetime of a record (for otherwise it would live
-    /// forever regardless of the configured TTL). The expiry of a record
-    /// is only extended through re-publication.
-    ///
-    /// This interval should be significantly shorter than the publication
-    /// interval, to ensure persistence between re-publications. The default
-    /// is 1 hour.
-    ///
-    /// `None` means that stored records are never re-replicated.
-    ///
-    /// Does not apply to provider records.
-    pub fn set_replication_interval(&mut self, interval: Option<Duration>) -> &mut Self { unreachable!() 
 
-
-}
-
-    /// Sets the (re-)publication interval of stored records.
-    ///
-    /// Records persist in the DHT until they expire. By default, published
-    /// records are re-published in regular intervals for as long as the record
-    /// exists in the local storage of the original publisher, thereby extending
-    /// the records lifetime.
-    ///
-    /// This interval should be significantly shorter than the record TTL, to
-    /// ensure records do not expire prematurely. The default is 24 hours.
-    ///
-    /// `None` means that stored records are never automatically re-published.
-    ///
-    /// Does not apply to provider records.
-    pub fn set_publication_interval(&mut self, interval: Option<Duration>) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Sets the TTL for provider records.
     ///
@@ -389,14 +301,6 @@ impl Config {
         self
     }
 
-    /// Modifies the maximum allowed size of individual Kademlia packets.
-    ///
-    /// It might be necessary to increase this value if trying to put large
-    /// records.
-    pub fn set_max_packet_size(&mut self, size: usize) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Sets the k-bucket insertion strategy for the Kademlia routing table.
     pub fn set_kbucket_inserts(&mut self, inserts: BucketInserts) -> &mut Self {
@@ -404,43 +308,9 @@ impl Config {
         self
     }
 
-    /// Sets the [`Caching`] strategy to use for successful lookups.
-    ///
-    /// The default is [`Caching::Enabled`] with a `max_peers` of 1.
-    /// Hence, with default settings and a lookup quorum of 1, a successful lookup
-    /// will result in the record being cached at the closest node to the key that
-    /// did not return the record, i.e. the standard Kademlia behaviour.
-    pub fn set_caching(&mut self, c: Caching) -> &mut Self { unreachable!() 
 
 
-}
 
-    /// Sets the interval on which [`Behaviour::bootstrap`] is called periodically.
-    ///
-    /// * Default to `5` minutes.
-    /// * Set to `None` to disable periodic bootstrap.
-    pub fn set_periodic_bootstrap_interval(&mut self, interval: Option<Duration>) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Sets the configuration for the k-buckets.
-    ///
-    /// * Default to K_VALUE.
-    pub fn set_kbucket_size(&mut self, size: NonZeroUsize) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Sets the timeout duration after creation of a pending entry after which
-    /// it becomes eligible for insertion into a full bucket, replacing the
-    /// least-recently (dis)connected node.
-    ///
-    /// * Default to `60` s.
-    pub fn set_kbucket_pending_timeout(&mut self, timeout: Duration) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Sets the time to wait before calling [`Behaviour::bootstrap`] after a new peer is inserted in the routing table.
     /// This prevent cascading bootstrap requests when multiple peers are inserted into the routing table "at the same time".
@@ -471,10 +341,6 @@ where
 
 }
 
-    /// Get the protocol name of this kademlia instance.
-    pub fn protocol_names(&self) -> &[StreamProtocol] { unreachable!() 
-
-}
 
     /// Creates a new `Kademlia` network behaviour with the given configuration.
     pub fn with_config(id: PeerId, store: TStore, config: Config) -> Self {
@@ -655,57 +521,7 @@ where
         }
     }
 
-    /// Removes an address of a peer from the routing table.
-    ///
-    /// If the given address is the last address of the peer in the
-    /// routing table, the peer is removed from the routing table
-    /// and `Some` is returned with a view of the removed entry.
-    /// The same applies if the peer is currently pending insertion
-    /// into the routing table.
-    ///
-    /// If the given peer or address is not in the routing table,
-    /// this is a no-op.
-    pub fn remove_address(
-        &mut self,
-        peer: &PeerId,
-        address: &Multiaddr,
-    ) -> Option<kbucket::EntryView<kbucket::Key<PeerId>, Addresses>> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Removes a peer from the routing table.
-    ///
-    /// Returns `None` if the peer was not in the routing table,
-    /// not even pending insertion.
-    pub fn remove_peer(
-        &mut self,
-        peer: &PeerId,
-    ) -> Option<kbucket::EntryView<kbucket::Key<PeerId>, Addresses>> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Returns an iterator over all non-empty buckets in the routing table.
     pub fn kbuckets(
@@ -714,18 +530,6 @@ where
         self.kbuckets.iter().filter(|b| !b.is_empty())
     }
 
-    /// Returns the k-bucket for the distance to the given key.
-    ///
-    /// Returns `None` if the given key refers to the local key.
-    pub fn kbucket<K>(
-        &mut self,
-        key: K,
-    ) -> Option<kbucket::KBucketRef<'_, kbucket::Key<PeerId>, Addresses>>
-    where
-        K: Into<kbucket::Key<K>> + Clone,
-    { unreachable!() 
-
-}
 
     /// Initiates an iterative query for the closest peers to the given key.
     ///
@@ -895,22 +699,6 @@ where
         self.queries.add_fixed(peers, info)
     }
 
-    /// Removes the record with the given key from _local_ storage,
-    /// if the local node is the publisher of the record.
-    ///
-    /// Has no effect if a record for the given key is stored locally but
-    /// the local node is not a publisher of the record.
-    ///
-    /// This is a _local_ operation. However, it also has the effect that
-    /// the record will no longer be periodically re-published, allowing the
-    /// record to eventually expire throughout the DHT.
-    pub fn remove_record(&mut self, key: &record::Key) { unreachable!() 
-
-
-
-
-
-}
 
     /// Gets a mutable reference to the record store.
     pub fn store_mut(&mut self) -> &mut TStore {
@@ -3035,13 +2823,6 @@ impl GetClosestPeersError {
 
 }
 
-    /// Extracts the key for which the operation failed,
-    /// consuming the error.
-    pub fn into_key(self) -> Vec<u8> { unreachable!() 
-
-
-
-}
 }
 
 /// The result of [`Behaviour::get_providers`].
@@ -3078,13 +2859,6 @@ impl GetProvidersError {
 
 }
 
-    /// Extracts the key for which the operation failed,
-    /// consuming the error.
-    pub fn into_key(self) -> record::Key { unreachable!() 
-
-
-
-}
 }
 
 /// The result of publishing a provider record.
@@ -3321,22 +3095,8 @@ pub struct QueryMut<'a> {
 }
 
 impl<'a> QueryMut<'a> {
-    pub fn id(&self) -> QueryId { unreachable!() 
 
-}
 
-    /// Gets information about the type and state of the query.
-    pub fn info(&self) -> &QueryInfo { unreachable!() 
-
-}
-
-    /// Gets execution statistics about the query.
-    ///
-    /// For a multi-phase query such as `put_record`, these are the
-    /// statistics of the current phase.
-    pub fn stats(&self) -> &QueryStats { unreachable!() 
-
-}
 
     /// Finishes the query asap, without waiting for the
     /// regular termination conditions.
@@ -3351,22 +3111,8 @@ pub struct QueryRef<'a> {
 }
 
 impl<'a> QueryRef<'a> {
-    pub fn id(&self) -> QueryId { unreachable!() 
 
-}
 
-    /// Gets information about the type and state of the query.
-    pub fn info(&self) -> &QueryInfo { unreachable!() 
-
-}
-
-    /// Gets execution statistics about the query.
-    ///
-    /// For a multi-phase query such as `put_record`, these are the
-    /// statistics of the current phase.
-    pub fn stats(&self) -> &QueryStats { unreachable!() 
-
-}
 }
 
 /// An operation failed to due no known peers in the routing table.

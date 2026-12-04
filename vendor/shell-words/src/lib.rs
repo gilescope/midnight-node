@@ -274,32 +274,6 @@ enum EscapeStyle {
 
 
 
-/// Escapes special characters in a string, so that it will retain its literal
-/// meaning when used as a part of command in Unix shell.
-///
-/// It tries to avoid introducing any unnecessary quotes or escape characters,
-/// but specifics regarding quoting style are left unspecified.
-pub fn quote(s: &str) -> Cow<str> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Joins arguments into a single command line suitable for execution in Unix
 /// shell.

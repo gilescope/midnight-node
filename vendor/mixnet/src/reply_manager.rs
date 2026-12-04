@@ -80,26 +80,7 @@ pub struct ReplyContext {
 }
 
 impl ReplyContext {
-	/// Returns a reference to the request message ID.
-	pub fn message_id(&self) -> &MessageId { unreachable!() 
 
-}
-
-	fn post_reply<X>(&mut self, reply: &Reply, mixnet: &mut Mixnet<X>, config: &Config) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 enum ReplyState {
@@ -179,48 +160,5 @@ impl ReplyManager {
 
 }
 
-	/// Abandon a request. This should be called if you do not wish to reply at this time. If
-	/// [`insert`](Self::insert) is called again with a matching message (same ID), it will return
-	/// `Some`, and you will have another chance to handle the request.
-	pub fn abandon(&mut self, reply_context: ReplyContext) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Complete a request. This will post the reply and cache it for repeat requests.
-	pub fn complete<X>(
-		&mut self,
-		mut reply_context: ReplyContext,
-		data: Vec<u8>,
-		mixnet: &mut Mixnet<X>,
-	) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

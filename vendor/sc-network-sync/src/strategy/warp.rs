@@ -682,10 +682,6 @@ where
 		}
 	}
 
-	/// Get the number of peers known to warp sync.
-	pub fn num_peers(&self) -> usize { unreachable!() 
-
-}
 
 	/// Returns the current sync status.
 	pub fn status(&self) -> SyncStatus<B> {

@@ -41,28 +41,8 @@ impl LowerQuery {
 
 }
 
-    /// Returns the original with the `Name`s case preserved
-    pub fn original(&self) -> &Query { unreachable!() 
 
-}
 
-    /// ```text
-    /// QTYPE           a two octet code which specifies the type of the query.
-    ///                 The values for this field include all codes valid for a
-    ///                 TYPE field, together with some more general codes which
-    ///                 can match more than one type of RR.
-    /// ```
-    pub fn query_type(&self) -> RecordType { unreachable!() 
-
-}
-
-    /// ```text
-    /// QCLASS          a two octet code that specifies the class of the query.
-    ///                 For example, the QCLASS field is IN for the Internet.
-    /// ```
-    pub fn query_class(&self) -> DNSClass { unreachable!() 
-
-}
 }
 
 impl From<Query> for LowerQuery {

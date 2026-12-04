@@ -154,19 +154,6 @@ impl From<String> for ReqParseError {
 }
 
 impl VersionReq {
-    /// `any()` is a factory method which creates a `VersionReq` with no constraints. In other
-    /// words, any version will match against it.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use semver::VersionReq;
-    ///
-    /// let anything = VersionReq::any();
-    /// ```
-    pub fn any() -> VersionReq { unreachable!() 
-
-}
 
     /// `parse()` is the main constructor of a `VersionReq`. It turns a string like `"^1.2.3"`
     /// and turns it into a `VersionReq` that matches that particular constraint.
@@ -224,43 +211,7 @@ impl VersionReq {
 
 
 
-    /// `exact()` is a factory method which creates a `VersionReq` with one exact constraint.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use semver::VersionReq;
-    /// use semver::Version;
-    ///
-    /// let version = Version { major: 1, minor: 1, patch: 1, pre: vec![], build: vec![] };
-    /// let exact = VersionReq::exact(&version);
-    /// ```
-    pub fn exact(version: &Version) -> VersionReq { unreachable!() 
 
-}
-
-    /// `matches()` matches a given `Version` against this `VersionReq`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use semver::VersionReq;
-    /// use semver::Version;
-    ///
-    /// let version = Version { major: 1, minor: 1, patch: 1, pre: vec![], build: vec![] };
-    /// let exact = VersionReq::exact(&version);
-    ///
-    /// assert!(exact.matches(&version));
-    /// ```
-    pub fn matches(&self, version: &Version) -> bool { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl str::FromStr for VersionReq {
@@ -272,175 +223,18 @@ impl str::FromStr for VersionReq {
 }
 
 impl Predicate {
-    fn exact(version: &Version) -> Predicate { unreachable!() 
 
 
-
-
-
-
-
-}
-
-    /// `matches()` takes a `Version` and determines if it matches this particular `Predicate`.
-    pub fn matches(&self, ver: &Version) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn is_exact(&self, ver: &Version) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     // https://docs.npmjs.com/misc/semver#prerelease-tags
-    fn pre_tag_is_compatible(&self, ver: &Version) -> bool { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-    fn is_greater(&self, ver: &Version) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     // see https://www.npmjs.org/doc/misc/semver.html for behavior
-    fn matches_tilde(&self, ver: &Version) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     // see https://www.npmjs.org/doc/misc/semver.html for behavior
-    fn is_compatible(&self, ver: &Version) -> bool { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn pre_is_compatible(&self, ver: &Version) -> bool { unreachable!() 
-
-}
 
     // see https://www.npmjs.org/doc/misc/semver.html for behavior
-    fn matches_wildcard(&self, ver: &Version) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl fmt::Display for VersionReq {

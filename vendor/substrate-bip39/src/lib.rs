@@ -31,23 +31,6 @@ pub enum Error {
 	InvalidEntropy,
 }
 
-/// `entropy` should be a byte array from a correctly recovered and checksumed BIP39.
-///
-/// This function accepts slices of different length for different word lengths:
-///
-/// + 16 bytes for 12 words.
-/// + 20 bytes for 15 words.
-/// + 24 bytes for 18 words.
-/// + 28 bytes for 21 words.
-/// + 32 bytes for 24 words.
-///
-/// Any other length will return an error.
-///
-/// `password` is analog to BIP39 seed generation itself, with an empty string being default.
-pub fn mini_secret_from_entropy(entropy: &[u8], password: &str) -> Result<MiniSecretKey, Error> { unreachable!() 
-
-
-}
 
 /// Similar to `mini_secret_from_entropy`, except that it provides the 64-byte seed directly.
 pub fn seed_from_entropy(entropy: &[u8], password: &str) -> Result<[u8; 64], Error> {

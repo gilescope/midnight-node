@@ -180,49 +180,7 @@ enum PacketKind<'a> {
 
 
 
-/// Returns a mutable reference to the payload data in `packet`. This is only really useful for
-/// filling in the payload data prior to calling [`complete_request_packet`] or
-/// [`complete_reply_packet`].
-pub fn mut_payload_data(packet: &mut Packet) -> &mut PayloadData { unreachable!() 
 
-}
-
-/// Complete a Sphinx request packet. The unencrypted payload data should be written to
-/// [`mut_payload_data(packet)`](mut_payload_data) before calling this function. `targets` should
-/// not include the first hop. At most one target may be a peer ID; all others should be mixnode
-/// indices. Returns the total forwarding delay across all hops.
-pub fn complete_request_packet(
-	packet: &mut Packet,
-	rng: &mut (impl Rng + CryptoRng),
-	targets: &[Target],
-	their_kx_publics: &[KxPublic],
-) -> Delay { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Size in bytes of a [`Surb`].
 pub const SURB_SIZE: usize = RAW_MIXNODE_INDEX_SIZE + HEADER_SIZE + SHARED_SECRET_SIZE;
@@ -231,78 +189,7 @@ pub type Surb = [u8; SURB_SIZE];
 
 pub type SurbPayloadEncryptionKeys = ArrayVec<PayloadEncryptionKey, MAX_HOPS>;
 
-/// Build a SURB. Note that unlike in the Sphinx paper, the last hop (which should be this node)
-/// decrypts the payload, rather than adding another layer of encryption and forwarding to the
-/// "destination". So the number of payload encryption keys matches the number of hops. The first
-/// hop must have a mixnode index, specified by `first_mixnode_index`. `targets` specifies the
-/// remaining hops. At most one target may be a peer ID; all others should be mixnode indices.
-/// Returns the total forwarding delay across all hops.
-pub fn build_surb(
-	surb: &mut Surb,
-	payload_encryption_keys: &mut SurbPayloadEncryptionKeys,
-	rng: &mut (impl Rng + CryptoRng),
-	first_mixnode_index: MixnodeIndex,
-	targets: &[Target],
-	their_kx_publics: &[KxPublic],
-	id: &SurbId,
-) -> Delay { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Complete a Sphinx reply packet. The unencrypted payload data should be written to
-/// [`mut_payload_data(packet)`](mut_payload_data) before calling this function. `surb` should be a
-/// SURB built by the receiving node using [`build_surb`]. The mixnode index of the first hop is
-/// returned. Will only return [`None`] if the SURB is malformed.
-pub fn complete_reply_packet(packet: &mut Packet, surb: &Surb) -> Option<MixnodeIndex> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 
 

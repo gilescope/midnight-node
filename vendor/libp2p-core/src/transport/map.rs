@@ -47,9 +47,6 @@ impl<T, F> Map<T, F> {
 
 }
 
-    pub fn inner_mut(&mut self) -> &mut T { unreachable!() 
-
-}
 }
 
 impl<T, F, D> Transport for Map<T, F>

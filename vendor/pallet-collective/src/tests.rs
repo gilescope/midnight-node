@@ -195,10 +195,6 @@ impl Default for ExtBuilder {
 }
 
 impl ExtBuilder {
-	fn set_collective_members(mut self, collective_members: Vec<AccountId>) -> Self { unreachable!() 
-
-
-}
 
 	pub fn build(self) -> sp_io::TestExternalities { unreachable!() 
 
@@ -225,27 +221,10 @@ impl ExtBuilder {
 
 }
 
-	pub fn build_and_execute(self, test: impl FnOnce() -> ()) { unreachable!() 
-
-
-
-
-}
 }
 
-fn make_proposal(value: u64) -> RuntimeCall { unreachable!() 
 
 
-
-}
-
-fn record(event: RuntimeEvent) -> EventRecord<RuntimeEvent, H256> { unreachable!() 
-
-}
-
-fn default_max_proposal_weight() -> Weight { unreachable!() 
-
-}
 
 #[test]
 fn motions_basic_environment_works() {

@@ -66,29 +66,6 @@ impl<'a> LeftNibbleSlice<'a> {
 		(0..partial.len()).all(|i| self.at(offset + i) == Some(partial.at(i)))
 	}
 
-	fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a> PartialEq for LeftNibbleSlice<'a> {

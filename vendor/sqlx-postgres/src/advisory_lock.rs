@@ -159,13 +159,6 @@ impl PgAdvisoryLock {
 
 }
 
-    /// Construct a `PgAdvisoryLock` with a manually supplied key.
-    pub fn with_key(key: PgAdvisoryLockKey) -> Self { unreachable!() 
-
-
-
-
-}
 
     /// Returns the current key.
     pub fn key(&self) -> &PgAdvisoryLockKey { unreachable!() 
@@ -179,145 +172,12 @@ impl PgAdvisoryLock {
     // be bothered to figure it out. Probably another issue with a lack of `async fn` in traits
     // or lazy normalization.
 
-    /// Acquires an exclusive lock using `pg_advisory_lock()`, waiting until the lock is acquired.
-    ///
-    /// For a version that returns immediately instead of waiting, see [`Self::try_acquire()`].
-    ///
-    /// A connection-like type is required to execute the call. Allowed types include `PgConnection`,
-    /// `PoolConnection<Postgres>` and `Transaction<Postgres>`, as well as mutable references to
-    /// any of these.
-    ///
-    /// The returned guard queues a `pg_advisory_unlock()` call on the connection when dropped,
-    /// which will be executed the next time the connection is used, or when returned to a
-    /// [`PgPool`][crate::PgPool] in the case of `PoolConnection<Postgres>`.
-    ///
-    /// Postgres allows a single connection to acquire a given lock more than once without releasing
-    /// it first, so in that sense the lock is re-entrant. However, the number of unlock operations
-    /// must match the number of lock operations for the lock to actually be released.
-    ///
-    /// See [Postgres' documentation for the Advisory Lock Functions][advisory-funcs] for details.
-    ///
-    /// [advisory-funcs]: https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADVISORY-LOCKS
-    pub async fn acquire<C: AsMut<PgConnection>>(
-        &self,
-        mut conn: C,
-    ) -> Result<PgAdvisoryLockGuard<'_, C>> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Acquires an exclusive lock using `pg_try_advisory_lock()`, returning immediately
-    /// if the lock could not be acquired.
-    ///
-    /// For a version that waits until the lock is acquired, see [`Self::acquire()`].
-    ///
-    /// A connection-like type is required to execute the call. Allowed types include `PgConnection`,
-    /// `PoolConnection<Postgres>` and `Transaction<Postgres>`, as well as mutable references to
-    /// any of these. The connection is returned if the lock could not be acquired.
-    ///
-    /// The returned guard queues a `pg_advisory_unlock()` call on the connection when dropped,
-    /// which will be executed the next time the connection is used, or when returned to a
-    /// [`PgPool`][crate::PgPool] in the case of `PoolConnection<Postgres>`.
-    ///
-    /// Postgres allows a single connection to acquire a given lock more than once without releasing
-    /// it first, so in that sense the lock is re-entrant. However, the number of unlock operations
-    /// must match the number of lock operations for the lock to actually be released.
-    ///
-    /// See [Postgres' documentation for the Advisory Lock Functions][advisory-funcs] for details.
-    ///
-    /// [advisory-funcs]: https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADVISORY-LOCKS
-    pub async fn try_acquire<C: AsMut<PgConnection>>(
-        &self,
-        mut conn: C,
-    ) -> Result<Either<PgAdvisoryLockGuard<'_, C>, C>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Execute `pg_advisory_unlock()` for this lock's key on the given connection.
-    ///
-    /// This is used by [`PgAdvisoryLockGuard::release_now()`] and is also provided for manually
-    /// releasing the lock from connections returned by [`PgAdvisoryLockGuard::leak()`].
-    ///
-    /// An error should only be returned if there is something wrong with the connection,
-    /// in which case the lock will be automatically released by the connection closing anyway.
-    ///
-    /// The `boolean` value is that returned by `pg_advisory_lock()`. If it is `false`, it
-    /// indicates that the lock was not actually held by the given connection and that a warning
-    /// has been logged by the Postgres server.
-    pub async fn force_release<C: AsMut<PgConnection>>(&self, mut conn: C) -> Result<(C, bool)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn get_release_query(&self) -> &str { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl PgAdvisoryLockKey {
-    /// Converts `Self::Bigint(bigint)` to `Some(bigint)` and all else to `None`.
-    pub fn as_bigint(&self) -> Option<i64> { unreachable!() 
-
-
-
-
-
-}
 }
 
 const NONE_ERR: &str = "BUG: PgAdvisoryLockGuard.conn taken";
@@ -330,36 +190,7 @@ impl<'lock, C: AsMut<PgConnection>> PgAdvisoryLockGuard<'lock, C> {
 
 }
 
-    /// Immediately release the held advisory lock instead of when the connection is next used.
-    ///
-    /// An error should only be returned if there is something wrong with the connection,
-    /// in which case the lock will be automatically released by the connection closing anyway.
-    ///
-    /// If `pg_advisory_unlock()` returns `false`, a warning will be logged, both by SQLx as
-    /// well as the Postgres server. This would only happen if the lock was released without
-    /// using this guard, or the connection was swapped using [`std::mem::replace()`].
-    pub async fn release_now(mut self) -> Result<C> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Cancel the release of the advisory lock, keeping it held until the connection is closed.
-    ///
-    /// To manually release the lock later, see [`PgAdvisoryLock::force_release()`].
-    pub fn leak(mut self) -> C { unreachable!() 
-
-}
 }
 
 impl<'lock, C: AsMut<PgConnection> + AsRef<PgConnection>> Deref for PgAdvisoryLockGuard<'lock, C> {

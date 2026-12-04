@@ -982,17 +982,7 @@ pub(crate) fn accept(fd: RawSocket) -> io::Result<(RawSocket, SockAddr)> { unrea
 
 }
 
-pub(crate) fn getsockname(fd: RawSocket) -> io::Result<SockAddr> { unreachable!() 
 
-
-
-}
-
-pub(crate) fn getpeername(fd: RawSocket) -> io::Result<SockAddr> { unreachable!() 
-
-
-
-}
 
 #[cfg(not(target_os = "wasi"))]
 pub(crate) fn try_clone(fd: RawSocket) -> io::Result<RawSocket> {
@@ -1207,20 +1197,6 @@ pub(crate) fn sendmsg(fd: RawSocket, msg: &MsgHdr<'_, '_, '_>, flags: c_int) -> 
 
 
 
-fn into_timeval(duration: Option<Duration>) -> libc::timeval { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(all(
     feature = "all",
@@ -1381,9 +1357,6 @@ pub(crate) const fn to_in6_addr(addr: &Ipv6Addr) -> in6_addr {
     }
 }
 
-pub(crate) fn from_in6_addr(addr: in6_addr) -> Ipv6Addr { unreachable!() 
-
-}
 
 #[cfg(not(any(
     target_os = "aix",

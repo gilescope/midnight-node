@@ -124,37 +124,7 @@ impl<'a> BrTable<'a> {
 
 }
 
-    /// Returns the default target of this `br_table` instruction.
-    pub fn default(&self) -> u32 { unreachable!() 
 
-}
-
-    /// Returns the list of targets that this `br_table` instruction will be
-    /// jumping to.
-    ///
-    /// This method will return an iterator which parses each target of this
-    /// `br_table` except the default target. The returned iterator will
-    /// yield `self.len()` elements.
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// use wasmparser::{BinaryReader, OperatorsReader, Operator};
-    ///
-    /// let buf = [0x0e, 0x02, 0x01, 0x02, 0x00];
-    /// let mut reader = OperatorsReader::new(BinaryReader::new(&buf, 0));
-    /// let op = reader.read().unwrap();
-    /// if let Operator::BrTable { targets } = op {
-    ///     let targets = targets.targets().collect::<Result<Vec<_>, _>>().unwrap();
-    ///     assert_eq!(targets, [1, 2]);
-    /// }
-    /// ```
-    pub fn targets(&self) -> BrTableTargets<'_> { unreachable!() 
-
-
-
-
-}
 }
 
 /// An iterator over the targets of a [`BrTable`].
@@ -219,10 +189,6 @@ impl fmt::Debug for BrTable<'_> {
 pub struct Ieee32(pub(crate) u32);
 
 impl Ieee32 {
-    /// Gets the underlying bits of the 32-bit float.
-    pub fn bits(self) -> u32 { unreachable!() 
-
-}
 }
 
 impl From<f32> for Ieee32 {
@@ -247,10 +213,6 @@ impl From<Ieee32> for f32 {
 pub struct Ieee64(pub(crate) u64);
 
 impl Ieee64 {
-    /// Gets the underlying bits of the 64-bit float.
-    pub fn bits(self) -> u64 { unreachable!() 
-
-}
 }
 
 impl From<f64> for Ieee64 {
@@ -272,15 +234,7 @@ impl From<Ieee64> for f64 {
 pub struct V128(pub(crate) [u8; 16]);
 
 impl V128 {
-    /// Gets the bytes of the vector value.
-    pub fn bytes(&self) -> &[u8; 16] { unreachable!() 
 
-}
-
-    /// Gets a signed 128-bit integer value from the vector's bytes.
-    pub fn i128(&self) -> i128 { unreachable!() 
-
-}
 }
 
 impl From<V128> for i128 {
@@ -376,11 +330,6 @@ impl ControlStack {
 
 }
 
-    /// Returns the top-mot [`FrameKind`].
-    #[inline]
-    pub fn last(&self) -> Option<FrameKind> { unreachable!() 
-
-}
 }
 
 /// Adapters from VisitOperators to FrameStacks
@@ -437,51 +386,15 @@ impl<'a> OperatorsReader<'a> {
 
 }
 
-    /// Same as [`OperatorsReader::new`] except that the
-    /// [`OperatorsReaderAllocations`] can be specified here to amortize the
-    /// cost of them over multiple readers.
-    pub fn new_with_allocs(
-        reader: BinaryReader<'a>,
-        mut allocs: OperatorsReaderAllocations,
-    ) -> Self { unreachable!() 
 
-
-
-
-
-
-}
-
-    /// Get binary reader
-    pub fn get_binary_reader(&self) -> BinaryReader<'a> { unreachable!() 
-
-}
 
     /// Determines if the reader is at the end of the operators.
     pub fn eof(&self) -> bool { unreachable!() 
 
 }
 
-    /// Gets the original position of the reader.
-    pub fn original_position(&self) -> usize { unreachable!() 
 
-}
 
-    /// Returns whether there is an `end` opcode followed by eof remaining in
-    /// this reader.
-    pub fn is_end_then_eof(&self) -> bool { unreachable!() 
-
-}
-
-    /// Consumes this reader and returns the underlying allocations that
-    /// were used to store the frame stack.
-    ///
-    /// The returned value here can be paired with
-    /// [`OperatorsReader::new`] to reuse the allocations already
-    /// created by this reader.
-    pub fn into_allocations(self) -> OperatorsReaderAllocations { unreachable!() 
-
-}
 
     /// Reads the next available `Operator`.
     ///
@@ -493,67 +406,7 @@ impl<'a> OperatorsReader<'a> {
 
 }
 
-    /// Visit the next available operator with the specified [`VisitOperator`] instance.
-    ///
-    /// Note that this does not implicitly propagate any additional information such as instruction
-    /// offsets. In order to do so, consider storing such data within the visitor before visiting.
-    ///
-    /// # Errors
-    ///
-    /// If `OperatorsReader` has less bytes remaining than required to parse the `Operator`,
-    /// or if the input is malformed.
-    ///
-    /// # Examples
-    ///
-    /// Store an offset for use in diagnostics or any other purposes:
-    ///
-    /// ```
-    /// # use wasmparser::{OperatorsReader, VisitOperator, Result, for_each_visit_operator};
-    ///
-    /// pub fn dump(mut reader: OperatorsReader) -> Result<()> {
-    ///     let mut visitor = Dumper { offset: 0 };
-    ///     while !reader.eof() {
-    ///         visitor.offset = reader.original_position();
-    ///         reader.visit_operator(&mut visitor)?;
-    ///     }
-    ///     Ok(())
-    /// }
-    ///
-    /// struct Dumper {
-    ///     offset: usize
-    /// }
-    ///
-    /// macro_rules! define_visit_operator {
-    ///     ($(@$proposal:ident $op:ident $({ $($arg:ident: $argty:ty),* })? => $visit:ident ($($ann:tt)*))*) => {
-    ///         $(
-    ///             fn $visit(&mut self $($(,$arg: $argty)*)?) -> Self::Output {
-    ///                 println!("{}: {}", self.offset, stringify!($visit));
-    ///             }
-    ///         )*
-    ///     }
-    /// }
-    ///
-    /// impl<'a> VisitOperator<'a> for Dumper {
-    ///     type Output = ();
-    ///     for_each_visit_operator!(define_visit_operator);
-    /// }
-    ///
-    /// ```
-    pub fn visit_operator<T>(&mut self, visitor: &mut T) -> Result<<T as VisitOperator<'a>>::Output>
-    where
-        T: VisitOperator<'a>,
-    { unreachable!() 
 
-
-
-
-}
-
-    /// Reads an operator with its offset.
-    pub fn read_with_offset(&mut self) -> Result<(Operator<'a>, usize)> { unreachable!() 
-
-
-}
 
     /// Converts to an iterator of operators paired with offsets.
     pub fn into_iter_with_offsets(self) -> OperatorsIteratorWithOffsets<'a> { unreachable!() 
@@ -563,20 +416,6 @@ impl<'a> OperatorsReader<'a> {
 
 }
 
-    pub(crate) fn skip_const_expr(&mut self) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Function that must be called after the last opcode has been processed.
     ///
@@ -633,11 +472,6 @@ pub struct OperatorsIterator<'a> {
 }
 
 impl<'a> OperatorsIterator<'a> {
-    /// Consumes this iterator and returns the underlying allocations.
-    /// See [`OperatorsReader::into_allocations`].
-    pub fn into_allocations(self) -> OperatorsReaderAllocations { unreachable!() 
-
-}
 }
 
 impl<'a> Iterator for OperatorsIterator<'a> {
@@ -660,11 +494,6 @@ pub struct OperatorsIteratorWithOffsets<'a> {
 }
 
 impl<'a> OperatorsIteratorWithOffsets<'a> {
-    /// Consumes this iterator and returns the underlying allocations.
-    /// See [`OperatorsReader::into_allocations`].
-    pub fn into_allocations(self) -> OperatorsReaderAllocations { unreachable!() 
-
-}
 }
 
 impl<'a> Iterator for OperatorsIteratorWithOffsets<'a> {
@@ -1085,21 +914,4 @@ impl<'a, T: VisitOperator<'a>> VisitOperator<'a> for SingleFrameAdapter<'_, T> {
 }
 
 impl<'a> BinaryReader<'a> {
-    /// Peeks at the next available `Operator`, given a borrowed `FrameStack`.
-    ///
-    /// # Errors
-    ///
-    /// If `BinaryReader` has less bytes remaining than required to parse
-    /// the `Operator`, or if the input is malformed.
-    pub fn peek_operator<T: FrameStack>(&self, stack: &T) -> Result<Operator<'a>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }

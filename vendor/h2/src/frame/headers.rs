@@ -399,9 +399,6 @@ impl PushPromise {
         method == Method::GET || method == Method::HEAD
     }
 
-    pub fn fields(&self) -> &HeaderMap { unreachable!() 
-
-}
 
     #[cfg(feature = "unstable")]
     pub fn into_fields(self) -> HeaderMap { unreachable!() 

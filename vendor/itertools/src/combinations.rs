@@ -21,13 +21,6 @@ where
     Combinations::new(iter, (0..k).collect())
 }
 
-/// Create a new `ArrayCombinations` from a clonable iterator.
-pub fn array_combinations<I: Iterator, const K: usize>(iter: I) -> ArrayCombinations<I, K>
-where
-    I::Item: Clone,
-{ unreachable!() 
-
-}
 
 /// An iterator to iterate through all the `k`-length combinations in an iterator.
 ///
@@ -122,16 +115,6 @@ impl<I: Iterator, Idx: PoolIndex<I::Item>> CombinationsGeneric<I, Idx> {
         &self.pool
     }
 
-    /// Return the length of the inner iterator and the count of remaining combinations.
-    pub(crate) fn n_and_count(self) -> (usize, usize) { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Initialises the iterator by filling a buffer with elements from the
     /// iterator. Returns true if there are no combinations, false otherwise.
@@ -183,27 +166,6 @@ impl<I: Iterator, Idx: PoolIndex<I::Item>> CombinationsGeneric<I, Idx> {
         false
     }
 
-    /// Returns the n-th item or the number of successful steps.
-    pub(crate) fn try_nth(&mut self, n: usize) -> Result<<Self as Iterator>::Item, usize>
-    where
-        I: Iterator,
-        I::Item: Clone,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<I, Idx> Iterator for CombinationsGeneric<I, Idx>

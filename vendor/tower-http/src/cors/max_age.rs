@@ -15,22 +15,7 @@ use http::{
 pub struct MaxAge(MaxAgeInner);
 
 impl MaxAge {
-    /// Set a static max-age value
-    ///
-    /// See [`CorsLayer::max_age`][super::CorsLayer::max_age] for more details.
-    pub fn exact(max_age: Duration) -> Self { unreachable!() 
 
-}
-
-    /// Set the max-age based on the preflight request parts
-    ///
-    /// See [`CorsLayer::max_age`][super::CorsLayer::max_age] for more details.
-    pub fn dynamic<F>(f: F) -> Self
-    where
-        F: Fn(&HeaderValue, &RequestParts) -> Duration + Send + Sync + 'static,
-    { unreachable!() 
-
-}
 
     pub(super) fn to_header(
         &self,

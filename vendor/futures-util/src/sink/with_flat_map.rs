@@ -48,28 +48,6 @@ where
 
     delegate_access_inner!(sink, Si, ());
 
-    fn try_empty_stream(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Si::Error>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 // Forwarding impl of Stream from the underlying sink

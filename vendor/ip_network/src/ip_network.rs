@@ -39,85 +39,10 @@ impl IpNetwork {
         })
     }
 
-    /// Constructs new `IpNetwork` based on [`IpAddr`] and `netmask` with truncating host bits
-    /// from given `network_address`.
-    ///
-    /// Returns error if netmask is bigger than 32 for IPv4 and 128 for IPv6.
-    ///
-    /// [`Ipv4Addr`]: https://doc.rust-lang.org/std/net/struct.IpAddr.html
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::{IpAddr, Ipv4Addr};
-    /// use ip_network::IpNetwork;
-    ///
-    /// let network_address = IpAddr::V4(Ipv4Addr::new(192, 168, 1, 128));
-    /// let ip_network = IpNetwork::new_truncate(network_address, 24)?;
-    /// assert_eq!(ip_network.network_address(), IpAddr::V4(Ipv4Addr::new(192, 168, 1, 0)));
-    /// assert_eq!(ip_network.netmask(), 24);
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    pub fn new_truncate<I: Into<IpAddr>>(
-        network_address: I,
-        netmask: u8,
-    ) -> Result<Self, IpNetworkError> { unreachable!() 
 
 
 
 
-}
-
-    /// Returns network IP address.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::{IpAddr, Ipv4Addr};
-    /// use ip_network::IpNetwork;
-    ///
-    /// let ip_network = IpNetwork::new(Ipv4Addr::new(192, 168, 1, 0), 24)?;
-    /// assert_eq!(ip_network.network_address(), IpAddr::V4(Ipv4Addr::new(192, 168, 1, 0)));
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    pub fn network_address(&self) -> IpAddr { unreachable!() 
-
-
-
-
-}
-
-    /// Returns network mask as integer.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::{IpAddr, Ipv4Addr};
-    /// use ip_network::IpNetwork;
-    ///
-    /// let ip_network = IpNetwork::new(Ipv4Addr::new(192, 168, 1, 0), 24)?;
-    /// assert_eq!(ip_network.netmask(), 24);
-    /// # Ok::<(), ip_network::IpNetworkError>(())
-    /// ```
-    pub fn netmask(&self) -> u8 { unreachable!() 
-
-
-
-
-}
-
-    /// Returns `true` if `IpNetwork` contains `Ipv4Network` struct.
-    pub fn is_ipv4(&self) -> bool { unreachable!() 
-
-
-
-
-}
-
-    /// Returns `true` if `IpNetwork` contains `Ipv6Network` struct.
-    pub fn is_ipv6(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns `true` if `IpNetwork` contains `IpAddr`. For different network type
     /// (for example IpNetwork is IPv6 and IpAddr is IPv4) always returns `false`.
@@ -141,37 +66,9 @@ impl IpNetwork {
         }
     }
 
-    /// Returns `true` if the network is default route, that contains all IP addresses.
-    pub fn is_default_route(&self) -> bool { unreachable!() 
 
 
 
-
-}
-
-    /// Returns `true` if the network is part of multicast network range.
-    pub fn is_multicast(&self) -> bool { unreachable!() 
-
-
-
-
-}
-
-    /// Returns `true` if this is a part of network reserved for documentation.
-    pub fn is_documentation(&self) -> bool { unreachable!() 
-
-
-
-
-}
-
-    /// Returns `true` if this network is inside loopback address range.
-    pub fn is_loopback(&self) -> bool { unreachable!() 
-
-
-
-
-}
 
     /// Returns `true` if the network appears to be globally routable.
     pub fn is_global(&self) -> bool {
@@ -181,52 +78,7 @@ impl IpNetwork {
         }
     }
 
-    /// Converts string in format IPv4 (X.X.X.X/Y) or IPv6 (X:X::X/Y) CIDR notation to `IpNetwork`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::net::Ipv4Addr;
-    /// use ip_network::{IpNetwork, Ipv4Network};
-    ///
-    /// let ip_network = IpNetwork::from_str_truncate("192.168.1.1/24").unwrap();
-    /// assert_eq!(ip_network, IpNetwork::V4(Ipv4Network::new(Ipv4Addr::new(192, 168, 1, 0), 24).unwrap()));
-    /// ```
-    pub fn from_str_truncate(s: &str) -> Result<Self, IpNetworkParseError> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Return an iterator of the collapsed IpNetworks.
-    pub fn collapse_addresses(addresses: &[Self]) -> Vec<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl fmt::Display for IpNetwork {

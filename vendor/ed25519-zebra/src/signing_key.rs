@@ -323,10 +323,6 @@ impl SigningKey {
 
 }
 
-    /// Get the [`VerificationKey`] for this [`SigningKey`].
-    pub fn verification_key(&self) -> VerificationKey { unreachable!() 
-
-}
 
     /// Create a signature on `msg` using this key.
     #[allow(non_snake_case)]

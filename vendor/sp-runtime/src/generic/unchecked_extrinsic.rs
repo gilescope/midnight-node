@@ -205,13 +205,6 @@ where
 impl<Address, Signature, ExtensionV0, ExtensionOtherVersions>
 	Preamble<Address, Signature, ExtensionV0, ExtensionOtherVersions>
 {
-	/// Returns `Some` if this is a signed extrinsic, together with the relevant inner fields.
-	pub fn to_signed(self) -> Option<(Address, Signature, ExtensionV0)> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<Address, Signature, ExtensionV0, ExtensionOtherVersions> fmt::Debug
@@ -453,18 +446,7 @@ where
 impl<Address, Call, Signature, ExtensionV0, ExtensionOtherVersions, const MAX_CALL_SIZE: usize>
 	UncheckedExtrinsic<Address, Call, Signature, ExtensionV0, ExtensionOtherVersions, MAX_CALL_SIZE>
 {
-	/// New instance of a bare (ne unsigned) extrinsic. This could be used for an inherent or an
-	/// old-school "unsigned transaction" (which are new being deprecated in favour of general
-	/// transactions).
-	#[deprecated = "Use new_bare instead"]
-	pub fn new_unsigned(function: Call) -> Self { unreachable!() 
 
-}
-
-	/// Returns `true` if this extrinsic instance is an inherent, `false`` otherwise.
-	pub fn is_inherent(&self) -> bool { unreachable!() 
-
-}
 
 	/// Returns `true` if this extrinsic instance is an old-school signed transaction, `false`
 	/// otherwise.
@@ -485,10 +467,6 @@ impl<Address, Call, Signature, ExtensionV0, ExtensionOtherVersions, const MAX_CA
 		Self::from_parts(function, Preamble::Bare(EXTRINSIC_FORMAT_VERSION))
 	}
 
-	/// New instance of a bare (ne unsigned) extrinsic on extrinsic format version 4.
-	pub fn new_bare_legacy(function: Call) -> Self { unreachable!() 
-
-}
 
 	/// New instance of an old-school signed transaction on extrinsic format version 4.
 	pub fn new_signed(
@@ -740,15 +718,6 @@ where
 	ExtensionOtherVersions: Pipeline<Call>,
 	<Call as Dispatchable>::RuntimeOrigin: AsTransactionAuthorizedOrigin,
 {
-	/// Returns the weight of the extension of this transaction, if present. If the transaction
-	/// doesn't use any extension, the weight returned is equal to zero.
-	pub fn extension_weight(&self) -> Weight { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<Address, Call, Signature, ExtensionV0, ExtensionOtherVersions, const MAX_CALL_SIZE: usize>
@@ -893,10 +862,6 @@ pub struct CallAndMaybeEncoded<T> {
 }
 
 impl<T> CallAndMaybeEncoded<T> {
-	/// Converts `self` into the underlying call.
-	pub fn into_call(self) -> T { unreachable!() 
-
-}
 }
 
 impl<T> From<T> for CallAndMaybeEncoded<T> {

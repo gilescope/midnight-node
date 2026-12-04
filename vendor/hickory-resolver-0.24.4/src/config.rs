@@ -51,19 +51,6 @@ impl ResolverConfig {
 
 }
 
-    /// Creates a default configuration, using `8.8.8.8`, `8.8.4.4` and `2001:4860:4860::8888`, `2001:4860:4860::8844` (thank you, Google).
-    ///
-    /// Please see Google's [privacy statement](https://developers.google.com/speed/public-dns/privacy) for important information about what they track, many ISP's track similar information in DNS. To use the system configuration see: `Resolver::from_system_conf` and `AsyncResolver::from_system_conf`
-    ///
-    /// NameServerConfigGroups can be combined to use a set of different providers, see `NameServerConfigGroup` and `ResolverConfig::from_parts`
-    pub fn google() -> Self { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Creates a default configuration, using `8.8.8.8`, `8.8.4.4` and `2001:4860:4860::8888`, `2001:4860:4860::8844` (thank you, Google). This limits the registered connections to just TLS lookups
     ///
@@ -113,19 +100,6 @@ impl ResolverConfig {
 
 }
 
-    /// Creates a default configuration, using `1.1.1.1`, `1.0.0.1` and `2606:4700:4700::1111`, `2606:4700:4700::1001` (thank you, Cloudflare).
-    ///
-    /// Please see: <https://www.cloudflare.com/dns/>
-    ///
-    /// NameServerConfigGroups can be combined to use a set of different providers, see `NameServerConfigGroup` and `ResolverConfig::from_parts`
-    pub fn cloudflare() -> Self { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Creates a configuration, using `1.1.1.1`, `1.0.0.1` and `2606:4700:4700::1111`, `2606:4700:4700::1001` (thank you, Cloudflare). This limits the registered connections to just TLS lookups
     ///
@@ -159,19 +133,6 @@ impl ResolverConfig {
 
 }
 
-    /// Creates a configuration, using `9.9.9.9`, `149.112.112.112` and `2620:fe::fe`, `2620:fe::fe:9`, the "secure" variants of the quad9 settings (thank you, Quad9).
-    ///
-    /// Please see: <https://www.quad9.net/faq/>
-    ///
-    /// NameServerConfigGroups can be combined to use a set of different providers, see `NameServerConfigGroup` and `ResolverConfig::from_parts`
-    pub fn quad9() -> Self { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Creates a configuration, using `9.9.9.9`, `149.112.112.112` and `2620:fe::fe`, `2620:fe::fe:9`, the "secure" variants of the quad9 settings. This limits the registered connections to just TLS lookups
     ///
@@ -231,11 +192,6 @@ impl ResolverConfig {
         self.domain.as_ref()
     }
 
-    /// Set the domain of the entity querying results.
-    pub fn set_domain(&mut self, domain: Name) { unreachable!() 
-
-
-}
 
     /// Returns the search domains
     ///
@@ -244,16 +200,8 @@ impl ResolverConfig {
         &self.search
     }
 
-    /// Add a search domain
-    pub fn add_search(&mut self, search: Name) { unreachable!() 
-
-}
 
     // TODO: consider allowing options per NameServer... like different timeouts?
-    /// Add the configuration for a name server
-    pub fn add_name_server(&mut self, name_server: NameServerConfig) { unreachable!() 
-
-}
 
     /// Returns a reference to the name servers
     pub fn name_servers(&self) -> &[NameServerConfig] {
@@ -388,21 +336,6 @@ impl Protocol {
         !self.is_datagram()
     }
 
-    /// Is this an encrypted protocol, i.e. TLS or HTTPS
-    pub fn is_encrypted(self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl Default for Protocol {
@@ -540,52 +473,12 @@ impl NameServerConfigGroup {
 
 }
 
-    /// Creates a new `NameServiceConfigGroup` with the specified capacity
-    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
-
-
-
-
-
-}
 
     /// Returns the inner vec of configs
     pub fn into_inner(self) -> Vec<NameServerConfig> { unreachable!() 
 
 }
 
-    /// Configure a NameServer address and port
-    ///
-    /// This will create UDP and TCP connections, using the same port.
-    pub fn from_ips_clear(ips: &[IpAddr], port: u16, trust_negative_responses: bool) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[cfg(any(feature = "dns-over-tls", feature = "dns-over-https"))]
     fn from_ips_encrypted(
@@ -696,12 +589,6 @@ impl NameServerConfigGroup {
 
 }
 
-    /// Creates a default configuration, using `8.8.8.8`, `8.8.4.4` and `2001:4860:4860::8888`, `2001:4860:4860::8844` (thank you, Google).
-    ///
-    /// Please see Google's [privacy statement](https://developers.google.com/speed/public-dns/privacy) for important information about what they track, many ISP's track similar information in DNS. To use the system configuration see: `Resolver::from_system_conf` and `AsyncResolver::from_system_conf`
-    pub fn google() -> Self { unreachable!() 
-
-}
 
     /// Creates a default configuration, using `8.8.8.8`, `8.8.4.4` and `2001:4860:4860::8888`, `2001:4860:4860::8844` (thank you, Google). This limits the registered connections to just TLS lookups
     ///
@@ -730,12 +617,6 @@ impl NameServerConfigGroup {
 
 }
 
-    /// Creates a default configuration, using `1.1.1.1`, `1.0.0.1` and `2606:4700:4700::1111`, `2606:4700:4700::1001` (thank you, Cloudflare).
-    ///
-    /// Please see: <https://www.cloudflare.com/dns/>
-    pub fn cloudflare() -> Self { unreachable!() 
-
-}
 
     /// Creates a configuration, using `1.1.1.1`, `1.0.0.1` and `2606:4700:4700::1111`, `2606:4700:4700::1001` (thank you, Cloudflare). This limits the registered connections to just TLS lookups
     ///
@@ -755,12 +636,6 @@ impl NameServerConfigGroup {
 
 }
 
-    /// Creates a configuration, using `9.9.9.9`, `149.112.112.112` and `2620:fe::fe`, `2620:fe::fe:9`, the "secure" variants of the quad9 settings (thank you, Quad9).
-    ///
-    /// Please see: <https://www.quad9.net/faq/>
-    pub fn quad9() -> Self { unreachable!() 
-
-}
 
     /// Creates a configuration, using `9.9.9.9`, `149.112.112.112` and `2620:fe::fe`, `2620:fe::fe:9`, the "secure" variants of the quad9 settings. This limits the registered connections to just TLS lookups
     ///
@@ -812,13 +687,6 @@ impl NameServerConfigGroup {
 
 }
 
-    /// Sets the client address (IP and port) to connect from on all name servers.
-    pub fn with_bind_addr(mut self, bind_addr: Option<SocketAddr>) -> Self { unreachable!() 
-
-
-
-
-}
 }
 
 impl Default for NameServerConfigGroup {

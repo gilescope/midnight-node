@@ -3,19 +3,6 @@
 use crate::{CtOption, Int, InvertMod, NonZero, Odd, Uint};
 
 impl<const LIMBS: usize> Int<LIMBS> {
-    /// Computes the multiplicative inverse of `self` mod `modulus`, where `modulus` is odd.
-    #[must_use]
-    pub fn invert_odd_mod(&self, modulus: &Odd<Uint<LIMBS>>) -> CtOption<Uint<LIMBS>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Computes the multiplicative inverse of `self` mod `modulus`.
     ///

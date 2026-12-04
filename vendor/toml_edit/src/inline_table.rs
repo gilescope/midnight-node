@@ -38,12 +38,6 @@ impl InlineTable {
         }
     }
 
-    /// Convert to a table
-    pub fn into_table(self) -> Table { unreachable!() 
-
-
-
-}
 }
 
 /// Formatting
@@ -95,20 +89,12 @@ impl InlineTable {
         self.trailing_comma = yes;
     }
 
-    /// Whether the array will use a trailing comma
-    pub fn trailing_comma(&self) -> bool { unreachable!() 
-
-}
 
     /// Set whitespace after last element
     pub fn set_trailing(&mut self, trailing: impl Into<RawString>) {
         self.trailing = trailing.into();
     }
 
-    /// Whitespace after last element
-    pub fn trailing(&self) -> &RawString { unreachable!() 
-
-}
 
     /// Sorts [Key]/[Value]-pairs of the table
     ///
@@ -130,47 +116,7 @@ impl InlineTable {
         }
     }
 
-    /// Sort [Key]/[Value]-pairs of the table using the using the comparison function `compare`
-    ///
-    /// The comparison function receives two key and value pairs to compare (you can sort by keys or
-    /// values or their combination as needed).
-    ///
-    /// <div class="warning">
-    ///
-    /// This is not recursive.
-    ///
-    /// </div>
-    pub fn sort_values_by<F>(&mut self, mut compare: F)
-    where
-        F: FnMut(&Key, &Value, &Key, &Value) -> std::cmp::Ordering,
-    { unreachable!() 
 
-}
-
-    fn sort_values_by_internal<F>(&mut self, compare: &mut F)
-    where
-        F: FnMut(&Key, &Value, &Key, &Value) -> std::cmp::Ordering,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// If a table has no key/value pairs and implicit, it will not be displayed.
     ///
@@ -217,10 +163,6 @@ impl InlineTable {
         &mut self.decor
     }
 
-    /// Returns the surrounding whitespace
-    pub fn decor(&self) -> &Decor { unreachable!() 
-
-}
 
     /// Returns an accessor to a key's formatting
     pub fn key(&self, key: &str) -> Option<&'_ Key> {
@@ -265,16 +207,6 @@ impl InlineTable {
         )
     }
 
-    /// Returns an iterator over key/value pairs.
-    pub fn iter_mut(&mut self) -> InlineTableIterMut<'_> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Returns the number of key/value pairs.
     pub fn len(&self) -> usize {
@@ -377,20 +309,6 @@ impl InlineTable {
         }
     }
 
-    /// Inserts a key/value pair if the table does not contain the key.
-    /// Returns a mutable reference to the corresponding value.
-    pub fn get_or_insert<V: Into<Value>>(
-        &mut self,
-        key: impl Into<String>,
-        value: V,
-    ) -> &mut Value { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Inserts a key-value pair into the map.
     pub fn insert(&mut self, key: impl Into<String>, value: Value) -> Option<Value> {
@@ -410,22 +328,6 @@ impl InlineTable {
         }
     }
 
-    /// Inserts a key-value pair into the map.
-    pub fn insert_formatted(&mut self, key: &Key, value: Value) -> Option<Value> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Removes an item given the key.
     pub fn remove(&mut self, key: &str) -> Option<Value> {
@@ -434,12 +336,6 @@ impl InlineTable {
             .and_then(|value| value.into_value().ok())
     }
 
-    /// Removes a key from the map, returning the stored key and value if the key was previously in the map.
-    pub fn remove_entry(&mut self, key: &str) -> Option<(Key, Value)> { unreachable!() 
-
-
-
-}
 
     /// Retains only the elements specified by the `keep` predicate.
     ///
@@ -645,23 +541,7 @@ impl<'a> InlineEntry<'a> {
 
 }
 
-    /// Ensures a value is in the entry by inserting the default if empty, and returns
-    /// a mutable reference to the value in the entry.
-    pub fn or_insert(self, default: Value) -> &'a mut Value { unreachable!() 
 
-
-
-
-}
-
-    /// Ensures a value is in the entry by inserting the result of the default function if empty,
-    /// and returns a mutable reference to the value in the entry.
-    pub fn or_insert_with<F: FnOnce() -> Value>(self, default: F) -> &'a mut Value { unreachable!() 
-
-
-
-
-}
 }
 
 /// A view into a single occupied location in an [`InlineTable`].
@@ -685,11 +565,6 @@ impl<'a> InlineOccupiedEntry<'a> {
 
 }
 
-    /// Gets a mutable reference to the entry key
-    pub fn key_mut(&mut self) -> KeyMut<'_> { unreachable!() 
-
-
-}
 
     /// Gets a reference to the value in the entry.
     pub fn get(&self) -> &Value { unreachable!() 

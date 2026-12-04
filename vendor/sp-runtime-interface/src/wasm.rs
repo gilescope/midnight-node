@@ -62,29 +62,7 @@ impl<T> ExchangeableFunction<T> {
 }
 
 impl<T: Copy> ExchangeableFunction<T> {
-	/// Replace the implementation with `new_impl`.
-	///
-	/// # Panics
-	///
-	/// Panics when trying to replace an already replaced implementation.
-	///
-	/// # Returns
-	///
-	/// Returns the original implementation wrapped in [`RestoreImplementation`].
-	pub fn replace_implementation(&'static self, new_impl: T) -> RestoreImplementation<T> { unreachable!() 
 
-
-
-
-
-
-
-}
-
-	/// Restore the original implementation.
-	fn restore_orig_implementation(&self, orig: T) { unreachable!() 
-
-}
 
 	/// Returns the internal function pointer.
 	pub fn get(&self) -> T {

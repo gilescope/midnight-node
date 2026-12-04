@@ -17,56 +17,13 @@ pub struct BmpString {
 }
 
 impl BmpString {
-    /// Create a new [`BmpString`] from its UCS-2 encoding.
-    pub fn from_ucs2(bytes: impl Into<Box<[u8]>>) -> Result<Self> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Create a new [`BmpString`] from a UTF-8 string.
-    pub fn from_utf8(utf8: &str) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Borrow the encoded UCS-2 as bytes.
     pub fn as_bytes(&self) -> &[u8] { unreachable!() 
 
 }
 
-    /// Obtain the inner bytes.
-    #[inline]
-    pub fn into_bytes(self) -> Box<[u8]> { unreachable!() 
-
-}
 
     /// Get an iterator over characters in the string.
     pub fn chars(&self) -> impl Iterator<Item = char> + '_ {

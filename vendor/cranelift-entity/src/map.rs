@@ -106,25 +106,13 @@ where
         Iter::new(self.elems.iter())
     }
 
-    /// Iterate over all the keys and values in this map, mutable edition.
-    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> { unreachable!() 
 
-}
-
-    /// Iterate over all the keys in this map.
-    pub fn keys(&self) -> Keys<K> { unreachable!() 
-
-}
 
     /// Iterate over all the values in this map.
     pub fn values(&self) -> slice::Iter<'_, V> {
         self.elems.iter()
     }
 
-    /// Iterate over all the values in this map, mutable edition.
-    pub fn values_mut(&mut self) -> slice::IterMut<'_, V> { unreachable!() 
-
-}
 
     /// Resize the map to have `n` entries by adding default entries as needed.
     pub fn resize(&mut self, n: usize) { unreachable!() 

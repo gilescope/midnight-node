@@ -61,37 +61,10 @@ impl<K, V> LinkedHashMap<K, V> {
         }
     }
 
-    #[inline]
-    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl<K, V, S> LinkedHashMap<K, V, S> {
-    #[inline]
-    pub fn with_hasher(hash_builder: S) -> Self { unreachable!() 
 
-
-
-
-
-
-}
-
-    #[inline]
-    pub fn with_capacity_and_hasher(capacity: usize, hash_builder: S) -> Self { unreachable!() 
-
-
-
-
-
-
-}
 
     #[inline]
     pub fn len(&self) -> usize {
@@ -136,24 +109,6 @@ impl<K, V, S> LinkedHashMap<K, V, S> {
 
 }
 
-    #[inline]
-    pub fn iter_mut(&mut self) -> IterMut<K, V> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[inline]
     pub fn drain(&mut self) -> Drain<'_, K, V> { unreachable!() 
@@ -182,46 +137,10 @@ impl<K, V, S> LinkedHashMap<K, V, S> {
 
 }
 
-    #[inline]
-    pub fn keys(&self) -> Keys<K, V> { unreachable!() 
-
-}
-
-    #[inline]
-    pub fn values(&self) -> Values<K, V> { unreachable!() 
-
-}
-
-    #[inline]
-    pub fn values_mut(&mut self) -> ValuesMut<K, V> { unreachable!() 
-
-
-
-}
-
-    #[inline]
-    pub fn front(&self) -> Option<(&K, &V)> { unreachable!() 
 
 
 
 
-
-
-
-
-}
-
-    #[inline]
-    pub fn back(&self) -> Option<(&K, &V)> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     #[inline]
     pub fn retain<F>(&mut self, mut f: F)
@@ -245,10 +164,6 @@ impl<K, V, S> LinkedHashMap<K, V, S> {
 
 }
 
-    #[inline]
-    pub fn hasher(&self) -> &S { unreachable!() 
-
-}
 
     #[inline]
     pub fn capacity(&self) -> usize { unreachable!() 
@@ -284,14 +199,6 @@ where
         self.raw_entry().from_key(k).map(|(_, v)| v)
     }
 
-    #[inline]
-    pub fn get_key_value<Q>(&self, k: &Q) -> Option<(&K, &V)>
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
-
-}
 
     #[inline]
     pub fn contains_key<Q>(&self, k: &Q) -> bool
@@ -332,20 +239,6 @@ where
         }
     }
 
-    /// If the given key is not in this map, inserts the key / value pair at the *back* of the
-    /// internal linked list and returns `None`, otherwise, replaces the existing value with the
-    /// given value *without* moving the entry in the internal linked list and returns the previous
-    /// value.
-    #[inline]
-    pub fn replace(&mut self, k: K, v: V) -> Option<V> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     #[inline]
     pub fn remove<Q>(&mut self, k: &Q) -> Option<V>
@@ -359,17 +252,6 @@ where
         }
     }
 
-    #[inline]
-    pub fn remove_entry<Q>(&mut self, k: &Q) -> Option<(K, V)>
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
-
-
-
-
-}
 
     #[inline]
     pub fn pop_front(&mut self) -> Option<(K, V)> {
@@ -389,155 +271,16 @@ where
         }
     }
 
-    #[inline]
-    pub fn pop_back(&mut self) -> Option<(K, V)> { unreachable!() 
 
 
 
 
 
 
-
-
-
-
-
-
-
-
-}
-
-    /// If an entry with this key exists, move it to the front of the list and return a reference to
-    /// the value.
-    #[inline]
-    pub fn to_front<Q>(&mut self, k: &Q) -> Option<&mut V>
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// If an entry with this key exists, move it to the back of the list and return a reference to
-    /// the value.
-    #[inline]
-    pub fn to_back<Q>(&mut self, k: &Q) -> Option<&mut V>
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    pub fn reserve(&mut self, additional: usize) { unreachable!() 
-
-
-
-}
-
-    #[inline]
-    pub fn try_reserve(&mut self, additional: usize) -> Result<(), TryReserveError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    pub fn shrink_to_fit(&mut self) { unreachable!() 
-
-
-
-
-
-
-}
-
-    pub fn retain_with_order<F>(&mut self, mut f: F)
-    where
-        F: FnMut(&K, &mut V) -> bool,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     // Returns the `CursorMut` over the _guard_ node.
-    fn cursor_mut(&mut self) -> CursorMut<K, V, S> { unreachable!() 
 
 
-
-
-
-
-
-
-}
-
-    /// Returns the `CursorMut` over the front node.
-    ///
-    /// Note: The `CursorMut` is pointing to the _guard_ node in an empty `LinkedHashMap` and
-    ///       will always return `None` as its current element, regardless of any move in any
-    ///       direction.
-    pub fn cursor_front_mut(&mut self) -> CursorMut<K, V, S> { unreachable!() 
-
-
-
-}
-
-    /// Returns the `CursorMut` over the back node.
-    ///
-    /// Note: The `CursorMut` is pointing to the _guard_ node in an empty `LinkedHashMap` and
-    ///       will always return `None` as its current element, regardless of any move in any
-    ///       direction.
-    pub fn cursor_back_mut(&mut self) -> CursorMut<K, V, S> { unreachable!() 
-
-
-
-}
 }
 
 impl<K, V, S> LinkedHashMap<K, V, S>
@@ -730,42 +473,7 @@ impl<K: fmt::Debug, V: fmt::Debug, S> fmt::Debug for Entry<'_, K, V, S> {
 }
 
 impl<'a, K, V, S> Entry<'a, K, V, S> {
-    /// If this entry is vacant, inserts a new entry with the given value and returns a reference to
-    /// it.
-    ///
-    /// If this entry is occupied, this method *moves the occupied entry to the back of the internal
-    /// linked list* and returns a reference to the existing value.
-    #[inline]
-    pub fn or_insert(self, default: V) -> &'a mut V
-    where
-        K: Hash,
-        S: BuildHasher,
-    { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    /// Similar to `Entry::or_insert`, but accepts a function to construct a new value if this entry
-    /// is vacant.
-    #[inline]
-    pub fn or_insert_with<F: FnOnce() -> V>(self, default: F) -> &'a mut V
-    where
-        K: Hash,
-        S: BuildHasher,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 
     #[inline]
     pub fn key(&self) -> &K { unreachable!() 
@@ -775,19 +483,6 @@ impl<'a, K, V, S> Entry<'a, K, V, S> {
 
 }
 
-    #[inline]
-    pub fn and_modify<F>(self, f: F) -> Self
-    where
-        F: FnOnce(&mut V),
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 pub struct OccupiedEntry<'a, K, V, S> {
@@ -811,10 +506,6 @@ impl<'a, K, V, S> OccupiedEntry<'a, K, V, S> {
 
 }
 
-    #[inline]
-    pub fn remove_entry(self) -> (K, V) { unreachable!() 
-
-}
 
     #[inline]
     pub fn get(&self) -> &V { unreachable!() 
@@ -831,15 +522,7 @@ impl<'a, K, V, S> OccupiedEntry<'a, K, V, S> {
 
 }
 
-    #[inline]
-    pub fn to_back(&mut self) { unreachable!() 
 
-}
-
-    #[inline]
-    pub fn to_front(&mut self) { unreachable!() 
-
-}
 
     /// Replaces this entry's value with the provided value.
     ///
@@ -856,41 +539,9 @@ impl<'a, K, V, S> OccupiedEntry<'a, K, V, S> {
 
 }
 
-    /// Similar to `OccupiedEntry::replace_entry`, but *does* move the entry to the back of the
-    /// internal linked list.
-    #[inline]
-    pub fn insert_entry(mut self, value: V) -> (K, V) { unreachable!() 
-
-
-}
-
-    /// Returns a `CursorMut` over the current entry.
-    #[inline]
-    pub fn cursor_mut(self) -> CursorMut<'a, K, V, S>
-    where
-        K: Eq + Hash,
-        S: BuildHasher,
-    { unreachable!() 
-
-}
-
-    /// Replaces the entry's key with the key provided to `LinkedHashMap::entry`, and replaces the
-    /// entry's value with the given `value` parameter.
-    ///
-    /// Does *not* move the entry to the back of the internal linked list.
-    pub fn replace_entry(mut self, value: V) -> (K, V) { unreachable!() 
 
 
 
-}
-
-    /// Replaces this entry's key with the key provided to `LinkedHashMap::entry`.
-    ///
-    /// Does *not* move the entry to the back of the internal linked list.
-    #[inline]
-    pub fn replace_key(mut self) -> K { unreachable!() 
-
-}
 }
 
 pub struct VacantEntry<'a, K, V, S> {
@@ -911,10 +562,6 @@ impl<'a, K, V, S> VacantEntry<'a, K, V, S> {
 
 }
 
-    #[inline]
-    pub fn into_key(self) -> K { unreachable!() 
-
-}
 
     /// Insert's the key for this vacant entry paired with the given value as a new entry at the
     /// *back* of the internal linked list.
@@ -1066,60 +713,8 @@ pub enum RawEntryMut<'a, K, V, S> {
 }
 
 impl<'a, K, V, S> RawEntryMut<'a, K, V, S> {
-    /// Similarly to `Entry::or_insert`, if this entry is occupied, it will move the existing entry
-    /// to the back of the internal linked list.
-    #[inline]
-    pub fn or_insert(self, default_key: K, default_val: V) -> (&'a mut K, &'a mut V)
-    where
-        K: Hash,
-        S: BuildHasher,
-    { unreachable!() 
 
 
-
-
-
-
-
-}
-
-    /// Similarly to `Entry::or_insert_with`, if this entry is occupied, it will move the existing
-    /// entry to the back of the internal linked list.
-    #[inline]
-    pub fn or_insert_with<F>(self, default: F) -> (&'a mut K, &'a mut V)
-    where
-        F: FnOnce() -> (K, V),
-        K: Hash,
-        S: BuildHasher,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    pub fn and_modify<F>(self, f: F) -> Self
-    where
-        F: FnOnce(&mut K, &mut V),
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 pub struct RawOccupiedEntryMut<'a, K, V, S> {
@@ -1135,15 +730,7 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
 
 }
 
-    #[inline]
-    pub fn key_mut(&mut self) -> &mut K { unreachable!() 
 
-}
-
-    #[inline]
-    pub fn into_key(self) -> &'a mut K { unreachable!() 
-
-}
 
     #[inline]
     pub fn get(&self) -> &V { unreachable!() 
@@ -1160,23 +747,7 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
         self.into_key_value().1
     }
 
-    #[inline]
-    pub fn get_key_value(&self) -> (&K, &V) { unreachable!() 
 
-
-
-
-
-}
-
-    #[inline]
-    pub fn get_key_value_mut(&mut self) -> (&mut K, &mut V) { unreachable!() 
-
-
-
-
-
-}
 
     #[inline]
     pub fn into_key_value(self) -> (&'a mut K, &'a mut V) {
@@ -1196,14 +767,6 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
         }
     }
 
-    #[inline]
-    pub fn to_front(&mut self) { unreachable!() 
-
-
-
-
-
-}
 
     #[inline]
     pub fn replace_value(&mut self, value: V) -> V {
@@ -1213,13 +776,6 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
         }
     }
 
-    #[inline]
-    pub fn replace_key(&mut self, key: K) -> K { unreachable!() 
-
-
-
-
-}
 
     #[inline]
     pub fn remove(self) -> V {
@@ -1232,21 +788,6 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
         unsafe { remove_node(self.free, node) }
     }
 
-    /// Returns a `CursorMut` over the current entry.
-    #[inline]
-    pub fn cursor_mut(self) -> CursorMut<'a, K, V, S>
-    where
-        K: Eq + Hash,
-        S: BuildHasher,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 pub struct RawVacantEntryMut<'a, K, V, S> {
@@ -1774,23 +1315,7 @@ impl<K, V, S> CursorMut<'_, K, V, S> {
 
 }
 
-    /// Retrieves the next element in the list (moving towards the end).
-    #[inline]
-    pub fn peek_next(&mut self) -> Option<(&K, &mut V)> { unreachable!() 
 
-
-
-
-}
-
-    /// Retrieves the previous element in the list (moving towards the front).
-    #[inline]
-    pub fn peek_prev(&mut self) -> Option<(&K, &mut V)> { unreachable!() 
-
-
-
-
-}
 
     // Retrieves the element without advancing current position to it.
     #[inline]
@@ -1810,21 +1335,7 @@ impl<K, V, S> CursorMut<'_, K, V, S> {
 
 }
 
-    /// Updates the pointer to the current element to the next element in the
-    /// list (that is, moving towards the end).
-    #[inline]
-    pub fn move_next(&mut self) { unreachable!() 
 
-
-}
-
-    /// Updates the pointer to the current element to the previous element in the
-    /// list (that is, moving towards the front).
-    #[inline]
-    pub fn move_prev(&mut self) { unreachable!() 
-
-
-}
 
     // Updates the pointer to the current element to the one returned by the at closure function.
     
@@ -1832,39 +1343,7 @@ impl<K, V, S> CursorMut<'_, K, V, S> {
 
 
 
-    /// Inserts the provided key and value before the current element. It checks if an entry
-    /// with the given key exists and, if so, replaces its value with the provided `key`
-    /// parameter. The key is not updated; this matters for types that can be `==` without
-    /// being identical.
-    ///
-    /// If the entry doesn't exist, it creates a new one. If a value has been updated, the
-    /// function returns the *old* value wrapped with `Some`  and `None` otherwise.
-    #[inline]
-    pub fn insert_before(&mut self, key: K, value: V) -> Option<V>
-    where
-        K: Eq + Hash,
-        S: BuildHasher,
-    { unreachable!() 
 
-
-}
-
-    /// Inserts the provided key and value after the current element. It checks if an entry
-    /// with the given key exists and, if so, replaces its value with the provided `key`
-    /// parameter. The key is not updated; this matters for types that can be `==` without
-    /// being identical.
-    ///
-    /// If the entry doesn't exist, it creates a new one. If a value has been updated, the
-    /// function returns the *old* value wrapped with `Some`  and `None` otherwise.
-    #[inline]
-    pub fn insert_after(&mut self, key: K, value: V) -> Option<V>
-    where
-        K: Eq + Hash,
-        S: BuildHasher,
-    { unreachable!() 
-
-
-}
 
     // Inserts an element immediately before the given `before` node.
     #[inline]

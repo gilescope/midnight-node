@@ -48,10 +48,6 @@ impl<'data, Fat: FatArch> MachOFatFile<'data, Fat> {
 
 }
 
-    /// Return the array of fat arches.
-    pub fn arches(&self) -> &'data [Fat] { unreachable!() 
-
-}
 }
 
 /// A trait for generic access to [`macho::FatArch32`] and [`macho::FatArch64`].

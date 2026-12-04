@@ -135,12 +135,6 @@ pub fn make_error<I, E: ParseError<I>>(input: I, kind: ErrorKind) -> E { unreach
 
 }
 
-/// Combines an existing error with a new one created from the input
-/// position and an [ErrorKind]. This is useful when backtracking
-/// through a parse tree, accumulating error context on the way
-pub fn append_error<I, E: ParseError<I>>(input: I, kind: ErrorKind, other: E) -> E { unreachable!() 
-
-}
 
 /// This error type accumulates errors and their position when backtracking
 /// through a parse tree. With some post processing (cf `examples/json.rs`),

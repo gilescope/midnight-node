@@ -463,21 +463,6 @@ impl <T, const N: usize> ArrayVec<T, N> {
 
 }
 
-    fn into_array(self) -> Result<[T; N], Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     fn push(&mut self, item: T) -> Result<(), T> { unreachable!() 
 

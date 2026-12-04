@@ -50,36 +50,6 @@ fn __cpuid(leaf: u32) -> CpuidResult {
     CpuidResult { eax, ebx, ecx, edx }
 }
 
-#[cold]
-fn _detect(info: &mut CpuInfo) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[allow(
     clippy::alloc_instead_of_core,

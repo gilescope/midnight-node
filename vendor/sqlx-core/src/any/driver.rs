@@ -76,10 +76,6 @@ impl AnyDriver {
         }
     }
 
-    pub fn get_migrate_database(&self) -> crate::Result<&AnyMigrateDatabase> { unreachable!() 
-
-
-}
 }
 
 impl Debug for AnyDriver {
@@ -99,52 +95,10 @@ pub struct AnyMigrateDatabase {
 }
 
 impl AnyMigrateDatabase {
-    pub fn create_database<'a>(&self, url: &'a str) -> BoxFuture<'a, crate::Result<()>> { unreachable!() 
-
-}
-
-    pub fn database_exists<'a>(&self, url: &'a str) -> BoxFuture<'a, crate::Result<bool>> { unreachable!() 
-
-}
-
-    pub fn drop_database<'a>(&self, url: &'a str) -> BoxFuture<'a, crate::Result<()>> { unreachable!() 
-
-}
-
-    pub fn force_drop_database<'a>(&self, url: &'a str) -> BoxFuture<'a, crate::Result<()>> { unreachable!() 
-
-}
-}
-
-/// Install the list of drivers for [`AnyConnection`] to use.
-///
-/// Must be called before an `AnyConnection` or `AnyPool` can be connected.
-///
-/// ### Errors
-/// If called more than once.
-pub fn install_drivers(
-    drivers: &'static [AnyDriver],
-) -> Result<(), Box<dyn std::error::Error + Send + Sync + 'static>> { unreachable!() 
 
 
 
 }
 
-pub(crate) fn from_url_str(url: &str) -> crate::Result<&'static AnyDriver> { unreachable!() 
-
-}
-
-pub(crate) fn from_url(url: &Url) -> crate::Result<&'static AnyDriver> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-}

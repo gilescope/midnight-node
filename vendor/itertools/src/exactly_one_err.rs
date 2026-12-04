@@ -34,13 +34,6 @@ where
 
 }
 
-    fn additional_len(&self) -> usize { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<I> Iterator for ExactlyOneError<I>

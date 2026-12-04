@@ -139,22 +139,6 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         }
     }
 
-    /// Decode [`Uint`] from the provided bytes, using the supplied [`ByteOrder`] to determine the
-    /// endianness.
-    ///
-    /// Zero pads if necessary, and truncates to the least significant bytes in the event the given
-    /// amount of data exceeds `bits_precision`.
-    ///
-    /// # Panics
-    /// If `bits_precision > Self::BITS`.
-    #[must_use]
-    #[track_caller]
-    pub fn from_slice_truncated(bytes: &[u8], bits_precision: u32, byte_order: ByteOrder) -> Self { unreachable!() 
-
-
-
-
-}
 
     /// Create a new [`Uint`] from the provided big endian hex string.
     ///
@@ -279,24 +263,6 @@ impl<const LIMBS: usize> Uint<LIMBS> {
 
 }
 
-    /// Create a new [`Uint`] from a string slice in a given base.
-    ///
-    /// The string may begin with a `+` character, and may use
-    /// underscore characters to separate digits.
-    ///
-    /// # Errors
-    /// - Returns [`DecodeError::InputSize`] if the size of the decoded integer is larger than this
-    ///   type can represent
-    /// - Returns [`DecodeError::InvalidDigit`] if the input value contains non-digit characters or
-    ///   digits outside of the range `0..radix`.
-    ///
-    /// # Panics
-    /// - if `radix` is not in the range from 2 to 36.
-    pub fn from_str_radix_vartime(src: &str, radix: u32) -> Result<Self, DecodeError> { unreachable!() 
-
-
-
-}
 
     /// Format a [`Uint`] as a string in a given base.
     ///
@@ -674,29 +640,6 @@ impl DecodeByLimb for SliceDecodeByLimb<'_> {
 }
 }
 
-/// Decode an ascii string in base `radix`, writing the result to the `DecodeByLimb` instance `out`.
-///
-/// The input must be a non-empty ascii string, may begin with a `+` character, and may use `_` as a
-/// separator between digits.
-///
-/// # Panics
-/// - if `radix` is not within `RADIX_ENCODING_MIN..=RADIX_ENCODING_MAX`.
-#[allow(clippy::cast_possible_truncation, clippy::panic_in_result_fn)]
-pub(crate) fn radix_decode_str<D: DecodeByLimb>(
-    src: &str,
-    radix: u32,
-    out: &mut D,
-) -> Result<(), DecodeError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
 #[inline(always)]
 /// Perform basic validation and pre-processing on a digit string
@@ -723,134 +666,7 @@ fn radix_preprocess_str(src: &str) -> Result<&[u8], DecodeError> {
     }
 }
 
-/// Decode a string of digits in base `radix`
-#[allow(clippy::cast_possible_truncation)]
-fn radix_decode_str_digits<D: DecodeByLimb>(
-    src: &str,
-    radix: u8,
-    out: &mut D,
-) -> Result<(), DecodeError> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Decode digits for bases where an integer number of characters
-/// can represent a saturated Limb (specifically 2, 4, and 16).
-#[allow(clippy::integer_division_remainder_used, reason = "needs triage")]
-fn radix_decode_str_aligned_digits<D: DecodeByLimb>(
-    src: &str,
-    radix: u8,
-    out: &mut D,
-) -> Result<(), DecodeError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Encode a slice of limbs to a string in base `radix`. The result will have no leading
 /// zeros unless the value itself is zero.

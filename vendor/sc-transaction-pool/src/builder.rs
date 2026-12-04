@@ -92,25 +92,6 @@ impl TransactionPoolOptions {
 		TransactionPoolOptions { options, txpool_type, best_blocks_only }
 	}
 
-	/// Creates predefined options for benchmarking
-	pub fn new_for_benchmarks() -> TransactionPoolOptions { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Returns whether the transaction pool should be notified about *every* imported block.
 	pub fn use_all_block_notifications(&self) -> bool {

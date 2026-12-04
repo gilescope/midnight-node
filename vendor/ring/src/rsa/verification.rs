@@ -156,43 +156,6 @@ impl<B> super::PublicKeyComponents<B>
 where
     B: AsRef<[u8]>,
 {
-    /// Verifies that `signature` is a valid signature of `message` using `self`
-    /// as the public key. `params` determine what algorithm parameters
-    /// (padding, digest algorithm, key length range, etc.) are used in the
-    /// verification.
-    ///
-    /// When the public key is in DER-encoded PKCS#1 ASN.1 format, it is
-    /// recommended to use `ring::signature::verify()` with
-    /// `ring::signature::RSA_PKCS1_*`, because `ring::signature::verify()`
-    /// will handle the parsing in that case. Otherwise, this function can be used
-    /// to pass in the raw bytes for the public key components as
-    /// `untrusted::Input` arguments.
-    //
-    // There are a small number of tests that test this directly, but the
-    // test coverage for this function mostly depends on the test coverage for the
-    // `signature::VerificationAlgorithm` implementation for `RsaParameters`. If we
-    // change that, test coverage for `verify_rsa()` will need to be reconsidered.
-    // (The NIST test vectors were originally in a form that was optimized for
-    // testing `verify_rsa` directly, but the testing work for RSA PKCS#1
-    // verification was done during the implementation of
-    // `signature::VerificationAlgorithm`, before `verify_rsa` was factored out).
-    pub fn verify(
-        &self,
-        params: &RsaParameters,
-        message: &[u8],
-        signature: &[u8],
-    ) -> Result<(), error::Unspecified> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 pub(crate) fn verify_rsa_(

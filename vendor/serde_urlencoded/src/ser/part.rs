@@ -216,21 +216,5 @@ impl<S: Sink> ser::Serializer for PartSerializer<S> {
 }
 
 impl<S: Sink> PartSerializer<S> {
-    fn serialize_integer<I>(self, value: I) -> Result<S::Ok, Error>
-    where
-        I: itoa::Integer,
-    { unreachable!() 
 
-
-
-}
-
-    fn serialize_floating<F>(self, value: F) -> Result<S::Ok, Error>
-    where
-        F: ryu::Float,
-    { unreachable!() 
-
-
-
-}
 }

@@ -58,7 +58,4 @@ impl Display for AnyTypeInfo {
 }
 
 impl AnyTypeInfoKind {
-    pub fn is_integer(&self) -> bool { unreachable!() 
-
-}
 }

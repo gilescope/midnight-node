@@ -66,39 +66,7 @@ where
 
 }
 
-    /// High-water mark for writes, in bytes
-    ///
-    /// The send *high-water mark* prevents the `FramedWrite`
-    /// from accepting additional messages to send when its
-    /// buffer exceeds this length, in bytes. Attempts to enqueue
-    /// additional messages will be deferred until progress is
-    /// made on the underlying `AsyncWrite`. This applies
-    /// back-pressure on fast senders and prevents unbounded
-    /// buffer growth.
-    ///
-    /// See [`set_send_high_water_mark()`](#method.set_send_high_water_mark).
-    pub fn send_high_water_mark(&self) -> usize { unreachable!() 
 
-}
-
-    /// Sets high-water mark for writes, in bytes
-    ///
-    /// The send *high-water mark* prevents the `FramedWrite`
-    /// from accepting additional messages to send when its
-    /// buffer exceeds this length, in bytes. Attempts to enqueue
-    /// additional messages will be deferred until progress is
-    /// made on the underlying `AsyncWrite`. This applies
-    /// back-pressure on fast senders and prevents unbounded
-    /// buffer growth.
-    ///
-    /// The default high-water mark is 2^17 bytes. Applications
-    /// which desire low latency may wish to reduce this value.
-    /// There is little point to increasing this value beyond
-    /// your socket's `SO_SNDBUF` size. On linux, this defaults
-    /// to 212992 bytes but is user-adjustable.
-    pub fn set_send_high_water_mark(&mut self, hwm: usize) { unreachable!() 
-
-}
 
     /// Consumes the `FramedWrite`, returning its parts such that
     /// a new `FramedWrite` may be constructed, possibly with a different encoder.
@@ -123,21 +91,7 @@ where
 
 }
 
-    /// Returns a reference to the underlying encoder.
-    ///
-    /// Note that care should be taken to not tamper with the underlying encoder
-    /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn encoder(&self) -> &E { unreachable!() 
 
-}
-
-    /// Returns a mutable reference to the underlying encoder.
-    ///
-    /// Note that care should be taken to not tamper with the underlying encoder
-    /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn encoder_mut(&mut self) -> &mut E { unreachable!() 
-
-}
 }
 
 impl<T, E> Sink<E::Item<'_>> for FramedWrite<T, E>
@@ -289,17 +243,4 @@ pub struct FramedWriteParts<T, E> {
 }
 
 impl<T, E> FramedWriteParts<T, E> {
-    /// Changes the encoder used in `FramedWriteParts`.
-    pub fn map_encoder<G, F>(self, f: F) -> FramedWriteParts<T, G>
-    where
-        G: Encoder,
-        F: FnOnce(E) -> G,
-    { unreachable!() 
-
-
-
-
-
-
-}
 }

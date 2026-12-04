@@ -29,34 +29,8 @@ enum MatchPosition {
     Rightmost,
 }
 
-/// Returns true if pos1 is a better match than pos2 according to MatchPosition
-#[inline]
-fn better_position(pos1: usize, pos2: usize, mp: MatchPosition) -> bool { unreachable!() 
 
 
-
-
-}
-
-pub(super) fn find_first<I, P>(pi: I, find_op: P) -> Option<I::Item>
-where
-    I: ParallelIterator,
-    P: Fn(&I::Item) -> bool + Sync,
-{ unreachable!() 
-
-
-
-}
-
-pub(super) fn find_last<I, P>(pi: I, find_op: P) -> Option<I::Item>
-where
-    I: ParallelIterator,
-    P: Fn(&I::Item) -> bool + Sync,
-{ unreachable!() 
-
-
-
-}
 
 struct FindConsumer<'p, P> {
     find_op: &'p P,
@@ -77,12 +51,6 @@ impl<'p, P> FindConsumer<'p, P> {
 
 }
 
-    fn current_index(&self) -> usize { unreachable!() 
-
-
-
-
-}
 }
 
 impl<'p, T, P> Consumer<T> for FindConsumer<'p, P>

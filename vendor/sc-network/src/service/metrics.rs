@@ -41,9 +41,6 @@ pub fn register(registry: &Registry, sources: MetricSources) -> Result<Metrics, 
 }
 
 // Register `sc-network` metrics without bandwidth/connected peer sources.
-pub fn register_without_sources(registry: &Registry) -> Result<Metrics, PrometheusError> { unreachable!() 
-
-}
 
 /// Predefined metric sources that are fed directly into prometheus.
 pub struct MetricSources {
@@ -366,45 +363,6 @@ impl NotificationMetrics {
 		}
 	}
 
-	/// Update the number of connected peers per direction and reservation status.
-	pub fn set_peerset_num_connected(
-		&self,
-		protocol: &ProtocolName,
-		in_reserved: usize,
-		in_non_reserved: usize,
-		out_reserved: usize,
-		out_non_reserved: usize,
-		num_disconnected: usize,
-		num_backoff: usize,
-	) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Notification metrics.

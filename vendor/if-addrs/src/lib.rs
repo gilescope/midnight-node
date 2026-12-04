@@ -126,17 +126,7 @@ impl Interface {
         self.addr.ip()
     }
 
-    /// Check whether this interface is operationally up.
-    #[must_use]
-    pub fn is_oper_up(&self) -> bool { unreachable!() 
 
-}
-
-    /// Check whether this interface is point-to-point.
-    #[must_use]
-    pub fn is_p2p(&self) -> bool { unreachable!() 
-
-}
 }
 
 /// Details about the address of an interface on this host.

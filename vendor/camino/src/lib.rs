@@ -145,129 +145,9 @@ impl Utf8PathBuf {
 
 }
 
-    /// Creates a new [`Utf8PathBuf`] from a [`PathBuf`] containing valid UTF-8 characters.
-    ///
-    /// Errors with the original [`PathBuf`] if it is not valid UTF-8.
-    ///
-    /// For a version that returns a type that implements [`std::error::Error`],
-    /// see [`TryFrom<&PathBuf>`][tryfrom].
-    ///
-    /// [tryfrom]: #impl-TryFrom<PathBuf>-for-Utf8PathBuf
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8PathBuf;
-    /// use std::ffi::OsStr;
-    /// # #[cfg(unix)]
-    /// use std::os::unix::ffi::OsStrExt;
-    /// use std::path::PathBuf;
-    ///
-    /// let unicode_path = PathBuf::from("/valid/unicode");
-    /// Utf8PathBuf::from_path_buf(unicode_path).expect("valid Unicode path succeeded");
-    ///
-    /// // Paths on Unix can be non-UTF-8.
-    /// # #[cfg(unix)]
-    /// let non_unicode_str = OsStr::from_bytes(b"\xFF\xFF\xFF");
-    /// # #[cfg(unix)]
-    /// let non_unicode_path = PathBuf::from(non_unicode_str);
-    /// # #[cfg(unix)]
-    /// Utf8PathBuf::from_path_buf(non_unicode_path).expect_err("non-Unicode path failed");
-    /// ```
-    pub fn from_path_buf(path: PathBuf) -> Result<Utf8PathBuf, PathBuf> { unreachable!() 
 
 
 
-
-}
-
-    /// Creates a new [`Utf8PathBuf`] from an [`OsString`] containing valid UTF-8 characters.
-    ///
-    /// Errors with the original [`OsString`] if it is not valid UTF-8.
-    ///
-    /// For a version that returns a type that implements [`std::error::Error`], use the
-    /// [`TryFrom<OsString>`] impl.
-    ///
-    /// [`TryFrom<OsString>`]: #impl-TryFrom<OsString>-for-Utf8PathBuf
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # #[cfg(osstring_from_str)] {
-    /// use camino::Utf8PathBuf;
-    /// use std::ffi::OsStr;
-    /// use std::ffi::OsString;
-    /// use std::convert::TryFrom;
-    /// use std::str::FromStr;
-    /// # #[cfg(unix)]
-    /// use std::os::unix::ffi::OsStrExt;
-    ///
-    /// let unicode_string = OsString::from_str("/valid/unicode").unwrap();
-    /// Utf8PathBuf::from_os_string(unicode_string).expect("valid Unicode path succeeded");
-    ///
-    /// // Paths on Unix can be non-UTF-8.
-    /// # #[cfg(unix)]
-    /// let non_unicode_string = OsStr::from_bytes(b"\xFF\xFF\xFF").into();
-    /// # #[cfg(unix)]
-    /// Utf8PathBuf::from_os_string(non_unicode_string).expect_err("non-Unicode path failed");
-    /// # }
-    /// ```
-    pub fn from_os_string(os_string: OsString) -> Result<Utf8PathBuf, OsString> { unreachable!() 
-
-
-
-
-}
-
-    /// Converts a [`Utf8PathBuf`] to a [`PathBuf`].
-    ///
-    /// This is equivalent to the [`From<Utf8PathBuf> for PathBuf`][from] implementation,
-    /// but may aid in type inference.
-    ///
-    /// [from]: #impl-From<Utf8PathBuf>-for-PathBuf
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8PathBuf;
-    /// use std::path::PathBuf;
-    ///
-    /// let utf8_path_buf = Utf8PathBuf::from("foo.txt");
-    /// let std_path_buf = utf8_path_buf.into_std_path_buf();
-    /// assert_eq!(std_path_buf.to_str(), Some("foo.txt"));
-    ///
-    /// // Convert back to a Utf8PathBuf.
-    /// let new_utf8_path_buf = Utf8PathBuf::from_path_buf(std_path_buf).unwrap();
-    /// assert_eq!(new_utf8_path_buf, "foo.txt");
-    /// ```
-    #[must_use = "`self` will be dropped if the result is not used"]
-    pub fn into_std_path_buf(self) -> PathBuf { unreachable!() 
-
-}
-
-    /// Creates a new [`Utf8PathBuf`] with a given capacity used to create the internal [`PathBuf`].
-    /// See [`with_capacity`] defined on [`PathBuf`].
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8PathBuf;
-    ///
-    /// let mut path = Utf8PathBuf::with_capacity(10);
-    /// let capacity = path.capacity();
-    ///
-    /// // This push is done without reallocating
-    /// path.push(r"C:\");
-    ///
-    /// assert_eq!(capacity, path.capacity());
-    /// ```
-    ///
-    /// [`with_capacity`]: PathBuf::with_capacity
-    #[allow(clippy::incompatible_msrv)]
-    #[must_use]
-    pub fn with_capacity(capacity: usize) -> Utf8PathBuf { unreachable!() 
-
-}
 
     /// Coerces to a [`Utf8Path`] slice.
     ///
@@ -366,62 +246,7 @@ impl Utf8PathBuf {
         self.0.pop()
     }
 
-    /// Updates [`self.file_name`] to `file_name`.
-    ///
-    /// If [`self.file_name`] was [`None`], this is equivalent to pushing
-    /// `file_name`.
-    ///
-    /// Otherwise it is equivalent to calling [`pop`] and then pushing
-    /// `file_name`. The new path will be a sibling of the original path.
-    /// (That is, it will have the same parent.)
-    ///
-    /// [`self.file_name`]: Utf8Path::file_name
-    /// [`pop`]: Utf8PathBuf::pop
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8PathBuf;
-    ///
-    /// let mut buf = Utf8PathBuf::from("/");
-    /// assert_eq!(buf.file_name(), None);
-    /// buf.set_file_name("bar");
-    /// assert_eq!(buf, Utf8PathBuf::from("/bar"));
-    /// assert!(buf.file_name().is_some());
-    /// buf.set_file_name("baz.txt");
-    /// assert_eq!(buf, Utf8PathBuf::from("/baz.txt"));
-    /// ```
-    pub fn set_file_name(&mut self, file_name: impl AsRef<str>) { unreachable!() 
 
-}
-
-    /// Updates [`self.extension`] to `extension`.
-    ///
-    /// Returns `false` and does nothing if [`self.file_name`] is [`None`],
-    /// returns `true` and updates the extension otherwise.
-    ///
-    /// If [`self.extension`] is [`None`], the extension is added; otherwise
-    /// it is replaced.
-    ///
-    /// [`self.file_name`]: Utf8Path::file_name
-    /// [`self.extension`]: Utf8Path::extension
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::{Utf8Path, Utf8PathBuf};
-    ///
-    /// let mut p = Utf8PathBuf::from("/feel/the");
-    ///
-    /// p.set_extension("force");
-    /// assert_eq!(Utf8Path::new("/feel/the.force"), p.as_path());
-    ///
-    /// p.set_extension("dark_side");
-    /// assert_eq!(Utf8Path::new("/feel/the.dark_side"), p.as_path());
-    /// ```
-    pub fn set_extension(&mut self, extension: impl AsRef<str>) -> bool { unreachable!() 
-
-}
 
     /// Appends to [`self.extension`] with `extension`.
     ///
@@ -462,50 +287,8 @@ impl Utf8PathBuf {
 
 }
 
-    /// Consumes the [`Utf8PathBuf`], yielding its internal [`String`] storage.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8PathBuf;
-    ///
-    /// let p = Utf8PathBuf::from("/the/head");
-    /// let s = p.into_string();
-    /// assert_eq!(s, "/the/head");
-    /// ```
-    #[must_use = "`self` will be dropped if the result is not used"]
-    pub fn into_string(self) -> String { unreachable!() 
-
-}
-
-    /// Consumes the [`Utf8PathBuf`], yielding its internal [`OsString`] storage.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8PathBuf;
-    /// use std::ffi::OsStr;
-    ///
-    /// let p = Utf8PathBuf::from("/the/head");
-    /// let s = p.into_os_string();
-    /// assert_eq!(s, OsStr::new("/the/head"));
-    /// ```
-    #[must_use = "`self` will be dropped if the result is not used"]
-    pub fn into_os_string(self) -> OsString { unreachable!() 
-
-}
-
-    /// Converts this [`Utf8PathBuf`] into a [boxed](Box) [`Utf8Path`].
-    #[must_use = "`self` will be dropped if the result is not used"]
-    pub fn into_boxed_path(self) -> Box<Utf8Path> { unreachable!() 
 
 
-
-
-
-
-
-}
 
     /// Invokes [`capacity`] on the underlying instance of [`PathBuf`].
     ///
@@ -524,13 +307,6 @@ impl Utf8PathBuf {
 
 }
 
-    /// Invokes [`reserve`] on the underlying instance of [`PathBuf`].
-    ///
-    /// [`reserve`]: PathBuf::reserve
-    #[allow(clippy::incompatible_msrv)]
-    pub fn reserve(&mut self, additional: usize) { unreachable!() 
-
-}
 
     /// Invokes [`try_reserve`] on the underlying instance of [`PathBuf`].
     ///
@@ -547,13 +323,6 @@ impl Utf8PathBuf {
 
 }
 
-    /// Invokes [`reserve_exact`] on the underlying instance of [`PathBuf`].
-    ///
-    /// [`reserve_exact`]: PathBuf::reserve_exact
-    #[allow(clippy::incompatible_msrv)]
-    pub fn reserve_exact(&mut self, additional: usize) { unreachable!() 
-
-}
 
     /// Invokes [`try_reserve_exact`] on the underlying instance of [`PathBuf`].
     ///
@@ -570,22 +339,7 @@ impl Utf8PathBuf {
 
 }
 
-    /// Invokes [`shrink_to_fit`] on the underlying instance of [`PathBuf`].
-    ///
-    /// [`shrink_to_fit`]: PathBuf::shrink_to_fit
-    #[allow(clippy::incompatible_msrv)]
-    pub fn shrink_to_fit(&mut self) { unreachable!() 
 
-}
-
-    /// Invokes [`shrink_to`] on the underlying instance of [`PathBuf`].
-    ///
-    /// [`shrink_to`]: PathBuf::shrink_to
-    #[allow(clippy::incompatible_msrv)]
-    #[inline]
-    pub fn shrink_to(&mut self, min_capacity: usize) { unreachable!() 
-
-}
 }
 
 impl Deref for Utf8PathBuf {
@@ -686,95 +440,8 @@ impl Utf8Path {
 
 }
 
-    /// Converts a [`Path`] to a [`Utf8Path`].
-    ///
-    /// Returns [`None`] if the path is not valid UTF-8.
-    ///
-    /// For a version that returns a type that implements [`std::error::Error`],
-    /// see [`TryFrom<&Path>`][tryfrom].
-    ///
-    /// [tryfrom]: #impl-TryFrom<%26Path>-for-%26Utf8Path
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Path;
-    /// use std::ffi::OsStr;
-    /// # #[cfg(unix)]
-    /// use std::os::unix::ffi::OsStrExt;
-    /// use std::path::Path;
-    ///
-    /// let unicode_path = Path::new("/valid/unicode");
-    /// Utf8Path::from_path(unicode_path).expect("valid Unicode path succeeded");
-    ///
-    /// // Paths on Unix can be non-UTF-8.
-    /// # #[cfg(unix)]
-    /// let non_unicode_str = OsStr::from_bytes(b"\xFF\xFF\xFF");
-    /// # #[cfg(unix)]
-    /// let non_unicode_path = Path::new(non_unicode_str);
-    /// # #[cfg(unix)]
-    /// assert!(Utf8Path::from_path(non_unicode_path).is_none(), "non-Unicode path failed");
-    /// ```
-    pub fn from_path(path: &Path) -> Option<&Utf8Path> { unreachable!() 
 
-}
 
-    /// Converts an [`OsStr`] to a [`Utf8Path`].
-    ///
-    /// Returns [`None`] if the path is not valid UTF-8.
-    ///
-    /// For a version that returns a type that implements [`std::error::Error`], use the
-    /// [`TryFrom<&OsStr>`][tryfrom] impl.
-    ///
-    /// [tryfrom]: #impl-TryFrom<%26OsStr>-for-%26Utf8Path
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Path;
-    /// use std::ffi::OsStr;
-    /// # #[cfg(unix)]
-    /// use std::os::unix::ffi::OsStrExt;
-    /// use std::path::Path;
-    ///
-    /// let unicode_string = OsStr::new("/valid/unicode");
-    /// Utf8Path::from_os_str(unicode_string).expect("valid Unicode string succeeded");
-    ///
-    /// // Paths on Unix can be non-UTF-8.
-    /// # #[cfg(unix)]
-    /// let non_unicode_str = OsStr::from_bytes(b"\xFF\xFF\xFF");
-    /// # #[cfg(unix)]
-    /// assert!(Utf8Path::from_os_str(non_unicode_str).is_none(), "non-Unicode string failed");
-    /// ```
-    pub fn from_os_str(path: &OsStr) -> Option<&Utf8Path> { unreachable!() 
-
-}
-
-    /// Converts a [`Utf8Path`] to a [`Path`].
-    ///
-    /// This is equivalent to the [`AsRef<Path> for Utf8PathBuf`][asref] implementation,
-    /// but may aid in type inference.
-    ///
-    /// [asref]: Utf8PathBuf#impl-AsRef<Path>-for-Utf8PathBuf
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Path;
-    /// use std::path::Path;
-    ///
-    /// let utf8_path = Utf8Path::new("foo.txt");
-    /// let std_path: &Path = utf8_path.as_std_path();
-    /// assert_eq!(std_path.to_str(), Some("foo.txt"));
-    ///
-    /// // Convert back to a Utf8Path.
-    /// let new_utf8_path = Utf8Path::from_path(std_path).unwrap();
-    /// assert_eq!(new_utf8_path, "foo.txt");
-    /// ```
-    #[inline]
-    pub fn as_std_path(&self) -> &Path { unreachable!() 
-
-}
 
     /// Yields the underlying [`str`] slice.
     ///
@@ -814,211 +481,13 @@ impl Utf8Path {
         self.0.as_os_str()
     }
 
-    /// Converts a [`Utf8Path`] to an owned [`Utf8PathBuf`].
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::{Utf8Path, Utf8PathBuf};
-    ///
-    /// let path_buf = Utf8Path::new("foo.txt").to_path_buf();
-    /// assert_eq!(path_buf, Utf8PathBuf::from("foo.txt"));
-    /// ```
-    #[inline]
-    #[must_use = "this returns the result of the operation, \
-                  without modifying the original"]
-    pub fn to_path_buf(&self) -> Utf8PathBuf { unreachable!() 
-
-}
-
-    /// Returns `true` if the [`Utf8Path`] is absolute, i.e., if it is independent of
-    /// the current directory.
-    ///
-    /// * On Unix, a path is absolute if it starts with the root, so
-    ///   `is_absolute` and [`has_root`] are equivalent.
-    ///
-    /// * On Windows, a path is absolute if it has a prefix and starts with the
-    ///   root: `C:\windows` is absolute, while `C:temp` and `\temp` are not.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Path;
-    ///
-    /// assert!(!Utf8Path::new("foo.txt").is_absolute());
-    /// ```
-    ///
-    /// [`has_root`]: Utf8Path::has_root
-    #[inline]
-    #[must_use]
-    pub fn is_absolute(&self) -> bool { unreachable!() 
-
-}
-
-    /// Returns `true` if the [`Utf8Path`] is relative, i.e., not absolute.
-    ///
-    /// See [`is_absolute`]'s documentation for more details.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Path;
-    ///
-    /// assert!(Utf8Path::new("foo.txt").is_relative());
-    /// ```
-    ///
-    /// [`is_absolute`]: Utf8Path::is_absolute
-    #[inline]
-    #[must_use]
-    pub fn is_relative(&self) -> bool { unreachable!() 
-
-}
-
-    /// Returns `true` if the [`Utf8Path`] has a root.
-    ///
-    /// * On Unix, a path has a root if it begins with `/`.
-    ///
-    /// * On Windows, a path has a root if it:
-    ///     * has no prefix and begins with a separator, e.g., `\windows`
-    ///     * has a prefix followed by a separator, e.g., `C:\windows` but not `C:windows`
-    ///     * has any non-disk prefix, e.g., `\\server\share`
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Path;
-    ///
-    /// assert!(Utf8Path::new("/etc/passwd").has_root());
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn has_root(&self) -> bool { unreachable!() 
-
-}
-
-    /// Returns the [`Path`] without its final component, if there is one.
-    ///
-    /// Returns [`None`] if the path terminates in a root or prefix.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Path;
-    ///
-    /// let path = Utf8Path::new("/foo/bar");
-    /// let parent = path.parent().unwrap();
-    /// assert_eq!(parent, Utf8Path::new("/foo"));
-    ///
-    /// let grand_parent = parent.parent().unwrap();
-    /// assert_eq!(grand_parent, Utf8Path::new("/"));
-    /// assert_eq!(grand_parent.parent(), None);
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn parent(&self) -> Option<&Utf8Path> { unreachable!() 
-
-
-
-
-}
-
-    /// Produces an iterator over [`Utf8Path`] and its ancestors.
-    ///
-    /// The iterator will yield the [`Utf8Path`] that is returned if the [`parent`] method is used zero
-    /// or more times. That means, the iterator will yield `&self`, `&self.parent().unwrap()`,
-    /// `&self.parent().unwrap().parent().unwrap()` and so on. If the [`parent`] method returns
-    /// [`None`], the iterator will do likewise. The iterator will always yield at least one value,
-    /// namely `&self`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Path;
-    ///
-    /// let mut ancestors = Utf8Path::new("/foo/bar").ancestors();
-    /// assert_eq!(ancestors.next(), Some(Utf8Path::new("/foo/bar")));
-    /// assert_eq!(ancestors.next(), Some(Utf8Path::new("/foo")));
-    /// assert_eq!(ancestors.next(), Some(Utf8Path::new("/")));
-    /// assert_eq!(ancestors.next(), None);
-    ///
-    /// let mut ancestors = Utf8Path::new("../foo/bar").ancestors();
-    /// assert_eq!(ancestors.next(), Some(Utf8Path::new("../foo/bar")));
-    /// assert_eq!(ancestors.next(), Some(Utf8Path::new("../foo")));
-    /// assert_eq!(ancestors.next(), Some(Utf8Path::new("..")));
-    /// assert_eq!(ancestors.next(), Some(Utf8Path::new("")));
-    /// assert_eq!(ancestors.next(), None);
-    /// ```
-    ///
-    /// [`parent`]: Utf8Path::parent
-    #[inline]
-    pub fn ancestors(&self) -> Utf8Ancestors<'_> { unreachable!() 
-
-}
-
-    /// Returns the final component of the [`Utf8Path`], if there is one.
-    ///
-    /// If the path is a normal file, this is the file name. If it's the path of a directory, this
-    /// is the directory name.
-    ///
-    /// Returns [`None`] if the path terminates in `..`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Path;
-    ///
-    /// assert_eq!(Some("bin"), Utf8Path::new("/usr/bin/").file_name());
-    /// assert_eq!(Some("foo.txt"), Utf8Path::new("tmp/foo.txt").file_name());
-    /// assert_eq!(Some("foo.txt"), Utf8Path::new("foo.txt/.").file_name());
-    /// assert_eq!(Some("foo.txt"), Utf8Path::new("foo.txt/.//").file_name());
-    /// assert_eq!(None, Utf8Path::new("foo.txt/..").file_name());
-    /// assert_eq!(None, Utf8Path::new("/").file_name());
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn file_name(&self) -> Option<&str> { unreachable!() 
-
-
-
-
-}
-
-    /// Returns a path that, when joined onto `base`, yields `self`.
-    ///
-    /// # Errors
-    ///
-    /// If `base` is not a prefix of `self` (i.e., [`starts_with`]
-    /// returns `false`), returns [`Err`].
-    ///
-    /// [`starts_with`]: Utf8Path::starts_with
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::{Utf8Path, Utf8PathBuf};
-    ///
-    /// let path = Utf8Path::new("/test/haha/foo.txt");
-    ///
-    /// assert_eq!(path.strip_prefix("/"), Ok(Utf8Path::new("test/haha/foo.txt")));
-    /// assert_eq!(path.strip_prefix("/test"), Ok(Utf8Path::new("haha/foo.txt")));
-    /// assert_eq!(path.strip_prefix("/test/"), Ok(Utf8Path::new("haha/foo.txt")));
-    /// assert_eq!(path.strip_prefix("/test/haha/foo.txt"), Ok(Utf8Path::new("")));
-    /// assert_eq!(path.strip_prefix("/test/haha/foo.txt/"), Ok(Utf8Path::new("")));
-    ///
-    /// assert!(path.strip_prefix("test").is_err());
-    /// assert!(path.strip_prefix("/haha").is_err());
-    ///
-    /// let prefix = Utf8PathBuf::from("/test/");
-    /// assert_eq!(path.strip_prefix(prefix), Ok(Utf8Path::new("haha/foo.txt")));
-    /// ```
-    #[inline]
-    pub fn strip_prefix(&self, base: impl AsRef<Path>) -> Result<&Utf8Path, StripPrefixError> { unreachable!() 
 
 
 
 
 
-}
+
+
 
     /// Determines whether `base` is a prefix of `self`.
     ///
@@ -1072,33 +541,6 @@ impl Utf8Path {
         self.0.ends_with(base)
     }
 
-    /// Extracts the stem (non-extension) portion of [`self.file_name`].
-    ///
-    /// [`self.file_name`]: Utf8Path::file_name
-    ///
-    /// The stem is:
-    ///
-    /// * [`None`], if there is no file name;
-    /// * The entire file name if there is no embedded `.`;
-    /// * The entire file name if the file name begins with `.` and has no other `.`s within;
-    /// * Otherwise, the portion of the file name before the final `.`
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Path;
-    ///
-    /// assert_eq!("foo", Utf8Path::new("foo.rs").file_stem().unwrap());
-    /// assert_eq!("foo.tar", Utf8Path::new("foo.tar.gz").file_stem().unwrap());
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn file_stem(&self) -> Option<&str> { unreachable!() 
-
-
-
-
-}
 
     /// Extracts the prefix of [`self.file_name`].
     ///
@@ -1133,33 +575,6 @@ impl Utf8Path {
 
 }
 
-    /// Extracts the extension of [`self.file_name`], if possible.
-    ///
-    /// The extension is:
-    ///
-    /// * [`None`], if there is no file name;
-    /// * [`None`], if there is no embedded `.`;
-    /// * [`None`], if the file name begins with `.` and has no other `.`s within;
-    /// * Otherwise, the portion of the file name after the final `.`
-    ///
-    /// [`self.file_name`]: Utf8Path::file_name
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Path;
-    ///
-    /// assert_eq!("rs", Utf8Path::new("foo.rs").extension().unwrap());
-    /// assert_eq!("gz", Utf8Path::new("foo.tar.gz").extension().unwrap());
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn extension(&self) -> Option<&str> { unreachable!() 
-
-
-
-
-}
 
     /// Creates an owned [`Utf8PathBuf`] with `path` adjoined to `self`.
     ///
@@ -1178,66 +593,8 @@ impl Utf8Path {
 
 }
 
-    /// Creates an owned [`PathBuf`] with `path` adjoined to `self`.
-    ///
-    /// See [`PathBuf::push`] for more details on what it means to adjoin a path.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Path;
-    /// use std::path::PathBuf;
-    ///
-    /// assert_eq!(Utf8Path::new("/etc").join_os("passwd"), PathBuf::from("/etc/passwd"));
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn join_os(&self, path: impl AsRef<Path>) -> PathBuf { unreachable!() 
 
-}
 
-    /// Creates an owned [`Utf8PathBuf`] like `self` but with the given file name.
-    ///
-    /// See [`Utf8PathBuf::set_file_name`] for more details.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::{Utf8Path, Utf8PathBuf};
-    ///
-    /// let path = Utf8Path::new("/tmp/foo.txt");
-    /// assert_eq!(path.with_file_name("bar.txt"), Utf8PathBuf::from("/tmp/bar.txt"));
-    ///
-    /// let path = Utf8Path::new("/tmp");
-    /// assert_eq!(path.with_file_name("var"), Utf8PathBuf::from("/var"));
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn with_file_name(&self, file_name: impl AsRef<str>) -> Utf8PathBuf { unreachable!() 
-
-}
-
-    /// Creates an owned [`Utf8PathBuf`] like `self` but with the given extension.
-    ///
-    /// See [`Utf8PathBuf::set_extension`] for more details.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::{Utf8Path, Utf8PathBuf};
-    ///
-    /// let path = Utf8Path::new("foo.rs");
-    /// assert_eq!(path.with_extension("txt"), Utf8PathBuf::from("foo.txt"));
-    ///
-    /// let path = Utf8Path::new("foo.tar.gz");
-    /// assert_eq!(path.with_extension(""), Utf8PathBuf::from("foo.tar"));
-    /// assert_eq!(path.with_extension("xz"), Utf8PathBuf::from("foo.tar.xz"));
-    /// assert_eq!(path.with_extension("").with_extension("txt"), Utf8PathBuf::from("foo.txt"));
-    /// ```
-    #[inline]
-    pub fn with_extension(&self, extension: impl AsRef<str>) -> Utf8PathBuf { unreachable!() 
-
-}
 
     /// Creates an owned [`Utf8PathBuf`] like `self` but with the extension added.
     ///
@@ -1264,42 +621,6 @@ impl Utf8Path {
 
 }
 
-    /// Produces an iterator over the [`Utf8Component`]s of the path.
-    ///
-    /// When parsing the path, there is a small amount of normalization:
-    ///
-    /// * Repeated separators are ignored, so `a/b` and `a//b` both have
-    ///   `a` and `b` as components.
-    ///
-    /// * Occurrences of `.` are normalized away, except if they are at the
-    ///   beginning of the path. For example, `a/./b`, `a/b/`, `a/b/.` and
-    ///   `a/b` all have `a` and `b` as components, but `./a/b` starts with
-    ///   an additional [`CurDir`] component.
-    ///
-    /// * A trailing slash is normalized away, `/a/b` and `/a/b/` are equivalent.
-    ///
-    /// Note that no other normalization takes place; in particular, `a/c`
-    /// and `a/b/../c` are distinct, to account for the possibility that `b`
-    /// is a symbolic link (so its parent isn't `a`).
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::{Utf8Component, Utf8Path};
-    ///
-    /// let mut components = Utf8Path::new("/tmp/foo.txt").components();
-    ///
-    /// assert_eq!(components.next(), Some(Utf8Component::RootDir));
-    /// assert_eq!(components.next(), Some(Utf8Component::Normal("tmp")));
-    /// assert_eq!(components.next(), Some(Utf8Component::Normal("foo.txt")));
-    /// assert_eq!(components.next(), None)
-    /// ```
-    ///
-    /// [`CurDir`]: Utf8Component::CurDir
-    #[inline]
-    pub fn components(&self) -> Utf8Components<'_> { unreachable!() 
-
-}
 
     /// Produces an iterator over the path's components viewed as [`str`]
     /// slices.
@@ -1327,324 +648,17 @@ impl Utf8Path {
 
 }
 
-    /// Queries the file system to get information about a file, directory, etc.
-    ///
-    /// This function will traverse symbolic links to query information about the
-    /// destination file.
-    ///
-    /// This is an alias to [`fs::metadata`].
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use camino::Utf8Path;
-    ///
-    /// let path = Utf8Path::new("/Minas/tirith");
-    /// let metadata = path.metadata().expect("metadata call failed");
-    /// println!("{:?}", metadata.file_type());
-    /// ```
-    #[inline]
-    pub fn metadata(&self) -> io::Result<fs::Metadata> { unreachable!() 
-
-}
-
-    /// Queries the metadata about a file without following symlinks.
-    ///
-    /// This is an alias to [`fs::symlink_metadata`].
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use camino::Utf8Path;
-    ///
-    /// let path = Utf8Path::new("/Minas/tirith");
-    /// let metadata = path.symlink_metadata().expect("symlink_metadata call failed");
-    /// println!("{:?}", metadata.file_type());
-    /// ```
-    #[inline]
-    pub fn symlink_metadata(&self) -> io::Result<fs::Metadata> { unreachable!() 
-
-}
-
-    /// Returns the canonical, absolute form of the path with all intermediate
-    /// components normalized and symbolic links resolved.
-    ///
-    /// This returns a [`PathBuf`] because even if a symlink is valid Unicode, its target may not
-    /// be. For a version that returns a [`Utf8PathBuf`], see
-    /// [`canonicalize_utf8`](Self::canonicalize_utf8).
-    ///
-    /// This is an alias to [`fs::canonicalize`].
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use camino::Utf8Path;
-    /// use std::path::PathBuf;
-    ///
-    /// let path = Utf8Path::new("/foo/test/../test/bar.rs");
-    /// assert_eq!(path.canonicalize().unwrap(), PathBuf::from("/foo/test/bar.rs"));
-    /// ```
-    #[inline]
-    pub fn canonicalize(&self) -> io::Result<PathBuf> { unreachable!() 
-
-}
-
-    /// Returns the canonical, absolute form of the path with all intermediate
-    /// components normalized and symbolic links resolved.
-    ///
-    /// This method attempts to convert the resulting [`PathBuf`] into a [`Utf8PathBuf`]. For a
-    /// version that does not attempt to do this conversion, see
-    /// [`canonicalize`](Self::canonicalize).
-    ///
-    /// # Errors
-    ///
-    /// The I/O operation may return an error: see the [`fs::canonicalize`]
-    /// documentation for more.
-    ///
-    /// If the resulting path is not UTF-8, an [`io::Error`] is returned with the
-    /// [`ErrorKind`](io::ErrorKind) set to [`InvalidData`](io::ErrorKind::InvalidData)
-    /// and the payload set to a [`FromPathBufError`].
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use camino::{Utf8Path, Utf8PathBuf};
-    ///
-    /// let path = Utf8Path::new("/foo/test/../test/bar.rs");
-    /// assert_eq!(path.canonicalize_utf8().unwrap(), Utf8PathBuf::from("/foo/test/bar.rs"));
-    /// ```
-    pub fn canonicalize_utf8(&self) -> io::Result<Utf8PathBuf> { unreachable!() 
-
-
-}
-
-    /// Reads a symbolic link, returning the file that the link points to.
-    ///
-    /// This returns a [`PathBuf`] because even if a symlink is valid Unicode, its target may not
-    /// be. For a version that returns a [`Utf8PathBuf`], see
-    /// [`read_link_utf8`](Self::read_link_utf8).
-    ///
-    /// This is an alias to [`fs::read_link`].
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use camino::Utf8Path;
-    ///
-    /// let path = Utf8Path::new("/laputa/sky_castle.rs");
-    /// let path_link = path.read_link().expect("read_link call failed");
-    /// ```
-    #[inline]
-    pub fn read_link(&self) -> io::Result<PathBuf> { unreachable!() 
-
-}
-
-    /// Reads a symbolic link, returning the file that the link points to.
-    ///
-    /// This method attempts to convert the resulting [`PathBuf`] into a [`Utf8PathBuf`]. For a
-    /// version that does not attempt to do this conversion, see [`read_link`](Self::read_link).
-    ///
-    /// # Errors
-    ///
-    /// The I/O operation may return an error: see the [`fs::read_link`]
-    /// documentation for more.
-    ///
-    /// If the resulting path is not UTF-8, an [`io::Error`] is returned with the
-    /// [`ErrorKind`](io::ErrorKind) set to [`InvalidData`](io::ErrorKind::InvalidData)
-    /// and the payload set to a [`FromPathBufError`].
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use camino::Utf8Path;
-    ///
-    /// let path = Utf8Path::new("/laputa/sky_castle.rs");
-    /// let path_link = path.read_link_utf8().expect("read_link call failed");
-    /// ```
-    pub fn read_link_utf8(&self) -> io::Result<Utf8PathBuf> { unreachable!() 
-
-
-}
-
-    /// Returns an iterator over the entries within a directory.
-    ///
-    /// The iterator will yield instances of [`io::Result`]`<`[`fs::DirEntry`]`>`. New
-    /// errors may be encountered after an iterator is initially constructed.
-    ///
-    /// This is an alias to [`fs::read_dir`].
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use camino::Utf8Path;
-    ///
-    /// let path = Utf8Path::new("/laputa");
-    /// for entry in path.read_dir().expect("read_dir call failed") {
-    ///     if let Ok(entry) = entry {
-    ///         println!("{:?}", entry.path());
-    ///     }
-    /// }
-    /// ```
-    #[inline]
-    pub fn read_dir(&self) -> io::Result<fs::ReadDir> { unreachable!() 
-
-}
-
-    /// Returns an iterator over the entries within a directory.
-    ///
-    /// The iterator will yield instances of [`io::Result`]`<`[`Utf8DirEntry`]`>`. New
-    /// errors may be encountered after an iterator is initially constructed.
-    ///
-    /// # Errors
-    ///
-    /// The I/O operation may return an error: see the [`fs::read_dir`]
-    /// documentation for more.
-    ///
-    /// If a directory entry is not UTF-8, an [`io::Error`] is returned with the
-    /// [`ErrorKind`](io::ErrorKind) set to [`InvalidData`](io::ErrorKind::InvalidData)
-    /// and the payload set to a [`FromPathBufError`].
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use camino::Utf8Path;
-    ///
-    /// let path = Utf8Path::new("/laputa");
-    /// for entry in path.read_dir_utf8().expect("read_dir call failed") {
-    ///     if let Ok(entry) = entry {
-    ///         println!("{}", entry.path());
-    ///     }
-    /// }
-    /// ```
-    #[inline]
-    pub fn read_dir_utf8(&self) -> io::Result<ReadDirUtf8> { unreachable!() 
-
-}
-
-    /// Returns `true` if the path points at an existing entity.
-    ///
-    /// Warning: this method may be error-prone, consider using [`try_exists()`] instead!
-    /// It also has a risk of introducing time-of-check to time-of-use (TOCTOU) bugs.
-    ///
-    /// This function will traverse symbolic links to query information about the
-    /// destination file. In case of broken symbolic links this will return `false`.
-    ///
-    /// If you cannot access the directory containing the file, e.g., because of a
-    /// permission error, this will return `false`.
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use camino::Utf8Path;
-    /// assert!(!Utf8Path::new("does_not_exist.txt").exists());
-    /// ```
-    ///
-    /// # See Also
-    ///
-    /// This is a convenience function that coerces errors to false. If you want to
-    /// check errors, call [`fs::metadata`].
-    ///
-    /// [`try_exists()`]: Self::try_exists
-    #[must_use]
-    #[inline]
-    pub fn exists(&self) -> bool { unreachable!() 
-
-}
-
-    /// Returns `Ok(true)` if the path points at an existing entity.
-    ///
-    /// This function will traverse symbolic links to query information about the
-    /// destination file. In case of broken symbolic links this will return `Ok(false)`.
-    ///
-    /// As opposed to the [`exists()`] method, this one doesn't silently ignore errors
-    /// unrelated to the path not existing. (E.g. it will return [`Err`] in case of permission
-    /// denied on some of the parent directories.)
-    ///
-    /// Note that while this avoids some pitfalls of the `exists()` method, it still can not
-    /// prevent time-of-check to time-of-use (TOCTOU) bugs. You should only use it in scenarios
-    /// where those bugs are not an issue.
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use camino::Utf8Path;
-    /// assert!(
-    ///     !Utf8Path::new("does_not_exist.txt")
-    ///         .try_exists()
-    ///         .expect("Can't check existence of file does_not_exist.txt")
-    /// );
-    /// assert!(Utf8Path::new("/root/secret_file.txt").try_exists().is_err());
-    /// ```
-    ///
-    /// [`exists()`]: Self::exists
-    #[inline]
-    pub fn try_exists(&self) -> io::Result<bool> { unreachable!() 
 
 
 
 
 
-}
 
-    /// Returns `true` if the path exists on disk and is pointing at a regular file.
-    ///
-    /// This function will traverse symbolic links to query information about the
-    /// destination file. In case of broken symbolic links this will return `false`.
-    ///
-    /// If you cannot access the directory containing the file, e.g., because of a
-    /// permission error, this will return `false`.
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use camino::Utf8Path;
-    /// assert_eq!(Utf8Path::new("./is_a_directory/").is_file(), false);
-    /// assert_eq!(Utf8Path::new("a_file.txt").is_file(), true);
-    /// ```
-    ///
-    /// # See Also
-    ///
-    /// This is a convenience function that coerces errors to false. If you want to
-    /// check errors, call [`fs::metadata`] and handle its [`Result`]. Then call
-    /// [`fs::Metadata::is_file`] if it was [`Ok`].
-    ///
-    /// When the goal is simply to read from (or write to) the source, the most
-    /// reliable way to test the source can be read (or written to) is to open
-    /// it. Only using `is_file` can break workflows like `diff <( prog_a )` on
-    /// a Unix-like system for example. See [`fs::File::open`] or
-    /// [`fs::OpenOptions::open`] for more information.
-    #[must_use]
-    #[inline]
-    pub fn is_file(&self) -> bool { unreachable!() 
 
-}
 
-    /// Returns `true` if the path exists on disk and is pointing at a directory.
-    ///
-    /// This function will traverse symbolic links to query information about the
-    /// destination file. In case of broken symbolic links this will return `false`.
-    ///
-    /// If you cannot access the directory containing the file, e.g., because of a
-    /// permission error, this will return `false`.
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use camino::Utf8Path;
-    /// assert_eq!(Utf8Path::new("./is_a_directory/").is_dir(), true);
-    /// assert_eq!(Utf8Path::new("a_file.txt").is_dir(), false);
-    /// ```
-    ///
-    /// # See Also
-    ///
-    /// This is a convenience function that coerces errors to false. If you want to
-    /// check errors, call [`fs::metadata`] and handle its [`Result`]. Then call
-    /// [`fs::Metadata::is_dir`] if it was [`Ok`].
-    #[must_use]
-    #[inline]
-    pub fn is_dir(&self) -> bool { unreachable!() 
 
-}
+
+
 
     /// Returns `true` if the path exists on disk and is pointing at a symbolic link.
     ///
@@ -1679,19 +693,6 @@ impl Utf8Path {
 
 }
 
-    /// Converts a [`Box<Utf8Path>`] into a [`Utf8PathBuf`] without copying or allocating.
-    #[must_use = "`self` will be dropped if the result is not used"]
-    #[inline]
-    pub fn into_path_buf(self: Box<Utf8Path>) -> Utf8PathBuf { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     // invariant: Path must be guaranteed to be utf-8 data
     #[inline]
@@ -1800,26 +801,6 @@ impl FusedIterator for Utf8Ancestors<'_> {}
 pub struct Utf8Components<'a>(Components<'a>);
 
 impl<'a> Utf8Components<'a> {
-    /// Extracts a slice corresponding to the portion of the path remaining for iteration.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Path;
-    ///
-    /// let mut components = Utf8Path::new("/tmp/foo/bar.txt").components();
-    /// components.next();
-    /// components.next();
-    ///
-    /// assert_eq!(Utf8Path::new("foo/bar.txt"), components.as_path());
-    /// ```
-    #[must_use]
-    #[inline]
-    pub fn as_path(&self) -> &'a Utf8Path { unreachable!() 
-
-
-
-}
 }
 
 impl<'a> Iterator for Utf8Components<'a> {
@@ -1911,24 +892,6 @@ impl fmt::Debug for Iter<'_> {
 }
 
 impl<'a> Iter<'a> {
-    /// Extracts a slice corresponding to the portion of the path remaining for iteration.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Path;
-    ///
-    /// let mut iter = Utf8Path::new("/tmp/foo/bar.txt").iter();
-    /// iter.next();
-    /// iter.next();
-    ///
-    /// assert_eq!(Utf8Path::new("foo/bar.txt"), iter.as_path());
-    /// ```
-    #[must_use]
-    #[inline]
-    pub fn as_path(&self) -> &'a Utf8Path { unreachable!() 
-
-}
 }
 
 impl AsRef<Utf8Path> for Iter<'_> {
@@ -2057,27 +1020,6 @@ impl<'a> Utf8Component<'a> {
 
 }
 
-    /// Extracts the underlying [`OsStr`] slice.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Path;
-    ///
-    /// let path = Utf8Path::new("./tmp/foo/bar.txt");
-    /// let components: Vec<_> = path.components().map(|comp| comp.as_os_str()).collect();
-    /// assert_eq!(&components, &[".", "tmp", "foo", "bar.txt"]);
-    /// ```
-    #[must_use]
-    pub fn as_os_str(&self) -> &'a OsStr { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl fmt::Debug for Utf8Component<'_> {
@@ -2189,25 +1131,6 @@ pub enum Utf8Prefix<'a> {
 }
 
 impl Utf8Prefix<'_> {
-    /// Determines if the prefix is verbatim, i.e., begins with `\\?\`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Prefix::*;
-    ///
-    /// assert!(Verbatim("pictures").is_verbatim());
-    /// assert!(VerbatimUNC("server", "share").is_verbatim());
-    /// assert!(VerbatimDisk(b'C').is_verbatim());
-    /// assert!(!DeviceNS("BrainInterface").is_verbatim());
-    /// assert!(!UNC("server", "share").is_verbatim());
-    /// assert!(!Disk(b'C').is_verbatim());
-    /// ```
-    #[must_use]
-    pub fn is_verbatim(&self) -> bool { unreachable!() 
-
-
-}
 }
 
 /// A structure wrapping a Windows path prefix as well as its unparsed string
@@ -2283,12 +1206,6 @@ impl<'a> Utf8PrefixComponent<'a> {
 
 }
 
-    /// Returns the raw [`OsStr`] slice for this prefix.
-    #[must_use]
-    #[inline]
-    pub fn as_os_str(&self) -> &'a OsStr { unreachable!() 
-
-}
 }
 
 impl fmt::Debug for Utf8PrefixComponent<'_> {
@@ -2358,131 +1275,9 @@ impl Utf8DirEntry {
 
 }
 
-    /// Returns the full path to the file that this entry represents.
-    ///
-    /// The full path is created by joining the original path to `read_dir`
-    /// with the filename of this entry.
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use camino::Utf8Path;
-    ///
-    /// fn main() -> std::io::Result<()> {
-    ///     for entry in Utf8Path::new(".").read_dir_utf8()? {
-    ///         let dir = entry?;
-    ///         println!("{}", dir.path());
-    ///     }
-    ///     Ok(())
-    /// }
-    /// ```
-    ///
-    /// This prints output like:
-    ///
-    /// ```text
-    /// ./whatever.txt
-    /// ./foo.html
-    /// ./hello_world.rs
-    /// ```
-    ///
-    /// The exact text, of course, depends on what files you have in `.`.
-    #[inline]
-    pub fn path(&self) -> &Utf8Path { unreachable!() 
-
-}
-
-    /// Returns the metadata for the file that this entry points at.
-    ///
-    /// This function will not traverse symlinks if this entry points at a symlink. To traverse
-    /// symlinks use [`Utf8Path::metadata`] or [`fs::File::metadata`].
-    ///
-    /// # Platform-specific behavior
-    ///
-    /// On Windows this function is cheap to call (no extra system calls
-    /// needed), but on Unix platforms this function is the equivalent of
-    /// calling `symlink_metadata` on the path.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Path;
-    ///
-    /// if let Ok(entries) = Utf8Path::new(".").read_dir_utf8() {
-    ///     for entry in entries {
-    ///         if let Ok(entry) = entry {
-    ///             // Here, `entry` is a `Utf8DirEntry`.
-    ///             if let Ok(metadata) = entry.metadata() {
-    ///                 // Now let's show our entry's permissions!
-    ///                 println!("{}: {:?}", entry.path(), metadata.permissions());
-    ///             } else {
-    ///                 println!("Couldn't get metadata for {}", entry.path());
-    ///             }
-    ///         }
-    ///     }
-    /// }
-    /// ```
-    #[inline]
-    pub fn metadata(&self) -> io::Result<Metadata> { unreachable!() 
-
-}
-
-    /// Returns the file type for the file that this entry points at.
-    ///
-    /// This function will not traverse symlinks if this entry points at a
-    /// symlink.
-    ///
-    /// # Platform-specific behavior
-    ///
-    /// On Windows and most Unix platforms this function is free (no extra
-    /// system calls needed), but some Unix platforms may require the equivalent
-    /// call to `symlink_metadata` to learn about the target file type.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Path;
-    ///
-    /// if let Ok(entries) = Utf8Path::new(".").read_dir_utf8() {
-    ///     for entry in entries {
-    ///         if let Ok(entry) = entry {
-    ///             // Here, `entry` is a `DirEntry`.
-    ///             if let Ok(file_type) = entry.file_type() {
-    ///                 // Now let's show our entry's file type!
-    ///                 println!("{}: {:?}", entry.path(), file_type);
-    ///             } else {
-    ///                 println!("Couldn't get file type for {}", entry.path());
-    ///             }
-    ///         }
-    ///     }
-    /// }
-    /// ```
-    #[inline]
-    pub fn file_type(&self) -> io::Result<fs::FileType> { unreachable!() 
-
-}
-
-    /// Returns the bare file name of this directory entry without any other
-    /// leading path component.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use camino::Utf8Path;
-    ///
-    /// if let Ok(entries) = Utf8Path::new(".").read_dir_utf8() {
-    ///     for entry in entries {
-    ///         if let Ok(entry) = entry {
-    ///             // Here, `entry` is a `DirEntry`.
-    ///             println!("{}", entry.file_name());
-    ///         }
-    ///     }
-    /// }
-    /// ```
-    pub fn file_name(&self) -> &str { unreachable!() 
 
 
 
-}
 
     /// Returns the original [`fs::DirEntry`] within this [`Utf8DirEntry`].
     #[inline]
@@ -2490,16 +1285,6 @@ impl Utf8DirEntry {
 
 }
 
-    /// Returns the full path to the file that this entry represents.
-    ///
-    /// This is analogous to [`path`], but moves ownership of the path.
-    ///
-    /// [`path`]: struct.Utf8DirEntry.html#method.path
-    #[inline]
-    #[must_use = "`self` will be dropped if the result is not used"]
-    pub fn into_path(self) -> Utf8PathBuf { unreachable!() 
-
-}
 }
 
 impl From<String> for Utf8PathBuf {
@@ -2819,37 +1604,9 @@ pub struct FromPathBufError {
 }
 
 impl FromPathBufError {
-    /// Returns the [`Path`] slice that was attempted to be converted to [`Utf8PathBuf`].
-    #[inline]
-    pub fn as_path(&self) -> &Path { unreachable!() 
-
-}
-
-    /// Returns the [`PathBuf`] that was attempted to be converted to [`Utf8PathBuf`].
-    #[inline]
-    pub fn into_path_buf(self) -> PathBuf { unreachable!() 
-
-}
-
-    /// Fetches a [`FromPathError`] for more about the conversion failure.
-    ///
-    /// At the moment this struct does not contain any additional information, but is provided for
-    /// completeness.
-    #[inline]
-    pub fn from_path_error(&self) -> FromPathError { unreachable!() 
-
-}
-
-    /// Converts self into a [`std::io::Error`] with kind
-    /// [`InvalidData`](io::ErrorKind::InvalidData).
-    ///
-    /// Many users of [`FromPathBufError`] will want to convert it into an [`io::Error`]. This is a
-    /// convenience method to do that.
-    pub fn into_io_error(self) -> io::Error { unreachable!() 
 
 
 
-}
 }
 
 impl fmt::Display for FromPathBufError {
@@ -2897,16 +1654,6 @@ impl error::Error for FromPathBufError {
 pub struct FromPathError(());
 
 impl FromPathError {
-    /// Converts self into a [`std::io::Error`] with kind
-    /// [`InvalidData`](io::ErrorKind::InvalidData).
-    ///
-    /// Many users of [`FromPathError`] will want to convert it into an [`io::Error`]. This is a
-    /// convenience method to do that.
-    pub fn into_io_error(self) -> io::Error { unreachable!() 
-
-
-
-}
 }
 
 impl fmt::Display for FromPathError {
@@ -2960,37 +1707,9 @@ pub struct FromOsStringError {
 }
 
 impl FromOsStringError {
-    /// Returns the [`OsStr`] slice that was attempted to be converted to [`Utf8PathBuf`].
-    #[inline]
-    pub fn as_os_str(&self) -> &OsStr { unreachable!() 
-
-}
-
-    /// Returns the [`OsString`] that was attempted to be converted to [`Utf8PathBuf`].
-    #[inline]
-    pub fn into_os_string(self) -> OsString { unreachable!() 
-
-}
-
-    /// Fetches a [`FromOsStrError`] for more about the conversion failure.
-    ///
-    /// At the moment this struct does not contain any additional information, but is provided for
-    /// completeness.
-    #[inline]
-    pub fn from_os_str_error(&self) -> FromOsStrError { unreachable!() 
-
-}
-
-    /// Converts self into a [`std::io::Error`] with kind
-    /// [`InvalidData`](io::ErrorKind::InvalidData).
-    ///
-    /// Many users of [`FromOsStringError`] will want to convert it into an [`io::Error`].
-    /// This is a convenience method to do that.
-    pub fn into_io_error(self) -> io::Error { unreachable!() 
 
 
 
-}
 }
 
 impl fmt::Display for FromOsStringError {
@@ -3038,16 +1757,6 @@ impl error::Error for FromOsStringError {
 pub struct FromOsStrError(());
 
 impl FromOsStrError {
-    /// Converts self into a [`std::io::Error`] with kind
-    /// [`InvalidData`](io::ErrorKind::InvalidData).
-    ///
-    /// Many users of [`FromOsStrError`] will want to convert it into an [`io::Error`]. This is a
-    /// convenience method to do that.
-    pub fn into_io_error(self) -> io::Error { unreachable!() 
-
-
-
-}
 }
 
 impl fmt::Display for FromOsStrError {

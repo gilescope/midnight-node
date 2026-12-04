@@ -17,13 +17,6 @@ impl LabelPair {
 
 }
 
-    #[deprecated(
-        note = "This method is protobuf specific and will be removed in a future version",
-        since = "0.5.1"
-    )]
-    pub fn clear_name(&mut self) { unreachable!() 
-
-}
 
     pub fn set_name(&mut self, v: String) {
         self.name = v;
@@ -95,17 +88,11 @@ impl Quantile {
 
 }
 
-    pub fn set_quantile(&mut self, v: f64) { unreachable!() 
-
-}
 
     pub fn get_quantile(&self) -> f64 {
         self.quantile
     }
 
-    pub fn set_value(&mut self, v: f64) { unreachable!() 
-
-}
 
     pub fn get_value(&self) -> f64 {
         self.value
@@ -125,25 +112,16 @@ impl Summary {
 
 }
 
-    pub fn set_sample_count(&mut self, v: u64) { unreachable!() 
-
-}
 
     pub fn get_sample_count(&self) -> u64 {
         self.sample_count
     }
 
-    pub fn set_sample_sum(&mut self, v: f64) { unreachable!() 
-
-}
 
     pub fn get_sample_sum(&self) -> f64 {
         self.sample_sum
     }
 
-    pub fn set_quantile(&mut self, v: Vec<Quantile>) { unreachable!() 
-
-}
 
     pub fn get_quantile(&self) -> &[Quantile] {
         &self.quantile
@@ -161,21 +139,7 @@ impl Untyped {
 
 }
 
-    #[deprecated(
-        note = "Untyped struct is protobuf specific and will be removed in a future version",
-        since = "0.5.1"
-    )]
-    pub fn set_value(&mut self, v: f64) { unreachable!() 
 
-}
-
-    #[deprecated(
-        note = "Untyped struct is protobuf specific and will be removed in a future version",
-        since = "0.5.1"
-    )]
-    pub fn get_value(&self) -> f64 { unreachable!() 
-
-}
 }
 
 #[derive(PartialEq, Clone, Default, Debug)]
@@ -267,9 +231,6 @@ impl Metric {
         self.label = v;
     }
 
-    pub fn mut_label(&mut self) -> &mut [LabelPair] { unreachable!() 
-
-}
 
     pub fn take_label(&mut self) -> Vec<LabelPair> {
         ::std::mem::replace(&mut self.label, Vec::new())
@@ -295,29 +256,12 @@ impl Metric {
         &self.counter
     }
 
-    pub fn set_summary(&mut self, v: Summary) { unreachable!() 
-
-}
 
     pub fn get_summary(&self) -> &Summary {
         &self.summary
     }
 
-    #[deprecated(
-        note = "This method is protobuf specific and will be removed in a future version",
-        since = "0.5.1"
-    )]
-    pub fn set_untyped(&mut self, v: Untyped) { unreachable!() 
 
-}
-
-    #[deprecated(
-        note = "This method is protobuf specific and will be removed in a future version",
-        since = "0.5.1"
-    )]
-    pub fn get_untyped(&self) -> &Untyped { unreachable!() 
-
-}
 
     pub fn set_histogram(&mut self, v: Histogram) {
         self.histogram = v;
@@ -327,9 +271,6 @@ impl Metric {
         &self.histogram
     }
 
-    pub fn set_timestamp_ms(&mut self, v: i64) { unreachable!() 
-
-}
 
     pub fn get_timestamp_ms(&self) -> i64 {
         self.timestamp_ms
@@ -365,9 +306,6 @@ impl MetricFamily {
 
 }
 
-    pub fn clear_name(&mut self) { unreachable!() 
-
-}
 
     pub fn set_name(&mut self, v: String) {
         self.name = v;
@@ -393,13 +331,6 @@ impl MetricFamily {
         self.field_type
     }
 
-    #[deprecated(
-        note = "This method is protobuf specific and will be removed in a future version",
-        since = "0.5.1"
-    )]
-    pub fn clear_metric(&mut self) { unreachable!() 
-
-}
 
     pub fn set_metric(&mut self, v: Vec<Metric>) {
         self.metric = v;

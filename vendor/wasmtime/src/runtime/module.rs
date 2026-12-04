@@ -402,25 +402,6 @@ impl Module {
         Module::from_parts(engine, code, None)
     }
 
-    /// In-place deserialization of an in-memory compiled module previously
-    /// created with [`Module::serialize`] or [`Engine::precompile_module`].
-    ///
-    /// See [`Self::deserialize`] for additional information; this method
-    /// works identically except that it will not create a copy of the provided
-    /// memory but will use it directly.
-    ///
-    /// # Unsafety
-    ///
-    /// All of the safety notes from [`Self::deserialize`] apply here as well
-    /// with the additional constraint that the code memory provide by `memory`
-    /// lives for as long as the module and is nevery externally modified for
-    /// the lifetime of the deserialized module.
-    pub unsafe fn deserialize_raw(engine: &Engine, memory: NonNull<[u8]>) -> Result<Module> { unreachable!() 
-
-
-
-
-}
 
     /// Same as [`deserialize`], except that the contents of `path` are read to
     /// deserialize into a [`Module`].
@@ -550,50 +531,6 @@ impl Module {
         })
     }
 
-    /// Validates `binary` input data as a WebAssembly binary given the
-    /// configuration in `engine`.
-    ///
-    /// This function will perform a speedy validation of the `binary` input
-    /// WebAssembly module (which is in [binary form][binary], the text format
-    /// is not accepted by this function) and return either `Ok` or `Err`
-    /// depending on the results of validation. The `engine` argument indicates
-    /// configuration for WebAssembly features, for example, which are used to
-    /// indicate what should be valid and what shouldn't be.
-    ///
-    /// Validation automatically happens as part of [`Module::new`].
-    ///
-    /// # Errors
-    ///
-    /// If validation fails for any reason (type check error, usage of a feature
-    /// that wasn't enabled, etc) then an error with a description of the
-    /// validation issue will be returned.
-    ///
-    /// [binary]: https://webassembly.github.io/spec/core/binary/index.html
-    pub fn validate(engine: &Engine, binary: &[u8]) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Serializes this module to a vector of bytes.
     ///
@@ -806,188 +743,15 @@ impl Module {
         })
     }
 
-    /// Looks up an export in this [`Module`] by name.
-    ///
-    /// This function will return the type of an export with the given name.
-    ///
-    /// # Examples
-    ///
-    /// There may be no export with that name:
-    ///
-    /// ```
-    /// # use wasmtime::*;
-    /// # fn main() -> anyhow::Result<()> {
-    /// # let engine = Engine::default();
-    /// let module = Module::new(&engine, "(module)")?;
-    /// assert!(module.get_export("foo").is_none());
-    /// # Ok(())
-    /// # }
-    /// ```
-    ///
-    /// When there is an export with that name, it is returned:
-    ///
-    /// ```
-    /// # use wasmtime::*;
-    /// # fn main() -> anyhow::Result<()> {
-    /// # let engine = Engine::default();
-    /// let wat = r#"
-    ///     (module
-    ///         (func (export "foo"))
-    ///         (memory (export "memory") 1)
-    ///     )
-    /// "#;
-    /// let module = Module::new(&engine, wat)?;
-    /// let foo = module.get_export("foo");
-    /// assert!(foo.is_some());
-    ///
-    /// let foo = foo.unwrap();
-    /// match foo {
-    ///     ExternType::Func(_) => { /* ... */ }
-    ///     _ => panic!("unexpected export type!"),
-    /// }
-    ///
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn get_export(&self, name: &str) -> Option<ExternType> { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    /// Looks up an export in this [`Module`] by name to get its index.
-    ///
-    /// This function will return the index of an export with the given name. This can be useful
-    /// to avoid the cost of looking up the export by name multiple times. Instead the
-    /// [`ModuleExport`] can be stored and used to look up the export on the
-    /// [`Instance`](crate::Instance) later.
-    pub fn get_export_index(&self, name: &str) -> Option<ModuleExport> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Returns the [`Engine`] that this [`Module`] was compiled by.
     pub fn engine(&self) -> &Engine {
         &self.inner.engine
     }
 
-    /// Returns a summary of the resources required to instantiate this
-    /// [`Module`].
-    ///
-    /// Potential uses of the returned information:
-    ///
-    /// * Determining whether your pooling allocator configuration supports
-    ///   instantiating this module.
-    ///
-    /// * Deciding how many of which `Module` you want to instantiate within a
-    ///   fixed amount of resources, e.g. determining whether to create 5
-    ///   instances of module X or 10 instances of module Y.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # fn main() -> wasmtime::Result<()> {
-    /// use wasmtime::{Config, Engine, Module};
-    ///
-    /// let mut config = Config::new();
-    /// config.wasm_multi_memory(true);
-    /// let engine = Engine::new(&config)?;
-    ///
-    /// let module = Module::new(&engine, r#"
-    ///     (module
-    ///         ;; Import a memory. Doesn't count towards required resources.
-    ///         (import "a" "b" (memory 10))
-    ///         ;; Define two local memories. These count towards the required
-    ///         ;; resources.
-    ///         (memory 1)
-    ///         (memory 6)
-    ///     )
-    /// "#)?;
-    ///
-    /// let resources = module.resources_required();
-    ///
-    /// // Instantiating the module will require allocating two memories, and
-    /// // the maximum initial memory size is six Wasm pages.
-    /// assert_eq!(resources.num_memories, 2);
-    /// assert_eq!(resources.max_initial_memory_size, Some(6));
-    ///
-    /// // The module doesn't need any tables.
-    /// assert_eq!(resources.num_tables, 0);
-    /// assert_eq!(resources.max_initial_table_size, None);
-    /// # Ok(()) }
-    /// ```
-    pub fn resources_required(&self) -> ResourcesRequired { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns the range of bytes in memory where this module's compilation
-    /// image resides.
-    ///
-    /// The compilation image for a module contains executable code, data, debug
-    /// information, etc. This is roughly the same as the `Module::serialize`
-    /// but not the exact same.
-    ///
-    /// The range of memory reported here is exposed to allow low-level
-    /// manipulation of the memory in platform-specific manners such as using
-    /// `mlock` to force the contents to be paged in immediately or keep them
-    /// paged in after they're loaded.
-    ///
-    /// It is not safe to modify the memory in this range, nor is it safe to
-    /// modify the protections of memory in this range.
-    pub fn image_range(&self) -> Range<*const u8> { unreachable!() 
-
-}
-
-    /// Force initialization of copy-on-write images to happen here-and-now
-    /// instead of when they're requested during first instantiation.
-    ///
-    /// When [copy-on-write memory
-    /// initialization](crate::Config::memory_init_cow) is enabled then Wasmtime
-    /// will lazily create the initialization image for a module. This method
-    /// can be used to explicitly dictate when this initialization happens.
-    ///
-    /// Note that this largely only matters on Linux when memfd is used.
-    /// Otherwise the copy-on-write image typically comes from disk and in that
-    /// situation the creation of the image is trivial as the image is always
-    /// sourced from disk. On Linux, though, when memfd is used a memfd is
-    /// created and the initialization image is written to it.
-    ///
-    /// Also note that this method is not required to be called, it's available
-    /// as a performance optimization if required but is otherwise handled
-    /// automatically.
-    pub fn initialize_copy_on_write_image(&self) -> Result<()> { unreachable!() 
-
-
-}
 
     /// Get the map from `.text` section offsets to Wasm binary offsets for this
     /// module.
@@ -1040,11 +804,6 @@ impl Module {
         )
     }
 
-    /// Get this module's code object's `.text` section, containing its compiled
-    /// executable code.
-    pub fn text(&self) -> &[u8] { unreachable!() 
-
-}
 
     /// Get information about functions in this module's `.text` section: their
     /// index, name, and offset+length.
@@ -1157,10 +916,6 @@ pub struct ModuleExport {
     pub(crate) entity: EntityIndex,
 }
 
-fn _assert_send_sync() { unreachable!() 
-
-
-}
 
 /// Helper method to construct a `ModuleMemoryImages` for an associated
 /// `CompiledModule`.

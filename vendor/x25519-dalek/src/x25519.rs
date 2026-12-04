@@ -75,11 +75,6 @@ impl AsRef<[u8]> for PublicKey {
 pub struct EphemeralSecret(pub(crate) [u8; 32]);
 
 impl EphemeralSecret {
-    /// Perform a Diffie-Hellman key agreement between `self` and
-    /// `their_public` key to produce a [`SharedSecret`].
-    pub fn diffie_hellman(self, their_public: &PublicKey) -> SharedSecret { unreachable!() 
-
-}
 
     /// Generate a new [`EphemeralSecret`] with the supplied RNG.
     #[deprecated(
@@ -90,13 +85,6 @@ impl EphemeralSecret {
 
 }
 
-    /// Generate a new [`EphemeralSecret`] with the supplied RNG.
-    pub fn random_from_rng<T: RngCore + CryptoRng>(mut csprng: T) -> Self { unreachable!() 
-
-
-
-
-}
 
     /// Generate a new [`EphemeralSecret`].
     #[cfg(feature = "getrandom")]
@@ -287,43 +275,6 @@ impl SharedSecret {
 
 }
 
-    /// Ensure in constant-time that this shared secret did not result from a
-    /// key exchange with non-contributory behaviour.
-    ///
-    /// In some more exotic protocols which need to guarantee "contributory"
-    /// behaviour for both parties, that is, that each party contributed a public
-    /// value which increased the security of the resulting shared secret.
-    /// To take an example protocol attack where this could lead to undesirable
-    /// results [from Thái "thaidn" Dương](https://vnhacker.blogspot.com/2015/09/why-not-validating-curve25519-public.html):
-    ///
-    /// > If Mallory replaces Alice's and Bob's public keys with zero, which is
-    /// > a valid Curve25519 public key, he would be able to force the ECDH
-    /// > shared value to be zero, which is the encoding of the point at infinity,
-    /// > and thus get to dictate some publicly known values as the shared
-    /// > keys. It still requires an active man-in-the-middle attack to pull the
-    /// > trick, after which, however, not only Mallory can decode Alice's data,
-    /// > but everyone too! It is also impossible for Alice and Bob to detect the
-    /// > intrusion, as they still share the same keys, and can communicate with
-    /// > each other as normal.
-    ///
-    /// The original Curve25519 specification argues that checks for
-    /// non-contributory behaviour are "unnecessary for Diffie-Hellman".
-    /// Whether this check is necessary for any particular given protocol is
-    /// often a matter of debate, which we will not re-hash here, but simply
-    /// cite some of the [relevant] [public] [discussions].
-    ///
-    /// # Returns
-    ///
-    /// Returns `true` if the key exchange was contributory (good), and `false`
-    /// otherwise (can be bad for some protocols).
-    ///
-    /// [relevant]: https://tools.ietf.org/html/rfc7748#page-15
-    /// [public]: https://vnhacker.blogspot.com/2015/09/why-not-validating-curve25519-public.html
-    /// [discussions]: https://vnhacker.blogspot.com/2016/08/the-internet-of-broken-protocols.html
-    #[must_use]
-    pub fn was_contributory(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl AsRef<[u8]> for SharedSecret {

@@ -42,18 +42,6 @@ impl<'data, Elf: FileHeader> AttributesSection<'data, Elf> {
 
 }
 
-    /// Return an iterator over the subsections.
-    pub fn subsections(&self) -> Result<AttributesSubsectionIterator<'data, Elf>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// An iterator for the subsections in an [`AttributesSection`].
@@ -134,18 +122,7 @@ impl<'data, Elf: FileHeader> AttributesSubsection<'data, Elf> {
 
 }
 
-    /// Return the vendor name of the attributes subsection.
-    pub fn vendor(&self) -> &'data [u8] { unreachable!() 
 
-}
-
-    /// Return an iterator over the sub-subsections.
-    pub fn subsubsections(&self) -> AttributesSubsubsectionIterator<'data, Elf> { unreachable!() 
-
-
-
-
-}
 }
 
 /// An iterator for the sub-subsections in an [`AttributesSubsection`].
@@ -244,29 +221,9 @@ impl<'data> AttributesSubsubsection<'data> {
 
 }
 
-    /// Return the data containing the indices.
-    pub fn indices_data(&self) -> &'data [u8] { unreachable!() 
 
-}
 
-    /// Return the indices.
-    ///
-    /// This will be section indices if the tag is `Tag_Section`,
-    /// or symbol indices if the tag is `Tag_Symbol`,
-    /// and otherwise it will be empty.
-    pub fn indices(&self) -> AttributeIndexIterator<'data> { unreachable!() 
 
-}
-
-    /// Return the data containing the attributes.
-    pub fn attributes_data(&self) -> &'data [u8] { unreachable!() 
-
-}
-
-    /// Return a parser for the data containing the attributes.
-    pub fn attributes(&self) -> AttributeReader<'data> { unreachable!() 
-
-}
 }
 
 /// An iterator over the indices in an [`AttributesSubsubsection`].
@@ -317,24 +274,6 @@ pub struct AttributeReader<'data> {
 }
 
 impl<'data> AttributeReader<'data> {
-    /// Parse a tag.
-    pub fn read_tag(&mut self) -> Result<Option<u64>> { unreachable!() 
 
 
-
-
-
-}
-
-    /// Parse an integer value.
-    pub fn read_integer(&mut self) -> Result<u64> { unreachable!() 
-
-
-}
-
-    /// Parse a string value.
-    pub fn read_string(&mut self) -> Result<&'data [u8]> { unreachable!() 
-
-
-}
 }

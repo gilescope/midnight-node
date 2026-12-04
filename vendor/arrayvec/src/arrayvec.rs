@@ -180,56 +180,7 @@ impl<T, const CAP: usize> ArrayVec<T, CAP> {
 
 }
 
-    /// Push `element` to the end of the vector.
-    ///
-    /// Return `Ok` if the push succeeds, or return an error if the vector
-    /// is already full.
-    ///
-    /// ```
-    /// use arrayvec::ArrayVec;
-    ///
-    /// let mut array = ArrayVec::<_, 2>::new();
-    ///
-    /// let push1 = array.try_push(1);
-    /// let push2 = array.try_push(2);
-    ///
-    /// assert!(push1.is_ok());
-    /// assert!(push2.is_ok());
-    ///
-    /// assert_eq!(&array[..], &[1, 2]);
-    ///
-    /// let overflow = array.try_push(3);
-    ///
-    /// assert!(overflow.is_err());
-    /// ```
-    pub fn try_push(&mut self, element: T) -> Result<(), CapacityError<T>> { unreachable!() 
 
-}
-
-    /// Push `element` to the end of the vector without checking the capacity.
-    ///
-    /// It is up to the caller to ensure the capacity of the vector is
-    /// sufficiently large.
-    ///
-    /// This method uses *debug assertions* to check that the arrayvec is not full.
-    ///
-    /// ```
-    /// use arrayvec::ArrayVec;
-    ///
-    /// let mut array = ArrayVec::<_, 2>::new();
-    ///
-    /// if array.len() + 2 <= array.capacity() {
-    ///     unsafe {
-    ///         array.push_unchecked(1);
-    ///         array.push_unchecked(2);
-    ///     }
-    /// }
-    ///
-    /// assert_eq!(&array[..], &[1, 2]);
-    /// ```
-    pub unsafe fn push_unchecked(&mut self, element: T) { unreachable!() 
-
-}
 
     /// Shortens the vector, keeping the first `len` elements and dropping
     /// the rest.
@@ -256,10 +207,6 @@ impl<T, const CAP: usize> ArrayVec<T, CAP> {
 }
 
 
-    /// Get pointer to where element at `index` would be
-    unsafe fn get_unchecked_ptr(&mut self, index: usize) -> *mut T { unreachable!() 
-
-}
 
     /// Insert `element` at position `index`.
     ///
@@ -286,51 +233,6 @@ impl<T, const CAP: usize> ArrayVec<T, CAP> {
 
 }
 
-    /// Insert `element` at position `index`.
-    ///
-    /// Shift up all elements after `index`; the `index` must be less than
-    /// or equal to the length.
-    ///
-    /// Returns an error if vector is already at full capacity.
-    ///
-    /// ***Panics*** `index` is out of bounds.
-    ///
-    /// ```
-    /// use arrayvec::ArrayVec;
-    ///
-    /// let mut array = ArrayVec::<_, 2>::new();
-    ///
-    /// assert!(array.try_insert(0, "x").is_ok());
-    /// assert!(array.try_insert(0, "y").is_ok());
-    /// assert!(array.try_insert(0, "z").is_err());
-    /// assert_eq!(&array[..], &["y", "x"]);
-    ///
-    /// ```
-    pub fn try_insert(&mut self, index: usize, element: T) -> Result<(), CapacityError<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Remove the last element in the vector and return it.
     ///
@@ -376,31 +278,6 @@ impl<T, const CAP: usize> ArrayVec<T, CAP> {
 
 }
 
-    /// Remove the element at `index` and swap the last element into its place.
-    ///
-    /// This is a checked version of `.swap_remove`.  
-    /// This operation is O(1).
-    ///
-    /// Return `Some(` *element* `)` if the index is in bounds, else `None`.
-    ///
-    /// ```
-    /// use arrayvec::ArrayVec;
-    ///
-    /// let mut array = ArrayVec::from([1, 2, 3]);
-    ///
-    /// assert_eq!(array.swap_pop(0), Some(1));
-    /// assert_eq!(&array[..], &[3, 2]);
-    ///
-    /// assert_eq!(array.swap_pop(10), None);
-    /// ```
-    pub fn swap_pop(&mut self, index: usize) -> Option<T> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Remove the element at `index` and shift down the following elements.
     ///
@@ -424,29 +301,6 @@ impl<T, const CAP: usize> ArrayVec<T, CAP> {
 
 }
 
-    /// Remove the element at `index` and shift down the following elements.
-    ///
-    /// This is a checked version of `.remove(index)`. Returns `None` if there
-    /// is no element at `index`. Otherwise, return the element inside `Some`.
-    ///
-    /// ```
-    /// use arrayvec::ArrayVec;
-    ///
-    /// let mut array = ArrayVec::from([1, 2, 3]);
-    ///
-    /// assert!(array.pop_at(0).is_some());
-    /// assert_eq!(&array[..], &[2, 3]);
-    ///
-    /// assert!(array.pop_at(2).is_none());
-    /// assert!(array.pop_at(10).is_none());
-    /// ```
-    pub fn pop_at(&mut self, index: usize) -> Option<T> { unreachable!() 
-
-
-
-
-
-}
 
     /// Retains only the elements specified by the predicate.
     ///
@@ -548,41 +402,6 @@ impl<T, const CAP: usize> ArrayVec<T, CAP> {
 
 }
 
-    /// Copy all elements from the slice and append to the `ArrayVec`.
-    ///
-    /// ```
-    /// use arrayvec::ArrayVec;
-    ///
-    /// let mut vec: ArrayVec<usize, 10> = ArrayVec::new();
-    /// vec.push(1);
-    /// vec.try_extend_from_slice(&[2, 3]).unwrap();
-    /// assert_eq!(&vec[..], &[1, 2, 3]);
-    /// ```
-    ///
-    /// # Errors
-    ///
-    /// This method will return an error if the capacity left (see
-    /// [`remaining_capacity`]) is smaller then the length of the provided
-    /// slice.
-    ///
-    /// [`remaining_capacity`]: #method.remaining_capacity
-    pub fn try_extend_from_slice(&mut self, other: &[T]) -> Result<(), CapacityError>
-        where T: Copy,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Create a draining iterator that removes the specified range in the vector
     /// and yields the removed items from start to end. The element range is
@@ -629,26 +448,6 @@ impl<T, const CAP: usize> ArrayVec<T, CAP> {
 
 }
 
-    fn drain_range(&mut self, start: usize, end: usize) -> Drain<T, CAP>
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Return the inner fixed size array, if it is full to its capacity.
     ///
@@ -662,29 +461,7 @@ impl<T, const CAP: usize> ArrayVec<T, CAP> {
 
 }
 
-    /// Return the inner fixed size array.
-    ///
-    /// Safety:
-    /// This operation is safe if and only if length equals capacity.
-    pub unsafe fn into_inner_unchecked(self) -> [T; CAP] { unreachable!() 
 
-
-
-
-}
-
-    /// Returns the ArrayVec, replacing the original with a new empty ArrayVec.
-    ///
-    /// ```
-    /// use arrayvec::ArrayVec;
-    ///
-    /// let mut v = ArrayVec::from([0, 1, 2, 3]);
-    /// assert_eq!([0, 1, 2, 3], v.take().into_inner().unwrap());
-    /// assert!(v.is_empty());
-    /// ```
-    pub fn take(&mut self) -> Self  { unreachable!() 
-
-}
 
     /// Return a slice containing all elements of the vector.
     pub fn as_slice(&self) -> &[T] { unreachable!() 
@@ -1062,78 +839,11 @@ impl<T, const CAP: usize> Extend<T> for ArrayVec<T, CAP> {
 }
 }
 
-#[inline(never)]
-#[cold]
-#[track_caller]
-fn extend_panic() { unreachable!() 
-
-}
 
 impl<T, const CAP: usize> ArrayVec<T, CAP> {
-    /// Extend the arrayvec from the iterable.
-    ///
-    /// ## Safety
-    ///
-    /// Unsafe because if CHECK is false, the length of the input is not checked.
-    /// The caller must ensure the length of the input fits in the capacity.
-    #[track_caller]
-    pub(crate) unsafe fn extend_from_iter<I, const CHECK: bool>(&mut self, iterable: I)
-        where I: IntoIterator<Item = T>
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 }
 
-    /// Extend the ArrayVec with clones of elements from the slice;
-    /// the length of the slice must be <= the remaining capacity in the arrayvec.
-    pub(crate) fn extend_from_slice(&mut self, slice: &[T])
-        where T: Clone
-    { unreachable!() 
-
-
-
-
-
-
-}
-}
-
-/// Rawptr add but uses arithmetic distance for ZST
-unsafe fn raw_ptr_add<T>(ptr: *mut T, offset: usize) -> *mut T { unreachable!() 
-
-
-
-
-
-
-}
 
 /// Create an `ArrayVec` from an iterator.
 /// 

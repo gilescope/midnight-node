@@ -24,11 +24,6 @@ pub struct Ss58AddressFormat {
 /// An enumeration of unique networks.
 /// Some are reserved.
 impl Ss58AddressFormat {
-	/// Custom constructor
-	#[inline]
-	pub fn custom(prefix: u16) -> Self { unreachable!() 
-
-}
 
 	/// Address prefix used on the network
 	pub const fn prefix(&self) -> u16 {

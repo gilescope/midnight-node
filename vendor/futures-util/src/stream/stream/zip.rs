@@ -39,15 +39,6 @@ impl<St1: Stream, St2: Stream> Zip<St1, St2> {
 
 }
 
-    /// Acquires a pinned mutable reference to the underlying streams that this
-    /// combinator is pulling from.
-    ///
-    /// Note that care must be taken to avoid tampering with the state of the
-    /// stream which may otherwise confuse this combinator.
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> (Pin<&mut St1>, Pin<&mut St2>) { unreachable!() 
-
-
-}
 
     /// Consumes this combinator, returning the underlying streams.
     ///

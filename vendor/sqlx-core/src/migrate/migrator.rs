@@ -81,34 +81,13 @@ impl Migrator {
 
 }
 
-    /// Specify whether applied migrations that are missing from the resolved migrations should be ignored.
-    pub fn set_ignore_missing(&mut self, ignore_missing: bool) -> &Self { unreachable!() 
 
-
-}
-
-    /// Specify whether or not to lock the database during migration. Defaults to `true`.
-    ///
-    /// ### Warning
-    /// Disabling locking can lead to errors or data loss if multiple clients attempt to apply migrations simultaneously
-    /// without some sort of mutual exclusion.
-    ///
-    /// This should only be used if the database does not support locking, e.g. CockroachDB which talks the Postgres
-    /// protocol but does not support advisory locks used by SQLx's migrations support for Postgres.
-    pub fn set_locking(&mut self, locking: bool) -> &Self { unreachable!() 
-
-
-}
 
     /// Get an iterator over all known migrations.
     pub fn iter(&self) -> slice::Iter<'_, Migration> { unreachable!() 
 
 }
 
-    /// Check if a migration version exists.
-    pub fn version_exists(&self, version: i64) -> bool { unreachable!() 
-
-}
 
     /// Run any pending migrations against the database; and, validate previously applied migrations
     /// against the current migration source to detect accidental changes in previously-applied migrations.
@@ -138,121 +117,5 @@ impl Migrator {
 }
 
     // Getting around the annoying "implementation of `Acquire` is not general enough" error
-    #[doc(hidden)]
-    pub async fn run_direct<C>(&self, conn: &mut C) -> Result<(), MigrateError>
-    where
-        C: Migrate,
-    { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Run down migrations against the database until a specific version.
-    ///
-    /// # Examples
-    ///
-    /// ```rust,no_run
-    /// # use sqlx::migrate::MigrateError;
-    /// # fn main() -> Result<(), MigrateError> {
-    /// #     sqlx::__rt::test_block_on(async move {
-    /// use sqlx::migrate::Migrator;
-    /// use sqlx::sqlite::SqlitePoolOptions;
-    ///
-    /// let m = Migrator::new(std::path::Path::new("./migrations")).await?;
-    /// let pool = SqlitePoolOptions::new().connect("sqlite::memory:").await?;
-    /// m.undo(&pool, 4).await
-    /// #     })
-    /// # }
-    /// ```
-    pub async fn undo<'a, A>(&self, migrator: A, target: i64) -> Result<(), MigrateError>
-    where
-        A: Acquire<'a>,
-        <A::Connection as Deref>::Target: Migrate,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

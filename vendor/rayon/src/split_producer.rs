@@ -45,53 +45,12 @@ impl<'p, P, V> SplitInclusiveProducer<'p, P, V>
 where
     V: Fissile<P> + Send,
 {
-    pub(super) fn new_incl(data: V, separator: &'p P) -> Self { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<'p, P, V, const INCL: bool> SplitProducer<'p, P, V, INCL>
 where
     V: Fissile<P> + Send,
 {
-    /// Common `fold_with` implementation, integrating `SplitTerminator`'s
-    /// need to sometimes skip its final empty item.
-    pub(super) fn fold_with<F>(self, folder: F, skip_last: bool) -> F
-    where
-        F: Folder<V>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'p, P, V, const INCL: bool> UnindexedProducer for SplitProducer<'p, P, V, INCL>

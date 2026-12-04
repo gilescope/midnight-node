@@ -70,247 +70,28 @@ pub const MIN_DATE: Date<Utc> = Date::<Utc>::MIN_UTC;
 pub const MAX_DATE: Date<Utc> = Date::<Utc>::MAX_UTC;
 
 impl<Tz: TimeZone> Date<Tz> {
-    /// Makes a new `Date` with given *UTC* date and offset.
-    /// The local date should be constructed via the `TimeZone` trait.
-    #[inline]
-    #[must_use]
-    pub fn from_utc(date: NaiveDate, offset: Tz::Offset) -> Date<Tz> { unreachable!() 
-
-}
-
-    /// Makes a new `DateTime` from the current date and given `NaiveTime`.
-    /// The offset in the current date is preserved.
-    ///
-    /// Returns `None` on invalid datetime.
-    #[inline]
-    #[must_use]
-    pub fn and_time(&self, time: NaiveTime) -> Option<DateTime<Tz>> { unreachable!() 
 
 
-}
-
-    /// Makes a new `DateTime` from the current date, hour, minute and second.
-    /// The offset in the current date is preserved.
-    ///
-    /// Panics on invalid hour, minute and/or second.
-    #[deprecated(since = "0.4.23", note = "Use and_hms_opt() instead")]
-    #[inline]
-    #[must_use]
-    pub fn and_hms(&self, hour: u32, min: u32, sec: u32) -> DateTime<Tz> { unreachable!() 
-
-}
-
-    /// Makes a new `DateTime` from the current date, hour, minute and second.
-    /// The offset in the current date is preserved.
-    ///
-    /// Returns `None` on invalid hour, minute and/or second.
-    #[inline]
-    #[must_use]
-    pub fn and_hms_opt(&self, hour: u32, min: u32, sec: u32) -> Option<DateTime<Tz>> { unreachable!() 
-
-}
-
-    /// Makes a new `DateTime` from the current date, hour, minute, second and millisecond.
-    /// The millisecond part can exceed 1,000 in order to represent the leap second.
-    /// The offset in the current date is preserved.
-    ///
-    /// Panics on invalid hour, minute, second and/or millisecond.
-    #[deprecated(since = "0.4.23", note = "Use and_hms_milli_opt() instead")]
-    #[inline]
-    #[must_use]
-    pub fn and_hms_milli(&self, hour: u32, min: u32, sec: u32, milli: u32) -> DateTime<Tz> { unreachable!() 
-
-}
-
-    /// Makes a new `DateTime` from the current date, hour, minute, second and millisecond.
-    /// The millisecond part can exceed 1,000 in order to represent the leap second.
-    /// The offset in the current date is preserved.
-    ///
-    /// Returns `None` on invalid hour, minute, second and/or millisecond.
-    #[inline]
-    #[must_use]
-    pub fn and_hms_milli_opt(
-        &self,
-        hour: u32,
-        min: u32,
-        sec: u32,
-        milli: u32,
-    ) -> Option<DateTime<Tz>> { unreachable!() 
-
-}
-
-    /// Makes a new `DateTime` from the current date, hour, minute, second and microsecond.
-    /// The microsecond part can exceed 1,000,000 in order to represent the leap second.
-    /// The offset in the current date is preserved.
-    ///
-    /// Panics on invalid hour, minute, second and/or microsecond.
-    #[deprecated(since = "0.4.23", note = "Use and_hms_micro_opt() instead")]
-    #[inline]
-    #[must_use]
-    pub fn and_hms_micro(&self, hour: u32, min: u32, sec: u32, micro: u32) -> DateTime<Tz> { unreachable!() 
-
-}
-
-    /// Makes a new `DateTime` from the current date, hour, minute, second and microsecond.
-    /// The microsecond part can exceed 1,000,000 in order to represent the leap second.
-    /// The offset in the current date is preserved.
-    ///
-    /// Returns `None` on invalid hour, minute, second and/or microsecond.
-    #[inline]
-    #[must_use]
-    pub fn and_hms_micro_opt(
-        &self,
-        hour: u32,
-        min: u32,
-        sec: u32,
-        micro: u32,
-    ) -> Option<DateTime<Tz>> { unreachable!() 
-
-}
-
-    /// Makes a new `DateTime` from the current date, hour, minute, second and nanosecond.
-    /// The nanosecond part can exceed 1,000,000,000 in order to represent the leap second.
-    /// The offset in the current date is preserved.
-    ///
-    /// Panics on invalid hour, minute, second and/or nanosecond.
-    #[deprecated(since = "0.4.23", note = "Use and_hms_nano_opt() instead")]
-    #[inline]
-    #[must_use]
-    pub fn and_hms_nano(&self, hour: u32, min: u32, sec: u32, nano: u32) -> DateTime<Tz> { unreachable!() 
-
-}
-
-    /// Makes a new `DateTime` from the current date, hour, minute, second and nanosecond.
-    /// The nanosecond part can exceed 1,000,000,000 in order to represent the leap second.
-    /// The offset in the current date is preserved.
-    ///
-    /// Returns `None` on invalid hour, minute, second and/or nanosecond.
-    #[inline]
-    #[must_use]
-    pub fn and_hms_nano_opt(
-        &self,
-        hour: u32,
-        min: u32,
-        sec: u32,
-        nano: u32,
-    ) -> Option<DateTime<Tz>> { unreachable!() 
-
-}
-
-    /// Makes a new `Date` for the next date.
-    ///
-    /// Panics when `self` is the last representable date.
-    #[deprecated(since = "0.4.23", note = "Use succ_opt() instead")]
-    #[inline]
-    #[must_use]
-    pub fn succ(&self) -> Date<Tz> { unreachable!() 
-
-}
-
-    /// Makes a new `Date` for the next date.
-    ///
-    /// Returns `None` when `self` is the last representable date.
-    #[inline]
-    #[must_use]
-    pub fn succ_opt(&self) -> Option<Date<Tz>> { unreachable!() 
-
-}
-
-    /// Makes a new `Date` for the prior date.
-    ///
-    /// Panics when `self` is the first representable date.
-    #[deprecated(since = "0.4.23", note = "Use pred_opt() instead")]
-    #[inline]
-    #[must_use]
-    pub fn pred(&self) -> Date<Tz> { unreachable!() 
-
-}
-
-    /// Makes a new `Date` for the prior date.
-    ///
-    /// Returns `None` when `self` is the first representable date.
-    #[inline]
-    #[must_use]
-    pub fn pred_opt(&self) -> Option<Date<Tz>> { unreachable!() 
-
-}
-
-    /// Retrieves an associated offset from UTC.
-    #[inline]
-    #[must_use]
-    pub fn offset(&self) -> &Tz::Offset { unreachable!() 
-
-}
-
-    /// Retrieves an associated time zone.
-    #[inline]
-    #[must_use]
-    pub fn timezone(&self) -> Tz { unreachable!() 
-
-}
-
-    /// Changes the associated time zone.
-    /// This does not change the actual `Date` (but will change the string representation).
-    #[inline]
-    #[must_use]
-    pub fn with_timezone<Tz2: TimeZone>(&self, tz: &Tz2) -> Date<Tz2> { unreachable!() 
-
-}
-
-    /// Adds given `TimeDelta` to the current date.
-    ///
-    /// Returns `None` when it will result in overflow.
-    #[inline]
-    #[must_use]
-    pub fn checked_add_signed(self, rhs: TimeDelta) -> Option<Date<Tz>> { unreachable!() 
 
 
-}
-
-    /// Subtracts given `TimeDelta` from the current date.
-    ///
-    /// Returns `None` when it will result in overflow.
-    #[inline]
-    #[must_use]
-    pub fn checked_sub_signed(self, rhs: TimeDelta) -> Option<Date<Tz>> { unreachable!() 
 
 
-}
 
-    /// Subtracts another `Date` from the current date.
-    /// Returns a `TimeDelta` of integral numbers.
-    ///
-    /// This does not overflow or underflow at all,
-    /// as all possible output fits in the range of `TimeDelta`.
-    #[inline]
-    #[must_use]
-    pub fn signed_duration_since<Tz2: TimeZone>(self, rhs: Date<Tz2>) -> TimeDelta { unreachable!() 
 
-}
 
-    /// Returns a view to the naive UTC date.
-    #[inline]
-    #[must_use]
-    pub fn naive_utc(&self) -> NaiveDate { unreachable!() 
 
-}
 
-    /// Returns a view to the naive local date.
-    ///
-    /// This is technically the same as [`naive_utc`](#method.naive_utc)
-    /// because the offset is restricted to never exceed one day,
-    /// but provided for the consistency.
-    #[inline]
-    #[must_use]
-    pub fn naive_local(&self) -> NaiveDate { unreachable!() 
 
-}
 
-    /// Returns the number of whole years from the given `base` until `self`.
-    #[must_use]
-    pub fn years_since(&self, base: Self) -> Option<u32> { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
 
     /// The minimum possible `Date`.
     pub const MIN_UTC: Date<Utc> = Date { date: NaiveDate::MIN, offset: Utc };
@@ -318,13 +99,6 @@ impl<Tz: TimeZone> Date<Tz> {
     pub const MAX_UTC: Date<Utc> = Date { date: NaiveDate::MAX, offset: Utc };
 }
 
-/// Maps the local date to other date with given conversion function.
-fn map_local<Tz: TimeZone, F>(d: &Date<Tz>, mut f: F) -> Option<Date<Tz>>
-where
-    F: FnMut(NaiveDate) -> Option<NaiveDate>,
-{ unreachable!() 
-
-}
 
 impl<Tz: TimeZone> Date<Tz>
 where

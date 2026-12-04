@@ -67,10 +67,6 @@ impl<'d> Serializer<'d> {
         Self { buf, style, table }
     }
 
-    fn end(self) -> Result<&'d mut Buffer, Error> { unreachable!() 
-
-
-}
 }
 
 impl<'d> serde_core::ser::Serializer for Serializer<'d> {

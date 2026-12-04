@@ -458,13 +458,6 @@ fn get_global() -> &'static Dispatch {
 pub(crate) struct Registrar(Kind<Weak<dyn Subscriber + Send + Sync>>);
 
 impl Dispatch {
-    /// Returns a new `Dispatch` that discards events and spans.
-    #[inline]
-    pub fn none() -> Self { unreachable!() 
-
-
-
-}
 
     /// Returns a `Dispatch` that forwards to the given [`Subscriber`].
     ///
@@ -485,25 +478,6 @@ impl Dispatch {
         Registrar(self.subscriber.downgrade())
     }
 
-    /// Creates a [`WeakDispatch`] from this `Dispatch`.
-    ///
-    /// A [`WeakDispatch`] is similar to a [`Dispatch`], but it does not prevent
-    /// the underlying [`Subscriber`] from being dropped. Instead, it only permits
-    /// access while other references to the `Subscriber` exist. This is equivalent
-    /// to the standard library's [`Arc::downgrade`] method, but for `Dispatch`
-    /// rather than `Arc`.
-    ///
-    /// The primary use for creating a [`WeakDispatch`] is to allow a `Subscriber`
-    /// to hold a cyclical reference to itself without creating a memory leak.
-    /// See [here] for details.
-    ///
-    /// [`Arc::downgrade`]: std::sync::Arc::downgrade
-    /// [here]: Subscriber#avoiding-memory-leaks
-    pub fn downgrade(&self) -> WeakDispatch { unreachable!() 
-
-
-
-}
 
     #[inline(always)]
     pub(crate) fn subscriber(&self) -> &(dyn Subscriber + Send + Sync) {
@@ -652,34 +626,6 @@ impl Dispatch {
         self.subscriber().clone_span(id)
     }
 
-    /// Notifies the subscriber that a [span ID] has been dropped.
-    ///
-    /// This function must only be called with span IDs that were returned by
-    /// this `Dispatch`'s [`new_span`] function. The `tracing` crate upholds
-    /// this guarantee and any other libraries implementing instrumentation APIs
-    /// must as well.
-    ///
-    /// This calls the [`drop_span`] function on the [`Subscriber`] that this
-    /// `Dispatch` forwards to.
-    ///
-    /// <pre class="compile_fail" style="white-space:normal;font:inherit;">
-    ///     <strong>Deprecated</strong>: The <a href="#method.try_close"><code>
-    ///     try_close</code></a> method is functionally identical, but returns
-    ///     <code>true</code> if the span is now closed. It should be used
-    ///     instead of this method.
-    /// </pre>
-    ///
-    /// [span ID]: super::span::Id
-    /// [`Subscriber`]: super::subscriber::Subscriber
-    /// [`drop_span`]: super::subscriber::Subscriber::drop_span
-    /// [`new_span`]: super::subscriber::Subscriber::new_span
-    /// [`try_close`]: Self::try_close()
-    #[inline]
-    #[deprecated(since = "0.1.2", note = "use `Dispatch::try_close` instead")]
-    pub fn drop_span(&self, id: span::Id) { unreachable!() 
-
-
-}
 
     /// Notifies the subscriber that a [span ID] has been dropped, and returns
     /// `true` if there are now 0 IDs referring to that span.
@@ -711,12 +657,6 @@ impl Dispatch {
         self.subscriber().current_span()
     }
 
-    /// Returns `true` if this `Dispatch` forwards to a `Subscriber` of type
-    /// `T`.
-    #[inline]
-    pub fn is<T: Any>(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns some reference to the `Subscriber` this `Dispatch` forwards to
     /// if it is of type `T`, or `None` if it isn't.
@@ -761,29 +701,6 @@ where
 // === impl WeakDispatch ===
 
 impl WeakDispatch {
-    /// Attempts to upgrade this `WeakDispatch` to a [`Dispatch`].
-    ///
-    /// Returns `None` if the referenced `Dispatch` has already been dropped.
-    ///
-    /// ## Examples
-    ///
-    /// ```
-    /// # use tracing_core::subscriber::NoSubscriber;
-    /// # use tracing_core::dispatcher::Dispatch;
-    /// let strong = Dispatch::new(NoSubscriber::default());
-    /// let weak = strong.downgrade();
-    ///
-    /// // The strong here keeps it alive, so we can still access the object.
-    /// assert!(weak.upgrade().is_some());
-    ///
-    /// drop(strong); // But not any more.
-    /// assert!(weak.upgrade().is_none());
-    /// ```
-    pub fn upgrade(&self) -> Option<Dispatch> { unreachable!() 
-
-
-
-}
 }
 
 impl fmt::Debug for WeakDispatch {

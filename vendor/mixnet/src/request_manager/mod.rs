@@ -125,56 +125,7 @@ impl<C, R: Request<Context = C>> RequestManager<R> {
 
 }
 
-	/// Update the current session index and phase. This should be called after
-	/// [`Mixnet::set_session_status`]. This may post messages to `mixnet`.
-	pub fn update_session_status<X>(
-		&mut self,
-		mixnet: &mut Mixnet<X>,
-		ns: &dyn NetworkStatus,
-		context: &C,
-	) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Returns `true` iff there is space for another request.
-	pub fn has_space(&self) -> bool { unreachable!() 
-
-
-
-}
 
 	/// Insert a request. This should only be called if there is space (see
 	/// [`has_space`](Self::has_space)). This may post messages to `mixnet`.
@@ -307,22 +258,6 @@ impl<C, R: Request<Context = C>> RequestManager<R> {
 
 
 
-	/// Attempt to post messages from the internal post queues to `mixnet`. This should be called
-	/// when the
-	/// [`SPACE_IN_AUTHORED_PACKET_QUEUE`](super::core::Events::SPACE_IN_AUTHORED_PACKET_QUEUE)
-	/// event fires.
-	pub fn process_post_queues<X>(
-		&mut self,
-		mixnet: &mut Mixnet<X>,
-		ns: &dyn NetworkStatus,
-		context: &C,
-	) { unreachable!() 
-
-
-
-
-
-}
 
 	
 
@@ -337,90 +272,7 @@ impl<C, R: Request<Context = C>> RequestManager<R> {
 
 
 
-	fn retry<X>(
-		&mut self,
-		mut state: RequestState<R>,
-		mixnet: &mut Mixnet<X>,
-		ns: &dyn NetworkStatus,
-		context: &C,
-	) { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Returns the next instant at which [`pop_next_retry`](Self::pop_next_retry) should be
-	/// called.
-	pub fn next_retry_deadline(&self) -> Option<Instant> { unreachable!() 
-
-}
-
-	/// Pop the next request from the internal retry queue. This should be called whenever the
-	/// deadline returned by [`next_retry_deadline`](Self::next_retry_deadline) is reached. This
-	/// may post messages to `mixnet`. Returns `false` if the internal retry queue is empty.
-	pub fn pop_next_retry<X>(
-		&mut self,
-		mixnet: &mut Mixnet<X>,
-		ns: &dyn NetworkStatus,
-		context: &C,
-	) -> bool { unreachable!() 
-
-
-
-
-
-
-
-}
-
-	/// Returns `true` if the next retry deadline (see
-	/// [`next_retry_deadline`](Self::next_retry_deadline)) has changed since the last call.
-	pub fn next_retry_deadline_changed(&mut self) -> bool { unreachable!() 
-
-
-
-}
 }

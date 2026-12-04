@@ -31,20 +31,6 @@ impl<T> Frame<T> {
         }
     }
 
-    /// Maps this frame's data to a different type.
-    pub fn map_data<F, D>(self, f: F) -> Frame<D>
-    where
-        F: FnOnce(T) -> D,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Returns whether this is a DATA frame.
     pub fn is_data(&self) -> bool {
@@ -72,15 +58,6 @@ impl<T> Frame<T> {
         }
     }
 
-    /// If this is a DATA frame, returns a mutable reference to it.
-    ///
-    /// Returns `None` if not a DATA frame.
-    pub fn data_mut(&mut self) -> Option<&mut T> { unreachable!() 
-
-
-
-
-}
 
     /// Returns whether this is a trailers frame.
     pub fn is_trailers(&self) -> bool {
@@ -98,23 +75,5 @@ impl<T> Frame<T> {
         }
     }
 
-    /// If this is a trailers frame, returns a reference to it.
-    ///
-    /// Returns `None` if not a trailers frame.
-    pub fn trailers_ref(&self) -> Option<&HeaderMap> { unreachable!() 
 
-
-
-
-}
-
-    /// If this is a trailers frame, returns a mutable reference to it.
-    ///
-    /// Returns `None` if not a trailers frame.
-    pub fn trailers_mut(&mut self) -> Option<&mut HeaderMap> { unreachable!() 
-
-
-
-
-}
 }

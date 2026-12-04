@@ -99,10 +99,6 @@ impl<F: PrimeField> AssignedByte<F> {
 
 
 
-    /// Gets the inner cell of an assigned byte.
-    pub fn cell(&self) -> Cell { unreachable!() 
-
-}
 
     /// Gets the inner value of an assigned byte.
     pub fn value(&self) -> Value<Byte> { unreachable!() 

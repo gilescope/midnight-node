@@ -267,35 +267,3 @@ impl<'de> serde_core::de::IntoDeserializer<'de, Error> for Spanned<DeValue<'de>>
 }
 }
 
-pub(crate) fn validate_struct_keys(
-    table: &DeTable<'_>,
-    fields: &'static [&'static str],
-) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

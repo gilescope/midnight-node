@@ -34,19 +34,7 @@ impl Table {
         Default::default()
     }
 
-    pub(crate) fn with_pos(doc_position: Option<isize>) -> Self { unreachable!() 
 
-
-
-
-}
-
-    pub(crate) fn with_pairs(items: KeyValuePairs) -> Self { unreachable!() 
-
-
-
-
-}
 
     /// Convert to an inline table
     pub fn into_inline_table(mut self) -> InlineTable {
@@ -163,46 +151,7 @@ impl Table {
         }
     }
 
-    /// Sort [Key]/[Value]-pairs of the table using the using the comparison function `compare`
-    ///
-    /// The comparison function receives two key and value pairs to compare (you can sort by keys or
-    /// values or their combination as needed).
-    ///
-    /// <div class="warning">
-    ///
-    /// This sorts the syntactic table (everything under the `[header]`) and not the logical map of
-    /// key-value pairs.
-    /// This does not affect the order of [sub-tables][Table] or [sub-arrays][crate::ArrayOfTables].
-    /// This is not recursive.
-    ///
-    /// </div>
-    pub fn sort_values_by<F>(&mut self, mut compare: F)
-    where
-        F: FnMut(&Key, &Item, &Key, &Item) -> std::cmp::Ordering,
-    { unreachable!() 
 
-}
-
-    fn sort_values_by_internal<F>(&mut self, compare: &mut F)
-    where
-        F: FnMut(&Key, &Item, &Key, &Item) -> std::cmp::Ordering,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// If a table has no key/value pairs and implicit, it will not be displayed.
     ///
@@ -260,15 +209,7 @@ impl Table {
 
 }
 
-    /// Returns the surrounding whitespace
-    pub fn decor_mut(&mut self) -> &mut Decor { unreachable!() 
 
-}
-
-    /// Returns the decor associated with a given key of the table.
-    pub fn decor(&self) -> &Decor { unreachable!() 
-
-}
 
     /// Returns an accessor to a key's formatting
     pub fn key(&self, key: &str) -> Option<&'_ Key> {
@@ -402,32 +343,8 @@ impl Table {
         }
     }
 
-    /// Returns true if the table contains a table with the given key.
-    pub fn contains_table(&self, key: &str) -> bool { unreachable!() 
 
 
-
-
-
-}
-
-    /// Returns true if the table contains a value with the given key.
-    pub fn contains_value(&self, key: &str) -> bool { unreachable!() 
-
-
-
-
-
-}
-
-    /// Returns true if the table contains an array of tables with the given key.
-    pub fn contains_array_of_tables(&self, key: &str) -> bool { unreachable!() 
-
-
-
-
-
-}
 
     /// Inserts a key-value pair into the map.
     pub fn insert(&mut self, key: &str, item: Item) -> Option<Item> {
@@ -731,14 +648,6 @@ impl<'a> Entry<'a> {
         }
     }
 
-    /// Ensures a value is in the entry by inserting the result of the default function if empty,
-    /// and returns a mutable reference to the value in the entry.
-    pub fn or_insert_with<F: FnOnce() -> Item>(self, default: F) -> &'a mut Item { unreachable!() 
-
-
-
-
-}
 }
 
 /// A view into a single occupied location in a [`Table`].
@@ -762,11 +671,6 @@ impl<'a> OccupiedEntry<'a> {
 
 }
 
-    /// Gets a mutable reference to the entry key
-    pub fn key_mut(&mut self) -> KeyMut<'_> { unreachable!() 
-
-
-}
 
     /// Gets a reference to the value in the entry.
     pub fn get(&self) -> &Item { unreachable!() 

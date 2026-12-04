@@ -86,9 +86,6 @@ where
 }
 }
 
-fn exponential_size(size: &usize) -> Option<usize> { unreachable!() 
-
-}
 
 /// `UniformBlocks` is a parallel iterator that consumes itself as a sequence
 /// of parallel blocks of constant sizes.

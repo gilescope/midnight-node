@@ -127,35 +127,6 @@ where
         }
     }
 
-    /// Updates the event formatter by applying a function to the existing event formatter.
-    ///
-    /// This sets the event formatter that the layer being built will use to record fields.
-    ///
-    /// # Examples
-    ///
-    /// Updating an event formatter:
-    ///
-    /// ```rust
-    /// let layer = tracing_subscriber::fmt::layer()
-    ///     .map_event_format(|e| e.compact());
-    /// # // this is necessary for type inference.
-    /// # use tracing_subscriber::Layer as _;
-    /// # let _ = layer.with_subscriber(tracing_subscriber::registry::Registry::default());
-    /// ```
-    pub fn map_event_format<E2>(self, f: impl FnOnce(E) -> E2) -> Layer<S, N, E2, W>
-    where
-        E2: FormatEvent<S, N> + 'static,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 // This needs to be a seperate impl block because they place different bounds on the type parameters.
@@ -191,43 +162,7 @@ impl<S, N, E, W> Layer<S, N, E, W> {
         }
     }
 
-    /// Borrows the [writer] for this [`Layer`].
-    ///
-    /// [writer]: MakeWriter
-    pub fn writer(&self) -> &W { unreachable!() 
 
-}
-
-    /// Mutably borrows the [writer] for this [`Layer`].
-    ///
-    /// This method is primarily expected to be used with the
-    /// [`reload::Handle::modify`](crate::reload::Handle::modify) method.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use tracing::info;
-    /// # use tracing_subscriber::{fmt,reload,Registry,prelude::*};
-    /// # fn non_blocking<T: std::io::Write>(writer: T) -> (fn() -> std::io::Stdout) {
-    /// #   std::io::stdout
-    /// # }
-    /// # fn main() {
-    /// let layer = fmt::layer().with_writer(non_blocking(std::io::stderr()));
-    /// let (layer, reload_handle) = reload::Layer::new(layer);
-    /// #
-    /// # // specifying the Registry type is required
-    /// # let _: &reload::Handle<fmt::Layer<Registry, _, _, _>, Registry> = &reload_handle;
-    /// #
-    /// info!("This will be logged to stderr");
-    /// reload_handle.modify(|layer| *layer.writer_mut() = non_blocking(std::io::stdout()));
-    /// info!("This will be logged to stdout");
-    /// # }
-    /// ```
-    ///
-    /// [writer]: MakeWriter
-    pub fn writer_mut(&mut self) -> &mut W { unreachable!() 
-
-}
 
     /// Sets whether this layer should use ANSI terminal formatting
     /// escape codes (such as colors).
@@ -241,26 +176,6 @@ impl<S, N, E, W> Layer<S, N, E, W> {
 
 }
 
-    /// Modifies how synthesized events are emitted at points in the [span
-    /// lifecycle][lifecycle].
-    ///
-    /// See [`Self::with_span_events`] for documentation on the [`FmtSpan`]
-    ///
-    /// This method is primarily expected to be used with the
-    /// [`reload::Handle::modify`](crate::reload::Handle::modify) method
-    ///
-    /// Note that using this method modifies the span configuration instantly and does not take into
-    /// account any current spans. If the previous configuration was set to capture
-    /// `FmtSpan::ALL`, for example, using this method to change to `FmtSpan::NONE` will cause an
-    /// exit event for currently entered events not to be formatted
-    ///
-    /// [lifecycle]: mod@tracing::span#the-span-lifecycle
-    pub fn set_span_events(&mut self, kind: FmtSpan) { unreachable!() 
-
-
-
-
-}
 
     /// Configures the layer to support [`libtest`'s output capturing][capturing] when used in
     /// unit tests.
@@ -296,49 +211,6 @@ impl<S, N, E, W> Layer<S, N, E, W> {
 
 }
 
-    /// Sets whether or not the formatter emits ANSI terminal escape codes
-    /// for colors and other text formatting.
-    ///
-    /// When the "ansi" crate feature flag is enabled, ANSI colors are enabled
-    /// by default unless the [`NO_COLOR`] environment variable is set to
-    /// a non-empty value.  If the [`NO_COLOR`] environment variable is set to
-    /// any non-empty value, then ANSI colors will be suppressed by default.
-    /// The [`with_ansi`] and [`set_ansi`] methods can be used to forcibly
-    /// enable ANSI colors, overriding any [`NO_COLOR`] environment variable.
-    ///
-    /// [`NO_COLOR`]: https://no-color.org/
-    ///
-    /// Enabling ANSI escapes (calling `with_ansi(true)`) requires the "ansi"
-    /// crate feature flag. Calling `with_ansi(true)` without the "ansi"
-    /// feature flag enabled will panic if debug assertions are enabled, or
-    /// print a warning otherwise.
-    ///
-    /// This method itself is still available without the feature flag. This
-    /// is to allow ANSI escape codes to be explicitly *disabled* without
-    /// having to opt-in to the dependencies required to emit ANSI formatting.
-    /// This way, code which constructs a formatter that should never emit
-    /// ANSI escape codes can ensure that they are not used, regardless of
-    /// whether or not other crates in the dependency graph enable the "ansi"
-    /// feature flag.
-    ///
-    /// [`with_ansi`]: Subscriber::with_ansi
-    /// [`set_ansi`]: Subscriber::set_ansi
-    pub fn with_ansi(self, ansi: bool) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Sets whether to write errors from [`FormatEvent`] to the writer.
     /// Defaults to true.
@@ -358,83 +230,13 @@ impl<S, N, E, W> Layer<S, N, E, W> {
         }
     }
 
-    /// Updates the [`MakeWriter`] by applying a function to the existing [`MakeWriter`].
-    ///
-    /// This sets the [`MakeWriter`] that the layer being built will use to write events.
-    ///
-    /// # Examples
-    ///
-    /// Redirect output to stderr if level is <= WARN:
-    ///
-    /// ```rust
-    /// use tracing::Level;
-    /// use tracing_subscriber::fmt::{self, writer::MakeWriterExt};
-    ///
-    /// let stderr = std::io::stderr.with_max_level(Level::WARN);
-    /// let layer = fmt::layer()
-    ///     .map_writer(move |w| stderr.or_else(w));
-    /// # // this is necessary for type inference.
-    /// # use tracing_subscriber::Layer as _;
-    /// # let _ = layer.with_subscriber(tracing_subscriber::registry::Registry::default());
-    /// ```
-    pub fn map_writer<W2>(self, f: impl FnOnce(W) -> W2) -> Layer<S, N, E, W2>
-    where
-        W2: for<'writer> MakeWriter<'writer> + 'static,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<S, N, L, T, W> Layer<S, N, format::Format<L, T>, W>
 where
     N: for<'writer> FormatFields<'writer> + 'static,
 {
-    /// Use the given [`timer`] for span and event timestamps.
-    ///
-    /// See the [`time` module] for the provided timer implementations.
-    ///
-    /// Note that using the `"time`"" feature flag enables the
-    /// additional time formatters [`UtcTime`] and [`LocalTime`], which use the
-    /// [`time` crate] to provide more sophisticated timestamp formatting
-    /// options.
-    ///
-    /// [`timer`]: super::time::FormatTime
-    /// [`time` module]: mod@super::time
-    /// [`UtcTime`]: super::time::UtcTime
-    /// [`LocalTime`]: super::time::LocalTime
-    /// [`time` crate]: https://docs.rs/time/0.3
-    pub fn with_timer<T2>(self, timer: T2) -> Layer<S, N, format::Format<L, T2>, W> { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-    /// Do not emit timestamps with spans and event.
-    pub fn without_time(self) -> Layer<S, N, format::Format<L, ()>, W> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Configures how synthesized events are emitted at points in the [span
     /// lifecycle][lifecycle].
@@ -484,86 +286,11 @@ where
         }
     }
 
-    /// Sets whether or not an event's target is displayed.
-    pub fn with_target(self, display_target: bool) -> Layer<S, N, format::Format<L, T>, W> { unreachable!() 
-
-
-
-
-}
-    /// Sets whether or not an event's [source code file path][file] is
-    /// displayed.
-    ///
-    /// [file]: tracing_core::Metadata::file
-    pub fn with_file(self, display_filename: bool) -> Layer<S, N, format::Format<L, T>, W> { unreachable!() 
-
-
-
-
-}
-
-    /// Sets whether or not an event's [source code line number][line] is
-    /// displayed.
-    ///
-    /// [line]: tracing_core::Metadata::line
-    pub fn with_line_number(
-        self,
-        display_line_number: bool,
-    ) -> Layer<S, N, format::Format<L, T>, W> { unreachable!() 
-
-
-
-
-}
-
-    /// Sets whether or not an event's level is displayed.
-    pub fn with_level(self, display_level: bool) -> Layer<S, N, format::Format<L, T>, W> { unreachable!() 
-
-
-
-
-}
-
-    /// Sets whether or not the [thread ID] of the current thread is displayed
-    /// when formatting events.
-    ///
-    /// [thread ID]: std::thread::ThreadId
-    pub fn with_thread_ids(self, display_thread_ids: bool) -> Layer<S, N, format::Format<L, T>, W> { unreachable!() 
-
-
-
-
-}
-
-    /// Sets whether or not the [name] of the current thread is displayed
-    /// when formatting events.
-    ///
-    /// [name]: std::thread#naming-threads
-    pub fn with_thread_names(
-        self,
-        display_thread_names: bool,
-    ) -> Layer<S, N, format::Format<L, T>, W> { unreachable!() 
-
-
-
-
-}
-
-    /// Sets the layer being built to use a [less verbose formatter][super::format::Compact].
-    pub fn compact(self) -> Layer<S, N, format::Format<format::Compact, T>, W>
-    where
-        N: for<'writer> FormatFields<'writer> + 'static,
-    { unreachable!() 
 
 
 
 
 
-
-
-
-
-}
 
     /// Sets the layer being built to use an [excessively pretty, human-readable formatter](crate::fmt::format::Pretty).
     #[cfg(feature = "ansi")]
@@ -661,53 +388,7 @@ impl<S, T, W> Layer<S, format::JsonFields, format::Format<format::Json, T>, W> {
 }
 
 impl<S, N, E, W> Layer<S, N, E, W> {
-    /// Sets the field formatter that the layer being built will use to record
-    /// fields.
-    pub fn fmt_fields<N2>(self, fmt_fields: N2) -> Layer<S, N2, E, W>
-    where
-        N2: for<'writer> FormatFields<'writer> + 'static,
-    { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-    /// Updates the field formatter by applying a function to the existing field formatter.
-    ///
-    /// This sets the field formatter that the layer being built will use to record fields.
-    ///
-    /// # Examples
-    ///
-    /// Updating a field formatter:
-    ///
-    /// ```rust
-    /// use tracing_subscriber::field::MakeExt;
-    /// let layer = tracing_subscriber::fmt::layer()
-    ///     .map_fmt_fields(|f| f.debug_alt());
-    /// # // this is necessary for type inference.
-    /// # use tracing_subscriber::Layer as _;
-    /// # let _ = layer.with_subscriber(tracing_subscriber::registry::Registry::default());
-    /// ```
-    pub fn map_fmt_fields<N2>(self, f: impl FnOnce(N) -> N2) -> Layer<S, N2, E, W>
-    where
-        N2: for<'writer> FormatFields<'writer> + 'static,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<S> Default for Layer<S> {
@@ -1060,58 +741,9 @@ where
     S: Subscriber + for<'lookup> LookupSpan<'lookup>,
     N: for<'writer> FormatFields<'writer> + 'static,
 {
-    /// Visits every span in the current context with a closure.
-    ///
-    /// The provided closure will be called first with the current span,
-    /// and then with that span's parent, and then that span's parent,
-    /// and so on until a root span is reached.
-    pub fn visit_spans<E, F>(&self, mut f: F) -> Result<(), E>
-    where
-        F: FnMut(&SpanRef<'_, S>) -> Result<(), E>,
-    { unreachable!() 
 
 
 
-
-
-
-
-}
-
-    /// Returns metadata for the span with the given `id`, if it exists.
-    ///
-    /// If this returns `None`, then no span exists for that ID (either it has
-    /// closed or the ID is invalid).
-    #[inline]
-    pub fn metadata(&self, id: &Id) -> Option<&'static Metadata<'static>>
-    where
-        S: for<'lookup> LookupSpan<'lookup>,
-    { unreachable!() 
-
-}
-
-    /// Returns [stored data] for the span with the given `id`, if it exists.
-    ///
-    /// If this returns `None`, then no span exists for that ID (either it has
-    /// closed or the ID is invalid).
-    ///
-    /// [stored data]: crate::registry::SpanRef
-    #[inline]
-    pub fn span(&self, id: &Id) -> Option<SpanRef<'_, S>>
-    where
-        S: for<'lookup> LookupSpan<'lookup>,
-    { unreachable!() 
-
-}
-
-    /// Returns `true` if an active span exists for the given `Id`.
-    #[inline]
-    pub fn exists(&self, id: &Id) -> bool
-    where
-        S: for<'lookup> LookupSpan<'lookup>,
-    { unreachable!() 
-
-}
 
     /// Returns [stored data] for the span that the wrapped subscriber considers
     /// to be the current.
@@ -1127,97 +759,10 @@ where
         self.ctx.lookup_current()
     }
 
-    /// Returns the current span for this formatter.
-    pub fn current_span(&self) -> Current { unreachable!() 
 
-}
 
-    /// Returns [stored data] for the parent span of the event currently being
-    /// formatted.
-    ///
-    /// If the event has a contextual parent, this will return the current span. If
-    /// the event has an explicit parent span, this will return that span. If
-    /// the event does not have a parent span, this will return `None`.
-    ///
-    /// [stored data]: SpanRef
-    pub fn parent_span(&self) -> Option<SpanRef<'_, S>> { unreachable!() 
 
-}
 
-    /// Returns an iterator over the [stored data] for all the spans in the
-    /// current context, starting with the specified span and ending with the
-    /// root of the trace tree and ending with the current span.
-    ///
-    /// This is equivalent to the [`Context::span_scope`] method.
-    ///
-    /// <div class="information">
-    ///     <div class="tooltip ignore" style="">ⓘ<span class="tooltiptext">Note</span></div>
-    /// </div>
-    /// <div class="example-wrap" style="display:inline-block">
-    /// <pre class="ignore" style="white-space:normal;font:inherit;">
-    /// <strong>Note</strong>: Compared to <a href="#method.scope"><code>scope</code></a> this
-    /// returns the spans in reverse order (from leaf to root). Use
-    /// <a href="../registry/struct.Scope.html#method.from_root"><code>Scope::from_root</code></a>
-    /// in case root-to-leaf ordering is desired.
-    /// </pre></div>
-    ///
-    /// <div class="example-wrap" style="display:inline-block">
-    /// <pre class="ignore" style="white-space:normal;font:inherit;">
-    /// <strong>Note</strong>: This requires the wrapped subscriber to implement the
-    /// <a href="../registry/trait.LookupSpan.html"><code>LookupSpan</code></a> trait.
-    /// See the documentation on <a href="./struct.Context.html"><code>Context</code>'s
-    /// declaration</a> for details.
-    /// </pre></div>
-    ///
-    /// [stored data]: crate::registry::SpanRef
-    pub fn span_scope(&self, id: &Id) -> Option<registry::Scope<'_, S>>
-    where
-        S: for<'lookup> LookupSpan<'lookup>,
-    { unreachable!() 
-
-}
-
-    /// Returns an iterator over the [stored data] for all the spans in the
-    /// event's span context, starting with its parent span and ending with the
-    /// root of the trace tree.
-    ///
-    /// This is equivalent to calling the [`Context::event_scope`] method and
-    /// passing the event currently being formatted.
-    ///
-    /// <div class="example-wrap" style="display:inline-block">
-    /// <pre class="ignore" style="white-space:normal;font:inherit;">
-    /// <strong>Note</strong>: Compared to <a href="#method.scope"><code>scope</code></a> this
-    /// returns the spans in reverse order (from leaf to root). Use
-    /// <a href="../registry/struct.Scope.html#method.from_root"><code>Scope::from_root</code></a>
-    /// in case root-to-leaf ordering is desired.
-    /// </pre></div>
-    ///
-    /// <div class="example-wrap" style="display:inline-block">
-    /// <pre class="ignore" style="white-space:normal;font:inherit;">
-    /// <strong>Note</strong>: This requires the wrapped subscriber to implement the
-    /// <a href="../registry/trait.LookupSpan.html"><code>LookupSpan</code></a> trait.
-    /// See the documentation on <a href="./struct.Context.html"><code>Context</code>'s
-    /// declaration</a> for details.
-    /// </pre></div>
-    ///
-    /// [stored data]: crate::registry::SpanRef
-    pub fn event_scope(&self) -> Option<registry::Scope<'_, S>>
-    where
-        S: for<'lookup> registry::LookupSpan<'lookup>,
-    { unreachable!() 
-
-}
-
-    /// Returns the [field formatter] configured by the subscriber invoking
-    /// `format_event`.
-    ///
-    /// The event formatter may use the returned field formatter to format the
-    /// fields of any events it records.
-    ///
-    /// [field formatter]: FormatFields
-    pub fn field_format(&self) -> &N { unreachable!() 
-
-}
 }
 
 struct Timings {

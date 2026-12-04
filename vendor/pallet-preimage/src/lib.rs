@@ -478,9 +478,6 @@ impl<T: Config> Pallet<T> {
 		PreimageFor::<T>::remove((hash, len))
 	}
 
-	fn have(hash: &T::Hash) -> bool { unreachable!() 
-
-}
 
 	fn len(hash: &T::Hash) -> Option<u32> {
 		use RequestStatus::*;

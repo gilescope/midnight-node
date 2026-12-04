@@ -331,43 +331,6 @@ pub(crate) struct Peer;
 
 const PREFACE: [u8; 24] = *b"PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n";
 
-/// Creates a new configured HTTP/2 server with default configuration
-/// values backed by `io`.
-///
-/// It is expected that `io` already be in an appropriate state to commence
-/// the [HTTP/2 handshake]. See [Handshake] for more details.
-///
-/// Returns a future which resolves to the [`Connection`] instance once the
-/// HTTP/2 handshake has been completed. The returned [`Connection`]
-/// instance will be using default configuration values. Use [`Builder`] to
-/// customize the configuration values used by a [`Connection`] instance.
-///
-/// [HTTP/2 handshake]: http://httpwg.org/specs/rfc7540.html#ConnectionHeader
-/// [Handshake]: ../index.html#handshake
-/// [`Connection`]: struct.Connection.html
-///
-/// # Examples
-///
-/// ```
-/// # use tokio::io::{AsyncRead, AsyncWrite};
-/// # use h2::server;
-/// # use h2::server::*;
-/// #
-/// # async fn doc<T: AsyncRead + AsyncWrite + Unpin>(my_io: T)
-/// # {
-/// let connection = server::handshake(my_io).await.unwrap();
-/// // The HTTP/2 handshake has completed, now use `connection` to
-/// // accept inbound HTTP/2 streams.
-/// # }
-/// #
-/// # pub fn main() {}
-/// ```
-pub fn handshake<T>(io: T) -> Handshake<T, Bytes>
-where
-    T: AsyncRead + AsyncWrite + Unpin,
-{ unreachable!() 
-
-}
 
 // ===== impl Connection =====
 
@@ -484,18 +447,6 @@ where
         Ok(())
     }
 
-    /// Enables the [extended CONNECT protocol].
-    ///
-    /// [extended CONNECT protocol]: https://datatracker.ietf.org/doc/html/rfc8441#section-4
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if a previous call is still pending acknowledgement
-    /// from the remote endpoint.
-    pub fn enable_connect_protocol(&mut self) -> Result<(), crate::Error> { unreachable!() 
-
-
-}
 
     /// Returns `Ready` when the underlying connection has closed.
     ///
@@ -553,38 +504,8 @@ where
         self.connection.take_user_pings().map(PingPong::new)
     }
 
-    /// Checks if there are any streams
-    pub fn has_streams(&self) -> bool { unreachable!() 
 
-}
 
-    /// Returns the maximum number of concurrent streams that may be initiated
-    /// by the server on this connection.
-    ///
-    /// This limit is configured by the client peer by sending the
-    /// [`SETTINGS_MAX_CONCURRENT_STREAMS` parameter][1] in a `SETTINGS` frame.
-    /// This method returns the currently acknowledged value received from the
-    /// remote.
-    ///
-    /// [1]: https://tools.ietf.org/html/rfc7540#section-5.1.2
-    pub fn max_concurrent_send_streams(&self) -> usize { unreachable!() 
-
-}
-
-    /// Returns the maximum number of concurrent streams that may be initiated
-    /// by the client on this connection.
-    ///
-    /// This returns the value of the [`SETTINGS_MAX_CONCURRENT_STREAMS`
-    /// parameter][1] sent in a `SETTINGS` frame that has been
-    /// acknowledged by the remote peer. The value to be sent is configured by
-    /// the [`Builder::max_concurrent_streams`][2] method before handshaking
-    /// with the remote peer.
-    ///
-    /// [1]: https://tools.ietf.org/html/rfc7540#section-5.1.2
-    /// [2]: ../struct.Builder.html#method.max_concurrent_streams
-    pub fn max_concurrent_recv_streams(&self) -> usize { unreachable!() 
-
-}
 
     // Could disappear at anytime.
     #[doc(hidden)]
@@ -848,51 +769,6 @@ impl Builder {
         self
     }
 
-    /// Sets the maximum number of concurrent locally reset streams.
-    ///
-    /// When a stream is explicitly reset by either calling
-    /// [`SendResponse::send_reset`] or by dropping a [`SendResponse`] instance
-    /// before completing the stream, the HTTP/2 specification requires that
-    /// any further frames received for that stream must be ignored for "some
-    /// time".
-    ///
-    /// In order to satisfy the specification, internal state must be maintained
-    /// to implement the behavior. This state grows linearly with the number of
-    /// streams that are locally reset.
-    ///
-    /// The `max_concurrent_reset_streams` setting configures sets an upper
-    /// bound on the amount of state that is maintained. When this max value is
-    /// reached, the oldest reset stream is purged from memory.
-    ///
-    /// Once the stream has been fully purged from memory, any additional frames
-    /// received for that stream will result in a connection level protocol
-    /// error, forcing the connection to terminate.
-    ///
-    /// The default value is currently 50.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use tokio::io::{AsyncRead, AsyncWrite};
-    /// # use h2::server::*;
-    /// #
-    /// # fn doc<T: AsyncRead + AsyncWrite + Unpin>(my_io: T)
-    /// # -> Handshake<T>
-    /// # {
-    /// // `server_fut` is a future representing the completion of the HTTP/2
-    /// // handshake.
-    /// let server_fut = Builder::new()
-    ///     .max_concurrent_reset_streams(1000)
-    ///     .handshake(my_io);
-    /// # server_fut
-    /// # }
-    /// #
-    /// # pub fn main() {}
-    /// ```
-    pub fn max_concurrent_reset_streams(&mut self, max: usize) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Sets the maximum number of local resets due to protocol errors made by the remote end.
     ///
@@ -973,52 +849,6 @@ impl Builder {
         self
     }
 
-    /// Sets the maximum number of concurrent locally reset streams.
-    ///
-    /// When a stream is explicitly reset by either calling
-    /// [`SendResponse::send_reset`] or by dropping a [`SendResponse`] instance
-    /// before completing the stream, the HTTP/2 specification requires that
-    /// any further frames received for that stream must be ignored for "some
-    /// time".
-    ///
-    /// In order to satisfy the specification, internal state must be maintained
-    /// to implement the behavior. This state grows linearly with the number of
-    /// streams that are locally reset.
-    ///
-    /// The `reset_stream_duration` setting configures the max amount of time
-    /// this state will be maintained in memory. Once the duration elapses, the
-    /// stream state is purged from memory.
-    ///
-    /// Once the stream has been fully purged from memory, any additional frames
-    /// received for that stream will result in a connection level protocol
-    /// error, forcing the connection to terminate.
-    ///
-    /// The default value is currently 1 second.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use tokio::io::{AsyncRead, AsyncWrite};
-    /// # use h2::server::*;
-    /// # use std::time::Duration;
-    /// #
-    /// # fn doc<T: AsyncRead + AsyncWrite + Unpin>(my_io: T)
-    /// # -> Handshake<T>
-    /// # {
-    /// // `server_fut` is a future representing the completion of the HTTP/2
-    /// // handshake.
-    /// let server_fut = Builder::new()
-    ///     .reset_stream_duration(Duration::from_secs(10))
-    ///     .handshake(my_io);
-    /// # server_fut
-    /// # }
-    /// #
-    /// # pub fn main() {}
-    /// ```
-    pub fn reset_stream_duration(&mut self, dur: Duration) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Enables the [extended CONNECT protocol].
     ///
@@ -1102,108 +932,6 @@ impl Default for Builder {
 // ===== impl SendResponse =====
 
 impl<B: Buf> SendResponse<B> {
-    /// Send an interim informational response (1xx status codes)
-    ///
-    /// This method can be called multiple times before calling `send_response()`
-    /// to send the final response. Only 1xx status codes are allowed.
-    ///
-    /// Interim informational responses are used to provide early feedback to the client
-    /// before the final response is ready. Common examples include:
-    /// - 100 Continue: Indicates the client should continue with the request
-    /// - 103 Early Hints: Provides early hints about resources to preload
-    ///
-    /// # Arguments
-    /// * `response` - HTTP response with 1xx status code and headers
-    ///
-    /// # Returns
-    /// * `Ok(())` - Interim Informational response sent successfully
-    /// * `Err(Error)` - Failed to send (invalid status code, connection error, etc.)
-    ///
-    /// # Examples
-    /// ```rust
-    /// use h2::server;
-    /// use http::{Response, StatusCode};
-    ///
-    /// # async fn example(mut send_response: h2::server::SendResponse<bytes::Bytes>) -> Result<(), h2::Error> {
-    /// // Send 100 Continue before processing request body
-    /// let continue_response = Response::builder()
-    ///     .status(StatusCode::CONTINUE)
-    ///     .body(())
-    ///     .unwrap();
-    /// send_response.send_informational(continue_response)?;
-    ///
-    /// // Later send the final response
-    /// let final_response = Response::builder()
-    ///     .status(StatusCode::OK)
-    ///     .body(())
-    ///     .unwrap();
-    /// let _stream = send_response.send_response(final_response, false)?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    ///
-    /// # Errors
-    /// This method will return an error if:
-    /// - The response status code is not in the 1xx range
-    /// - The final response has already been sent
-    /// - There is a connection-level error
-    pub fn send_informational(&mut self, response: Response<()>) -> Result<(), crate::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Send a response to a client request.
     ///
@@ -1232,22 +960,6 @@ impl<B: Buf> SendResponse<B> {
             .map_err(Into::into)
     }
 
-    /// Push a request and response to the client
-    ///
-    /// On success, a [`SendResponse`] instance is returned.
-    ///
-    /// [`SendResponse`]: #
-    pub fn push_request(
-        &mut self,
-        request: Request<()>,
-    ) -> Result<SendPushedResponse<B>, crate::Error> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Send a stream reset to the peer.
     ///
@@ -1284,86 +996,14 @@ impl<B: Buf> SendResponse<B> {
         self.inner.poll_reset(cx, proto::PollReset::AwaitingHeaders)
     }
 
-    /// Returns the stream ID of the response stream.
-    ///
-    /// # Panics
-    ///
-    /// If the lock on the stream store has been poisoned.
-    pub fn stream_id(&self) -> crate::StreamId { unreachable!() 
-
-}
 }
 
 // ===== impl SendPushedResponse =====
 
 impl<B: Buf> SendPushedResponse<B> {
-    /// Send a response to a promised request.
-    ///
-    /// On success, a [`SendStream`] instance is returned. This instance can be
-    /// used to stream the response body and send trailers.
-    ///
-    /// If a body or trailers will be sent on the returned [`SendStream`]
-    /// instance, then `end_of_stream` must be set to `false` when calling this
-    /// function.
-    ///
-    /// The [`SendPushedResponse`] instance is associated with a promised
-    /// request.  This function may only be called once per instance and only if
-    /// [`send_reset`] has not been previously called.
-    ///
-    /// [`SendPushedResponse`]: #
-    /// [`SendStream`]: ../struct.SendStream.html
-    /// [`send_reset`]: #method.send_reset
-    pub fn send_response(
-        &mut self,
-        response: Response<()>,
-        end_of_stream: bool,
-    ) -> Result<SendStream<B>, crate::Error> { unreachable!() 
 
-}
 
-    /// Send a stream reset to the peer.
-    ///
-    /// This essentially cancels the stream, including any inbound or outbound
-    /// data streams.
-    ///
-    /// If this function is called before [`send_response`], a call to
-    /// [`send_response`] will result in an error.
-    ///
-    /// If this function is called while a [`SendStream`] instance is active,
-    /// any further use of the instance will result in an error.
-    ///
-    /// This function should only be called once.
-    ///
-    /// [`send_response`]: #method.send_response
-    /// [`SendStream`]: ../struct.SendStream.html
-    pub fn send_reset(&mut self, reason: Reason) { unreachable!() 
 
-}
-
-    /// Polls to be notified when the client resets this stream.
-    ///
-    /// If stream is still open, this returns `Poll::Pending`, and
-    /// registers the task to be notified if a `RST_STREAM` is received.
-    ///
-    /// If a `RST_STREAM` frame is received for this stream, calling this
-    /// method will yield the `Reason` for the reset.
-    ///
-    /// # Error
-    ///
-    /// Calling this method after having called `send_response` will return
-    /// a user error.
-    pub fn poll_reset(&mut self, cx: &mut Context) -> Poll<Result<Reason, crate::Error>> { unreachable!() 
-
-}
-
-    /// Returns the stream ID of the response stream.
-    ///
-    /// # Panics
-    ///
-    /// If the lock on the stream store has been poisoned.
-    pub fn stream_id(&self) -> crate::StreamId { unreachable!() 
-
-}
 }
 
 // ===== impl Flush =====
@@ -1552,50 +1192,6 @@ impl Peer {
         frame
     }
 
-    pub fn convert_push_message(
-        stream_id: StreamId,
-        promised_id: StreamId,
-        request: Request<()>,
-    ) -> Result<frame::PushPromise, UserError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl proto::Peer for Peer {

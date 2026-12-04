@@ -58,17 +58,6 @@ pub type SharedSecret = [u8; SHARED_SECRET_SIZE];
 /// An _unclamped_ key-exchange secret key.
 pub type KxSecret = [u8; 32];
 
-/// Generate an _unclamped_ key-exchange secret key.
-pub fn gen_kx_secret(rng: &mut (impl Rng + CryptoRng)) -> KxSecret { unreachable!() 
-
-
-
-}
-
-/// Derive the public key corresponding to a secret key.
-pub fn derive_kx_public(kx_secret: &KxSecret) -> KxPublic { unreachable!() 
-
-}
 
 
 
@@ -86,9 +75,7 @@ pub fn derive_kx_public(kx_secret: &KxSecret) -> KxPublic { unreachable!()
 
 
 
-pub fn derive_kx_shared_secret(kx_public: &KxPublic, kx_secret: &KxSecret) -> SharedSecret { unreachable!() 
 
-}
 
 
 

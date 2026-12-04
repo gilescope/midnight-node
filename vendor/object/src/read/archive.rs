@@ -197,73 +197,6 @@ impl<'data, R: ReadRef<'data>> ArchiveFile<'data, R> {
 
 }
 
-    fn parse_aixbig(data: R) -> read::Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Return the archive format.
     #[inline]
@@ -271,51 +204,9 @@ impl<'data, R: ReadRef<'data>> ArchiveFile<'data, R> {
 
 }
 
-    /// Return true if the archive is a thin archive.
-    pub fn is_thin(&self) -> bool { unreachable!() 
-
-}
-
-    /// Iterate over the members of the archive.
-    ///
-    /// This does not return special members.
-    #[inline]
-    pub fn members(&self) -> ArchiveMemberIterator<'data, R> { unreachable!() 
 
 
 
-
-
-
-}
-
-    /// Return the member at the given offset.
-    pub fn member(&self, member: ArchiveOffset) -> read::Result<ArchiveMember<'data>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Iterate over the symbols in the archive.
-    pub fn symbols(&self) -> read::Result<Option<ArchiveSymbolIterator<'data>>> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 /// An iterator over the members of an archive.
@@ -449,53 +340,7 @@ impl<'data> ArchiveMember<'data> {
 
 }
 
-    /// Parse a member index entry in an AIX big archive,
-    /// and then parse the member header, name, and file data.
-    fn parse_aixbig_index<R: ReadRef<'data>>(
-        data: R,
-        index: &archive::AixMemberOffset,
-    ) -> read::Result<Self> { unreachable!() 
 
-
-
-}
-
-    /// Parse the member header, name, and file data in an AIX big archive.
-    fn parse_aixbig<R: ReadRef<'data>>(data: R, mut offset: u64) -> read::Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Return the raw header that is common to many archive formats.
     ///
@@ -508,16 +353,6 @@ impl<'data> ArchiveMember<'data> {
 
 }
 
-    /// Return the raw header for AIX big archives.
-    ///
-    /// Returns `None` if this is not an AIX big archive.
-    #[inline]
-    pub fn aix_header(&self) -> Option<&'data archive::AixHeader> { unreachable!() 
-
-
-
-
-}
 
     /// Return the parsed file name.
     ///
@@ -527,70 +362,13 @@ impl<'data> ArchiveMember<'data> {
 
 }
 
-    /// Parse the file modification timestamp from the header.
-    #[inline]
-    pub fn date(&self) -> Option<u64> { unreachable!() 
-
-
-
-
-}
-
-    /// Parse the user ID from the header.
-    #[inline]
-    pub fn uid(&self) -> Option<u64> { unreachable!() 
-
-
-
-
-}
-
-    /// Parse the group ID from the header.
-    #[inline]
-    pub fn gid(&self) -> Option<u64> { unreachable!() 
-
-
-
-
-}
-
-    /// Parse the file mode from the header.
-    #[inline]
-    pub fn mode(&self) -> Option<u64> { unreachable!() 
-
-
-
-
-}
-
-    /// Return the size of the file data.
-    pub fn size(&self) -> u64 { unreachable!() 
-
-}
-
-    /// Return the offset and size of the file data.
-    pub fn file_range(&self) -> (u64, u64) { unreachable!() 
-
-}
-
-    /// Return true if the member is a thin member.
-    ///
-    /// Thin members have no file data.
-    pub fn is_thin(&self) -> bool { unreachable!() 
-
-}
-
-    /// Return the file data.
-    ///
-    /// This is an empty slice for thin members.
-    #[inline]
-    pub fn data<R: ReadRef<'data>>(&self, data: R) -> read::Result<&'data [u8]> { unreachable!() 
 
 
 
 
 
-}
+
+
 }
 
 /// An offset of a member in an archive.
@@ -834,68 +612,11 @@ impl<'data> ArchiveSymbol<'data> {
 
 }
 
-    /// Return the offset of the header for the member containing the symbol.
-    #[inline]
-    pub fn offset(&self) -> ArchiveOffset { unreachable!() 
-
-}
 }
 
 // Ignores bytes starting from the first space.
-fn parse_u64_digits(digits: &[u8], radix: u32) -> Option<u64> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Digits are a decimal offset into the extended name table.
-/// Name is terminated by "/\n" (for GNU) or a null byte (for COFF).
-fn parse_sysv_extended_name<'data>(digits: &[u8], names: &'data [u8]) -> Result<&'data [u8], ()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Digits are a decimal length of the extended name, which is contained
-/// in `data` at `offset`.
-/// Modifies `offset` and `size` to start after the extended name.
-fn parse_bsd_extended_name<'data, R: ReadRef<'data>>(
-    digits: &[u8],
-    data: R,
-    offset: &mut u64,
-    size: &mut u64,
-) -> Result<&'data [u8], ()> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

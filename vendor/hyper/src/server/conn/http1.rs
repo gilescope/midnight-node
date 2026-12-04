@@ -246,105 +246,13 @@ impl Builder {
             date_header: true,
         }
     }
-    /// Set whether HTTP/1 connections should support half-closures.
-    ///
-    /// Clients can chose to shutdown their write-side while waiting
-    /// for the server to respond. Setting this to `true` will
-    /// prevent closing the connection immediately if `read`
-    /// detects an EOF in the middle of a request.
-    ///
-    /// Default is `false`.
-    pub fn half_close(&mut self, val: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Enables or disables HTTP/1 keep-alive.
-    ///
-    /// Default is `true`.
-    pub fn keep_alive(&mut self, val: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Set whether HTTP/1 connections will write header names as title case at
-    /// the socket level.
-    ///
-    /// Default is `false`.
-    pub fn title_case_headers(&mut self, enabled: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Set whether multiple spaces are allowed as delimiters in request lines.
-    ///
-    /// Default is `false`.
-    pub fn allow_multiple_spaces_in_request_line_delimiters(&mut self, enabled: bool) -> &mut Self { unreachable!() 
 
 
 
-}
-
-    /// Set whether HTTP/1 connections will silently ignored malformed header lines.
-    ///
-    /// If this is enabled and a header line does not start with a valid header
-    /// name, or does not include a colon at all, the line will be silently ignored
-    /// and no error will be reported.
-    ///
-    /// Default is `false`.
-    pub fn ignore_invalid_headers(&mut self, enabled: bool) -> &mut Builder { unreachable!() 
 
 
 
-}
 
-    /// Set whether to support preserving original header cases.
-    ///
-    /// Currently, this will record the original cases received, and store them
-    /// in a private extension on the `Request`. It will also look for and use
-    /// such an extension in any provided `Response`.
-    ///
-    /// Since the relevant extension is still private, there is no way to
-    /// interact with the original cases. The only effect this can have now is
-    /// to forward the cases in a proxy-like fashion.
-    ///
-    /// Default is `false`.
-    pub fn preserve_header_case(&mut self, enabled: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Set the maximum number of headers.
-    ///
-    /// When a request is received, the parser will reserve a buffer to store headers for optimal
-    /// performance.
-    ///
-    /// If server receives more headers than the buffer size, it responds to the client with
-    /// "431 Request Header Fields Too Large".
-    ///
-    /// Note that headers is allocated on the stack by default, which has higher performance. After
-    /// setting this value, headers will be allocated in heap memory, that is, heap memory
-    /// allocation will occur for each request, and there will be a performance drop of about 5%.
-    ///
-    /// Default is 100.
-    pub fn max_headers(&mut self, val: usize) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Set a timeout for reading client request headers. If a client does not
-    /// transmit the entire header within this time, the connection is closed.
-    ///
-    /// Requires a [`Timer`] set by [`Builder::timer`] to take effect. Panics if `header_read_timeout` is configured
-    /// without a [`Timer`].
-    ///
-    /// Pass `None` to disable.
-    ///
-    /// Default is 30 seconds.
-    pub fn header_read_timeout(&mut self, read_timeout: impl Into<Option<Duration>>) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Set whether HTTP/1 connections should try to use vectored writes,
     /// or always flatten into a single buffer.
@@ -363,50 +271,9 @@ impl Builder {
 
 }
 
-    /// Set the maximum buffer size for the connection.
-    ///
-    /// Default is ~400kb.
-    ///
-    /// # Panics
-    ///
-    /// The minimum value allowed is 8192. This method panics if the passed `max` is less than the minimum.
-    pub fn max_buf_size(&mut self, max: usize) -> &mut Self { unreachable!() 
 
 
 
-
-
-
-}
-
-    /// Set whether the `date` header should be included in HTTP responses.
-    ///
-    /// Note that including the `date` header is recommended by RFC 7231.
-    ///
-    /// Default is `true`.
-    pub fn auto_date_header(&mut self, enabled: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Aggregates flushes to better support pipelined responses.
-    ///
-    /// Experimental, may have bugs.
-    ///
-    /// Default is `false`.
-    pub fn pipeline_flush(&mut self, enabled: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Set the timer used in background tasks.
-    pub fn timer<M>(&mut self, timer: M) -> &mut Self
-    where
-        M: Timer + Send + Sync + 'static,
-    { unreachable!() 
-
-
-}
 
     /// Bind a connection together with a [`Service`](crate::service::Service).
     ///

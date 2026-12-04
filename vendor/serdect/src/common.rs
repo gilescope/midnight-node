@@ -26,31 +26,7 @@ use alloc::vec::Vec;
 
 
 
-pub(crate) fn serialize_hex_lower_or_bin<S, T>(value: &T, serializer: S) -> Result<S::Ok, S::Error>
-where
-    S: Serializer,
-    T: AsRef<[u8]>,
-{ unreachable!() 
 
-
-
-
-
-}
-
-/// Serialize the given type as upper case hex when using human-readable
-/// formats or binary if the format is binary.
-pub(crate) fn serialize_hex_upper_or_bin<S, T>(value: &T, serializer: S) -> Result<S::Ok, S::Error>
-where
-    S: Serializer,
-    T: AsRef<[u8]>,
-{ unreachable!() 
-
-
-
-
-
-}
 
 pub(crate) trait LengthCheck {
     fn length_check(buffer_length: usize, data_length: usize) -> bool;

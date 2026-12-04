@@ -87,36 +87,6 @@ impl WeightMeter {
 		self.limit.saturating_sub(self.consumed)
 	}
 
-	/// The ratio of consumed weight to the limit.
-	///
-	/// Calculates one ratio per component and returns the largest.
-	///
-	/// # Example
-	/// ```rust
-	/// use sp_weights::{Weight, WeightMeter};
-	/// use sp_arithmetic::Perbill;
-	///
-	/// let mut meter = WeightMeter::with_limit(Weight::from_parts(10, 20));
-	/// // Nothing consumed so far:
-	/// assert_eq!(meter.consumed_ratio(), Perbill::from_percent(0));
-	/// meter.consume(Weight::from_parts(5, 5));
-	/// // The ref-time is the larger ratio:
-	/// assert_eq!(meter.consumed_ratio(), Perbill::from_percent(50));
-	/// meter.consume(Weight::from_parts(1, 10));
-	/// // Now the larger ratio is proof-size:
-	/// assert_eq!(meter.consumed_ratio(), Perbill::from_percent(75));
-	/// // Eventually it reaches 100%:
-	/// meter.consume(Weight::from_parts(4, 0));
-	/// assert_eq!(meter.consumed_ratio(), Perbill::from_percent(100));
-	/// // Saturating the second component won't change anything anymore:
-	/// meter.consume(Weight::from_parts(0, 5));
-	/// assert_eq!(meter.consumed_ratio(), Perbill::from_percent(100));
-	/// ```
-	pub fn consumed_ratio(&self) -> Perbill { unreachable!() 
-
-
-
-}
 
 	/// Consume some weight and defensively fail if it is over the limit. Saturate in any case.
 	pub fn consume(&mut self, w: Weight) {
@@ -143,10 +113,6 @@ impl WeightMeter {
 		self.consumed.checked_add(&w).map_or(false, |t| t.all_lte(self.limit))
 	}
 
-	/// Reclaim the given weight.
-	pub fn reclaim_proof_size(&mut self, s: u64) { unreachable!() 
-
-}
 }
 
 #[cfg(test)]

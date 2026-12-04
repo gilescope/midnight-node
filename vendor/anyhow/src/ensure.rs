@@ -78,27 +78,6 @@ impl Write for Buf {
 }
 }
 
-fn render(msg: &'static str, lhs: &dyn Debug, rhs: &dyn Debug) -> Error { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[doc(hidden)]
 #[macro_export]

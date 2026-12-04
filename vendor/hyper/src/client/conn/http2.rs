@@ -63,23 +63,6 @@ pub struct Builder<Ex> {
     h2_builder: proto::h2::client::Config,
 }
 
-/// Returns a handshake future over some IO.
-///
-/// This is a shortcut for `Builder::new(exec).handshake(io)`.
-/// See [`client::conn`](crate::client::conn) for more.
-pub async fn handshake<E, T, B>(
-    exec: E,
-    io: T,
-) -> crate::Result<(SendRequest<B>, Connection<T, B, E>)>
-where
-    T: Read + Write + Unpin,
-    B: Body + 'static,
-    B::Data: Send,
-    B::Error: Into<Box<dyn Error + Send + Sync>>,
-    E: Http2ClientConnExec<B, T> + Unpin + Clone,
-{ unreachable!() 
-
-}
 
 // ===== impl SendRequest
 
@@ -204,38 +187,8 @@ where
     B::Error: Into<Box<dyn Error + Send + Sync>>,
     E: Http2ClientConnExec<B, T> + Unpin,
 {
-    /// Returns whether the [extended CONNECT protocol][1] is enabled or not.
-    ///
-    /// This setting is configured by the server peer by sending the
-    /// [`SETTINGS_ENABLE_CONNECT_PROTOCOL` parameter][2] in a `SETTINGS` frame.
-    /// This method returns the currently acknowledged value received from the
-    /// remote.
-    ///
-    /// [1]: https://datatracker.ietf.org/doc/html/rfc8441#section-4
-    /// [2]: https://datatracker.ietf.org/doc/html/rfc8441#section-3
-    pub fn is_extended_connect_protocol_enabled(&self) -> bool { unreachable!() 
 
-}
 
-    /// Returns the current maximum send stream count.
-    ///
-    /// This setting is configured in a [`SETTINGS_MAX_CONCURRENT_STREAMS` parameter][1] in a `SETTINGS` frame,
-    /// and may change throughout the connection lifetime.
-    ///
-    /// [1]: https://datatracker.ietf.org/doc/html/rfc7540#section-5.1.2
-    pub fn current_max_send_streams(&self) -> usize { unreachable!() 
-
-}
-
-    /// Returns the current maximum receive stream count.
-    ///
-    /// This setting is configured in a [`SETTINGS_MAX_CONCURRENT_STREAMS` parameter][1] in a `SETTINGS` frame,
-    /// and may change throughout the connection lifetime.
-    ///
-    /// [1]: https://datatracker.ietf.org/doc/html/rfc7540#section-5.1.2
-    pub fn current_max_recv_streams(&self) -> usize { unreachable!() 
-
-}
 }
 
 impl<T, B, E> fmt::Debug for Connection<T, B, E>
@@ -295,58 +248,6 @@ where
         self
     }
 
-    /// Sets the [`SETTINGS_INITIAL_WINDOW_SIZE`][spec] option for HTTP2
-    /// stream-level flow control.
-    ///
-    /// Passing `None` will do nothing.
-    ///
-    /// If not set, hyper will use a default.
-    ///
-    /// [spec]: https://httpwg.org/specs/rfc9113.html#SETTINGS_INITIAL_WINDOW_SIZE
-    pub fn initial_stream_window_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self { unreachable!() 
-
-
-
-
-
-}
-
-    /// Sets the max connection-level flow control for HTTP2
-    ///
-    /// Passing `None` will do nothing.
-    ///
-    /// If not set, hyper will use a default.
-    pub fn initial_connection_window_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self { unreachable!() 
-
-
-
-
-
-}
-
-    /// Sets the initial maximum of locally initiated (send) streams.
-    ///
-    /// This value will be overwritten by the value included in the initial
-    /// SETTINGS frame received from the peer as part of a [connection preface].
-    ///
-    /// Passing `None` will do nothing.
-    ///
-    /// If not set, hyper will use a default.
-    ///
-    /// [connection preface]: https://httpwg.org/specs/rfc9113.html#preface
-    pub fn initial_max_send_streams(&mut self, initial: impl Into<Option<usize>>) -> &mut Self { unreachable!() 
-
-
-
-
-}
-
-    /// Sets whether to use an adaptive flow control.
-    ///
-    /// Enabling this will override the limits set in
-    /// `initial_stream_window_size` and
-    /// `initial_connection_window_size`.
-    pub fn adaptive_window(&mut self, enabled: bool) -> &mut Self { unreachable!() 
 
 
 
@@ -355,146 +256,12 @@ where
 
 
 
-}
-
-    /// Sets the maximum frame size to use for HTTP2.
-    ///
-    /// Default is currently 16KB, but can change.
-    pub fn max_frame_size(&mut self, sz: impl Into<Option<u32>>) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Sets the max size of received header frames.
-    ///
-    /// Default is currently 16KB, but can change.
-    pub fn max_header_list_size(&mut self, max: u32) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Sets the header table size.
-    ///
-    /// This setting informs the peer of the maximum size of the header compression
-    /// table used to encode header blocks, in octets. The encoder may select any value
-    /// equal to or less than the header table size specified by the sender.
-    ///
-    /// The default value of crate `h2` is 4,096.
-    pub fn header_table_size(&mut self, size: impl Into<Option<u32>>) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Sets the maximum number of concurrent streams.
-    ///
-    /// The maximum concurrent streams setting only controls the maximum number
-    /// of streams that can be initiated by the remote peer. In other words,
-    /// when this setting is set to 100, this does not limit the number of
-    /// concurrent streams that can be created by the caller.
-    ///
-    /// It is recommended that this value be no smaller than 100, so as to not
-    /// unnecessarily limit parallelism. However, any value is legal, including
-    /// 0. If `max` is set to 0, then the remote will not be permitted to
-    /// initiate streams.
-    ///
-    /// Note that streams in the reserved state, i.e., push promises that have
-    /// been reserved but the stream has not started, do not count against this
-    /// setting.
-    ///
-    /// Also note that if the remote *does* exceed the value set here, it is not
-    /// a protocol level error. Instead, the `h2` library will immediately reset
-    /// the stream.
-    ///
-    /// See [Section 5.1.2] in the HTTP/2 spec for more details.
-    ///
-    /// [Section 5.1.2]: https://httpwg.org/specs/rfc7540.html#rfc.section.5.1.2
-    pub fn max_concurrent_streams(&mut self, max: impl Into<Option<u32>>) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Sets an interval for HTTP2 Ping frames should be sent to keep a
-    /// connection alive.
-    ///
-    /// Pass `None` to disable HTTP2 keep-alive.
-    ///
-    /// Default is currently disabled.
-    pub fn keep_alive_interval(&mut self, interval: impl Into<Option<Duration>>) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Sets a timeout for receiving an acknowledgement of the keep-alive ping.
-    ///
-    /// If the ping is not acknowledged within the timeout, the connection will
-    /// be closed. Does nothing if `keep_alive_interval` is disabled.
-    ///
-    /// Default is 20 seconds.
-    pub fn keep_alive_timeout(&mut self, timeout: Duration) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Sets whether HTTP2 keep-alive should apply while the connection is idle.
-    ///
-    /// If disabled, keep-alive pings are only sent while there are open
-    /// request/responses streams. If enabled, pings are also sent when no
-    /// streams are active. Does nothing if `keep_alive_interval` is
-    /// disabled.
-    ///
-    /// Default is `false`.
-    pub fn keep_alive_while_idle(&mut self, enabled: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Sets the maximum number of HTTP2 concurrent locally reset streams.
-    ///
-    /// See the documentation of [`h2::client::Builder::max_concurrent_reset_streams`] for more
-    /// details.
-    ///
-    /// The default value is determined by the `h2` crate.
-    ///
-    /// [`h2::client::Builder::max_concurrent_reset_streams`]: https://docs.rs/h2/client/struct.Builder.html#method.max_concurrent_reset_streams
-    pub fn max_concurrent_reset_streams(&mut self, max: usize) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Set the maximum write buffer size for each HTTP/2 stream.
-    ///
-    /// Default is currently 1MB, but may change.
-    ///
-    /// # Panics
-    ///
-    /// The value must be no larger than `u32::MAX`.
-    pub fn max_send_buf_size(&mut self, max: usize) -> &mut Self { unreachable!() 
 
 
 
-}
-
-    /// Configures the maximum number of pending reset streams allowed before a GOAWAY will be sent.
-    ///
-    /// This will default to the default value set by the [`h2` crate](https://crates.io/crates/h2).
-    /// As of v0.4.0, it is 20.
-    ///
-    /// See <https://github.com/hyperium/hyper/issues/2877> for more information.
-    pub fn max_pending_accept_reset_streams(&mut self, max: impl Into<Option<usize>>) -> &mut Self { unreachable!() 
 
 
-}
 
-    /// Configures the maximum number of local resets due to protocol errors made by the remote end.
-    ///
-    /// See the documentation of [`h2::client::Builder::max_local_error_reset_streams`] for more
-    /// details.
-    ///
-    /// The default value is 1024.
-    pub fn max_local_error_reset_streams(&mut self, max: impl Into<Option<usize>>) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Constructs a connection with the configured options and IO.
     /// See [`client::conn`](crate::client::conn) for more.

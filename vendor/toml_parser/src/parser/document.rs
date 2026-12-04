@@ -456,91 +456,6 @@ fn on_expression_key_val_sep<'i>(
     ws_comment_newline(tokens, receiver, error);
 }
 
-/// Parse a TOML simple key
-///
-/// ```abnf
-/// ;; Key-Value pairs
-///
-/// simple-key = quoted-key / unquoted-key
-///
-/// ;; Quoted and dotted key
-///
-/// quoted-key = basic-string / literal-string
-/// ```
-fn simple_key(
-    tokens: &mut Stream<'_>,
-    invalid_description: &'static str,
-    receiver: &mut dyn EventReceiver,
-    error: &mut dyn ErrorSink,
-) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Start a key from the first key compatible token type
 ///
@@ -1539,30 +1454,6 @@ fn ignore_to_value_close(
     }
 }
 
-#[cold]
-fn on_missing_key(
-    tokens: &mut Stream<'_>,
-    token: &Token,
-    invalid_description: &'static str,
-    receiver: &mut dyn EventReceiver,
-    error: &mut dyn ErrorSink,
-) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cold]
 fn on_missing_expression_key(

@@ -91,23 +91,8 @@ impl PackedIndex {
     #[cfg(feature = "validate")]
     const ID_KIND: u32 = 0b10 << 20;
 
-    #[inline]
-    pub(crate) fn unchecked_from_u32(x: u32) -> Self { unreachable!() 
 
 
-}
-
-    #[inline]
-    pub(crate) fn to_u32(id: Self) -> u32 { unreachable!() 
-
-
-
-}
-
-    #[inline]
-    fn can_represent_index(index: u32) -> bool { unreachable!() 
-
-}
 
     #[inline]
     fn kind(&self) -> u32 { unreachable!() 
@@ -119,26 +104,7 @@ impl PackedIndex {
 
 }
 
-    /// Construct a `PackedIndex` from an index into a module's types space.
-    #[inline]
-    pub fn from_module_index(index: u32) -> Option<Self> { unreachable!() 
 
-
-
-
-
-}
-
-    /// Construct a `PackedIndex` from an index into the index's containing
-    /// recursion group.
-    #[inline]
-    pub fn from_rec_group_index(index: u32) -> Option<Self> { unreachable!() 
-
-
-
-
-
-}
 
     /// Construct a `PackedIndex` from the given `CoreTypeId`.
     #[inline]
@@ -163,40 +129,8 @@ impl PackedIndex {
 
 }
 
-    /// Uncompress this packed index into an actual `enum` that can be matched
-    /// on.
-    #[inline]
-    pub fn unpack(&self) -> UnpackedIndex { unreachable!() 
 
 
-
-
-
-
-
-
-
-}
-
-    /// Get the underlying index into a module's types space, if any.
-    #[inline]
-    pub fn as_module_index(&self) -> Option<u32> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Get the underlying index into the containing recursion group, if any.
-    #[inline]
-    pub fn as_rec_group_index(&self) -> Option<u32> { unreachable!() 
-
-
-
-
-
-}
 
     /// Get the underlying `CoreTypeId`, if any.
     #[inline]
@@ -253,17 +187,6 @@ pub enum UnpackedIndex {
 }
 
 impl UnpackedIndex {
-    /// Compress this index into its packed form.
-    ///
-    /// Returns `None` if an index is beyond implementation limits.
-    pub fn pack(&self) -> Option<PackedIndex> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Is this index in canonical form?
     #[inline]
@@ -272,25 +195,7 @@ impl UnpackedIndex {
 
 }
 
-    /// Get the underlying index into a module's types space, if any.
-    #[inline]
-    pub fn as_module_index(&self) -> Option<u32> { unreachable!() 
 
-
-
-
-
-}
-
-    /// Get the underlying index into the containing recursion group, if any.
-    #[inline]
-    pub fn as_rec_group_index(&self) -> Option<u32> { unreachable!() 
-
-
-
-
-
-}
 
     /// Get the underlying `CoreTypeId`, if any.
     #[inline]
@@ -328,25 +233,8 @@ enum RecGroupInner {
 }
 
 impl RecGroup {
-    /// Create an explicit `RecGroup` for the given types.
-    pub(crate) fn explicit(types: Vec<(usize, SubType)>) -> Self { unreachable!() 
 
 
-
-}
-
-    /// Create an implicit `RecGroup` for a type that was not contained
-    /// in a `(rec ...)`.
-    pub(crate) fn implicit(offset: usize, ty: SubType) -> Self { unreachable!() 
-
-
-
-}
-
-    /// Is this an explicit recursion group?
-    pub fn is_explicit_rec_group(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns the list of subtypes in the recursive type group.
     pub fn types(&self) -> impl ExactSizeIterator<Item = &SubType> + '_ {
@@ -474,45 +362,10 @@ impl fmt::Display for SubType {
 }
 
 impl SubType {
-    /// Unwrap an `ArrayType` or panic.
-    ///
-    /// Does not check finality or whether there is a supertype.
-    pub fn unwrap_array(&self) -> &ArrayType { unreachable!() 
-
-}
-
-    /// Construct a function `SubType`.
-    pub fn func(signature: FuncType, shared: bool) -> Self { unreachable!() 
 
 
 
 
-
-
-
-
-}
-
-    /// Unwrap an `FuncType` or panic.
-    ///
-    /// Does not check finality or whether there is a supertype.
-    pub fn unwrap_func(&self) -> &FuncType { unreachable!() 
-
-}
-
-    /// Unwrap an `StructType` or panic.
-    ///
-    /// Does not check finality or whether there is a supertype.
-    pub fn unwrap_struct(&self) -> &StructType { unreachable!() 
-
-}
-
-    /// Unwrap an `ContType` or panic.
-    ///
-    /// Does not check finality or whether there is a supertype.
-    pub fn unwrap_cont(&self) -> &ContType { unreachable!() 
-
-}
 
     /// Maps any `UnpackedIndex` via the specified closure.
     #[cfg(feature = "validate")]
@@ -596,37 +449,9 @@ impl fmt::Display for CompositeType {
 }
 
 impl CompositeType {
-    /// Unwrap a `FuncType` or panic.
-    pub fn unwrap_func(&self) -> &FuncType { unreachable!() 
 
 
 
-
-}
-
-    /// Unwrap a `ArrayType` or panic.
-    pub fn unwrap_array(&self) -> &ArrayType { unreachable!() 
-
-
-
-
-}
-
-    /// Unwrap a `StructType` or panic.
-    pub fn unwrap_struct(&self) -> &StructType { unreachable!() 
-
-
-
-
-}
-
-    /// Unwrap a `ContType` or panic.
-    pub fn unwrap_cont(&self) -> &ContType { unreachable!() 
-
-
-
-
-}
 }
 
 /// Represents a type of a function in a WebAssembly module.
@@ -685,18 +510,6 @@ impl FuncType {
 
 }
 
-    /// Creates a new [`FuncType`] fom its raw parts.
-    ///
-    /// # Panics
-    ///
-    /// If `len_params` is greater than the length of `params_results` combined.
-    pub(crate) fn from_raw_parts(params_results: Box<[ValType]>, len_params: usize) -> Self { unreachable!() 
-
-
-
-
-
-}
 
     /// Returns a shared slice to the parameter types of the [`FuncType`].
     #[inline]
@@ -792,23 +605,7 @@ impl fmt::Display for StorageType {
 }
 
 impl StorageType {
-    /// Is this a packed storage type, i.e. one that must be sign- or
-    /// zero-extended when converted to a `ValType`?
-    pub fn is_packed(&self) -> bool { unreachable!() 
 
-
-
-
-}
-
-    /// Unpack this storage type into the valtype that it is represented as on
-    /// the operand stack.
-    pub fn unpack(&self) -> ValType { unreachable!() 
-
-
-
-
-}
 }
 
 /// Represents a type of a struct in a WebAssembly module.
@@ -901,30 +698,8 @@ impl ValType {
     /// Alias for the wasm `contref` type.
     pub const CONTREF: ValType = ValType::Ref(RefType::CONTREF);
 
-    /// Returns whether this value type is a "reference type".
-    ///
-    /// Only reference types are allowed in tables, for example, and with some
-    /// instructions. Current reference types include `funcref` and `externref`.
-    pub fn is_reference_type(&self) -> bool { unreachable!() 
-
-}
-
-    /// Get the underlying reference type, if any.
-    pub fn as_reference_type(&self) -> Option<RefType> { unreachable!() 
 
 
-
-
-}
-
-    /// Whether the type is defaultable, i.e. it is not a non-nullable reference
-    /// type.
-    pub fn is_defaultable(&self) -> bool { unreachable!() 
-
-
-
-
-}
 
     /// Maps any `UnpackedIndex` via the specified closure.
     #[cfg(feature = "validate")]
@@ -1231,17 +1006,6 @@ impl RefType {
         RefType(Self::u32_to_u24(x))
     }
 
-    /// Create a reference to a concrete Wasm-defined type at the given
-    /// index.
-    ///
-    /// Returns `None` when the type index is beyond this crate's
-    /// implementation limits and therefore is not representable.
-    pub fn concrete(nullable: bool, index: PackedIndex) -> Self { unreachable!() 
-
-
-
-
-}
 
     /// Create a new `RefType`.
     ///
@@ -1274,36 +1038,12 @@ impl RefType {
 
 }
 
-    /// Compute the [type difference] between the two given ref types.
-    ///
-    /// [type difference]: https://webassembly.github.io/gc/core/valid/conventions.html#aux-reftypediff
-    pub fn difference(a: RefType, b: RefType) -> RefType { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Is this a reference to an concrete type?
     pub const fn is_concrete_type_ref(&self) -> bool {
         self.as_u32() & Self::CONCRETE_BIT != 0
     }
 
-    /// If this is a reference to a concrete Wasm-defined type, get its
-    /// type index.
-    pub fn type_index(&self) -> Option<PackedIndex> { unreachable!() 
-
-
-
-
-
-
-}
 
     const fn abstype(&self) -> u32 {
         debug_assert!(!self.is_concrete_type_ref());
@@ -1364,34 +1104,6 @@ impl RefType {
         }
     }
 
-    /// Get the heap type that this is a reference to.
-    pub fn heap_type(&self) -> HeapType { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     // Note that this is similar to `Display for RefType` except that it has
     // the indexes stubbed out.
@@ -1891,14 +1603,6 @@ pub struct TableType {
 }
 
 impl TableType {
-    /// Gets the index type for the table.
-    pub fn index_type(&self) -> ValType { unreachable!() 
-
-
-
-
-
-}
 }
 
 /// Represents a memory's type.
@@ -1942,14 +1646,6 @@ pub struct MemoryType {
 }
 
 impl MemoryType {
-    /// Gets the index type for the memory.
-    pub fn index_type(&self) -> ValType { unreachable!() 
-
-
-
-
-
-}
 }
 
 /// Represents a global's type.
@@ -2016,26 +1712,6 @@ impl<'a> FromReader<'a> for CompositeType {
 }
 }
 
-fn read_composite_type(
-    opcode: u8,
-    reader: &mut BinaryReader,
-) -> Result<CompositeType, BinaryReaderError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl<'a> FromReader<'a> for RecGroup {
     fn from_reader(reader: &mut BinaryReader<'a>) -> Result<Self> { unreachable!() 

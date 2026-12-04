@@ -49,25 +49,6 @@ pub fn ioctl_fionclex<Fd: AsFd>(fd: Fd) -> io::Result<()> { unreachable!()
 
 }
 
-/// `ioctl(fd, FIONBIO, &value)`—Enables or disables non-blocking mode.
-///
-/// # References
-///  - [Winsock]
-///  - [NetBSD]
-///  - [OpenBSD]
-///
-/// [Winsock]: https://docs.microsoft.com/en-us/windows/win32/winsock/winsock-ioctls#unix-ioctl-codes
-/// [NetBSD]: https://man.netbsd.org/ioctl.2#GENERIC%20IOCTLS
-/// [OpenBSD]: https://man.openbsd.org/ioctl.2#GENERIC_IOCTLS
-#[inline]
-#[doc(alias = "FIONBIO")]
-pub fn ioctl_fionbio<Fd: AsFd>(fd: Fd, value: bool) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-}
 
 /// `ioctl(fd, FIONREAD)`—Returns the number of bytes ready to be read.
 ///

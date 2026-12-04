@@ -99,15 +99,6 @@ impl<'q, DB: Database> Query<'q, DB, <DB as Database>::Arguments<'q>> {
         self
     }
 
-    /// Like [`Query::try_bind`] but immediately returns an error if encoding the value failed.
-    pub fn try_bind<T: 'q + Encode<'q, DB> + Type<DB>>(
-        &mut self,
-        value: T,
-    ) -> Result<(), BoxDynError> { unreachable!() 
-
-
-
-}
 
     fn get_arguments(&mut self) -> Result<&mut DB::Arguments<'q>, BoxDynError> {
         let Some(Ok(arguments)) = self.arguments.as_mut().map(Result::as_mut) else {
@@ -124,20 +115,6 @@ impl<'q, DB, A> Query<'q, DB, A>
 where
     DB: Database + HasStatementCache,
 {
-    /// If `true`, the statement will get prepared once and cached to the
-    /// connection's statement cache.
-    ///
-    /// If queried once with the flag set to `true`, all subsequent queries
-    /// matching the one with the flag will use the cached statement until the
-    /// cache is cleared.
-    ///
-    /// If `false`, the prepared statement will be closed after execution.
-    ///
-    /// Default: `true`.
-    pub fn persistent(mut self, value: bool) -> Self { unreachable!() 
-
-
-}
 }
 
 impl<'q, DB, A: Send> Query<'q, DB, A>
@@ -190,20 +167,6 @@ where
         executor.execute(self).await
     }
 
-    /// Execute multiple queries and return the rows affected from each query, in a stream.
-    #[inline]
-    #[deprecated = "Only the SQLite driver supports multiple statements in one prepared statement and that behavior is deprecated. Use `sqlx::raw_sql()` instead. See https://github.com/launchbadge/sqlx/issues/3108 for discussion."]
-    pub async fn execute_many<'e, 'c: 'e, E>(
-        self,
-        executor: E,
-    ) -> BoxStream<'e, Result<DB::QueryResult, Error>>
-    where
-        'q: 'e,
-        A: 'e,
-        E: Executor<'c, Database = DB>,
-    { unreachable!() 
-
-}
 
     /// Execute the query and return the generated results as a stream.
     #[inline]
@@ -216,24 +179,6 @@ where
 
 }
 
-    /// Execute multiple queries and return the generated results as a stream.
-    ///
-    /// For each query in the stream, any generated rows are returned first,
-    /// then the `QueryResult` with the number of rows affected.
-    #[inline]
-    #[deprecated = "Only the SQLite driver supports multiple statements in one prepared statement and that behavior is deprecated. Use `sqlx::raw_sql()` instead. See https://github.com/launchbadge/sqlx/issues/3108 for discussion."]
-    // TODO: we'll probably still want a way to get the `DB::QueryResult` at the end of a `fetch()` stream.
-    pub fn fetch_many<'e, 'c: 'e, E>(
-        self,
-        executor: E,
-    ) -> BoxStream<'e, Result<Either<DB::QueryResult, DB::Row>, Error>>
-    where
-        'q: 'e,
-        A: 'e,
-        E: Executor<'c, Database = DB>,
-    { unreachable!() 
-
-}
 
     /// Execute the query and return all the resulting rows collected into a [`Vec`].
     ///
@@ -252,49 +197,7 @@ where
         executor.fetch_all(self).await
     }
 
-    /// Execute the query, returning the first row or [`Error::RowNotFound`] otherwise.
-    ///
-    /// ### Note: for best performance, ensure the query returns at most one row.
-    /// Depending on the driver implementation, if your query can return more than one row,
-    /// it may lead to wasted CPU time and bandwidth on the database server.
-    ///
-    /// Even when the driver implementation takes this into account, ensuring the query returns at most one row
-    /// can result in a more optimal query plan.
-    ///
-    /// If your query has a `WHERE` clause filtering a unique column by a single value, you're good.
-    ///
-    /// Otherwise, you might want to add `LIMIT 1` to your query.
-    #[inline]
-    pub async fn fetch_one<'e, 'c: 'e, E>(self, executor: E) -> Result<DB::Row, Error>
-    where
-        'q: 'e,
-        A: 'e,
-        E: Executor<'c, Database = DB>,
-    { unreachable!() 
 
-}
-
-    /// Execute the query, returning the first row or `None` otherwise.
-    ///
-    /// ### Note: for best performance, ensure the query returns at most one row.
-    /// Depending on the driver implementation, if your query can return more than one row,
-    /// it may lead to wasted CPU time and bandwidth on the database server.
-    ///
-    /// Even when the driver implementation takes this into account, ensuring the query returns at most one row
-    /// can result in a more optimal query plan.
-    ///
-    /// If your query has a `WHERE` clause filtering a unique column by a single value, you're good.
-    ///
-    /// Otherwise, you might want to add `LIMIT 1` to your query.
-    #[inline]
-    pub async fn fetch_optional<'e, 'c: 'e, E>(self, executor: E) -> Result<Option<DB::Row>, Error>
-    where
-        'q: 'e,
-        A: 'e,
-        E: Executor<'c, Database = DB>,
-    { unreachable!() 
-
-}
 }
 
 impl<'q, DB, F: Send, A: Send> Execute<'q, DB> for Map<'q, DB, F, A>
@@ -438,33 +341,6 @@ where
         self.fetch(executor).try_collect().await
     }
 
-    /// Execute the query, returning the first row or [`Error::RowNotFound`] otherwise.
-    ///
-    /// ### Note: for best performance, ensure the query returns at most one row.
-    /// Depending on the driver implementation, if your query can return more than one row,
-    /// it may lead to wasted CPU time and bandwidth on the database server.
-    ///
-    /// Even when the driver implementation takes this into account, ensuring the query returns at most one row
-    /// can result in a more optimal query plan.
-    ///
-    /// If your query has a `WHERE` clause filtering a unique column by a single value, you're good.
-    ///
-    /// Otherwise, you might want to add `LIMIT 1` to your query.
-    pub async fn fetch_one<'e, 'c: 'e, E>(self, executor: E) -> Result<O, Error>
-    where
-        'q: 'e,
-        E: 'e + Executor<'c, Database = DB>,
-        DB: 'e,
-        F: 'e,
-        O: 'e,
-    { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Execute the query, returning the first row or `None` otherwise.
     ///

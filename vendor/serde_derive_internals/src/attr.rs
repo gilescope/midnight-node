@@ -623,9 +623,6 @@ impl Container {
         self.ser_bound.as_ref().map(|vec| &vec[..])
     }
 
-    pub fn de_bound(&self) -> Option<&[syn::WherePredicate]> { unreachable!() 
-
-}
 
     pub fn tag(&self) -> &TagType {
         &self.tag
@@ -647,40 +644,19 @@ impl Container {
         self.remote.as_ref()
     }
 
-    pub fn is_packed(&self) -> bool { unreachable!() 
-
-}
 
     pub fn identifier(&self) -> Identifier {
         self.identifier
     }
 
-    pub fn has_flatten(&self) -> bool { unreachable!() 
-
-}
 
     pub fn mark_has_flatten(&mut self) {
         self.has_flatten = true;
     }
 
-    pub fn custom_serde_path(&self) -> Option<&syn::Path> { unreachable!() 
-
-}
-
-    pub fn serde_path(&self) -> Cow<syn::Path> { unreachable!() 
 
 
-}
 
-    /// Error message generated when type can't be deserialized.
-    /// If `None`, default message will be used
-    pub fn expecting(&self) -> Option<&str> { unreachable!() 
-
-}
-
-    pub fn non_exhaustive(&self) -> bool { unreachable!() 
-
-}
 }
 
 fn decide_tag(
@@ -977,9 +953,6 @@ impl Variant {
         &self.name
     }
 
-    pub fn aliases(&self) -> &BTreeSet<String> { unreachable!() 
-
-}
 
     pub fn rename_by_rules(&mut self, rules: RenameAllRules) {
         if !self.name.serialize_renamed {
@@ -997,13 +970,7 @@ impl Variant {
         self.rename_all_rules
     }
 
-    pub fn ser_bound(&self) -> Option<&[syn::WherePredicate]> { unreachable!() 
 
-}
-
-    pub fn de_bound(&self) -> Option<&[syn::WherePredicate]> { unreachable!() 
-
-}
 
     pub fn skip_deserializing(&self) -> bool {
         self.skip_deserializing
@@ -1355,21 +1322,9 @@ impl Field {
         self.serialize_with.as_ref()
     }
 
-    pub fn deserialize_with(&self) -> Option<&syn::ExprPath> { unreachable!() 
 
-}
 
-    pub fn ser_bound(&self) -> Option<&[syn::WherePredicate]> { unreachable!() 
 
-}
-
-    pub fn de_bound(&self) -> Option<&[syn::WherePredicate]> { unreachable!() 
-
-}
-
-    pub fn borrowed_lifetimes(&self) -> &BTreeSet<syn::Lifetime> { unreachable!() 
-
-}
 
     pub fn getter(&self) -> Option<&syn::ExprPath> {
         self.getter.as_ref()
@@ -1379,9 +1334,6 @@ impl Field {
         self.flatten
     }
 
-    pub fn transparent(&self) -> bool { unreachable!() 
-
-}
 
     pub fn mark_transparent(&mut self) {
         self.transparent = true;

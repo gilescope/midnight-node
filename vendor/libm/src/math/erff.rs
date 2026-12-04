@@ -83,47 +83,7 @@ const SB5: f32 = 2.5530502930e+03; /* 0x451f90ce */
 const SB6: f32 = 4.7452853394e+02; /* 0x43ed43a7 */
 const SB7: f32 = -2.2440952301e+01; /* 0xc1b38712 */
 
-fn erfc1(x: f32) -> f32 { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-fn erfc2(mut ix: u32, mut x: f32) -> f32 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Error function (f32)
 ///

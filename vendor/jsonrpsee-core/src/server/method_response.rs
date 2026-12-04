@@ -70,25 +70,13 @@ impl MethodResponse {
 		self.success_or_error.is_success()
 	}
 
-	/// Returns whether the call failed.
-	pub fn is_error(&self) -> bool { unreachable!() 
-
-}
 
 	/// Returns whether the response is a subscription response.
 	pub fn is_subscription(&self) -> bool {
 		matches!(self.kind, ResponseKind::Subscription)
 	}
 
-	/// Returns whether the response is a method response.
-	pub fn is_method_call(&self) -> bool { unreachable!() 
 
-}
-
-	/// Returns whether the response is a batch response.
-	pub fn is_batch(&self) -> bool { unreachable!() 
-
-}
 
 	/// Consume the method response and extract the serialized response.
 	pub fn into_result(self) -> String {
@@ -105,12 +93,6 @@ impl MethodResponse {
 		(self.result, self.on_close)
 	}
 
-	/// Get the error code
-	///
-	/// Returns `Some(error code)` if the call failed.
-	pub fn as_error_code(&self) -> Option<i32> { unreachable!() 
-
-}
 
 	/// Get a reference to the serialized response.
 	pub fn as_result(&self) -> &str {
@@ -226,15 +208,7 @@ impl MethodResponse {
 		}
 	}
 
-	/// Returns a reference to the associated extensions.
-	pub fn extensions(&self) -> &Extensions { unreachable!() 
 
-}
-
-	/// Returns a reference to the associated extensions.
-	pub fn extensions_mut(&mut self) -> &mut Extensions { unreachable!() 
-
-}
 
 	/// Consumes the method response and returns a new one with the given extensions.
 	pub fn with_extensions(self, extensions: Extensions) -> Self {
@@ -257,20 +231,7 @@ impl MethodResponseResult {
 		matches!(self, MethodResponseResult::Success)
 	}
 
-	/// Returns whether the call failed.
-	fn is_error(&self) -> bool { unreachable!() 
 
-}
-
-	/// Get the error code
-	///
-	/// Returns `Some(error code)` if the call failed.
-	fn as_error_code(&self) -> Option<i32> { unreachable!() 
-
-
-
-
-}
 }
 
 /// Builder to build a `BatchResponse`.
@@ -372,10 +333,6 @@ where
 		InnerResponsePayload::error(e.into()).into()
 	}
 
-	/// Create a borrowd error response payload.
-	pub fn error_borrowed(e: impl Into<ErrorObject<'a>>) -> Self { unreachable!() 
-
-}
 
 	/// Consumes the [`ResponsePayload`] and produces new [`ResponsePayload`] and a future
 	/// [`MethodResponseFuture`] that will be resolved once the response has been processed.
@@ -388,10 +345,6 @@ where
 		(self, rx)
 	}
 
-	/// Convert the response payload into owned.
-	pub fn into_owned(self) -> ResponsePayload<'static, T> { unreachable!() 
-
-}
 }
 
 impl<'a, T> From<ErrorCode> for ResponsePayload<'a, T>

@@ -522,33 +522,6 @@ impl<L: TrieLayout> TrieDBRawIterator<L> {
 		None
 	}
 
-	/// Fetches the previous trie item.
-	///
-	/// Must be called with the same `db` as when the iterator was created.
-	pub fn prev_item(&mut self, db: &TrieDB<L>) -> Option<TrieItem<TrieHash<L>, CError<L>>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Fetches the next key.
 	///
@@ -570,25 +543,6 @@ impl<L: TrieLayout> TrieDBRawIterator<L> {
 		None
 	}
 
-	/// Fetches the previous key.
-	///
-	/// Must be called with the same `db` as when the iterator was created.
-	pub fn prev_key(&mut self, db: &TrieDB<L>) -> Option<TrieKeyItem<TrieHash<L>, CError<L>>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Extracts the key from the result of a raw item retrieval.
 	///
@@ -653,40 +607,10 @@ impl<'a, 'cache, L: TrieLayout> TrieDBNodeIterator<'a, 'cache, L> {
 
 }
 
-	/// Convert the iterator to a raw iterator.
-	pub fn into_raw(self) -> TrieDBRawIterator<L> { unreachable!() 
 
-}
 
-	/// Fetch value by hash at a current node height
-	pub fn fetch_value(
-		&self,
-		key: &[u8],
-		prefix: Prefix,
-	) -> Result<DBValue, TrieHash<L>, CError<L>> { unreachable!() 
 
-}
 
-	/// Advance the iterator into a prefix, no value out of the prefix will be accessed
-	/// or returned after this operation.
-	pub fn prefix(&mut self, prefix: &[u8]) -> Result<(), TrieHash<L>, CError<L>> { unreachable!() 
-
-}
-
-	/// Advance the iterator into a prefix, no value out of the prefix will be accessed
-	/// or returned after this operation.
-	pub fn prefix_then_seek(
-		&mut self,
-		prefix: &[u8],
-		seek: &[u8],
-	) -> Result<(), TrieHash<L>, CError<L>> { unreachable!() 
-
-}
-
-	/// Access inner hash db.
-	pub fn db(&self) -> &dyn hash_db::HashDBRef<L::Hash, DBValue> { unreachable!() 
-
-}
 }
 
 impl<'a, 'cache, L: TrieLayout> TrieIterator<L> for TrieDBNodeIterator<'a, 'cache, L> {
@@ -732,47 +656,11 @@ impl<'a, 'cache, L: TrieLayout> TrieDBNodeDoubleEndedIterator<'a, 'cache, L> {
 
 }
 
-	/// Convert the iterator to a raw forward iterator.
-	pub fn into_raw(self) -> TrieDBRawIterator<L> { unreachable!() 
-
-}
-
-	/// Convert the iterator to a raw backward iterator.
-	pub fn into_raw_back(self) -> TrieDBRawIterator<L> { unreachable!() 
-
-}
-
-	/// Fetch value by hash at a current node height
-	pub fn fetch_value(
-		&self,
-		key: &[u8],
-		prefix: Prefix,
-	) -> Result<DBValue, TrieHash<L>, CError<L>> { unreachable!() 
-
-}
-
-	/// Advance the iterator into a prefix, no value out of the prefix will be accessed
-	/// or returned after this operation.
-	pub fn prefix(&mut self, prefix: &[u8]) -> Result<(), TrieHash<L>, CError<L>> { unreachable!() 
 
 
-}
-
-	/// Advance the iterator into a prefix, no value out of the prefix will be accessed
-	/// or returned after this operation.
-	pub fn prefix_then_seek(
-		&mut self,
-		prefix: &[u8],
-		seek: &[u8],
-	) -> Result<(), TrieHash<L>, CError<L>> { unreachable!() 
 
 
-}
 
-	/// Access inner hash db.
-	pub fn db(&self) -> &dyn hash_db::HashDBRef<L::Hash, DBValue> { unreachable!() 
-
-}
 }
 
 impl<L: TrieLayout> TrieDoubleEndedIterator<L> for TrieDBNodeDoubleEndedIterator<'_, '_, L> {}

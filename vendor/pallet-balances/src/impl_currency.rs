@@ -580,28 +580,6 @@ where
 }
 }
 
-/// Validates whether an account can create a reserve without violating
-/// liquidity constraints.
-///
-/// This method performs liquidity checks without modifying the account state.
-fn ensure_can_reserve<T: Config<I>, I: 'static>(
-	who: &T::AccountId,
-	value: T::Balance,
-	check_existential_deposit: bool,
-) -> DispatchResult { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl<T: Config<I>, I: 'static> ReservableCurrency<T::AccountId> for Pallet<T, I>
 where

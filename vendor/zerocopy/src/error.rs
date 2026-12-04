@@ -308,35 +308,6 @@ impl<Src, Dst: ?Sized> AlignmentError<Src, Dst> {
         ConvertError::Alignment(self)
     }
 
-    /// Format extra details for a verbose, human-readable error message.
-    ///
-    /// This formatting may include potentially sensitive information.
-    fn display_verbose_extras(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result
-    where
-        Src: Deref,
-        Dst: KnownLayout,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<Src: Clone, Dst: ?Sized> Clone for AlignmentError<Src, Dst> {
@@ -444,10 +415,6 @@ impl<Src, Dst: ?Sized> SizeError<Src, Dst> {
 
 }
 
-    /// Sets the source value associated with the conversion error.
-    pub(crate) fn with_src<NewSrc>(self, new_src: NewSrc) -> SizeError<NewSrc, Dst> { unreachable!() 
-
-}
 
     /// Maps the source value associated with the conversion error.
     ///
@@ -485,43 +452,6 @@ impl<Src, Dst: ?Sized> SizeError<Src, Dst> {
         ConvertError::Size(self)
     }
 
-    /// Format extra details for a verbose, human-readable error message.
-    ///
-    /// This formatting may include potentially sensitive information.
-    fn display_verbose_extras(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result
-    where
-        Src: Deref,
-        Dst: KnownLayout,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<Src: Clone, Dst: ?Sized> Clone for SizeError<Src, Dst> {
@@ -628,22 +558,7 @@ impl<Src, Dst: ?Sized + TryFromBytes> ValidityError<Src, Dst> {
 
 }
 
-    /// Converts the error into a general [`ConvertError`].
-    pub(crate) fn into<A, S>(self) -> ConvertError<A, S, Self> { unreachable!() 
 
-}
-
-    /// Format extra details for a verbose, human-readable error message.
-    ///
-    /// This formatting may include potentially sensitive information.
-    fn display_verbose_extras(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result
-    where
-        Dst: KnownLayout,
-    { unreachable!() 
-
-
-
-}
 }
 
 impl<Src: Clone, Dst: ?Sized + TryFromBytes> Clone for ValidityError<Src, Dst> {
@@ -737,14 +652,6 @@ impl<Src, Dst: ?Sized> CastError<Src, Dst> {
 
 }
 
-    /// Sets the source value associated with the conversion error.
-    pub(crate) fn with_src<NewSrc>(self, new_src: NewSrc) -> CastError<NewSrc, Dst> { unreachable!() 
-
-
-
-
-
-}
 
     /// Maps the source value associated with the conversion error.
     ///
@@ -776,17 +683,6 @@ impl<Src, Dst: ?Sized> CastError<Src, Dst> {
 
 }
 
-    /// Converts the error into a general [`ConvertError`].
-    pub(crate) fn into(self) -> TryCastError<Src, Dst>
-    where
-        Dst: TryFromBytes,
-    { unreachable!() 
-
-
-
-
-
-}
 }
 
 // SAFETY: `CastError` is either a single `AlignmentError` or a single

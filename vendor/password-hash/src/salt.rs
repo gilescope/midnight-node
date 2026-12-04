@@ -100,42 +100,7 @@ impl<'a> Salt<'a> {
     /// [PHC string format specification]: https://github.com/P-H-C/phc-string-format/blob/master/phc-sf-spec.md#function-duties
     pub const RECOMMENDED_LENGTH: usize = 16;
 
-    /// Create a [`Salt`] from the given B64-encoded input string, validating
-    /// [`Salt::MIN_LENGTH`] and [`Salt::MAX_LENGTH`] restrictions.
-    pub fn from_b64(input: &'a str) -> Result<Self> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Attempt to decode a B64-encoded [`Salt`] into bytes, writing the
-    /// decoded output into the provided buffer, and returning a slice of the
-    /// portion of the buffer containing the decoded result on success.
-    pub fn decode_b64<'b>(&self, buf: &'b mut [u8]) -> Result<&'b [u8]> { unreachable!() 
-
-}
 
     /// Borrow this value as a `str`.
     pub fn as_str(&self) -> &'a str { unreachable!() 
@@ -154,13 +119,6 @@ impl<'a> Salt<'a> {
 
 }
 
-    /// Attempt to decode a B64-encoded [`Salt`] into bytes, writing the
-    /// decoded output into the provided buffer, and returning a slice of the
-    /// portion of the buffer containing the decoded result on success.
-    #[deprecated(since = "0.5.0", note = "use `decode_b64` instead")]
-    pub fn b64_decode<'b>(&self, buf: &'b mut [u8]) -> Result<&'b [u8]> { unreachable!() 
-
-}
 }
 
 impl<'a> AsRef<str> for Salt<'a> {
@@ -209,44 +167,9 @@ impl SaltString {
 
 }
 
-    /// Create a new [`SaltString`] from the given B64-encoded input string,
-    /// validating [`Salt::MIN_LENGTH`] and [`Salt::MAX_LENGTH`] restrictions.
-    pub fn from_b64(s: &str) -> Result<Self> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Decode this [`SaltString`] from B64 into the provided output buffer.
-    pub fn decode_b64<'a>(&self, buf: &'a mut [u8]) -> Result<&'a [u8]> { unreachable!() 
-
-}
-
-    /// Encode the given byte slice as B64 into a new [`SaltString`].
-    ///
-    /// Returns `Error` if the slice is too long.
-    pub fn encode_b64(input: &[u8]) -> Result<Self> { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Borrow the contents of a [`SaltString`] as a [`Salt`].
-    pub fn as_salt(&self) -> Salt<'_> { unreachable!() 
-
-}
 
     /// Borrow the contents of a [`SaltString`] as a `str`.
     pub fn as_str(&self) -> &str { unreachable!() 
@@ -265,19 +188,7 @@ impl SaltString {
 
 }
 
-    /// Decode this [`SaltString`] from B64 into the provided output buffer.
-    #[deprecated(since = "0.5.0", note = "use `decode_b64` instead")]
-    pub fn b64_decode<'a>(&self, buf: &'a mut [u8]) -> Result<&'a [u8]> { unreachable!() 
 
-}
-
-    /// Encode the given byte slice as B64 into a new [`SaltString`].
-    ///
-    /// Returns `Error` if the slice is too long.
-    #[deprecated(since = "0.5.0", note = "use `encode_b64` instead")]
-    pub fn b64_encode(input: &[u8]) -> Result<Self> { unreachable!() 
-
-}
 }
 
 impl AsRef<str> for SaltString {

@@ -411,19 +411,6 @@ where
 
 }
 
-fn get_in_place_thread_registry(
-    registry: Option<&Arc<Registry>>,
-) -> (Option<&WorkerThread>, Option<&Arc<Registry>>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
 /// Creates a "fork-join" scope `s` with FIFO order, and invokes the
 /// closure with a reference to `s`. This closure can then spawn
@@ -649,18 +636,6 @@ impl<'scope> ScopeBase<'scope> {
         }
     }
 
-    fn inject_broadcast<FUNC>(&self, job: Arc<ArcJob<FUNC>>)
-    where
-        FUNC: Fn() + Send + Sync + 'scope,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Executes `func` as a job, either aborting or executing as
     /// appropriate.

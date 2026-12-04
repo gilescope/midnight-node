@@ -273,27 +273,6 @@ pub mod trie_types {
 	pub type TrieError<H> = trie_db::TrieError<H, super::Error<H>>;
 }
 
-/// Create a proof for a subset of keys in a trie.
-///
-/// The `keys` may contain any set of keys regardless of each one of them is included
-/// in the `db`.
-///
-/// For a key `K` that is included in the `db` a proof of inclusion is generated.
-/// For a key `K` that is not included in the `db` a proof of non-inclusion is generated.
-/// These can be later checked in `verify_trie_proof`.
-pub fn generate_trie_proof<'a, L, I, K, DB>(
-	db: &DB,
-	root: TrieHash<L>,
-	keys: I,
-) -> Result<Vec<Vec<u8>>, Box<TrieError<L>>>
-where
-	L: TrieConfiguration,
-	I: IntoIterator<Item = &'a K>,
-	K: 'a + AsRef<[u8]>,
-	DB: hash_db::HashDBRef<L::Hash, trie_db::DBValue>,
-{ unreachable!() 
-
-}
 
 /// Verify a set of key-value pairs against a trie root and a proof.
 ///
@@ -386,19 +365,6 @@ where
 		.lookup_first_descendant(key)
 }
 
-/// Read a value from the trie with given Query.
-pub fn read_trie_value_with<
-	L: TrieLayout,
-	Q: Query<L::Hash, Item = Vec<u8>>,
-	DB: hash_db::HashDBRef<L::Hash, trie_db::DBValue>,
->(
-	db: &DB,
-	root: &TrieHash<L>,
-	key: &[u8],
-	query: Q,
-) -> Result<Option<Vec<u8>>, Box<TrieError<L>>> { unreachable!() 
-
-}
 
 /// Determine the empty trie root.
 pub fn empty_trie_root<L: TrieConfiguration>() -> <L::Hash as Hasher>::Out {
@@ -410,16 +376,6 @@ pub fn empty_child_trie_root<L: TrieConfiguration>() -> <L::Hash as Hasher>::Out
 	L::trie_root::<_, Vec<u8>, Vec<u8>>(core::iter::empty())
 }
 
-/// Determine a child trie root given its ordered contents, closed form. H is the default hasher,
-/// but a generic implementation may ignore this type parameter and use other hashers.
-pub fn child_trie_root<L: TrieConfiguration, I, A, B>(input: I) -> <L::Hash as Hasher>::Out
-where
-	I: IntoIterator<Item = (A, B)>,
-	A: AsRef<[u8]> + Ord,
-	B: AsRef<[u8]>,
-{ unreachable!() 
-
-}
 
 /// Determine a child trie root given a hash DB and delta values. H is the default hasher,
 /// but a generic implementation may ignore this type parameter and use other hashers.
@@ -509,29 +465,6 @@ where
 		.lookup_first_descendant(key)
 }
 
-/// Read a value from the child trie with given query.
-pub fn read_child_trie_value_with<L, Q, DB>(
-	keyspace: &[u8],
-	db: &DB,
-	root_slice: &[u8],
-	key: &[u8],
-	query: Q,
-) -> Result<Option<Vec<u8>>, Box<TrieError<L>>>
-where
-	L: TrieConfiguration,
-	Q: Query<L::Hash, Item = DBValue>,
-	DB: hash_db::HashDBRef<L::Hash, trie_db::DBValue>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
 /// `HashDB` implementation that append a encoded prefix (unique id bytes) in addition to the
 /// prefix of every key value.

@@ -140,77 +140,6 @@ pub trait Visit<'doc> {
 }
 }
 
-pub fn visit_document<'doc, V>(v: &mut V, node: &'doc DocumentMut)
-where
-    V: Visit<'doc> + ?Sized,
-{ unreachable!() 
-
-}
-
-pub fn visit_item<'doc, V>(v: &mut V, node: &'doc Item)
-where
-    V: Visit<'doc> + ?Sized,
-{ unreachable!() 
-
-
-
-
-
-
-}
-
-pub fn visit_table<'doc, V>(v: &mut V, node: &'doc Table)
-where
-    V: Visit<'doc> + ?Sized,
-{ unreachable!() 
-
-}
-
-pub fn visit_inline_table<'doc, V>(v: &mut V, node: &'doc InlineTable)
-where
-    V: Visit<'doc> + ?Sized,
-{ unreachable!() 
-
-}
-
-pub fn visit_table_like<'doc, V>(v: &mut V, node: &'doc dyn TableLike)
-where
-    V: Visit<'doc> + ?Sized,
-{ unreachable!() 
-
-
-
-}
-
-pub fn visit_table_like_kv<'doc, V>(v: &mut V, _key: &'doc str, node: &'doc Item)
-where
-    V: Visit<'doc> + ?Sized,
-{ unreachable!() 
-
-}
-
-pub fn visit_array<'doc, V>(v: &mut V, node: &'doc Array)
-where
-    V: Visit<'doc> + ?Sized,
-{ unreachable!() 
-
-
-
-}
-
-pub fn visit_array_of_tables<'doc, V>(v: &mut V, node: &'doc ArrayOfTables)
-where
-    V: Visit<'doc> + ?Sized,
-{ unreachable!() 
-
-
-
-}
-
-pub fn visit_value<'doc, V>(v: &mut V, node: &'doc Value)
-where
-    V: Visit<'doc> + ?Sized,
-{ unreachable!() 
 
 
 
@@ -219,8 +148,6 @@ where
 
 
 
-
-}
 
 macro_rules! empty_visit {
     ($name: ident, $t: ty) => {

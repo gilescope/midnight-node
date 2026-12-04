@@ -79,78 +79,20 @@ impl<W: AsyncWrite> BufWriter<W> {
         Poll::Ready(ret)
     }
 
-    /// Write directly using `inner`, bypassing buffering
-    pub(super) fn inner_poll_write(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        buf: &[u8],
-    ) -> Poll<io::Result<usize>> { unreachable!() 
 
-}
-
-    /// Write directly using `inner`, bypassing buffering
-    pub(super) fn inner_poll_write_vectored(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        bufs: &[IoSlice<'_>],
-    ) -> Poll<io::Result<usize>> { unreachable!() 
-
-}
 }
 
 impl<W> BufWriter<W> {
     delegate_access_inner!(inner, W, ());
 
-    /// Returns a reference to the internally buffered data.
-    pub fn buffer(&self) -> &[u8] { unreachable!() 
-
-}
 
     /// Capacity of `buf`. how many chars can be held in buffer
     pub(super) fn capacity(&self) -> usize { unreachable!() 
 
 }
 
-    /// Remaining number of bytes to reach `buf` 's capacity
-    #[inline]
-    pub(super) fn spare_capacity(&self) -> usize { unreachable!() 
-
-}
-
-    /// Write a byte slice directly into buffer
-    ///
-    /// Will truncate the number of bytes written to `spare_capacity()` so you want to
-    /// calculate the size of your slice to avoid losing bytes
-    ///
-    /// Based on `std::io::BufWriter`
-    pub(super) fn write_to_buf(self: Pin<&mut Self>, buf: &[u8]) -> usize { unreachable!() 
 
 
-
-
-
-
-
-
-
-}
-
-    /// Write byte slice directly into `self.buf`
-    ///
-    /// Based on `std::io::BufWriter`
-    #[inline]
-    unsafe fn write_to_buffer_unchecked(self: Pin<&mut Self>, buf: &[u8]) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<W: AsyncWrite> AsyncWrite for BufWriter<W> {

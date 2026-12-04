@@ -5,52 +5,8 @@
 //!
 
 
-/// Shift u32 right by *n* decimal digits
-#[allow(dead_code)]
-pub fn dec_shift_right_u32(x: u32, n: usize) -> u32 { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-
-/// Shift u64 right by *n* decimal digits
-#[allow(dead_code)]
-pub fn dec_shift_right_u64(x: u64, n: usize) -> u64 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 
 macro_rules! count_digits {
@@ -161,29 +117,8 @@ macro_rules! count_digits {
     };
 }
 
-/// Count digits in u32 (excluding leading-zeros)
-pub(crate) fn count_digits_u32(n: u32) -> usize { unreachable!() 
 
 
-}
-
-/// Count digits in u64 (excluding leading-zeros)
-pub(crate) fn count_digits_u64(n: u64) -> usize { unreachable!() 
-
-
-
-
-
-}
-
-/// Count digits in u128 (excluding leading-zeros)
-pub(crate) fn count_digits_u128(n: u128) -> usize { unreachable!() 
-
-
-
-
-
-}
 
 /// Return number of decimal digits in biginteger
 pub(crate) fn count_digits_bigint(n: &num_bigint::BigInt) -> u64 { unreachable!() 

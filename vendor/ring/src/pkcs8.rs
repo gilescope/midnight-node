@@ -188,29 +188,4 @@ impl AsRef<[u8]> for Document {
 }
 }
 
-pub(crate) fn wrap_key(template: &Template, private_key: &[u8], public_key: &[u8]) -> Document { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Formats a private key "prefix||private_key||middle||public_key" where
-/// `template` is "prefix||middle" split at position `private_key_index`.
-fn wrap_key_(template: &Template, private_key: &[u8], public_key: &[u8], bytes: &mut [u8]) { unreachable!() 
-
-
-
-
-
-
-
-
-}

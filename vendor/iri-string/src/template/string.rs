@@ -124,28 +124,7 @@ impl UriTemplateStr {
 
 }
 
-    /// Creates a new string without any validation.
-    ///
-    /// This does not validate the given string at any time.
-    ///
-    /// Intended for internal use.
-    ///
-    /// # Safety
-    ///
-    /// The given string must be valid.
-    #[inline]
-    #[must_use]
-    unsafe fn new_always_unchecked(s: &str) -> &Self { unreachable!() 
 
-
-
-
-}
-
-    /// Checks if the given string content is valid as `Self`.
-    pub(super) fn validate(s: &str) -> Result<(), Error> { unreachable!() 
-
-}
 
     /// Returns the template as a plain `&str`.
     ///
@@ -206,65 +185,6 @@ impl UriTemplateStr {
 }
 
 impl UriTemplateStr {
-    /// Expands the template with the given context.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::template::Error;
-    /// # #[cfg(feature = "alloc")] {
-    /// use iri_string::spec::UriSpec;
-    /// use iri_string::template::UriTemplateStr;
-    /// use iri_string::template::simple_context::SimpleContext;
-    ///
-    /// let mut context = SimpleContext::new();
-    /// context.insert("username", "foo");
-    ///
-    /// let template = UriTemplateStr::new("/users/{username}")?;
-    /// let expanded = template.expand::<UriSpec, _>(&context)?;
-    ///
-    /// assert_eq!(
-    ///     expanded.to_string(),
-    ///     "/users/foo"
-    /// );
-    /// # }
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// You can control allowed characters in the output by changing spec type.
-    ///
-    /// ```
-    /// # use iri_string::template::Error;
-    /// # #[cfg(feature = "alloc")] {
-    /// use iri_string::spec::{IriSpec, UriSpec};
-    /// use iri_string::template::UriTemplateStr;
-    /// use iri_string::template::simple_context::SimpleContext;
-    ///
-    /// let mut context = SimpleContext::new();
-    /// context.insert("alpha", "\u{03B1}");
-    ///
-    /// let template = UriTemplateStr::new("{?alpha}")?;
-    ///
-    /// assert_eq!(
-    ///     template.expand::<UriSpec, _>(&context)?.to_string(),
-    ///     "?alpha=%CE%B1",
-    ///     "a URI cannot contain Unicode alpha (U+03B1), so it should be escaped"
-    /// );
-    /// assert_eq!(
-    ///     template.expand::<IriSpec, _>(&context)?.to_string(),
-    ///     "?alpha=\u{03B1}",
-    ///     "an IRI can contain Unicode alpha (U+03B1), so it written as is"
-    /// );
-    /// # }
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    pub fn expand<'a, S: Spec, C: Context>(
-        &'a self,
-        context: &'a C,
-    ) -> Result<Expanded<'a, S, C>, Error> { unreachable!() 
-
-}
 
     /// Expands the template with the given dynamic context.
     ///
@@ -365,27 +285,6 @@ impl UriTemplateStr {
 
 }
 
-    /// Returns an iterator of variables in the template.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::template::Error;
-    /// use iri_string::template::UriTemplateStr;
-    ///
-    /// let template = UriTemplateStr::new("foo{/bar*,baz:4}{?qux}{&bar*}")?;
-    /// let mut vars = template.variables();
-    /// assert_eq!(vars.next().map(|var| var.as_str()), Some("bar"));
-    /// assert_eq!(vars.next().map(|var| var.as_str()), Some("baz"));
-    /// assert_eq!(vars.next().map(|var| var.as_str()), Some("qux"));
-    /// assert_eq!(vars.next().map(|var| var.as_str()), Some("bar"));
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[inline]
-    #[must_use]
-    pub fn variables(&self) -> UriTemplateVariables<'_> { unreachable!() 
-
-}
 }
 
 impl fmt::Debug for UriTemplateStr {

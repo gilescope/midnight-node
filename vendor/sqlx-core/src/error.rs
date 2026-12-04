@@ -128,19 +128,7 @@ pub enum Error {
 impl StdError for Box<dyn DatabaseError> {}
 
 impl Error {
-    pub fn into_database_error(self) -> Option<Box<dyn DatabaseError + 'static>> { unreachable!() 
 
-
-
-
-}
-
-    pub fn as_database_error(&self) -> Option<&(dyn DatabaseError + 'static)> { unreachable!() 
-
-
-
-
-}
 
     #[doc(hidden)]
     #[inline]
@@ -148,11 +136,6 @@ impl Error {
         Error::Protocol(err.to_string())
     }
 
-    #[doc(hidden)]
-    #[inline]
-    pub fn database(err: impl DatabaseError) -> Self { unreachable!() 
-
-}
 
     #[doc(hidden)]
     #[inline]
@@ -265,48 +248,9 @@ pub trait DatabaseError: 'static + Send + Sync + StdError {
 }
 
 impl dyn DatabaseError {
-    /// Downcast a reference to this generic database error to a specific
-    /// database error type.
-    ///
-    /// # Panics
-    ///
-    /// Panics if the database error type is not `E`. This is a deliberate contrast from
-    /// `Error::downcast_ref` which returns `Option<&E>`. In normal usage, you should know the
-    /// specific error type. In other cases, use `try_downcast_ref`.
-    pub fn downcast_ref<E: DatabaseError>(&self) -> &E { unreachable!() 
 
 
 
-}
-
-    /// Downcast this generic database error to a specific database error type.
-    ///
-    /// # Panics
-    ///
-    /// Panics if the database error type is not `E`. This is a deliberate contrast from
-    /// `Error::downcast` which returns `Option<E>`. In normal usage, you should know the
-    /// specific error type. In other cases, use `try_downcast`.
-    pub fn downcast<E: DatabaseError>(self: Box<Self>) -> Box<E> { unreachable!() 
-
-
-}
-
-    /// Downcast a reference to this generic database error to a specific
-    /// database error type.
-    #[inline]
-    pub fn try_downcast_ref<E: DatabaseError>(&self) -> Option<&E> { unreachable!() 
-
-}
-
-    /// Downcast this generic database error to a specific database error type.
-    #[inline]
-    pub fn try_downcast<E: DatabaseError>(self: Box<Self>) -> Result<Box<E>, Box<Self>> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<E> From<E> for Error

@@ -47,20 +47,6 @@ impl<T, E> FramedWrite<T, E> {
 
 }
 
-    /// Creates a new `FramedWrite` with the given `encoder` and a buffer of `capacity`
-    /// initial size.
-    pub fn with_capacity(inner: T, encoder: E, capacity: usize) -> FramedWrite<T, E> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns a reference to the underlying I/O stream wrapped by
     /// `FramedWrite`.
@@ -82,15 +68,6 @@ impl<T, E> FramedWrite<T, E> {
 
 }
 
-    /// Returns a pinned mutable reference to the underlying I/O stream wrapped by
-    /// `FramedWrite`.
-    ///
-    /// Note that care should be taken to not tamper with the underlying stream
-    /// of data coming in as it may corrupt the stream of frames otherwise
-    /// being worked with.
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> { unreachable!() 
-
-}
 
     /// Consumes the `FramedWrite`, returning its underlying I/O stream.
     ///
@@ -101,22 +78,6 @@ impl<T, E> FramedWrite<T, E> {
 
 }
 
-    /// Returns a reference to the underlying encoder.
-    pub fn encoder(&self) -> &E { unreachable!() 
-
-}
-
-    /// Returns a mutable reference to the underlying encoder.
-    pub fn encoder_mut(&mut self) -> &mut E { unreachable!() 
-
-}
-
-    /// Maps the encoder `E` to `C`, preserving the write buffer
-    /// wrapped by `Framed`.
-    pub fn map_encoder<C, F>(self, map: F) -> FramedWrite<T, C>
-    where
-        F: FnOnce(E) -> C,
-    { unreachable!() 
 
 
 
@@ -124,38 +85,6 @@ impl<T, E> FramedWrite<T, E> {
 
 
 
-
-
-
-
-
-
-}
-
-    /// Returns a mutable reference to the underlying encoder.
-    pub fn encoder_pin_mut(self: Pin<&mut Self>) -> &mut E { unreachable!() 
-
-}
-
-    /// Returns a reference to the write buffer.
-    pub fn write_buffer(&self) -> &BytesMut { unreachable!() 
-
-}
-
-    /// Returns a mutable reference to the write buffer.
-    pub fn write_buffer_mut(&mut self) -> &mut BytesMut { unreachable!() 
-
-}
-
-    /// Returns backpressure boundary
-    pub fn backpressure_boundary(&self) -> usize { unreachable!() 
-
-}
-
-    /// Updates backpressure boundary
-    pub fn set_backpressure_boundary(&mut self, boundary: usize) { unreachable!() 
-
-}
 
     /// Consumes the `FramedWrite`, returning its underlying I/O stream, the buffer
     /// with unprocessed data, and the codec.

@@ -343,21 +343,6 @@ unsafe fn cast_slice_mut<T, U>(slice: &mut [T]) -> &mut [U] { unreachable!()
 
 }
 
-/// Compare the two remainder slices by loading a `Word` then performing `cmovne`.
-#[inline]
-fn cmovne_remainder<T>(
-    a_remainder: &[T],
-    b_remainder: &[T],
-    input: Condition,
-    output: &mut Condition,
-) where
-    T: Copy,
-    Word: From<T>,
-{ unreachable!() 
-
-
-
-}
 
 /// Load the remainder from chunking the slice into a single `Word`, perform `cmovnz`, then write
 /// the result back out to `dst_remainder`.
@@ -372,37 +357,7 @@ where
 
 }
 
-/// Create a [`Word`] from the given input slice.
-#[inline]
-fn slice_to_word<T>(slice: &[T]) -> Word
-where
-    T: Copy,
-    Word: From<T>,
-{ unreachable!() 
 
-
-
-
-}
-
-/// Serialize [`Word`] as bytes using the same byte ordering as `slice_to_word`.
-#[inline]
-#[allow(clippy::arithmetic_side_effects)]
-fn word_to_slice<T>(word: Word, out: &mut [T])
-where
-    T: BitOrAssign + Copy + From<u8> + Shl<usize, Output = T>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
 //
 // Vendored `core` functions to allow a 1.85 MSRV
@@ -450,45 +405,7 @@ fn slice_as_chunks_mut<T, const N: usize>(slice: &mut [T]) -> (&mut [[T; N]], &m
 
 }
 
-/// Rust core `[T]::as_chunks_unchecked` vendored because of its 1.88 MSRV.
-/// TODO(tarcieri): use upstream function when we bump MSRV
-#[inline]
-#[must_use]
-#[track_caller]
-#[allow(
-    clippy::arithmetic_side_effects,
-    clippy::integer_division_remainder_used
-)]
-unsafe fn slice_as_chunks_unchecked<T, const N: usize>(slice: &[T]) -> &[[T; N]] { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-/// Rust core `[T]::as_chunks_unchecked_mut` vendored because of its 1.88 MSRV.
-/// TODO(tarcieri): use upstream function when we bump MSRV
-#[inline]
-#[must_use]
-#[track_caller]
-#[allow(
-    clippy::arithmetic_side_effects,
-    clippy::integer_division_remainder_used
-)]
-unsafe fn slice_as_chunks_unchecked_mut<T, const N: usize>(slice: &mut [T]) -> &mut [[T; N]] { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

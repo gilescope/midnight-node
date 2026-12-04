@@ -28,21 +28,6 @@ impl<'a> SliceReader<'a> {
 
 }
 
-    /// Create a new slice reader with the given encoding rules.
-    ///
-    /// # Errors
-    /// If `bytes` is too long.
-    pub fn new_with_encoding_rules(
-        bytes: &'a [u8],
-        encoding_rules: EncodingRules,
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Return an error with the given [`ErrorKind`], annotating it with context about where the
     /// error occurred.
@@ -51,11 +36,6 @@ impl<'a> SliceReader<'a> {
 
 }
 
-    /// Did the decoding operation fail due to an error?
-    #[must_use]
-    pub fn is_failed(&self) -> bool { unreachable!() 
-
-}
 
     /// Obtain the remaining bytes in this slice reader from the current cursor position.
     pub(crate) fn remaining(&self) -> Result<&'a [u8], Error> { unreachable!() 

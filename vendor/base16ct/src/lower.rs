@@ -30,10 +30,6 @@ pub fn encode<'a>(src: &[u8], dst: &'a mut [u8]) -> Result<&'a [u8], Error> { un
 
 }
 
-/// Encode input byte slice into a [`&str`] containing lower Base16 (hex).
-pub fn encode_str<'a>(src: &[u8], dst: &'a mut [u8]) -> Result<&'a str, Error> { unreachable!() 
-
-}
 
 /// Encode input byte slice into a [`String`] containing lower Base16 (hex).
 ///

@@ -223,18 +223,6 @@ impl<S: TrieBackendStorage<H>, H: Hasher, C, R> TrieBackendEssence<S, H, C, R> {
 
 }
 
-	/// Create new trie-based backend.
-	pub fn new_with_cache(storage: S, root: H::Out, cache: Option<C>) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
 	/// Create new trie-based backend.
 	pub fn new_with_cache_and_recorder(
@@ -259,22 +247,12 @@ impl<S: TrieBackendStorage<H>, H: Hasher, C, R> TrieBackendEssence<S, H, C, R> {
 		&self.storage
 	}
 
-	/// Get backend storage mutable reference.
-	pub fn backend_storage_mut(&mut self) -> &mut S { unreachable!() 
-
-}
 
 	/// Get trie root.
 	pub fn root(&self) -> &H::Out {
 		&self.root
 	}
 
-	/// Set trie root. This is useful for testing.
-	pub fn set_root(&mut self, root: H::Out) { unreachable!() 
-
-
-
-}
 
 	#[cfg(feature = "std")]
 	fn reset_cache(&mut self) { unreachable!() 

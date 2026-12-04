@@ -172,24 +172,12 @@ impl FunctionType {
 	pub fn new(params: Vec<ValueType>, results: Vec<ValueType>) -> Self { unreachable!() 
 
 }
-	/// Function form (currently only valid value is `0x60`)
-	pub fn form(&self) -> u8 { unreachable!() 
-
-}
 	/// Parameters in the function signature.
 	pub fn params(&self) -> &[ValueType] { unreachable!() 
 
 }
-	/// Mutable parameters in the function signature.
-	pub fn params_mut(&mut self) -> &mut Vec<ValueType> { unreachable!() 
-
-}
 	/// Results in the function signature, if any.
 	pub fn results(&self) -> &[ValueType] { unreachable!() 
-
-}
-	/// Mutable type in the function signature, if any.
-	pub fn results_mut(&mut self) -> &mut Vec<ValueType> { unreachable!() 
 
 }
 }

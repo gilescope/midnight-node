@@ -72,22 +72,7 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         self.sqrt_vartime()
     }
 
-    /// See [`Self::checked_sqrt_vartime`].
-    #[deprecated(
-        since = "0.5.3",
-        note = "This functionality will be moved to `checked_sqrt_vartime` in a future release."
-    )]
-    pub fn checked_sqrt(&self) -> CtOption<Self> { unreachable!() 
 
-}
-
-    /// Perform checked sqrt, returning a [`CtOption`] which `is_some`
-    /// only if the √(`self`)² == self
-    pub fn checked_sqrt_vartime(&self) -> CtOption<Self> { unreachable!() 
-
-
-
-}
 }
 
 #[cfg(test)]

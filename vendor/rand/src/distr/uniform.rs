@@ -240,18 +240,6 @@ impl<X: SampleUniform> Uniform<X> {
 
 }
 
-    /// Create a new `Uniform` instance, which samples uniformly from the closed
-    /// range `[low, high]` (inclusive).
-    ///
-    /// Fails if `low > high`, or if `low`, `high` or the range `high - low` is
-    /// non-finite. In release mode, only the range is checked.
-    pub fn new_inclusive<B1, B2>(low: B1, high: B2) -> Result<Uniform<X>, Error>
-    where
-        B1: SampleBorrow<X> + Sized,
-        B2: SampleBorrow<X> + Sized,
-    { unreachable!() 
-
-}
 }
 
 impl<X: SampleUniform> Distribution<X> for Uniform<X> {

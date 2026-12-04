@@ -28,27 +28,7 @@ pub(crate) const fn option_as_ptr<T>(t: Option<&T>) -> *const T {
     }
 }
 
-/// Convert an `Option<&mut T>` into a possibly-null `*mut T`.
-#[inline]
-pub(crate) fn option_as_mut_ptr<T>(t: Option<&mut T>) -> *mut T { unreachable!() 
 
-
-
-
-}
-
-/// Convert a `*mut c_void` to a `*mut T`, checking that it is not null,
-/// misaligned, or pointing to a region of memory that wraps around the address
-/// space.
-pub(crate) fn check_raw_pointer<T>(value: *mut c_void) -> Option<NonNull<T>> { unreachable!() 
-
-
-
-
-
-
-
-}
 
 /// Create a union value containing a default value in one of its arms.
 ///

@@ -78,33 +78,7 @@ pub enum Value {
 }
 
 impl ValueType {
-    /// The size in bits of a value for this type.
-    pub fn bit_size(self, addr_mask: u64) -> u32 { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    /// Construct a `ValueType` from the attributes of a base type DIE.
-    pub fn from_encoding(encoding: constants::DwAte, byte_size: u64) -> Option<ValueType> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Construct a `ValueType` from a base type DIE.
     #[cfg(feature = "read")]
@@ -150,22 +124,6 @@ impl ValueType {
 }
 
 impl Value {
-    /// Return the `ValueType` corresponding to this `Value`.
-    pub fn value_type(&self) -> ValueType { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Read a `Value` with the given `value_type` from a `Reader`.
     pub fn parse<R: Reader>(value_type: ValueType, mut bytes: R) -> Result<Value> { unreachable!() 
@@ -185,47 +143,7 @@ impl Value {
 
 }
 
-    /// Convert a `Value` to a `u64`.
-    ///
-    /// The `ValueType` of `self` must be integral.
-    /// Values are sign extended if the source value is signed.
-    pub fn to_u64(self, addr_mask: u64) -> Result<u64> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Create a `Value` with the given `value_type` from a `u64` value.
-    ///
-    /// The `value_type` may be integral or floating point.
-    /// The result is truncated if the `u64` value does
-    /// not fit the bounds of the `value_type`.
-    pub fn from_u64(value_type: ValueType, value: u64) -> Result<Value> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     
 
@@ -271,110 +189,9 @@ impl Value {
 
 
 
-    /// Convert a `Value` to the given `value_type`.
-    ///
-    /// When converting between integral types, the result is truncated
-    /// if the source value does not fit the bounds of the `value_type`.
-    /// When converting from floating point types, the result is not defined
-    /// if the source value does not fit the bounds of the `value_type`.
-    ///
-    /// This corresponds to the DWARF `DW_OP_convert` operation.
-    pub fn convert(self, value_type: ValueType, addr_mask: u64) -> Result<Value> { unreachable!() 
 
 
 
-
-
-}
-
-    /// Reinterpret the bits in a `Value` as the given `value_type`.
-    ///
-    /// The source and result value types must have equal sizes.
-    ///
-    /// This corresponds to the DWARF `DW_OP_reinterpret` operation.
-    pub fn reinterpret(self, value_type: ValueType, addr_mask: u64) -> Result<Value> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Perform an absolute value operation.
-    ///
-    /// If the value type is `Generic`, then it is interpreted as a signed value.
-    ///
-    /// This corresponds to the DWARF `DW_OP_abs` operation.
-    pub fn abs(self, addr_mask: u64) -> Result<Value> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Perform a negation operation.
-    ///
-    /// If the value type is `Generic`, then it is interpreted as a signed value.
-    ///
-    /// This corresponds to the DWARF `DW_OP_neg` operation.
-    pub fn neg(self, addr_mask: u64) -> Result<Value> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Perform an addition operation.
     ///
@@ -401,30 +218,6 @@ impl Value {
 
 }
 
-    /// Perform a subtraction operation.
-    ///
-    /// This operation requires matching types.
-    ///
-    /// This corresponds to the DWARF `DW_OP_minus` operation.
-    pub fn sub(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Perform a multiplication operation.
     ///
@@ -451,93 +244,7 @@ impl Value {
 
 }
 
-    /// Perform a division operation.
-    ///
-    /// This operation requires matching types.
-    /// If the value type is `Generic`, then it is interpreted as a signed value.
-    ///
-    /// This corresponds to the DWARF `DW_OP_div` operation.
-    pub fn div(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Perform a remainder operation.
-    ///
-    /// This operation requires matching integral types.
-    /// If the value type is `Generic`, then it is interpreted as an unsigned value.
-    ///
-    /// This corresponds to the DWARF `DW_OP_mod` operation.
-    pub fn rem(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Perform a bitwise not operation.
     ///
@@ -550,35 +257,7 @@ impl Value {
 
 }
 
-    /// Perform a bitwise and operation.
-    ///
-    /// This operation requires matching integral types.
-    ///
-    /// This corresponds to the DWARF `DW_OP_and` operation.
-    pub fn and(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    /// Perform a bitwise or operation.
-    ///
-    /// This operation requires matching integral types.
-    ///
-    /// This corresponds to the DWARF `DW_OP_or` operation.
-    pub fn or(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Perform a bitwise exclusive-or operation.
     ///
@@ -614,138 +293,8 @@ impl Value {
 
 
 
-    /// Perform a shift left operation.
-    ///
-    /// This operation requires integral types.
-    /// If the shift length exceeds the type size, then 0 is returned.
-    /// If the shift length is negative then an error is returned.
-    ///
-    /// This corresponds to the DWARF `DW_OP_shl` operation.
-    pub fn shl(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Perform a logical shift right operation.
-    ///
-    /// This operation requires an unsigned integral type for the value.
-    /// If the value type is `Generic`, then it is interpreted as an unsigned value.
-    ///
-    /// This operation requires an integral type for the shift length.
-    /// If the shift length exceeds the type size, then 0 is returned.
-    /// If the shift length is negative then an error is returned.
-    ///
-    /// This corresponds to the DWARF `DW_OP_shr` operation.
-    pub fn shr(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Perform an arithmetic shift right operation.
-    ///
-    /// This operation requires a signed integral type for the value.
-    /// If the value type is `Generic`, then it is interpreted as a signed value.
-    ///
-    /// This operation requires an integral type for the shift length.
-    /// If the shift length exceeds the type size, then 0 is returned for positive values,
-    /// and -1 is returned for negative values.
-    /// If the shift length is negative then an error is returned.
-    ///
-    /// This corresponds to the DWARF `DW_OP_shra` operation.
-    pub fn shra(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Perform the `==` relational operation.
     ///
@@ -773,135 +322,10 @@ impl Value {
 
 }
 
-    /// Perform the `>=` relational operation.
-    ///
-    /// This operation requires matching integral types.
-    /// If the value type is `Generic`, then it is interpreted as a signed value.
-    ///
-    /// This corresponds to the DWARF `DW_OP_ge` operation.
-    pub fn ge(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Perform the `>` relational operation.
-    ///
-    /// This operation requires matching integral types.
-    /// If the value type is `Generic`, then it is interpreted as a signed value.
-    ///
-    /// This corresponds to the DWARF `DW_OP_gt` operation.
-    pub fn gt(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Perform the `<= relational operation.
-    ///
-    /// This operation requires matching integral types.
-    /// If the value type is `Generic`, then it is interpreted as a signed value.
-    ///
-    /// This corresponds to the DWARF `DW_OP_le` operation.
-    pub fn le(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Perform the `< relational operation.
-    ///
-    /// This operation requires matching integral types.
-    /// If the value type is `Generic`, then it is interpreted as a signed value.
-    ///
-    /// This corresponds to the DWARF `DW_OP_lt` operation.
-    pub fn lt(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Perform the `!= relational operation.
-    ///
-    /// This operation requires matching integral types.
-    /// If the value type is `Generic`, then it is interpreted as a signed value.
-    ///
-    /// This corresponds to the DWARF `DW_OP_ne` operation.
-    pub fn ne(self, rhs: Value, addr_mask: u64) -> Result<Value> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

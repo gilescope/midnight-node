@@ -171,99 +171,33 @@ impl ProcessInner {
         }
     }
 
-    pub(crate) fn kill_with(&self, signal: Signal) -> Option<bool> { unreachable!() 
-
-
-}
 
     pub(crate) fn name(&self) -> &OsStr { unreachable!() 
 
 }
 
-    pub(crate) fn cmd(&self) -> &[OsString] { unreachable!() 
 
-}
-
-    pub(crate) fn exe(&self) -> Option<&Path> { unreachable!() 
-
-}
 
     pub(crate) fn pid(&self) -> Pid {
         self.pid
     }
 
-    pub(crate) fn cgroup_limits(&self) -> Option<crate::CGroupLimits> { unreachable!() 
-
-}
-
-    pub(crate) fn environ(&self) -> &[OsString] { unreachable!() 
-
-}
-
-    pub(crate) fn cwd(&self) -> Option<&Path> { unreachable!() 
-
-}
-
-    pub(crate) fn root(&self) -> Option<&Path> { unreachable!() 
-
-}
-
-    pub(crate) fn memory(&self) -> u64 { unreachable!() 
-
-}
-
-    pub(crate) fn virtual_memory(&self) -> u64 { unreachable!() 
-
-}
-
-    pub(crate) fn parent(&self) -> Option<Pid> { unreachable!() 
-
-}
-
-    pub(crate) fn status(&self) -> ProcessStatus { unreachable!() 
-
-}
-
-    pub(crate) fn start_time(&self) -> u64 { unreachable!() 
-
-}
-
-    pub(crate) fn run_time(&self) -> u64 { unreachable!() 
-
-}
-
-    pub(crate) fn cpu_usage(&self) -> f32 { unreachable!() 
-
-}
-
-    pub(crate) fn accumulated_cpu_time(&self) -> u64 { unreachable!() 
-
-}
-
-    pub(crate) fn disk_usage(&self) -> DiskUsage { unreachable!() 
 
 
 
 
 
 
-}
 
-    pub(crate) fn user_id(&self) -> Option<&Uid> { unreachable!() 
 
-}
 
-    pub(crate) fn effective_user_id(&self) -> Option<&Uid> { unreachable!() 
 
-}
 
-    pub(crate) fn group_id(&self) -> Option<Gid> { unreachable!() 
 
-}
 
-    pub(crate) fn effective_group_id(&self) -> Option<Gid> { unreachable!() 
 
-}
+
+
 
     pub(crate) fn wait(&self) -> Option<ExitStatus> { unreachable!() 
 
@@ -278,20 +212,7 @@ impl ProcessInner {
 
 }
 
-    pub(crate) fn session_id(&self) -> Option<Pid> { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-    pub(crate) fn thread_kind(&self) -> Option<ThreadKind> { unreachable!() 
-
-}
 
     pub(crate) fn switch_updated(&mut self) -> bool {
         std::mem::replace(&mut self.updated, false)
@@ -301,46 +222,8 @@ impl ProcessInner {
         self.exists = false;
     }
 
-    pub(crate) fn exists(&self) -> bool { unreachable!() 
-
-}
-
-    pub(crate) fn open_files(&self) -> Option<usize> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-}
-
-    pub(crate) fn open_files_limit(&self) -> Option<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 pub(crate) fn compute_cpu_usage(p: &mut ProcessInner, total_time: f32, max_value: f32) {

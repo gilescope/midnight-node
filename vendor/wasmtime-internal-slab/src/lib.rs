@@ -258,14 +258,6 @@ impl<T> Slab<T> {
 
 }
 
-    /// Construct a new, empty slab, pre-reserving space for at least `capacity`
-    /// elements.
-    #[inline]
-    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
-
-
-
-}
 
     /// Ensure that there is space for at least `additional` elements in this
     /// slab.
@@ -363,12 +355,6 @@ impl<T> Slab<T> {
             .unwrap_or_else(|value| self.alloc_slow(value))
     }
 
-    /// Get the `Id` that will be returned for the next allocation in this slab.
-    #[inline]
-    pub fn next_id(&self) -> Id { unreachable!() 
-
-
-}
 
     #[inline(never)]
     #[cold]

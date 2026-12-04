@@ -140,59 +140,6 @@ pub enum Tag {
 }
 
 impl Tag {
-    /// Assert that this [`Tag`] matches the provided expected tag.
-    ///
-    /// On mismatch, returns an [`Error`] with [`ErrorKind::TagUnexpected`].
-    pub fn assert_eq(self, expected: Tag) -> Result<Tag> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Get the [`Class`] that corresponds to this [`Tag`].
-    pub fn class(self) -> Class { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Get the [`TagNumber`] (lower 6-bits) for this tag.
-    pub fn number(self) -> TagNumber { unreachable!() 
-
-}
-
-    /// Does this tag represent a constructed (as opposed to primitive) field?
-    pub fn is_constructed(self) -> bool { unreachable!() 
-
-}
-
-    /// Is this an application tag?
-    pub fn is_application(self) -> bool { unreachable!() 
-
-}
-
-    /// Is this a context-specific tag?
-    pub fn is_context_specific(self) -> bool { unreachable!() 
-
-}
-
-    /// Is this a private tag?
-    pub fn is_private(self) -> bool { unreachable!() 
-
-}
-
-    /// Is this a universal tag?
-    pub fn is_universal(self) -> bool { unreachable!() 
-
-}
-
-    /// Get the octet encoding for this [`Tag`].
-    pub fn octet(self) -> u8 { unreachable!() 
 
 
 
@@ -201,33 +148,6 @@ impl Tag {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Create an [`Error`] for an invalid [`Length`].
     pub fn length_error(self) -> Error { unreachable!() 
@@ -250,11 +170,6 @@ impl Tag {
 
 }
 
-    /// Create an [`Error`] for an invalid value with the ASN.1 type identified
-    /// by this tag.
-    pub fn value_error(self) -> Error { unreachable!() 
-
-}
 }
 
 impl TryFrom<u8> for Tag {

@@ -604,25 +604,9 @@ pub const IMAGE_DIRECTORY_ENTRY_COM_DESCRIPTOR: usize = 14;
 pub struct Guid(pub [u8; 16]);
 
 impl Guid {
-    #[inline]
-    pub fn data1(self) -> U32<LE> { unreachable!() 
 
-}
 
-    #[inline]
-    pub fn data2(self) -> U16<LE> { unreachable!() 
 
-}
-
-    #[inline]
-    pub fn data3(self) -> U16<LE> { unreachable!() 
-
-}
-
-    #[inline]
-    pub fn data4(self) -> [u8; 8] { unreachable!() 
-
-}
 }
 
 pub use Guid as ClsId;

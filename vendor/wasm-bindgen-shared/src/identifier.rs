@@ -136,16 +136,3 @@ pub fn is_valid_ident(name: &str) -> bool {
     maybe_valid_chars(name).all(|opt| opt.is_some())
 }
 
-/// Converts a string to a valid JavaScript identifier by replacing invalid
-/// characters with underscores.
-pub fn to_valid_ident(name: &str) -> String { unreachable!() 
-
-
-
-
-
-
-
-
-
-}

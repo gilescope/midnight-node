@@ -257,15 +257,6 @@ enum PairState {
 }
 
 impl Error {
-    fn done() -> Self { unreachable!() 
 
-}
 
-    fn not_done() -> Self { unreachable!() 
-
-}
-
-    fn unsupported_pair() -> Self { unreachable!() 
-
-}
 }

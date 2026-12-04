@@ -444,33 +444,3 @@ where
 
 }
 
-fn bridge_unindexed_producer_consumer<P, C>(
-    migrated: bool,
-    mut splitter: Splitter,
-    producer: P,
-    consumer: C,
-) -> C::Result
-where
-    P: UnindexedProducer,
-    C: UnindexedConsumer<P::Item>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

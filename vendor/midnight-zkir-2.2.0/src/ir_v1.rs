@@ -69,16 +69,6 @@ pub struct V1Preprocessed {
 }
 
 impl V1Preprocessed {
-    /// Converts from the current `Preprocessed` type.
-    pub fn from_current(p: &super::ir_vm::Preprocessed) -> Self { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 // --- v1 circuit helpers (using old types) ---
@@ -686,37 +676,6 @@ impl transient_crypto_old::proofs::Zkir for IrSource {
 
 // --- Adapters for bridging current types to the v1 pipeline ---
 
-/// Converts a current `ProofPreimage` into a v1 `ProofPreimage`.
-pub fn preimage_to_v1(
-    p: &transient_crypto::proofs::ProofPreimage,
-) -> transient_crypto_old::proofs::ProofPreimage { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Adapter: current `ParamsProverProvider` → v1 `ParamsProverProvider`.
 pub struct V1Params<'a, P: transient_crypto::proofs::ParamsProverProvider>(pub &'a P);

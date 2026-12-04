@@ -47,21 +47,6 @@ impl<T: Config> DisablingStrategy<T> for () {
 
 }
 }
-/// Calculate the disabling limit based on the number of validators and the disabling limit factor.
-///
-/// This is a sensible default implementation for the disabling limit factor for most disabling
-/// strategies.
-///
-/// Disabling limit factor n=2 -> 1/n = 1/2 = 50% of validators can be disabled
-fn factor_based_disable_limit(validators_len: usize, disabling_limit_factor: usize) -> usize { unreachable!() 
-
-
-
-
-
-
-
-}
 
 /// Implementation of [`DisablingStrategy`] using factor_based_disable_limit which disables
 /// validators from the active set up to a threshold. `DISABLING_LIMIT_FACTOR` is the factor of the
@@ -72,11 +57,6 @@ fn factor_based_disable_limit(validators_len: usize, disabling_limit_factor: usi
 pub struct UpToLimitDisablingStrategy<const DISABLING_LIMIT_FACTOR: usize = 3>;
 
 impl<const DISABLING_LIMIT_FACTOR: usize> UpToLimitDisablingStrategy<DISABLING_LIMIT_FACTOR> {
-	/// Disabling limit calculated from the total number of validators in the active set. When
-	/// reached no more validators will be disabled.
-	pub fn disable_limit(validators_len: usize) -> usize { unreachable!() 
-
-}
 }
 
 impl<T: Config, const DISABLING_LIMIT_FACTOR: usize> DisablingStrategy<T>
@@ -127,11 +107,6 @@ pub struct UpToLimitWithReEnablingDisablingStrategy<const DISABLING_LIMIT_FACTOR
 impl<const DISABLING_LIMIT_FACTOR: usize>
 	UpToLimitWithReEnablingDisablingStrategy<DISABLING_LIMIT_FACTOR>
 {
-	/// Disabling limit calculated from the total number of validators in the active set. When
-	/// reached re-enabling logic might kick in.
-	pub fn disable_limit(validators_len: usize) -> usize { unreachable!() 
-
-}
 }
 
 impl<T: Config, const DISABLING_LIMIT_FACTOR: usize> DisablingStrategy<T>

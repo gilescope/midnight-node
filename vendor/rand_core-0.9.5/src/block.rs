@@ -334,15 +334,6 @@ impl<R: BlockRngCore> BlockRng64<R> {
 
 }
 
-    /// Generate a new set of results immediately, setting the index to the
-    /// given value.
-    #[inline]
-    pub fn generate_and_set(&mut self, index: usize) { unreachable!() 
-
-
-
-
-}
 }
 
 impl<R: BlockRngCore<Item = u64>> RngCore for BlockRng64<R> {

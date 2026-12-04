@@ -128,11 +128,6 @@ where
 }
 }
 
-/// The number of fes encoded by n bytes, rounded up because we pad the fes.
-fn bytes_len_to_fes_len(bytes: usize) -> usize { unreachable!() 
-
-
-}
 
 impl<I> ExactSizeIterator for BytesToFes<I>
 where
@@ -257,14 +252,6 @@ where
 
 }
 
-    /// Creates a new checksummed iterator which adapts a data iterator of field elements by
-    /// first inputting the [`Hrp`] and then appending a checksum.
-    #[inline]
-    pub fn new_hrp(hrp: Hrp, data: I) -> Checksummed<I, Ck> { unreachable!() 
-
-
-
-}
 }
 
 impl<I, Ck> Iterator for Checksummed<I, Ck>

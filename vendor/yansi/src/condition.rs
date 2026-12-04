@@ -216,27 +216,6 @@ impl CachedBool {
         CachedBool(AtomicU8::new(Self::UNINIT))
     }
 
-    pub fn get_or_init(&self, f: impl FnOnce() -> bool) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl fmt::Debug for Condition {

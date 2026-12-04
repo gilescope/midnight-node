@@ -592,14 +592,6 @@ where
 		})
 	}
 
-	/// Fetch the "round-estimate": the best block which might have been finalized
-	/// in this round.
-	///
-	/// Returns `None` when new new blocks could have been finalized in this round,
-	/// according to our estimate.
-	pub fn estimate(&self) -> Option<&(H, N)> { unreachable!() 
-
-}
 
 	/// Fetch the most recently finalized block.
 	pub fn finalized(&self) -> Option<&(H, N)> {
@@ -675,17 +667,7 @@ where
 		self.historical_votes.set_precommitted_idx()
 	}
 
-	/// Get the number of prevotes and precommits received at the moment of prevoting.
-	/// Returns None if the prevote wasn't realized.
-	pub fn prevoted_index(&self) -> Option<u64> { unreachable!() 
 
-}
-
-	/// Get the number of prevotes and precommits received at the moment of precommiting.
-	/// Returns None if the precommit wasn't realized.
-	pub fn precommitted_index(&self) -> Option<u64> { unreachable!() 
-
-}
 }
 
 #[cfg(test)]

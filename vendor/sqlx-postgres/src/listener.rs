@@ -56,7 +56,6 @@ impl PgListener {
 
 }
 
-    pub async fn connect_with(pool: &Pool<Postgres>) -> Result<Self, Error> { unreachable!() 
 
 
 
@@ -65,133 +64,6 @@ impl PgListener {
 
 
 
-
-
-
-
-
-
-
-
-}
-
-    /// Set whether or not to ignore [`Pool::close_event()`]. Defaults to `false`.
-    ///
-    /// By default, when [`Pool::close()`] is called on the pool this listener is using
-    /// while [`Self::recv()`] or [`Self::try_recv()`] are waiting for a message, the wait is
-    /// cancelled and `Err(PoolClosed)` is returned.
-    ///
-    /// This is because `Pool::close()` will wait until _all_ connections are returned and closed,
-    /// including the one being used by this listener.
-    ///
-    /// Otherwise, `pool.close().await` would have to wait until `PgListener` encountered a
-    /// need to acquire a new connection (timeout, error, etc.) and dropped the one it was
-    /// currently holding, at which point `.recv()` or `.try_recv()` would return `Err(PoolClosed)`
-    /// on the attempt to acquire a new connection anyway.
-    ///
-    /// However, if you want `PgListener` to ignore the close event and continue waiting for a
-    /// message as long as it can, set this to `true`.
-    ///
-    /// Does nothing if this was constructed with [`PgListener::connect()`], as that creates an
-    /// internal pool just for the new instance of `PgListener` which cannot be closed manually.
-    pub fn ignore_pool_close_event(&mut self, val: bool) { unreachable!() 
-
-}
-
-    /// Set whether a lost connection in `try_recv()` should be re-established before it returns
-    /// `Ok(None)`, or on the next call to `try_recv()`.
-    ///
-    /// By default, this is `true` and the connection is re-established before returning `Ok(None)`.
-    ///
-    /// If this is set to `false` then notifications will continue to be lost until the next call
-    /// to `try_recv()`. If your recovery logic uses a different database connection then
-    /// notifications that occur after it completes may be lost without any way to tell that they
-    /// have been.
-    pub fn eager_reconnect(&mut self, val: bool) { unreachable!() 
-
-}
-
-    /// Starts listening for notifications on a channel.
-    /// The channel name is quoted here to ensure case sensitivity.
-    pub async fn listen(&mut self, channel: &str) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Starts listening for notifications on all channels.
-    pub async fn listen_all(
-        &mut self,
-        channels: impl IntoIterator<Item = &str>,
-    ) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Stops listening for notifications on a channel.
-    /// The channel name is quoted here to ensure case sensitivity.
-    pub async fn unlisten(&mut self, channel: &str) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Stops listening for notifications on all channels.
-    pub async fn unlisten_all(&mut self) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    async fn connect_if_needed(&mut self) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    async fn connection(&mut self) -> Result<&mut PgConnection, Error> { unreachable!() 
-
-
-
-
-}
 
     /// Receives the next notification available from any of the subscribed channels.
     ///
@@ -227,117 +99,7 @@ impl PgListener {
 
 }
 
-    /// Receives the next notification available from any of the subscribed channels.
-    ///
-    /// If the connection to PostgreSQL is lost, `None` is returned, and the connection is
-    /// reconnected either immediately, or on the next call to `try_recv()`, depending on
-    /// the value of [`eager_reconnect`].
-    ///
-    /// # Example
-    ///
-    /// ```rust,no_run
-    /// # use sqlx::postgres::PgListener;
-    /// #
-    /// # sqlx::__rt::test_block_on(async move {
-    /// # let mut listener = PgListener::connect("postgres:// ...").await?;
-    /// loop {
-    ///     // start handling notifications, connecting if needed
-    ///     while let Some(notification) = listener.try_recv().await? {
-    ///         // handle notification
-    ///     }
-    ///
-    ///     // connection lost, do something interesting
-    /// }
-    /// # Result::<(), sqlx::Error>::Ok(())
-    /// # }).unwrap();
-    /// ```
-    ///
-    /// [`eager_reconnect`]: PgListener::eager_reconnect
-    pub async fn try_recv(&mut self) -> Result<Option<PgNotification>, Error> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Receives the next notification that already exists in the connection buffer, if any.
-    ///
-    /// This is similar to `try_recv`, except it will not wait if the connection has not yet received a notification.
-    ///
-    /// This is helpful if you want to retrieve all buffered notifications and process them in batches.
-    pub fn next_buffered(&mut self) -> Option<PgNotification> { unreachable!() 
-
-
-
-
-
-}
 
     /// Consume this listener, returning a `Stream` of notifications.
     ///
@@ -447,25 +209,8 @@ impl<'c> Executor<'c> for &'c mut PgListener {
 }
 
 impl PgNotification {
-    /// The process ID of the notifying backend process.
-    #[inline]
-    pub fn process_id(&self) -> u32 { unreachable!() 
 
-}
 
-    /// The channel that the notify has been raised on. This can be thought
-    /// of as the message topic.
-    #[inline]
-    pub fn channel(&self) -> &str { unreachable!() 
-
-}
-
-    /// The payload of the notification. An empty payload is received as an
-    /// empty string.
-    #[inline]
-    pub fn payload(&self) -> &str { unreachable!() 
-
-}
 }
 
 impl Debug for PgListener {
@@ -484,25 +229,7 @@ impl Debug for PgNotification {
 }
 }
 
-fn ident(mut name: &str) -> String { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-fn build_listen_all_query(channels: impl IntoIterator<Item = impl AsRef<str>>) -> String { unreachable!() 
-
-
-
-
-
-
-}
 
 #[test]
 fn test_build_listen_all_query_with_single_channel() {

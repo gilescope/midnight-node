@@ -62,52 +62,9 @@ pub enum Origin {
 }
 
 impl Origin {
-    /// Creates a new opaque origin that is only equal to itself.
-    pub fn new_opaque() -> Self { unreachable!() 
-
-
-}
-
-    /// Return whether this origin is a (scheme, host, port) tuple
-    /// (as opposed to an opaque origin).
-    pub fn is_tuple(&self) -> bool { unreachable!() 
-
-}
-
-    /// <https://html.spec.whatwg.org/multipage/#ascii-serialisation-of-an-origin>
-    pub fn ascii_serialization(&self) -> String { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-}
-
-    /// <https://html.spec.whatwg.org/multipage/#unicode-serialisation-of-an-origin>
-    pub fn unicode_serialization(&self) -> String { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Opaque identifier for URLs that have file or other schemes

@@ -23,9 +23,6 @@ pub(crate) fn matches_req(req: &VersionReq, ver: &Version) -> bool {
     false
 }
 
-pub(crate) fn matches_comparator(cmp: &Comparator, ver: &Version) -> bool { unreachable!() 
-
-}
 
 fn matches_impl(cmp: &Comparator, ver: &Version) -> bool {
     match cmp.op {

@@ -225,11 +225,6 @@ impl<Block: BlockT> TreeRoute<Block> {
 		&self.route[..self.pivot]
 	}
 
-	/// Convert into all retracted blocks in reverse order (towards common ancestor).
-	pub fn into_retracted(mut self) -> Vec<HashAndNumber<Block>> { unreachable!() 
-
-
-}
 
 	/// Get the common ancestor block. This might be one of the two blocks of the
 	/// route.

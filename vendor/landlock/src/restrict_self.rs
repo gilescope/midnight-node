@@ -264,66 +264,7 @@ pub struct RestrictSelfStatus {
 }
 
 impl RestrictSelf {
-    /// Configures whether to call `prctl(PR_SET_NO_NEW_PRIVS)` during
-    /// [`apply()`](Self::apply).  Defaults to `true`.
-    ///
-    /// This `prctl(2)` call is never ignored, even if an error was
-    /// encountered while [`CompatLevel::SoftRequirement`] was set.
-    ///
-    /// See [`RestrictSelfAttr::log_subdomains()`] for compat-state
-    /// behavior when toggling this setter on unsupported kernels.
-    pub fn no_new_privs(mut self, yes: bool) -> Self { unreachable!() 
 
-
-}
-
-    /// Applies the configured restrict_self flags by calling
-    /// `landlock_restrict_self(-1, flags)`.
-    ///
-    /// If `no_new_privs` is configured (default), also calls
-    /// `prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0)` first, since the kernel
-    /// requires `no_new_privs` (or `CAP_SYS_ADMIN`) for
-    /// `landlock_restrict_self()`.  See
-    /// [`no_new_privs()`](Self::no_new_privs) to opt out.
-    ///
-    /// Returns a [`RestrictSelfStatus`] with the Landlock support status.
-    /// Skips the restrict_self syscall if no flags are enforceable.
-    pub fn apply(mut self) -> Result<RestrictSelfStatus, RulesetError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

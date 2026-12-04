@@ -32,22 +32,6 @@ impl<'i, 'r, R: Reader<'r>> NestedReader<'i, R> {
 
 }
 
-    /// Move the position cursor the given length, returning an error if there
-    /// isn't enough remaining data in the nested input.
-    fn advance_position(&mut self, len: Length) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'i, 'r, R: Reader<'r>> Reader<'r> for NestedReader<'i, R> {

@@ -133,42 +133,6 @@ impl<F: Format> Data<F> {
 
 }
 
-    /// Returns a `Data` provider that sources its values by parsing the file at
-    /// `path` as format `F`. If `path` is relative, it is located relative to
-    /// the current working directory. No other directories are searched.
-    ///
-    /// If you want to search parent directories for `path`, use
-    /// [`Data::file()`] instead.
-    ///
-    /// Nesting is disabled by default. Use [`Data::nested()`] to enable it.
-    ///
-    /// ```rust
-    /// use serde::Deserialize;
-    /// use figment::{Figment, Jail, providers::{Format, Toml}};
-    ///
-    /// #[derive(Debug, PartialEq, Deserialize)]
-    /// struct Config {
-    ///     foo: usize,
-    /// }
-    ///
-    /// Jail::expect_with(|jail| {
-    ///     // Create 'subdir/config.toml' and set `cwd = subdir`.
-    ///     jail.create_file("config.toml", "foo = 123")?;
-    ///     jail.change_dir(jail.create_dir("subdir")?)?;
-    ///
-    ///     // We are in `subdir`. `config.toml` is in `../`. `file()` finds it.
-    ///     let config = Figment::from(Toml::file("config.toml")).extract::<Config>()?;
-    ///     assert_eq!(config.foo, 123);
-    ///
-    ///     // `file_exact()` doesn't search, so it doesn't find it.
-    ///     let config = Figment::from(Toml::file_exact("config.toml")).extract::<Config>();
-    ///     assert!(config.is_err());
-    ///     Ok(())
-    /// });
-    /// ```
-    pub fn file_exact<P: AsRef<Path>>(path: P) -> Self { unreachable!() 
-
-}
 
     /// Returns a `Data` provider that sources its values by parsing the string
     /// `string` as format `F`. Nesting is not enabled by default; use
@@ -203,77 +167,7 @@ impl<F: Format> Data<F> {
 
 }
 
-    /// Enables nesting on `self`, which results in top-level keys of the
-    /// sourced data being treated as profiles.
-    ///
-    /// ```rust
-    /// use serde::Deserialize;
-    /// use figment::{Figment, Jail, providers::{Format, Toml}, value::Map};
-    ///
-    /// #[derive(Debug, PartialEq, Deserialize)]
-    /// struct Config {
-    ///     numbers: Vec<usize>,
-    ///     untyped: Map<String, usize>,
-    /// }
-    ///
-    /// Jail::expect_with(|jail| {
-    ///     jail.create_file("Config.toml", r#"
-    ///         [global.untyped]
-    ///         global = 0
-    ///         hi = 7
-    ///
-    ///         [staging]
-    ///         numbers = [1, 2, 3]
-    ///
-    ///         [release]
-    ///         numbers = [6, 7, 8]
-    ///     "#)?;
-    ///
-    ///     // Enable nesting via `nested()`.
-    ///     let figment = Figment::from(Toml::file("Config.toml").nested());
-    ///
-    ///     let figment = figment.select("staging");
-    ///     let config: Config = figment.extract()?;
-    ///     assert_eq!(config, Config {
-    ///         numbers: vec![1, 2, 3],
-    ///         untyped: figment::util::map!["global".into() => 0, "hi".into() => 7],
-    ///     });
-    ///
-    ///     let config: Config = figment.select("release").extract()?;
-    ///     assert_eq!(config, Config {
-    ///         numbers: vec![6, 7, 8],
-    ///         untyped: figment::util::map!["global".into() => 0, "hi".into() => 7],
-    ///     });
-    ///
-    ///     Ok(())
-    /// });
-    /// ```
-    pub fn nested(mut self) -> Self { unreachable!() 
 
-
-}
-
-    /// Set the profile to emit data to when nesting is disabled.
-    ///
-    /// ```rust
-    /// use serde::Deserialize;
-    /// use figment::{Figment, Jail, providers::{Format, Toml}, value::Map};
-    ///
-    /// #[derive(Debug, PartialEq, Deserialize)]
-    /// struct Config { value: u8 }
-    ///
-    /// Jail::expect_with(|jail| {
-    ///     let provider = Toml::string("value = 123").profile("debug");
-    ///     let config: Config = Figment::from(provider).select("debug").extract()?;
-    ///     assert_eq!(config, Config { value: 123 });
-    ///
-    ///     Ok(())
-    /// });
-    /// ```
-    pub fn profile<P: Into<Profile>>(mut self, profile: P) -> Self { unreachable!() 
-
-
-}
 }
 
 impl<F: Format> Provider for Data<F> {

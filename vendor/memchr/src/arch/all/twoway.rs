@@ -289,29 +289,6 @@ impl FinderRev {
 
 }
 
-    /// Returns the last occurrence of `needle` in the given `haystack`, or
-    /// `None` if no such occurrence could be found.
-    ///
-    /// The `needle` given must be the same as the `needle` provided to
-    /// [`FinderRev::new`].
-    ///
-    /// An empty `needle` results in a match at every position in a haystack,
-    /// including at `haystack.len()`.
-    #[inline]
-    pub fn rfind(&self, haystack: &[u8], needle: &[u8]) -> Option<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[inline(always)]
     fn rfind_small_imp(
@@ -431,51 +408,7 @@ enum Shift {
 }
 
 impl Shift {
-    /// Compute the shift for a given needle in the forward direction.
-    ///
-    /// This requires a lower bound on the period and a critical position.
-    /// These can be computed by extracting both the minimal and maximal
-    /// lexicographic suffixes, and choosing the right-most starting position.
-    /// The lower bound on the period is then the period of the chosen suffix.
-    fn forward(
-        needle: &[u8],
-        period_lower_bound: usize,
-        critical_pos: usize,
-    ) -> Shift { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Compute the shift for a given needle in the reverse direction.
-    ///
-    /// This requires a lower bound on the period and a critical position.
-    /// These can be computed by extracting both the minimal and maximal
-    /// lexicographic suffixes, and choosing the left-most starting position.
-    /// The lower bound on the period is then the period of the chosen suffix.
-    fn reverse(
-        needle: &[u8],
-        period_lower_bound: usize,
-        critical_pos: usize,
-    ) -> Shift { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A suffix extracted from a needle along with its period.
@@ -497,92 +430,7 @@ struct Suffix {
 }
 
 impl Suffix {
-    fn forward(needle: &[u8], kind: SuffixKind) -> Suffix { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn reverse(needle: &[u8], kind: SuffixKind) -> Suffix { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// The kind of suffix to extract.
@@ -624,21 +472,6 @@ enum SuffixOrdering {
 }
 
 impl SuffixKind {
-    /// Returns true if and only if the given candidate byte indicates that
-    /// it should replace the current suffix as the maximal (or minimal)
-    /// suffix.
-    fn cmp(self, current: u8, candidate: u8) -> SuffixOrdering { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A bitset used to track whether a particular byte exists in a needle or not.

@@ -267,15 +267,6 @@ impl<T: Config> Pallet<T> {
 		Authorities::<T>::decode_len().unwrap_or(0)
 	}
 
-	/// Map a slot to an author index in the current authority set, or `None` if the set is
-	/// empty. The set size is read from [`Authorities`].
-	pub fn slot_author_index(slot: Slot) -> Option<u32> { unreachable!() 
-
-
-
-
-
-}
 
 	/// Get the current slot from the pre-runtime digests.
 	fn current_slot_from_digests() -> Option<Slot> {

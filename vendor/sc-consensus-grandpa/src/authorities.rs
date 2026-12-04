@@ -113,10 +113,6 @@ where
 		self.inner().current_voter_set()
 	}
 
-	/// Clone the inner `AuthoritySet`.
-	pub fn clone_inner(&self) -> AuthoritySet<H, N> { unreachable!() 
-
-}
 
 	/// Clone the inner `AuthoritySetChanges`.
 	pub fn authority_set_changes(&self) -> AuthoritySetChanges<N> {

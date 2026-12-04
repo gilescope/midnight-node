@@ -53,34 +53,8 @@ pub struct MdnsStream {
 }
 
 impl MdnsStream {
-    /// associates the socket to the well-known ipv4 multicast address
-    pub fn new_ipv4(
-        mdns_query_type: MdnsQueryType,
-        packet_ttl: Option<u32>,
-        ipv4_if: Option<Ipv4Addr>,
-    ) -> (
-        Box<dyn Future<Output = Result<Self, io::Error>> + Send + Unpin>,
-        BufDnsStreamHandle,
-    ) { unreachable!() 
 
-}
 
-    /// associates the socket to the well-known ipv6 multicast address
-    pub fn new_ipv6(
-        mdns_query_type: MdnsQueryType,
-        packet_ttl: Option<u32>,
-        ipv6_if: Option<u32>,
-    ) -> (
-        Box<dyn Future<Output = Result<Self, io::Error>> + Send + Unpin>,
-        BufDnsStreamHandle,
-    ) { unreachable!() 
-
-}
-
-    /// Returns the address of the multicast network in use
-    pub fn multicast_addr(&self) -> SocketAddr { unreachable!() 
-
-}
 
     /// This method is available for specifying a custom Multicast address to use.
     ///

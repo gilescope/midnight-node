@@ -335,27 +335,7 @@ impl ConditionallySelectable for G2Projective {
 }
 
 impl G2Affine {
-    /// Serializes this element into compressed form.
-    fn to_compressed(&self) -> [u8; COMPRESSED_SIZE] { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    /// Serializes this element into uncompressed form.
-    fn to_uncompressed(&self) -> [u8; UNCOMPRESSED_SIZE] { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Attempts to deserialize an uncompressed element.
     fn from_uncompressed(bytes: &[u8; UNCOMPRESSED_SIZE]) -> CtOption<Self> {
@@ -535,42 +515,15 @@ impl PartialEq for G2Projective {
 }
 
 impl G2Projective {
-    /// Serializes this element into compressed form.
-    fn to_compressed(&self) -> [u8; COMPRESSED_SIZE] { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Attempts to deserialize a compressed element.
     fn from_compressed(bytes: &[u8; COMPRESSED_SIZE]) -> CtOption<Self> {
         G2Affine::from_compressed(bytes).map(Into::into)
     }
 
-    /// Attempts to deserialize an uncompressed element, not checking if the
-    /// element is in the correct subgroup.
-    ///
-    /// **This is dangerous to call unless you trust the bytes you are reading;
-    /// otherwise, API invariants may be broken.** Please consider using
-    /// `from_compressed()` instead.
-    fn from_compressed_unchecked(bytes: &[u8; COMPRESSED_SIZE]) -> CtOption<Self> { unreachable!() 
-
-}
 }
 
 impl G2Projective {
-    /// Adds this point to another point in the affine model.
-    pub fn add_mixed(&self, rhs: &G2Affine) -> G2Projective { unreachable!() 
-
-
-
-
-
-}
 
     fn multiply(&self, scalar: &Fq) -> G2Projective { unreachable!() 
 
@@ -583,29 +536,9 @@ impl G2Projective {
 
 }
 
-    fn from_raw_unchecked(x: Fp2, y: Fp2, z: Fp2) -> Self { unreachable!() 
 
 
 
-
-
-
-}
-
-    /// Returns the x coordinate.
-    pub fn x(&self) -> Fp2 { unreachable!() 
-
-}
-
-    /// Returns the y coordinate.
-    pub fn y(&self) -> Fp2 { unreachable!() 
-
-}
-
-    /// Returns the z coordinate.
-    pub fn z(&self) -> Fp2 { unreachable!() 
-
-}
 
     /// Hash to curve algorithm.
     pub fn hash_to_curve(msg: &[u8], dst: &[u8], aug: &[u8]) -> Self { unreachable!() 
@@ -624,29 +557,6 @@ impl G2Projective {
 
 }
 
-    /// Perform a multi-exponentiation, aka "multi-scalar-multiplication" (MSM)
-    /// using `blst`'s implementation of Pippenger's algorithm.
-    /// Note: `scalars` is cloned in this method.
-    pub fn multi_exp(points: &[Self], scalars: &[Fq]) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl Group for G2Projective {

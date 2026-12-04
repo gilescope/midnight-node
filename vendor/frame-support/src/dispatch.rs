@@ -102,23 +102,8 @@ impl<AccountId> From<Option<AccountId>> for RawOrigin<AccountId> {
 }
 
 impl<AccountId> RawOrigin<AccountId> {
-	/// Returns `Some` with a reference to the `AccountId` if `self` is `Signed`, `None` otherwise.
-	pub fn as_signed(&self) -> Option<&AccountId> { unreachable!() 
 
 
-
-
-}
-
-	/// Returns `true` if `self` is `Root`, `None` otherwise.
-	pub fn is_root(&self) -> bool { unreachable!() 
-
-}
-
-	/// Returns `true` if `self` is `None`, `None` otherwise.
-	pub fn is_none(&self) -> bool { unreachable!() 
-
-}
 }
 
 /// A type that can be used as a parameter in a dispatchable function.
@@ -218,10 +203,6 @@ impl DispatchClass {
 		&[DispatchClass::Normal, DispatchClass::Operational, DispatchClass::Mandatory]
 	}
 
-	/// Returns an array of all dispatch classes except `Mandatory`.
-	pub fn non_mandatory() -> &'static [DispatchClass] { unreachable!() 
-
-}
 }
 
 /// A trait that represents one or many values of given type.

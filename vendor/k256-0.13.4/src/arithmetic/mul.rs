@@ -226,16 +226,6 @@ const G2: Scalar = Scalar::from_bytes_unchecked(&[
  * Q.E.D.
  */
 
-/// Find r1 and r2 given k, such that r1 + r2 * lambda == k mod n.
-fn decompose_scalar(k: &Scalar) -> (Scalar, Scalar) { unreachable!() 
-
-
-
-
-
-
-
-}
 
 // This needs to be an object to have Default implemented for it
 // (required because it's used in static_map later)
@@ -309,58 +299,6 @@ impl LinearCombination<[(ProjectivePoint, Scalar)]> for ProjectivePoint {
 }
 }
 
-fn lincomb(
-    xks: &[(ProjectivePoint, Scalar)],
-    tables: &mut [(LookupTable, LookupTable)],
-    digits: &mut [(Radix16Decomposition<33>, Radix16Decomposition<33>)],
-) -> ProjectivePoint { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Lazily computed basepoint table.
 #[cfg(feature = "precomputed-tables")]

@@ -16,28 +16,7 @@ use http::{
 pub struct AllowPrivateNetwork(AllowPrivateNetworkInner);
 
 impl AllowPrivateNetwork {
-    /// Allow requests via a more private network than the one used to access the origin
-    ///
-    /// See [`CorsLayer::allow_private_network`] for more details.
-    ///
-    /// [`CorsLayer::allow_private_network`]: super::CorsLayer::allow_private_network
-    pub fn yes() -> Self { unreachable!() 
 
-}
-
-    /// Allow requests via private network for some requests, based on a given predicate
-    ///
-    /// The first argument to the predicate is the request origin.
-    ///
-    /// See [`CorsLayer::allow_private_network`] for more details.
-    ///
-    /// [`CorsLayer::allow_private_network`]: super::CorsLayer::allow_private_network
-    pub fn predicate<F>(f: F) -> Self
-    where
-        F: Fn(&HeaderValue, &RequestParts) -> bool + Send + Sync + 'static,
-    { unreachable!() 
-
-}
 
     #[allow(
         clippy::declare_interior_mutable_const,

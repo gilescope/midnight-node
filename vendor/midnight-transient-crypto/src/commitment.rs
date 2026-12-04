@@ -72,16 +72,6 @@ impl FieldRepr for Pedersen {
 }
 
 impl Pedersen {
-    /// Create a Pedersen commitment purely for randomizing powers of
-    /// independent generators.
-    ///
-    /// Returns a random `(g^r, r)`.
-    pub fn blinding_component<R: Rng + CryptoRng + ?Sized>(
-        rng: &mut R,
-    ) -> (Self, PedersenRandomness) { unreachable!() 
-
-
-}
 }
 
 impl Add<Pedersen> for Pedersen {

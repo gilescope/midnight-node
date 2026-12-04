@@ -63,63 +63,11 @@ impl<'a, K: 'a + Eq + Hash> DashSet<K, RandomState> {
 
 }
 
-    /// Creates a new DashMap with a specified starting capacity.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use dashmap::DashSet;
-    ///
-    /// let numbers = DashSet::with_capacity(2);
-    /// numbers.insert(2);
-    /// numbers.insert(8);
-    /// ```
-    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
-
-}
 }
 
 impl<'a, K: 'a + Eq + Hash, S: BuildHasher + Clone> DashSet<K, S> {
-    /// Creates a new DashMap with a capacity of 0 and the provided hasher.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use dashmap::DashSet;
-    /// use std::collections::hash_map::RandomState;
-    ///
-    /// let s = RandomState::new();
-    /// let games = DashSet::with_hasher(s);
-    /// games.insert("Veloren");
-    /// ```
-    pub fn with_hasher(hasher: S) -> Self { unreachable!() 
-
-}
-
-    /// Creates a new DashMap with a specified starting capacity and hasher.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use dashmap::DashSet;
-    /// use std::collections::hash_map::RandomState;
-    ///
-    /// let s = RandomState::new();
-    /// let numbers = DashSet::with_capacity_and_hasher(2, s);
-    /// numbers.insert(2);
-    /// numbers.insert(8);
-    /// ```
-    pub fn with_capacity_and_hasher(capacity: usize, hasher: S) -> Self { unreachable!() 
 
 
-
-}
-
-    /// Hash a given item to produce a usize.
-    /// Uses the provided or default HashBuilder.
-    pub fn hash_usize<T: Hash>(&self, item: &T) -> usize { unreachable!() 
-
-}
 
     cfg_if! {
         if #[cfg(feature = "raw-api")] {
@@ -224,33 +172,6 @@ impl<'a, K: 'a + Eq + Hash, S: BuildHasher + Clone> DashSet<K, S> {
 
 }
 
-    /// Removes an entry from the set, returning the key
-    /// if the entry existed and the provided conditional function returned true.
-    ///
-    /// ```
-    /// use dashmap::DashSet;
-    ///
-    /// let soccer_team = DashSet::new();
-    /// soccer_team.insert("Sam");
-    /// soccer_team.remove_if("Sam", |player| player.starts_with("Ja"));
-    /// assert!(soccer_team.contains("Sam"));
-    /// ```
-    /// ```
-    /// use dashmap::DashSet;
-    ///
-    /// let soccer_team = DashSet::new();
-    /// soccer_team.insert("Sam");
-    /// soccer_team.remove_if("Jacob", |player| player.starts_with("Ja"));
-    /// assert!(!soccer_team.contains("Jacob"));
-    /// ```
-    pub fn remove_if<Q>(&self, key: &Q, f: impl FnOnce(&K) -> bool) -> Option<K>
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
-
-
-}
 
     /// Creates an iterator over a DashMap yielding immutable references.
     ///
@@ -288,10 +209,6 @@ impl<'a, K: 'a + Eq + Hash, S: BuildHasher + Clone> DashSet<K, S> {
 
 }
 
-    /// Remove excess capacity to reduce memory usage.
-    pub fn shrink_to_fit(&self) { unreachable!() 
-
-}
 
     /// Retain elements that whose predicates return true
     /// and discard elements whose predicates return false.
@@ -365,24 +282,6 @@ impl<'a, K: 'a + Eq + Hash, S: BuildHasher + Clone> DashSet<K, S> {
 
 }
 
-    /// Checks if the set contains a specific key.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use dashmap::DashSet;
-    ///
-    /// let people = DashSet::new();
-    /// people.insert("Dakota Cherries");
-    /// assert!(people.contains("Dakota Cherries"));
-    /// ```
-    pub fn contains<Q>(&self, key: &Q) -> bool
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
-
-}
 }
 
 impl<K: Eq + Hash, S: BuildHasher + Clone> IntoIterator for DashSet<K, S> {

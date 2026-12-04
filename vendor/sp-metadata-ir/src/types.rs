@@ -634,15 +634,7 @@ impl<T: Form> EnumDeprecationInfoIR<T> {
 		Self(BTreeMap::new())
 	}
 
-	/// Are any variants deprecated?
-	pub fn has_deprecated_variants(&self) -> bool { unreachable!() 
 
-}
-
-	/// Is a specific variant deprecated?
-	pub fn is_variant_deprecated(&self, variant_index: u8) -> bool { unreachable!() 
-
-}
 }
 
 impl IntoPortable for EnumDeprecationInfoIR {

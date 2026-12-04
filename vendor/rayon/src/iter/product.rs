@@ -4,13 +4,6 @@ use super::ParallelIterator;
 use std::iter::{self, Product};
 use std::marker::PhantomData;
 
-pub(super) fn product<PI, P>(pi: PI) -> P
-where
-    PI: ParallelIterator,
-    P: Send + Product<PI::Item> + Product,
-{ unreachable!() 
-
-}
 
 fn mul<T: Product>(left: T, right: T) -> T { unreachable!() 
 

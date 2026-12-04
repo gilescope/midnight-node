@@ -122,72 +122,10 @@ where
 
 }
 
-    /// Creates a new [`WeakShared`] for this [`Shared`].
-    ///
-    /// Returns [`None`] if it has already been polled to completion.
-    pub fn downgrade(&self) -> Option<WeakShared<Fut>> { unreachable!() 
 
 
 
 
-}
-
-    /// Gets the number of strong pointers to this allocation.
-    ///
-    /// Returns [`None`] if it has already been polled to completion.
-    ///
-    /// # Safety
-    ///
-    /// This method by itself is safe, but using it correctly requires extra care. Another thread
-    /// can change the strong count at any time, including potentially between calling this method
-    /// and acting on the result.
-    #[allow(clippy::unnecessary_safety_doc)]
-    pub fn strong_count(&self) -> Option<usize> { unreachable!() 
-
-}
-
-    /// Gets the number of weak pointers to this allocation.
-    ///
-    /// Returns [`None`] if it has already been polled to completion.
-    ///
-    /// # Safety
-    ///
-    /// This method by itself is safe, but using it correctly requires extra care. Another thread
-    /// can change the weak count at any time, including potentially between calling this method
-    /// and acting on the result.
-    #[allow(clippy::unnecessary_safety_doc)]
-    pub fn weak_count(&self) -> Option<usize> { unreachable!() 
-
-}
-
-    /// Hashes the internal state of this `Shared` in a way that's compatible with `ptr_eq`.
-    pub fn ptr_hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns `true` if the two `Shared`s point to the same future (in a vein similar to
-    /// `Arc::ptr_eq`).
-    ///
-    /// Returns `false` if either `Shared` has terminated.
-    pub fn ptr_eq(&self, rhs: &Self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<Fut> Inner<Fut>
@@ -420,11 +358,4 @@ impl ArcWake for Notifier {
 }
 
 impl<Fut: Future> WeakShared<Fut> {
-    /// Attempts to upgrade this [`WeakShared`] into a [`Shared`].
-    ///
-    /// Returns [`None`] if all clones of the [`Shared`] have been dropped or polled
-    /// to completion.
-    pub fn upgrade(&self) -> Option<Shared<Fut>> { unreachable!() 
-
-}
 }

@@ -96,44 +96,6 @@ impl<T> Bounded<T> {
         })
     }
 
-    /// Pushes an item into the queue, displacing another item if needed.
-    pub fn force_push(&self, value: T) -> Result<Option<T>, ForcePushError<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Attempts to push an item into the queue, running a closure on failure.
     ///

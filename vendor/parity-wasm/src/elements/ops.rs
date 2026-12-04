@@ -21,15 +21,7 @@ impl Instructions {
 
 }
 
-	/// List of individual instructions.
-	pub fn elements(&self) -> &[Instruction] { unreachable!() 
 
-}
-
-	/// Individual instructions, mutable.
-	pub fn elements_mut(&mut self) -> &mut Vec<Instruction> { unreachable!() 
-
-}
 }
 
 impl Deserialize for Instructions {
@@ -75,15 +67,7 @@ impl InitExpr {
 
 }
 
-	/// List of instructions used in the expression.
-	pub fn code(&self) -> &[Instruction] { unreachable!() 
 
-}
-
-	/// List of instructions used in the expression.
-	pub fn code_mut(&mut self) -> &mut Vec<Instruction> { unreachable!() 
-
-}
 }
 
 impl Deserialize for InitExpr {

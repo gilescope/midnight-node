@@ -49,32 +49,4 @@ const LAST_IOTA_OFFSET: usize = KECCAK_NUM_ROUNDS * ROWS_PER_ROUND;
 pub(super) const KECCAK_ROWS_PER_PERMUTATION: usize = LAST_IOTA_OFFSET + 2;
 
 impl<F: PrimeField> PackedChip<F> {
-    /// given as input an assigned initial keccak state, it computes the state
-    /// after applying one round of the keccak-f permutation. It optionally
-    /// recieves message lanes to absorb *after* the final round.
-    pub(super) fn keccakf_round(
-        &self,
-        region: &mut Region<'_, F>,
-        round: usize,
-        state: &AssignedKeccakState<F>,
-        ms: Option<&[AssignedSpreadBits<F>; KECCAK_ABSORB_LANES]>,
-    ) -> Result<AssignedKeccakState<F>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

@@ -153,24 +153,7 @@ where
 		self.get_storage_for_config(config)
 	}
 
-	pub fn get_storage_for_named_preset(
-		&self,
-		name: Option<&String>,
-	) -> core::result::Result<Storage, String> { unreachable!() 
 
-}
-
-	pub fn preset_names(&self) -> core::result::Result<Vec<PresetId>, String> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

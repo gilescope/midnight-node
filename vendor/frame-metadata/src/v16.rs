@@ -583,20 +583,8 @@ impl IntoPortable for ItemDeprecationInfo {
 pub struct EnumDeprecationInfo<T: Form = MetaForm>(pub BTreeMap<u8, VariantDeprecationInfo<T>>);
 
 impl<T: Form> EnumDeprecationInfo<T> {
-	/// Construct an instance in which nothing is marked for deprecation.
-	pub fn nothing_deprecated() -> Self { unreachable!() 
 
-}
 
-	/// Are any variants deprecated?
-	pub fn has_deprecated_variants(&self) -> bool { unreachable!() 
-
-}
-
-	/// Is a specific variant deprecated?
-	pub fn is_variant_deprecated(&self, variant_index: u8) -> bool { unreachable!() 
-
-}
 }
 
 impl IntoPortable for EnumDeprecationInfo {

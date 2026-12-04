@@ -89,20 +89,8 @@ where
 
 }
 
-	/// Return public key.
-	pub fn public(&self) -> AuthorityId { unreachable!() 
 
-}
 
-	/// Return seed string.
-	pub fn to_seed(&self) -> String { unreachable!() 
-
-}
-
-	/// Get Keyring from public key.
-	pub fn from_public(who: &AuthorityId) -> Option<Keyring<AuthorityId>> { unreachable!() 
-
-}
 }
 
 static PRIVATE_KEYS: LazyLock<HashMap<Keyring<ecdsa_crypto::AuthorityId>, ecdsa_crypto::Pair>> =
@@ -133,42 +121,6 @@ impl From<Keyring<ecdsa_crypto::AuthorityId>> for ecdsa_crypto::Public {
 }
 }
 
-/// Create a new `VoteMessage` from commitment primitives and keyring
-pub fn signed_vote<Number: BlockNumber>(
-	block_number: Number,
-	payload: Payload,
-	validator_set_id: ValidatorSetId,
-	keyring: &Keyring<ecdsa_crypto::AuthorityId>,
-) -> VoteMessage<Number, ecdsa_crypto::Public, ecdsa_crypto::Signature> { unreachable!() 
 
 
 
-}
-
-/// Create a new `DoubleVotingProof` based on given arguments.
-pub fn generate_double_voting_proof(
-	vote1: (u64, Payload, ValidatorSetId, &Keyring<ecdsa_crypto::AuthorityId>),
-	vote2: (u64, Payload, ValidatorSetId, &Keyring<ecdsa_crypto::AuthorityId>),
-) -> DoubleVotingProof<u64, ecdsa_crypto::Public, ecdsa_crypto::Signature> { unreachable!() 
-
-
-
-}
-
-/// Create a new `ForkVotingProof` based on vote & canonical header.
-pub fn generate_fork_voting_proof<Header: HeaderT<Number = u64>, AncestryProof>(
-	vote: (u64, Payload, ValidatorSetId, &Keyring<ecdsa_crypto::AuthorityId>),
-	ancestry_proof: AncestryProof,
-	header: Header,
-) -> ForkVotingProof<Header, ecdsa_crypto::Public, AncestryProof> { unreachable!() 
-
-
-}
-
-/// Create a new `ForkVotingProof` based on vote & canonical header.
-pub fn generate_future_block_voting_proof(
-	vote: (u64, Payload, ValidatorSetId, &Keyring<ecdsa_crypto::AuthorityId>),
-) -> FutureBlockVotingProof<u64, ecdsa_crypto::Public> { unreachable!() 
-
-
-}

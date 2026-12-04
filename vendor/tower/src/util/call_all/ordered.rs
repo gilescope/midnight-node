@@ -123,31 +123,7 @@ where
 
 }
 
-    /// Extract the wrapped [`Service`].
-    ///
-    /// This [`CallAll`] can no longer be used after this function has been called.
-    ///
-    /// # Panics
-    ///
-    /// Panics if [`take_service`] was already called.
-    ///
-    /// [`take_service`]: crate::util::CallAll::take_service
-    pub fn take_service(self: Pin<&mut Self>) -> Svc { unreachable!() 
 
-}
-
-    /// Return responses as they are ready, regardless of the initial order.
-    ///
-    /// This function must be called before the stream is polled.
-    ///
-    /// # Panics
-    ///
-    /// Panics if [`poll`] was called.
-    ///
-    /// [`poll`]: std::future::Future::poll
-    pub fn unordered(self) -> super::CallAllUnordered<Svc, S> { unreachable!() 
-
-}
 }
 
 impl<Svc, S> Stream for CallAll<Svc, S>

@@ -50,14 +50,6 @@ pub struct BroadcastContext<'a> {
 }
 
 impl<'a> BroadcastContext<'a> {
-    pub(super) fn with<R>(f: impl FnOnce(BroadcastContext<'_>) -> R) -> R { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Our index amongst the broadcast threads (ranges from `0..self.num_threads()`).
     #[inline]
@@ -65,17 +57,6 @@ impl<'a> BroadcastContext<'a> {
 
 }
 
-    /// The number of threads receiving the broadcast in the thread pool.
-    ///
-    /// # Future compatibility note
-    ///
-    /// Future versions of Rayon might vary the number of threads over time, but
-    /// this method will always return the number of threads which are actually
-    /// receiving your particular `broadcast` call.
-    #[inline]
-    pub fn num_threads(&self) -> usize { unreachable!() 
-
-}
 }
 
 impl<'a> fmt::Debug for BroadcastContext<'a> {
@@ -88,63 +69,4 @@ impl<'a> fmt::Debug for BroadcastContext<'a> {
 }
 }
 
-/// Execute `op` on every thread in the pool. It will be executed on each
-/// thread when they have nothing else to do locally, before they try to
-/// steal work from other threads. This function will not return until all
-/// threads have completed the `op`.
-///
-/// Unsafe because `registry` must not yet have terminated.
-pub(super) unsafe fn broadcast_in<OP, R>(op: OP, registry: &Arc<Registry>) -> Vec<R>
-where
-    OP: Fn(BroadcastContext<'_>) -> R + Sync,
-    R: Send,
-{ unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Execute `op` on every thread in the pool. It will be executed on each
-/// thread when they have nothing else to do locally, before they try to
-/// steal work from other threads. This function returns immediately after
-/// injecting the jobs.
-///
-/// Unsafe because `registry` must not yet have terminated.
-pub(super) unsafe fn spawn_broadcast_in<OP>(op: OP, registry: &Arc<Registry>)
-where
-    OP: Fn(BroadcastContext<'_>) + Send + Sync + 'static,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

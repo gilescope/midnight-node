@@ -10,34 +10,8 @@ lazy_static! {
     static ref ANCHOR: Instant = Instant::now();
 }
 
-/// Convert a duration to millisecond.
-#[inline]
-pub fn duration_to_millis(dur: Duration) -> u64 { unreachable!() 
-
-}
-
-/// Returns milliseconds since ANCHOR.
-///
-/// ANCHOR is some fixed point in history.
-pub fn now_millis() -> u64 { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Returns recent returned value by `now_millis`.
-pub fn recent_millis() -> u64 { unreachable!() 
-
-}
 
 lazy_static! {
     static ref UPDATER_IS_RUNNING: AtomicBool = AtomicBool::new(false);
@@ -45,21 +19,6 @@ lazy_static! {
 
 const CHECK_UPDATE_INTERVAL: Duration = Duration::from_millis(200);
 
-/// Ensures background updater is running, which will call `now_millis` periodically.
-pub fn ensure_updater() { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

@@ -66,20 +66,8 @@ impl ExportEntry {
 
 }
 
-	/// Public name (mutable).
-	pub fn field_mut(&mut self) -> &mut String { unreachable!() 
 
-}
 
-	/// Internal reference of the export entry.
-	pub fn internal(&self) -> &Internal { unreachable!() 
-
-}
-
-	/// Internal reference of the export entry (mutable).
-	pub fn internal_mut(&mut self) -> &mut Internal { unreachable!() 
-
-}
 }
 
 impl Deserialize for ExportEntry {

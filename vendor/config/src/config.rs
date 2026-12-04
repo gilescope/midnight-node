@@ -61,61 +61,8 @@ impl Config {
 
 }
 
-    /// Merge in a configuration property source.
-    #[deprecated(since = "0.12.0", note = "please use 'ConfigBuilder' instead")]
-    pub fn with_merged<T>(mut self, source: T) -> Result<Self>
-    where
-        T: 'static,
-        T: Source + Send + Sync,
-    { unreachable!() 
 
 
-
-
-
-}
-
-    /// Refresh the configuration cache with fresh
-    /// data from added sources.
-    ///
-    /// Configuration is automatically refreshed after a mutation
-    /// operation (`set`, `merge`, `set_default`, etc.).
-    #[deprecated(since = "0.12.0", note = "please use 'ConfigBuilder' instead")]
-    pub fn refresh(&mut self) -> Result<&mut Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Set a default `value` at `key`
-    #[deprecated(since = "0.12.0", note = "please use 'ConfigBuilder' instead")]
-    pub fn set_default<T>(&mut self, key: &str, value: T) -> Result<&mut Self>
-    where
-        T: Into<Value>,
-    { unreachable!() 
-
-
-
-
-
-}
 
     /// Set an overwrite
     ///
@@ -137,18 +84,6 @@ impl Config {
 
 }
 
-    #[deprecated(since = "0.12.0", note = "please use 'ConfigBuilder' instead")]
-    pub fn set_once(&mut self, key: &str, value: Value) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     fn get_value(&self, key: &str) -> Result<Value> {
         let k = key.to_lowercase();
@@ -174,30 +109,10 @@ impl Config {
             .and_then(|value| value.into_string().map_err(|e| e.extend_with_key(key)))
     }
 
-    pub fn get_int(&self, key: &str) -> Result<i64> { unreachable!() 
 
 
-}
-
-    pub fn get_float(&self, key: &str) -> Result<f64> { unreachable!() 
 
 
-}
-
-    pub fn get_bool(&self, key: &str) -> Result<bool> { unreachable!() 
-
-
-}
-
-    pub fn get_table(&self, key: &str) -> Result<Map<String, Value>> { unreachable!() 
-
-
-}
-
-    pub fn get_array(&self, key: &str) -> Result<Vec<Value>> { unreachable!() 
-
-
-}
 
     /// Attempt to deserialize the entire configuration into the requested type.
     pub fn try_deserialize<'de, T: Deserialize<'de>>(self) -> Result<T> {

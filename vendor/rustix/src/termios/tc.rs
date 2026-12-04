@@ -119,29 +119,6 @@ pub fn tcsetattr<Fd: AsFd>(
     backend::termios::syscalls::tcsetattr(fd.as_fd(), optional_actions, termios)
 }
 
-/// `tcsendbreak(fd, 0)`—Transmit zero-valued bits.
-///
-/// This transmits zero-valued bits for at least 0.25 seconds.
-///
-/// This function does not have a `duration` parameter, and always uses the
-/// implementation-defined value, which transmits for at least 0.25 seconds.
-///
-/// Also known as the `TCSBRK` operation with `ioctl`, with a duration
-/// parameter of 0.
-///
-/// # References
-///  - [POSIX `tcsendbreak`]
-///  - [Linux `ioctl_tty`]
-///  - [Linux `termios`]
-///
-/// [POSIX `tcsendbreak`]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/tcsendbreak.html
-/// [Linux `ioctl_tty`]: https://man7.org/linux/man-pages/man4/tty_ioctl.4.html
-/// [Linux `termios`]: https://man7.org/linux/man-pages/man3/termios.3.html
-#[inline]
-#[doc(alias = "TCSBRK")]
-pub fn tcsendbreak<Fd: AsFd>(fd: Fd) -> io::Result<()> { unreachable!() 
-
-}
 
 /// `tcdrain(fd, duration)`—Wait until all pending output has been written.
 ///
@@ -194,20 +171,6 @@ pub fn tcflow<Fd: AsFd>(fd: Fd, action: Action) -> io::Result<()> {
     backend::termios::syscalls::tcflow(fd.as_fd(), action)
 }
 
-/// `tcgetsid(fd)`—Return the session ID of the current session with `fd` as
-/// its controlling terminal.
-///
-/// # References
-///  - [POSIX]
-///  - [Linux]
-///
-/// [POSIX]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/tcgetsid.html
-/// [Linux]: https://man7.org/linux/man-pages/man3/tcgetsid.3.html
-#[inline]
-#[doc(alias = "TIOCGSID")]
-pub fn tcgetsid<Fd: AsFd>(fd: Fd) -> io::Result<Pid> { unreachable!() 
-
-}
 
 /// `tcsetwinsize(fd)`—Set the current terminal window size.
 ///

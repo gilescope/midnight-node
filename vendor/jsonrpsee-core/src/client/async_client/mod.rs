@@ -105,33 +105,8 @@ impl PingConfig {
 
 }
 
-	/// Configure the interval when the WebSocket pings are sent out.
-	pub fn ping_interval(mut self, ping_interval: Duration) -> Self { unreachable!() 
 
 
-}
-
-	/// Configure how long to wait for the WebSocket pong.
-	/// When this limit is expired it's regarded as inresponsive.
-	///
-	/// You may configure how many times the connection is allowed to
-	/// be inactive by [`PingConfig::max_failures`].
-	pub fn inactive_limit(mut self, inactivity_limit: Duration) -> Self { unreachable!() 
-
-
-}
-
-	/// Configure how many times the connection is allowed be
-	/// inactive until the connection is closed.
-	///
-	/// # Panics
-	///
-	/// This method panics if `max` == 0.
-	pub fn max_failures(mut self, max: usize) -> Self { unreachable!() 
-
-
-
-}
 }
 
 #[derive(Debug, Default, Clone)]
@@ -164,16 +139,6 @@ impl ErrorFromBack {
 
 }
 
-	async fn read_error(&self) -> Error { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 /// Builder for [`Client`].
@@ -208,76 +173,13 @@ impl ClientBuilder {
 
 }
 
-	/// Set request timeout (default is 60 seconds).
-	pub fn request_timeout(mut self, timeout: Duration) -> Self { unreachable!() 
-
-
-}
-
-	/// Set max concurrent requests (default is 256).
-	pub fn max_concurrent_requests(mut self, max: usize) -> Self { unreachable!() 
-
-
-}
-
-	/// Set max buffer capacity for each subscription; when the capacity is exceeded the subscription
-	/// will be dropped (default is 1024).
-	///
-	/// You may prevent the subscription from being dropped by polling often enough
-	/// [`Subscription::next()`](../../jsonrpsee_core/client/struct.Subscription.html#method.next) such that
-	/// it can keep with the rate as server produces new items on the subscription.
-	///
-	///
-	/// # Panics
-	///
-	/// This function panics if `max` is 0.
-	pub fn max_buffer_capacity_per_subscription(mut self, max: usize) -> Self { unreachable!() 
 
 
 
-}
-
-	/// Configure the data type of the request object ID (default is number).
-	pub fn id_format(mut self, id_kind: IdKind) -> Self { unreachable!() 
 
 
-}
-
-	/// Set maximum length for logging calls and responses.
-	///
-	/// Logs bigger than this limit will be truncated.
-	pub fn set_max_logging_length(mut self, max: u32) -> Self { unreachable!() 
 
 
-}
-
-	/// Enable WebSocket ping/pong on the client.
-	///
-	/// This only works if the transport supports WebSocket pings.
-	///
-	/// Default: pings are disabled.
-	pub fn enable_ws_ping(mut self, cfg: PingConfig) -> Self { unreachable!() 
-
-
-}
-
-	/// Disable WebSocket ping/pong on the server.
-	///
-	/// Default: pings are disabled.
-	pub fn disable_ws_ping(mut self) -> Self { unreachable!() 
-
-
-}
-
-	/// Configure `TCP_NODELAY` on the socket to the supplied value `nodelay`.
-	///
-	/// On some transports this may have no effect.
-	///
-	/// Default is `true`.
-	pub fn set_tcp_no_delay(mut self, no_delay: bool) -> Self { unreachable!() 
-
-
-}
 
 	/// Build the client with given transport.
 	///
@@ -430,38 +332,9 @@ pub struct Client {
 }
 
 impl Client {
-	/// Create a builder for the server.
-	pub fn builder() -> ClientBuilder { unreachable!() 
 
-}
 
-	/// Checks if the client is connected to the target.
-	pub fn is_connected(&self) -> bool { unreachable!() 
 
-}
-
-	/// This is similar to [`Client::on_disconnect`] but it can be used to get
-	/// the reason why the client was disconnected but it's not cancel-safe.
-	///
-	/// The typical use-case is that this method will be called after
-	/// [`Client::on_disconnect`] has returned in a "select loop".
-	///
-	/// # Cancel-safety
-	///
-	/// This method is cancel-safe
-	pub async fn disconnect_reason(&self) -> Error { unreachable!() 
-
-}
-
-	/// Completes when the client is disconnected or the client's background task encountered an error.
-	/// If the client is already disconnected, the future produced by this method will complete immediately.
-	///
-	/// # Cancel safety
-	///
-	/// This method is cancel safe.
-	pub async fn on_disconnect(&self) { unreachable!() 
-
-}
 }
 
 impl Drop for Client {
@@ -690,225 +563,8 @@ impl SubscriptionClientT for Client {
 	}
 }
 
-/// Handle backend messages.
-///
-/// Returns an error if the main background loop should be terminated.
-fn handle_backend_messages<R: TransportReceiverT>(
-	message: Option<Result<ReceivedMessage, R::Error>>,
-	manager: &ThreadSafeRequestManager,
-	max_buffer_capacity_per_subscription: usize,
-) -> Result<Vec<FrontToBack>, Error> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Handle frontend messages.
-async fn handle_frontend_messages<S: TransportSenderT>(
-	message: FrontToBack,
-	manager: &ThreadSafeRequestManager,
-	sender: &mut S,
-	max_buffer_capacity_per_subscription: usize,
-) -> Result<(), S::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn unparse_error(raw: &[u8]) -> Error { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 struct SendTaskParams<T: TransportSenderT, S> {
 	sender: T,
@@ -919,51 +575,6 @@ struct SendTaskParams<T: TransportSenderT, S> {
 	ping_interval: IntervalStream<S>,
 }
 
-async fn send_task<T, S>(params: SendTaskParams<T, S>)
-where
-	T: TransportSenderT,
-	S: Stream + Unpin,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 struct ReadTaskParams<R: TransportReceiverT, S> {
 	receiver: R,
@@ -975,82 +586,4 @@ struct ReadTaskParams<R: TransportReceiverT, S> {
 	inactivity_stream: IntervalStream<S>,
 }
 
-async fn read_task<R, S>(params: ReadTaskParams<R, S>)
-where
-	R: TransportReceiverT,
-	S: Stream + Unpin,
-{ unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-async fn wait_for_shutdown(
-	mut close_rx: mpsc::Receiver<Result<(), Error>>,
-	client_dropped: oneshot::Receiver<()>,
-	err_to_front: SharedDisconnectReason,
-) { unreachable!() 
-
-
-
-
-
-
-
-
-}

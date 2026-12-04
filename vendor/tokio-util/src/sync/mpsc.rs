@@ -52,17 +52,6 @@ pub struct PollSender<T> {
 //
 // By reusing the same async fn for both `Some` and `None`, we make sure every future passed to
 // ReusableBoxFuture has the same underlying type, and hence the same size and alignment.
-async fn make_acquire_future<T>(
-    data: Option<Sender<T>>,
-) -> Result<OwnedPermit<T>, PollSendError<T>> { unreachable!() 
-
-
-
-
-
-
-
-}
 
 type InnerFuture<'a, T> = ReusableBoxFuture<'a, Result<OwnedPermit<T>, PollSendError<T>>>;
 
@@ -87,10 +76,6 @@ impl<T: Send> PollSenderFuture<T> {
 
 }
 
-    /// Poll the inner future.
-    fn poll(&mut self, cx: &mut Context<'_>) -> Poll<Result<OwnedPermit<T>, PollSendError<T>>> { unreachable!() 
-
-}
 
     /// Replace the inner future.
     fn set(&mut self, sender: Option<Sender<T>>) { unreachable!() 
@@ -117,95 +102,9 @@ impl<T: Send> PollSender<T> {
 
 }
 
-    fn take_state(&mut self) -> State<T> { unreachable!() 
-
-}
-
-    /// Attempts to prepare the sender to receive a value.
-    ///
-    /// This method must be called and return `Poll::Ready(Ok(()))` prior to each call to
-    /// `send_item`.
-    ///
-    /// This method returns `Poll::Ready` once the underlying channel is ready to receive a value,
-    /// by reserving a slot in the channel for the item to be sent. If this method returns
-    /// `Poll::Pending`, the current task is registered to be notified (via
-    /// `cx.waker().wake_by_ref()`) when `poll_reserve` should be called again.
-    ///
-    /// # Errors
-    ///
-    /// If the channel is closed, an error will be returned.  This is a permanent state.
-    pub fn poll_reserve(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), PollSendError<T>>> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Sends an item to the channel.
-    ///
-    /// Before calling `send_item`, `poll_reserve` must be called with a successful return
-    /// value of `Poll::Ready(Ok(()))`.
-    ///
-    /// # Errors
-    ///
-    /// If the channel is closed, an error will be returned.  This is a permanent state.
-    ///
-    /// # Panics
-    ///
-    /// If `poll_reserve` was not successfully called prior to calling `send_item`, then this method
-    /// will panic.
-    #[track_caller]
-    pub fn send_item(&mut self, value: T) -> Result<(), PollSendError<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Checks whether this sender is closed.
-    ///
-    /// The underlying channel that this sender was wrapping may still be open.
-    pub fn is_closed(&self) -> bool { unreachable!() 
-
-}
 
     /// Gets a reference to the `Sender` of the underlying channel.
     ///
@@ -215,74 +114,7 @@ impl<T: Send> PollSender<T> {
 
 }
 
-    /// Closes this sender.
-    ///
-    /// No more messages will be able to be sent from this sender, but the underlying channel will
-    /// remain open until all senders have dropped, or until the [`Receiver`] closes the channel.
-    ///
-    /// If a slot was previously reserved by calling `poll_reserve`, then a final call can be made
-    /// to `send_item` in order to consume the reserved slot.  After that, no further sends will be
-    /// possible.  If you do not intend to send another item, you can release the reserved slot back
-    /// to the underlying sender by calling [`abort_send`].
-    ///
-    /// [`abort_send`]: crate::sync::PollSender::abort_send
-    /// [`Receiver`]: tokio::sync::mpsc::Receiver
-    pub fn close(&mut self) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Aborts the current in-progress send, if any.
-    ///
-    /// Returns `true` if a send was aborted.  If the sender was closed prior to calling
-    /// `abort_send`, then the sender will remain in the closed state, otherwise the sender will be
-    /// ready to attempt another send.
-    pub fn abort_send(&mut self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T> Clone for PollSender<T> {

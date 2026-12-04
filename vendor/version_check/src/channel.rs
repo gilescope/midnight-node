@@ -107,65 +107,8 @@ impl Channel {
         }
     }
 
-    /// Returns `true` if this channel is `dev` and `false` otherwise.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use version_check::Channel;
-    ///
-    /// let dev = Channel::parse("1.3.0-dev").unwrap();
-    /// assert!(dev.is_dev());
-    ///
-    /// let stable = Channel::parse("1.0.0").unwrap();
-    /// assert!(!stable.is_dev());
-    /// ```
-    pub fn is_dev(&self) -> bool { unreachable!() 
 
 
-
-
-}
-
-    /// Returns `true` if this channel is `nightly` and `false` otherwise.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use version_check::Channel;
-    ///
-    /// let nightly = Channel::parse("1.3.0-nightly").unwrap();
-    /// assert!(nightly.is_nightly());
-    ///
-    /// let stable = Channel::parse("1.0.0").unwrap();
-    /// assert!(!stable.is_nightly());
-    /// ```
-    pub fn is_nightly(&self) -> bool { unreachable!() 
-
-
-
-
-}
-
-    /// Returns `true` if this channel is `beta` and `false` otherwise.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use version_check::Channel;
-    ///
-    /// let beta = Channel::parse("1.3.0-beta").unwrap();
-    /// assert!(beta.is_beta());
-    ///
-    /// let stable = Channel::parse("1.0.0").unwrap();
-    /// assert!(!stable.is_beta());
-    /// ```
-    pub fn is_beta(&self) -> bool { unreachable!() 
-
-
-
-
-}
 
     /// Returns `true` if this channel is `stable` and `false` otherwise.
     ///

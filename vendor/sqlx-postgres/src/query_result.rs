@@ -6,9 +6,6 @@ pub struct PgQueryResult {
 }
 
 impl PgQueryResult {
-    pub fn rows_affected(&self) -> u64 { unreachable!() 
-
-}
 }
 
 impl Extend<PgQueryResult> for PgQueryResult {

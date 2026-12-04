@@ -194,30 +194,6 @@ where
     T: Transport,
     T::Error: 'static,
 {
-    /// Applies an arbitrary upgrade.
-    ///
-    /// The upgrade receives the I/O resource (i.e. connection) `C` and
-    /// must produce a new I/O resource `D`. Any number of such upgrades
-    /// can be performed.
-    ///
-    /// ## Transitions
-    ///
-    ///   * I/O upgrade: `C -> D`.
-    ///   * Transport output: `(PeerId, C) -> (PeerId, D)`.
-    pub fn apply<C, D, U, E>(self, upgrade: U) -> Authenticated<Upgrade<T, U>>
-    where
-        T: Transport<Output = (PeerId, C)>,
-        C: AsyncRead + AsyncWrite + Unpin,
-        D: AsyncRead + AsyncWrite + Unpin,
-        U: InboundConnectionUpgrade<Negotiated<C>, Output = D, Error = E>,
-        U: OutboundConnectionUpgrade<Negotiated<C>, Output = D, Error = E> + Clone,
-        E: Error + 'static,
-    { unreachable!() 
-
-
-
-
-}
 
     /// Upgrades the transport with a (sub)stream multiplexer.
     ///
@@ -314,17 +290,7 @@ impl<T> Multiplexed<T> {
         Multiplexed(TransportTimeout::new(self.0, timeout))
     }
 
-    /// Adds a timeout to the setup and protocol upgrade process for all
-    /// outbound connections established through the transport.
-    pub fn outbound_timeout(self, timeout: Duration) -> Multiplexed<TransportTimeout<T>> { unreachable!() 
 
-}
-
-    /// Adds a timeout to the setup and protocol upgrade process for all
-    /// inbound connections established through the transport.
-    pub fn inbound_timeout(self, timeout: Duration) -> Multiplexed<TransportTimeout<T>> { unreachable!() 
-
-}
 }
 
 impl<T> Transport for Multiplexed<T>

@@ -201,19 +201,6 @@ where
 
 }
 
-    fn push_next_group(&mut self, group: Vec<I::Item>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// This is the immediate case, where we use no buffering
     #[inline]
@@ -243,44 +230,12 @@ where
 
 }
 
-    /// Request the just started groups' key.
-    ///
-    /// `client`: Index of group
-    ///
-    /// **Panics** if no group key is available.
-    fn group_key(&mut self, client: usize) -> K { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<K, I, F> GroupInner<K, I, F>
 where
     I: Iterator,
 {
-    /// Called when a group is dropped
-    fn drop_group(&mut self, client: usize) { unreachable!() 
-
-
-
-
-}
 }
 
 #[deprecated(note = "Use `ChunkBy` instead", since = "0.13.0")]
@@ -338,19 +293,7 @@ impl<K, I, F> ChunkBy<K, I, F>
 where
     I: Iterator,
 {
-    /// `client`: Index of group that requests next element
-    fn step(&self, client: usize) -> Option<I::Item>
-    where
-        F: FnMut(&I::Item) -> K,
-        K: PartialEq,
-    { unreachable!() 
 
-}
-
-    /// `client`: Index of group
-    fn drop_group(&self, client: usize) { unreachable!() 
-
-}
 }
 
 impl<'a, K, I, F> IntoIterator for &'a ChunkBy<K, I, F>
@@ -457,27 +400,6 @@ where
 
 ///// IntoChunks /////
 
-/// Create a new
-pub fn new_chunks<J>(iter: J, size: usize) -> IntoChunks<J::IntoIter>
-where
-    J: IntoIterator,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// `ChunkLazy` is the storage for a lazy chunking operation.
 ///
@@ -515,15 +437,7 @@ impl<I> IntoChunks<I>
 where
     I: Iterator,
 {
-    /// `client`: Index of chunk that requests next element
-    fn step(&self, client: usize) -> Option<I::Item> { unreachable!() 
 
-}
-
-    /// `client`: Index of chunk
-    fn drop_group(&self, client: usize) { unreachable!() 
-
-}
 }
 
 impl<'a, I> IntoIterator for &'a IntoChunks<I>

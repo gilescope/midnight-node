@@ -161,24 +161,6 @@ impl<T: Send> ThreadLocal<T> {
         }
     }
 
-    /// Creates a new `ThreadLocal` with an initial capacity. If less than the capacity threads
-    /// access the thread local it will never reallocate. The capacity may be rounded up to the
-    /// nearest power of two.
-    pub fn with_capacity(capacity: usize) -> ThreadLocal<T> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns the element for the current thread, if it exists.
     pub fn get(&self) -> Option<&T> {
@@ -281,18 +263,6 @@ impl<T: Send> ThreadLocal<T> {
 
 }
 
-    /// Returns a mutable iterator over the local values of all threads in
-    /// unspecified order.
-    ///
-    /// Since this call borrows the `ThreadLocal` mutably, this operation can
-    /// be done safely---the mutable borrow statically guarantees no other
-    /// threads are currently accessing their associated values.
-    pub fn iter_mut(&mut self) -> IterMut<T> { unreachable!() 
-
-
-
-
-}
 
     /// Removes all thread-specific values from the `ThreadLocal`, effectively
     /// reseting it to its original state.

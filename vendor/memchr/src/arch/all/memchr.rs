@@ -72,21 +72,6 @@ impl One {
 
 }
 
-    /// Return the last occurrence of the needle in the given haystack. If no
-    /// such occurrence exists, then `None` is returned.
-    ///
-    /// The occurrence is reported as an offset into `haystack`. Its maximum
-    /// value for a non-empty haystack is `haystack.len() - 1`.
-    #[inline]
-    pub fn rfind(&self, haystack: &[u8]) -> Option<usize> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Counts all occurrences of this byte in the given haystack.
     #[inline]
@@ -394,21 +379,6 @@ impl Two {
 
 }
 
-    /// Return the last occurrence of one of the needle bytes in the given
-    /// haystack. If no such occurrence exists, then `None` is returned.
-    ///
-    /// The occurrence is reported as an offset into `haystack`. Its maximum
-    /// value for a non-empty haystack is `haystack.len() - 1`.
-    #[inline]
-    pub fn rfind(&self, haystack: &[u8]) -> Option<usize> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Like `find`, but accepts and returns raw pointers.
     ///
@@ -658,21 +628,6 @@ impl Three {
 
 }
 
-    /// Return the last occurrence of one of the needle bytes in the given
-    /// haystack. If no such occurrence exists, then `None` is returned.
-    ///
-    /// The occurrence is reported as an offset into `haystack`. Its maximum
-    /// value for a non-empty haystack is `haystack.len() - 1`.
-    #[inline]
-    pub fn rfind(&self, haystack: &[u8]) -> Option<usize> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Like `find`, but accepts and returns raw pointers.
     ///

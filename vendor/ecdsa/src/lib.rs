@@ -245,10 +245,6 @@ where
         Ok(Self { r, s })
     }
 
-    /// Split the signature into its `r` and `s` components, represented as bytes.
-    pub fn split_bytes(&self) -> (FieldBytes<C>, FieldBytes<C>) { unreachable!() 
-
-}
 
     /// Serialize this signature as bytes.
     pub fn to_bytes(&self) -> SignatureBytes<C> {

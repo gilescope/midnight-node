@@ -57,29 +57,7 @@ impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> ConstMontyForm<MOD, LIMBS
         }
     }
 
-    /// Raises to the `exponent` power using Almost Montgomery Multiplication (AMM).
-    #[must_use]
-    pub fn pow_amm(&self, exponent: &Uint<LIMBS>) -> Self { unreachable!() 
 
-}
-
-    /// Raises to the `exponent` power using Almost Montgomery Multiplication (AMM)
-    /// with `exponent_bits` representing the number of (least significant) bits
-    /// to take into account for the exponent.
-    ///
-    /// NOTE: `exponent_bits` may be leaked in the time pattern.
-    #[must_use]
-    pub fn pow_amm_bounded_exp(&self, exponent: &Uint<LIMBS>, exponent_bits: u32) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize, const RHS_LIMBS: usize>

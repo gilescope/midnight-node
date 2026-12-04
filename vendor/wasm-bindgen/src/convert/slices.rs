@@ -51,10 +51,6 @@ impl WasmAbi for WasmSlice {
 }
 }
 
-#[inline]
-fn null_slice() -> WasmSlice { unreachable!() 
-
-}
 
 pub struct WasmMutSlice {
     pub slice: WasmSlice,

@@ -98,23 +98,8 @@ impl Query {
         }
     }
 
-    /// replaces name with the new name
-    pub fn set_name(&mut self, name: Name) -> &mut Self { unreachable!() 
 
 
-}
-
-    /// Specify the RecordType being queried
-    pub fn set_query_type(&mut self, query_type: RecordType) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Specify÷ the DNS class of the Query, almost always IN
-    pub fn set_query_class(&mut self, query_class: DNSClass) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Changes mDNS unicast-response bit
     /// See [RFC 6762](https://tools.ietf.org/html/rfc6762#section-5.4)

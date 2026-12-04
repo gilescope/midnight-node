@@ -80,50 +80,6 @@ impl<T, U> Framed<T, U> {
 
 }
 
-    /// Provides a [`Stream`] and [`Sink`] interface for reading and writing to this
-    /// I/O object, using [`Decoder`] and [`Encoder`] to read and write the raw data,
-    /// with a specific read buffer initial capacity.
-    ///
-    /// Raw I/O objects work with byte sequences, but higher-level code usually
-    /// wants to batch these into meaningful chunks, called "frames". This
-    /// method layers framing on top of an I/O object, by using the codec
-    /// traits to handle encoding and decoding of messages frames. Note that
-    /// the incoming and outgoing frame types may be distinct.
-    ///
-    /// This function returns a *single* object that is both [`Stream`] and
-    /// [`Sink`]; grouping this into a single object is often useful for layering
-    /// things like gzip or TLS, which require both read and write access to the
-    /// underlying object.
-    ///
-    /// If you want to work more directly with the streams and sink, consider
-    /// calling [`split`] on the `Framed` returned by this method, which will
-    /// break them into separate objects, allowing them to interact more easily.
-    ///
-    /// [`Stream`]: futures_core::Stream
-    /// [`Sink`]: futures_sink::Sink
-    /// [`Decode`]: crate::codec::Decoder
-    /// [`Encoder`]: crate::codec::Encoder
-    /// [`split`]: https://docs.rs/futures/0.3/futures/stream/trait.StreamExt.html#method.split
-    pub fn with_capacity(inner: T, codec: U, capacity: usize) -> Framed<T, U> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Provides a [`Stream`] and [`Sink`] interface for reading and writing to this
     /// I/O object, using [`Decoder`] and [`Encoder`] to read and write the raw data.
@@ -185,43 +141,6 @@ impl<T, U> Framed<T, U> {
 
 }
 
-    /// Returns a pinned mutable reference to the underlying I/O stream wrapped by
-    /// `Framed`.
-    ///
-    /// Note that care should be taken to not tamper with the underlying stream
-    /// of data coming in as it may corrupt the stream of frames otherwise
-    /// being worked with.
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> { unreachable!() 
-
-}
-
-    /// Returns a reference to the underlying codec wrapped by
-    /// `Framed`.
-    ///
-    /// Note that care should be taken to not tamper with the underlying codec
-    /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn codec(&self) -> &U { unreachable!() 
-
-}
-
-    /// Returns a mutable reference to the underlying codec wrapped by
-    /// `Framed`.
-    ///
-    /// Note that care should be taken to not tamper with the underlying codec
-    /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn codec_mut(&mut self) -> &mut U { unreachable!() 
-
-}
-
-    /// Maps the codec `U` to `C`, preserving the read and write buffers
-    /// wrapped by `Framed`.
-    ///
-    /// Note that care should be taken to not tamper with the underlying codec
-    /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn map_codec<C, F>(self, map: F) -> Framed<T, C>
-    where
-        F: FnOnce(U) -> C,
-    { unreachable!() 
 
 
 
@@ -231,46 +150,7 @@ impl<T, U> Framed<T, U> {
 
 
 
-}
 
-    /// Returns a mutable reference to the underlying codec wrapped by
-    /// `Framed`.
-    ///
-    /// Note that care should be taken to not tamper with the underlying codec
-    /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn codec_pin_mut(self: Pin<&mut Self>) -> &mut U { unreachable!() 
-
-}
-
-    /// Returns a reference to the read buffer.
-    pub fn read_buffer(&self) -> &BytesMut { unreachable!() 
-
-}
-
-    /// Returns a mutable reference to the read buffer.
-    pub fn read_buffer_mut(&mut self) -> &mut BytesMut { unreachable!() 
-
-}
-
-    /// Returns a reference to the write buffer.
-    pub fn write_buffer(&self) -> &BytesMut { unreachable!() 
-
-}
-
-    /// Returns a mutable reference to the write buffer.
-    pub fn write_buffer_mut(&mut self) -> &mut BytesMut { unreachable!() 
-
-}
-
-    /// Returns backpressure boundary
-    pub fn backpressure_boundary(&self) -> usize { unreachable!() 
-
-}
-
-    /// Updates backpressure boundary
-    pub fn set_backpressure_boundary(&mut self, boundary: usize) { unreachable!() 
-
-}
 
     /// Consumes the `Framed`, returning its underlying I/O stream.
     ///

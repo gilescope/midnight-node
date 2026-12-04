@@ -432,22 +432,6 @@ impl Field for Fq {
 }
 }
 
-/// Checks if the passed in bytes are less than the MODULUS. (both in
-/// non-Montgomery form and little endian). Assumes that `a` is exactly 4
-/// elements long.
-#[allow(clippy::comparison_chain)]
-fn is_valid(a: &[u64]) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
 #[inline]
 fn u64s_from_bytes(bytes: &[u8; 32]) -> [u64; 4] {
@@ -748,13 +732,6 @@ impl Fq {
         CtOption::new(Fq(out), is_some)
     }
 
-    /// Attempts to convert a big-endian byte representation of
-    /// a scalar into a `Fq`, failing if the input is not canonical.
-    pub fn from_bytes_be(be_bytes: &[u8; 32]) -> CtOption<Fq> { unreachable!() 
-
-
-
-}
 
     /// Converts an element of `Fq` into a byte representation in
     /// little-endian byte order.
@@ -774,16 +751,6 @@ impl Fq {
     }
 
     // `u64s` represent a little-endian non-Montgomery form integer mod p.
-    pub fn from_u64s_le(bytes: &[u64; 4]) -> CtOption<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     // Returns the Jacobi symbol, where the numerator and denominator
     // are the element and the characteristic of the field, respectively.
@@ -805,45 +772,9 @@ impl Fq {
 
 }
 
-    pub fn num_bits(&self) -> u32 { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-}
-
-    /// Multiplies `self` with `3`, returning the result.
-    pub fn mul3(&self) -> Self { unreachable!() 
-
-
-
-
-
-}
-
-    /// Left shift `self` by `count`, returning the result.
-    pub fn shl(&self, count: usize) -> Self { unreachable!() 
-
-
-
-
-
-}
-
-    /// Right shift `self` by `count`, returning the result.
-    pub fn shr(&self, count: usize) -> Self { unreachable!() 
-
-
-
-
-
-}
 
     /// Calculates the `square` of this element.
     #[inline]

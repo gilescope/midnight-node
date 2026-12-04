@@ -70,32 +70,7 @@ impl<V: Storable<D>, D: DB, A: Storable<D> + Annotation<V>> MerklePatriciaTrie<V
         MerklePatriciaTrie(Sp::new(Node::Empty))
     }
 
-    /// Check that the trie is in canonical form, returning a description of the
-    /// violated rule otherwise. A well-formed trie is *canonical*: its structure
-    /// is uniquely determined by its key-value contents (see the type-level
-    /// docs).
-    ///
-    /// Every rule is local to a node and its children, so deserialization
-    /// enforces this by checking each decoded node. This checks a trie built
-    /// in memory, visiting each distinct node once.
-    pub fn canonicity(&self) -> Result<(), std::io::Error> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Whether [`Self::canonicity`] holds.
-    pub fn is_canonical(&self) -> bool { unreachable!() 
-
-}
 
     /// Insert a value into the trie
     pub fn insert(&self, path: &[u8], value: V) -> Self {

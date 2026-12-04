@@ -73,21 +73,6 @@ impl Hash for N {
 type N = String;
 
 impl Number {
-    /// Returns true if the `Number` is an integer between `i64::MIN` and
-    /// `i64::MAX`.
-    ///
-    /// For any Number on which `is_i64` returns true, `as_i64` is guaranteed to
-    /// return the integer value.
-    pub fn is_i64(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Returns true if the `Number` is an integer between zero and `u64::MAX`.
     ///
@@ -103,29 +88,6 @@ impl Number {
 
 }
 
-    /// Returns true if the `Number` can be represented by f64.
-    ///
-    /// For any Number on which `is_f64` returns true, `as_f64` is guaranteed to
-    /// return the floating point value.
-    ///
-    /// Currently this function returns true if and only if both `is_i64` and
-    /// `is_u64` return false but this is not a guarantee in the future.
-    pub fn is_f64(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// If the `Number` is an integer, represent it as i64 if possible. Returns
     /// None otherwise.
@@ -223,61 +185,7 @@ impl Number {
 
 }
 
-    /// Converts an `i128` to a `Number`. Numbers smaller than i64::MIN or
-    /// larger than u64::MAX can only be represented in `Number` if serde_json's
-    /// "arbitrary_precision" feature is enabled.
-    ///
-    /// ```
-    /// # use serde_json::Number;
-    /// #
-    /// assert!(Number::from_i128(256).is_some());
-    /// ```
-    pub fn from_i128(i: i128) -> Option<Number> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Converts a `u128` to a `Number`. Numbers greater than u64::MAX can only
-    /// be represented in `Number` if serde_json's "arbitrary_precision" feature
-    /// is enabled.
-    ///
-    /// ```
-    /// # use serde_json::Number;
-    /// #
-    /// assert!(Number::from_u128(256).is_some());
-    /// ```
-    pub fn from_u128(i: u128) -> Option<Number> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns the JSON representation that this Number was parsed from.
     ///
@@ -309,34 +217,7 @@ impl Number {
         &self.n
     }
 
-    pub(crate) fn as_f32(&self) -> Option<f32> { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-    pub(crate) fn from_f32(f: f32) -> Option<Number> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[cfg(feature = "arbitrary_precision")]
     /// Not public API. Only tests use this.

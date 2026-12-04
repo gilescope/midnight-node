@@ -216,50 +216,6 @@ impl<T> ArrayQueue<T> {
         })
     }
 
-    /// Pushes an element into the queue, replacing the oldest element if necessary.
-    ///
-    /// If the queue is full, the oldest element is replaced and returned,
-    /// otherwise `None` is returned.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use crossbeam_queue::ArrayQueue;
-    ///
-    /// let q = ArrayQueue::new(2);
-    ///
-    /// assert_eq!(q.force_push(10), None);
-    /// assert_eq!(q.force_push(20), None);
-    /// assert_eq!(q.force_push(30), Some(10));
-    /// assert_eq!(q.pop(), Some(20));
-    /// ```
-    pub fn force_push(&self, value: T) -> Option<T> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Attempts to pop an element from the queue.
     ///

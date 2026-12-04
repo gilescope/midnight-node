@@ -80,25 +80,8 @@ pub struct NoFunc {
 }
 
 impl NoFunc {
-    /// Get the null `(ref null nofunc)` (aka `nullfuncref`) reference.
-    #[inline]
-    pub fn null() -> Option<NoFunc> { unreachable!() 
 
-}
 
-    /// Get the null `(ref null nofunc)` (aka `nullfuncref`) reference as a
-    /// [`Ref`].
-    #[inline]
-    pub fn null_ref() -> Ref { unreachable!() 
-
-}
-
-    /// Get the null `(ref null nofunc)` (aka `nullfuncref`) reference as a
-    /// [`Val`].
-    #[inline]
-    pub fn null_val() -> Val { unreachable!() 
-
-}
 }
 
 /// A WebAssembly function which can be called.
@@ -551,265 +534,6 @@ impl Func {
         }
     }
 
-    /// Creates a new `Func` from the given Rust closure.
-    ///
-    /// This function will create a new `Func` which, when called, will
-    /// execute the given Rust closure. Unlike [`Func::new`] the target
-    /// function being called is known statically so the type signature can
-    /// be inferred. Rust types will map to WebAssembly types as follows:
-    ///
-    /// | Rust Argument Type                | WebAssembly Type                          |
-    /// |-----------------------------------|-------------------------------------------|
-    /// | `i32`                             | `i32`                                     |
-    /// | `u32`                             | `i32`                                     |
-    /// | `i64`                             | `i64`                                     |
-    /// | `u64`                             | `i64`                                     |
-    /// | `f32`                             | `f32`                                     |
-    /// | `f64`                             | `f64`                                     |
-    /// | `V128` on x86-64 and aarch64 only | `v128`                                    |
-    /// | `Option<Func>`                    | `funcref` aka `(ref null func)`           |
-    /// | `Func`                            | `(ref func)`                              |
-    /// | `Option<Nofunc>`                  | `nullfuncref` aka `(ref null nofunc)`     |
-    /// | `NoFunc`                          | `(ref nofunc)`                            |
-    /// | `Option<Rooted<ExternRef>>`       | `externref` aka `(ref null extern)`       |
-    /// | `Rooted<ExternRef>`               | `(ref extern)`                            |
-    /// | `Option<NoExtern>`                | `nullexternref` aka `(ref null noextern)` |
-    /// | `NoExtern`                        | `(ref noextern)`                          |
-    /// | `Option<Rooted<AnyRef>>`          | `anyref` aka `(ref null any)`             |
-    /// | `Rooted<AnyRef>`                  | `(ref any)`                               |
-    /// | `Option<Rooted<EqRef>>`           | `eqref` aka `(ref null eq)`               |
-    /// | `Rooted<EqRef>`                   | `(ref eq)`                                |
-    /// | `Option<I31>`                     | `i31ref` aka `(ref null i31)`             |
-    /// | `I31`                             | `(ref i31)`                               |
-    /// | `Option<Rooted<StructRef>>`       | `(ref null struct)`                       |
-    /// | `Rooted<StructRef>`               | `(ref struct)`                            |
-    /// | `Option<Rooted<ArrayRef>>`        | `(ref null array)`                        |
-    /// | `Rooted<ArrayRef>`                | `(ref array)`                             |
-    /// | `Option<NoneRef>`                 | `nullref` aka `(ref null none)`           |
-    /// | `NoneRef`                         | `(ref none)`                              |
-    ///
-    /// Note that anywhere a `Rooted<T>` appears, a `ManuallyRooted<T>` may also
-    /// be used.
-    ///
-    /// Any of the Rust types can be returned from the closure as well, in
-    /// addition to some extra types
-    ///
-    /// | Rust Return Type  | WebAssembly Return Type | Meaning               |
-    /// |-------------------|-------------------------|-----------------------|
-    /// | `()`              | nothing                 | no return value       |
-    /// | `T`               | `T`                     | a single return value |
-    /// | `(T1, T2, ...)`   | `T1 T2 ...`             | multiple returns      |
-    ///
-    /// Note that all return types can also be wrapped in `Result<_>` to
-    /// indicate that the host function can generate a trap as well as possibly
-    /// returning a value.
-    ///
-    /// Finally you can also optionally take [`Caller`] as the first argument of
-    /// your closure. If inserted then you're able to inspect the caller's
-    /// state, for example the [`Memory`](crate::Memory) it has exported so you
-    /// can read what pointers point to.
-    ///
-    /// Note that when using this API, the intention is to create as thin of a
-    /// layer as possible for when WebAssembly calls the function provided. With
-    /// sufficient inlining and optimization the WebAssembly will call straight
-    /// into `func` provided, with no extra fluff entailed.
-    ///
-    /// # Why `Send + Sync + 'static`?
-    ///
-    /// All host functions defined in a [`Store`](crate::Store) (including
-    /// those from [`Func::new`] and other constructors) require that the
-    /// `func` provided is `Send + Sync + 'static`. Additionally host functions
-    /// always are `Fn` as opposed to `FnMut` or `FnOnce`. This can at-a-glance
-    /// feel restrictive since the closure cannot close over as many types as
-    /// before. The reason for this, though, is to ensure that
-    /// [`Store<T>`](crate::Store) can implement both the `Send` and `Sync`
-    /// traits.
-    ///
-    /// Fear not, however, because this isn't as restrictive as it seems! Host
-    /// functions are provided a [`Caller<'_, T>`](crate::Caller) argument which
-    /// allows access to the host-defined data within the
-    /// [`Store`](crate::Store). The `T` type is not required to be any of
-    /// `Send`, `Sync`, or `'static`! This means that you can store whatever
-    /// you'd like in `T` and have it accessible by all host functions.
-    /// Additionally mutable access to `T` is allowed through
-    /// [`Caller::data_mut`].
-    ///
-    /// Most host-defined [`Func`] values provide closures that end up not
-    /// actually closing over any values. These zero-sized types will use the
-    /// context from [`Caller`] for host-defined information.
-    ///
-    /// # Errors
-    ///
-    /// The closure provided here to `wrap` can optionally return a
-    /// [`Result<T>`](anyhow::Result). Returning `Ok(t)` represents the host
-    /// function successfully completing with the `t` result. Returning
-    /// `Err(e)`, however, is equivalent to raising a custom wasm trap.
-    /// Execution of WebAssembly does not resume and the stack is unwound to the
-    /// original caller of the function where the error is returned.
-    ///
-    /// For more information about errors in Wasmtime see the [`Trap`]
-    /// documentation.
-    ///
-    /// [`Trap`]: crate::Trap
-    ///
-    /// # Examples
-    ///
-    /// First up we can see how simple wasm imports can be implemented, such
-    /// as a function that adds its two arguments and returns the result.
-    ///
-    /// ```
-    /// # use wasmtime::*;
-    /// # fn main() -> anyhow::Result<()> {
-    /// # let mut store = Store::<()>::default();
-    /// let add = Func::wrap(&mut store, |a: i32, b: i32| a + b);
-    /// let module = Module::new(
-    ///     store.engine(),
-    ///     r#"
-    ///         (module
-    ///             (import "" "" (func $add (param i32 i32) (result i32)))
-    ///             (func (export "foo") (param i32 i32) (result i32)
-    ///                 local.get 0
-    ///                 local.get 1
-    ///                 call $add))
-    ///     "#,
-    /// )?;
-    /// let instance = Instance::new(&mut store, &module, &[add.into()])?;
-    /// let foo = instance.get_typed_func::<(i32, i32), i32>(&mut store, "foo")?;
-    /// assert_eq!(foo.call(&mut store, (1, 2))?, 3);
-    /// # Ok(())
-    /// # }
-    /// ```
-    ///
-    /// We can also do the same thing, but generate a trap if the addition
-    /// overflows:
-    ///
-    /// ```
-    /// # use wasmtime::*;
-    /// # fn main() -> anyhow::Result<()> {
-    /// # let mut store = Store::<()>::default();
-    /// let add = Func::wrap(&mut store, |a: i32, b: i32| {
-    ///     match a.checked_add(b) {
-    ///         Some(i) => Ok(i),
-    ///         None => anyhow::bail!("overflow"),
-    ///     }
-    /// });
-    /// let module = Module::new(
-    ///     store.engine(),
-    ///     r#"
-    ///         (module
-    ///             (import "" "" (func $add (param i32 i32) (result i32)))
-    ///             (func (export "foo") (param i32 i32) (result i32)
-    ///                 local.get 0
-    ///                 local.get 1
-    ///                 call $add))
-    ///     "#,
-    /// )?;
-    /// let instance = Instance::new(&mut store, &module, &[add.into()])?;
-    /// let foo = instance.get_typed_func::<(i32, i32), i32>(&mut store, "foo")?;
-    /// assert_eq!(foo.call(&mut store, (1, 2))?, 3);
-    /// assert!(foo.call(&mut store, (i32::max_value(), 1)).is_err());
-    /// # Ok(())
-    /// # }
-    /// ```
-    ///
-    /// And don't forget all the wasm types are supported!
-    ///
-    /// ```
-    /// # use wasmtime::*;
-    /// # fn main() -> anyhow::Result<()> {
-    /// # let mut store = Store::<()>::default();
-    /// let debug = Func::wrap(&mut store, |a: i32, b: u32, c: f32, d: i64, e: u64, f: f64| {
-    ///
-    ///     println!("a={}", a);
-    ///     println!("b={}", b);
-    ///     println!("c={}", c);
-    ///     println!("d={}", d);
-    ///     println!("e={}", e);
-    ///     println!("f={}", f);
-    /// });
-    /// let module = Module::new(
-    ///     store.engine(),
-    ///     r#"
-    ///         (module
-    ///             (import "" "" (func $debug (param i32 i32 f32 i64 i64 f64)))
-    ///             (func (export "foo")
-    ///                 i32.const -1
-    ///                 i32.const 1
-    ///                 f32.const 2
-    ///                 i64.const -3
-    ///                 i64.const 3
-    ///                 f64.const 4
-    ///                 call $debug))
-    ///     "#,
-    /// )?;
-    /// let instance = Instance::new(&mut store, &module, &[debug.into()])?;
-    /// let foo = instance.get_typed_func::<(), ()>(&mut store, "foo")?;
-    /// foo.call(&mut store, ())?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    ///
-    /// Finally if you want to get really fancy you can also implement
-    /// imports that read/write wasm module's memory
-    ///
-    /// ```
-    /// use std::str;
-    ///
-    /// # use wasmtime::*;
-    /// # fn main() -> anyhow::Result<()> {
-    /// # let mut store = Store::default();
-    /// let log_str = Func::wrap(&mut store, |mut caller: Caller<'_, ()>, ptr: i32, len: i32| {
-    ///     let mem = match caller.get_export("memory") {
-    ///         Some(Extern::Memory(mem)) => mem,
-    ///         _ => anyhow::bail!("failed to find host memory"),
-    ///     };
-    ///     let data = mem.data(&caller)
-    ///         .get(ptr as u32 as usize..)
-    ///         .and_then(|arr| arr.get(..len as u32 as usize));
-    ///     let string = match data {
-    ///         Some(data) => match str::from_utf8(data) {
-    ///             Ok(s) => s,
-    ///             Err(_) => anyhow::bail!("invalid utf-8"),
-    ///         },
-    ///         None => anyhow::bail!("pointer/length out of bounds"),
-    ///     };
-    ///     assert_eq!(string, "Hello, world!");
-    ///     println!("{}", string);
-    ///     Ok(())
-    /// });
-    /// let module = Module::new(
-    ///     store.engine(),
-    ///     r#"
-    ///         (module
-    ///             (import "" "" (func $log_str (param i32 i32)))
-    ///             (func (export "foo")
-    ///                 i32.const 4   ;; ptr
-    ///                 i32.const 13  ;; len
-    ///                 call $log_str)
-    ///             (memory (export "memory") 1)
-    ///             (data (i32.const 4) "Hello, world!"))
-    ///     "#,
-    /// )?;
-    /// let instance = Instance::new(&mut store, &module, &[log_str.into()])?;
-    /// let foo = instance.get_typed_func::<(), ()>(&mut store, "foo")?;
-    /// foo.call(&mut store, ())?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn wrap<T, Params, Results>(
-        mut store: impl AsContextMut<Data = T>,
-        func: impl IntoFunc<T, Params, Results>,
-    ) -> Func
-    where
-        T: 'static,
-    { unreachable!() 
-
-
-
-
-
-
-}
 
     #[cfg(feature = "async")]
     fn wrap_inner<F, T, Params, Results>(mut store: impl AsContextMut<Data = T>, func: F) -> Func
@@ -857,14 +581,6 @@ impl Func {
 
 }
 
-    /// Returns the underlying wasm type that this `Func` has.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `store` does not own this function.
-    pub fn ty(&self, store: impl AsContext) -> FuncType { unreachable!() 
-
-}
 
     /// Forcibly loads the type of this function from the `Engine`.
     ///
@@ -874,156 +590,19 @@ impl Func {
         FuncType::from_shared_type_index(store.engine(), self.type_index(store))
     }
 
-    /// Does this function match the given type?
-    ///
-    /// That is, is this function's type a subtype of the given type?
-    ///
-    /// # Panics
-    ///
-    /// Panics if this function is not associated with the given store or if the
-    /// function type is not associated with the store's engine.
-    pub fn matches_ty(&self, store: impl AsContext, func_ty: &FuncType) -> bool { unreachable!() 
-
-}
 
     pub(crate) fn _matches_ty(&self, store: &StoreOpaque, func_ty: &FuncType) -> bool {
         let actual_ty = self.load_ty(store);
         actual_ty.matches(func_ty)
     }
 
-    pub(crate) fn ensure_matches_ty(&self, store: &StoreOpaque, func_ty: &FuncType) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     pub(crate) fn type_index(&self, data: &StoreOpaque) -> VMSharedTypeIndex {
         unsafe { self.vm_func_ref(data).as_ref().type_index }
     }
 
-    /// Invokes this function with the `params` given and writes returned values
-    /// to `results`.
-    ///
-    /// The `params` here must match the type signature of this `Func`, or an
-    /// error will occur. Additionally `results` must have the same
-    /// length as the number of results for this function. Calling this function
-    /// will synchronously execute the WebAssembly function referenced to get
-    /// the results.
-    ///
-    /// This function will return `Ok(())` if execution completed without a trap
-    /// or error of any kind. In this situation the results will be written to
-    /// the provided `results` array.
-    ///
-    /// # Errors
-    ///
-    /// Any error which occurs throughout the execution of the function will be
-    /// returned as `Err(e)`. The [`Error`](anyhow::Error) type can be inspected
-    /// for the precise error cause such as:
-    ///
-    /// * [`Trap`] - indicates that a wasm trap happened and execution was
-    ///   halted.
-    /// * [`WasmBacktrace`] - optionally included on errors for backtrace
-    ///   information of the trap/error.
-    /// * Other string-based errors to indicate issues such as type errors with
-    ///   `params`.
-    /// * Any host-originating error originally returned from a function defined
-    ///   via [`Func::new`], for example.
-    ///
-    /// Errors typically indicate that execution of WebAssembly was halted
-    /// mid-way and did not complete after the error condition happened.
-    ///
-    /// [`Trap`]: crate::Trap
-    ///
-    /// # Panics
-    ///
-    /// This function will panic if called on a function belonging to an async
-    /// store. Asynchronous stores must always use `call_async`. Also panics if
-    /// `store` does not own this function.
-    ///
-    /// [`WasmBacktrace`]: crate::WasmBacktrace
-    pub fn call(
-        &self,
-        mut store: impl AsContextMut,
-        params: &[Val],
-        results: &mut [Val],
-    ) -> Result<()> { unreachable!() 
 
 
-
-
-
-
-
-
-
-}
-
-    /// Invokes this function in an "unchecked" fashion, reading parameters and
-    /// writing results to `params_and_returns`.
-    ///
-    /// This function is the same as [`Func::call`] except that the arguments
-    /// and results both use a different representation. If possible it's
-    /// recommended to use [`Func::call`] if safety isn't necessary or to use
-    /// [`Func::typed`] in conjunction with [`TypedFunc::call`] since that's
-    /// both safer and faster than this method of invoking a function.
-    ///
-    /// Note that if this function takes `externref` arguments then it will
-    /// **not** automatically GC unlike the [`Func::call`] and
-    /// [`TypedFunc::call`] functions. This means that if this function is
-    /// invoked many times with new `ExternRef` values and no other GC happens
-    /// via any other means then no values will get collected.
-    ///
-    /// # Errors
-    ///
-    /// For more information about errors see the [`Func::call`] documentation.
-    ///
-    /// # Unsafety
-    ///
-    /// This function is unsafe because the `params_and_returns` argument is not
-    /// validated at all. It must uphold invariants such as:
-    ///
-    /// * It's a valid pointer to an array
-    /// * It has enough space to store all parameters
-    /// * It has enough space to store all results (not at the same time as
-    ///   parameters)
-    /// * Parameters are initially written to the array and have the correct
-    ///   types and such.
-    /// * Reference types like `externref` and `funcref` are valid at the
-    ///   time of this call and for the `store` specified.
-    ///
-    /// These invariants are all upheld for you with [`Func::call`] and
-    /// [`TypedFunc::call`].
-    pub unsafe fn call_unchecked(
-        &self,
-        mut store: impl AsContextMut,
-        params_and_returns: *mut [ValRaw],
-    ) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    pub(crate) unsafe fn call_unchecked_raw<T>(
-        store: &mut StoreContextMut<'_, T>,
-        func_ref: NonNull<VMFuncRef>,
-        params_and_returns: NonNull<[ValRaw]>,
-    ) -> Result<()> { unreachable!() 
-
-
-
-
-
-}
 
     /// Converts the raw representation of a `funcref` into an `Option<Func>`
     ///
@@ -1115,85 +694,7 @@ impl Func {
 
 }
 
-    /// Perform dynamic checks that the arguments given to us match
-    /// the signature of this function and are appropriate to pass to this
-    /// function.
-    ///
-    /// This involves checking to make sure we have the right number and types
-    /// of arguments as well as making sure everything is from the same `Store`.
-    ///
-    /// This must be called just before `call_impl_do_call`.
-    fn call_impl_check_args<T>(
-        &self,
-        store: &mut StoreContextMut<'_, T>,
-        params: &[Val],
-        results: &mut [Val],
-    ) -> Result<()> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Do the actual call into Wasm.
-    ///
-    /// # Safety
-    ///
-    /// You must have type checked the arguments by calling
-    /// `call_impl_check_args` immediately before calling this function. It is
-    /// only safe to call this function if that one did not return an error.
-    unsafe fn call_impl_do_call<T>(
-        &self,
-        store: &mut StoreContextMut<'_, T>,
-        params: &[Val],
-        results: &mut [Val],
-    ) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[inline]
     pub(crate) fn vm_func_ref(&self, store: &StoreOpaque) -> NonNull<VMFuncRef> {
@@ -2090,106 +1591,7 @@ impl<T> Caller<'_, T> {
         }
     }
 
-    /// Looks up an export from the caller's module by the `name` given.
-    ///
-    /// This is a low-level function that's typically used to implement passing
-    /// of pointers or indices between core Wasm instances, where the callee
-    /// needs to consult the caller's exports to perform memory management and
-    /// resolve the references.
-    ///
-    /// For comparison, in components, the component model handles translating
-    /// arguments from one component instance to another and managing memory, so
-    /// that callees don't need to be aware of their callers, which promotes
-    /// virtualizability of APIs.
-    ///
-    /// # Return
-    ///
-    /// If an export with the `name` provided was found, then it is returned as an
-    /// `Extern`. There are a number of situations, however, where the export may not
-    /// be available:
-    ///
-    /// * The caller instance may not have an export named `name`
-    /// * There may not be a caller available, for example if `Func` was called
-    ///   directly from host code.
-    ///
-    /// It's recommended to take care when calling this API and gracefully
-    /// handling a `None` return value.
-    pub fn get_export(&mut self, name: &str) -> Option<Extern> { unreachable!() 
 
-
-
-
-
-}
-
-    /// Looks up an exported [`Extern`] value by a [`ModuleExport`] value.
-    ///
-    /// This is similar to [`Self::get_export`] but uses a [`ModuleExport`] value to avoid
-    /// string lookups where possible. [`ModuleExport`]s can be obtained by calling
-    /// [`Module::get_export_index`] on the [`Module`] that an instance was instantiated with.
-    ///
-    /// This method will search the module for an export with a matching entity index and return
-    /// the value, if found.
-    ///
-    /// Returns `None` if there was no export with a matching entity index.
-    /// # Panics
-    ///
-    /// Panics if `store` does not own this instance.
-    ///
-    /// # Usage
-    /// ```
-    /// use std::str;
-    ///
-    /// # use wasmtime::*;
-    /// # fn main() -> anyhow::Result<()> {
-    /// # let mut store = Store::default();
-    ///
-    /// let module = Module::new(
-    ///     store.engine(),
-    ///     r#"
-    ///         (module
-    ///             (import "" "" (func $log_str (param i32 i32)))
-    ///             (func (export "foo")
-    ///                 i32.const 4   ;; ptr
-    ///                 i32.const 13  ;; len
-    ///                 call $log_str)
-    ///             (memory (export "memory") 1)
-    ///             (data (i32.const 4) "Hello, world!"))
-    ///     "#,
-    /// )?;
-    ///
-    /// let Some(module_export) = module.get_export_index("memory") else {
-    ///    anyhow::bail!("failed to find `memory` export in module");
-    /// };
-    ///
-    /// let log_str = Func::wrap(&mut store, move |mut caller: Caller<'_, ()>, ptr: i32, len: i32| {
-    ///     let mem = match caller.get_module_export(&module_export) {
-    ///         Some(Extern::Memory(mem)) => mem,
-    ///         _ => anyhow::bail!("failed to find host memory"),
-    ///     };
-    ///     let data = mem.data(&caller)
-    ///         .get(ptr as u32 as usize..)
-    ///         .and_then(|arr| arr.get(..len as u32 as usize));
-    ///     let string = match data {
-    ///         Some(data) => match str::from_utf8(data) {
-    ///             Ok(s) => s,
-    ///             Err(_) => anyhow::bail!("invalid utf-8"),
-    ///         },
-    ///         None => anyhow::bail!("pointer/length out of bounds"),
-    ///     };
-    ///     assert_eq!(string, "Hello, world!");
-    ///     println!("{}", string);
-    ///     Ok(())
-    /// });
-    /// let instance = Instance::new(&mut store, &module, &[log_str.into()])?;
-    /// let foo = instance.get_typed_func::<(), ()>(&mut store, "foo")?;
-    /// foo.call(&mut store, ())?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn get_module_export(&mut self, export: &ModuleExport) -> Option<Extern> { unreachable!() 
-
-}
 
     /// Access the underlying data owned by this `Store`.
     ///
@@ -2205,10 +1607,6 @@ impl<T> Caller<'_, T> {
         self.store.data_mut()
     }
 
-    /// Returns the underlying [`Engine`] this store is connected to.
-    pub fn engine(&self) -> &Engine { unreachable!() 
-
-}
 
     /// Perform garbage collection.
     ///
@@ -2229,27 +1627,8 @@ impl<T> Caller<'_, T> {
 
 }
 
-    /// Returns the remaining fuel in the store.
-    ///
-    /// For more information see [`Store::get_fuel`](crate::Store::get_fuel)
-    pub fn get_fuel(&self) -> Result<u64> { unreachable!() 
 
-}
 
-    /// Set the amount of fuel in this store to be consumed when executing wasm code.
-    ///
-    /// For more information see [`Store::set_fuel`](crate::Store::set_fuel)
-    pub fn set_fuel(&mut self, fuel: u64) -> Result<()> { unreachable!() 
-
-}
-
-    /// Configures this `Store` to yield while executing futures every N units of fuel.
-    ///
-    /// For more information see
-    /// [`Store::fuel_async_yield_interval`](crate::Store::fuel_async_yield_interval)
-    pub fn fuel_async_yield_interval(&mut self, interval: Option<u64>) -> Result<()> { unreachable!() 
-
-}
 }
 
 impl<T: 'static> AsContext for Caller<'_, T> {
@@ -2536,21 +1915,6 @@ impl HostFunc {
         }
     }
 
-    /// Inserts this `HostFunc` into a `Store`, returning the `Func` pointing to
-    /// it.
-    ///
-    /// # Unsafety
-    ///
-    /// Can only be inserted into stores with a matching `T` relative to when
-    /// this `HostFunc` was first created.
-    pub unsafe fn to_func(self: &Arc<Self>, store: &mut StoreOpaque) -> Func { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Inserts this `HostFunc` into a `Store`, returning the `Func` pointing to
     /// it.
@@ -2602,15 +1966,6 @@ impl HostFunc {
         }
     }
 
-    /// Same as [`HostFunc::to_func`], different ownership.
-    unsafe fn into_func(self, store: &mut StoreOpaque) -> Func { unreachable!() 
-
-
-
-
-
-
-}
 
     fn validate_store(&self, store: &mut StoreOpaque) {
         // This assert is required to ensure that we can indeed safely insert

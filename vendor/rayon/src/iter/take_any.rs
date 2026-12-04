@@ -101,10 +101,6 @@ struct TakeAnyFolder<'f, C> {
     count: &'f AtomicUsize,
 }
 
-fn checked_decrement(u: &AtomicUsize) -> bool { unreachable!() 
-
-
-}
 
 impl<'f, T, C> Folder<T> for TakeAnyFolder<'f, C>
 where

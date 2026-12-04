@@ -451,61 +451,6 @@ where
 		node.data
 	}
 
-	/// Finalize a node in the tree. This method will make sure that the node
-	/// being finalized is either an existing root (and return its data), or a
-	/// node from a competing branch (not in the tree), tree pruning is done
-	/// accordingly. The given function `is_descendent_of` should return `true`
-	/// if the second hash (target) is a descendent of the first hash (base).
-	pub fn finalize<F, E>(
-		&mut self,
-		hash: &H,
-		number: N,
-		is_descendent_of: &F,
-	) -> Result<FinalizationResult<V>, Error<E>>
-	where
-		E: std::error::Error,
-		F: Fn(&H, &H) -> Result<bool, E>,
-	{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Finalize a node in the tree and all its ancestors. The given function
 	/// `is_descendent_of` should return `true` if the second hash (target) is

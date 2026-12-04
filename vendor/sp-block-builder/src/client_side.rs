@@ -33,23 +33,6 @@ pub enum CheckInherentsError {
 	CheckInherentsUnknownError(InherentIdentifier),
 }
 
-/// Create inherent data and check that the inherents are valid.
-pub async fn check_inherents<Block: BlockT, Client: sp_api::ProvideRuntimeApi<Block>>(
-	client: std::sync::Arc<Client>,
-	at_hash: Block::Hash,
-	block: Block,
-	inherent_data_providers: &impl InherentDataProvider,
-) -> Result<(), CheckInherentsError>
-where
-	Client::Api: BlockBuilder<Block>,
-{ unreachable!() 
-
-
-
-
-
-
-}
 
 /// Check that the inherents are valid.
 pub async fn check_inherents_with_data<Block: BlockT, Client: sp_api::ProvideRuntimeApi<Block>>(

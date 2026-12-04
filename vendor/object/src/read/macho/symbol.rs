@@ -43,11 +43,6 @@ impl<'data, Mach: MachHeader, R: ReadRef<'data>> SymbolTable<'data, Mach, R> {
 
 }
 
-    /// Return the string table used for the symbol names.
-    #[inline]
-    pub fn strings(&self) -> StringTable<'data, R> { unreachable!() 
-
-}
 
     /// Iterate over the symbols.
     #[inline]
@@ -67,12 +62,6 @@ impl<'data, Mach: MachHeader, R: ReadRef<'data>> SymbolTable<'data, Mach, R> {
 
 }
 
-    /// Return the symbol at the given index.
-    pub fn symbol(&self, index: SymbolIndex) -> Result<&'data Mach::Nlist> { unreachable!() 
-
-
-
-}
 
     /// Construct a map from addresses to a user-defined map entry.
     pub fn map<Entry: SymbolMapEntry, F: Fn(&'data Mach::Nlist) -> Option<Entry>>(
@@ -91,85 +80,6 @@ impl<'data, Mach: MachHeader, R: ReadRef<'data>> SymbolTable<'data, Mach, R> {
 
 }
 
-    /// Construct a map from addresses to symbol names and object file names.
-    pub fn object_map(&self, endian: Mach::Endian) -> ObjectMap<'data> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A symbol table in a [`MachOFile32`](super::MachOFile32).
@@ -317,15 +227,7 @@ where
         Some(MachOSymbol { file, index, nlist })
     }
 
-    /// Get the Mach-O file containing this symbol.
-    pub fn macho_file(&self) -> &'file MachOFile<'data, Mach, R> { unreachable!() 
 
-}
-
-    /// Get the raw Mach-O symbol structure.
-    pub fn macho_symbol(&self) -> &'data Mach::Nlist { unreachable!() 
-
-}
 }
 
 impl<'data, 'file, Mach, R> read::private::Sealed for MachOSymbol<'data, 'file, Mach, R>

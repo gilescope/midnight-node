@@ -80,11 +80,6 @@ impl Salt {
         Prk(hmac::Key::new(salt.algorithm(), prk.as_ref()))
     }
 
-    /// The algorithm used to derive this salt.
-    #[inline]
-    pub fn algorithm(&self) -> Algorithm { unreachable!() 
-
-}
 }
 
 impl From<Okm<'_, Algorithm>> for Salt {

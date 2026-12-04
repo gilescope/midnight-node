@@ -62,10 +62,6 @@ impl<'a> Request<'a> {
 
 }
 
-	/// Get the ID of the request.
-	pub fn id(&self) -> Id<'a> { unreachable!() 
-
-}
 
 	/// Get the method name of the request.
 	pub fn method_name(&self) -> &str {
@@ -77,10 +73,6 @@ impl<'a> Request<'a> {
 		Params::new(self.params.as_ref().map(|p| RawValue::get(p)))
 	}
 
-	/// Returns a reference to the associated extensions.
-	pub fn extensions(&self) -> &Extensions { unreachable!() 
-
-}
 
 	/// Returns a reference to the associated extensions.
 	pub fn extensions_mut(&mut self) -> &mut Extensions {
@@ -132,20 +124,7 @@ pub struct RequestSer<'a> {
 }
 
 impl<'a> RequestSer<'a> {
-	/// Create a borrowed serializable JSON-RPC method call.
-	pub fn borrowed(id: &'a Id<'a>, method: &'a impl AsRef<str>, params: Option<&'a RawValue>) -> Self { unreachable!() 
 
-
-
-
-
-
-}
-
-	/// Create a owned serializable JSON-RPC method call.
-	pub fn owned(id: Id<'a>, method: impl Into<String>, params: Option<Box<RawValue>>) -> Self { unreachable!() 
-
-}
 }
 
 /// Serializable [JSON-RPC notification object](https://www.jsonrpc.org/specification#request-object).
@@ -162,15 +141,7 @@ pub struct NotificationSer<'a> {
 }
 
 impl<'a> NotificationSer<'a> {
-	/// Create a borrowed serializable JSON-RPC notification.
-	pub fn borrowed(method: &'a impl AsRef<str>, params: Option<&'a RawValue>) -> Self { unreachable!() 
 
-}
-
-	/// Create an owned serializable JSON-RPC notification.
-	pub fn owned(method: impl Into<String>, params: Option<Box<RawValue>>) -> Self { unreachable!() 
-
-}
 }
 
 #[cfg(test)]

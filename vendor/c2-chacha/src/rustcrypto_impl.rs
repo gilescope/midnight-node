@@ -33,62 +33,6 @@ pub struct ChaChaAny<NonceSize, Rounds, IsX> {
 }
 
 impl Buffer {
-    fn try_apply_keystream<EnableWide: AsBool>(
-        &mut self,
-        mut data: &mut [u8],
-        drounds: u32,
-    ) -> Result<(), ()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 dispatch_light128!(m, Mach, {
@@ -171,11 +115,6 @@ impl<NonceSize: Unsigned, Rounds, IsX> ChaChaAny<NonceSize, Rounds, IsX> {
 }
 
 impl<NonceSize, Rounds: Unsigned, IsX> ChaChaAny<NonceSize, Rounds, IsX> {
-    #[inline]
-    fn try_apply_keystream(&mut self, data: &mut [u8]) -> Result<(), ()> { unreachable!() 
-
-
-}
 }
 
 impl<NonceSize, Rounds> NewStreamCipher for ChaChaAny<NonceSize, Rounds, O>

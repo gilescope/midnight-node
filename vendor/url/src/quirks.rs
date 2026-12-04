@@ -59,16 +59,11 @@ pub fn internal_components(url: &Url) -> InternalComponents { unreachable!()
 
 }
 
-/// <https://url.spec.whatwg.org/#dom-url-domaintoascii>
-pub fn domain_to_ascii(domain: &str) -> String { unreachable!() 
 
 
 
 
-}
 
-/// <https://url.spec.whatwg.org/#dom-url-domaintounicode>
-pub fn domain_to_unicode(domain: &str) -> String { unreachable!() 
 
 
 
@@ -76,256 +71,16 @@ pub fn domain_to_unicode(domain: &str) -> String { unreachable!()
 
 
 
-}
 
-/// Getter for <https://url.spec.whatwg.org/#dom-url-href>
-pub fn href(url: &Url) -> &str { unreachable!() 
 
-}
 
-/// Setter for <https://url.spec.whatwg.org/#dom-url-href>
-pub fn set_href(url: &mut Url, value: &str) -> Result<(), ParseError> { unreachable!() 
 
 
-}
 
-/// Getter for <https://url.spec.whatwg.org/#dom-url-origin>
-pub fn origin(url: &Url) -> String { unreachable!() 
 
-}
 
-/// Getter for <https://url.spec.whatwg.org/#dom-url-protocol>
-#[inline]
-pub fn protocol(url: &Url) -> &str { unreachable!() 
 
-}
 
-/// Setter for <https://url.spec.whatwg.org/#dom-url-protocol>
-#[allow(clippy::result_unit_err)]
-pub fn set_protocol(url: &mut Url, mut new_protocol: &str) -> Result<(), ()> { unreachable!() 
-
-
-
-
-
-
-}
-
-/// Getter for <https://url.spec.whatwg.org/#dom-url-username>
-#[inline]
-pub fn username(url: &Url) -> &str { unreachable!() 
-
-}
-
-/// Setter for <https://url.spec.whatwg.org/#dom-url-username>
-#[allow(clippy::result_unit_err)]
-pub fn set_username(url: &mut Url, new_username: &str) -> Result<(), ()> { unreachable!() 
-
-}
-
-/// Getter for <https://url.spec.whatwg.org/#dom-url-password>
-#[inline]
-pub fn password(url: &Url) -> &str { unreachable!() 
-
-}
-
-/// Setter for <https://url.spec.whatwg.org/#dom-url-password>
-#[allow(clippy::result_unit_err)]
-pub fn set_password(url: &mut Url, new_password: &str) -> Result<(), ()> { unreachable!() 
-
-
-
-
-
-}
-
-/// Getter for <https://url.spec.whatwg.org/#dom-url-host>
-#[inline]
-pub fn host(url: &Url) -> &str { unreachable!() 
-
-}
-
-/// Setter for <https://url.spec.whatwg.org/#dom-url-host>
-#[allow(clippy::result_unit_err)]
-pub fn set_host(url: &mut Url, new_host: &str) -> Result<(), ()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Getter for <https://url.spec.whatwg.org/#dom-url-hostname>
-#[inline]
-pub fn hostname(url: &Url) -> &str { unreachable!() 
-
-}
-
-/// Setter for <https://url.spec.whatwg.org/#dom-url-hostname>
-#[allow(clippy::result_unit_err)]
-pub fn set_hostname(url: &mut Url, new_hostname: &str) -> Result<(), ()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Getter for <https://url.spec.whatwg.org/#dom-url-port>
-#[inline]
-pub fn port(url: &Url) -> &str { unreachable!() 
-
-}
-
-/// Setter for <https://url.spec.whatwg.org/#dom-url-port>
-#[allow(clippy::result_unit_err)]
-pub fn set_port(url: &mut Url, new_port: &str) -> Result<(), ()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Getter for <https://url.spec.whatwg.org/#dom-url-pathname>
-#[inline]
-pub fn pathname(url: &Url) -> &str { unreachable!() 
-
-}
-
-/// Setter for <https://url.spec.whatwg.org/#dom-url-pathname>
-pub fn set_pathname(url: &mut Url, new_pathname: &str) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Getter for <https://url.spec.whatwg.org/#dom-url-search>
-pub fn search(url: &Url) -> &str { unreachable!() 
-
-}
-
-/// Setter for <https://url.spec.whatwg.org/#dom-url-search>
-pub fn set_search(url: &mut Url, new_search: &str) { unreachable!() 
-
-
-
-
-
-}
-
-/// Getter for <https://url.spec.whatwg.org/#dom-url-hash>
-pub fn hash(url: &Url) -> &str { unreachable!() 
-
-}
-
-/// Setter for <https://url.spec.whatwg.org/#dom-url-hash>
-pub fn set_hash(url: &mut Url, new_hash: &str) { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 
 

@@ -59,18 +59,6 @@ impl<'a> Value<'a> {
 
 }
 
-    /// Attempt to decode a B64-encoded [`Value`], writing the decoded
-    /// result into the provided buffer, and returning a slice of the buffer
-    /// containing the decoded result on success.
-    ///
-    /// Examples of "B64"-encoded parameters in practice are the `keyid` and
-    /// `data` parameters used by the [Argon2 Encoding][1] as described in the
-    /// PHC string format specification.
-    ///
-    /// [1]: https://github.com/P-H-C/phc-string-format/blob/master/phc-sf-spec.md#argon2-encoding
-    pub fn b64_decode<'b>(&self, buf: &'b mut [u8]) -> Result<&'b [u8]> { unreachable!() 
-
-}
 
     /// Borrow this value as a `str`.
     pub fn as_str(&self) -> &'a str { unreachable!() 
@@ -148,10 +136,6 @@ impl<'a> Value<'a> {
 
 }
 
-    /// Does this value parse successfully as a decimal?
-    pub fn is_decimal(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl<'a> AsRef<str> for Value<'a> {

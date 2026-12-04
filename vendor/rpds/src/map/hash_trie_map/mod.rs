@@ -722,15 +722,7 @@ impl<K, V> HashTrieMapSync<K, V>
 where
     K: Eq + Hash,
 {
-    #[must_use]
-    pub fn new_sync() -> HashTrieMapSync<K, V> { unreachable!() 
 
-}
-
-    #[must_use]
-    pub fn new_sync_with_degree(degree: u8) -> HashTrieMapSync<K, V> { unreachable!() 
-
-}
 }
 
 impl<K, V, P, H: BuildHasher> HashTrieMap<K, V, P, H>
@@ -739,10 +731,6 @@ where
     H: Clone,
     P: SharedPointerKind,
 {
-    #[must_use]
-    pub fn new_with_hasher_and_ptr_kind(hasher_builder: H) -> HashTrieMap<K, V, P, H> { unreachable!() 
-
-}
 
     #[must_use]
     pub fn new_with_hasher_and_degree_and_ptr_kind(
@@ -771,16 +759,6 @@ where
         self.root.get(key, key_hash, 0, self.degree).map(EntryWithHash::value)
     }
 
-    #[must_use]
-    pub fn get_key_value<Q: ?Sized>(&self, key: &Q) -> Option<(&K, &V)>
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq,
-    { unreachable!() 
-
-
-
-}
 
     #[must_use]
     pub fn insert(&self, key: K, value: V) -> HashTrieMap<K, V, P, H> {
@@ -816,23 +794,6 @@ where
 
 }
 
-    pub fn remove_mut<Q: ?Sized>(&mut self, key: &Q) -> bool
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[must_use]
     pub fn contains_key<Q: ?Sized>(&self, key: &Q) -> bool
@@ -843,27 +804,7 @@ where
         self.get(key).is_some()
     }
 
-    /// Test whether the two maps refer to the same content in memory.
-    ///
-    /// This would return true if you’re comparing a map to itself,
-    /// or if you’re comparing a map to a fresh clone of itself.
-    pub fn ptr_eq<PO: SharedPointerKind, HO: BuildHasher>(
-        &self,
-        other: &HashTrieMap<K, V, PO, HO>,
-    ) -> bool { unreachable!() 
 
-
-
-
-
-
-}
-
-    #[must_use]
-    #[inline]
-    pub fn size(&self) -> usize { unreachable!() 
-
-}
 
     #[must_use]
     #[inline]
@@ -881,13 +822,7 @@ where
 
 
 
-    pub fn keys(&self) -> IterKeys<'_, K, V, P> { unreachable!() 
 
-}
-
-    pub fn values(&self) -> IterValues<'_, K, V, P> { unreachable!() 
-
-}
 }
 
 impl<K, V, P, H: BuildHasher> HashTrieMap<K, V, P, H>

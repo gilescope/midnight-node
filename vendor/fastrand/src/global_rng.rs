@@ -67,17 +67,7 @@ impl Drop for RestoreOnDrop<'_> {
     }
 }
 
-/// Initializes the thread-local generator with the given seed.
-#[inline]
-pub fn seed(seed: u64) { unreachable!() 
 
-}
-
-/// Gives back **current** seed that is being held by the thread-local generator.
-#[inline]
-pub fn get_seed() -> u64 { unreachable!() 
-
-}
 
 /// Generates a random `bool`.
 #[inline]
@@ -85,65 +75,13 @@ pub fn bool() -> bool { unreachable!()
 
 }
 
-/// Generates a random `char` in ranges a-z and A-Z.
-#[inline]
-pub fn alphabetic() -> char { unreachable!() 
 
-}
 
-/// Generates a random `char` in ranges a-z, A-Z and 0-9.
-#[inline]
-pub fn alphanumeric() -> char { unreachable!() 
 
-}
 
-/// Generates a random `char` in range a-z.
-#[inline]
-pub fn lowercase() -> char { unreachable!() 
 
-}
 
-/// Generates a random `char` in range A-Z.
-#[inline]
-pub fn uppercase() -> char { unreachable!() 
 
-}
-
-/// Choose an item from an iterator at random.
-///
-/// This function may have an unexpected result if the `len()` property of the
-/// iterator does not match the actual number of items in the iterator. If
-/// the iterator is empty, this returns `None`.
-#[inline]
-pub fn choice<I>(iter: I) -> Option<I::Item>
-where
-    I: IntoIterator,
-    I::IntoIter: ExactSizeIterator,
-{ unreachable!() 
-
-}
-
-/// Generates a random digit in the given `base`.
-///
-/// Digits are represented by `char`s in ranges 0-9 and a-z.
-///
-/// Panics if the base is zero or greater than 36.
-#[inline]
-pub fn digit(base: u32) -> char { unreachable!() 
-
-}
-
-/// Shuffles a slice randomly.
-#[inline]
-pub fn shuffle<T>(slice: &mut [T]) { unreachable!() 
-
-}
-
-/// Fill a byte slice with random data.
-#[inline]
-pub fn fill(slice: &mut [u8]) { unreachable!() 
-
-}
 
 macro_rules! integer {
     ($t:tt, $doc:tt) => {
@@ -176,25 +114,13 @@ pub fn f32() -> f32 { unreachable!()
 
 }
 
-/// Generates a random `f32` in range `0..=1`.
-pub fn f32_inclusive() -> f32 { unreachable!() 
-
-}
 
 /// Generates a random `f64` in range `0..1`.
 pub fn f64() -> f64 { unreachable!() 
 
 }
 
-/// Generates a random `f64` in range `0..=1`.
-pub fn f64_inclusive() -> f64 { unreachable!() 
 
-}
-
-/// Collects `amount` values at random from the iterable into a vector.
-pub fn choose_multiple<I: IntoIterator>(source: I, amount: usize) -> Vec<I::Item> { unreachable!() 
-
-}
 
 #[cfg(not(all(
     any(target_arch = "wasm32", target_arch = "wasm64"),

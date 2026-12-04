@@ -23,10 +23,6 @@ pub enum PgSeverity {
 }
 
 impl PgSeverity {
-    #[inline]
-    pub fn is_error(self) -> bool { unreachable!() 
-
-}
 }
 
 impl TryFrom<&str> for PgSeverity {

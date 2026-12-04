@@ -54,15 +54,6 @@ impl BytesRef {
         self.0.is_empty()
     }
 
-    /// Get a prefix of a [`crate::bytes_ref::BytesRef`] of the given length.
-    pub fn prefix(&self, length: Length) -> Result<&Self> { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl AsRef<[u8]> for BytesRef {

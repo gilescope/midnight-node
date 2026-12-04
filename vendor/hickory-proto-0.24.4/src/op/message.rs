@@ -124,23 +124,6 @@ impl Message {
         }
     }
 
-    /// Returns a Message constructed with error details to return to a client
-    ///
-    /// # Arguments
-    ///
-    /// * `id` - message id should match the request message id
-    /// * `op_code` - operation of the request
-    /// * `response_code` - the error code for the response
-    pub fn error_msg(id: u16, op_code: OpCode, response_code: ResponseCode) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Truncates a Message, this blindly removes all response fields and sets truncated to `true`
     pub fn truncate(&self) -> Self { unreachable!() 
@@ -155,11 +138,6 @@ impl Message {
 
 }
 
-    /// Sets the `Header` with provided
-    pub fn set_header(&mut self, header: Header) -> &mut Self { unreachable!() 
-
-
-}
 
     /// see `Header::set_id`
     pub fn set_id(&mut self, id: u16) -> &mut Self {
@@ -179,17 +157,7 @@ impl Message {
         self
     }
 
-    /// see `Header::set_authoritative`
-    pub fn set_authoritative(&mut self, authoritative: bool) -> &mut Self { unreachable!() 
 
-
-}
-
-    /// see `Header::set_truncated`
-    pub fn set_truncated(&mut self, truncated: bool) -> &mut Self { unreachable!() 
-
-
-}
 
     /// see `Header::set_recursion_desired`
     pub fn set_recursion_desired(&mut self, recursion_desired: bool) -> &mut Self {
@@ -197,29 +165,9 @@ impl Message {
         self
     }
 
-    /// see `Header::set_recursion_available`
-    pub fn set_recursion_available(&mut self, recursion_available: bool) -> &mut Self { unreachable!() 
 
 
-}
 
-    /// see `Header::set_authentic_data`
-    pub fn set_authentic_data(&mut self, authentic_data: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// see `Header::set_checking_disabled`
-    pub fn set_checking_disabled(&mut self, checking_disabled: bool) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// see `Header::set_response_code`
-    pub fn set_response_code(&mut self, response_code: ResponseCode) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Add a query to the Message, either the query response from the server, or the request Query.
     pub fn add_query(&mut self, query: Query) -> &mut Self {
@@ -227,76 +175,12 @@ impl Message {
         self
     }
 
-    /// Adds an iterator over a set of Queries to be added to the message
-    pub fn add_queries<Q, I>(&mut self, queries: Q) -> &mut Self
-    where
-        Q: IntoIterator<Item = Query, IntoIter = I>,
-        I: Iterator<Item = Query>,
-    { unreachable!() 
 
 
 
 
 
-}
 
-    /// Add an answer to the Message
-    pub fn add_answer(&mut self, record: Record) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Add all the records from the iterator to the answers section of the Message
-    pub fn add_answers<R, I>(&mut self, records: R) -> &mut Self
-    where
-        R: IntoIterator<Item = Record, IntoIter = I>,
-        I: Iterator<Item = Record>,
-    { unreachable!() 
-
-
-
-
-
-}
-
-    /// Sets the answers to the specified set of Records.
-    ///
-    /// # Panics
-    ///
-    /// Will panic if answer records are already associated to the message.
-    pub fn insert_answers(&mut self, records: Vec<Record>) { unreachable!() 
-
-
-}
-
-    /// Add a name server record to the Message
-    pub fn add_name_server(&mut self, record: Record) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Add all the records in the Iterator to the name server section of the message
-    pub fn add_name_servers<R, I>(&mut self, records: R) -> &mut Self
-    where
-        R: IntoIterator<Item = Record, IntoIter = I>,
-        I: Iterator<Item = Record>,
-    { unreachable!() 
-
-
-
-
-
-}
-
-    /// Sets the name_servers to the specified set of Records.
-    ///
-    /// # Panics
-    ///
-    /// Will panic if name_servers records are already associated to the message.
-    pub fn insert_name_servers(&mut self, records: Vec<Record>) { unreachable!() 
-
-
-}
 
     /// Add an additional Record to the message
     pub fn add_additional(&mut self, record: Record) -> &mut Self {
@@ -304,34 +188,8 @@ impl Message {
         self
     }
 
-    /// Add all the records from the iterator to the additionals section of the Message
-    pub fn add_additionals<R, I>(&mut self, records: R) -> &mut Self
-    where
-        R: IntoIterator<Item = Record, IntoIter = I>,
-        I: Iterator<Item = Record>,
-    { unreachable!() 
 
 
-
-
-
-}
-
-    /// Sets the additional to the specified set of Records.
-    ///
-    /// # Panics
-    ///
-    /// Will panic if additional records are already associated to the message.
-    pub fn insert_additionals(&mut self, records: Vec<Record>) { unreachable!() 
-
-
-}
-
-    /// Add the EDNS section to the Message
-    pub fn set_edns(&mut self, edns: Edns) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Add a SIG0 record, i.e. sign this message
     ///
@@ -365,45 +223,21 @@ impl Message {
         self.header.id()
     }
 
-    /// see `Header::message_type()`
-    pub fn message_type(&self) -> MessageType { unreachable!() 
-
-}
 
     /// see `Header::op_code()`
     pub fn op_code(&self) -> OpCode {
         self.header.op_code()
     }
 
-    /// see `Header::authoritative()`
-    pub fn authoritative(&self) -> bool { unreachable!() 
-
-}
 
     /// see `Header::truncated()`
     pub fn truncated(&self) -> bool {
         self.header.truncated()
     }
 
-    /// see `Header::recursion_desired()`
-    pub fn recursion_desired(&self) -> bool { unreachable!() 
 
-}
 
-    /// see `Header::recursion_available()`
-    pub fn recursion_available(&self) -> bool { unreachable!() 
 
-}
-
-    /// see `Header::authentic_data()`
-    pub fn authentic_data(&self) -> bool { unreachable!() 
-
-}
-
-    /// see `Header::checking_disabled()`
-    pub fn checking_disabled(&self) -> bool { unreachable!() 
-
-}
 
     /// # Return value
     ///
@@ -428,10 +262,6 @@ impl Message {
         &self.queries
     }
 
-    /// Provides mutable access to `queries`
-    pub fn queries_mut(&mut self) -> &mut Vec<Query> { unreachable!() 
-
-}
 
     /// Removes all the answers from the Message
     pub fn take_queries(&mut self) -> Vec<Query> {
@@ -445,10 +275,6 @@ impl Message {
         &self.answers
     }
 
-    /// Provides mutable access to `answers`
-    pub fn answers_mut(&mut self) -> &mut Vec<Record> { unreachable!() 
-
-}
 
     /// Removes all the answers from the Message
     pub fn take_answers(&mut self) -> Vec<Record> {
@@ -464,10 +290,6 @@ impl Message {
         &self.name_servers
     }
 
-    /// Provides mutable access to `name_servers`
-    pub fn name_servers_mut(&mut self) -> &mut Vec<Record> { unreachable!() 
-
-}
 
     /// Remove the name servers from the Message
     pub fn take_name_servers(&mut self) -> Vec<Record> {
@@ -482,10 +304,6 @@ impl Message {
         &self.additionals
     }
 
-    /// Provides mutable access to `additionals`
-    pub fn additionals_mut(&mut self) -> &mut Vec<Record> { unreachable!() 
-
-}
 
     /// Remove the additional Records from the Message
     pub fn take_additionals(&mut self) -> Vec<Record> {
@@ -500,50 +318,7 @@ impl Message {
             .chain(self.additionals.iter())
     }
 
-    /// [RFC 6891, EDNS(0) Extensions, April 2013](https://tools.ietf.org/html/rfc6891#section-6.1.1)
-    ///
-    /// ```text
-    /// 6.1.1.  Basic Elements
-    ///
-    ///  An OPT pseudo-RR (sometimes called a meta-RR) MAY be added to the
-    ///  additional data section of a request.
-    ///
-    ///  The OPT RR has RR type 41.
-    ///
-    ///  If an OPT record is present in a received request, compliant
-    ///  responders MUST include an OPT record in their respective responses.
-    ///
-    ///  An OPT record does not carry any DNS data.  It is used only to
-    ///  contain control information pertaining to the question-and-answer
-    ///  sequence of a specific transaction.  OPT RRs MUST NOT be cached,
-    ///  forwarded, or stored in or loaded from Zone Files.
-    ///
-    ///  The OPT RR MAY be placed anywhere within the additional data section.
-    ///  When an OPT RR is included within any DNS message, it MUST be the
-    ///  only OPT RR in that message.  If a query message with more than one
-    ///  OPT RR is received, a FORMERR (RCODE=1) MUST be returned.  The
-    ///  placement flexibility for the OPT RR does not override the need for
-    ///  the TSIG or SIG(0) RRs to be the last in the additional section
-    ///  whenever they are present.
-    /// ```
-    /// # Return value
-    ///
-    /// Optionally returns a reference to EDNS section
-    #[deprecated(note = "Please use `extensions()`")]
-    pub fn edns(&self) -> Option<&Edns> { unreachable!() 
 
-}
-
-    /// Optionally returns mutable reference to EDNS section
-    #[deprecated(
-        note = "Please use `extensions_mut()`. You can chain `.get_or_insert_with(Edns::new)` to recover original behavior of adding Edns if not present"
-    )]
-    pub fn edns_mut(&mut self) -> &mut Edns { unreachable!() 
-
-
-
-
-}
 
     /// Returns reference of Edns section
     pub fn extensions(&self) -> &Option<Edns> {
@@ -574,25 +349,6 @@ impl Message {
 
 }
 
-    /// [RFC 2535, Domain Name System Security Extensions, March 1999](https://tools.ietf.org/html/rfc2535#section-4)
-    ///
-    /// ```text
-    /// A DNS request may be optionally signed by including one or more SIGs
-    ///  at the end of the query. Such SIGs are identified by having a "type
-    ///  covered" field of zero. They sign the preceding DNS request message
-    ///  including DNS header but not including the IP header or any request
-    ///  SIGs at the end and before the request RR counts have been adjusted
-    ///  for the inclusions of any request SIG(s).
-    /// ```
-    ///
-    /// # Return value
-    ///
-    /// The sig0 and tsig, i.e. signed record, for verifying the sending and package integrity
-    // comportment change: can now return TSIG instead of SIG0. Maybe should get deprecated in
-    // favor of signature() which have more correct naming ?
-    pub fn sig0(&self) -> &[Record] { unreachable!() 
-
-}
 
     /// [RFC 2535, Domain Name System Security Extensions, March 1999](https://tools.ietf.org/html/rfc2535#section-4)
     ///
@@ -612,10 +368,6 @@ impl Message {
 
 }
 
-    /// Remove signatures from the Message
-    pub fn take_signature(&mut self) -> Vec<Record> { unreachable!() 
-
-}
 
     // TODO: only necessary in tests, should it be removed?
     /// this is necessary to match the counts in the header from the record sections
@@ -635,14 +387,6 @@ impl Message {
         self
     }
 
-    /// Attempts to read the specified number of `Query`s
-    pub fn read_queries(decoder: &mut BinDecoder<'_>, count: usize) -> ProtoResult<Vec<Query>> { unreachable!() 
-
-
-
-
-
-}
 
     /// Attempts to read the specified number of records
     ///

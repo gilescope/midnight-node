@@ -241,34 +241,6 @@ impl<T> Sender<T> {
 
 }
 
-    /// Sends a message into this channel using the blocking strategy.
-    ///
-    /// If the channel is full, this method will block until there is room.
-    /// If the channel is closed, this method returns an error.
-    ///
-    /// # Blocking
-    ///
-    /// Rather than using asynchronous waiting, like the [`send`](Self::send) method,
-    /// this method will block the current thread until the message is sent.
-    ///
-    /// This method should not be used in an asynchronous context. It is intended
-    /// to be used such that a channel can be used in both asynchronous and synchronous contexts.
-    /// Calling this method in an asynchronous context may result in deadlocks.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use async_channel::{unbounded, SendError};
-    ///
-    /// let (s, r) = unbounded();
-    ///
-    /// assert_eq!(s.send_blocking(1), Ok(()));
-    /// drop(r);
-    /// assert_eq!(s.send_blocking(2), Err(SendError(2)));
-    /// ```
-    pub fn send_blocking(&self, msg: T) -> Result<(), SendError<T>> { unreachable!() 
-
-}
 
     /// Closes the channel.
     ///
@@ -390,50 +362,8 @@ impl<T> Sender<T> {
 
 }
 
-    /// Returns the number of receivers for the channel.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # futures_lite::future::block_on(async {
-    /// use async_channel::unbounded;
-    ///
-    /// let (s, r) = unbounded::<()>();
-    /// assert_eq!(s.receiver_count(), 1);
-    ///
-    /// let r2 = r.clone();
-    /// assert_eq!(s.receiver_count(), 2);
-    /// # });
-    /// ```
-    pub fn receiver_count(&self) -> usize { unreachable!() 
-
-}
-
-    /// Returns the number of senders for the channel.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # futures_lite::future::block_on(async {
-    /// use async_channel::unbounded;
-    ///
-    /// let (s, r) = unbounded::<()>();
-    /// assert_eq!(s.sender_count(), 1);
-    ///
-    /// let s2 = s.clone();
-    /// assert_eq!(s.sender_count(), 2);
-    /// # });
-    /// ```
-    pub fn sender_count(&self) -> usize { unreachable!() 
-
-}
-
-    /// Downgrade the sender to a weak reference.
-    pub fn downgrade(&self) -> WeakSender<T> { unreachable!() 
 
 
-
-}
 }
 
 impl<T> Drop for Sender<T> {
@@ -546,37 +476,6 @@ impl<T> Receiver<T> {
 
 }
 
-    /// Receives a message from the channel using the blocking strategy.
-    ///
-    /// If the channel is empty, this method waits until there is a message.
-    /// If the channel is closed, this method receives a message or returns an error if there are
-    /// no more messages.
-    ///
-    /// # Blocking
-    ///
-    /// Rather than using asynchronous waiting, like the [`recv`](Self::recv) method,
-    /// this method will block the current thread until the message is sent.
-    ///
-    /// This method should not be used in an asynchronous context. It is intended
-    /// to be used such that a channel can be used in both asynchronous and synchronous contexts.
-    /// Calling this method in an asynchronous context may result in deadlocks.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use async_channel::{unbounded, RecvError};
-    ///
-    /// let (s, r) = unbounded();
-    ///
-    /// assert_eq!(s.send_blocking(1), Ok(()));
-    /// drop(s);
-    ///
-    /// assert_eq!(r.recv_blocking(), Ok(1));
-    /// assert_eq!(r.recv_blocking(), Err(RecvError));
-    /// ```
-    pub fn recv_blocking(&self) -> Result<T, RecvError> { unreachable!() 
-
-}
 
     /// Closes the channel.
     ///
@@ -602,24 +501,6 @@ impl<T> Receiver<T> {
         self.channel.close()
     }
 
-    /// Returns `true` if the channel is closed.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # futures_lite::future::block_on(async {
-    /// use async_channel::{unbounded, RecvError};
-    ///
-    /// let (s, r) = unbounded::<()>();
-    /// assert!(!r.is_closed());
-    ///
-    /// drop(s);
-    /// assert!(r.is_closed());
-    /// # });
-    /// ```
-    pub fn is_closed(&self) -> bool { unreachable!() 
-
-}
 
     /// Returns `true` if the channel is empty.
     ///
@@ -698,50 +579,8 @@ impl<T> Receiver<T> {
 
 }
 
-    /// Returns the number of receivers for the channel.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # futures_lite::future::block_on(async {
-    /// use async_channel::unbounded;
-    ///
-    /// let (s, r) = unbounded::<()>();
-    /// assert_eq!(r.receiver_count(), 1);
-    ///
-    /// let r2 = r.clone();
-    /// assert_eq!(r.receiver_count(), 2);
-    /// # });
-    /// ```
-    pub fn receiver_count(&self) -> usize { unreachable!() 
-
-}
-
-    /// Returns the number of senders for the channel.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # futures_lite::future::block_on(async {
-    /// use async_channel::unbounded;
-    ///
-    /// let (s, r) = unbounded::<()>();
-    /// assert_eq!(r.sender_count(), 1);
-    ///
-    /// let s2 = s.clone();
-    /// assert_eq!(r.sender_count(), 2);
-    /// # });
-    /// ```
-    pub fn sender_count(&self) -> usize { unreachable!() 
-
-}
-
-    /// Downgrade the receiver to a weak reference.
-    pub fn downgrade(&self) -> WeakReceiver<T> { unreachable!() 
 
 
-
-}
 }
 
 impl<T> Drop for Receiver<T> {
@@ -833,27 +672,6 @@ pub struct WeakSender<T> {
 }
 
 impl<T> WeakSender<T> {
-    /// Upgrade the [`WeakSender`] into a [`Sender`].
-    pub fn upgrade(&self) -> Option<Sender<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T> Clone for WeakSender<T> {
@@ -879,28 +697,6 @@ pub struct WeakReceiver<T> {
 }
 
 impl<T> WeakReceiver<T> {
-    /// Upgrade the [`WeakReceiver`] into a [`Receiver`].
-    pub fn upgrade(&self) -> Option<Receiver<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T> Clone for WeakReceiver<T> {
@@ -971,13 +767,6 @@ impl<T> TrySendError<T> {
 
 }
 
-    /// Returns `true` if the channel is closed.
-    pub fn is_closed(&self) -> bool { unreachable!() 
-
-
-
-
-}
 }
 
 impl<T> error::Error for TrySendError<T> {}
@@ -1033,13 +822,6 @@ impl TryRecvError {
 
 }
 
-    /// Returns `true` if the channel is empty and closed.
-    pub fn is_closed(&self) -> bool { unreachable!() 
-
-
-
-
-}
 }
 
 impl error::Error for TryRecvError {}

@@ -55,10 +55,6 @@ impl<T: BitFlag> FromBitsError<T> {
 
 }
 
-    /// Return the bits that didn't correspond to any flags.
-    pub fn invalid_bits(self) -> T::Numeric { unreachable!() 
-
-}
 }
 
 impl<T: BitFlag + fmt::Debug> fmt::Display for FromBitsError<T> {

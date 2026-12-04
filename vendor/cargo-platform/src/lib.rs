@@ -30,15 +30,6 @@ pub enum Platform {
 }
 
 impl Platform {
-    /// Returns whether the Platform matches the given target and cfg.
-    ///
-    /// The named target and cfg values should be obtained from `rustc`.
-    pub fn matches(&self, name: &str, cfg: &[Cfg]) -> bool { unreachable!() 
-
-
-
-
-}
 
     fn validate_named_platform(name: &str) -> Result<(), ParseError> {
         if let Some(ch) = name
@@ -65,45 +56,6 @@ impl Platform {
         Ok(())
     }
 
-    pub fn check_cfg_attributes(&self, warnings: &mut Vec<String>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl serde::Serialize for Platform {

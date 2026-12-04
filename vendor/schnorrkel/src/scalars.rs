@@ -22,15 +22,6 @@ pub(crate) fn divide_scalar_bytes_by_cofactor(scalar: &mut [u8; 32]) {
     }
 }
 
-pub(crate) fn multiply_scalar_bytes_by_cofactor(scalar: &mut [u8; 32]) { unreachable!() 
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

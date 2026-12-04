@@ -107,116 +107,12 @@ pub use enc::Encode;
 
 use config::Config;
 
-/// Encode the given value into the given slice. Returns the amount of bytes that have been written.
-///
-/// See the [config] module for more information on configurations.
-///
-/// [config]: config/index.html
-pub fn encode_into_slice<E: enc::Encode, C: Config>(
-    val: E,
-    dst: &mut [u8],
-    config: C,
-) -> Result<usize, error::EncodeError> { unreachable!() 
-
-
-
-
-}
-
-/// Encode the given value into a custom [Writer].
-///
-/// See the [config] module for more information on configurations.
-///
-/// [config]: config/index.html
-pub fn encode_into_writer<E: enc::Encode, W: Writer, C: Config>(
-    val: E,
-    writer: W,
-    config: C,
-) -> Result<(), error::EncodeError> { unreachable!() 
-
-
-
-}
-
-/// Attempt to decode a given type `D` from the given slice. Returns the decoded output and the amount of bytes read.
-///
-/// Note that this does not work with borrowed types like `&str` or `&[u8]`. For that use [borrow_decode_from_slice].
-///
-/// See the [config] module for more information on configurations.
-///
-/// [config]: config/index.html
-pub fn decode_from_slice<D: de::Decode<()>, C: Config>(
-    src: &[u8],
-    config: C,
-) -> Result<(D, usize), error::DecodeError> { unreachable!() 
-
-}
-
-/// Attempt to decode a given type `D` from the given slice with `Context`. Returns the decoded output and the amount of bytes read.
-///
-/// Note that this does not work with borrowed types like `&str` or `&[u8]`. For that use [borrow_decode_from_slice].
-///
-/// See the [config] module for more information on configurations.
-///
-/// [config]: config/index.html
-pub fn decode_from_slice_with_context<Context, D: de::Decode<Context>, C: Config>(
-    src: &[u8],
-    config: C,
-    context: Context,
-) -> Result<(D, usize), error::DecodeError> { unreachable!() 
 
 
 
 
 
-}
 
-/// Attempt to decode a given type `D` from the given slice. Returns the decoded output and the amount of bytes read.
-///
-/// See the [config] module for more information on configurations.
-///
-/// [config]: config/index.html
-pub fn borrow_decode_from_slice<'a, D: de::BorrowDecode<'a, ()>, C: Config>(
-    src: &'a [u8],
-    config: C,
-) -> Result<(D, usize), error::DecodeError> { unreachable!() 
-
-}
-
-/// Attempt to decode a given type `D` from the given slice with `Context`. Returns the decoded output and the amount of bytes read.
-///
-/// See the [config] module for more information on configurations.
-///
-/// [config]: config/index.html
-pub fn borrow_decode_from_slice_with_context<
-    'a,
-    Context,
-    D: de::BorrowDecode<'a, Context>,
-    C: Config,
->(
-    src: &'a [u8],
-    config: C,
-    context: Context,
-) -> Result<(D, usize), error::DecodeError> { unreachable!() 
-
-
-
-
-
-}
-
-/// Attempt to decode a given type `D` from the given [Reader].
-///
-/// See the [config] module for more information on configurations.
-///
-/// [config]: config/index.html
-pub fn decode_from_reader<D: de::Decode<()>, R: Reader, C: Config>(
-    reader: R,
-    config: C,
-) -> Result<D, error::DecodeError> { unreachable!() 
-
-
-}
 
 // TODO: Currently our doctests fail when trying to include the specs because the specs depend on `derive` and `alloc`.
 // But we want to have the specs in the docs always

@@ -67,11 +67,6 @@ impl<'data, R: ReadRef<'data>, Coff: CoffHeader> SymbolTable<'data, R, Coff> {
         Ok(SymbolTable { symbols, strings })
     }
 
-    /// Return the string table used for the symbol names.
-    #[inline]
-    pub fn strings(&self) -> StringTable<'data, R> { unreachable!() 
-
-}
 
     /// Return true if the symbol table is empty.
     #[inline]
@@ -118,31 +113,7 @@ impl<'data, R: ReadRef<'data>, Coff: CoffHeader> SymbolTable<'data, R, Coff> {
         self.get::<pe::ImageAuxSymbolSection>(index, 1)
     }
 
-    /// Return the auxiliary weak external symbol for the symbol table entry at the given index.
-    ///
-    /// Note that the index is of the symbol, not the first auxiliary record.
-    #[inline]
-    pub fn aux_weak_external(&self, index: SymbolIndex) -> Result<&'data pe::ImageAuxSymbolWeak> { unreachable!() 
 
-}
-
-    /// Return the auxiliary file name for the symbol table entry at the given index.
-    ///
-    /// Note that the index is of the symbol, not the first auxiliary record.
-    pub fn aux_file_name(&self, index: SymbolIndex, aux_count: u8) -> Result<&'data [u8]> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Return the symbol table entry or auxiliary record at the given index and offset.
     pub fn get<T: Pod>(&self, index: SymbolIndex, offset: usize) -> Result<&'data T> { unreachable!() 
@@ -321,17 +292,7 @@ where
 }
 
 impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> CoffSymbol<'data, 'file, R, Coff> {
-    #[inline]
-    /// Get the raw `ImageSymbol` struct.
-    #[deprecated(note = "Use `coff_symbol` instead")]
-    pub fn raw_symbol(&self) -> &'data Coff::ImageSymbol { unreachable!() 
 
-}
-
-    /// Get the raw `ImageSymbol` struct.
-    pub fn coff_symbol(&self) -> &'data Coff::ImageSymbol { unreachable!() 
-
-}
 }
 
 impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> read::private::Sealed
@@ -688,8 +649,4 @@ impl ImageSymbol for pe::ImageSymbolEx {
 }
 
 impl pe::ImageAuxSymbolWeak {
-    /// Get the symbol index of the default definition.
-    pub fn default_symbol(&self) -> SymbolIndex { unreachable!() 
-
-}
 }

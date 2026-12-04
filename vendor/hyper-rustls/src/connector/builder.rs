@@ -190,16 +190,6 @@ pub struct WantsSchemes {
 }
 
 impl ConnectorBuilder<WantsSchemes> {
-    /// Enforce the use of HTTPS when connecting
-    ///
-    /// Only URLs using the HTTPS scheme will be connectable.
-    pub fn https_only(self) -> ConnectorBuilder<WantsProtocols1> { unreachable!() 
-
-
-
-
-
-}
 
     /// Allow both HTTPS and HTTP when connecting
     ///
@@ -283,48 +273,7 @@ impl ConnectorBuilder<WantsProtocols1> {
 
 }
 
-    /// Override server name for the TLS stack
-    ///
-    /// By default, for each connection hyper-rustls will extract host portion
-    /// of the destination URL and verify that server certificate contains
-    /// this value.
-    ///
-    /// If this method is called, hyper-rustls will instead use this resolver
-    /// to compute the value used to verify the server certificate.
-    pub fn with_server_name_resolver(
-        mut self,
-        resolver: impl ResolveServerName + 'static + Sync + Send,
-    ) -> Self { unreachable!() 
 
-
-}
-
-    /// Override server name for the TLS stack
-    ///
-    /// By default, for each connection hyper-rustls will extract host portion
-    /// of the destination URL and verify that server certificate contains
-    /// this value.
-    ///
-    /// If this method is called, hyper-rustls will instead verify that server
-    /// certificate contains `override_server_name`. Domain name included in
-    /// the URL will not affect certificate validation.
-    #[deprecated(
-        since = "0.27.1",
-        note = "use Self::with_server_name_resolver with FixedServerNameResolver instead"
-    )]
-    pub fn with_server_name(self, mut override_server_name: String) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// State of a builder with HTTP1 enabled, that may have some other
@@ -355,14 +304,6 @@ impl ConnectorBuilder<WantsProtocols2> {
 
 }
 
-    /// This wraps an arbitrary low-level connector into an [`HttpsConnector`]
-    pub fn wrap_connector<H>(self, conn: H) -> HttpsConnector<H> { unreachable!() 
-
-
-
-
-
-}
 }
 
 /// State of a builder with HTTP2 (and possibly HTTP1) enabled

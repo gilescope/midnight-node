@@ -126,18 +126,6 @@ where
         self.map.get_mut(key)
     }
 
-    /// Returns the key-value pair matching the given key.
-    ///
-    /// The key may be any borrowed form of the map's key type, but the ordering
-    /// on the borrowed form *must* match the ordering on the key type.
-    #[inline]
-    pub fn get_key_value<Q>(&self, key: &Q) -> Option<(&K, &V)>
-    where
-        K: Borrow<Q>,
-        Q: ?Sized + Ord + Eq + Hash,
-    { unreachable!() 
-
-}
 
     /// Inserts a key-value pair into the map.
     ///
@@ -249,21 +237,7 @@ where
         }
     }
 
-    /// Gets an iterator over the keys of the map.
-    #[inline]
-    pub fn keys(&self) -> Keys<'_, K, V> { unreachable!() 
 
-
-
-}
-
-    /// Gets an iterator over the values of the map.
-    #[inline]
-    pub fn values(&self) -> Values<'_, K, V> { unreachable!() 
-
-
-
-}
 
     
 
@@ -488,14 +462,6 @@ impl<'a, K: Ord, V> Entry<'a, K, V> {
 
 }
 
-    /// Ensures a value is in the entry by inserting the default if empty, and
-    /// returns a mutable reference to the value in the entry.
-    pub fn or_insert(self, default: V) -> &'a mut V { unreachable!() 
-
-
-
-
-}
 
     /// Ensures a value is in the entry by inserting the result of the default
     /// function if empty, and returns a mutable reference to the value in the

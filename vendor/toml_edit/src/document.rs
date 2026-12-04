@@ -49,44 +49,18 @@ impl<S: AsRef<str>> Document<S> {
 }
 
 impl<S> Document<S> {
-    /// Returns a reference to the root item.
-    pub fn as_item(&self) -> &Item { unreachable!() 
-
-}
-
-    /// Returns the root item.
-    pub fn into_item(self) -> Item { unreachable!() 
-
-}
-
-    /// Returns a reference to the root table.
-    pub fn as_table(&self) -> &Table { unreachable!() 
-
-}
-
-    /// Returns the root table.
-    pub fn into_table(self) -> Table { unreachable!() 
 
 
 
-}
 
     /// Returns an iterator over the root table.
     pub fn iter(&self) -> Iter<'_> { unreachable!() 
 
 }
 
-    /// Whitespace after last element
-    pub fn trailing(&self) -> &RawString { unreachable!() 
-
-}
 }
 
 impl<S: AsRef<str>> Document<S> {
-    /// Access the raw, unparsed document
-    pub fn raw(&self) -> &str { unreachable!() 
-
-}
 }
 
 impl<S: AsRef<str>> Document<S> {
@@ -142,54 +116,22 @@ impl DocumentMut {
 
 }
 
-    /// Returns a reference to the root item.
-    pub fn as_item(&self) -> &Item { unreachable!() 
 
-}
 
-    /// Returns a mutable reference to the root item.
-    pub fn as_item_mut(&mut self) -> &mut Item { unreachable!() 
-
-}
-
-    /// Returns the root item.
-    pub fn into_item(self) -> Item { unreachable!() 
-
-}
 
     /// Returns a reference to the root table.
     pub fn as_table(&self) -> &Table {
         self.root.as_table().expect("root should always be a table")
     }
 
-    /// Returns a mutable reference to the root table.
-    pub fn as_table_mut(&mut self) -> &mut Table { unreachable!() 
 
-
-
-}
-
-    /// Returns the root table.
-    pub fn into_table(self) -> Table { unreachable!() 
-
-
-
-}
 
     /// Returns an iterator over the root table.
     pub fn iter(&self) -> Iter<'_> { unreachable!() 
 
 }
 
-    /// Set whitespace after last element
-    pub fn set_trailing(&mut self, trailing: impl Into<RawString>) { unreachable!() 
 
-}
-
-    /// Whitespace after last element
-    pub fn trailing(&self) -> &RawString { unreachable!() 
-
-}
 }
 
 impl Default for DocumentMut {

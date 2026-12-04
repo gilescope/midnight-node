@@ -120,14 +120,6 @@ impl<T> Arc<T> {
 
 }
 
-    /// Converts a `OffsetArc` into an `Arc`. This consumes the `OffsetArc`, so the refcount
-    /// is not modified.
-    #[inline]
-    pub fn from_raw_offset(a: OffsetArc<T>) -> Self { unreachable!() 
-
-
-
-}
 
     /// Returns the inner value, if the [`Arc`] has exactly one strong reference.
     ///
@@ -150,95 +142,12 @@ impl<T> Arc<T> {
 
 }
 
-    /// Converts the `Arc` to `UniqueArc` if the `Arc` has exactly one strong reference.
-    ///
-    /// Otherwise, `None` is returned and the `Arc` is dropped.
-    ///
-    /// If `Arc::into_unique` is called on every clone of this `Arc`, it is guaranteed that exactly one of the calls
-    /// returns a `UniqueArc`. This means in particular that the inner data is not dropped. This can be useful when
-    /// it is desirable to recover the inner value in a way that does not require coordination amongst the various
-    /// copies of `Arc`.
-    ///
-    /// `Arc::try_unique` is conceptually similar to `Arc::into_unique`, but it is meant for different use-cases. If
-    /// used as a direct replacement for `Arc::into_unique`, such as with the expression `Arc::try_unique(this).ok()`,
-    /// then it does not give the same guarantee as described in the previous paragraph.
-    ///
-    /// For more information, see the examples below and read the documentation of `Arc::try_unique`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use triomphe::Arc;
-    ///
-    /// let x = Arc::new(3);
-    /// let y = Arc::clone(&x);
-    ///
-    /// // Two threads calling `Arc::into_inner` on both clones of an `Arc`:
-    /// let x_thread = std::thread::spawn(|| Arc::into_unique(x));
-    /// let y_thread = std::thread::spawn(|| Arc::into_unique(y));
-    ///
-    /// let x_unique = x_thread.join().unwrap();
-    /// let y_unique = y_thread.join().unwrap();
-    ///
-    /// // One of the threads is guaranteed to receive the inner value:
-    /// assert!((x_unique.is_some() && y_unique.is_none()) || (x_unique.is_none() && y_unique.is_some()));
-    /// // The result could also be `(None, None)` if the threads called
-    /// // `Arc::try_unique(x).ok()` and `Arc::try_unique(y).ok()` instead.
-    /// ```
-    pub fn into_unique(this: Self) -> Option<UniqueArc<T>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T> Arc<[T]> {
-    /// Reconstruct the `Arc<[T]>` from a raw pointer obtained from `into_raw()`.
-    ///
-    /// [`Arc::from_raw`] should accept unsized types, but this is not trivial to do correctly
-    /// until the feature [`pointer_bytes_offsets`](https://github.com/rust-lang/rust/issues/96283)
-    /// is stabilized. This is stopgap solution for slices.
-    ///
-    ///  # Safety
-    /// - The given pointer must be a valid pointer to `[T]` that came from [`Arc::into_raw`].
-    /// - After `from_raw_slice`, the pointer must not be accessed.
-    pub unsafe fn from_raw_slice(ptr: *const [T]) -> Self { unreachable!() 
-
-}
 }
 
 impl<T: ?Sized> Arc<T> {
-    /// Convert the `Arc<T>` to a raw pointer, suitable for use across FFI
-    ///
-    /// Note: This returns a pointer to the data T, which is offset in the allocation.
-    ///
-    /// It is recommended to use OffsetArc for this.
-    #[inline]
-    pub fn into_raw(this: Self) -> *const T { unreachable!() 
-
-
-}
 
     /// Reconstruct the `Arc<T>` from a raw pointer obtained from into_raw()
     ///
@@ -278,50 +187,10 @@ impl<T: ?Sized> Arc<T> {
 
 }
 
-    /// Produce a pointer to the data that can be converted back
-    /// to an Arc. This is basically an `&Arc<T>`, without the extra indirection.
-    /// It has the benefits of an `&T` but also knows about the underlying refcount
-    /// and can be converted into more `Arc<T>`s if necessary.
-    #[inline]
-    pub fn borrow_arc(&self) -> ArcBorrow<'_, T> { unreachable!() 
-
-}
-
-    /// Returns the address on the heap of the Arc itself -- not the T within it -- for memory
-    /// reporting.
-    pub fn heap_ptr(&self) -> *const c_void { unreachable!() 
-
-}
-
-    /// The reference count of this `Arc`.
-    ///
-    /// The number does not include borrowed pointers,
-    /// or temporary `Arc` pointers created with functions like
-    /// [`ArcBorrow::with_arc`].
-    ///
-    /// The function is called `strong_count` to mirror `std::sync::Arc::strong_count`,
-    /// however `triomphe::Arc` does not support weak references.
-    #[inline]
-    pub fn strong_count(this: &Self) -> usize { unreachable!() 
-
-}
-
-    #[inline]
-    pub(super) fn into_raw_inner(this: Self) -> *mut ArcInner<T> { unreachable!() 
-
-
-}
-
-    /// Construct an `Arc` from an allocated `ArcInner`.
-    /// # Safety
-    /// The `ptr` must point to a valid instance, allocated by an `Arc`. The reference could will
-    /// not be modified.
-    pub(super) unsafe fn from_raw_inner(ptr: *mut ArcInner<T>) -> Self { unreachable!() 
 
 
 
 
-}
 
     #[inline]
     pub(super) fn inner(&self) -> &ArcInner<T> { unreachable!() 
@@ -334,92 +203,10 @@ impl<T: ?Sized> Arc<T> {
 }
 
     // Non-inlined part of `drop`. Just invokes the destructor.
-    #[inline(never)]
-    unsafe fn drop_slow(&mut self) { unreachable!() 
-
-}
-
-    /// Returns `true` if the two `Arc`s point to the same allocation in a vein similar to
-    /// [`ptr::eq`]. This function ignores the metadata of  `dyn Trait` pointers.
-    #[inline]
-    pub fn ptr_eq(this: &Self, other: &Self) -> bool { unreachable!() 
-
-}
-
-    pub(crate) fn ptr(&self) -> *mut ArcInner<T> { unreachable!() 
-
-}
-
-    /// Allocates an `ArcInner<T>` with sufficient space for
-    /// a possibly-unsized inner value where the value has the layout provided.
-    ///
-    /// The function `mem_to_arcinner` is called with the data pointer
-    /// and must return back a (potentially fat)-pointer for the `ArcInner<T>`.
-    ///
-    /// ## Safety
-    ///
-    /// `mem_to_arcinner` must return the same pointer, the only things that can change are
-    /// - its type
-    /// - its metadata
-    ///
-    /// `value_layout` must be correct for `T`.
-    #[allow(unused_unsafe)]
-    pub(super) unsafe fn allocate_for_layout(
-        value_layout: Layout,
-        mem_to_arcinner: impl FnOnce(*mut u8) -> *mut ArcInner<T>,
-    ) -> NonNull<ArcInner<T>> { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
-}
-
-    /// Allocates an `ArcInner<T>` with sufficient space for
-    /// a possibly-unsized inner value where the value has the layout provided,
-    /// returning an error if allocation fails.
-    ///
-    /// The function `mem_to_arcinner` is called with the data pointer
-    /// and must return back a (potentially fat)-pointer for the `ArcInner<T>`.
-    ///
-    /// ## Safety
-    ///
-    /// `mem_to_arcinner` must return the same pointer, the only things that can change are
-    /// - its type
-    /// - its metadata
-    ///
-    /// `value_layout` must be correct for `T`.
-    #[allow(unused_unsafe)]
-    unsafe fn try_allocate_for_layout(
-        value_layout: Layout,
-        mem_to_arcinner: impl FnOnce(*mut u8) -> *mut ArcInner<T>,
-    ) -> Result<NonNull<ArcInner<T>>, ()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<H, T> Arc<HeaderSlice<H, [T]>> {
@@ -451,10 +238,6 @@ impl<H, T> Arc<HeaderSlice<H, [T]>> {
 }
 
 impl<T> Arc<MaybeUninit<T>> {
-    /// Create an Arc contains an `MaybeUninit<T>`.
-    pub fn new_uninit() -> Self { unreachable!() 
-
-}
 
     /// Calls `MaybeUninit::write` on the value contained.
     ///
@@ -475,20 +258,9 @@ impl<T> Arc<MaybeUninit<T>> {
 
 }
 
-    /// # Safety
-    ///
-    /// Must initialize all fields before calling this function.
-    #[inline]
-    pub unsafe fn assume_init(self) -> Arc<T> { unreachable!() 
-
-}
 }
 
 impl<T> Arc<[MaybeUninit<T>]> {
-    /// Create an Arc contains an array `[MaybeUninit<T>]` of `len`.
-    pub fn new_uninit_slice(len: usize) -> Self { unreachable!() 
-
-}
 
     /// Obtain a mutable slice to the stored `[MaybeUninit<T>]`.
     #[deprecated(
@@ -500,13 +272,6 @@ impl<T> Arc<[MaybeUninit<T>]> {
 
 }
 
-    /// # Safety
-    ///
-    /// Must initialize all fields before calling this function.
-    #[inline]
-    pub unsafe fn assume_init(self) -> Arc<[T]> { unreachable!() 
-
-}
 }
 
 impl<T: ?Sized> Clone for Arc<T> {
@@ -587,34 +352,7 @@ impl<T: Clone> Arc<T> {
 
 }
 
-    /// Makes a `UniqueArc` from an `Arc`, cloning if necessary.
-    ///
-    /// If this `Arc` is uniquely owned, `make_unique()` will provide a `UniqueArc`
-    /// containing `this`. If not, `make_unique()` will create a _new_ `Arc`
-    /// with a copy of the contents, update `this` to point to it, and provide
-    /// a `UniqueArc` to it.
-    ///
-    /// This is useful for implementing copy-on-write schemes where you wish to
-    /// avoid copying things if your `Arc` is not shared.
-    #[inline]
-    pub fn make_unique(this: &mut Self) -> &mut UniqueArc<T> { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-    /// If we have the only reference to `T` then unwrap it. Otherwise, clone `T` and return the clone.
-    ///
-    /// Assuming `arc_t` is of type `Arc<T>`, this function is functionally equivalent to `(*arc_t).clone()`, but will avoid cloning the inner value where possible.
-    pub fn unwrap_or_clone(this: Arc<T>) -> T { unreachable!() 
-
-}
 }
 
 impl<T: ?Sized> Arc<T> {
@@ -631,63 +369,14 @@ impl<T: ?Sized> Arc<T> {
 
 }
 
-    /// Provides unique access to the arc _if_ the `Arc` is uniquely owned.
-    pub fn get_unique(this: &mut Self) -> Option<&mut UniqueArc<T>> { unreachable!() 
 
-}
-
-    /// Whether or not the `Arc` is uniquely owned (is the refcount 1?).
-    pub fn is_unique(&self) -> bool { unreachable!() 
-
-
-
-
-}
 
     /// Gets the number of [`Arc`] pointers to this allocation
     pub fn count(this: &Self) -> usize { unreachable!() 
 
 }
 
-    /// Returns a [`UniqueArc`] if the [`Arc`] has exactly one strong reference.
-    ///
-    /// Otherwise, an [`Err`] is returned with the same [`Arc`] that was
-    /// passed in.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use triomphe::{Arc, UniqueArc};
-    ///
-    /// let x = Arc::new(3);
-    /// assert_eq!(UniqueArc::into_inner(Arc::try_unique(x).unwrap()), 3);
-    ///
-    /// let x = Arc::new(4);
-    /// let _y = Arc::clone(&x);
-    /// assert_eq!(
-    ///     *Arc::try_unique(x).map(UniqueArc::into_inner).unwrap_err(),
-    ///     4,
-    /// );
-    /// ```
-    pub fn try_unique(this: Self) -> Result<UniqueArc<T>, Self> { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    pub(crate) fn try_as_unique(this: &mut Self) -> Result<&mut UniqueArc<T>, &mut Self> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     
 

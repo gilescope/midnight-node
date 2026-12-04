@@ -347,31 +347,6 @@ impl GraphemeCursor {
 
     // Not sure I'm gonna keep this, the advantage over new() seems thin.
 
-    /// Set the cursor to a new location in the same string.
-    ///
-    /// ```rust
-    /// # use unicode_segmentation::GraphemeCursor;
-    /// let s = "abcd";
-    /// let mut cursor = GraphemeCursor::new(0, s.len(), false);
-    /// assert_eq!(cursor.cur_cursor(), 0);
-    /// cursor.set_cursor(2);
-    /// assert_eq!(cursor.cur_cursor(), 2);
-    /// ```
-    pub fn set_cursor(&mut self, offset: usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[inline]
     /// The current offset of the cursor. Equal to the last value provided to
@@ -391,48 +366,6 @@ impl GraphemeCursor {
         self.offset
     }
 
-    /// Provide additional pre-context when it is needed to decide a boundary.
-    /// The end of the chunk must coincide with the value given in the
-    /// `GraphemeIncomplete::PreContext` request.
-    ///
-    /// ```rust
-    /// # use unicode_segmentation::{GraphemeCursor, GraphemeIncomplete};
-    /// let flags = "\u{1F1F7}\u{1F1F8}\u{1F1EE}\u{1F1F4}";
-    /// let mut cursor = GraphemeCursor::new(8, flags.len(), false);
-    /// // Not enough pre-context to decide if there's a boundary between the two flags.
-    /// assert_eq!(cursor.is_boundary(&flags[8..], 8), Err(GraphemeIncomplete::PreContext(8)));
-    /// // Provide one more Regional Indicator Symbol of pre-context
-    /// cursor.provide_context(&flags[4..8], 4);
-    /// // Still not enough context to decide.
-    /// assert_eq!(cursor.is_boundary(&flags[8..], 8), Err(GraphemeIncomplete::PreContext(4)));
-    /// // Provide additional requested context.
-    /// cursor.provide_context(&flags[0..4], 0);
-    /// // That's enough to decide (it always is when context goes to the start of the string)
-    /// assert_eq!(cursor.is_boundary(&flags[8..], 8), Ok(true));
-    /// ```
-    pub fn provide_context(&mut self, chunk: &str, chunk_start: usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[inline]
     fn decide(&mut self, is_break: bool) {
@@ -740,101 +673,6 @@ impl GraphemeCursor {
         }
     }
 
-    /// Find the previous boundary after the current cursor position. Only a part
-    /// of the string need be supplied. If the chunk is incomplete, then this
-    /// method might return `GraphemeIncomplete::PreContext` or
-    /// `GraphemeIncomplete::PrevChunk`. In the former case, the caller should
-    /// call `provide_context` with the requested chunk, then retry. In the
-    /// latter case, the caller should provide the chunk preceding the one
-    /// given, then retry.
-    ///
-    /// See `is_boundary` for expectations on the provided chunk.
-    ///
-    /// ```rust
-    /// # use unicode_segmentation::GraphemeCursor;
-    /// let flags = "\u{1F1F7}\u{1F1F8}\u{1F1EE}\u{1F1F4}";
-    /// let mut cursor = GraphemeCursor::new(12, flags.len(), false);
-    /// assert_eq!(cursor.prev_boundary(flags, 0), Ok(Some(8)));
-    /// assert_eq!(cursor.prev_boundary(flags, 0), Ok(Some(0)));
-    /// assert_eq!(cursor.prev_boundary(flags, 0), Ok(None));
-    /// ```
-    ///
-    /// And an example that uses partial strings (note the exact return is not
-    /// guaranteed, and may be `PrevChunk` or `PreContext` arbitrarily):
-    ///
-    /// ```rust
-    /// # use unicode_segmentation::{GraphemeCursor, GraphemeIncomplete};
-    /// let s = "abcd";
-    /// let mut cursor = GraphemeCursor::new(4, s.len(), false);
-    /// assert_eq!(cursor.prev_boundary(&s[2..4], 2), Ok(Some(3)));
-    /// assert_eq!(cursor.prev_boundary(&s[2..4], 2), Err(GraphemeIncomplete::PrevChunk));
-    /// assert_eq!(cursor.prev_boundary(&s[0..2], 0), Ok(Some(2)));
-    /// assert_eq!(cursor.prev_boundary(&s[0..2], 0), Ok(Some(1)));
-    /// assert_eq!(cursor.prev_boundary(&s[0..2], 0), Ok(Some(0)));
-    /// assert_eq!(cursor.prev_boundary(&s[0..2], 0), Ok(None));
-    /// ```
-    pub fn prev_boundary(
-        &mut self,
-        chunk: &str,
-        chunk_start: usize,
-    ) -> Result<Option<usize>, GraphemeIncomplete> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[test]

@@ -28,41 +28,6 @@ pub fn is_json(content_type: Option<&hyper::header::HeaderValue>) -> bool {
 	})
 }
 
-/// Make JSON-RPC HTTP call with a [`RpcServiceBuilder`]
-///
-/// Fails if the HTTP request was a malformed JSON-RPC request.
-pub async fn call_with_service_builder<L, B>(
-	request: HttpRequest<B>,
-	server_cfg: ServerConfig,
-	conn: ConnectionState,
-	methods: impl Into<Methods>,
-	rpc_service: RpcServiceBuilder<L>,
-) -> HttpResponse
-where
-	B: http_body::Body<Data = Bytes> + Send + 'static,
-	B::Data: Send,
-	B::Error: Into<BoxError>,
-	L: for<'a> tower::Layer<RpcService>,
-	<L as tower::Layer<RpcService>>::Service: Send + Sync + 'static,
-	for<'a> <L as tower::Layer<RpcService>>::Service: RpcServiceT<'a>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Make JSON-RPC HTTP call with a service [`RpcServiceT`]
 ///

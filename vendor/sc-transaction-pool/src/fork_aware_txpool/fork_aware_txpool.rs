@@ -225,107 +225,7 @@ where
 		self
 	}
 
-	/// Create new fork aware transaction pool with provided shared instance of `ChainApi` intended
-	/// for tests.
-	pub fn new_test(
-		pool_api: Arc<ChainApi>,
-		best_block_hash: Block::Hash,
-		finalized_hash: Block::Hash,
-		finality_timeout_threshold: Option<usize>,
-	) -> (Self, [ForkAwareTxPoolTask; 2]) { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-	/// Create new fork aware transaction pool with given limits and with provided shared instance
-	/// of `ChainApi` intended for tests.
-	pub fn new_test_with_limits(
-		pool_api: Arc<ChainApi>,
-		best_block_hash: Block::Hash,
-		finalized_hash: Block::Hash,
-		ready_limits: crate::PoolLimit,
-		future_limits: crate::PoolLimit,
-		mempool_max_transactions_count: usize,
-		finality_timeout_threshold: Option<usize>,
-	) -> (Self, [ForkAwareTxPoolTask; 2]) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Monitors the stream of dropped transactions and removes them from the mempool and
 	/// view_store.
@@ -498,10 +398,6 @@ where
 		&self.api
 	}
 
-	/// Provides a status for all views at the tips of the forks.
-	pub fn status_all(&self) -> HashMap<Block::Hash, PoolStatus> { unreachable!() 
-
-}
 
 	/// Provides a number of views at the tips of the forks.
 	pub fn active_views_count(&self) -> usize {
@@ -538,15 +434,6 @@ where
 		self.mempool.unwatched_and_watched_count().await
 	}
 
-	/// Returns a set of future transactions for given block hash.
-	///
-	/// Intended for logging / tests.
-	pub fn futures_at(
-		&self,
-		at: Block::Hash,
-	) -> Option<Vec<Transaction<ExtrinsicHash<ChainApi>, ExtrinsicFor<ChainApi>>>> { unreachable!() 
-
-}
 
 	/// Returns a best-effort set of ready transactions for a given block, without executing full
 	/// maintain process.
@@ -890,12 +777,6 @@ where
 		Ok(final_results)
 	}
 
-	/// Number of notified items in import_notification_sink.
-	///
-	/// Internal detail, exposed only for testing.
-	pub fn import_notification_sink_len(&self) -> usize { unreachable!() 
-
-}
 }
 
 /// Converts the input view-to-statuses map into the output vector of statuses.

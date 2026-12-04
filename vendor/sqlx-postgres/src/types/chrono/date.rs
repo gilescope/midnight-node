@@ -58,7 +58,3 @@ impl<'r> Decode<'r, Postgres> for NaiveDate {
 }
 }
 
-#[inline]
-fn postgres_epoch_date() -> NaiveDate { unreachable!() 
-
-}

@@ -143,38 +143,6 @@ fn open_via_syscall(path: &CStr, oflags: OFlags, mode: Mode) -> io::Result<Owned
     }
 }
 
-pub(crate) fn open(path: &CStr, oflags: OFlags, mode: Mode) -> io::Result<OwnedFd> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Use a direct syscall (via libc) for `openat`.
 ///
@@ -297,9 +265,6 @@ pub(crate) unsafe fn readlinkat(
     ret_usize(c::readlinkat(borrowed_fd(dirfd), c_str(path), buf.0.cast(), buf.1) as isize)
 }
 
-pub(crate) fn mkdir(path: &CStr, mode: Mode) -> io::Result<()> { unreachable!() 
-
-}
 
 #[cfg(not(target_os = "redox"))]
 pub(crate) fn mkdirat(dirfd: BorrowedFd<'_>, path: &CStr, mode: Mode) -> io::Result<()> {
@@ -333,9 +298,6 @@ pub(crate) fn getdents_uninit(
 
 }
 
-pub(crate) fn link(old_path: &CStr, new_path: &CStr) -> io::Result<()> { unreachable!() 
-
-}
 
 #[cfg(not(any(target_os = "espidf", target_os = "redox")))]
 pub(crate) fn linkat(
@@ -392,9 +354,6 @@ pub(crate) fn linkat(
     }
 }
 
-pub(crate) fn rmdir(path: &CStr) -> io::Result<()> { unreachable!() 
-
-}
 
 pub(crate) fn unlink(path: &CStr) -> io::Result<()> { unreachable!() 
 
@@ -448,49 +407,6 @@ pub(crate) fn rename(old_path: &CStr, new_path: &CStr) -> io::Result<()> { unrea
 
 }
 
-pub(crate) fn renameat(
-    old_dirfd: BorrowedFd<'_>,
-    old_path: &CStr,
-    new_dirfd: BorrowedFd<'_>,
-    new_path: &CStr,
-) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(target_os = "redox")]
 pub(crate) fn renameat2(
@@ -623,9 +539,6 @@ pub(crate) fn renameat2(
 
 }
 
-pub(crate) fn symlink(old_path: &CStr, new_path: &CStr) -> io::Result<()> { unreachable!() 
-
-}
 
 #[cfg(not(target_os = "redox"))]
 pub(crate) fn symlinkat(
@@ -642,92 +555,7 @@ pub(crate) fn symlinkat(
     }
 }
 
-pub(crate) fn stat(path: &CStr) -> io::Result<Stat> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-pub(crate) fn lstat(path: &CStr) -> io::Result<Stat> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(not(any(target_os = "espidf", target_os = "redox")))]
 pub(crate) fn statat(dirfd: BorrowedFd<'_>, path: &CStr, flags: AtFlags) -> io::Result<Stat> {
@@ -1347,9 +1175,6 @@ pub(crate) fn fcntl_getfl(fd: BorrowedFd<'_>) -> io::Result<OFlags> { unreachabl
 
 }
 
-pub(crate) fn fcntl_setfl(fd: BorrowedFd<'_>, flags: OFlags) -> io::Result<()> { unreachable!() 
-
-}
 
 #[cfg(any(linux_kernel, target_os = "freebsd", target_os = "fuchsia"))]
 pub(crate) fn fcntl_get_seals(fd: BorrowedFd<'_>) -> io::Result<SealFlags> {
@@ -1399,40 +1224,7 @@ pub(crate) fn fcntl_lock(fd: BorrowedFd<'_>, operation: FlockOperation) -> io::R
     }
 }
 
-pub(crate) fn seek(fd: BorrowedFd<'_>, pos: SeekFrom) -> io::Result<u64> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-pub(crate) fn tell(fd: BorrowedFd<'_>) -> io::Result<u64> { unreachable!() 
-
-
-}
 
 #[cfg(not(any(linux_kernel, target_os = "wasi")))]
 pub(crate) fn fchmod(fd: BorrowedFd<'_>, mode: Mode) -> io::Result<()> {
@@ -1815,9 +1607,6 @@ pub(crate) fn fallocate(
 
 }
 
-pub(crate) fn fsync(fd: BorrowedFd<'_>) -> io::Result<()> { unreachable!() 
-
-}
 
 #[cfg(not(any(
     apple,
@@ -1832,10 +1621,6 @@ pub(crate) fn fdatasync(fd: BorrowedFd<'_>) -> io::Result<()> {
     unsafe { ret(c::fdatasync(borrowed_fd(fd))) }
 }
 
-pub(crate) fn ftruncate(fd: BorrowedFd<'_>, length: u64) -> io::Result<()> { unreachable!() 
-
-
-}
 
 #[cfg(any(linux_kernel, target_os = "freebsd"))]
 pub(crate) fn memfd_create(name: &CStr, flags: MemfdFlags) -> io::Result<OwnedFd> {

@@ -46,22 +46,7 @@ impl GeneralizedTime {
         self.0
     }
 
-    /// Create a new [`GeneralizedTime`] given a [`Duration`] since `UNIX_EPOCH`
-    /// (a.k.a. "Unix time").
-    ///
-    /// # Errors
-    /// Returns [`Error`] with a value error kind in the event `unix_duration` could not be parsed.
-    pub fn from_unix_duration(unix_duration: Duration) -> Result<Self> { unreachable!() 
 
-
-
-}
-
-    /// Get the duration of this timestamp since `UNIX_EPOCH`.
-    #[must_use]
-    pub fn to_unix_duration(&self) -> Duration { unreachable!() 
-
-}
 
     /// Instantiate from [`SystemTime`].
     ///
@@ -84,41 +69,6 @@ impl GeneralizedTime {
 
 impl_any_conversions!(GeneralizedTime);
 
-/// Creates a [`GeneralizedTime`] from its individual, ascii
-/// encoded components.
-fn decode_from_values(
-    year: (u8, u8, u8, u8),
-    month: (u8, u8),
-    day: (u8, u8),
-    hour: (u8, u8),
-    min: (u8, u8),
-    sec: (u8, u8),
-) -> Result<GeneralizedTime> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl<'a> DecodeValue<'a> for GeneralizedTime {
     type Error = Error;

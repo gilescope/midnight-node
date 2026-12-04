@@ -103,47 +103,6 @@ impl PathSegmentsMut<'_> {
 
 }
 
-    /// Remove the last segment of this URL’s path if it is empty,
-    /// except if these was only one segment to begin with.
-    ///
-    /// In other words, remove one path trailing slash, if any,
-    /// unless it is also the initial slash (so this does nothing if `url.path() == "/")`.
-    ///
-    /// Returns `&mut Self` so that method calls can be chained.
-    ///
-    /// Example:
-    ///
-    /// ```rust
-    /// use url::Url;
-    ///
-    /// # #[cfg(feature = "std")]
-    /// # use std::error::Error;
-    /// # #[cfg(not(feature = "std"))]
-    /// # use core::error::Error;
-    ///
-    /// # fn run() -> Result<(), Box<dyn Error>> {
-    /// let mut url = Url::parse("https://github.com/servo/rust-url/")?;
-    /// url.path_segments_mut().map_err(|_| "cannot be base")?
-    ///     .push("pulls");
-    /// assert_eq!(url.as_str(), "https://github.com/servo/rust-url//pulls");
-    ///
-    /// let mut url = Url::parse("https://github.com/servo/rust-url/")?;
-    /// url.path_segments_mut().map_err(|_| "cannot be base")?
-    ///     .pop_if_empty().push("pulls");
-    /// assert_eq!(url.as_str(), "https://github.com/servo/rust-url/pulls");
-    /// # Ok(())
-    /// # }
-    /// # run().unwrap();
-    /// ```
-    pub fn pop_if_empty(&mut self) -> &mut Self { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Remove the last segment of this URL’s path.
     ///

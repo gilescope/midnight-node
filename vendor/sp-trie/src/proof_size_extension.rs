@@ -49,10 +49,6 @@ impl ProofSizeExt {
 		ProofSizeExt(Box::new(recorder))
 	}
 
-	/// Returns the storage proof size.
-	pub fn storage_proof_size(&self) -> u64 { unreachable!() 
-
-}
 }
 
 /// Proof size estimations as recorded by [`RecordingProofSizeProvider`].
@@ -99,11 +95,6 @@ impl RecordingProofSizeProvider {
 
 }
 
-	/// Returns the recorded estimations returned by each call to
-	/// [`Self::estimate_encoded_size`].
-	pub fn recorded_estimations(&self) -> Vec<usize> { unreachable!() 
-
-}
 }
 
 impl ProofSizeProvider for RecordingProofSizeProvider {
@@ -177,10 +168,6 @@ impl ProofSizeProvider for RecordingProofSizeProvider {
 pub struct ReplayProofSizeProvider(Arc<Mutex<RecordedProofSizeEstimations>>);
 
 impl ReplayProofSizeProvider {
-	/// Creates a new instance from the given [`RecordedProofSizeEstimations`].
-	pub fn from_recorded(recorded: RecordedProofSizeEstimations) -> Self { unreachable!() 
-
-}
 }
 
 impl From<RecordedProofSizeEstimations> for ReplayProofSizeProvider {

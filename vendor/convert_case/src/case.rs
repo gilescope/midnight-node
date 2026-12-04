@@ -283,35 +283,6 @@ pub enum Case<'b> {
 }
 
 impl Case<'_> {
-    /// Returns the boundaries used in the corresponding case.  That is, where can word boundaries
-    /// be distinguished in a string of the given case.  The table outlines which cases use which
-    /// set of boundaries.
-    ///
-    /// | Cases | Boundaries |
-    /// | --- | --- |
-    /// | Snake, Constant, UpperSnake, Ada | [Underscore](Boundary::Underscore)  |
-    /// | Kebab, Cobol, UpperKebab, Train | [Hyphen](Boundary::Hyphen) |
-    /// | Lower, Upper, Title | [Space](Boundary::Space) |
-    /// | Pascal, UpperCamel, Camel | [LowerUpper](Boundary::LowerUpper), [LowerDigit](Boundary::LowerDigit), [UpperDigit](Boundary::UpperDigit), [DigitLower](Boundary::DigitLower), [DigitUpper](Boundary::DigitUpper), [Acronym](Boundary::Acronym) |
-    /// | Flat, UpperFlat | No boundaries |
-    pub fn boundaries(&self) -> &[Boundary] { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns the delimiter used in the corresponding case.  The following
     /// table outlines which cases use which delimeter.
@@ -369,17 +340,6 @@ impl Case<'_> {
 
 }
 
-    /// Mutate a list of words based on the pattern of this case.
-    /// ```
-    /// use convert_case::Case;
-    /// assert_eq!(
-    ///     Case::Snake.mutate(&["get", "Total", "Length"]),
-    ///     vec!["get", "total", "length"],
-    /// );
-    /// ```
-    pub fn mutate(self, words: &[&str]) -> Vec<String> { unreachable!() 
-
-}
 
     /// Join a list of words into a single identifier using the delimiter of this case.
     /// ```
@@ -397,12 +357,4 @@ impl Case<'_> {
 
 }
 
-    /// Array of all non-custom case enum variants.  Does not include aliases.
-    pub fn all_cases() -> &'static [Case<'static>] { unreachable!() 
-
-
-
-
-
-}
 }

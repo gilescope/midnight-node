@@ -28,11 +28,6 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         self.bitxor(rhs)
     }
 
-    /// Perform checked bitwise `XOR`, returning a [`CtOption`] which `is_some` always
-    pub fn checked_xor(&self, rhs: &Self) -> CtOption<Self> { unreachable!() 
-
-
-}
 }
 
 impl<const LIMBS: usize> BitXor for Uint<LIMBS> {

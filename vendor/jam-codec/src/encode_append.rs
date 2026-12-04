@@ -77,58 +77,6 @@ impl<T: Encode> EncodeAppend for crate::alloc::collections::VecDeque<T> {
 }
 }
 
-/// Extends a SCALE-encoded vector with elements from the given `iter`.
-///
-/// `vec` must either be empty, or contain a valid SCALE-encoded `Vec<Item>` payload.
-fn append_or_new_impl<Item, I>(mut vec: Vec<u8>, iter: I) -> Result<Vec<u8>, Error>
-where
-	Item: Encode,
-	I: IntoIterator<Item = Item>,
-	I::IntoIter: ExactSizeIterator,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

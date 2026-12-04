@@ -12,15 +12,7 @@ impl<W: Write> Encoder<W> {
         Encoder { writer }
     }
 
-    /// Access the inner writer.
-    pub fn writer(&self) -> &W { unreachable!() 
 
-}
-
-    /// Get mutable access to the inner writer.
-    pub fn writer_mut(&mut self) -> &mut W { unreachable!() 
-
-}
 
     /// Get back the [`Write`] impl.
     pub fn into_writer(self) -> W {
@@ -128,40 +120,9 @@ impl<W: Write> Encoder<W> {
         }
     }
 
-    /// Encode a CBOR integer.
-    ///
-    /// See [`Int`] for details regarding the value range of CBOR integers.
-    pub fn int(&mut self, x: Int) -> Result<&mut Self, Error<W::Error>> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-}
-
-    /// Encode a CBOR `null` value.
-    pub fn null(&mut self) -> Result<&mut Self, Error<W::Error>> { unreachable!() 
-
-}
-
-    /// Encode a CBOR `undefined` value.
-    pub fn undefined(&mut self) -> Result<&mut Self, Error<W::Error>> { unreachable!() 
-
-}
-
-    /// Encode a CBOR simple value.
-    pub fn simple(&mut self, x: u8) -> Result<&mut Self, Error<W::Error>> { unreachable!() 
-
-
-
-
-
-}
 
     /// Encode an `f32` value as a half float (`f16)`.
     ///
@@ -216,26 +177,8 @@ impl<W: Write> Encoder<W> {
         self.type_len(BYTES, x.len() as u64)?.put(x)
     }
 
-    /// Begin encoding `len` bytes.
-    ///
-    /// In contrast to [`Encoder::bytes`] which also encodes a byte string, this
-    /// method writes only the CBOR item head.
-    pub fn bytes_len(&mut self, len: u64) -> Result<&mut Self, Error<W::Error>> { unreachable!() 
 
-}
 
-    /// Encode a string slice.
-    pub fn str(&mut self, x: &str) -> Result<&mut Self, Error<W::Error>> { unreachable!() 
-
-}
-
-    /// Begin encoding a string of `len` bytes.
-    ///
-    /// In contrast to [`Encoder::str`] which also encodes a string, this
-    /// method writes only the CBOR item head.
-    pub fn str_len(&mut self, len: u64) -> Result<&mut Self, Error<W::Error>> { unreachable!() 
-
-}
 
     /// Begin encoding an array with `len` elements.
     pub fn array(&mut self, len: u64) -> Result<&mut Self, Error<W::Error>> {
@@ -261,19 +204,7 @@ impl<W: Write> Encoder<W> {
         self.put(&[0x5f])
     }
 
-    /// Begin encoding a map of unknown size.
-    ///
-    /// Use [`Encoder::end`] to terminate the map.
-    pub fn begin_map(&mut self) -> Result<&mut Self, Error<W::Error>> { unreachable!() 
 
-}
-
-    /// Begin encoding an indefinite number of string slices.
-    ///
-    /// Use [`Encoder::end`] to terminate.
-    pub fn begin_str(&mut self) -> Result<&mut Self, Error<W::Error>> { unreachable!() 
-
-}
 
     /// Terminate an indefinite collection.
     pub fn end(&mut self) -> Result<&mut Self, Error<W::Error>> {

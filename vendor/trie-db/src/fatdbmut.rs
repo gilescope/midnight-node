@@ -40,25 +40,8 @@ where
 
 }
 
-	/// Create a new trie with the backing database `db` and `root`.
-	///
-	/// Returns an error if root does not exist.
-	pub fn from_existing(
-		db: &'db mut dyn HashDB<L::Hash, DBValue>,
-		root: &'db mut TrieHash<L>,
-	) -> Self { unreachable!() 
 
-}
 
-	/// Get the backing database.
-	pub fn db(&self) -> &dyn HashDB<L::Hash, DBValue> { unreachable!() 
-
-}
-
-	/// Get the backing database.
-	pub fn db_mut(&mut self) -> &mut dyn HashDB<L::Hash, DBValue> { unreachable!() 
-
-}
 }
 
 impl<'db, L> TrieMut<L> for FatDBMut<'db, L>

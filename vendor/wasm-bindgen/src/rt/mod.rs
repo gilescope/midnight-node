@@ -27,84 +27,12 @@ pub mod marker;
 
 pub use wasm_bindgen_macro::BindgenedStruct;
 
-/// Wrapper implementation for JsValue errors, with atomics and std handling
-pub fn js_panic(err: JsValue) { unreachable!() 
-
-
-
-
-}
 
 // Cast between arbitrary types supported by wasm-bindgen by going via JS.
 //
 // The implementation generates a no-op JS adapter that simply takes an argument
 // in one type, decodes it from the ABI, and then returns the same value back
 // encoded with a different type.
-pub fn wbg_cast<From: IntoWasmAbi, To: FromWasmAbi>(value: From) -> To { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 pub(crate) const JSIDX_OFFSET: u32 = 1024; // keep in sync with js/mod.rs
 pub(crate) const JSIDX_UNDEFINED: u32 = JSIDX_OFFSET;
@@ -131,9 +59,6 @@ impl<T, F> LazyCell<T, F> {
 }
 
 impl<T, F: FnOnce() -> T> LazyCell<T, F> {
-    pub fn force(this: &Self) -> &T { unreachable!() 
-
-}
 }
 
 impl<T> Deref for LazyCell<T> {
@@ -270,18 +195,7 @@ macro_rules! __wbindgen_coverage {
     };
 }
 
-#[inline]
-pub fn assert_not_null<T>(s: *mut T) { unreachable!() 
 
-
-
-}
-
-#[cold]
-#[inline(never)]
-fn throw_null() -> ! { unreachable!() 
-
-}
 
 /// A wrapper around the `RefCell` from the standard library.
 ///
@@ -321,19 +235,7 @@ impl<T: ?Sized> WasmRefCell<T> {
 
 }
 
-    pub fn borrow(&self) -> Ref<'_, T> { unreachable!() 
 
-
-
-
-}
-
-    pub fn borrow_mut(&self) -> RefMut<'_, T> { unreachable!() 
-
-
-
-
-}
 
     pub fn into_inner(self) -> T
     where
@@ -539,23 +441,6 @@ pub unsafe extern "C" fn __wbindgen_realloc(
     malloc_failure();
 }
 
-#[cold]
-fn malloc_failure() -> ! { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[no_mangle]
 pub unsafe extern "C" fn __wbindgen_free(ptr: *mut u8, size: usize, align: usize) {
@@ -727,15 +612,6 @@ pub unsafe extern "C" fn __wbindgen_exn_store(idx: u32) {
     GLOBAL_EXNDATA.0.set([1, idx]);
 }
 
-pub fn take_last_exception() -> Result<(), super::JsValue> { unreachable!() 
-
-
-
-
-
-
-
-}
 
 /// An internal helper trait for usage in `#[wasm_bindgen]` on `async`
 /// functions to convert the return value of the function to

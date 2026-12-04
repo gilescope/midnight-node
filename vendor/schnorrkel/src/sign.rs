@@ -186,36 +186,8 @@ impl SecretKey {
         Signature { R, s }
     }
 
-    /// Sign a message with this `SecretKey`, but doublecheck the result.
-    pub fn sign_doublecheck<T>(&self, t: T, public_key: &PublicKey) -> SignatureResult<Signature>
-    where
-        T: SigningTranscript + Clone,
-    { unreachable!() 
 
 
-
-}
-
-    /// Sign a message with this `SecretKey`.
-    pub fn sign_simple(&self, ctx: &[u8], msg: &[u8], public_key: &PublicKey) -> Signature { unreachable!() 
-
-
-}
-
-    /// Sign a message with this `SecretKey`, but doublecheck the result.
-    pub fn sign_simple_doublecheck(
-        &self,
-        ctx: &[u8],
-        msg: &[u8],
-        public_key: &PublicKey,
-    ) -> SignatureResult<Signature> { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl PublicKey {
@@ -359,71 +331,10 @@ impl Keypair {
         self.secret.sign(t, &self.public)
     }
 
-    /// Sign a message with this keypair's secret key.
-    pub fn sign_simple(&self, ctx: &[u8], msg: &[u8]) -> Signature { unreachable!() 
-
-}
-
-    /// Verify a signature by keypair's public key on a transcript.
-    ///
-    /// Requires a `SigningTranscript`, normally created from a
-    /// `SigningContext` and a message, as well as the signature
-    /// to be verified.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use schnorrkel::{Keypair,Signature,signing_context};
-    /// use rand::prelude::*; // ThreadRng,thread_rng
-    ///
-    /// # fn main() {
-    /// # #[cfg(feature = "getrandom")]
-    /// # {
-    /// let mut csprng: ThreadRng = thread_rng();
-    /// let keypair: Keypair = Keypair::generate_with(&mut csprng);
-    /// let message: &[u8] = b"All I want is to pet all of the dogs.";
-    ///
-    /// let ctx = signing_context(b"Some context string");
-    ///
-    /// let sig: Signature = keypair.sign(ctx.bytes(message));
-    ///
-    /// assert!( keypair.public.verify(ctx.bytes(message), &sig).is_ok() );
-    /// # }
-    /// # }
-    /// ```
-    pub fn verify<T: SigningTranscript>(&self, t: T, signature: &Signature) -> SignatureResult<()> { unreachable!() 
-
-}
-
-    /// Verify a signature by keypair's public key on a message.
-    pub fn verify_simple(
-        &self,
-        ctx: &[u8],
-        msg: &[u8],
-        signature: &Signature,
-    ) -> SignatureResult<()> { unreachable!() 
-
-}
-
-    /// Sign a message with this `SecretKey`, but doublecheck the result.
-    pub fn sign_doublecheck<T>(&self, t: T) -> SignatureResult<Signature>
-    where
-        T: SigningTranscript + Clone,
-    { unreachable!() 
-
-
-
-}
-
-    /// Sign a message with this `SecretKey`, but doublecheck the result.
-    pub fn sign_simple_doublecheck(&self, ctx: &[u8], msg: &[u8]) -> SignatureResult<Signature> { unreachable!() 
 
 
 
 
-
-
-}
 }
 
 #[cfg(test)]

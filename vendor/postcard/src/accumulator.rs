@@ -104,81 +104,8 @@ impl<const N: usize> CobsAccumulator<N> {
         }
     }
 
-    /// Appends data to the internal buffer and attempts to deserialize the accumulated data into
-    /// `T`.
-    #[inline]
-    pub fn feed<'a, T>(&mut self, input: &'a [u8]) -> FeedResult<'a, T>
-    where
-        T: for<'de> Deserialize<'de>,
-    { unreachable!() 
-
-}
-
-    /// Appends data to the internal buffer and attempts to deserialize the accumulated data into
-    /// `T`.
-    ///
-    /// This differs from feed, as it allows the `T` to reference data within the internal buffer, but
-    /// mutably borrows the accumulator for the lifetime of the deserialization.
-    /// If `T` does not require the reference, the borrow of `self` ends at the end of the function.
-    pub fn feed_ref<'de, 'a, T>(&'de mut self, input: &'a [u8]) -> FeedResult<'a, T>
-    where
-        T: Deserialize<'de>,
-    { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Extend the internal buffer with the given input.
-    ///
-    /// # Panics
-    ///
-    /// Will panic if the input does not fit in the internal buffer.
-    fn extend_unchecked(&mut self, input: &[u8]) { unreachable!() 
-
-
-
-}
 }
 
 #[cfg(test)]

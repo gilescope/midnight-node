@@ -924,39 +924,6 @@ DwLang(u16) {
 });
 
 impl DwLang {
-    /// Get the default DW_AT_lower_bound for this language.
-    pub fn default_lower_bound(self) -> Option<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 dw!(
@@ -1409,46 +1376,9 @@ impl DwEhPe {
 
 }
 
-    /// Get the pointer encoding's application.
-    #[inline]
-    pub fn application(self) -> DwEhPe { unreachable!() 
-
-}
-
-    /// Is this encoding the absent pointer encoding?
-    #[inline]
-    pub fn is_absent(self) -> bool { unreachable!() 
-
-}
-
-    /// Is this coding indirect? If so, its encoded value is the address of the
-    /// real pointer result, not the pointer result itself.
-    #[inline]
-    pub fn is_indirect(self) -> bool { unreachable!() 
-
-}
-
-    /// Is this a known, valid pointer encoding?
-    pub fn is_valid_encoding(self) -> bool { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

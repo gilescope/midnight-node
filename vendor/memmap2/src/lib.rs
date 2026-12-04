@@ -188,33 +188,6 @@ impl MmapOptions {
         MmapOptions::default()
     }
 
-    /// Configures the memory map to start at byte `offset` from the beginning of the file.
-    ///
-    /// This option has no effect on anonymous memory maps.
-    ///
-    /// By default, the offset is 0.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use memmap2::MmapOptions;
-    /// use std::fs::File;
-    ///
-    /// # fn main() -> std::io::Result<()> {
-    /// let mmap = unsafe {
-    ///     MmapOptions::new()
-    ///                 .offset(30)
-    ///                 .map(&File::open("LICENSE-APACHE")?)?
-    /// };
-    /// assert_eq!(&b"Apache License"[..],
-    ///            &mmap[..14]);
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn offset(&mut self, offset: u64) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Configures the created memory mapped buffer to be `len` bytes long.
     ///
@@ -280,116 +253,9 @@ impl MmapOptions {
         Self::validate_len(len)
     }
 
-    /// Configures the anonymous memory map to be suitable for a process or thread stack.
-    ///
-    /// This option corresponds to the `MAP_STACK` flag on Linux. It has no effect on Windows.
-    ///
-    /// This option has no effect on file-backed memory maps.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use memmap2::MmapOptions;
-    ///
-    /// # fn main() -> std::io::Result<()> {
-    /// let stack = MmapOptions::new().stack().len(4096).map_anon();
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn stack(&mut self) -> &mut Self { unreachable!() 
 
 
-}
 
-    /// Configures the anonymous memory map to be allocated using huge pages.
-    ///
-    /// This option corresponds to the `MAP_HUGETLB` flag on Linux. It has no effect on Windows.
-    ///
-    /// The size of the requested page can be specified in page bits. If not provided, the system
-    /// default is requested. The requested length should be a multiple of this, or the mapping
-    /// will fail.
-    ///
-    /// This option has no effect on file-backed memory maps.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use memmap2::MmapOptions;
-    ///
-    /// # fn main() -> std::io::Result<()> {
-    /// let stack = MmapOptions::new().huge(Some(21)).len(2*1024*1024).map_anon();
-    /// # Ok(())
-    /// # }
-    /// ```
-    ///
-    /// The number 21 corresponds to `MAP_HUGE_2MB`. See mmap(2) for more details.
-    pub fn huge(&mut self, page_bits: Option<u8>) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Populate (prefault) page tables for a mapping.
-    ///
-    /// For a file mapping, this causes read-ahead on the file. This will help to reduce blocking on page faults later.
-    ///
-    /// This option corresponds to the `MAP_POPULATE` flag on Linux. It has no effect on Windows.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use memmap2::MmapOptions;
-    /// use std::fs::File;
-    ///
-    /// # fn main() -> std::io::Result<()> {
-    /// let file = File::open("LICENSE-MIT")?;
-    ///
-    /// let mmap = unsafe {
-    ///     MmapOptions::new().populate().map(&file)?
-    /// };
-    ///
-    /// assert_eq!(&b"Copyright"[..], &mmap[..9]);
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn populate(&mut self) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Do not reserve swap space for the memory map.
-    ///
-    /// By default, platforms may reserve swap space for memory maps.
-    /// This guarantees that a write to the mapped memory will succeed, even if physical memory is exhausted.
-    /// Otherwise, the write to memory could fail (on Linux with a segfault).
-    ///
-    /// This option requests that no swap space will be allocated for the memory map,
-    /// which can be useful for extremely large maps that are only written to sparsely.
-    ///
-    /// This option is currently supported on Linux, Android, Apple platforms (macOS, iOS, visionOS, etc.), NetBSD, Solaris and Illumos.
-    /// On those platforms, this option corresponds to the `MAP_NORESERVE` flag.
-    /// On Linux, this option is ignored if [`vm.overcommit_memory`](https://www.kernel.org/doc/Documentation/vm/overcommit-accounting) is set to 2.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use memmap2::MmapOptions;
-    /// use std::fs::File;
-    ///
-    /// # fn main() -> std::io::Result<()> {
-    /// let file = File::open("LICENSE-MIT")?;
-    ///
-    /// let mmap = unsafe {
-    ///     MmapOptions::new().no_reserve_swap().map_copy(&file)?
-    /// };
-    ///
-    /// assert_eq!(&b"Copyright"[..], &mmap[..9]);
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn no_reserve_swap(&mut self) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Creates a read-only memory map backed by a file.
     ///
@@ -438,197 +304,10 @@ impl MmapOptions {
         .map(|inner| Mmap { inner })
     }
 
-    /// Creates a readable and executable memory map backed by a file.
-    ///
-    /// # Safety
-    ///
-    /// See the [type-level][MmapOptions] docs for why this function is unsafe.
-    ///
-    /// # Errors
-    ///
-    /// This method returns an error when the underlying system call fails, which can happen for a
-    /// variety of reasons, such as when the file is not open with read permissions.
-    ///
-    /// Returns [`ErrorKind::Unsupported`] on unsupported platforms.
-    pub unsafe fn map_exec<T: MmapAsRawDesc>(&self, file: T) -> Result<Mmap> { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-}
-
-    /// Creates a writeable memory map backed by a file.
-    ///
-    /// # Safety
-    ///
-    /// See the [type-level][MmapOptions] docs for why this function is unsafe.
-    ///
-    /// # Errors
-    ///
-    /// This method returns an error when the underlying system call fails, which can happen for a
-    /// variety of reasons, such as when the file is not open with read and write permissions.
-    ///
-    /// Returns [`ErrorKind::Unsupported`] on unsupported platforms.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use std::fs::OpenOptions;
-    /// use std::path::PathBuf;
-    ///
-    /// use memmap2::MmapOptions;
-    /// #
-    /// # fn main() -> std::io::Result<()> {
-    /// # let tempdir = tempfile::tempdir()?;
-    /// let path: PathBuf = /* path to file */
-    /// #   tempdir.path().join("map_mut");
-    /// let file = OpenOptions::new().read(true).write(true).create(true).truncate(true).open(&path)?;
-    /// file.set_len(13)?;
-    ///
-    /// let mut mmap = unsafe {
-    ///     MmapOptions::new().map_mut(&file)?
-    /// };
-    ///
-    /// mmap.copy_from_slice(b"Hello, world!");
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub unsafe fn map_mut<T: MmapAsRawDesc>(&self, file: T) -> Result<MmapMut> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Creates a copy-on-write memory map backed by a file.
-    ///
-    /// Data written to the memory map will not be visible by other processes,
-    /// and will not be carried through to the underlying file.
-    ///
-    /// # Safety
-    ///
-    /// See the [type-level][MmapOptions] docs for why this function is unsafe.
-    ///
-    /// # Errors
-    ///
-    /// This method returns an error when the underlying system call fails, which can happen for a
-    /// variety of reasons, such as when the file is not open with writable permissions.
-    ///
-    /// Returns [`ErrorKind::Unsupported`] on unsupported platforms.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use memmap2::MmapOptions;
-    /// use std::fs::File;
-    /// use std::io::Write;
-    ///
-    /// # fn main() -> std::io::Result<()> {
-    /// let file = File::open("LICENSE-APACHE")?;
-    /// let mut mmap = unsafe { MmapOptions::new().map_copy(&file)? };
-    /// (&mut mmap[..]).write_all(b"Hello, world!")?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub unsafe fn map_copy<T: MmapAsRawDesc>(&self, file: T) -> Result<MmapMut> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Creates a copy-on-write read-only memory map backed by a file.
-    ///
-    /// # Safety
-    ///
-    /// See the [type-level][MmapOptions] docs for why this function is unsafe.
-    ///
-    /// # Errors
-    ///
-    /// This method returns an error when the underlying system call fails, which can happen for a
-    /// variety of reasons, such as when the file is not open with read permissions.
-    ///
-    /// Returns [`ErrorKind::Unsupported`] on unsupported platforms.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use memmap2::MmapOptions;
-    /// use std::fs::File;
-    /// use std::io::Read;
-    ///
-    /// # fn main() -> std::io::Result<()> {
-    /// let mut file = File::open("README.md")?;
-    ///
-    /// let mut contents = Vec::new();
-    /// file.read_to_end(&mut contents)?;
-    ///
-    /// let mmap = unsafe {
-    ///     MmapOptions::new().map_copy_read_only(&file)?
-    /// };
-    ///
-    /// assert_eq!(&contents[..], &mmap[..]);
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub unsafe fn map_copy_read_only<T: MmapAsRawDesc>(&self, file: T) -> Result<Mmap> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Creates an anonymous memory map.
-    ///
-    /// The memory map length should be configured using [`MmapOptions::len()`]
-    /// before creating an anonymous memory map, otherwise a zero-length mapping
-    /// will be crated.
-    ///
-    /// # Errors
-    ///
-    /// This method returns an error when the underlying system call fails or
-    /// when `len > isize::MAX`.
-    ///
-    /// Returns [`ErrorKind::Unsupported`] on unsupported platforms.
-    pub fn map_anon(&self) -> Result<MmapMut> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Creates a raw memory map.
     ///
@@ -651,28 +330,6 @@ impl MmapOptions {
         .map(|inner| MmapRaw { inner })
     }
 
-    /// Creates a read-only raw memory map
-    ///
-    /// This is primarily useful to avoid intermediate `Mmap` instances when
-    /// read-only access to files modified elsewhere are required.
-    ///
-    /// # Errors
-    ///
-    /// This method returns an error when the underlying system call fails.
-    ///
-    /// Returns [`ErrorKind::Unsupported`] on unsupported platforms.
-    pub fn map_raw_read_only<T: MmapAsRawDesc>(&self, file: T) -> Result<MmapRaw> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A handle to an immutable memory mapped buffer.
@@ -932,19 +589,6 @@ pub struct MmapRaw {
 }
 
 impl MmapRaw {
-    /// Creates a writeable memory map backed by a file.
-    ///
-    /// This is equivalent to calling `MmapOptions::new().map_raw(file)`.
-    ///
-    /// # Errors
-    ///
-    /// This method returns an error when the underlying system call fails, which can happen for a
-    /// variety of reasons, such as when the file is not open with read and write permissions.
-    ///
-    /// Returns [`ErrorKind::Unsupported`] on unsupported platforms.
-    pub fn map_raw<T: MmapAsRawDesc>(file: T) -> Result<MmapRaw> { unreachable!() 
-
-}
 
     /// Returns a raw pointer to the memory mapped file.
     ///
@@ -1012,15 +656,6 @@ impl MmapRaw {
         self.inner.flush(0, len)
     }
 
-    /// Asynchronously flushes outstanding memory map modifications to disk.
-    ///
-    /// This method initiates flushing modified pages to durable storage, but it will not wait for
-    /// the operation to complete before returning. The file's metadata (including last
-    /// modification timestamp) may not be updated.
-    pub fn flush_async(&self) -> Result<()> { unreachable!() 
-
-
-}
 
     /// Flushes outstanding memory map modifications in the range to disk.
     ///
@@ -1035,18 +670,6 @@ impl MmapRaw {
         self.inner.flush(offset, len)
     }
 
-    /// Asynchronously flushes outstanding memory map modifications in the range to disk.
-    ///
-    /// The offset and length must be in the bounds of the memory map.
-    ///
-    /// This method initiates flushing modified pages to durable storage, but it will not wait for
-    /// the operation to complete before returning. The file's metadata (including last
-    /// modification timestamp) may not be updated. It is not guaranteed that the only changes
-    /// flushed are those in the specified range; other outstanding changes to the memory map may
-    /// be flushed as well.
-    pub fn flush_async_range(&self, offset: usize, len: usize) -> Result<()> { unreachable!() 
-
-}
 
     /// Advise OS how this memory map will be accessed.
     ///
@@ -1191,184 +814,13 @@ pub struct MmapMut {
 }
 
 impl MmapMut {
-    /// Creates a writeable memory map backed by a file.
-    ///
-    /// This is equivalent to calling `MmapOptions::new().map_mut(file)`.
-    ///
-    /// # Safety
-    ///
-    /// See the [type-level][MmapMut] docs for why this function is unsafe.
-    ///
-    /// # Errors
-    ///
-    /// This method returns an error when the underlying system call fails, which can happen for a
-    /// variety of reasons, such as when the file is not open with read and write permissions.
-    ///
-    /// Returns [`ErrorKind::Unsupported`] on unsupported platforms.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use std::fs::OpenOptions;
-    /// use std::path::PathBuf;
-    ///
-    /// use memmap2::MmapMut;
-    /// #
-    /// # fn main() -> std::io::Result<()> {
-    /// # let tempdir = tempfile::tempdir()?;
-    /// let path: PathBuf = /* path to file */
-    /// #   tempdir.path().join("map_mut");
-    /// let file = OpenOptions::new()
-    ///                        .read(true)
-    ///                        .write(true)
-    ///                        .create(true)
-    ///                        .truncate(true)
-    ///                        .open(&path)?;
-    /// file.set_len(13)?;
-    ///
-    /// let mut mmap = unsafe { MmapMut::map_mut(&file)? };
-    ///
-    /// mmap.copy_from_slice(b"Hello, world!");
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub unsafe fn map_mut<T: MmapAsRawDesc>(file: T) -> Result<MmapMut> { unreachable!() 
-
-}
-
-    /// Creates an anonymous memory map.
-    ///
-    /// This is equivalent to calling `MmapOptions::new().len(length).map_anon()`.
-    ///
-    /// # Errors
-    ///
-    /// This method returns an error when the underlying system call fails or
-    /// when `len > isize::MAX`.
-    ///
-    /// Returns [`ErrorKind::Unsupported`] on unsupported platforms.
-    pub fn map_anon(length: usize) -> Result<MmapMut> { unreachable!() 
-
-}
-
-    /// Flushes outstanding memory map modifications to disk.
-    ///
-    /// When this method returns with a non-error result, all outstanding changes to a file-backed
-    /// memory map are guaranteed to be durably stored. The file's metadata (including last
-    /// modification timestamp) may not be updated.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use std::fs::OpenOptions;
-    /// use std::io::Write;
-    /// use std::path::PathBuf;
-    ///
-    /// use memmap2::MmapMut;
-    ///
-    /// # fn main() -> std::io::Result<()> {
-    /// # let tempdir = tempfile::tempdir()?;
-    /// let path: PathBuf = /* path to file */
-    /// #   tempdir.path().join("flush");
-    /// let file = OpenOptions::new().read(true).write(true).create(true).truncate(true).open(&path)?;
-    /// file.set_len(128)?;
-    ///
-    /// let mut mmap = unsafe { MmapMut::map_mut(&file)? };
-    ///
-    /// (&mut mmap[..]).write_all(b"Hello, world!")?;
-    /// mmap.flush()?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn flush(&self) -> Result<()> { unreachable!() 
 
 
-}
-
-    /// Asynchronously flushes outstanding memory map modifications to disk.
-    ///
-    /// This method initiates flushing modified pages to durable storage, but it will not wait for
-    /// the operation to complete before returning. The file's metadata (including last
-    /// modification timestamp) may not be updated.
-    pub fn flush_async(&self) -> Result<()> { unreachable!() 
 
 
-}
-
-    /// Flushes outstanding memory map modifications in the range to disk.
-    ///
-    /// The offset and length must be in the bounds of the memory map.
-    ///
-    /// When this method returns with a non-error result, all outstanding changes to a file-backed
-    /// memory in the range are guaranteed to be durable stored. The file's metadata (including
-    /// last modification timestamp) may not be updated. It is not guaranteed the only the changes
-    /// in the specified range are flushed; other outstanding changes to the memory map may be
-    /// flushed as well.
-    pub fn flush_range(&self, offset: usize, len: usize) -> Result<()> { unreachable!() 
-
-}
-
-    /// Asynchronously flushes outstanding memory map modifications in the range to disk.
-    ///
-    /// The offset and length must be in the bounds of the memory map.
-    ///
-    /// This method initiates flushing modified pages to durable storage, but it will not wait for
-    /// the operation to complete before returning. The file's metadata (including last
-    /// modification timestamp) may not be updated. It is not guaranteed that the only changes
-    /// flushed are those in the specified range; other outstanding changes to the memory map may
-    /// be flushed as well.
-    pub fn flush_async_range(&self, offset: usize, len: usize) -> Result<()> { unreachable!() 
-
-}
-
-    /// Returns an immutable version of this memory mapped buffer.
-    ///
-    /// If the memory map is file-backed, the file must have been opened with read permissions.
-    ///
-    /// # Errors
-    ///
-    /// This method returns an error when the underlying system call fails, which can happen for a
-    /// variety of reasons, such as when the file has not been opened with read permissions.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use std::io::Write;
-    /// use std::path::PathBuf;
-    ///
-    /// use memmap2::{Mmap, MmapMut};
-    ///
-    /// # fn main() -> std::io::Result<()> {
-    /// let mut mmap = MmapMut::map_anon(128)?;
-    ///
-    /// (&mut mmap[..]).write(b"Hello, world!")?;
-    ///
-    /// let mmap: Mmap = mmap.make_read_only()?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn make_read_only(mut self) -> Result<Mmap> { unreachable!() 
 
 
-}
 
-    /// Transition the memory map to be readable and executable.
-    ///
-    /// If the memory map is file-backed, the file must have been opened with execute permissions.
-    ///
-    /// On systems with separate instructions and data caches (a category that includes many ARM
-    /// chips), a platform-specific call may be needed to ensure that the changes are visible to the
-    /// execution unit (e.g. when using this function to implement a JIT compiler).  For more
-    /// details, see [this ARM write-up](https://community.arm.com/arm-community-blogs/b/architectures-and-processors-blog/posts/caches-and-self-modifying-code)
-    /// or the `man` page for [`sys_icache_invalidate`](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/sys_icache_invalidate.3.html).
-    ///
-    /// # Errors
-    ///
-    /// This method returns an error when the underlying system call fails, which can happen for a
-    /// variety of reasons, such as when the file has not been opened with execute permissions.
-    pub fn make_exec(mut self) -> Result<Mmap> { unreachable!() 
-
-
-}
 
     /// Advise OS how this memory map will be accessed.
     ///

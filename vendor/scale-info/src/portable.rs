@@ -57,19 +57,7 @@ impl From<Registry> for PortableRegistry {
 }
 
 impl PortableRegistry {
-    /// Returns the type definition for the given identifier, `None` if no type found for that ID.
-    pub fn resolve(&self, id: u32) -> Option<&Type<PortableForm>> { unreachable!() 
 
-}
-
-    /// Returns all types with their associated identifiers.
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn types(&self) -> &[PortableType] { unreachable!() 
-
-}
 
     /// Retains only the portable types needed to express the provided ids.
     ///
@@ -234,23 +222,7 @@ impl PortableType {
 
 }
 
-    /// Returns the index of the [`PortableType`].
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn id(&self) -> u32 { unreachable!() 
 
-}
-
-    /// Returns the type of the [`PortableType`].
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn ty(&self) -> &Type<PortableForm> { unreachable!() 
-
-}
 }
 
 /// Construct a [`PortableRegistry`].
@@ -269,17 +241,7 @@ impl PortableRegistryBuilder {
 
 }
 
-    /// Register a type, returning the assigned ID.
-    ///
-    /// If the type is already registered it will return the existing ID.
-    pub fn register_type(&mut self, ty: Type<PortableForm>) -> u32 { unreachable!() 
 
-}
-
-    /// Returns the type id that would be assigned to a newly registered type.
-    pub fn next_type_id(&self) -> u32 { unreachable!() 
-
-}
 
     /// Returns a reference to the type registered at the given ID (if any).
     pub fn get(&self, id: u32) -> Option<&Type<PortableForm>> { unreachable!() 

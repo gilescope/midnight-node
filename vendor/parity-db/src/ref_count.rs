@@ -105,9 +105,6 @@ impl RefCountTableId {
 		format!("refcount_{:02}_{}", self.col(), self.index_bits())
 	}
 
-	pub fn is_file_name(col: ColId, name: &str) -> bool { unreachable!() 
-
-}
 
 	pub fn as_u16(&self) -> u16 {
 		self.0

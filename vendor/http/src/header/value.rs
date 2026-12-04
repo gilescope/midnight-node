@@ -106,22 +106,6 @@ impl HeaderValue {
         HeaderValue::try_from_generic(src, |s| Bytes::copy_from_slice(s.as_bytes()))
     }
 
-    /// Converts a HeaderName into a HeaderValue
-    ///
-    /// Since every valid HeaderName is a valid HeaderValue this is done infallibly.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use http::header::{HeaderValue, HeaderName};
-    /// # use http::header::ACCEPT;
-    /// let val = HeaderValue::from_name(ACCEPT);
-    /// assert_eq!(val, HeaderValue::from_bytes(b"accept").unwrap());
-    /// ```
-    #[inline]
-    pub fn from_name(name: HeaderName) -> HeaderValue { unreachable!() 
-
-}
 
     /// Attempt to convert a byte slice to a `HeaderValue`.
     ///

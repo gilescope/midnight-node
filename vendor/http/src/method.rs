@@ -140,26 +140,7 @@ impl Method {
         Ok(Method(ExtensionInline(inline)))
     }
 
-    /// Whether a method is considered "safe", meaning the request is
-    /// essentially read-only.
-    ///
-    /// See [the spec](https://tools.ietf.org/html/rfc7231#section-4.2.1)
-    /// for more words.
-    pub fn is_safe(&self) -> bool { unreachable!() 
 
-}
-
-    /// Whether a method is considered "idempotent", meaning the request has
-    /// the same result if executed multiple times.
-    ///
-    /// See [the spec](https://tools.ietf.org/html/rfc7231#section-4.2.2) for
-    /// more words.
-    pub fn is_idempotent(&self) -> bool { unreachable!() 
-
-
-
-
-}
 
     /// Return a &str representation of the HTTP method
     #[inline]

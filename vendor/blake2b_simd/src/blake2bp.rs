@@ -37,21 +37,6 @@ use std;
 
 pub(crate) const DEGREE: usize = 4;
 
-/// Compute the BLAKE2bp hash of a slice of bytes all at once, using default
-/// parameters.
-///
-/// # Example
-///
-/// ```
-/// # use blake2b_simd::blake2bp::blake2bp;
-/// let expected = "8ca9ccee7946afcb686fe7556628b5ba1bf9a691da37ca58cd049354d99f3704\
-///                 2c007427e5f219b9ab5063707ec6823872dee413ee014b4d02f2ebb6abb5f643";
-/// let hash = blake2bp(b"foo");
-/// assert_eq!(expected, &hash.to_hex());
-/// ```
-pub fn blake2bp(input: &[u8]) -> Hash { unreachable!() 
-
-}
 
 /// A parameter builder for BLAKE2bp, just like the [`Params`](../struct.Params.html) type for
 /// BLAKE2b.
@@ -85,88 +70,9 @@ impl Params {
 
 }
 
-    fn to_words(&self) -> ([[Word; 8]; DEGREE], [Word; 8]) { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Hash an input all at once with these parameters.
-    pub fn hash(&self, input: &[u8]) -> Hash { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Construct a BLAKE2bp `State` object based on these parameters.
-    pub fn to_state(&self) -> State { unreachable!() 
-
-}
-
-    /// Set the length of the final hash, from 1 to `OUTBYTES` (64). Apart from controlling the
-    /// length of the final `Hash`, this is also associated data, and changing it will result in a
-    /// totally different hash.
-    pub fn hash_length(&mut self, length: usize) -> &mut Self { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Use a secret key, so that BLAKE2bp acts as a MAC. The maximum key length is `KEYBYTES`
     /// (64). An empty key is equivalent to having no key at all.
@@ -235,67 +141,8 @@ impl State {
 
 }
 
-    fn with_params(params: &Params) -> Self { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn fill_buf(&mut self, input: &mut &[u8]) { unreachable!() 
-
-
-
-
-}
-
-    fn compress_to_leaves(
-        leaves: &mut [[Word; 8]; DEGREE],
-        input: &[u8],
-        count: &mut Count,
-        implementation: Implementation,
-    ) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Add input to the hash. You can call `update` any number of times.
     pub fn update(&mut self, mut input: &[u8]) -> &mut Self { unreachable!() 
@@ -360,39 +207,6 @@ impl State {
 
 }
 
-    /// Finalize the state and return a `Hash`. This method is idempotent, and calling it multiple
-    /// times will give the same result. It's also possible to `update` with more input in between.
-    pub fn finalize(&self) -> Hash { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Return the total number of bytes input so far.
     ///
@@ -446,38 +260,7 @@ impl Default for State {
 // data for all nodes, this step must still use the untruncated output of each
 // leaf. Note also that, as mentioned above, the root node doesn't hash any key
 // bytes.
-fn finalize_root_words(
-    leaf_words: &[[Word; 8]; DEGREE],
-    root_words: &mut [Word; 8],
-    hash_length: u8,
-    imp: Implementation,
-) -> Hash { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-pub(crate) fn force_portable(params: &mut Params) { unreachable!() 
-
-}
 
 #[cfg(test)]
 pub(crate) mod test {

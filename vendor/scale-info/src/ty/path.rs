@@ -157,41 +157,14 @@ where
         }
     }
 
-    /// Create a Path from the given segments.
-    ///
-    /// Does *not* check that the segments are valid Rust identifiers.
-    pub fn from_segments_unchecked<I>(segments: I) -> Path<T>
-    where
-        I: IntoIterator<Item = T::String>,
-    { unreachable!() 
 
-
-
-}
-
-    /// Returns the segments of the Path
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn segments(&self) -> &[T::String] { unreachable!() 
-
-}
 
     /// Returns `true` if the path is empty
     pub fn is_empty(&self) -> bool { unreachable!() 
 
 }
 
-    /// Get the ident segment of the Path
-    pub fn ident(&self) -> Option<T::String> { unreachable!() 
 
-}
-
-    /// Get the namespace segments of the Path
-    pub fn namespace(&self) -> &[T::String] { unreachable!() 
-
-}
 }
 
 /// An error that may be encountered upon constructing namespaces.

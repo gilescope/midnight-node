@@ -673,15 +673,6 @@ where
 }
 
 impl DispatchError {
-	/// Return the same error but without the attached message.
-	pub fn stripped(self) -> Self { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 impl<T, E> From<E> for DispatchErrorWithPostInfo<T>
@@ -911,30 +902,6 @@ pub type ApplyExtrinsicResultWithInfo<T> =
 /// The error type used as return type in try runtime hooks.
 pub type TryRuntimeError = DispatchError;
 
-/// Verify a signature on an encoded value in a lazy manner. This can be
-/// an optimization if the signature scheme has an "unsigned" escape hash.
-pub fn verify_encoded_lazy<V: Verify, T: codec::Encode>(
-	sig: &V,
-	item: &T,
-	signer: &<V::Signer as IdentifyAccount>::AccountId,
-) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Checks that `$x` is equal to `$y` with an error rate of `$error`.
 ///
@@ -1002,10 +969,6 @@ impl TypeInfo for OpaqueExtrinsic {
 }
 
 impl OpaqueExtrinsic {
-	/// Convert an encoded extrinsic to an `OpaqueExtrinsic`.
-	pub fn try_from_encoded_extrinsic(mut bytes: &[u8]) -> Result<Self, codec::Error> { unreachable!() 
-
-}
 
 	/// Convert an encoded extrinsic to an `OpaqueExtrinsic`.
 	#[deprecated = "Use `try_from_encoded_extrinsic()` instead"]
@@ -1013,10 +976,6 @@ impl OpaqueExtrinsic {
 
 }
 
-	/// Create a new instance of `OpaqueExtrinsic` from a `Vec<u8>`.
-	pub fn from_blob(bytes: Vec<u8>) -> Self { unreachable!() 
-
-}
 
 	/// Get the actual blob.
 	pub fn inner(&self) -> &[u8] { unreachable!() 

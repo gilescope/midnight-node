@@ -33,17 +33,7 @@ impl Scalar {
 
 }
 
-    /// Set a scalar to an unsigned integer.
-    pub fn set_int(&mut self, v: u32) { unreachable!() 
 
-}
-
-    /// Create a scalar from an unsigned integer.
-    pub fn from_int(v: u32) -> Self { unreachable!() 
-
-
-
-}
 
     /// Access bits from a scalar. All requested bits must belong to
     /// the same 32-bit limb.
@@ -122,38 +112,6 @@ impl Scalar {
         self.0[7] = (t & 0xFFFFFFFF) as u32;
     }
 
-    /// Conditionally add a power of two to a scalar. The result is
-    /// not allowed to overflow.
-    pub fn cadd_bit(&mut self, mut bit: usize, flag: bool) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Set a scalar from a big endian byte array, return whether it overflowed.
     #[must_use]
@@ -253,38 +211,7 @@ impl Scalar {
             == 0
     }
 
-    /// Check whether a scalar equals one.
-    pub fn is_one(&self) -> bool { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-    /// Check whether a scalar is higher than the group order divided
-    /// by 2.
-    pub fn is_high(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Conditionally negate a number, in constant time.
     pub fn cond_neg_assign(&mut self, flag: Choice) {
@@ -735,23 +662,6 @@ impl Scalar {
         self.reduce_512(&l);
     }
 
-    /// Shift a scalar right by some amount strictly between 0 and 16,
-    /// returning the low bits that were shifted off.
-    pub fn shr_int(&mut self, n: usize) -> u32 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub fn sqr_in_place(&mut self, a: &Scalar) {
         let mut l = [0u32; 16];
@@ -917,13 +827,7 @@ impl Scalar {
         ret
     }
 
-    pub fn inv_var(&self) -> Scalar { unreachable!() 
 
-}
-
-    pub fn is_even(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl Default for Scalar {

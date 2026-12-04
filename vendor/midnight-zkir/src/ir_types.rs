@@ -134,16 +134,6 @@ impl IrType {
 
 }
 
-    /// Whether this is a curve point type.
-    pub(crate) fn is_point(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-}
 
     
 
@@ -411,53 +401,7 @@ pub enum IrValue {
 }
 
 impl IrValue {
-    pub(crate) fn get_type(&self) -> IrType { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub(crate) fn default(val_t: &IrType) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// In-circuit IR value, this is a placeholder for an [IrValue], a circuit
@@ -512,28 +456,6 @@ impl CircuitValue {
 
 }
 
-    pub fn get_type(&self) -> IrType { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Implements both `From<T> for Enum` (wrap) and `TryFrom<Enum> for T` (unwrap)

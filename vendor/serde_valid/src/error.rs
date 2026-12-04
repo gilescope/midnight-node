@@ -20,33 +20,9 @@ impl<E> Error<E>
 where
     E: 'static + std::error::Error,
 {
-    pub fn is_serde_error(&self) -> bool { unreachable!() 
 
 
 
-
-}
-
-    pub fn as_serde_error(&self) -> Option<&E> { unreachable!() 
-
-
-
-
-}
-
-    pub fn is_validation_errors(&self) -> bool { unreachable!() 
-
-
-
-
-}
-
-    pub fn as_validation_errors(&self) -> Option<&crate::validation::Errors> { unreachable!() 
-
-
-
-
-}
 }
 
 macro_rules! struct_error_params {

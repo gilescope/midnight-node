@@ -5,24 +5,6 @@ use serde::Serialize;
 use serde_json::Value;
 
 // Helper for generating schemas for flattened `Option` fields.
-pub fn json_schema_for_flatten<T: ?Sized + JsonSchema>(
-    generator: &mut SchemaGenerator,
-    required: bool,
-) -> Schema { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Hack to simulate specialization:
 /// `MaybeSerializeWrapper(x).maybe_to_value()` will resolve to either
@@ -50,19 +32,8 @@ pub trait NoSerialize: Sized {
 impl<T> NoSerialize for T {}
 
 impl<T: Serialize> MaybeSerializeWrapper<T> {
-    pub fn maybe_to_value(self) -> Option<Value> { unreachable!() 
-
-}
 }
 
-/// Create a schema for a unit enum
-pub fn new_unit_enum(variant: &str) -> Schema { unreachable!() 
-
-
-
-
-
-}
 
 /// Create a schema for an externally tagged enum
 pub fn new_externally_tagged_enum(variant: &str, sub_schema: Schema) -> Schema {
@@ -92,36 +63,6 @@ pub fn new_externally_tagged_enum(variant: &str, sub_schema: Schema) -> Schema {
     })
 }
 
-/// Create a schema for an internally tagged enum
-pub fn new_internally_tagged_enum(
-    tag_name: &str,
-    variant: &str,
-    deny_unknown_fields: bool,
-) -> Schema { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 pub fn insert_object_property<T: ?Sized + JsonSchema>(
     obj: &mut ObjectValidation,
@@ -163,9 +104,4 @@ pub mod metadata {
     add_metadata_fn!(add_write_only, write_only, bool);
     add_metadata_fn!(add_default, default, Option<Value>);
 
-    pub fn add_examples<I: IntoIterator<Item = Value>>(schema: Schema, examples: I) -> Schema { unreachable!() 
-
-
-
-}
 }

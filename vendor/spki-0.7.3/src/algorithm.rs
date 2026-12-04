@@ -96,75 +96,13 @@ pub type AlgorithmIdentifierWithOid = AlgorithmIdentifier<ObjectIdentifier>;
 pub type AlgorithmIdentifierOwned = AlgorithmIdentifier<Any>;
 
 impl<Params> AlgorithmIdentifier<Params> {
-    /// Assert the `algorithm` OID is an expected value.
-    pub fn assert_algorithm_oid(&self, expected_oid: ObjectIdentifier) -> Result<ObjectIdentifier> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<'a> AlgorithmIdentifierRef<'a> {
-    /// Assert `parameters` is an OID and has the expected value.
-    pub fn assert_parameters_oid(
-        &self,
-        expected_oid: ObjectIdentifier,
-    ) -> Result<ObjectIdentifier> { unreachable!() 
 
 
 
 
-
-
-
-}
-
-    /// Assert the values of the `algorithm` and `parameters` OIDs.
-    pub fn assert_oids(
-        &self,
-        algorithm: ObjectIdentifier,
-        parameters: ObjectIdentifier,
-    ) -> Result<()> { unreachable!() 
-
-
-
-}
-
-    /// Get the `parameters` field as an [`AnyRef`].
-    ///
-    /// Returns an error if `parameters` are `None`.
-    pub fn parameters_any(&self) -> Result<AnyRef<'a>> { unreachable!() 
-
-}
-
-    /// Get the `parameters` field as an [`ObjectIdentifier`].
-    ///
-    /// Returns an error if it is absent or not an OID.
-    pub fn parameters_oid(&self) -> Result<ObjectIdentifier> { unreachable!() 
-
-}
-
-    /// Convert to a pair of [`ObjectIdentifier`]s.
-    ///
-    /// This method is helpful for decomposing in match statements. Note in
-    /// particular that `NULL` parameters are treated the same as missing
-    /// parameters.
-    ///
-    /// Returns an error if parameters are present but not an OID.
-    pub fn oids(&self) -> der::Result<(ObjectIdentifier, Option<ObjectIdentifier>)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(feature = "alloc")]

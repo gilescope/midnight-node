@@ -3,13 +3,6 @@ use zeroize::Zeroize;
 
 use crate::strobe::Strobe128;
 
-fn encode_u64(x: u64) -> [u8; 8] { unreachable!() 
-
-
-
-
-
-}
 
 fn encode_usize_as_u32(x: usize) -> [u8; 4] {
     use byteorder::{ByteOrder, LittleEndian};
@@ -131,40 +124,8 @@ impl Transcript {
         }
     }
 
-    /// Deprecated.  This function was renamed to
-    /// [`append_message`](Transcript::append_message).
-    ///
-    /// This is intended to avoid any possible confusion between the
-    /// transcript-level messages and protocol-level commitments.
-    #[deprecated(since = "1.1.0", note = "renamed to append_message for clarity.")]
-    pub fn commit_bytes(&mut self, label: &'static [u8], message: &[u8]) { unreachable!() 
 
-}
 
-    /// Convenience method for appending a `u64` to the transcript.
-    ///
-    /// The `label` parameter is metadata about the message, and is
-    /// also appended to the transcript.  See the [Transcript
-    /// Protocols](https://merlin.cool/use/protocol.html) section of
-    /// the Merlin website for details on labels.
-    ///
-    /// # Implementation
-    ///
-    /// Calls `append_message` with the 8-byte little-endian encoding
-    /// of `x`.
-    pub fn append_u64(&mut self, label: &'static [u8], x: u64) { unreachable!() 
-
-}
-
-    /// Deprecated.  This function was renamed to
-    /// [`append_u64`](Transcript::append_u64).
-    ///
-    /// This is intended to avoid any possible confusion between the
-    /// transcript-level messages and protocol-level commitments.
-    #[deprecated(since = "1.1.0", note = "renamed to append_u64 for clarity.")]
-    pub fn commit_u64(&mut self, label: &'static [u8], x: u64) { unreachable!() 
-
-}
 
     /// Fill the supplied buffer with the verifier's challenge bytes.
     ///
@@ -299,22 +260,6 @@ impl TranscriptRngBuilder {
         self
     }
 
-    /// Deprecated.  This function was renamed to
-    /// [`rekey_with_witness_bytes`](Transcript::rekey_with_witness_bytes).
-    ///
-    /// This is intended to avoid any possible confusion between the
-    /// transcript-level messages and protocol-level commitments.
-    #[deprecated(
-        since = "1.1.0",
-        note = "renamed to rekey_with_witness_bytes for clarity."
-    )]
-    pub fn commit_witness_bytes(
-        self,
-        label: &'static [u8],
-        witness: &[u8],
-    ) -> TranscriptRngBuilder { unreachable!() 
-
-}
 
     /// Use the supplied external `rng` to rekey the transcript, so
     /// that the finalized [`TranscriptRng`] is a PRF bound to

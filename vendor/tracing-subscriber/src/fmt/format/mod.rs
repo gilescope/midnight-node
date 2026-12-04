@@ -278,15 +278,6 @@ pub fn json() -> Format<Json> { unreachable!()
 
 }
 
-/// Returns a [`FormatFields`] implementation that formats fields using the
-/// provided function or closure.
-///
-pub fn debug_fn<F>(f: F) -> FieldFn<F>
-where
-    F: Fn(&mut Writer<'_>, &Field, &dyn fmt::Debug) -> fmt::Result + Clone,
-{ unreachable!() 
-
-}
 
 /// A writer to which formatted representations of spans and events are written.
 ///
@@ -514,26 +505,7 @@ impl<'writer> Writer<'writer> {
         self.writer.write_fmt(args)
     }
 
-    /// Returns `true` if [ANSI escape codes] may be used to add colors
-    /// and other formatting when writing to this `Writer`.
-    ///
-    /// If this returns `false`, formatters should not emit ANSI escape codes.
-    ///
-    /// [ANSI escape codes]: https://en.wikipedia.org/wiki/ANSI_escape_code
-    pub fn has_ansi_escapes(&self) -> bool { unreachable!() 
 
-}
-
-    pub(in crate::fmt::format) fn bold(&self) -> Style { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     pub(in crate::fmt::format) fn dimmed(&self) -> Style {
         #[cfg(feature = "ansi")]
@@ -604,23 +576,6 @@ impl Default for Format<Full, SystemTime> {
 }
 
 impl<F, T> Format<F, T> {
-    /// Use a less verbose output format.
-    ///
-    /// See [`Compact`].
-    pub fn compact(self) -> Format<Compact, T> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Use an excessively pretty, human-readable output format.
     ///
@@ -692,21 +647,6 @@ impl<F, T> Format<F, T> {
 
 }
 
-    /// Use the given [`timer`] for log message timestamps.
-    ///
-    /// See [`time` module] for the provided timer implementations.
-    ///
-    /// Note that using the `"time"` feature flag enables the
-    /// additional time formatters [`UtcTime`] and [`LocalTime`], which use the
-    /// [`time` crate] to provide more sophisticated timestamp formatting
-    /// options.
-    ///
-    /// [`timer`]: super::time::FormatTime
-    /// [`time` module]: mod@super::time
-    /// [`UtcTime`]: super::time::UtcTime
-    /// [`LocalTime`]: super::time::LocalTime
-    /// [`time` crate]: https://docs.rs/time/0.3
-    pub fn with_timer<T2>(self, timer: T2) -> Format<F, T2> { unreachable!() 
 
 
 
@@ -717,141 +657,6 @@ impl<F, T> Format<F, T> {
 
 
 
-
-
-}
-
-    /// Do not emit timestamps with log messages.
-    pub fn without_time(self) -> Format<F, ()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Enable ANSI terminal colors for formatted output.
-    pub fn with_ansi(self, ansi: bool) -> Format<F, T> { unreachable!() 
-
-
-
-
-}
-
-    /// Sets whether or not an event's target is displayed.
-    pub fn with_target(self, display_target: bool) -> Format<F, T> { unreachable!() 
-
-
-
-
-}
-
-    /// Sets whether or not an event's level is displayed.
-    pub fn with_level(self, display_level: bool) -> Format<F, T> { unreachable!() 
-
-
-
-
-}
-
-    /// Sets whether or not the [thread ID] of the current thread is displayed
-    /// when formatting events.
-    ///
-    /// [thread ID]: std::thread::ThreadId
-    pub fn with_thread_ids(self, display_thread_id: bool) -> Format<F, T> { unreachable!() 
-
-
-
-
-}
-
-    /// Sets whether or not the [name] of the current thread is displayed
-    /// when formatting events.
-    ///
-    /// [name]: std::thread#naming-threads
-    pub fn with_thread_names(self, display_thread_name: bool) -> Format<F, T> { unreachable!() 
-
-
-
-
-}
-
-    /// Sets whether or not an event's [source code file path][file] is
-    /// displayed.
-    ///
-    /// [file]: tracing_core::Metadata::file
-    pub fn with_file(self, display_filename: bool) -> Format<F, T> { unreachable!() 
-
-
-
-
-}
-
-    /// Sets whether or not an event's [source code line number][line] is
-    /// displayed.
-    ///
-    /// [line]: tracing_core::Metadata::line
-    pub fn with_line_number(self, display_line_number: bool) -> Format<F, T> { unreachable!() 
-
-
-
-
-}
-
-    /// Sets whether or not the source code location from which an event
-    /// originated is displayed.
-    ///
-    /// This is equivalent to calling [`Format::with_file`] and
-    /// [`Format::with_line_number`] with the same value.
-    pub fn with_source_location(self, display_location: bool) -> Self { unreachable!() 
-
-
-}
-
-    #[inline]
-    fn format_timestamp(&self, writer: &mut Writer<'_>) -> fmt::Result
-    where
-        T: FormatTime,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(feature = "json")]
@@ -1351,16 +1156,6 @@ where
 
 }
 
-    fn bold(&self) -> Style { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, S, N: 'a> fmt::Display for FmtCtx<'a, S, N>
@@ -1673,12 +1468,6 @@ pub(super) struct FmtSpanConfig {
 }
 
 impl FmtSpanConfig {
-    pub(super) fn without_time(self) -> Self { unreachable!() 
-
-
-
-
-}
     pub(super) fn with_kind(self, kind: FmtSpan) -> Self {
         Self {
             kind,

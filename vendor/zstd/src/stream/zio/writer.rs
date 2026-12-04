@@ -188,20 +188,8 @@ where
         (self.writer, self.operation)
     }
 
-    /// Gives a reference to the inner writer.
-    pub fn writer(&self) -> &W { unreachable!() 
 
-}
 
-    /// Gives a mutable reference to the inner writer.
-    pub fn writer_mut(&mut self) -> &mut W { unreachable!() 
-
-}
-
-    /// Gives a reference to the inner operation.
-    pub fn operation(&self) -> &D { unreachable!() 
-
-}
 
     /// Gives a mutable reference to the inner operation.
     pub fn operation_mut(&mut self) -> &mut D { unreachable!() 

@@ -19,17 +19,6 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         }
     }
 
-    /// Compute the root `self^(1/exp)` returning an [`Option`] which `is_some`
-    /// only if the root is exact.
-    ///
-    /// This method is variable time in `self` and in the exponent.
-    pub fn checked_root_vartime(&self, exp: NonZeroU32) -> Option<Self> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<const LIMBS: usize> NonZero<Uint<LIMBS>> {
@@ -79,20 +68,6 @@ impl<const LIMBS: usize> NonZero<Uint<LIMBS>> {
         }
     }
 
-    /// Compute the root `self^(1/exp)` returning an [`Option`] which `is_some`
-    /// only if the root is exact.
-    ///
-    /// This method is variable time in `self` and in the exponent.
-    #[must_use]
-    pub fn checked_root_vartime(&self, exp: NonZeroU32) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

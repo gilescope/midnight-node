@@ -5,19 +5,6 @@ use super::Try;
 use std::ops::ControlFlow::{self, Break, Continue};
 use std::sync::atomic::{AtomicBool, Ordering};
 
-pub(super) fn try_reduce_with<PI, R, T>(pi: PI, reduce_op: R) -> Option<T>
-where
-    PI: ParallelIterator<Item = T>,
-    R: Fn(T::Output, T::Output) -> T + Sync,
-    T: Try + Send,
-{ unreachable!() 
-
-
-
-
-
-
-}
 
 struct TryReduceWithConsumer<'r, R> {
     reduce_op: &'r R,

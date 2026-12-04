@@ -24,15 +24,6 @@ impl Default for ImportBuilder {
 }
 
 impl<F> ImportBuilder<F> {
-	/// New import builder with callback (in chained context)
-	pub fn with_callback(callback: F) -> Self { unreachable!() 
-
-
-
-
-
-
-}
 
 	/// Set/override module name
 	pub fn module(mut self, name: &str) -> Self { unreachable!() 
@@ -46,16 +37,7 @@ impl<F> ImportBuilder<F> {
 
 }
 
-	/// Set/override both module name and field name
-	pub fn path(self, module: &str, field: &str) -> Self { unreachable!() 
 
-}
-
-	/// Set/override external mapping for this import
-	pub fn with_external(mut self, external: elements::External) -> Self { unreachable!() 
-
-
-}
 
 	/// Start new external mapping builder
 	pub fn external(self) -> ImportExternalBuilder<Self> { unreachable!() 
@@ -91,22 +73,8 @@ impl<F> ImportExternalBuilder<F>
 where
 	F: Invoke<elements::External>,
 {
-	/// New import to external mapping builder with callback (in chained context)
-	pub fn with_callback(callback: F) -> Self { unreachable!() 
-
-}
-
-	/// Function mapping with type reference
-	pub fn func(mut self, index: u32) -> F::Result { unreachable!() 
 
 
-}
-
-	/// Memory mapping with specified limits
-	pub fn memory(mut self, min: u32, max: Option<u32>) -> F::Result { unreachable!() 
-
-
-}
 
 	/// Table mapping with specified limits
 	pub fn table(mut self, min: u32, max: Option<u32>) -> F::Result { unreachable!() 

@@ -66,15 +66,6 @@ where
 }
 
 impl File<FileSourceFile, FileFormat> {
-    /// Given the basename of a file, will attempt to locate a file by setting its
-    /// extension to a registered format.
-    pub fn with_name(name: &str) -> Self { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<'a> From<&'a Path> for File<FileSourceFile, FileFormat> {

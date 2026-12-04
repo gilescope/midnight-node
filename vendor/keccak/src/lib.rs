@@ -50,11 +50,6 @@ impl Keccak {
 
 }
 
-    /// Execute the provided backend closure with Keccak backend.
-    #[inline]
-    // The auto-detection code will not be reached if `keccak_backend` is set.
-    #[allow(unreachable_code)]
-    pub fn with_backend(&self, f: impl BackendClosure) { unreachable!() 
 
 
 
@@ -63,96 +58,4 @@ impl Keccak {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Execute the closure with `f200` function.
-    #[inline]
-    pub fn with_f200(&self, f: impl FnOnce(Fn200)) { unreachable!() 
-
-}
-
-    /// Execute the closure with `f400` function.
-    #[inline]
-    pub fn with_f400(&self, f: impl FnOnce(Fn400)) { unreachable!() 
-
-}
-
-    /// Execute the closure with `f800` function.
-    #[inline]
-    pub fn with_f800(&self, f: impl FnOnce(Fn800)) { unreachable!() 
-
-}
-
-    /// Execute the closure with `f1600` function.
-    #[inline]
-    pub fn with_f1600(&self, f: impl FnOnce(Fn1600)) { unreachable!() 
-
-}
-
-    /// Execute the closure with `p200` function with the specified number of rounds.
-    ///
-    /// # Panics
-    /// If `ROUNDS` is bigger than [`F200_ROUNDS`].
-    #[inline]
-    pub fn with_p200<const ROUNDS: usize>(&self, f: impl FnOnce(Fn200)) { unreachable!() 
-
-}
-
-    /// Execute the closure with `p200` function with the specified number of rounds.
-    ///
-    /// # Panics
-    /// If `ROUNDS` is bigger than [`F400_ROUNDS`].
-    #[inline]
-    pub fn with_p400<const ROUNDS: usize>(&self, f: impl FnOnce(Fn400)) { unreachable!() 
-
-}
-
-    /// Execute the closure with `p800` function with the specified number of rounds.
-    ///
-    /// # Panics
-    /// If `ROUNDS` is bigger than [`F800_ROUNDS`].
-    #[inline]
-    pub fn with_p800<const ROUNDS: usize>(&self, f: impl FnOnce(Fn800)) { unreachable!() 
-
-}
-
-    /// Execute the closure with `p1600` function with the specified number of rounds.
-    ///
-    /// # Panics
-    /// If `ROUNDS` is bigger than [`F1600_ROUNDS`].
-    #[inline]
-    pub fn with_p1600<const ROUNDS: usize>(&self, f: impl FnOnce(Fn1600)) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }

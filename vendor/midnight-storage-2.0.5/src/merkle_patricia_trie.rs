@@ -199,10 +199,6 @@ impl<V: Storable<D>, D: DB, A: Storable<D> + Annotation<V>> MerklePatriciaTrie<V
         self.annotation_consistency()
     }
 
-    /// Whether [`Self::canonicity`] holds.
-    pub fn is_canonical(&self) -> bool { unreachable!() 
-
-}
 
     /// Insert a value into the trie
     pub fn insert(&self, path: &[u8], value: V) -> Self {

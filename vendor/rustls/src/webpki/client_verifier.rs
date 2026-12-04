@@ -52,106 +52,12 @@ impl ClientCertVerifierBuilder {
 
 }
 
-    /// Clear the list of trust anchor hint subjects.
-    ///
-    /// By default, the client cert verifier will use the subjects provided by the root cert
-    /// store configured for client authentication. Calling this function will remove these
-    /// hint subjects, indicating the client should make a free choice of which certificate
-    /// to send.
-    ///
-    /// See [`ClientCertVerifier::root_hint_subjects`] for more information on
-    /// circumstances where you may want to clear the default hint subjects.
-    pub fn clear_root_hint_subjects(mut self) -> Self { unreachable!() 
 
 
-}
-
-    /// Add additional [`DistinguishedName`]s to the list of trust anchor hint subjects.
-    ///
-    /// By default, the client cert verifier will use the subjects provided by the root cert
-    /// store configured for client authentication. Calling this function will add to these
-    /// existing hint subjects. Calling this function with empty `subjects` will have no
-    /// effect.
-    ///
-    /// See [`ClientCertVerifier::root_hint_subjects`] for more information on
-    /// circumstances where you may want to override the default hint subjects.
-    pub fn add_root_hint_subjects(
-        mut self,
-        subjects: impl IntoIterator<Item = DistinguishedName>,
-    ) -> Self { unreachable!() 
 
 
-}
-
-    /// Verify the revocation state of presented client certificates against the provided
-    /// certificate revocation lists (CRLs). Calling `with_crls` multiple times appends the
-    /// given CRLs to the existing collection.
-    ///
-    /// By default all certificates in the verified chain built from the presented client
-    /// certificate to a trust anchor will have their revocation status checked. Calling
-    /// [`only_check_end_entity_revocation`][Self::only_check_end_entity_revocation] will
-    /// change this behavior to only check the end entity client certificate.
-    ///
-    /// By default if a certificate's revocation status can not be determined using the
-    /// configured CRLs, it will be treated as an error. Calling
-    /// [`allow_unknown_revocation_status`][Self::allow_unknown_revocation_status] will change
-    /// this behavior to allow unknown revocation status.
-    pub fn with_crls(
-        mut self,
-        crls: impl IntoIterator<Item = CertificateRevocationListDer<'static>>,
-    ) -> Self { unreachable!() 
 
 
-}
-
-    /// Only check the end entity certificate revocation status when using CRLs.
-    ///
-    /// If CRLs are provided using [`with_crls`][Self::with_crls] only check the end entity
-    /// certificate's revocation status. Overrides the default behavior of checking revocation
-    /// status for each certificate in the verified chain built to a trust anchor
-    /// (excluding the trust anchor itself).
-    ///
-    /// If no CRLs are provided then this setting has no effect. Neither the end entity certificate
-    /// or any intermediates will have revocation status checked.
-    pub fn only_check_end_entity_revocation(mut self) -> Self { unreachable!() 
-
-
-}
-
-    /// Allow unauthenticated clients to connect.
-    ///
-    /// Clients that offer a client certificate issued by a trusted root, and clients that offer no
-    /// client certificate will be allowed to connect.
-    pub fn allow_unauthenticated(mut self) -> Self { unreachable!() 
-
-
-}
-
-    /// Allow unknown certificate revocation status when using CRLs.
-    ///
-    /// If CRLs are provided with [`with_crls`][Self::with_crls] and it isn't possible to
-    /// determine the revocation status of a certificate, do not treat it as an error condition.
-    /// Overrides the default behavior where unknown revocation status is considered an error.
-    ///
-    /// If no CRLs are provided then this setting has no effect as revocation status checks
-    /// are not performed.
-    pub fn allow_unknown_revocation_status(mut self) -> Self { unreachable!() 
-
-
-}
-
-    /// Enforce the CRL nextUpdate field (i.e. expiration)
-    ///
-    /// If CRLs are provided with [`with_crls`][Self::with_crls] and the verification time is
-    /// beyond the time in the CRL nextUpdate field, it is expired and treated as an error condition.
-    /// Overrides the default behavior where expired CRLs are not treated as an error condition.
-    ///
-    /// If no CRLs are provided then this setting has no effect as revocation status checks
-    /// are not performed.
-    pub fn enforce_revocation_expiration(mut self) -> Self { unreachable!() 
-
-
-}
 
     /// Build a client certificate verifier. The built verifier will be used for the server to offer
     /// client certificate authentication, to control how offered client certificates are validated,
@@ -261,48 +167,8 @@ pub struct WebPkiClientVerifier {
 }
 
 impl WebPkiClientVerifier {
-    /// Create a builder for the `webpki` client certificate verifier configuration using
-    /// the [process-default `CryptoProvider`][CryptoProvider#using-the-per-process-default-cryptoprovider].
-    ///
-    /// Client certificate authentication will be offered by the server, and client certificates
-    /// will be verified using the trust anchors found in the provided `roots`. If you
-    /// wish to disable client authentication use [`WebPkiClientVerifier::no_client_auth()`] instead.
-    ///
-    /// Use [`Self::builder_with_provider`] if you wish to specify an explicit provider.
-    ///
-    /// For more information, see the [`ClientCertVerifierBuilder`] documentation.
-    pub fn builder(roots: Arc<RootCertStore>) -> ClientCertVerifierBuilder { unreachable!() 
 
 
-
-
-}
-
-    /// Create a builder for the `webpki` client certificate verifier configuration using
-    /// a specified [`CryptoProvider`].
-    ///
-    /// Client certificate authentication will be offered by the server, and client certificates
-    /// will be verified using the trust anchors found in the provided `roots`. If you
-    /// wish to disable client authentication use [WebPkiClientVerifier::no_client_auth()] instead.
-    ///
-    /// The cryptography used comes from the specified [`CryptoProvider`].
-    ///
-    /// For more information, see the [`ClientCertVerifierBuilder`] documentation.
-    pub fn builder_with_provider(
-        roots: Arc<RootCertStore>,
-        provider: Arc<CryptoProvider>,
-    ) -> ClientCertVerifierBuilder { unreachable!() 
-
-}
-
-    /// Create a new `WebPkiClientVerifier` that disables client authentication. The server will
-    /// not offer client authentication and anonymous clients will be accepted.
-    ///
-    /// This is in contrast to using `WebPkiClientVerifier::builder().allow_unauthenticated().build()`,
-    /// which will produce a verifier that will offer client authentication, but not require it.
-    pub fn no_client_auth() -> Arc<dyn ClientCertVerifier> { unreachable!() 
-
-}
 
     /// Construct a new `WebpkiClientVerifier`.
     ///

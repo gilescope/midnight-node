@@ -23,110 +23,13 @@ impl Compressor<'static> {
 
 }
 
-    /// Creates a new zstd compressor, using the given dictionary.
-    ///
-    /// Note that using a dictionary means that decompression will need to use
-    /// the same dictionary.
-    pub fn with_dictionary(level: i32, dictionary: &[u8]) -> io::Result<Self> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<'a> Compressor<'a> {
-    /// Creates a new compressor using an existing `EncoderDictionary`.
-    ///
-    /// The compression level will be the one specified when creating the dictionary.
-    ///
-    /// Note that using a dictionary means that decompression will need to use
-    /// the same dictionary.
-    pub fn with_prepared_dictionary<'b>(
-        dictionary: &'a crate::dict::EncoderDictionary<'b>,
-    ) -> io::Result<Self>
-    where
-        'b: 'a,
-    { unreachable!() 
 
 
 
 
-
-}
-
-    /// Changes the compression level used by this compressor.
-    ///
-    /// *This will clear any dictionary previously registered.*
-    ///
-    /// If you want to keep the existing dictionary, you will need to pass it again to
-    /// `Self::set_dictionary` instead of using this method.
-    pub fn set_compression_level(&mut self, level: i32) -> io::Result<()> { unreachable!() 
-
-}
-
-    /// Changes the dictionary and compression level used by this compressor.
-    ///
-    /// Will affect future compression jobs.
-    ///
-    /// Note that using a dictionary means that decompression will need to use
-    /// the same dictionary.
-    pub fn set_dictionary(
-        &mut self,
-        level: i32,
-        dictionary: &[u8],
-    ) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Changes the dictionary used by this compressor.
-    ///
-    /// The compression level used when preparing the dictionary will be used.
-    ///
-    /// Note that using a dictionary means that decompression will need to use
-    /// the same dictionary.
-    pub fn set_prepared_dictionary<'b>(
-        &mut self,
-        dictionary: &'a crate::dict::EncoderDictionary<'b>,
-    ) -> io::Result<()>
-    where
-        'b: 'a,
-    { unreachable!() 
-
-
-
-
-
-}
-
-    /// Compress a single block of data to the given destination buffer.
-    ///
-    /// Returns the number of bytes written, or an error if something happened
-    /// (for instance if the destination buffer was too small).
-    ///
-    /// A level of `0` uses zstd's default (currently `3`).
-    /// [`crate::compress_bound()`] says how large `destination` might need to
-    /// be. For a `Vec` it is the *capacity* that bounds the output, so
-    /// `reserve` what you need rather than `resize` - the bytes do not have to
-    /// be initialized first.
-    pub fn compress_to_buffer<C: zstd_safe::WriteBuf + ?Sized>(
-        &mut self,
-        source: &[u8],
-        destination: &mut C,
-    ) -> io::Result<usize> { unreachable!() 
-
-
-
-}
 
     /// Compresses a block of data and returns the compressed result.
     ///
@@ -142,10 +45,6 @@ impl<'a> Compressor<'a> {
 
 }
 
-    /// Gives mutable access to the internal context.
-    pub fn context_mut(&mut self) -> &mut zstd_safe::CCtx<'a> { unreachable!() 
-
-}
 
     /// Sets a compression parameter for this compressor.
     pub fn set_parameter(
@@ -179,8 +78,3 @@ impl<'a> Compressor<'a> {
     crate::encoder_parameters!();
 }
 
-fn _assert_traits() { unreachable!() 
-
-
-
-}

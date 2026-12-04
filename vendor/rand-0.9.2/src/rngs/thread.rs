@@ -97,15 +97,6 @@ pub struct ThreadRng {
 }
 
 impl ThreadRng {
-    /// Immediately reseed the generator
-    ///
-    /// This discards any remaining random data in the cache.
-    pub fn reseed(&mut self) -> Result<(), rand_core::OsError> { unreachable!() 
-
-
-
-
-}
 }
 
 /// Debug implementation does not leak internal state

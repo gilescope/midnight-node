@@ -21,10 +21,6 @@ impl Version {
         data.len() == 46 && data.starts_with("Qm")
     }
 
-    /// Check if the version of `data` bytes is CIDv0.
-    pub fn is_v0_binary(data: &[u8]) -> bool { unreachable!() 
-
-}
 }
 
 /// Convert a number to the matching version, or `Error` if no valid version is matching.

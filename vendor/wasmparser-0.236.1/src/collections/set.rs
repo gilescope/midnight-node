@@ -108,30 +108,7 @@ impl<T> Set<T>
 where
     T: Eq + Hash + Ord,
 {
-    /// Reserves capacity for at least `additional` more elements to be inserted in the [`Set`].
-    #[inline]
-    pub fn reserve(&mut self, additional: usize) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns true if the [`Set`] contains an element equal to the `value`.
-    #[inline]
-    pub fn contains<Q>(&self, value: &Q) -> bool
-    where
-        T: Borrow<Q>,
-        Q: ?Sized + Hash + Eq + Ord,
-    { unreachable!() 
-
-}
 
     /// Returns a reference to the element in the [`Set`], if any, that is equal to the `value`.
     #[inline]
@@ -166,81 +143,13 @@ where
 
 }
 
-    /// Removes and returns the element in the [`Set`], if any, that is equal to
-    /// the value.
-    ///
-    /// The value may be any borrowed form of the set's element type,
-    /// but the ordering on the borrowed form *must* match the
-    /// ordering on the element type.
-    #[inline]
-    pub fn take<Q>(&mut self, value: &Q) -> Option<T>
-    where
-        T: Borrow<Q>,
-        Q: ?Sized + Hash + Ord,
-    { unreachable!() 
-
-}
-
-    /// Adds a value to the [`Set`], replacing the existing value, if any, that is equal to the given
-    /// one. Returns the replaced value.
-    #[inline]
-    pub fn replace(&mut self, value: T) -> Option<T> { unreachable!() 
-
-}
-
-    /// Returns `true` if `self` has no elements in common with `other`.
-    /// This is equivalent to checking for an empty intersection.
-    #[inline]
-    pub fn is_disjoint(&self, other: &Self) -> bool { unreachable!() 
-
-}
-
-    /// Returns `true` if the [`Set`] is a subset of another,
-    /// i.e., `other` contains at least all the values in `self`.
-    #[inline]
-    pub fn is_subset(&self, other: &Self) -> bool { unreachable!() 
-
-}
-
-    /// Returns `true` if the [`Set`] is a superset of another,
-    /// i.e., `self` contains at least all the values in `other`.
-    #[inline]
-    pub fn is_superset(&self, other: &Self) -> bool { unreachable!() 
-
-}
-
-    /// Visits the values representing the difference,
-    /// i.e., the values that are in `self` but not in `other`.
-    #[inline]
-    pub fn difference<'a>(&'a self, other: &'a Self) -> Difference<'a, T> { unreachable!() 
 
 
 
-}
-
-    /// Visits the values representing the symmetric difference,
-    /// i.e., the values that are in `self` or in `other` but not in both.
-    #[inline]
-    pub fn symmetric_difference<'a>(&'a self, other: &'a Self) -> SymmetricDifference<'a, T> { unreachable!() 
 
 
 
-}
 
-    /// Visits the values representing the intersection,
-    /// i.e., the values that are both in `self` and `other`.
-    ///
-    /// When an equal element is present in `self` and `other`
-    /// then the resulting `Intersection` may yield references to
-    /// one or the other. This can be relevant if `T` contains fields which
-    /// are not compared by its `Eq` implementation, and may hold different
-    /// value between the two equal copies of `T` in the two sets.
-    #[inline]
-    pub fn intersection<'a>(&'a self, other: &'a Self) -> Intersection<'a, T> { unreachable!() 
-
-
-
-}
 
     /// Visits the values representing the union,
     /// i.e., all the values in `self` or `other`, without duplicates.

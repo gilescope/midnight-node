@@ -110,15 +110,7 @@ impl BasicExternalities {
 		sp_externalities::set_and_run_with_externalities(self, f)
 	}
 
-	/// List of active extensions.
-	pub fn extensions(&mut self) -> &mut Extensions { unreachable!() 
 
-}
-
-	/// Register an extension.
-	pub fn register_extension(&mut self, ext: impl Extension) { unreachable!() 
-
-}
 }
 
 #[cfg(test)]

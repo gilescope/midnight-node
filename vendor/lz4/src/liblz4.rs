@@ -26,22 +26,6 @@ impl ::std::error::Error for LZ4Error {
 }
 }
 
-pub fn check_error(code: LZ4FErrorCode) -> Result<usize, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 pub fn version() -> i32 { unreachable!() 
 

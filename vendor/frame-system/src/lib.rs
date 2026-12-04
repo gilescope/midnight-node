@@ -191,16 +191,6 @@ pub use weights::WeightInfo;
 
 const LOG_TARGET: &str = "runtime::system";
 
-/// Compute the trie root of a list of extrinsics.
-///
-/// The merkle proof is using the same trie as runtime state with
-/// `state_version` 0 or 1.
-pub fn extrinsics_root<H: Hash, E: codec::Encode>(
-	extrinsics: &[E],
-	state_version: StateVersion,
-) -> H::Output { unreachable!() 
-
-}
 
 /// Compute the trie root of a list of extrinsics.
 ///
@@ -1563,23 +1553,6 @@ impl<T: Config> CanSetCodeResult<T> {
 }
 
 impl<T: Config> Pallet<T> {
-	/// Returns the `spec_version` of the last runtime upgrade.
-	///
-	/// This function is useful for writing guarded runtime migrations in the runtime. A runtime
-	/// migration can use the `spec_version` to ensure that it isn't applied twice. This works
-	/// similar as the storage version for pallets.
-	///
-	/// This functions returns the `spec_version` of the last runtime upgrade while executing the
-	/// runtime migrations
-	/// [`on_runtime_upgrade`](frame_support::traits::OnRuntimeUpgrade::on_runtime_upgrade)
-	/// function. After all migrations are executed, this will return the `spec_version` of the
-	/// current runtime until there is another runtime upgrade.
-	///
-	/// Example:
-	#[doc = docify::embed!("src/tests.rs", last_runtime_upgrade_spec_version_usage)]
-	pub fn last_runtime_upgrade_spec_version() -> u32 { unreachable!() 
-
-}
 
 	/// Returns true if the given account exists.
 	pub fn account_exists(who: &T::AccountId) -> bool {
@@ -1647,30 +1620,9 @@ impl<T: Config> Pallet<T> {
 		InherentsApplied::<T>::put(true);
 	}
 
-	/// Increment the reference counter on an account.
-	#[deprecated = "Use `inc_consumers` instead"]
-	pub fn inc_ref(who: &T::AccountId) { unreachable!() 
 
-}
 
-	/// Decrement the reference counter on an account. This *MUST* only be done once for every time
-	/// you called `inc_consumers` on `who`.
-	#[deprecated = "Use `dec_consumers` instead"]
-	pub fn dec_ref(who: &T::AccountId) { unreachable!() 
 
-}
-
-	/// The number of outstanding references for the account `who`.
-	#[deprecated = "Use `consumers` instead"]
-	pub fn refs(who: &T::AccountId) -> RefCount { unreachable!() 
-
-}
-
-	/// True if the account has no outstanding references.
-	#[deprecated = "Use `!is_provider_required` instead"]
-	pub fn allow_death(who: &T::AccountId) -> bool { unreachable!() 
-
-}
 
 	/// Increment the provider reference counter on an account.
 	pub fn inc_providers(who: &T::AccountId) -> IncRefStatus {
@@ -1687,48 +1639,6 @@ impl<T: Config> Pallet<T> {
 		})
 	}
 
-	/// Decrement the provider reference counter on an account.
-	///
-	/// This *MUST* only be done once for every time you called `inc_providers` on `who`.
-	pub fn dec_providers(who: &T::AccountId) -> Result<DecRefStatus, DispatchError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Increment the self-sufficient reference counter on an account.
 	pub fn inc_sufficients(who: &T::AccountId) -> IncRefStatus {
@@ -1779,40 +1689,9 @@ impl<T: Config> Pallet<T> {
 		})
 	}
 
-	/// The number of outstanding provider references for the account `who`.
-	pub fn providers(who: &T::AccountId) -> RefCount { unreachable!() 
-
-}
-
-	/// The number of outstanding sufficient references for the account `who`.
-	pub fn sufficients(who: &T::AccountId) -> RefCount { unreachable!() 
-
-}
-
-	/// The number of outstanding provider and sufficient references for the account `who`.
-	pub fn reference_count(who: &T::AccountId) -> RefCount { unreachable!() 
-
-
-}
-
-	/// Increment the reference counter on an account.
-	///
-	/// The account `who`'s `providers` must be non-zero and the current number of consumers must
-	/// be less than `MaxConsumers::max_consumers()` or this will return an error.
-	pub fn inc_consumers(who: &T::AccountId) -> Result<(), DispatchError> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-}
 
 	/// Increment the reference counter on an account, ignoring the `MaxConsumers` limits.
 	///
@@ -1843,37 +1722,10 @@ impl<T: Config> Pallet<T> {
 		})
 	}
 
-	/// The number of outstanding references for the account `who`.
-	pub fn consumers(who: &T::AccountId) -> RefCount { unreachable!() 
-
-}
-
-	/// True if the account has some outstanding consumer references.
-	pub fn is_provider_required(who: &T::AccountId) -> bool { unreachable!() 
-
-}
-
-	/// True if the account has no outstanding consumer references or more than one provider.
-	pub fn can_dec_provider(who: &T::AccountId) -> bool { unreachable!() 
-
-
-}
-
-	/// True if the account has at least one provider reference and adding `amount` consumer
-	/// references would not take it above the the maximum.
-	pub fn can_accrue_consumers(who: &T::AccountId, amount: u32) -> bool { unreachable!() 
 
 
 
 
-
-}
-
-	/// True if the account has at least one provider reference and fewer consumer references than
-	/// the maximum.
-	pub fn can_inc_consumer(who: &T::AccountId) -> bool { unreachable!() 
-
-}
 
 	/// Deposits an event into this block's event record.
 	///
@@ -1935,10 +1787,6 @@ impl<T: Config> Pallet<T> {
 		BlockSize::<T>::get().unwrap_or_default()
 	}
 
-	/// Returns the current active execution phase.
-	pub fn execution_phase() -> Option<Phase> { unreachable!() 
-
-}
 
 	/// Inform the system pallet of some additional weight that should be accounted for, in the
 	/// current block.
@@ -2152,13 +2000,6 @@ impl<T: Config> Pallet<T> {
 		Self::read_events_no_consensus().map(|e| *e).collect()
 	}
 
-	/// Get a single event at specified index.
-	///
-	/// Should only be called if you know what you are doing and outside of the runtime block
-	/// execution else it can have a large impact on the PoV size of a block.
-	pub fn event_no_consensus(index: usize) -> Option<T::RuntimeEvent> { unreachable!() 
-
-}
 
 	/// Get the current events deposited by the runtime.
 	///
@@ -2169,20 +2010,6 @@ impl<T: Config> Pallet<T> {
 		Events::<T>::stream_iter()
 	}
 
-	/// Read and return the events of a specific pallet, as denoted by `E`.
-	///
-	/// This is useful for a pallet that wishes to read only the events it has deposited into
-	/// `frame_system` using the standard `fn deposit_event`.
-	pub fn read_events_for_pallet<E>() -> Vec<E>
-	where
-		T::RuntimeEvent: TryInto<E>,
-	{ unreachable!() 
-
-
-
-
-
-}
 
 	/// Simulate the execution of a block sequence up to a specified height, injecting the
 	/// provided hooks at each block.
@@ -2320,10 +2147,6 @@ impl<T: Config> Pallet<T> {
 		Account::<T>::get(who).nonce
 	}
 
-	/// Increment a particular account's nonce by 1.
-	pub fn inc_account_nonce(who: impl EncodeLike<T::AccountId>) { unreachable!() 
-
-}
 
 	/// Note what the extrinsic data of the current extrinsic index is.
 	///
@@ -2495,15 +2318,6 @@ impl<T: Config> Pallet<T> {
 	}
 }
 
-/// Returns a 32 byte datum which is guaranteed to be universally unique. `entropy` is provided
-/// as a facility to reduce the potential for precalculating results.
-pub fn unique(entropy: impl Encode) -> [u8; 32] { unreachable!() 
-
-
-
-
-
-}
 
 /// Event handler which registers a provider when created.
 pub struct Provider<T>(PhantomData<T>);
@@ -2582,19 +2396,6 @@ impl<T: Config> StoredMap<T::AccountId, T::AccountData> for Pallet<T> {
 }
 }
 
-/// Split an `option` into two constituent options, as defined by a `splitter` function.
-pub fn split_inner<T, R, S>(
-	option: Option<T>,
-	splitter: impl FnOnce(T) -> (R, S),
-) -> (Option<R>, Option<S>) { unreachable!() 
-
-
-
-
-
-
-
-}
 
 pub struct ChainContext<T>(PhantomData<T>);
 impl<T> Default for ChainContext<T> {

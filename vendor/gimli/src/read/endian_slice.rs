@@ -33,13 +33,6 @@ where
 
 }
 
-    /// Return a reference to the raw slice.
-    #[inline]
-    #[doc(hidden)]
-    #[deprecated(note = "Method renamed to EndianSlice::slice; use that instead.")]
-    pub fn buf(&self) -> &'input [u8] { unreachable!() 
-
-}
 
     /// Return a reference to the raw slice.
     #[inline]
@@ -113,59 +106,8 @@ impl<'input, Endian> EndianSlice<'input, Endian>
 where
     Endian: Endianity,
 {
-    /// Take the given `start..end` range of the underlying slice and return a
-    /// new `EndianSlice`.
-    ///
-    /// ```
-    /// use gimli::{EndianSlice, LittleEndian};
-    ///
-    /// let slice = &[0x01, 0x02, 0x03, 0x04];
-    /// let endian_slice = EndianSlice::new(slice, LittleEndian);
-    /// assert_eq!(endian_slice.range(1..3),
-    ///            EndianSlice::new(&slice[1..3], LittleEndian));
-    /// ```
-    pub fn range(&self, idx: Range<usize>) -> EndianSlice<'input, Endian> { unreachable!() 
 
 
-
-
-}
-
-    /// Take the given `start..` range of the underlying slice and return a new
-    /// `EndianSlice`.
-    ///
-    /// ```
-    /// use gimli::{EndianSlice, LittleEndian};
-    ///
-    /// let slice = &[0x01, 0x02, 0x03, 0x04];
-    /// let endian_slice = EndianSlice::new(slice, LittleEndian);
-    /// assert_eq!(endian_slice.range_from(2..),
-    ///            EndianSlice::new(&slice[2..], LittleEndian));
-    /// ```
-    pub fn range_from(&self, idx: RangeFrom<usize>) -> EndianSlice<'input, Endian> { unreachable!() 
-
-
-
-
-}
-
-    /// Take the given `..end` range of the underlying slice and return a new
-    /// `EndianSlice`.
-    ///
-    /// ```
-    /// use gimli::{EndianSlice, LittleEndian};
-    ///
-    /// let slice = &[0x01, 0x02, 0x03, 0x04];
-    /// let endian_slice = EndianSlice::new(slice, LittleEndian);
-    /// assert_eq!(endian_slice.range_to(..3),
-    ///            EndianSlice::new(&slice[..3], LittleEndian));
-    /// ```
-    pub fn range_to(&self, idx: RangeTo<usize>) -> EndianSlice<'input, Endian> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<'input, Endian> Deref for EndianSlice<'input, Endian>

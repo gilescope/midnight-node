@@ -88,22 +88,6 @@ impl PgNumeric {
         (0..10_000).contains(&digit)
     }
 
-    pub(crate) fn size_hint(decimal_digits: u64) -> usize { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub(crate) fn decode(mut buf: &[u8]) -> Result<Self, BoxDynError> {
         // https://github.com/postgres/postgres/blob/bcd1c3630095e48bc3b1eb0fc8e8c8a7c851eba1/src/backend/utils/adt/numeric.c#L874

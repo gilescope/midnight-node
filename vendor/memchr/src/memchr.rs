@@ -600,42 +600,6 @@ unsafe fn memchr2_raw(
     }
 }
 
-/// memrchr2, but using raw pointers to represent the haystack.
-///
-/// # Safety
-///
-/// Pointers must be valid. See `Two::rfind_raw`.
-#[inline]
-unsafe fn memrchr2_raw(
-    needle1: u8,
-    needle2: u8,
-    start: *const u8,
-    end: *const u8,
-) -> Option<*const u8> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// memchr3, but using raw pointers to represent the haystack.
 ///
@@ -679,47 +643,6 @@ unsafe fn memchr3_raw(
     }
 }
 
-/// memrchr3, but using raw pointers to represent the haystack.
-///
-/// # Safety
-///
-/// Pointers must be valid. See `Three::rfind_raw`.
-#[inline]
-unsafe fn memrchr3_raw(
-    needle1: u8,
-    needle2: u8,
-    needle3: u8,
-    start: *const u8,
-    end: *const u8,
-) -> Option<*const u8> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Count all matching bytes, but using raw pointers to represent the haystack.
 ///

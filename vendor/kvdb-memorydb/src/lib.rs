@@ -20,17 +20,6 @@ pub struct InMemory {
 	columns: RwLock<HashMap<u32, BTreeMap<Vec<u8>, DBValue>>>,
 }
 
-/// Create an in-memory database with the given number of columns.
-/// Columns will be indexable by 0..`num_cols`
-pub fn create(num_cols: u32) -> InMemory { unreachable!() 
-
-
-
-
-
-
-
-}
 
 
 

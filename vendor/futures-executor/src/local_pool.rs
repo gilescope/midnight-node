@@ -102,10 +102,6 @@ fn run_executor<T, F: FnMut(&mut Context<'_>) -> Poll<T>>(mut f: F) -> T {
     })
 }
 
-/// Check for a wakeup, but don't consume it.
-fn woken() -> bool { unreachable!() 
-
-}
 
 impl LocalPool {
     /// Create a new, empty pool of tasks.
@@ -113,10 +109,6 @@ impl LocalPool {
 
 }
 
-    /// Get a clonable handle to the pool as a [`Spawn`].
-    pub fn spawner(&self) -> LocalSpawner { unreachable!() 
-
-}
 
     /// Run all tasks in the pool to completion.
     ///
@@ -137,167 +129,10 @@ impl LocalPool {
 
 }
 
-    /// Runs all the tasks in the pool until the given future completes.
-    ///
-    /// ```
-    /// use futures::executor::LocalPool;
-    ///
-    /// let mut pool = LocalPool::new();
-    /// # let my_app  = async {};
-    ///
-    /// // run tasks in the pool until `my_app` completes
-    /// pool.run_until(my_app);
-    /// ```
-    ///
-    /// The function will block the calling thread *only* until the future `f`
-    /// completes; there may still be incomplete tasks in the pool, which will
-    /// be inert after the call completes, but can continue with further use of
-    /// one of the pool's run or poll methods. While the function is running,
-    /// however, all tasks in the pool will try to make progress.
-    pub fn run_until<F: Future>(&mut self, future: F) -> F::Output { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Runs all tasks and returns after completing one future or until no more progress
-    /// can be made. Returns `true` if one future was completed, `false` otherwise.
-    ///
-    /// ```
-    /// use futures::executor::LocalPool;
-    /// use futures::task::LocalSpawnExt;
-    /// use futures::future::{ready, pending};
-    ///
-    /// let mut pool = LocalPool::new();
-    /// let spawner = pool.spawner();
-    ///
-    /// spawner.spawn_local(ready(())).unwrap();
-    /// spawner.spawn_local(ready(())).unwrap();
-    /// spawner.spawn_local(pending()).unwrap();
-    ///
-    /// // Run the two ready tasks and return true for them.
-    /// pool.try_run_one(); // returns true after completing one of the ready futures
-    /// pool.try_run_one(); // returns true after completing the other ready future
-    ///
-    /// // the remaining task can not be completed
-    /// assert!(!pool.try_run_one()); // returns false
-    /// ```
-    ///
-    /// This function will not block the calling thread and will return the moment
-    /// that there are no tasks left for which progress can be made or after exactly one
-    /// task was completed; Remaining incomplete tasks in the pool can continue with
-    /// further use of one of the pool's run or poll methods.
-    /// Though only one task will be completed, progress may be made on multiple tasks.
-    pub fn try_run_one(&mut self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Runs all tasks in the pool and returns if no more progress can be made
-    /// on any task.
-    ///
-    /// ```
-    /// use futures::executor::LocalPool;
-    /// use futures::task::LocalSpawnExt;
-    /// use futures::future::{ready, pending};
-    ///
-    /// let mut pool = LocalPool::new();
-    /// let spawner = pool.spawner();
-    ///
-    /// spawner.spawn_local(ready(())).unwrap();
-    /// spawner.spawn_local(ready(())).unwrap();
-    /// spawner.spawn_local(pending()).unwrap();
-    ///
-    /// // Runs the two ready task and returns.
-    /// // The empty task remains in the pool.
-    /// pool.run_until_stalled();
-    /// ```
-    ///
-    /// This function will not block the calling thread and will return the moment
-    /// that there are no tasks left for which progress can be made;
-    /// remaining incomplete tasks in the pool can continue with further use of one
-    /// of the pool's run or poll methods. While the function is running, all tasks
-    /// in the pool will try to make progress.
-    pub fn run_until_stalled(&mut self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Poll `self.pool`, re-filling it with any newly-spawned tasks.
-    /// Repeat until either the pool is empty, or it returns `Pending`.
-    ///
-    /// Returns `Ready` if the pool was empty, and `Pending` otherwise.
-    ///
-    /// NOTE: the pool may call `wake`, so `Pending` doesn't necessarily
-    /// mean that the pool can't make progress.
-    fn poll_pool(&mut self, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Empty the incoming queue of newly-spawned tasks.
-    fn drain_incoming(&mut self) { unreachable!() 
-
-
-
-
-}
 }
 
 impl Default for LocalPool {

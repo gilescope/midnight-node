@@ -470,49 +470,9 @@ impl TrieFactory {
 
 }
 
-	/// Create new immutable instance of Trie.
-	pub fn readonly<'db, 'cache, L: TrieLayout>(
-		&self,
-		db: &'db dyn HashDBRef<L::Hash, DBValue>,
-		root: &'db TrieHash<L>,
-	) -> TrieKinds<'db, 'cache, L> { unreachable!() 
 
 
 
-
-
-}
-
-	/// Create new mutable instance of Trie.
-	pub fn create<'db, L: TrieLayout + 'db>(
-		&self,
-		db: &'db mut dyn HashDB<L::Hash, DBValue>,
-		root: &'db mut TrieHash<L>,
-	) -> Box<dyn TrieMut<L> + 'db> { unreachable!() 
-
-
-
-
-
-}
-
-	/// Create new mutable instance of trie and check for errors.
-	pub fn from_existing<'db, L: TrieLayout + 'db>(
-		&self,
-		db: &'db mut dyn HashDB<L::Hash, DBValue>,
-		root: &'db mut TrieHash<L>,
-	) -> Box<dyn TrieMut<L> + 'db> { unreachable!() 
-
-
-
-
-
-}
-
-	/// Returns true iff the trie DB is a fat DB (allows enumeration of keys).
-	pub fn is_fat(&self) -> bool { unreachable!() 
-
-}
 }
 
 /// Trait with definition of trie layout.
@@ -618,17 +578,6 @@ pub enum CachedValue<H> {
 }
 
 impl<H: Copy> CachedValue<H> {
-	/// Returns the data of the value.
-	///
-	/// If a value doesn't exist in the trie or only the value hash is cached, this function returns
-	/// `None`. If the reference to the data couldn't be upgraded (see [`Bytes::upgrade`]), this
-	/// function returns `Some(None)`, aka the data needs to be fetched again from the trie.
-	pub fn data(&self) -> Option<Option<Bytes>> { unreachable!() 
-
-
-
-
-}
 
 	/// Returns the hash of the value.
 	///

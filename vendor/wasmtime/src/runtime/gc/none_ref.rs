@@ -68,25 +68,8 @@ pub struct NoneRef {
 }
 
 impl NoneRef {
-    /// Get the null `(ref null none)` (aka `nullexternref`) reference.
-    #[inline]
-    pub fn null() -> Option<Self> { unreachable!() 
 
-}
 
-    /// Get the null `(ref null none)` (aka `nullexternref`) reference as a
-    /// [`Ref`].
-    #[inline]
-    pub fn null_ref() -> Ref { unreachable!() 
-
-}
-
-    /// Get the null `(ref null none)` (aka `nullexternref`) reference as a
-    /// [`Val`].
-    #[inline]
-    pub fn null_val() -> Val { unreachable!() 
-
-}
 }
 
 unsafe impl WasmTy for NoneRef {

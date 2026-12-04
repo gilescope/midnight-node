@@ -219,136 +219,9 @@ impl TempDir {
         Builder::new().tempdir()
     }
 
-    /// Attempts to make a temporary directory inside of `dir`.
-    /// The directory and everything inside it will be automatically
-    /// deleted once the returned `TempDir` is destroyed.
-    ///
-    /// # Errors
-    ///
-    /// If the directory can not be created, `Err` is returned.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::fs::{self, File};
-    /// use std::io::Write;
-    /// use tempfile::TempDir;
-    ///
-    /// // Create a directory inside of the current directory
-    /// let tmp_dir = TempDir::new_in(".")?;
-    /// let file_path = tmp_dir.path().join("my-temporary-note.txt");
-    /// let mut tmp_file = File::create(file_path)?;
-    /// writeln!(tmp_file, "Brian was here. Briefly.")?;
-    /// # Ok::<(), std::io::Error>(())
-    /// ```
-    pub fn new_in<P: AsRef<Path>>(dir: P) -> io::Result<TempDir> { unreachable!() 
 
-}
 
-    /// Attempts to make a temporary directory with the specified prefix inside of
-    /// `env::temp_dir()`. The directory and everything inside it will be automatically
-    /// deleted once the returned `TempDir` is destroyed.
-    ///
-    /// # Errors
-    ///
-    /// If the directory can not be created, `Err` is returned.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::fs::{self, File};
-    /// use std::io::Write;
-    /// use tempfile::TempDir;
-    ///
-    /// // Create a directory inside of the current directory
-    /// let tmp_dir = TempDir::with_prefix("foo-")?;
-    /// let tmp_name = tmp_dir.path().file_name().unwrap().to_str().unwrap();
-    /// assert!(tmp_name.starts_with("foo-"));
-    /// # Ok::<(), std::io::Error>(())
-    /// ```
-    pub fn with_prefix<S: AsRef<OsStr>>(prefix: S) -> io::Result<TempDir> { unreachable!() 
 
-}
-
-    /// Attempts to make a temporary directory with the specified suffix inside of
-    /// `env::temp_dir()`. The directory and everything inside it will be automatically
-    /// deleted once the returned `TempDir` is destroyed.
-    ///
-    /// # Errors
-    ///
-    /// If the directory can not be created, `Err` is returned.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::fs::{self, File};
-    /// use std::io::Write;
-    /// use tempfile::TempDir;
-    ///
-    /// // Create a directory inside of the current directory
-    /// let tmp_dir = TempDir::with_suffix("-foo")?;
-    /// let tmp_name = tmp_dir.path().file_name().unwrap().to_str().unwrap();
-    /// assert!(tmp_name.ends_with("-foo"));
-    /// # Ok::<(), std::io::Error>(())
-    /// ```
-    pub fn with_suffix<S: AsRef<OsStr>>(suffix: S) -> io::Result<TempDir> { unreachable!() 
-
-}
-    /// Attempts to make a temporary directory with the specified prefix inside
-    /// the specified directory. The directory and everything inside it will be
-    /// automatically deleted once the returned `TempDir` is destroyed.
-    ///
-    /// # Errors
-    ///
-    /// If the directory can not be created, `Err` is returned.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::fs::{self, File};
-    /// use std::io::Write;
-    /// use tempfile::TempDir;
-    ///
-    /// // Create a directory inside of the current directory
-    /// let tmp_dir = TempDir::with_suffix_in("-foo", ".")?;
-    /// let tmp_name = tmp_dir.path().file_name().unwrap().to_str().unwrap();
-    /// assert!(tmp_name.ends_with("-foo"));
-    /// # Ok::<(), std::io::Error>(())
-    /// ```
-    pub fn with_suffix_in<S: AsRef<OsStr>, P: AsRef<Path>>(
-        suffix: S,
-        dir: P,
-    ) -> io::Result<TempDir> { unreachable!() 
-
-}
-
-    /// Attempts to make a temporary directory with the specified prefix inside
-    /// the specified directory. The directory and everything inside it will be
-    /// automatically deleted once the returned `TempDir` is destroyed.
-    ///
-    /// # Errors
-    ///
-    /// If the directory can not be created, `Err` is returned.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::fs::{self, File};
-    /// use std::io::Write;
-    /// use tempfile::TempDir;
-    ///
-    /// // Create a directory inside of the current directory
-    /// let tmp_dir = TempDir::with_prefix_in("foo-", ".")?;
-    /// let tmp_name = tmp_dir.path().file_name().unwrap().to_str().unwrap();
-    /// assert!(tmp_name.starts_with("foo-"));
-    /// # Ok::<(), std::io::Error>(())
-    /// ```
-    pub fn with_prefix_in<S: AsRef<OsStr>, P: AsRef<Path>>(
-        prefix: S,
-        dir: P,
-    ) -> io::Result<TempDir> { unreachable!() 
-
-}
 
     /// Accesses the [`Path`] to the temporary directory.
     ///
@@ -380,12 +253,6 @@ impl TempDir {
         self.path.as_ref()
     }
 
-    /// Deprecated alias for [`TempDir::keep`].
-    #[must_use]
-    #[deprecated = "use TempDir::keep()"]
-    pub fn into_path(self) -> PathBuf { unreachable!() 
-
-}
 
     /// Persist the temporary directory to disk, returning the [`PathBuf`] where it is located.
     ///
@@ -430,55 +297,6 @@ impl TempDir {
         self.disable_cleanup = disable_cleanup
     }
 
-    /// Closes and removes the temporary directory, returning a `Result`.
-    ///
-    /// Although `TempDir` removes the directory on drop, in the destructor
-    /// any errors are ignored. To detect errors cleaning up the temporary
-    /// directory, call `close` instead.
-    ///
-    /// # Errors
-    ///
-    /// This function may return a variety of [`std::io::Error`]s that result from deleting
-    /// the files and directories contained with the temporary directory,
-    /// as well as from deleting the temporary directory itself. These errors
-    /// may be platform specific.
-    ///
-    /// [`std::io::Error`]: http://doc.rust-lang.org/std/io/struct.Error.html
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::fs::File;
-    /// use std::io::Write;
-    /// use tempfile::TempDir;
-    ///
-    /// // Create a directory inside of `env::temp_dir()`.
-    /// let tmp_dir = TempDir::new()?;
-    /// let file_path = tmp_dir.path().join("my-temporary-note.txt");
-    /// let mut tmp_file = File::create(file_path)?;
-    /// writeln!(tmp_file, "Brian was here. Briefly.")?;
-    ///
-    /// // By closing the `TempDir` explicitly we can check that it has
-    /// // been deleted successfully. If we don't close it explicitly,
-    /// // the directory will still be deleted when `tmp_dir` goes out
-    /// // of scope, but we won't know whether deleting the directory
-    /// // succeeded.
-    /// drop(tmp_file);
-    /// tmp_dir.close()?;
-    /// # Ok::<(), std::io::Error>(())
-    /// ```
-    pub fn close(mut self) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl AsRef<Path> for TempDir {

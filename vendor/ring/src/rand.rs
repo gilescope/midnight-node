@@ -42,22 +42,8 @@ where
 pub struct Random<T: RandomlyConstructable>(T);
 
 impl<T: RandomlyConstructable> Random<T> {
-    /// Expose the random value.
-    #[inline]
-    pub fn expose(self) -> T { unreachable!() 
-
-}
 }
 
-/// Generate the new random value using `rng`.
-#[inline]
-pub fn generate<T: RandomlyConstructable>(
-    rng: &dyn SecureRandom,
-) -> Result<Random<T>, error::Unspecified> { unreachable!() 
-
-
-
-}
 
 pub(crate) mod sealed {
     use crate::error;

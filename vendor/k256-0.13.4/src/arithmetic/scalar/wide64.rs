@@ -58,65 +58,6 @@ impl WideScalar {
         Self(U512::from_words([l0, l1, l2, l3, l4, l5, l6, l7]))
     }
 
-    /// Multiplies `a` by `b` (without modulo reduction) divide the result by `2^shift`
-    /// (rounding to the nearest integer).
-    /// Variable time in `shift`.
-    pub(crate) fn mul_shift_vartime(a: &Scalar, b: &Scalar, shift: usize) -> Scalar { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     fn reduce_impl(&self, modulus_minus_one: bool) -> Scalar { unreachable!() 
 
@@ -216,25 +157,9 @@ impl WideScalar {
         self.reduce_impl(false)
     }
 
-    pub(super) fn reduce_nonzero(&self) -> Scalar { unreachable!() 
-
-}
 }
 
-/// Add a to the number defined by (c0,c1,c2). c2 must never overflow.
-fn sumadd(a: u64, c0: u64, c1: u64, c2: u64) -> (u64, u64, u64) { unreachable!() 
 
-
-
-
-}
-
-/// Add a to the number defined by (c0,c1). c1 must never overflow.
-fn sumadd_fast(a: u64, c0: u64, c1: u64) -> (u64, u64) { unreachable!() 
-
-
-
-}
 
 /// Add a*b to the number defined by (c0,c1,c2). c2 must never overflow.
 fn muladd(a: u64, b: u64, c0: u64, c1: u64, c2: u64) -> (u64, u64, u64) { unreachable!() 

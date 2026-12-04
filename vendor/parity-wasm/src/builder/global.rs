@@ -27,38 +27,10 @@ impl Default for GlobalBuilder {
 }
 
 impl<F> GlobalBuilder<F> {
-	/// New global builder with callback (in chained context)
-	pub fn with_callback(callback: F) -> Self { unreachable!() 
 
 
 
 
-
-
-}
-
-	/// Set/override resulting global type
-	pub fn with_type(mut self, value_type: elements::ValueType) -> Self { unreachable!() 
-
-
-}
-
-	/// Set mutabilty to true
-	pub fn mutable(mut self) -> Self { unreachable!() 
-
-
-}
-
-	/// Set initialization expression instruction for this global (`end` instruction will be added automatically)
-	pub fn init_expr(mut self, instruction: elements::Instruction) -> Self { unreachable!() 
-
-
-}
-
-	/// Start value type builder
-	pub fn value_type(self) -> ValueTypeBuilder<Self> { unreachable!() 
-
-}
 }
 
 impl<F> GlobalBuilder<F>

@@ -129,35 +129,7 @@ pub struct Memfd {
 }
 
 impl Memfd {
-    /// Try to convert an object that owns a file descriptor into a `Memfd`.
-    ///
-    /// This function consumes the ownership of the specified object. If the underlying
-    /// file-descriptor is compatible with memfd/sealing, a `Memfd` object is returned.
-    /// Otherwise the supplied object is returned as error.
-    pub fn try_from_fd<F>(fd: F) -> Result<Self, F>
-    where
-        F: AsRawFd + IntoRawFd,
-    { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-    /// Try to convert a [`File`] object into a `Memfd`.
-    ///
-    /// This function consumes the ownership of the specified `File`.  If the underlying
-    /// file-descriptor is compatible with memfd/sealing, a `Memfd` object is returned.
-    /// Otherwise the supplied `File` is returned for further usage.
-    ///
-    /// [`File`]: fs::File
-    pub fn try_from_file(file: fs::File) -> Result<Self, fs::File> { unreachable!() 
-
-}
 
     /// Return a reference to the backing [`File`].
     ///
@@ -166,24 +138,8 @@ impl Memfd {
         &self.file
     }
 
-    /// Convert `Memfd` to the backing [`File`].
-    ///
-    /// [`File`]: fs::File
-    pub fn into_file(self) -> fs::File { unreachable!() 
-
-}
-
-    /// Obtain the current set of seals for the `Memfd`.
-    pub fn seals(&self) -> Result<sealing::SealsHashSet, crate::Error> { unreachable!() 
 
 
-}
-
-    /// Add a seal to the existing set of seals.
-    pub fn add_seal(&self, seal: sealing::FileSeal) -> Result<(), crate::Error> { unreachable!() 
-
-
-}
 
     /// Add some seals to the existing set of seals.
     pub fn add_seals<'a>(

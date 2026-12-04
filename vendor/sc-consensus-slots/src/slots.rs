@@ -89,27 +89,6 @@ impl<B: BlockT> SlotInfo<B> {
 		}
 	}
 
-	/// Create a new [`SlotInfo`] with a storage proof recorder.
-	///
-	/// `ends_at` is calculated using `timestamp` and `duration`.
-	pub fn with_storage_proof_recorder(
-		slot: Slot,
-		create_inherent_data: Box<dyn InherentDataProvider>,
-		duration: Duration,
-		chain_head: B::Header,
-		block_size_limit: Option<usize>,
-		storage_proof_recorder: Recorder<HashingFor<B>>,
-	) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A stream that returns every time there is a new slot.

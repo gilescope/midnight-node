@@ -45,34 +45,9 @@ impl<F> TableBuilder<F>
 where
 	F: Invoke<TableDefinition>,
 {
-	/// New table builder with callback in chained context
-	pub fn with_callback(callback: F) -> Self { unreachable!() 
-
-}
-
-	/// Set/override minimum length
-	pub fn with_min(mut self, min: u32) -> Self { unreachable!() 
-
-
-}
-
-	/// Set/override maximum length
-	pub fn with_max(mut self, max: Option<u32>) -> Self { unreachable!() 
-
-
-}
-
-	/// Generate initialization expression and element values on specified index
-	pub fn with_element(mut self, index: u32, values: Vec<u32>) -> Self { unreachable!() 
 
 
 
-
-
-
-
-
-}
 
 	/// Finalize current builder spawning resulting struct
 	pub fn build(self) -> F::Result { unreachable!() 

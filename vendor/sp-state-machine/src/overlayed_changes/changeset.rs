@@ -252,14 +252,6 @@ impl<V> OverlayedEntry<V> {
 		self.transactions.pop().expect(PROOF_OVERLAY_NON_EMPTY).value
 	}
 
-	/// Unique list of extrinsic indices which modified the value.
-	pub fn extrinsics(&self) -> BTreeSet<u32> { unreachable!() 
-
-
-
-
-
-}
 
 	/// Mutable reference to the most recent version.
 	fn value_mut(&mut self) -> &mut V {

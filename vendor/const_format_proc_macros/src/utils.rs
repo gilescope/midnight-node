@@ -130,10 +130,6 @@ impl DerefMut for LinearResult {
 
 #[allow(dead_code)]
 impl LinearResult {
-    #[inline]
-    pub fn into_result(mut self) -> Result<(), crate::Error> { unreachable!() 
-
-}
 
     #[inline]
     pub fn take(&mut self) -> Result<(), crate::Error> {
@@ -157,14 +153,4 @@ impl LinearResult {
         }
     }
 
-    #[inline]
-    pub fn combine_err<E>(&mut self, res: Result<(), E>)
-    where
-        E: Into<crate::Error>,
-    { unreachable!() 
-
-
-
-
-}
 }

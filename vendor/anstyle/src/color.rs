@@ -17,13 +17,6 @@ pub enum Color {
 }
 
 impl Color {
-    /// Create a [`Style`][crate::Style] with this as the foreground
-    #[inline]
-    pub fn on(self, background: impl Into<Color>) -> crate::Style { unreachable!() 
-
-
-
-}
 
     /// Create a [`Style`][crate::Style] with this as the foreground
     #[inline]
@@ -186,13 +179,6 @@ pub enum AnsiColor {
 }
 
 impl AnsiColor {
-    /// Create a [`Style`][crate::Style] with this as the foreground
-    #[inline]
-    pub fn on(self, background: impl Into<Color>) -> crate::Style { unreachable!() 
-
-
-
-}
 
     /// Create a [`Style`][crate::Style] with this as the foreground
     #[inline]
@@ -272,73 +258,7 @@ impl AnsiColor {
         Ansi256Color::from(*self).as_underline_buffer()
     }
 
-    /// Change the color to/from bright
-    #[must_use]
-    #[inline]
-    pub fn bright(self, yes: bool) -> Self { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Report whether the color is bright
-    #[inline]
-    pub fn is_bright(self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// 256 (8-bit) color support
@@ -352,13 +272,6 @@ impl AnsiColor {
 pub struct Ansi256Color(pub u8);
 
 impl Ansi256Color {
-    /// Create a [`Style`][crate::Style] with this as the foreground
-    #[inline]
-    pub fn on(self, background: impl Into<Color>) -> crate::Style { unreachable!() 
-
-
-
-}
 
     /// Create a [`Style`][crate::Style] with this as the foreground
     #[inline]
@@ -476,13 +389,6 @@ impl From<AnsiColor> for Ansi256Color {
 pub struct RgbColor(pub u8, pub u8, pub u8);
 
 impl RgbColor {
-    /// Create a [`Style`][crate::Style] with this as the foreground
-    #[inline]
-    pub fn on(self, background: impl Into<Color>) -> crate::Style { unreachable!() 
-
-
-
-}
 
     /// Create a [`Style`][crate::Style] with this as the foreground
     #[inline]

@@ -293,13 +293,6 @@ impl Scalar52 {
         Scalar52::montgomery_reduce(&Scalar52::mul_internal(&ab, &constants::RR))
     }
 
-    /// Compute `a^2` (mod l)
-    #[inline(never)]
-    #[allow(dead_code)] // XXX we don't expose square() via the Scalar API
-    pub fn square(&self) -> Scalar52 { unreachable!() 
-
-
-}
 
     /// Compute `(a * b) / R` (mod l), where R is the Montgomery modulus 2^260
     #[inline(never)]
@@ -313,22 +306,7 @@ impl Scalar52 {
 
 }
 
-    /// Puts a Scalar52 in to Montgomery form, i.e. computes `a*R (mod l)`
-    #[inline(never)]
-    pub fn as_montgomery(&self) -> Scalar52 { unreachable!() 
 
-}
-
-    /// Takes a Scalar52 out of Montgomery form, i.e. computes `a/R (mod l)`
-    #[allow(clippy::wrong_self_convention)]
-    #[inline(never)]
-    pub fn from_montgomery(&self) -> Scalar52 { unreachable!() 
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

@@ -31,16 +31,6 @@ where
     clone_fields!(handled_first, peekable);
 }
 
-/// Create a new `WithPosition` iterator.
-pub fn with_position<I>(iter: I) -> WithPosition<I>
-where
-    I: Iterator,
-{ unreachable!() 
-
-
-
-
-}
 
 /// The first component of the value yielded by `WithPosition`.
 /// Indicates the position of this element in the iterator results.

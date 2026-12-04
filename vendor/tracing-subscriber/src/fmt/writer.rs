@@ -879,25 +879,7 @@ where
 }
 
 impl<T> OptionalWriter<T> {
-    /// Returns a [disabled writer].
-    ///
-    /// Any bytes written to the returned writer are discarded.
-    ///
-    /// This is equivalent to returning [`Option::None`].
-    ///
-    /// [disabled writer]: std::io::sink
-    #[inline]
-    pub fn none() -> Self { unreachable!() 
 
-}
-
-    /// Returns an enabled writer of type `T`.
-    ///
-    /// This is equivalent to returning [`Option::Some`].
-    #[inline]
-    pub fn some(t: T) -> Self { unreachable!() 
-
-}
 }
 
 impl<T> From<Option<T>> for OptionalWriter<T> {

@@ -14,12 +14,6 @@ pub enum Error {
 }
 
 impl Error {
-    pub fn not_found(&self) -> bool { unreachable!() 
-
-
-
-
-}
 }
 
 impl error::Error for Error {

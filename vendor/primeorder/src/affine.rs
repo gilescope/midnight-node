@@ -55,10 +55,6 @@ where
         infinity: 0,
     };
 
-    /// Is this point the point at infinity?
-    pub fn is_identity(&self) -> Choice { unreachable!() 
-
-}
 
     
 
@@ -72,23 +68,6 @@ where
 
 
 
-    /// Internal RNG that avoids a `TryCryptoRng` bound so we can use it with `group`.
-    ///
-    /// TODO(tarcieri): find some way to avoid this?
-    pub(crate) fn try_random<R: TryRng + ?Sized>(
-        rng: &mut R,
-    ) -> core::result::Result<Self, R::Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<C> AffineCoordinates for AffinePoint<C>

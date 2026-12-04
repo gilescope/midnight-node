@@ -137,26 +137,10 @@ impl Default for ExtraFlags {
 }
 }
 impl ExtraFlags {
-	pub fn old_logic() -> Self { unreachable!() 
-
-}
-	pub fn set_new_logic(&mut self) { unreachable!() 
-
-}
-	pub fn is_new_logic(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl<Balance: Saturating + Copy + Ord> AccountData<Balance> {
-	pub fn usable(&self) -> Balance { unreachable!() 
 
-}
-
-	/// The total balance in this account including any that is reserved and ignoring any frozen.
-	pub fn total(&self) -> Balance { unreachable!() 
-
-}
 }
 
 pub struct DustCleaner<T: Config<I>, I: 'static = ()>(

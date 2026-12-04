@@ -145,23 +145,6 @@ impl<W: Word + Default, const N: usize, G: Generator<Output = [W; N]>> BlockRng<
         BlockRng { core, results }
     }
 
-    /// Reconstruct from a core and a remaining-results buffer.
-    ///
-    /// This may be used to deserialize using a `core` and the output of
-    /// [`Self::remaining_results`].
-    ///
-    /// Returns `None` if `remaining_results` is too long.
-    pub fn reconstruct(core: G, remaining_results: &[W]) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<W: Word, const N: usize, G: Generator<Output = [W; N]>> BlockRng<G> {
@@ -213,19 +196,6 @@ impl<W: Word, const N: usize, G: Generator<Output = [W; N]>> BlockRng<G> {
 
 }
 
-    /// Access the unused part of the results buffer
-    ///
-    /// The length of the returned slice is guaranteed to be less than the
-    /// length of `<Self as Generator>::Output` (i.e. less than `N` where
-    /// `Output = [W; N]`).
-    ///
-    /// This is a low-level interface intended for serialization.
-    /// Results are not marked as consumed.
-    #[inline]
-    pub fn remaining_results(&self) -> &[W] { unreachable!() 
-
-
-}
 
     /// Generate the next word (e.g. `u32`)
     #[inline]

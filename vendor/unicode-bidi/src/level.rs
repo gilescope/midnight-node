@@ -53,27 +53,9 @@ pub enum Error {
 }
 
 impl Level {
-    /// New LTR level with smallest number value (0).
-    #[inline]
-    pub fn ltr() -> Level { unreachable!() 
 
-}
 
-    /// New RTL level with smallest number value (1).
-    #[inline]
-    pub fn rtl() -> Level { unreachable!() 
 
-}
-
-    /// Maximum depth of the directional status stack during implicit resolutions.
-    pub fn max_implicit_depth() -> u8 { unreachable!() 
-
-}
-
-    /// Maximum depth of the directional status stack during explicit resolutions.
-    pub fn max_explicit_depth() -> u8 { unreachable!() 
-
-}
 
     // == Inquiries ==
 
@@ -87,106 +69,19 @@ impl Level {
 
 }
 
-    /// Create new level, fail if number is larger than `max_depth`.
-    #[inline]
-    pub fn new_explicit(number: u8) -> Result<Level, Error> { unreachable!() 
-
-
-
-
-
-}
 
     // == Inquiries ==
 
-    /// The level number.
-    #[inline]
-    pub fn number(&self) -> u8 { unreachable!() 
 
-}
 
-    /// If this level is left-to-right.
-    #[inline]
-    pub fn is_ltr(&self) -> bool { unreachable!() 
-
-}
-
-    /// If this level is right-to-left.
-    #[inline]
-    pub fn is_rtl(&self) -> bool { unreachable!() 
-
-}
 
     // == Mutators ==
 
-    /// Raise level by `amount`, fail if number is larger than `max_depth + 1`.
-    #[inline]
-    pub fn raise(&mut self, amount: u8) -> Result<(), Error> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Raise level by `amount`, fail if number is larger than `max_depth`.
-    #[inline]
-    pub fn raise_explicit(&mut self, amount: u8) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Lower level by `amount`, fail if number goes below zero.
-    #[inline]
-    pub fn lower(&mut self, amount: u8) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     // == Helpers ==
 
-    /// The next LTR (even) level greater than this, or fail if number is larger than `max_depth`.
-    #[inline]
-    pub fn new_explicit_next_ltr(&self) -> Result<Level, Error> { unreachable!() 
-
-}
-
-    /// The next RTL (odd) level greater than this, or fail if number is larger than `max_depth`.
-    #[inline]
-    pub fn new_explicit_next_rtl(&self) -> Result<Level, Error> { unreachable!() 
-
-}
-
-    /// The lowest RTL (odd) level greater than or equal to this, or fail if number is larger than
-    /// `max_depth + 1`.
-    #[inline]
-    pub fn new_lowest_ge_rtl(&self) -> Result<Level, Error> { unreachable!() 
-
-}
-
-    /// Generate a character type based on a level (as specified in steps X10 and N2).
-    #[inline]
-    pub fn bidi_class(&self) -> BidiClass { unreachable!() 
 
 
 
@@ -194,31 +89,6 @@ impl Level {
 
 }
 
-    pub fn vec(v: &[u8]) -> Vec<Level> { unreachable!() 
-
-}
-
-    /// Converts a byte slice to a slice of Levels
-    ///
-    /// Does _not_ check if each level is within bounds (`<=` [`MAX_IMPLICIT_DEPTH`]),
-    /// which is not a requirement for safety but is a requirement for correctness of the algorithm.
-    pub fn from_slice_unchecked(v: &[u8]) -> &[Level] { unreachable!() 
-
-
-
-
-
-
-}
-}
-
-/// If levels has any RTL (odd) level
-///
-/// This information is usually used to skip re-ordering of text when no RTL level is present
-#[inline]
-pub fn has_rtl(levels: &[Level]) -> bool { unreachable!() 
-
-}
 
 impl From<Level> for u8 {
     /// Convert to the level number

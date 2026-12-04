@@ -109,17 +109,6 @@ impl<T: ?Sized> Mutex<T> {
         }
     }
 
-    /// Attempt to acquire the lock immediately.
-    ///
-    /// If the lock is currently held, this will return `None`.
-    pub fn try_lock_owned(self: &Arc<Self>) -> Option<OwnedMutexGuard<T>> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Acquire the lock asynchronously.
     ///
@@ -129,13 +118,6 @@ impl<T: ?Sized> Mutex<T> {
         MutexLockFuture { mutex: Some(self), wait_key: WAIT_KEY_NONE }
     }
 
-    /// Acquire the lock asynchronously.
-    ///
-    /// This method returns a future that will resolve once the lock has been
-    /// successfully acquired.
-    pub fn lock_owned(self: Arc<Self>) -> OwnedMutexLockFuture<T> { unreachable!() 
-
-}
 
     /// Returns a mutable reference to the underlying data.
     ///

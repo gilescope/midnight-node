@@ -36,29 +36,9 @@ impl<R: Reader> DebugAddr<R> {
         input.read_address(address_size)
     }
 
-    /// Iterate the sets of entries in the `.debug_addr` section.
-    ///
-    /// Each set of entries belongs to a single unit.
-    pub fn headers(&self) -> AddrHeaderIter<R> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<T> DebugAddr<T> {
-    /// Create a `DebugAddr` section that references the data in `self`.
-    ///
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// Used by `DwarfSections::borrow`.
-    pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugAddr<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-}
 }
 
 impl<R> Section<R> for DebugAddr<R> {
@@ -181,11 +161,6 @@ where
 
 }
 
-    /// Return the offset of this header within the `.debug_addr` section.
-    #[inline]
-    pub fn offset(&self) -> DebugAddrOffset<Offset> { unreachable!() 
-
-}
 
     /// Return the length of this set of entries, including the header.
     #[inline]

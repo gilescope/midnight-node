@@ -158,13 +158,6 @@ pub enum KeystoreConfig {
 }
 
 impl KeystoreConfig {
-	/// Returns the path for the keystore.
-	pub fn path(&self) -> Option<&Path> { unreachable!() 
-
-
-
-
-}
 }
 /// Configuration of the database of the client.
 #[derive(Debug, Clone, Default)]

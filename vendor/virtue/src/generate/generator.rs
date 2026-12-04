@@ -34,21 +34,7 @@ impl Generator {
         self.name.clone()
     }
 
-    /// Generate an `impl <target_name>` implementation. See [`Impl`] for more information.
-    ///
-    /// This will default to the type that is associated with this generator. If you need to generate an impl for another type you can use `impl_for_other_type`
-    pub fn r#impl(&mut self) -> Impl<Self> { unreachable!() 
 
-}
-
-    /// Generate an `impl <target_name>` implementation. See [`Impl`] for more information.
-    ///
-    /// Alias for [`impl`] which doesn't need a `r#` prefix.
-    ///
-    /// [`impl`]: #method.impl
-    pub fn generate_impl(&mut self) -> Impl<Self> { unreachable!() 
-
-}
 
     /// Generate an `for <trait_name> for <target_name>` implementation. See [ImplFor] for more information.
     ///
@@ -61,37 +47,7 @@ impl Generator {
         )
     }
 
-    /// Generate an `impl <type_name>` block. See [ImplFor] for more information.
-    /// ```
-    /// # use virtue::prelude::*;
-    /// # let mut generator = Generator::with_name("Baz");
-    /// generator.impl_for_other_type("Foo");
-    ///
-    /// // will output:
-    /// // impl Foo { }
-    /// # generator.assert_eq("impl Foo { }");
-    /// ```
-    pub fn impl_for_other_type(&mut self, type_name: impl Into<StringOrIdent>) -> ImplFor<Self> { unreachable!() 
 
-}
-
-    /// Generate an `impl <trait_name> for <type_name>` block. See [ImplFor] for more information.
-    /// ```
-    /// # use virtue::prelude::*;
-    /// # let mut generator = Generator::with_name("Baz");
-    /// generator.impl_trait_for_other_type("Foo", "Bar");
-    ///
-    /// // will output:
-    /// // impl Foo for Bar { }
-    /// # generator.assert_eq("impl Foo for Bar { }");
-    /// ```
-    pub fn impl_trait_for_other_type(
-        &mut self,
-        trait_name: impl Into<StringOrIdent>,
-        type_name: impl Into<StringOrIdent>,
-    ) -> ImplFor<Self> { unreachable!() 
-
-}
 
     /// Generate an `for <..lifetimes> <trait_name> for <target_name>` implementation. See [ImplFor] for more information.
     ///
@@ -135,20 +91,8 @@ impl Generator {
             .with_lifetimes(lifetimes)
     }
 
-    /// Generate a struct with the given name. See [`GenStruct`] for more info.
-    pub fn generate_struct(&mut self, name: impl Into<String>) -> GenStruct<Self> { unreachable!() 
 
-}
 
-    /// Generate an enum with the given name. See [`GenEnum`] for more info.
-    pub fn generate_enum(&mut self, name: impl Into<String>) -> GenEnum<Self> { unreachable!() 
-
-}
-
-    /// Generate a `mod <name> { ... }`. See [`GenerateMod`] for more info.
-    pub fn generate_mod(&mut self, mod_name: impl Into<String>) -> GenerateMod<Self> { unreachable!() 
-
-}
 
     /// Export the current stream to a file, making it very easy to debug the output of a derive macro.
     /// This will try to find rust's `target` directory, and write `target/generated/<crate_name>/<name>_<file_postfix>.rs`.

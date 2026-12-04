@@ -47,88 +47,8 @@ impl Response {
 
 }
 
-    /// Get the `StatusCode` of this `Response`.
-    ///
-    /// # Examples
-    ///
-    /// Checking for general status class:
-    ///
-    /// ```rust
-    /// # #[cfg(feature = "json")]
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let resp = reqwest::blocking::get("http://httpbin.org/get")?;
-    /// if resp.status().is_success() {
-    ///     println!("success!");
-    /// } else if resp.status().is_server_error() {
-    ///     println!("server error!");
-    /// } else {
-    ///     println!("Something else happened. Status: {:?}", resp.status());
-    /// }
-    /// # Ok(())
-    /// # }
-    /// ```
-    ///
-    /// Checking for specific status codes:
-    ///
-    /// ```rust
-    /// use reqwest::blocking::Client;
-    /// use reqwest::StatusCode;
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Client::new();
-    ///
-    /// let resp = client.post("http://httpbin.org/post")
-    ///     .body("possibly too large")
-    ///     .send()?;
-    ///
-    /// match resp.status() {
-    ///     StatusCode::OK => println!("success!"),
-    ///     StatusCode::PAYLOAD_TOO_LARGE => {
-    ///         println!("Request payload is too large!");
-    ///     }
-    ///     s => println!("Received response status: {s:?}"),
-    /// };
-    /// # Ok(())
-    /// # }
-    /// ```
-    #[inline]
-    pub fn status(&self) -> StatusCode { unreachable!() 
 
-}
 
-    /// Get the `Headers` of this `Response`.
-    ///
-    /// # Example
-    ///
-    /// Saving an etag when caching a file:
-    ///
-    /// ```
-    /// use reqwest::blocking::Client;
-    /// use reqwest::header::ETAG;
-    ///
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Client::new();
-    ///
-    /// let mut resp = client.get("http://httpbin.org/cache").send()?;
-    /// if resp.status().is_success() {
-    ///     if let Some(etag) = resp.headers().get(ETAG) {
-    ///         std::fs::write("etag", etag.as_bytes());
-    ///     }
-    ///     let mut file = std::fs::File::create("file")?;
-    ///     resp.copy_to(&mut file)?;
-    /// }
-    /// # Ok(())
-    /// # }
-    /// ```
-    #[inline]
-    pub fn headers(&self) -> &HeaderMap { unreachable!() 
-
-}
-
-    /// Get a mutable reference to the `Headers` of this `Response`.
-    #[inline]
-    pub fn headers_mut(&mut self) -> &mut HeaderMap { unreachable!() 
-
-}
 
     /// Retrieve the cookies contained in the response.
     ///
@@ -149,63 +69,10 @@ impl Response {
 
 }
 
-    /// Get the final `Url` of this `Response`.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let resp = reqwest::blocking::get("http://httpbin.org/redirect/1")?;
-    /// assert_eq!(resp.url().as_str(), "http://httpbin.org/get");
-    /// # Ok(())
-    /// # }
-    /// ```
-    #[inline]
-    pub fn url(&self) -> &Url { unreachable!() 
 
-}
 
-    /// Get the remote address used to get this `Response`.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let resp = reqwest::blocking::get("http://httpbin.org/redirect/1")?;
-    /// println!("httpbin.org address: {:?}", resp.remote_addr());
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn remote_addr(&self) -> Option<SocketAddr> { unreachable!() 
 
-}
 
-    /// Returns a reference to the associated extensions.
-    pub fn extensions(&self) -> &http::Extensions { unreachable!() 
-
-}
-
-    /// Returns a mutable reference to the associated extensions.
-    pub fn extensions_mut(&mut self) -> &mut http::Extensions { unreachable!() 
-
-}
-
-    /// Get the content length of the response, if it is known.
-    ///
-    ///
-    /// This value does not directly represents the value of the `Content-Length`
-    /// header, but rather the size of the response's body. To read the header's
-    /// value, please use the [`Response::headers`] method instead.
-    ///
-    /// Reasons it may not be known:
-    ///
-    /// - The response does not include a body (e.g. it responds to a `HEAD`
-    ///   request).
-    /// - The response is gzipped and automatically decoded (thus changing the
-    ///   actual decoded length).
-    pub fn content_length(&self) -> Option<u64> { unreachable!() 
-
-}
 
     /// Try and deserialize the response body as JSON using `serde`.
     ///
@@ -252,52 +119,7 @@ impl Response {
 
 }
 
-    /// Get the full response body as `Bytes`.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let bytes = reqwest::blocking::get("http://httpbin.org/ip")?.bytes()?;
-    ///
-    /// println!("bytes: {bytes:?}");
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn bytes(self) -> crate::Result<Bytes> { unreachable!() 
 
-
-
-
-}
-
-    /// Get the response text.
-    ///
-    /// This method decodes the response body with BOM sniffing
-    /// and with malformed sequences replaced with the [`char::REPLACEMENT_CHARACTER`].
-    /// Encoding is determined from the `charset` parameter of `Content-Type` header,
-    /// and defaults to `utf-8` if not presented.
-    ///
-    /// # Note
-    ///
-    /// If the `charset` feature is disabled the method will only attempt to decode the
-    /// response as UTF-8, regardless of the given `Content-Type`
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// # extern crate reqwest;
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let content = reqwest::blocking::get("http://httpbin.org/range/26")?.text()?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn text(self) -> crate::Result<String> { unreachable!() 
-
-
-
-
-}
 
     /// Get the response text given a specific encoding.
     ///
@@ -334,83 +156,8 @@ impl Response {
 
 }
 
-    /// Copy the response body into a writer.
-    ///
-    /// This function internally uses [`std::io::copy`] and hence will continuously read data from
-    /// the body and then write it into writer in a streaming fashion until EOF is met.
-    ///
-    /// On success, the total number of bytes that were copied to `writer` is returned.
-    ///
-    /// [`std::io::copy`]: https://doc.rust-lang.org/std/io/fn.copy.html
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let mut resp = reqwest::blocking::get("http://httpbin.org/range/5")?;
-    /// let mut buf: Vec<u8> = vec![];
-    /// resp.copy_to(&mut buf)?;
-    /// assert_eq!(b"abcde", buf.as_slice());
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn copy_to<W: ?Sized>(&mut self, w: &mut W) -> crate::Result<u64>
-    where
-        W: io::Write,
-    { unreachable!() 
-
-}
-
-    /// Turn a response into an error if the server returned an error.
-    ///
-    /// # Example
-    ///
-    /// ```rust,no_run
-    /// # extern crate reqwest;
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let res = reqwest::blocking::get("http://httpbin.org/status/400")?
-    ///     .error_for_status();
-    /// if let Err(err) = res {
-    ///     assert_eq!(err.status(), Some(reqwest::StatusCode::BAD_REQUEST));
-    /// }
-    /// # Ok(())
-    /// # }
-    /// # fn main() {}
-    /// ```
-    pub fn error_for_status(self) -> crate::Result<Self> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Turn a reference to a response into an error if the server returned an error.
-    ///
-    /// # Example
-    ///
-    /// ```rust,no_run
-    /// # extern crate reqwest;
-    /// # fn run() -> Result<(), Box<dyn std::error::Error>> {
-    /// let res = reqwest::blocking::get("http://httpbin.org/status/400")?;
-    /// let res = res.error_for_status_ref();
-    /// if let Err(err) = res {
-    ///     assert_eq!(err.status(), Some(reqwest::StatusCode::BAD_REQUEST));
-    /// }
-    /// # Ok(())
-    /// # }
-    /// # fn main() {}
-    /// ```
-    pub fn error_for_status_ref(&self) -> crate::Result<&Self> { unreachable!() 
-
-}
 
     // private
 

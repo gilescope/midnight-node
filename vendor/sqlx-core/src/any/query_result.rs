@@ -9,13 +9,7 @@ pub struct AnyQueryResult {
 }
 
 impl AnyQueryResult {
-    pub fn rows_affected(&self) -> u64 { unreachable!() 
 
-}
-
-    pub fn last_insert_id(&self) -> Option<i64> { unreachable!() 
-
-}
 }
 
 impl Extend<AnyQueryResult> for AnyQueryResult {

@@ -77,10 +77,6 @@ impl<'a, T> Choose<'a, T> {
 
 }
 
-    /// Returns the count of choices in this distribution
-    pub fn num_choices(&self) -> NonZeroUsize { unreachable!() 
-
-}
 }
 
 impl<'a, T> Distribution<&'a T> for Choose<'a, T> {

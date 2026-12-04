@@ -21,40 +21,8 @@ pub enum AnyValueKind<'a> {
 }
 
 impl AnyValueKind<'_> {
-    fn type_info(&self) -> AnyTypeInfo { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub(in crate::any) fn unexpected<Expected: Type<Any>>(&self) -> Result<Expected, BoxDynError> { unreachable!() 
-
-}
-
-    pub(in crate::any) fn try_integer<T>(&self) -> Result<T, BoxDynError>
-    where
-        T: Type<Any> + TryFrom<i16> + TryFrom<i32> + TryFrom<i64>,
-        BoxDynError: From<<T as TryFrom<i16>>::Error>,
-        BoxDynError: From<<T as TryFrom<i32>>::Error>,
-        BoxDynError: From<<T as TryFrom<i64>>::Error>,
-    { unreachable!() 
-
-
-
-
-
-
-}
 }
 
 #[derive(Clone, Debug)]

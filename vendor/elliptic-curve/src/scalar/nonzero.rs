@@ -59,37 +59,9 @@ where
         Scalar::<C>::from_repr(repr).and_then(Self::new)
     }
 
-    /// Create a [`NonZeroScalar`] from a `C::Uint`.
-    pub fn from_uint(uint: C::Uint) -> CtOption<Self> { unreachable!() 
-
-}
-
-    /// Transform array reference containing [`NonZeroScalar`]s to an array reference to the inner
-    /// scalar type.
-    pub fn cast_array_as_inner<const N: usize>(scalars: &[Self; N]) -> &[Scalar<C>; N] { unreachable!() 
 
 
 
-
-
-
-}
-
-    /// Transform slice containing [`NonZeroScalar`]s to a slice of the inner scalar type.
-    pub fn cast_slice_as_inner(scalars: &[Self]) -> &[Scalar<C>] { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Deprecated: Generate a random [`NonZeroScalar`].
-    #[deprecated(since = "0.14.0", note = "use the `Generate` trait instead")]
-    pub fn random<R: CryptoRng + ?Sized>(rng: &mut R) -> Self { unreachable!() 
-
-}
 }
 
 impl<C> AsRef<Scalar<C>> for NonZeroScalar<C>

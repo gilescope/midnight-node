@@ -207,20 +207,8 @@ pub struct XgcdOutput<const LIMBS: usize, T: Copy> {
 }
 
 impl<const LIMBS: usize, T: Copy> XgcdOutput<LIMBS, T> {
-    /// Return the `gcd`.
-    pub fn gcd(&self) -> T { unreachable!() 
 
-}
 
-    /// Return the quotients `lhs.gcd` and `rhs/gcd`.
-    pub fn quotients(&self) -> (Int<LIMBS>, Int<LIMBS>) { unreachable!() 
-
-}
-
-    /// Return the Bézout coefficients `x` and `y` s.t. `lhs * x + rhs * y = gcd`.
-    pub fn bezout_coefficients(&self) -> (Int<LIMBS>, Int<LIMBS>) { unreachable!() 
-
-}
 }
 
 macro_rules! impl_int_gcd_abs_lhs {

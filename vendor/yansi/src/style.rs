@@ -111,30 +111,6 @@ impl Style {
         self
     }
 
-    /// Returns `true` if this style is enabled, based on
-    /// [`condition`](Paint.condition).
-    ///
-    /// **Note:** _For a style to be effected, both this method **and**
-    /// [`yansi::is_enabled()`](crate::is_enabled) must return `true`._
-    ///
-    /// When there is no condition set, this method always returns `true`. When
-    /// a condition has been set, this evaluates the condition and returns the
-    /// result.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use yansi::{Style, Condition};
-    ///
-    /// let style = Style::new().whenever(Condition::ALWAYS);
-    /// assert!(style.enabled());
-    ///
-    /// let style = Style::new().whenever(Condition::NEVER);
-    /// assert!(!style.enabled());
-    /// ```
-    pub fn enabled(&self) -> bool { unreachable!() 
-
-}
 
     /// Writes the ANSI code prefix for the currently set styles.
     ///

@@ -151,23 +151,6 @@ where
         }
     }
 
-    /// Convert [`Uint`] into [`MontyFieldElement`], first converting it into Montgomery form:
-    ///
-    /// ```text
-    /// w * R^2 * R^-1 mod p = wR mod p
-    /// ```
-    ///
-    /// # Returns
-    ///
-    /// The `CtOption` equivalent of `None` if the input overflows the modulus.
-    #[inline]
-    #[must_use]
-    pub fn from_uint(uint: &Uint<LIMBS>) -> CtOption<Self> { unreachable!() 
-
-
-
-
-}
 
     /// Convert a `u32` into a [`MontyFieldElement`].
     ///
@@ -273,38 +256,8 @@ where
 
 }
 
-    /// Determine if this field element is odd: `self mod 2 == 1`.
-    ///
-    /// # Returns
-    ///
-    /// If odd, return `Choice(1)`.  Otherwise, return `Choice(0)`.
-    #[inline]
-    #[must_use]
-    pub fn is_odd(&self) -> Choice { unreachable!() 
 
-}
 
-    /// Determine if this field element is even: `self mod 2 == 0`.
-    ///
-    /// # Returns
-    ///
-    /// If even, return `Choice(1)`.  Otherwise, return `Choice(0)`.
-    #[inline]
-    #[must_use]
-    pub fn is_even(&self) -> Choice { unreachable!() 
-
-}
-
-    /// Determine if this field element is zero.
-    ///
-    /// # Returns
-    ///
-    /// If zero, return `Choice(1)`.  Otherwise, return `Choice(0)`.
-    #[inline]
-    #[must_use]
-    pub fn is_zero(&self) -> Choice { unreachable!() 
-
-}
 
     /// Translate field element out of the Montgomery domain, returning a [`Uint`] in canonical form.
     #[inline]
@@ -374,12 +327,6 @@ where
 
 }
 
-    /// Compute field inversion: `1 / self` in variable-time.
-    #[inline]
-    #[must_use]
-    pub fn invert_vartime(&self) -> CtOption<Self> { unreachable!() 
-
-}
 
     /// Compute field inversion as a `const fn`. Panics if `self` is zero.
     ///

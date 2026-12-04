@@ -120,109 +120,12 @@ where
 
 }
 
-    /// Extract the current remainder `x` in the range `[0, 2n)`
-    fn partial_remainder(&self) -> U { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Replace the remainder `x` with `(x << k) - un`,
-    /// for a suitable quotient `u`, which is returned.
-    ///
-    /// Requires that `k < U::BITS`.
-    fn shift_reduce(&mut self, k: u32) -> U { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     // NB: `word_reduce()` is just the special case `shift_reduce(U::BITS - 1)`
     // that optimizes especially well. The correspondence is that `a == u` and
     //  `b == (v >> 1).widen_hi()`
     //
-    /// Replace the remainder `x` with `x(R/2) - un`,
-    /// for a suitable quotient `u`, which is returned.
-    fn word_reduce(&mut self) -> U { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

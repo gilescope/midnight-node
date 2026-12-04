@@ -8,13 +8,6 @@ pub(crate) struct Builder<T> {
 }
 
 impl<T> Builder<T> {
-    pub(crate) fn with_capacity(capacity: usize) -> Self { unreachable!() 
-
-
-
-
-
-}
     pub(crate) fn pair(&mut self, key: usize, value: T) { unreachable!() 
 
 

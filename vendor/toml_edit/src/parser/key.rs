@@ -145,24 +145,3 @@ impl State {
     }
 }
 
-/// ```abnf
-/// simple-key = quoted-key / unquoted-key
-/// quoted-key = basic-string / literal-string
-/// ```
-pub(crate) fn on_simple_key(
-    event: &toml_parser::parser::Event,
-    source: toml_parser::Source<'_>,
-    errors: &mut dyn ErrorSink,
-) -> (RawString, String) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}

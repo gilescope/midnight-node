@@ -63,10 +63,6 @@ impl Lifetime {
             .unwrap_or(self.apostrophe)
     }
 
-    pub fn set_span(&mut self, span: Span) { unreachable!() 
-
-
-}
 }
 
 impl Display for Lifetime {

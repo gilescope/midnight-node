@@ -64,20 +64,8 @@ impl<'data, R: ReadRef<'data>, Coff: CoffHeader> CoffFile<'data, R, Coff> {
 
 }
 
-    /// Get the raw COFF file header.
-    pub fn coff_header(&self) -> &'data Coff { unreachable!() 
 
-}
 
-    /// Get the COFF section table.
-    pub fn coff_section_table(&self) -> SectionTable<'data> { unreachable!() 
-
-}
-
-    /// Get the COFF symbol table.
-    pub fn coff_symbol_table(&self) -> &SymbolTable<'data, R, Coff> { unreachable!() 
-
-}
 }
 
 impl<'data, R: ReadRef<'data>, Coff: CoffHeader> read::private::Sealed
@@ -278,15 +266,6 @@ where
 }
 }
 
-/// Read the `class_id` field from a [`pe::AnonObjectHeader`].
-///
-/// This can be used to determine the format of the header.
-pub fn anon_object_class_id<'data, R: ReadRef<'data>>(data: R) -> Result<pe::ClsId> { unreachable!() 
-
-
-
-
-}
 
 /// A trait for generic access to [`pe::ImageFileHeader`] and [`pe::AnonObjectHeaderBigobj`].
 #[allow(missing_docs)]

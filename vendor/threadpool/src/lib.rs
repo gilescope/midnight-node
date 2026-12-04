@@ -238,32 +238,6 @@ impl Builder {
         self
     }
 
-    /// Set the stack size (in bytes) for each of the threads spawned by the built [`ThreadPool`].
-    /// If not specified, threads spawned by the threadpool will have a stack size [as specified in
-    /// the `std::thread` documentation][thread].
-    ///
-    /// [thread]: https://doc.rust-lang.org/nightly/std/thread/index.html#stack-size
-    /// [`ThreadPool`]: struct.ThreadPool.html
-    ///
-    /// # Examples
-    ///
-    /// Each thread spawned by this pool will have a 4 MB stack:
-    ///
-    /// ```
-    /// let pool = threadpool::Builder::new()
-    ///     .thread_stack_size(4_000_000)
-    ///     .build();
-    ///
-    /// for _ in 0..100 {
-    ///     pool.execute(|| {
-    ///         println!("This thread has a 4 MB stack size!");
-    ///     })
-    /// }
-    /// ```
-    pub fn thread_stack_size(mut self, size: usize) -> Builder { unreachable!() 
-
-
-}
 
     /// Finalize the [`Builder`] and build the [`ThreadPool`].
     ///
@@ -434,51 +408,7 @@ impl ThreadPool {
             .expect("ThreadPool::execute unable to send job into queue.");
     }
 
-    /// Returns the number of jobs waiting to executed in the pool.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use threadpool::ThreadPool;
-    /// use std::time::Duration;
-    /// use std::thread::sleep;
-    ///
-    /// let pool = ThreadPool::new(2);
-    /// for _ in 0..10 {
-    ///     pool.execute(|| {
-    ///         sleep(Duration::from_secs(100));
-    ///     });
-    /// }
-    ///
-    /// sleep(Duration::from_secs(1)); // wait for threads to start
-    /// assert_eq!(8, pool.queued_count());
-    /// ```
-    pub fn queued_count(&self) -> usize { unreachable!() 
 
-}
-
-    /// Returns the number of currently active threads.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use threadpool::ThreadPool;
-    /// use std::time::Duration;
-    /// use std::thread::sleep;
-    ///
-    /// let pool = ThreadPool::new(4);
-    /// for _ in 0..10 {
-    ///     pool.execute(move || {
-    ///         sleep(Duration::from_secs(100));
-    ///     });
-    /// }
-    ///
-    /// sleep(Duration::from_secs(1)); // wait for threads to start
-    /// assert_eq!(4, pool.active_count());
-    /// ```
-    pub fn active_count(&self) -> usize { unreachable!() 
-
-}
 
     /// Returns the maximum number of threads the pool will execute concurrently.
     ///
@@ -497,89 +427,8 @@ impl ThreadPool {
         self.shared_data.max_thread_count.load(Ordering::Relaxed)
     }
 
-    /// Returns the number of panicked threads over the lifetime of the pool.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use threadpool::ThreadPool;
-    ///
-    /// let pool = ThreadPool::new(4);
-    /// for n in 0..10 {
-    ///     pool.execute(move || {
-    ///         // simulate a panic
-    ///         if n % 2 == 0 {
-    ///             panic!()
-    ///         }
-    ///     });
-    /// }
-    /// pool.join();
-    ///
-    /// assert_eq!(5, pool.panic_count());
-    /// ```
-    pub fn panic_count(&self) -> usize { unreachable!() 
-
-}
-
-    /// **Deprecated: Use [`ThreadPool::set_num_threads`](#method.set_num_threads)**
-    #[deprecated(since = "1.3.0", note = "use ThreadPool::set_num_threads")]
-    pub fn set_threads(&mut self, num_threads: usize) { unreachable!() 
-
-}
-
-    /// Sets the number of worker-threads to use as `num_threads`.
-    /// Can be used to change the threadpool size during runtime.
-    /// Will not abort already running or waiting threads.
-    ///
-    /// # Panics
-    ///
-    /// This function will panic if `num_threads` is 0.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use threadpool::ThreadPool;
-    /// use std::time::Duration;
-    /// use std::thread::sleep;
-    ///
-    /// let mut pool = ThreadPool::new(4);
-    /// for _ in 0..10 {
-    ///     pool.execute(move || {
-    ///         sleep(Duration::from_secs(100));
-    ///     });
-    /// }
-    ///
-    /// sleep(Duration::from_secs(1)); // wait for threads to start
-    /// assert_eq!(4, pool.active_count());
-    /// assert_eq!(6, pool.queued_count());
-    ///
-    /// // Increase thread capacity of the pool
-    /// pool.set_num_threads(8);
-    ///
-    /// sleep(Duration::from_secs(1)); // wait for new threads to start
-    /// assert_eq!(8, pool.active_count());
-    /// assert_eq!(2, pool.queued_count());
-    ///
-    /// // Decrease thread capacity of the pool
-    /// // No active threads are killed
-    /// pool.set_num_threads(4);
-    ///
-    /// assert_eq!(8, pool.active_count());
-    /// assert_eq!(2, pool.queued_count());
-    /// ```
-    pub fn set_num_threads(&mut self, num_threads: usize) { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-}
 
     /// Block the current thread until all jobs in the pool have been executed.
     ///

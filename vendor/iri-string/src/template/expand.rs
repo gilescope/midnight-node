@@ -373,28 +373,6 @@ impl OpProps {
 
 }
 
-/// Expands the expression using the given operator.
-fn expand<S: Spec, C: Context>(
-    f: &mut fmt::Formatter<'_>,
-    expr: ExprBody<'_>,
-    context: &C,
-) -> fmt::Result { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 
 

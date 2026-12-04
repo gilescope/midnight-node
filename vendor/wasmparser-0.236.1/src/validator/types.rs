@@ -209,16 +209,7 @@ impl TypeInfo {
 
 }
 
-    /// Creates type information corresponding to a core type of the `size`
-    /// specified, meaning no borrows are contained within.
-    pub(crate) fn core(size: u32) -> TypeInfo { unreachable!() 
 
-}
-
-    fn _new(size: u32, contains_borrow: bool) -> TypeInfo { unreachable!() 
-
-
-}
 
     /// Combines another set of type information into this one, for example if
     /// this is a record which has `other` as a field.
@@ -237,9 +228,6 @@ impl TypeInfo {
 
 }
 
-    pub(crate) fn size(&self) -> u32 { unreachable!() 
-
-}
 
     #[cfg(feature = "component-model")]
     pub(crate) fn contains_borrow(&self) -> bool { unreachable!() 
@@ -274,12 +262,6 @@ impl EntityType {
 
 }
 
-    pub(crate) fn info(&self, types: &TypeList) -> TypeInfo { unreachable!() 
-
-
-
-
-}
 }
 
 #[allow(clippy::large_enum_variant)]
@@ -337,11 +319,6 @@ impl<'a> TypesRef<'a> {
 
 }
 
-    /// Get the id of the validator that these types are associated with.
-    #[inline]
-    pub fn id(&self) -> ValidatorId { unreachable!() 
-
-}
 
     /// Gets a type based on its type id.
     ///
@@ -353,10 +330,6 @@ impl<'a> TypesRef<'a> {
 
 }
 
-    /// Get the id of the rec group that the given type id was defined within.
-    pub fn rec_group_id_of(&self, id: CoreTypeId) -> RecGroupId { unreachable!() 
-
-}
 
     /// Get the types within a rec group.
     pub fn rec_group_elements(&self, id: RecGroupId) -> impl ExactSizeIterator<Item = CoreTypeId> {
@@ -364,221 +337,22 @@ impl<'a> TypesRef<'a> {
         (range.start.index..range.end.index).map(|index| CoreTypeId { index })
     }
 
-    /// Get the super type of the given type id, if any.
-    pub fn supertype_of(&self, id: CoreTypeId) -> Option<CoreTypeId> { unreachable!() 
 
-}
 
-    /// Gets a core WebAssembly type id from a type index.
-    ///
-    /// Note that this is not to be confused with
-    /// [`TypesRef::component_type_at`] which gets a component type from its
-    /// index, nor [`TypesRef::core_type_at_in_component`] which is for
-    /// learning about core types in components.
-    ///
-    /// # Panics
-    ///
-    /// This will panic if the `index` provided is out of bounds.
-    pub fn core_type_at_in_module(&self, index: u32) -> CoreTypeId { unreachable!() 
 
 
 
 
 
-}
 
-    /// Returns the number of core types defined so far.
-    ///
-    /// Note that this is only for core modules, for components you should use
-    /// [`TypesRef::core_type_count_in_component`] instead.
-    pub fn core_type_count_in_module(&self) -> u32 { unreachable!() 
 
 
 
 
 
-}
 
-    /// Gets the type of a table at the given table index.
-    ///
-    /// # Panics
-    ///
-    /// This will panic if the `index` provided is out of bounds.
-    pub fn table_at(&self, index: u32) -> TableType { unreachable!() 
 
 
-
-
-
-
-}
-
-    /// Returns the number of tables defined so far.
-    pub fn table_count(&self) -> u32 { unreachable!() 
-
-
-
-
-
-}
-
-    /// Gets the type of a memory at the given memory index.
-    ///
-    /// # Panics
-    ///
-    /// This will panic if the `index` provided is out of bounds.
-    pub fn memory_at(&self, index: u32) -> MemoryType { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Returns the number of memories defined so far.
-    pub fn memory_count(&self) -> u32 { unreachable!() 
-
-
-
-
-
-}
-
-    /// Gets the type of a global at the given global index.
-    ///
-    /// # Panics
-    ///
-    /// This will panic if the `index` provided is out of bounds.
-    pub fn global_at(&self, index: u32) -> GlobalType { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Returns the number of globals defined so far.
-    pub fn global_count(&self) -> u32 { unreachable!() 
-
-
-
-
-
-}
-
-    /// Gets the type of a tag at the given tag index.
-    ///
-    /// # Panics
-    ///
-    /// This will panic if the `index` provided is out of bounds.
-    pub fn tag_at(&self, index: u32) -> CoreTypeId { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Returns the number of tags defined so far.
-    pub fn tag_count(&self) -> u32 { unreachable!() 
-
-
-
-
-
-}
-
-    /// Gets the type of a core function at the given function index.
-    ///
-    /// # Panics
-    ///
-    /// This will panic if the `index` provided is out of bounds.
-    pub fn core_function_at(&self, index: u32) -> CoreTypeId { unreachable!() 
-
-
-
-
-
-}
-
-    /// Gets the count of core functions defined so far.
-    ///
-    /// Note that this includes imported functions, defined functions, and for
-    /// components lowered/aliased functions.
-    pub fn function_count(&self) -> u32 { unreachable!() 
-
-
-
-
-
-}
-
-    /// Gets the type of an element segment at the given element segment index.
-    ///
-    /// # Panics
-    ///
-    /// This will panic if the `index` provided is out of bounds.
-    pub fn element_at(&self, index: u32) -> RefType { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Returns the number of elements defined so far.
-    pub fn element_count(&self) -> u32 { unreachable!() 
-
-
-
-
-
-}
-
-    /// Gets the entity type for the given import.
-    pub fn entity_type_from_import(&self, import: &Import) -> Option<EntityType> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Gets the entity type from the given export.
-    pub fn entity_type_from_export(&self, export: &Export) -> Option<EntityType> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns an iterator over the core wasm imports found.
     ///
@@ -872,22 +646,6 @@ impl TypeList {
 
 }
 
-    /// Intern the given recursion group (that has already been canonicalized)
-    /// and return its associated id and whether this was a new recursion group
-    /// or not.
-    ///
-    /// If the `needs_type_canonicalization` flag is provided then the type will
-    /// be intern'd here and its indices will be canonicalized to `CoreTypeId`
-    /// from the previous `RecGroup`-based indices.
-    ///
-    /// If the `needs_type_canonicalization` flag is `false` then it must be
-    /// required that `RecGroup` doesn't have any rec-group-relative references
-    /// and it will additionally not be intern'd.
-    pub fn intern_canonical_rec_group(
-        &mut self,
-        needs_type_canonicalization: bool,
-        mut rec_group: RecGroup,
-    ) -> (bool, RecGroupId) { unreachable!() 
 
 
 
@@ -905,343 +663,6 @@ impl TypeList {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Helper for interning a sub type as a rec group; see
-    /// [`Self::intern_canonical_rec_group`].
-    pub fn intern_sub_type(&mut self, sub_ty: SubType, offset: usize) -> CoreTypeId { unreachable!() 
-
-
-
-}
-
-    /// Helper for interning a function type as a rec group; see
-    /// [`Self::intern_sub_type`].
-    pub fn intern_func_type(&mut self, ty: FuncType, offset: usize) -> CoreTypeId { unreachable!() 
-
-}
-
-    /// Get the `CoreTypeId` for a local index into a rec group.
-    pub fn rec_group_local_id(
-        &self,
-        rec_group: RecGroupId,
-        index: u32,
-        offset: usize,
-    ) -> Result<CoreTypeId> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Get the id of the rec group that the given type id was defined within.
-    pub fn rec_group_id_of(&self, id: CoreTypeId) -> RecGroupId { unreachable!() 
-
-}
-
-    /// Get the super type of the given type id, if any.
-    pub fn supertype_of(&self, id: CoreTypeId) -> Option<CoreTypeId> { unreachable!() 
-
-}
-
-    /// Get the subtyping depth of the given type. A type without any supertype
-    /// has depth 0.
-    pub fn get_subtyping_depth(&self, id: CoreTypeId) -> u8 { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Set the subtyping depth of the given type. This may only be done once
-    /// per type.
-    pub fn set_subtyping_depth(&mut self, id: CoreTypeId, depth: u8) { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Get the `CoreTypeId` for a canonicalized `PackedIndex`.
-    ///
-    /// Panics when given a non-canonicalized `PackedIndex`.
-    pub fn at_canonicalized_packed_index(
-        &self,
-        rec_group: RecGroupId,
-        index: PackedIndex,
-        offset: usize,
-    ) -> Result<CoreTypeId> { unreachable!() 
-
-}
-
-    /// Get the `CoreTypeId` for a canonicalized `UnpackedIndex`.
-    ///
-    /// Panics when given a non-canonicalized `PackedIndex`.
-    pub fn at_canonicalized_unpacked_index(
-        &self,
-        rec_group: RecGroupId,
-        index: UnpackedIndex,
-        offset: usize,
-    ) -> Result<CoreTypeId> { unreachable!() 
-
-
-
-
-
-}
-
-    /// Does `a` structurally match `b`?
-    pub fn matches(&self, a: CoreTypeId, b: CoreTypeId) -> bool { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Is `a == b` or was `a` declared (potentially transitively) to be a
-    /// subtype of `b`?
-    pub fn id_is_subtype(&self, mut a: CoreTypeId, b: CoreTypeId) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Like `id_is_subtype` but for `RefType`s.
-    ///
-    /// Both `a` and `b` must be canonicalized already.
-    pub fn reftype_is_subtype(&self, a: RefType, b: RefType) -> bool { unreachable!() 
-
-
-
-
-}
-
-    /// Implementation of `RefType` and `HeapType` subtyping.
-    ///
-    /// Panics if we need rec groups but aren't given them. Rec groups only need
-    /// to be passed in when checking subtyping of `RefType`s that we encounter
-    /// while validating a rec group itself.
-    pub(crate) fn reftype_is_subtype_impl(
-        &self,
-        a: RefType,
-        a_group: Option<RecGroupId>,
-        b: RefType,
-        b_group: Option<RecGroupId>,
-    ) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Like `id_is_subtype` but for `RefType`s.
-    ///
-    /// Both `a` and `b` must be canonicalized already.
-    pub fn valtype_is_subtype(&self, a: ValType, b: ValType) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Is `ty` shared?
-    pub fn valtype_is_shared(&self, ty: ValType) -> bool { unreachable!() 
-
-
-
-
-}
-
-    /// Is the reference type `ty` shared?
-    ///
-    /// This is complicated by concrete heap types whose shared-ness must be
-    /// checked by looking at the type they point to.
-    pub fn reftype_is_shared(&self, ty: RefType) -> bool { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Get the top type of the given heap type.
-    ///
-    /// Concrete types must have had their indices canonicalized to core type
-    /// ids, otherwise this method will panic.
-    pub fn top_type(&self, heap_type: &HeapType) -> HeapType { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub fn commit(&mut self) -> TypeList { unreachable!() 
 

@@ -74,35 +74,7 @@ impl PgLQuery {
 
 }
 
-    /// creates lquery from an iterator with checking labels
-    // TODO: this should just be removed but I didn't want to bury it in a massive diff
-    #[deprecated = "renamed to `try_from_iter()`"]
-    #[allow(clippy::should_implement_trait)]
-    pub fn from_iter<I, S>(levels: I) -> Result<Self, PgLQueryParseError>
-    where
-        S: Into<String>,
-        I: IntoIterator<Item = S>,
-    { unreachable!() 
 
-
-
-
-
-}
-
-    /// Create an `LQUERY` from an iterator of label strings.
-    ///
-    /// Returns an error if any label fails to parse according to [`PgLQueryLevel::from_str()`].
-    pub fn try_from_iter<I, S>(levels: I) -> Result<Self, PgLQueryParseError>
-    where
-        S: AsRef<str>,
-        I: IntoIterator<Item = S>,
-    { unreachable!() 
-
-
-
-
-}
 }
 
 impl FromIterator<PgLQueryLevel> for PgLQuery {
@@ -310,16 +282,6 @@ impl FromStr for PgLQueryVariant {
 }
 }
 
-fn write_variants(f: &mut Formatter<'_>, variants: &[PgLQueryVariant], not: bool) -> fmt::Result { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 impl Display for PgLQueryLevel {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 

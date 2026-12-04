@@ -160,42 +160,7 @@ impl<St: BuilderState> ConfigBuilder<St> {
         Ok(self)
     }
 
-    /// Set an override
-    ///
-    /// This function sets an overwrite value. It will not be altered by any default, [`Source`] nor [`AsyncSource`]
-    ///
-    /// # Errors
-    ///
-    /// Fails if `Expression::from_str(key)` fails.
-    pub fn set_override<S, T>(mut self, key: S, value: T) -> Result<Self>
-    where
-        S: AsRef<str>,
-        T: Into<Value>,
-    { unreachable!() 
 
-
-
-}
-
-    /// Sets an override if value is Some(_)
-    ///
-    /// This function sets an overwrite value if Some(_) is passed. If None is passed, this function does nothing.
-    /// It will not be altered by any default, [`Source`] nor [`AsyncSource`]
-    ///
-    /// # Errors
-    ///
-    /// Fails if `Expression::from_str(key)` fails.
-    pub fn set_override_option<S, T>(mut self, key: S, value: Option<T>) -> Result<Self>
-    where
-        S: AsRef<str>,
-        T: Into<Value>,
-    { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl ConfigBuilder<DefaultState> {
@@ -248,21 +213,6 @@ impl ConfigBuilder<DefaultState> {
         Self::build_internal(self.defaults, self.overrides, &self.state.sources)
     }
 
-    /// Reads all registered [`Source`]s.
-    ///
-    /// Similar to [`build`](Self::build), but it does not take ownership of `ConfigBuilder` to allow later reuse.
-    /// Internally it clones data to achieve it.
-    ///
-    /// # Errors
-    /// If source collection fails, be it technical reasons or related to inability to read data as `Config` for different reasons,
-    /// this method returns error.
-    pub fn build_cloned(&self) -> Result<Config> { unreachable!() 
-
-
-
-
-
-}
 
     fn build_internal(
         defaults: Map<Expression, Value>,
@@ -291,16 +241,6 @@ impl ConfigBuilder<DefaultState> {
 impl ConfigBuilder<AsyncState> {
     // operations allowed in async state
 
-    /// Registers new [`Source`] in this builder.
-    ///
-    /// Calling this method does not invoke any I/O. [`Source`] is only saved in internal register for later use.
-    pub fn add_source<T>(mut self, source: T) -> Self
-    where
-        T: Source + Send + Sync + 'static,
-    { unreachable!() 
-
-
-}
 
     /// Registers new [`AsyncSource`] in this builder.
     ///
@@ -326,22 +266,6 @@ impl ConfigBuilder<AsyncState> {
 
 }
 
-    /// Reads all registered defaults, [`Source`]s, [`AsyncSource`]s and overrides.
-    ///
-    /// Similar to [`build`](Self::build), but it does not take ownership of `ConfigBuilder` to allow later reuse.
-    /// Internally it clones data to achieve it.
-    ///
-    /// # Errors
-    /// If source collection fails, be it technical reasons or related to inability to read data as `Config` for different reasons,
-    /// this method returns error.
-    pub async fn build_cloned(&self) -> Result<Config> { unreachable!() 
-
-
-
-
-
-
-}
 
     
 

@@ -17,17 +17,7 @@ impl<R: Reader> PubNamesEntry<R> {
 
 }
 
-    /// Returns the offset into the .debug_info section for the header of the compilation unit
-    /// which contains this name.
-    pub fn unit_header_offset(&self) -> DebugInfoOffset<R::Offset> { unreachable!() 
 
-}
-
-    /// Returns the offset into the compilation unit for the debugging information entry which
-    /// has this name.
-    pub fn die_offset(&self) -> UnitOffset<R::Offset> { unreachable!() 
-
-}
 }
 
 impl<R: Reader> PubStuffEntry<R> for PubNamesEntry<R> {
@@ -74,24 +64,6 @@ where
 }
 
 impl<R: Reader> DebugPubNames<R> {
-    /// Iterate the pubnames in the `.debug_pubnames` section.
-    ///
-    /// ```
-    /// use gimli::{DebugPubNames, EndianSlice, LittleEndian};
-    ///
-    /// # let buf = [];
-    /// # let read_debug_pubnames_section_somehow = || &buf;
-    /// let debug_pubnames =
-    ///     DebugPubNames::new(read_debug_pubnames_section_somehow(), LittleEndian);
-    ///
-    /// let mut iter = debug_pubnames.items();
-    /// while let Some(pubname) = iter.next().unwrap() {
-    ///   println!("pubname {} found!", pubname.name().to_string_lossy());
-    /// }
-    /// ```
-    pub fn items(&self) -> PubNamesEntryIter<R> { unreachable!() 
-
-}
 }
 
 impl<R: Reader> Section<R> for DebugPubNames<R> {

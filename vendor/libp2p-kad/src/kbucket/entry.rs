@@ -41,19 +41,6 @@ pub struct NodeRefView<'a, TKey, TVal> {
 }
 
 impl<TKey, TVal> EntryRefView<'_, TKey, TVal> {
-    pub fn to_owned(&self) -> EntryView<TKey, TVal>
-    where
-        TKey: Clone,
-        TVal: Clone,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 /// A cloned, immutable view of an entry that is either present in a bucket

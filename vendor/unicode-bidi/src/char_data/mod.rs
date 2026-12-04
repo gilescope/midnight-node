@@ -42,25 +42,7 @@ pub fn bidi_class(c: char) -> BidiClass {
     bsearch_range_value_table(c, bidi_class_table)
 }
 
-/// If this character is a bracket according to BidiBrackets.txt,
-/// return the corresponding *normalized* *opening bracket* of the pair,
-/// and whether or not it itself is an opening bracket.
-pub(crate) fn bidi_matched_opening_bracket(c: char) -> Option<BidiMatchedOpeningBracket> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-pub fn is_rtl(bidi_class: BidiClass) -> bool { unreachable!() 
-
-}
 
 #[cfg(feature = "hardcoded-data")]
 fn bsearch_range_value_table(c: char, r: &'static [(char, char, BidiClass)]) -> BidiClass {

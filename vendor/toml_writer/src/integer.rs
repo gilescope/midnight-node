@@ -27,39 +27,10 @@ impl TomlIntegerFormat {
 
 }
 
-    /// Sets the format to decimal.
-    pub fn as_decimal(mut self) -> Self { unreachable!() 
-
-
-}
-
-    /// Sets the format to hexadecimal with all characters in uppercase.
-    pub fn as_hex_upper(mut self) -> Self { unreachable!() 
 
 
 
 
-}
-
-    /// Sets the format to hexadecimal with all characters in lowercase.
-    pub fn as_hex_lower(mut self) -> Self { unreachable!() 
-
-
-
-
-}
-
-    /// Sets the format to octal.
-    pub fn as_octal(mut self) -> Self { unreachable!() 
-
-
-}
-
-    /// Sets the format to binary.
-    pub fn as_binary(mut self) -> Self { unreachable!() 
-
-
-}
 
     /// Formats `value` as a TOML integer.
     ///
@@ -199,22 +170,3 @@ enum HexCase {
     Lower,
 }
 
-fn write_toml_value<
-    N: Display + fmt::UpperHex + fmt::LowerHex + fmt::Octal + fmt::Binary,
-    W: crate::TomlWrite + ?Sized,
->(
-    value: N,
-    format: &TomlIntegerFormat,
-    writer: &mut W,
-) -> fmt::Result { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}

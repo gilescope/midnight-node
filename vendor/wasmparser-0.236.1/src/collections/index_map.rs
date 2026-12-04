@@ -57,70 +57,18 @@ impl<K, V> IndexMap<K, V> {
         }
     }
 
-    /// Returns an iterator that yields the mutable items in the [`IndexMap`].
-    #[inline]
-    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> { unreachable!() 
 
 
 
-}
-
-    /// Returns an iterator that yields the keys in the [`IndexMap`].
-    #[inline]
-    pub fn keys(&self) -> Keys<'_, K, V> { unreachable!() 
 
 
-
-}
-
-    /// Returns an iterator that yields the values in the [`IndexMap`].
-    #[inline]
-    pub fn values(&self) -> Values<'_, K, V> { unreachable!() 
-
-
-
-}
-
-    /// Returns a mutable iterator that yields the values in the [`IndexMap`].
-    #[inline]
-    pub fn values_mut(&mut self) -> ValuesMut<'_, K, V> { unreachable!() 
-
-
-
-}
-
-    /// Returns the key-value entry at the given `index` if any.
-    #[inline]
-    pub fn get_index(&self, index: usize) -> Option<(&K, &V)> { unreachable!() 
-
-}
-
-    /// Returns the mutable key-value entry at the given `index` if any.
-    #[inline]
-    pub fn get_index_mut(&mut self, index: usize) -> Option<(&K, &mut V)> { unreachable!() 
-
-}
 }
 
 impl<K, V> IndexMap<K, V>
 where
     K: Hash + Eq + Ord + Clone,
 {
-    /// Reserves capacity for at least `additional` more elements to be inserted in the [`IndexMap`].
-    #[inline]
-    pub fn reserve(&mut self, additional: usize) { unreachable!() 
 
-}
-
-    /// Returns true if `key` is contains in the [`IndexMap`].
-    #[inline]
-    pub fn contains_key<Q: ?Sized>(&self, key: &Q) -> bool
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + Ord,
-    { unreachable!() 
-
-}
 
     /// Returns a reference to the value corresponding to the `key`.
     #[inline]
@@ -132,31 +80,7 @@ where
         self.inner.get(key)
     }
 
-    /// Return references to the key-value pair stored for `key`,
-    /// if it is present, else `None`.
-    #[inline]
-    pub fn get_key_value<Q: ?Sized>(&self, key: &Q) -> Option<(&K, &V)>
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + Ord,
-    { unreachable!() 
 
-}
-
-    /// Returns the key-value pair corresponding to the supplied key
-    /// as well as the unique index of the returned key-value pair.
-    ///
-    /// The supplied key may be any borrowed form of the map's key type,
-    /// but the ordering on the borrowed form *must* match the ordering
-    /// on the key type.
-    #[inline]
-    pub fn get_full<Q: ?Sized>(&self, key: &Q) -> Option<(usize, &K, &V)>
-    where
-        K: Borrow<Q> + Ord,
-        Q: Hash + Eq + Ord,
-    { unreachable!() 
-
-}
 
     /// Returns a mutable reference to the value corresponding to the key.
     #[inline]
@@ -198,23 +122,6 @@ where
 
 }
 
-    /// Remove and return the key-value pair equivalent to `key`.
-    ///
-    /// Like [`Vec::swap_remove`], the pair is removed by swapping it with the
-    /// last element of the map and popping it off. **This perturbs
-    /// the position of what used to be the last element!**
-    ///
-    /// Return `None` if `key` is not in map.
-    ///
-    /// [`Vec::swap_remove`]: alloc::vec::Vec::swap_remove
-    #[inline]
-    pub fn swap_remove_entry<Q>(&mut self, key: &Q) -> Option<(K, V)>
-    where
-        K: Borrow<Q>,
-        Q: ?Sized + Hash + Eq + Ord,
-    { unreachable!() 
-
-}
 
     /// Gets the given key's corresponding entry in the [`IndexMap`] for in-place manipulation.
     #[inline]
@@ -364,11 +271,6 @@ where
 
 }
 
-    /// Take ownership of the key.
-    #[inline]
-    pub fn into_key(self) -> K { unreachable!() 
-
-}
 
     /// Sets the value of the entry with the [`VacantEntry`]'s key, and returns a mutable reference to it.
     #[inline]

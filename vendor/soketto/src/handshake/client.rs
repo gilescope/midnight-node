@@ -62,36 +62,10 @@ impl<'a, T: AsyncRead + AsyncWrite + Unpin> Client<'a, T> {
 		}
 	}
 
-	/// Override the buffer to use for request/response handling.
-	pub fn set_buffer(&mut self, b: BytesMut) -> &mut Self { unreachable!() 
 
 
-}
-
-	/// Extract the buffer.
-	pub fn take_buffer(&mut self) -> BytesMut { unreachable!() 
-
-}
-
-	/// Set connection headers to a slice. These headers are not checked for validity,
-	/// the caller of this method is responsible for verification as well as avoiding
-	/// conflicts with internally set headers.
-	pub fn set_headers(&mut self, h: &'a [Header]) -> &mut Self { unreachable!() 
 
 
-}
-
-	/// Add a protocol to be included in the handshake.
-	pub fn add_protocol(&mut self, p: &'a str) -> &mut Self { unreachable!() 
-
-
-}
-
-	/// Add an extension to be included in the handshake.
-	pub fn add_extension(&mut self, e: Box<dyn Extension + Send>) -> &mut Self { unreachable!() 
-
-
-}
 
 	/// Get back all extensions.
 	pub fn drain_extensions(&mut self) -> impl Iterator<Item = Box<dyn Extension + Send>> + '_ {

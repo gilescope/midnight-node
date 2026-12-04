@@ -100,6 +100,3 @@ pub(crate) fn k_tan(mut x: f64, mut y: f64, odd: i32) -> f64 { unreachable!()
 
 }
 
-fn zero_low_word(x: f64) -> f64 { unreachable!() 
-
-}

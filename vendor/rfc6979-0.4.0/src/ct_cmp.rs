@@ -3,32 +3,7 @@
 use crate::{ArrayLength, ByteArray};
 use subtle::{Choice, ConditionallySelectable, ConstantTimeEq};
 
-/// Constant-time equals.
-pub(crate) fn ct_eq<N: ArrayLength<u8>>(a: &ByteArray<N>, b: &ByteArray<N>) -> Choice { unreachable!() 
 
-
-
-
-
-
-
-}
-
-/// Constant-time less than.
-///
-/// Inputs are interpreted as big endian integers.
-pub(crate) fn ct_lt<N: ArrayLength<u8>>(a: &ByteArray<N>, b: &ByteArray<N>) -> Choice { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

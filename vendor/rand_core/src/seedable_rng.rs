@@ -188,19 +188,3 @@ pub trait SeedableRng: Sized {
 }
 }
 
-/// PCG32 generator function
-fn pcg32(state: &mut u64) -> [u8; 4] { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

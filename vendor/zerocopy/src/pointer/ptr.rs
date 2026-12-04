@@ -620,17 +620,6 @@ mod _transitions {
         T: 'a + ?Sized,
         I: Invariants,
     {
-        /// Assumes that `self` satisfies the invariants `H`.
-        ///
-        /// # Safety
-        ///
-        /// The caller promises that `self` satisfies the invariants `H`.
-        unsafe fn assume_invariants<H: Invariants>(self) -> Ptr<'a, T, H> { unreachable!() 
-
-
-
-
-}
 
         /// Helps the type system unify two distinct invariant types which are
         /// actually the same.
@@ -711,37 +700,7 @@ mod _transitions {
 
 }
 
-        /// A shorthand for `self.assume_validity<invariant::Initialized>()`.
-        ///
-        /// # Safety
-        ///
-        /// The caller promises to uphold the safety preconditions of
-        /// `self.assume_validity<invariant::Initialized>()`.
-        #[doc(hidden)]
-        #[must_use]
-        #[inline]
-        pub unsafe fn assume_initialized(
-            self,
-        ) -> Ptr<'a, T, (I::Aliasing, I::Alignment, Initialized)> { unreachable!() 
 
-
-
-}
-
-        /// A shorthand for `self.assume_validity<Valid>()`.
-        ///
-        /// # Safety
-        ///
-        /// The caller promises to uphold the safety preconditions of
-        /// `self.assume_validity<Valid>()`.
-        #[doc(hidden)]
-        #[must_use]
-        #[inline]
-        pub unsafe fn assume_valid(self) -> Ptr<'a, T, (I::Aliasing, I::Alignment, Valid)> { unreachable!() 
-
-
-
-}
 
         /// Checks that `self`'s referent is validly initialized for `T`,
         /// returning a `Ptr` with `Valid` on success.

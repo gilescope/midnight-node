@@ -1522,56 +1522,6 @@ impl<T: TryFrom<u64>> RangedU64ValueParser<T> {
         Self::from(..)
     }
 
-    /// Narrow the supported range
-    pub fn range<B: RangeBounds<u64>>(mut self, range: B) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     fn format_bounds(&self) -> String {
         let mut result = match self.bounds.0 {
@@ -2162,27 +2112,8 @@ pub struct UnknownArgumentValueParser {
 }
 
 impl UnknownArgumentValueParser {
-    /// Suggest an alternative argument
-    pub fn suggest_arg(arg: impl Into<Str>) -> Self { unreachable!() 
 
 
-
-
-}
-
-    /// Provide a general suggestion
-    pub fn suggest(text: impl Into<StyledStr>) -> Self { unreachable!() 
-
-
-
-
-}
-
-    /// Extend the suggestions
-    pub fn and_suggest(mut self, text: impl Into<StyledStr>) -> Self { unreachable!() 
-
-
-}
 }
 
 impl TypedValueParser for UnknownArgumentValueParser {

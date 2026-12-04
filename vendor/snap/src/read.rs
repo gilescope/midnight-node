@@ -327,15 +327,6 @@ impl<R: io::Read> FrameEncoder<R> {
 
 }
 
-    /// Read previously compressed data from `self.dst`, returning the number of
-    /// bytes read. If `self.dst` is empty, returns 0.
-    fn read_from_dst(&mut self, buf: &mut [u8]) -> usize { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<R: io::Read> io::Read for FrameEncoder<R> {
@@ -363,50 +354,6 @@ impl<R: io::Read> io::Read for FrameEncoder<R> {
 }
 
 impl<R: io::Read> Inner<R> {
-    /// Read from `self.r`, and create a new frame, writing it to `dst`, which
-    /// must be at least `MAX_READ_FRAME_ENCODER_BLOCK_SIZE` bytes in size.
-    fn read_frame(&mut self, dst: &mut [u8]) -> io::Result<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<R: fmt::Debug + io::Read> fmt::Debug for FrameEncoder<R> {

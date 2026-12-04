@@ -472,23 +472,6 @@ where
 }
 }
 
-fn parse_bound<T>(ch: char, value: Option<T>) -> Result<Bound<T>, BoxDynError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl<T> Display for PgRange<T>
 where

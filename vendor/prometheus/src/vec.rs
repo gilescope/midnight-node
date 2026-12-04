@@ -59,38 +59,8 @@ impl<T: MetricVecBuilder> MetricVecCore<T> {
         self.get_or_create_metric(h, vals)
     }
 
-    pub fn get_metric_with(&self, labels: &HashMap<&str, &str>) -> Result<T::M> { unreachable!() 
 
 
-
-
-
-
-
-
-}
-
-    pub fn delete_label_values(&self, vals: &[&str]) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    pub fn delete(&self, labels: &HashMap<&str, &str>) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// `reset` deletes all metrics in this vector.
     pub fn reset(&self) { unreachable!() 
@@ -113,45 +83,7 @@ impl<T: MetricVecBuilder> MetricVecCore<T> {
         Ok(h.finish())
     }
 
-    fn hash_labels(&self, labels: &HashMap<&str, &str>) -> Result<u64> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn get_label_values<'a>(&self, labels: &'a HashMap<&str, &str>) -> Result<Vec<&'a str>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     fn get_or_create_metric(&self, hash: u64, label_values: &[&str]) -> Result<T::M> {
         let mut children = self.children.write();
@@ -225,21 +157,6 @@ impl<T: MetricVecBuilder> MetricVec<T> {
         self.v.get_metric_with_label_values(vals)
     }
 
-    /// `get_metric_with` returns the [`Metric`] for the given Labels map (the
-    /// label names must match those of the VariableLabels in Desc). If that label map is
-    /// accessed for the first time, a new [`Metric`] is created. Implications of
-    /// creating a [`Metric`] without using it and keeping the
-    /// [`Metric`] for later use are the same as for GetMetricWithLabelValues.
-    ///
-    /// An error is returned if the number and names of the Labels are inconsistent
-    /// with those of the VariableLabels in Desc.
-    ///
-    /// This method is used for the same purpose as
-    /// `get_metric_with_label_values`. See there for pros and cons of the two
-    /// methods.
-    pub fn get_metric_with(&self, labels: &HashMap<&str, &str>) -> Result<T::M> { unreachable!() 
-
-}
 
     /// `with_label_values` works as `get_metric_with_label_values`, but panics if an error
     /// occurs.
@@ -258,28 +175,7 @@ impl<T: MetricVecBuilder> MetricVec<T> {
         self.get_metric_with_label_values(vals).unwrap()
     }
 
-    /// `with` works as `get_metric_with`, but panics if an error occurs. The method allows
-    /// neat syntax like:
-    ///     httpReqs.with(Labels{"status":"404", "method":"POST"}).inc()
-    pub fn with(&self, labels: &HashMap<&str, &str>) -> T::M { unreachable!() 
 
-}
-
-    /// `remove_label_values` removes the metric where the variable labels are the same
-    /// as those passed in as labels (same order as the VariableLabels in Desc). It
-    /// returns true if a metric was deleted.
-    ///
-    /// It returns an error if the number of label values is not the same as the
-    /// number of VariableLabels in Desc.
-    ///
-    /// Note that for more than one label value, this method is prone to mistakes
-    /// caused by an incorrect order of arguments. Consider delete(labels) as an
-    /// alternative to avoid that type of mistake. For higher label numbers, the
-    /// latter has a much more readable (albeit more verbose) syntax, but it comes
-    /// with a performance overhead (for creating and processing the Labels map).
-    pub fn remove_label_values(&self, vals: &[&str]) -> Result<()> { unreachable!() 
-
-}
 
     /// `remove` removes the metric where the variable labels are the same as those
     /// passed in as labels. It returns true if a metric was deleted.

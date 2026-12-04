@@ -4,30 +4,7 @@ use super::Int;
 use crate::{CheckedSquareRoot, CtOption};
 
 impl<const LIMBS: usize> Int<LIMBS> {
-    /// Perform checked sqrt, returning a [`CtOption`] which `is_some`
-    /// only if the integer is non-negative and the square root is exact.
-    #[must_use]
-    pub fn checked_sqrt(&self) -> CtOption<Self> { unreachable!() 
 
-
-
-
-}
-
-    /// Perform checked sqrt, returning a [`CtOption`] which `is_some`
-    /// only if the integer is non-negative and the square root is exact.
-    ///
-    /// Variable time with respect to `self`.
-    #[must_use]
-    pub fn checked_sqrt_vartime(&self) -> Option<Self> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<const LIMBS: usize> CheckedSquareRoot for Int<LIMBS> {

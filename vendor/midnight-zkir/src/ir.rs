@@ -1283,24 +1283,10 @@ pub struct Model {
 }
 
 impl Model {
-    /// The minimum value of `k` needed for this circuit
-    pub fn k(&self) -> u8 { unreachable!() 
 
-}
-
-    /// The number of rows needed by this circuit, not counting custom gates and lookups
-    pub fn rows(&self) -> usize { unreachable!() 
-
-}
 }
 
 impl IrSource {
-    /// Retrieves a model representation of this circuit.
-    pub fn model(&self) -> Model { unreachable!() 
-
-
-
-}
 
     /// Attempts to parse an arbitrary input as IR.
     pub fn load<R: Read>(reader: R) -> io::Result<Self> { unreachable!() 
@@ -1338,28 +1324,6 @@ impl IrSource {
 
 }
 
-    /// Intended for testing only. This method enables fully controlling the inputs passed to
-    /// proving, to test malicious prover behavior.
-    pub async fn prove_unchecked<R: Rng + CryptoRng>(
-        &self,
-        rng: R,
-        params: &impl ParamsProverProvider,
-        pk: ProverKey<IrSource>,
-        preproc: super::ir_vm::Preprocessed,
-    ) -> Result<Proof> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(feature = "proptest")]

@@ -61,11 +61,6 @@ impl Key {
         self
     }
 
-    /// While creating the `Key`, add `Decor` to it for the line entry
-    pub fn with_leaf_decor(mut self, decor: Decor) -> Self { unreachable!() 
-
-
-}
 
     /// While creating the `Key`, add `Decor` to it for between dots
     pub fn with_dotted_decor(mut self, decor: Decor) -> Self {
@@ -118,15 +113,7 @@ impl Key {
         &mut self.dotted_decor
     }
 
-    /// Returns the surrounding whitespace for the line entry
-    pub fn leaf_decor(&self) -> &Decor { unreachable!() 
 
-}
-
-    /// Returns the surrounding whitespace for between dots
-    pub fn dotted_decor(&self) -> &Decor { unreachable!() 
-
-}
 
     /// The location within the original document
     ///
@@ -310,10 +297,6 @@ impl KeyMut<'_> {
 
 }
 
-    /// Returns the raw representation, if available.
-    pub fn as_repr(&self) -> Option<&Repr> { unreachable!() 
-
-}
 
     /// Returns the default raw representation.
     #[cfg(feature = "display")]
@@ -337,15 +320,7 @@ impl KeyMut<'_> {
         self.key.dotted_decor_mut()
     }
 
-    /// Returns the surrounding whitespace for the line entry
-    pub fn leaf_decor(&self) -> &Decor { unreachable!() 
 
-}
-
-    /// Returns the surrounding whitespace for between dots
-    pub fn dotted_decor(&self) -> &Decor { unreachable!() 
-
-}
 
     /// Auto formats the key.
     pub fn fmt(&mut self) { unreachable!() 

@@ -36,49 +36,9 @@ where
 }
 
 impl<R: Reader> DebugMacinfo<R> {
-    /// Look up a macro reference the `.debug_macinfo` section by DebugMacinfoOffset.
-    ///
-    /// A macinfo offset points to a list of macro information entries in the `.debug_macinfo` section.
-    /// To handle this, the function returns an iterator.
-    ///
-    /// ```
-    /// use gimli::{DebugMacinfo, DebugMacinfoOffset, LittleEndian};
-    ///
-    /// # fn main() -> Result<(), gimli::Error> {
-    /// # let buf = [1, 0, 95, 95, 83, 84, 68, 67, 95, 95, 32, 49, 0, 0];
-    /// # let offset = DebugMacinfoOffset(0);
-    /// # let read_section_somehow = || &buf;
-    /// # let debug_macinfo_offset_somehow = || offset;
-    /// let debug_macinfo = DebugMacinfo::new(read_section_somehow(), LittleEndian);
-    /// let mut iter = debug_macinfo.get_macinfo(debug_macinfo_offset_somehow())?;
-    /// while let Some(macinfo) = iter.next()? {
-    ///     println!("Found macro info {:?}", macinfo);
-    /// }
-    /// # Ok(()) }
-    /// ```
-    pub fn get_macinfo(&self, offset: DebugMacinfoOffset<R::Offset>) -> Result<MacroIter<R>> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl<T> DebugMacinfo<T> {
-    /// Create a `DebugMacinfo` section that references the data in `self`.
-    ///
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// Used by `DwarfSections::borrow`.
-    pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugMacinfo<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-}
 }
 
 impl<R> Section<R> for DebugMacinfo<R> {
@@ -129,50 +89,9 @@ where
 }
 
 impl<R: Reader> DebugMacro<R> {
-    /// Look up a macro reference the `.debug_macinfo` section by DebugMacroOffset.
-    ///
-    /// A macinfo offset points to a list of macro information entries in the `.debug_macinfo` section.
-    /// To handle this, the function returns an iterator.
-    ///
-    /// ```
-    /// use gimli::{DebugMacro, DebugMacroOffset, LittleEndian};
-    ///
-    /// # fn main() -> Result<(), gimli::Error> {
-    /// # let buf = [0x05, 0x00, 0x00, 0x01, 0x00, 0x5f, 0x5f, 0x53, 0x54, 0x44, 0x43, 0x5f, 0x5f, 0x20, 0x31, 0x00, 0x00];
-    /// # let offset = DebugMacroOffset(0);
-    /// # let read_section_somehow = || &buf;
-    /// # let debug_macro_offset_somehow = || offset;
-    /// let debug_macro = DebugMacro::new(read_section_somehow(), LittleEndian);
-    /// let mut iter = debug_macro.get_macros(debug_macro_offset_somehow())?;
-    /// while let Some(cur_macro) = iter.next()? {
-    ///     println!("Found macro info {:?}", cur_macro);
-    /// }
-    /// # Ok(()) }
-    /// ```
-    pub fn get_macros(&self, offset: DebugMacroOffset<R::Offset>) -> Result<MacroIter<R>> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T> DebugMacro<T> {
-    /// Create a `DebugMacro` section that references the data in `self`.
-    ///
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// Used by `DwarfSections::borrow`.
-    pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugMacro<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-}
 }
 
 impl<R> Section<R> for DebugMacro<R> {

@@ -281,42 +281,6 @@ impl<T: Zkir> InnerProverKey<T> {
 }
 
 impl<T: Zkir> ProverKey<T> {
-    /// Initializes the lazy prover key
-    pub fn init(&self) -> Result<Arc<MidnightPK<T>>, ProvingError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     
 
@@ -521,11 +485,6 @@ impl Serializable for VerifierKey {
 }
 
 impl VerifierKey {
-    /// Initializes the lazy verifier key
-    pub fn init(&self) -> Result<(), VerifyingError> { unreachable!() 
-
-
-}
 
     // warning! This grabs the lock! Make sure to drop the result before re-running!
     #[allow(dead_code)] // Some features don't try to initialize
@@ -588,32 +547,6 @@ impl VerifierKey {
 
 }
 
-    /// Checks a sequence of proofs against their corresponding statements and verifier keys
-    pub fn batch_verify<
-        'a,
-        F: Iterator<Item = Fr>,
-        V: Iterator<Item = (&'a VerifierKey, &'a Proof, F)>,
-    >(
-        params: &ParamsVerifier,
-        parts: V,
-    ) -> Result<(), VerifyingError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Mocks the checking of a sequence of proofs against a statement
     ///
@@ -743,46 +676,7 @@ pub struct ProofPreimage {
 tag_enforcement_test!(ProofPreimage);
 
 impl ProofPreimage {
-    /// Runs witness generation and checks for correctness without generating a
-    /// proof
-    #[allow(unused_variables)]
-    pub fn check(&self, ir: &impl Zkir) -> Result<Vec<Option<usize>>, ProvingError> { unreachable!() 
 
-}
-
-    /// Carries out the actual proving of the proof preimage.
-    #[allow(unreachable_code, unused_variables)]
-    pub async fn prove<Z: Zkir>(
-        &self,
-        rng: impl Rng + CryptoRng,
-        params: &impl ParamsProverProvider,
-        resolver: &impl Resolver,
-    ) -> Result<(Proof, Vec<Option<usize>>), ProvingError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl PartialEq for VerifierKey {

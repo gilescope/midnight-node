@@ -118,11 +118,6 @@ impl<const LIMBS: usize> Int<LIMBS> {
         self.0.as_mut_words()
     }
 
-    /// Borrow the inner limbs as a mutable slice of [`Word`]s.
-    #[deprecated(since = "0.7.0", note = "please use `as_mut_words` instead")]
-    pub fn as_words_mut(&mut self) -> &mut [Word] { unreachable!() 
-
-}
 
     /// Borrow the limbs of this [`Int`].
     #[must_use]

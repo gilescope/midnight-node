@@ -122,10 +122,6 @@ impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> ConstMontyForm<MOD, LIMBS
         &self.montgomery_form
     }
 
-    /// Mutably access the `ConstMontyForm` value in Montgomery form.
-    pub fn as_montgomery_mut(&mut self) -> &mut Uint<LIMBS> { unreachable!() 
-
-}
 
     /// Create a `ConstMontyForm` from a value in Montgomery form.
     #[must_use]

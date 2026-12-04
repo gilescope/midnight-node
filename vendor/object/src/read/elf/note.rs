@@ -116,32 +116,9 @@ where
 }
 
 impl<'data, Elf: FileHeader> Note<'data, Elf> {
-    /// Return the `n_type` field of the `NoteHeader`.
-    ///
-    /// The meaning of this field is determined by `name`.
-    pub fn n_type(&self, endian: Elf::Endian) -> u32 { unreachable!() 
 
-}
 
-    /// Return the `n_namesz` field of the `NoteHeader`.
-    pub fn n_namesz(&self, endian: Elf::Endian) -> u32 { unreachable!() 
 
-}
-
-    /// Return the `n_descsz` field of the `NoteHeader`.
-    pub fn n_descsz(&self, endian: Elf::Endian) -> u32 { unreachable!() 
-
-}
-
-    /// Return the bytes for the name field following the `NoteHeader`.
-    ///
-    /// This field is usually a string including one or more trailing null bytes
-    /// (but it is not required to be).
-    ///
-    /// The length of this field is given by `n_namesz`.
-    pub fn name_bytes(&self) -> &'data [u8] { unreachable!() 
-
-}
 
     /// Return the bytes for the name field following the `NoteHeader`,
     /// excluding all trailing null bytes.
@@ -153,31 +130,7 @@ impl<'data, Elf: FileHeader> Note<'data, Elf> {
         name
     }
 
-    /// Return the bytes for the desc field following the `NoteHeader`.
-    ///
-    /// The length of this field is given by `n_descsz`. The meaning
-    /// of this field is determined by `name` and `n_type`.
-    pub fn desc(&self) -> &'data [u8] { unreachable!() 
 
-}
-
-    /// Return an iterator for properties if this note's type is [`elf::NT_GNU_PROPERTY_TYPE_0`].
-    pub fn gnu_properties(
-        &self,
-        endian: Elf::Endian,
-    ) -> Option<GnuPropertyIterator<'data, Elf::Endian>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A trait for generic access to [`elf::NoteHeader32`] and [`elf::NoteHeader64`].
@@ -280,23 +233,6 @@ pub struct GnuProperty<'data> {
 }
 
 impl<'data> GnuProperty<'data> {
-    /// Return the property type.
-    ///
-    /// This is one of the `GNU_PROPERTY_*` constants.
-    pub fn pr_type(&self) -> u32 { unreachable!() 
-
-}
-
-    /// Return the property data.
-    pub fn pr_data(&self) -> &'data [u8] { unreachable!() 
-
-}
-
-    /// Parse the property data as an unsigned 32-bit integer.
-    pub fn data_u32<E: endian::Endian>(&self, endian: E) -> read::Result<u32> { unreachable!() 
 
 
-
-
-}
 }

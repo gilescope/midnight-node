@@ -112,27 +112,13 @@ where
 
 }
 
-    #[must_use]
-    pub fn new_with_degree(degree: u8) -> HashTrieSet<T> { unreachable!() 
-
-}
 }
 
 impl<T> HashTrieSetSync<T>
 where
     T: Eq + Hash,
 {
-    #[must_use]
-    pub fn new_sync() -> HashTrieSetSync<T> { unreachable!() 
 
-
-
-}
-
-    #[must_use]
-    pub fn new_with_degree_sync(degree: u8) -> HashTrieSetSync<T> { unreachable!() 
-
-}
 }
 
 impl<T, P, H: BuildHasher> HashTrieSet<T, P, H>
@@ -141,29 +127,13 @@ where
     H: Clone,
     P: SharedPointerKind,
 {
-    #[must_use]
-    pub fn new_with_hasher_with_ptr_kind(hasher_builder: H) -> HashTrieSet<T, P, H> { unreachable!() 
 
-}
-
-    #[must_use]
-    pub fn new_with_hasher_and_degree_and_ptr_kind(
-        hasher_builder: H,
-        degree: u8,
-    ) -> HashTrieSet<T, P, H> { unreachable!() 
-
-
-
-}
 
     #[must_use]
     pub fn insert(&self, v: T) -> HashTrieSet<T, P, H> { unreachable!() 
 
 }
 
-    pub fn insert_mut(&mut self, v: T) { unreachable!() 
-
-}
 
     #[must_use]
     pub fn remove<V: ?Sized>(&self, v: &V) -> HashTrieSet<T, P, H>
@@ -174,13 +144,6 @@ where
 
 }
 
-    pub fn remove_mut<V: ?Sized>(&mut self, v: &V) -> bool
-    where
-        T: Borrow<V>,
-        V: Hash + Eq,
-    { unreachable!() 
-
-}
 
     #[must_use]
     pub fn get<V: ?Sized>(&self, v: &V) -> Option<&T>
@@ -191,50 +154,11 @@ where
 
 }
 
-    #[must_use]
-    pub fn contains<V: ?Sized>(&self, v: &V) -> bool
-    where
-        T: Borrow<V>,
-        V: Hash + Eq,
-    { unreachable!() 
-
-}
-
-    #[must_use]
-    pub fn is_disjoint<HO: BuildHasher + Clone>(&self, other: &HashTrieSet<T, P, HO>) -> bool { unreachable!() 
-
-}
-
-    /// Test whether the two sets refer to the same content in memory.
-    ///
-    /// This would return true if you’re comparing a set to itself,
-    /// or if you’re comparing a set to a fresh clone of itself.
-    pub fn ptr_eq<PO: SharedPointerKind, HO: BuildHasher + Clone>(
-        &self,
-        other: &HashTrieSet<T, PO, HO>,
-    ) -> bool { unreachable!() 
-
-}
-
-    #[must_use]
-    pub fn is_subset<HO: BuildHasher + Clone>(&self, other: &HashTrieSet<T, P, HO>) -> bool { unreachable!() 
 
 
 
 
 
-}
-
-    #[must_use]
-    pub fn is_superset<HO: BuildHasher + Clone>(&self, other: &HashTrieSet<T, P, HO>) -> bool { unreachable!() 
-
-}
-
-    #[must_use]
-    #[inline]
-    pub fn size(&self) -> usize { unreachable!() 
-
-}
 
     #[must_use]
     #[inline]

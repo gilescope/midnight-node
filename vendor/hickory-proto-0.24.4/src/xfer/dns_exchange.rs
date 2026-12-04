@@ -34,22 +34,6 @@ pub struct DnsExchange {
 }
 
 impl DnsExchange {
-    /// Initializes a TcpStream with an existing tcp::TcpStream.
-    ///
-    /// This is intended for use with a TcpListener and Incoming.
-    ///
-    /// # Arguments
-    ///
-    /// * `stream` - the established IO stream for communication
-    pub fn from_stream<S, TE>(stream: S) -> (Self, DnsExchangeBackground<S, TE>)
-    where
-        S: DnsRequestSender + 'static + Send + Unpin,
-    { unreachable!() 
-
-
-
-
-}
 
     /// Wraps a stream where a sender and receiver have already been established
     pub fn from_stream_with_receiver<S, TE>(

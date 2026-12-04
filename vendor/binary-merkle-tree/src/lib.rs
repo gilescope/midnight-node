@@ -56,22 +56,6 @@ where
 	merkelize::<H, _, _>(iter, &mut ()).into()
 }
 
-/// Construct a root hash of a Binary Merkle Tree created from given leaves.
-///
-/// This is a raw version of the [`merkle_root`] function that expects the hashes of the leaves and
-/// not the leaves itself.
-///
-/// See crate-level docs for details about Merkle Tree construction.
-///
-/// In case an empty list of leaves is passed the function returns a 0-filled hash.
-pub fn merkle_root_raw<H, I>(leaves: I) -> H::Out
-where
-	H: Hasher,
-	H::Out: Default + AsRef<[u8]>,
-	I: IntoIterator<Item = H::Out>,
-{ unreachable!() 
-
-}
 
 fn merkelize<H, V, I>(leaves: I, visitor: &mut V) -> H::Out
 where
@@ -148,14 +132,6 @@ impl<T> Visitor<T> for () {
 	fn visit(&mut self, _index: u32, _left: &Option<T>, _right: &Option<T>) {}
 }
 
-/// Maximum number of nodes in a single-leaf proof, i.e. `ceil(log2(number_of_leaves))`.
-fn proof_capacity(number_of_leaves: u32) -> usize { unreachable!() 
-
-
-
-
-
-}
 
 /// The struct collects a proof for single leaf.
 struct ProofCollection<T> {
@@ -237,53 +213,6 @@ where
 
 }
 
-/// Construct a Merkle Proof for leaves given by indices.
-///
-/// This is a raw version of the [`merkle_proof`] function that expects the hashes of the leaves and
-/// not the leaves itself.
-///
-/// The function constructs a (partial) Merkle Tree first and stores all elements required
-/// to prove requested item (leaf) given the root hash.
-///
-/// Both the Proof and the Root Hash is returned.
-///
-/// # Panic
-///
-/// The function will panic if given `leaf_index` is greater than the number of leaves.
-pub fn merkle_proof_raw<H, I>(leaves: I, leaf_index: u32) -> MerkleProof<H::Out, H::Out>
-where
-	H: Hasher,
-	H::Out: Default + Copy + AsRef<[u8]>,
-	I: IntoIterator<Item = H::Out>,
-	I::IntoIter: ExactSizeIterator,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Leaf node for proof verification.
 ///
@@ -303,63 +232,6 @@ impl<'a, H, T: AsRef<[u8]>> From<&'a T> for Leaf<'a, H> {
 }
 }
 
-/// Verify Merkle Proof correctness versus given root hash.
-///
-/// The proof is NOT expected to contain leaf hash as the first
-/// element, but only all adjacent nodes required to eventually by process of
-/// concatenating and hashing end up with given root hash.
-///
-/// The proof must not contain the root hash.
-pub fn verify_proof<'a, H, P, L>(
-	root: &'a H::Out,
-	proof: P,
-	number_of_leaves: u32,
-	leaf_index: u32,
-	leaf: L,
-) -> bool
-where
-	H: Hasher,
-	H::Out: PartialEq + AsRef<[u8]>,
-	P: IntoIterator<Item = H::Out>,
-	L: Into<Leaf<'a, H::Out>>,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Processes a single row (layer) of a tree by taking pairs of elements,
 /// concatenating them, hashing and placing into resulting vector.

@@ -26,23 +26,9 @@ impl<K: Eq + Hash, V> LruCache<K, V> {
         }
     }
 
-    /// Create a new unbounded `LruCache` that does not automatically evict entries.
-    ///
-    /// A simple convenience method that is equivalent to `LruCache::new(usize::MAX)`
-    #[inline]
-    pub fn new_unbounded() -> Self { unreachable!() 
-
-}
 }
 
 impl<K, V, S> LruCache<K, V, S> {
-    #[inline]
-    pub fn with_hasher(capacity: usize, hash_builder: S) -> Self { unreachable!() 
-
-
-
-
-}
 
     #[inline]
     pub fn capacity(&self) -> usize {
@@ -69,10 +55,6 @@ impl<K, V, S> LruCache<K, V, S> {
 
 }
 
-    #[inline]
-    pub fn iter_mut(&mut self) -> IterMut<K, V> { unreachable!() 
-
-}
 
     #[inline]
     pub fn drain(&mut self) -> Drain<K, V> { unreachable!() 
@@ -116,16 +98,6 @@ where
 
 }
 
-    /// Get the value for the given key mutably, *without* marking the value as recently used and
-    /// moving it to the back of the LRU list.
-    #[inline]
-    pub fn peek_mut<Q>(&mut self, k: &Q) -> Option<&mut V>
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
-
-}
 
     /// Retrieve the given key, marking it as recently used and moving it to the back of the LRU
     /// list.
@@ -169,27 +141,7 @@ where
 
 }
 
-    /// The constructed raw entry is never automatically moved to the back of the LRU list.  By
-    /// calling `Entry::to_back` / `Entry::to_front` you can manually control the position of this
-    /// entry in the LRU list.
-    #[inline]
-    pub fn raw_entry(&self) -> RawEntryBuilder<'_, K, V, S> { unreachable!() 
 
-}
-
-    /// If the constructed raw entry is vacant, it will always have room to insert a single value.
-    /// By using the raw entry API, you can exceed the configured capacity by 1.
-    ///
-    /// The constructed raw entry is never automatically moved to the back of the LRU list.  By
-    /// calling `Entry::to_back` / `Entry::to_front` you can manually control the position of this
-    /// entry in the LRU list.
-    #[inline]
-    pub fn raw_entry_mut(&mut self) -> RawEntryBuilderMut<'_, K, V, S> { unreachable!() 
-
-
-
-
-}
 
     #[inline]
     pub fn remove<Q>(&mut self, k: &Q) -> Option<V>
@@ -200,26 +152,7 @@ where
         self.map.remove(k)
     }
 
-    #[inline]
-    pub fn remove_entry<Q>(&mut self, k: &Q) -> Option<(K, V)>
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq + ?Sized,
-    { unreachable!() 
 
-}
-
-    /// Set the new cache capacity for the `LruCache`.
-    ///
-    /// If there are more entries in the `LruCache` than the new capacity will allow, they are
-    /// removed.
-    #[inline]
-    pub fn set_capacity(&mut self, capacity: usize) { unreachable!() 
-
-
-
-
-}
 
     /// Remove the least recently used entry and return it.
     ///

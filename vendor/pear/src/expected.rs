@@ -75,9 +75,6 @@ impl<Token, Slice> Expected<Token, Slice> {
 }
 
 impl<T: ToOwned, S: ?Sized + ToOwned> Expected<T, &S> {
-    pub fn into_owned(self) -> Expected<T::Owned, S::Owned> { unreachable!() 
-
-}
 }
 
 impl<T, S> From<String> for Expected<T, S> {

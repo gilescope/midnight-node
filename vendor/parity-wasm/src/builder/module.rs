@@ -179,42 +179,6 @@ impl<F> ModuleBuilder<F>
 where
 	F: Invoke<elements::Module>,
 {
-	/// New module builder with bound callback
-	pub fn with_callback(callback: F) -> Self { unreachable!() 
-
-}
-
-	/// Builder from raw module
-	pub fn with_module(mut self, module: elements::Module) -> Self { unreachable!() 
-
-
-}
-
-	/// Fill module with sections from iterator
-	pub fn with_sections<I>(mut self, sections: I) -> Self
-	where
-		I: IntoIterator<Item = elements::Section>,
-	{ unreachable!() 
-
-
-}
-
-	/// Add additional section
-	pub fn with_section(mut self, section: elements::Section) -> Self { unreachable!() 
-
-
-}
-
-	/// Binds to the type section, creates additional types when required
-	pub fn with_signatures(mut self, bindings: code::SignatureBindings) -> Self { unreachable!() 
-
-
-}
-
-	/// Push stand-alone function definition, creating sections, signature and code blocks
-	/// in corresponding sections.
-	/// `FunctionDefinition` can be build using `builder::function` builder
-	pub fn push_function(&mut self, func: code::FunctionDefinition) -> CodeLocation { unreachable!() 
 
 
 
@@ -223,51 +187,6 @@ where
 
 
 
-
-
-
-
-
-
-
-}
-
-	/// Push linear memory region
-	pub fn push_memory(&mut self, mut memory: memory::MemoryDefinition) -> u32 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Push table
-	pub fn push_table(&mut self, mut table: table::TableDefinition) -> u32 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Push global.
-	pub fn push_global(&mut self, global: elements::GlobalEntry) -> u32 { unreachable!() 
-
-
-
-}
 
 	
 
@@ -286,64 +205,23 @@ where
 
 
 
-	/// Push one function signature, returning it's calling index.
-	/// Can create corresponding type in type section.
-	pub fn push_signature(&mut self, signature: code::Signature) -> u32 { unreachable!() 
-
-}
-
-	/// Push signatures in the module, returning corresponding indices of pushed signatures
-	pub fn push_signatures(&mut self, signatures: code::SignatureBindings) -> Vec<u32> { unreachable!() 
-
-}
-
-	/// Push import entry to module. Note that this does not update calling indices in
-	/// function bodies.
-	pub fn push_import(&mut self, import: elements::ImportEntry) -> u32 { unreachable!() 
 
 
 
-
-
-}
-
-	/// Push export entry to module.
-	pub fn push_export(&mut self, export: elements::ExportEntry) -> u32 { unreachable!() 
-
-
-}
 
 	/// Add new function using dedicated builder
 	pub fn function(self) -> FunctionBuilder<Self> { unreachable!() 
 
 }
 
-	/// Add new linear memory using dedicated builder
-	pub fn memory(self) -> MemoryBuilder<Self> { unreachable!() 
-
-}
 
 	/// Add new table using dedicated builder
 	pub fn table(self) -> TableBuilder<Self> { unreachable!() 
 
 }
 
-	/// Define functions section
-	pub fn functions(self) -> SignaturesBuilder<Self> { unreachable!() 
-
-}
-
-	/// With inserted export entry
-	pub fn with_export(mut self, entry: elements::ExportEntry) -> Self { unreachable!() 
 
 
-}
-
-	/// With inserted import entry
-	pub fn with_import(mut self, entry: elements::ImportEntry) -> Self { unreachable!() 
-
-
-}
 
 	/// Import entry builder
 	/// # Examples
@@ -364,17 +242,7 @@ where
 
 }
 
-	/// With global variable
-	pub fn with_global(mut self, global: elements::GlobalEntry) -> Self { unreachable!() 
 
-
-}
-
-	/// With table
-	pub fn with_table(mut self, table: elements::TableType) -> Self { unreachable!() 
-
-
-}
 
 	/// Export entry builder
 	/// # Examples
@@ -418,16 +286,7 @@ where
 
 }
 
-	/// Add data segment to the builder
-	pub fn with_data_segment(mut self, segment: elements::DataSegment) -> Self { unreachable!() 
 
-
-}
-
-	/// Data entry builder
-	pub fn data(self) -> data::DataSegmentBuilder<Self> { unreachable!() 
-
-}
 
 	/// Build module (final step)
 	pub fn build(self) -> F::Result { unreachable!() 

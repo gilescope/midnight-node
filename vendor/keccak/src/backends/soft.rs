@@ -104,64 +104,6 @@ macro_rules! unroll24 {
     };
 }
 
-/// Generic Keccak-p sponge function.
-///
-/// # Panics
-/// If the `ROUNDS` is greater than `L::KECCAK_F_ROUND_COUNT`.
-#[allow(non_upper_case_globals, unused_assignments)]
-pub(crate) fn keccak_p<L: LaneSize, const ROUNDS: usize>(state: &mut [L; PLEN]) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Default backend based on software implementation.
 pub(crate) struct Backend;

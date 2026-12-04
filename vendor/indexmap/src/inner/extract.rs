@@ -6,26 +6,6 @@ use crate::util::simplify_range;
 use core::ops::RangeBounds;
 
 impl<K, V> Core<K, V> {
-    #[track_caller]
-    pub(crate) fn extract<R>(&mut self, range: R) -> ExtractCore<'_, K, V>
-    where
-        R: RangeBounds<usize>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 pub(crate) struct ExtractCore<'a, K, V> {
@@ -71,36 +51,6 @@ impl<K, V> Drop for ExtractCore<'_, K, V> {
 }
 
 impl<K, V> ExtractCore<'_, K, V> {
-    pub(crate) fn extract_if<F>(&mut self, mut pred: F) -> Option<Bucket<K, V>>
-    where
-        F: FnMut(&mut Bucket<K, V>) -> bool,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub(crate) fn remaining(&self) -> usize { unreachable!() 
 

@@ -57,87 +57,11 @@ impl<S: UdpSocket + Send + 'static> UdpClientStream<S, NoopMessageFinalizer> {
 
 }
 
-    /// Constructs a new UdpStream for a client to the specified SocketAddr.
-    ///
-    /// # Arguments
-    ///
-    /// * `name_server` - the IP and Port of the DNS server to connect to
-    /// * `timeout` - connection timeout
-    pub fn with_timeout(
-        name_server: SocketAddr,
-        timeout: Duration,
-    ) -> UdpClientConnect<S, NoopMessageFinalizer> { unreachable!() 
 
-}
-
-    /// Constructs a new UdpStream for a client to the specified SocketAddr.
-    ///
-    /// # Arguments
-    ///
-    /// * `name_server` - the IP and Port of the DNS server to connect to
-    /// * `bind_addr` - the IP and port to connect from
-    /// * `timeout` - connection timeout
-    pub fn with_bind_addr_and_timeout(
-        name_server: SocketAddr,
-        bind_addr: Option<SocketAddr>,
-        timeout: Duration,
-    ) -> UdpClientConnect<S, NoopMessageFinalizer> { unreachable!() 
-
-}
 }
 
 impl<S: UdpSocket + Send + 'static, MF: MessageFinalizer> UdpClientStream<S, MF> {
-    /// Constructs a new UdpStream for a client to the specified SocketAddr.
-    ///
-    /// # Arguments
-    ///
-    /// * `name_server` - the IP and Port of the DNS server to connect to
-    /// * `timeout` - connection timeout
-    pub fn with_timeout_and_signer(
-        name_server: SocketAddr,
-        timeout: Duration,
-        signer: Option<Arc<MF>>,
-    ) -> UdpClientConnect<S, MF> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Constructs a new UdpStream for a client to the specified SocketAddr.
-    ///
-    /// # Arguments
-    ///
-    /// * `name_server` - the IP and Port of the DNS server to connect to
-    /// * `timeout` - connection timeout
-    /// * `bind_addr` - the IP address and port to connect from
-    pub fn with_timeout_and_signer_and_bind_addr(
-        name_server: SocketAddr,
-        timeout: Duration,
-        signer: Option<Arc<MF>>,
-        bind_addr: Option<SocketAddr>,
-    ) -> UdpClientConnect<S, MF> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<S: DnsUdpSocket + Send, MF: MessageFinalizer> UdpClientStream<S, MF> {

@@ -38,38 +38,9 @@ impl UtcTime {
     /// Maximum year that can be represented as a `UTCTime`.
     pub const MAX_YEAR: u16 = 2049;
 
-    /// Create a [`UtcTime`] from a [`DateTime`].
-    ///
-    /// # Errors
-    /// Returns [`Error`] in the event `datetime` has a year that exceeds [`UtcTime::MAX_YEAR`].
-    pub fn from_date_time(datetime: DateTime) -> Result<Self> { unreachable!() 
 
 
 
-
-
-}
-
-    /// Convert this [`UtcTime`] into a [`DateTime`].
-    #[must_use]
-    pub fn to_date_time(&self) -> DateTime { unreachable!() 
-
-}
-
-    /// Create a new [`UtcTime`] given a [`Duration`] since `UNIX_EPOCH`
-    /// (a.k.a. "Unix time")
-    ///
-    /// # Errors
-    /// If [`DateTime`] couldn't be created from `unix_duration` successfully.
-    pub fn from_unix_duration(unix_duration: Duration) -> Result<Self> { unreachable!() 
-
-}
-
-    /// Get the duration of this timestamp since `UNIX_EPOCH`.
-    #[must_use]
-    pub fn to_unix_duration(&self) -> Duration { unreachable!() 
-
-}
 
     /// Instantiate from [`SystemTime`].
     ///

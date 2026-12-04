@@ -44,61 +44,6 @@ impl<'a> Arcs<'a> {
 
 }
 
-    /// Try to parse the next arc in this OID.
-    ///
-    /// This method is fallible so it can be used as a first pass to determine
-    /// that the arcs in the OID are well-formed.
-    pub(crate) fn try_next(&mut self) -> Result<Option<Arc>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a> Iterator for Arcs<'a> {

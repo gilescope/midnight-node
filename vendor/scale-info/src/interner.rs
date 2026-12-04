@@ -50,14 +50,6 @@ pub struct UntrackedSymbol<T> {
 }
 
 impl<T> UntrackedSymbol<T> {
-    /// Returns the index to the symbol in the interner table.
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn id(&self) -> u32 { unreachable!() 
-
-}
 }
 
 impl<T> From<u32> for UntrackedSymbol<T> {
@@ -199,20 +191,7 @@ where
 
 }
 
-    /// Resolves the original element given its associated symbol or
-    /// returns `None` if it has not been interned yet.
-    pub fn resolve(&self, sym: Symbol<T>) -> Option<&T> { unreachable!() 
 
-
-
-
-
-}
-
-    /// Returns the ordered sequence of interned elements.
-    pub fn elements(&self) -> &[T] { unreachable!() 
-
-}
 }
 
 #[cfg(test)]

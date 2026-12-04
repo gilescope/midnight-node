@@ -1016,16 +1016,6 @@ pub struct PrefixIterator<T, OnRemoval = ()> {
 }
 
 impl<T, OnRemoval1> PrefixIterator<T, OnRemoval1> {
-	/// Converts to the same iterator but with the different 'OnRemoval' type
-	pub fn convert_on_removal<OnRemoval2>(self) -> PrefixIterator<T, OnRemoval2> { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 /// Trait for specialising on removal logic of [`PrefixIterator`].
@@ -1062,20 +1052,8 @@ impl<T, OnRemoval> PrefixIterator<T, OnRemoval> {
 
 }
 
-	/// Get the last key that has been iterated upon and return it.
-	pub fn last_raw_key(&self) -> &[u8] { unreachable!() 
 
-}
 
-	/// Get the prefix that is being iterated upon for this iterator and return it.
-	pub fn prefix(&self) -> &[u8] { unreachable!() 
-
-}
-
-	/// Set the key that the iterator should start iterating after.
-	pub fn set_last_raw_key(&mut self, previous_key: Vec<u8>) { unreachable!() 
-
-}
 
 	/// Mutate this iterator into a draining iterator; items iterated are removed from storage.
 	pub fn drain(mut self) -> Self { unreachable!() 
@@ -1158,20 +1136,8 @@ impl<T> KeyPrefixIterator<T> {
 
 }
 
-	/// Get the last key that has been iterated upon and return it.
-	pub fn last_raw_key(&self) -> &[u8] { unreachable!() 
 
-}
 
-	/// Get the prefix that is being iterated upon for this iterator and return it.
-	pub fn prefix(&self) -> &[u8] { unreachable!() 
-
-}
-
-	/// Set the key that the iterator should start iterating after.
-	pub fn set_last_raw_key(&mut self, previous_key: Vec<u8>) { unreachable!() 
-
-}
 
 	/// Mutate this iterator into a draining iterator; items iterated are removed from storage.
 	pub fn drain(mut self) -> Self { unreachable!() 
@@ -1237,56 +1203,9 @@ impl<T> ChildTriePrefixIterator<T> {
 }
 
 impl<T: Decode + Sized> ChildTriePrefixIterator<(Vec<u8>, T)> {
-	/// Construct iterator to iterate over child trie items in `child_info` with the prefix
-	/// `prefix`.
-	///
-	/// NOTE: Iterator with [`Self::drain`] will remove any value who failed to decode
-	pub fn with_prefix(child_info: &ChildInfo, prefix: &[u8]) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<K: Decode + Sized, T: Decode + Sized> ChildTriePrefixIterator<(K, T)> {
-	/// Construct iterator to iterate over child trie items in `child_info` with the prefix
-	/// `prefix`.
-	///
-	/// NOTE: Iterator with [`Self::drain`] will remove any key or value who failed to decode
-	pub fn with_prefix_over_key<H: ReversibleStorageHasher>(
-		child_info: &ChildInfo,
-		prefix: &[u8],
-	) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T> Iterator for ChildTriePrefixIterator<T> {

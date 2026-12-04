@@ -58,23 +58,7 @@ where
         infinity: 0,
     };
 
-    /// Is this point the point at infinity?
-    pub fn is_identity(&self) -> Choice { unreachable!() 
 
-}
-
-    /// Conditionally negate [`AffinePoint`] for use with point compaction.
-    fn to_compact(self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<C> AffineCoordinates for AffinePoint<C>

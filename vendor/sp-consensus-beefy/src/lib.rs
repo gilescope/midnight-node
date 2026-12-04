@@ -416,16 +416,6 @@ pub struct ForkVotingProof<Header: HeaderT, Id: RuntimeAppPublic, AncestryProof>
 }
 
 impl<Header: HeaderT, Id: RuntimeAppPublic> ForkVotingProof<Header, Id, OpaqueValue> {
-	/// Try to decode the `AncestryProof`.
-	pub fn try_into<AncestryProof: Decode>(
-		self,
-	) -> Option<ForkVotingProof<Header, Id, AncestryProof>> { unreachable!() 
-
-
-
-
-
-}
 }
 
 /// Proof showing that an authority voted for a future block.

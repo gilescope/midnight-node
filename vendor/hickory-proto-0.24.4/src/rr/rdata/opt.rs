@@ -182,11 +182,6 @@ impl OPT {
         Self { options }
     }
 
-    #[deprecated(note = "Please use as_ref() or as_mut() for shared/mutable references")]
-    /// The entire map of options
-    pub fn options(&self) -> &HashMap<EdnsCode, EdnsOption> { unreachable!() 
-
-}
 
     /// Get a single option based on the code
     pub fn get(&self, code: EdnsCode) -> Option<&EdnsOption> { unreachable!() 

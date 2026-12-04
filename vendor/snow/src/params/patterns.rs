@@ -237,10 +237,6 @@ impl HandshakeChoice {
         false
     }
 
-    /// Whether the handshake choice includes the fallback modifier.
-    pub fn is_fallback(&self) -> bool { unreachable!() 
-
-}
 
     /// Whether the handshake choice includes the hfs modifier.
     #[cfg(feature = "hfs")]

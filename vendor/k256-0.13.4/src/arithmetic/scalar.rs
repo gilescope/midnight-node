@@ -82,10 +82,6 @@ impl Scalar {
     /// Multiplicative identity.
     pub const ONE: Self = Self(U256::ONE);
 
-    /// Checks if the scalar is zero.
-    pub fn is_zero(&self) -> Choice { unreachable!() 
-
-}
 
     /// Returns the SEC1 encoding of this scalar.
     pub fn to_bytes(&self) -> FieldBytes {
@@ -112,17 +108,7 @@ impl Scalar {
 
 }
 
-    /// Modulo squares the scalar.
-    pub fn square(&self) -> Self { unreachable!() 
 
-}
-
-    /// Right shifts the scalar.
-    ///
-    /// Note: not constant-time with respect to the `shift` parameter.
-    pub fn shr_vartime(&self, shift: usize) -> Scalar { unreachable!() 
-
-}
 
     /// Inverts the scalar.
     pub fn invert(&self) -> CtOption<Self> { unreachable!() 
@@ -181,28 +167,7 @@ impl Scalar {
         Self::ONE.negate().to_biguint().unwrap() + 1.to_biguint().unwrap()
     }
 
-    /// Returns a (nearly) uniformly-random scalar, generated in constant time.
-    pub fn generate_biased(rng: &mut impl CryptoRngCore) -> Self { unreachable!() 
 
-
-
-
-
-}
-
-    /// Returns a uniformly-random scalar, generated using rejection sampling.
-    // TODO(tarcieri): make this a `CryptoRng` when `ff` allows it
-    pub fn generate_vartime(rng: &mut impl RngCore) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Attempts to parse the given byte array as a scalar.
     /// Does not check the result for being in the correct range.
@@ -210,14 +175,6 @@ impl Scalar {
         Self(U256::from_be_slice(bytes))
     }
 
-    /// Raises the scalar to the power `2^k`.
-    fn pow2k(&self, k: usize) -> Self { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl Field for Scalar {

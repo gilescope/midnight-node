@@ -55,23 +55,7 @@ where
 
 }
 
-    /// Create a new [`BlindedScalar`] from a scalar and a [`CryptoRng`].
-    pub fn new_from_rng<R: CryptoRng + ?Sized>(scalar: Scalar<C>, rng: &mut R) -> Self { unreachable!() 
 
-
-}
-
-    /// Create a new [`BlindedScalar`] from a scalar and a [`CryptoRng`].
-    ///
-    /// # Errors
-    /// Returns `R::Error` in the event of an RNG failure.
-    pub fn try_new_from_rng<R>(scalar: Scalar<C>, rng: &mut R) -> Result<Self, R::Error>
-    where
-        R: TryCryptoRng + ?Sized,
-    { unreachable!() 
-
-
-}
 }
 
 impl<C> AsRef<Scalar<C>> for BlindedScalar<C>

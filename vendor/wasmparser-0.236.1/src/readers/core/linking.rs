@@ -428,23 +428,8 @@ impl<'a> LinkingSectionReader<'a> {
 
 }
 
-    /// Returns the original byte offset of this section.
-    pub fn original_position(&self) -> usize { unreachable!() 
 
-}
 
-    /// Returns the range, as byte offsets, of this section within the original
-    /// wasm binary.
-    pub fn range(&self) -> Range<usize> { unreachable!() 
-
-}
-
-    /// Returns the iterator for advancing through the subsections.
-    ///
-    /// You can also use [`IntoIterator::into_iter`] directly on this type.
-    pub fn subsections(&self) -> Subsections<'a, Linking<'a>> { unreachable!() 
-
-}
 }
 
 impl<'a> IntoIterator for LinkingSectionReader<'a> {

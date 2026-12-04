@@ -226,49 +226,6 @@ impl Event {
         }
     }
 
-    /// Notifies a number of active listeners without emitting a `SeqCst` fence.
-    ///
-    /// The number is allowed to be zero or exceed the current number of listeners.
-    ///
-    /// In contrast to [`Event::notify_additional()`], this method only makes sure *at least* `n`
-    /// listeners among the active ones are notified.
-    ///
-    /// Unlike [`Event::notify()`], this method does not emit a `SeqCst` fence.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use event_listener::Event;
-    /// use std::sync::atomic::{self, Ordering};
-    ///
-    /// let event = Event::new();
-    ///
-    /// // This notification gets lost because there are no listeners.
-    /// event.notify(1);
-    ///
-    /// let listener1 = event.listen();
-    /// let listener2 = event.listen();
-    /// let listener3 = event.listen();
-    ///
-    /// // We should emit a fence manually when using relaxed notifications.
-    /// atomic::fence(Ordering::SeqCst);
-    ///
-    /// // Notifies two listeners.
-    /// //
-    /// // Listener queueing is fair, which means `listener1` and `listener2`
-    /// // get notified here since they start listening before `listener3`.
-    /// event.notify(2);
-    /// ```
-    #[inline]
-    pub fn notify_relaxed(&self, n: usize) { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Notifies a number of active and still unnotified listeners.
     ///
@@ -313,50 +270,6 @@ impl Event {
         }
     }
 
-    /// Notifies a number of active and still unnotified listeners without emitting a `SeqCst`
-    /// fence.
-    ///
-    /// The number is allowed to be zero or exceed the current number of listeners.
-    ///
-    /// In contrast to [`Event::notify()`], this method will notify `n` *additional* listeners that
-    /// were previously unnotified.
-    ///
-    /// Unlike [`Event::notify_additional()`], this method does not emit a `SeqCst` fence.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use event_listener::Event;
-    /// use std::sync::atomic::{self, Ordering};
-    ///
-    /// let event = Event::new();
-    ///
-    /// // This notification gets lost because there are no listeners.
-    /// event.notify(1);
-    ///
-    /// let listener1 = event.listen();
-    /// let listener2 = event.listen();
-    /// let listener3 = event.listen();
-    ///
-    /// // We should emit a fence manually when using relaxed notifications.
-    /// atomic::fence(Ordering::SeqCst);
-    ///
-    /// // Notifies two listeners.
-    /// //
-    /// // Listener queueing is fair, which means `listener1` and `listener2`
-    /// // get notified here since they start listening before `listener3`.
-    /// event.notify_additional_relaxed(1);
-    /// event.notify_additional_relaxed(1);
-    /// ```
-    #[inline]
-    pub fn notify_additional_relaxed(&self, n: usize) { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Returns a reference to the inner state if it was initialized.
     #[inline]
@@ -488,45 +401,7 @@ impl EventListener {
 
 }
 
-    /// Blocks until a notification is received or a timeout is reached.
-    ///
-    /// Returns `true` if a notification was received.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::time::Duration;
-    /// use event_listener::Event;
-    ///
-    /// let event = Event::new();
-    /// let listener = event.listen();
-    ///
-    /// // There are no notification so this times out.
-    /// assert!(!listener.wait_timeout(Duration::from_secs(1)));
-    /// ```
-    pub fn wait_timeout(self, timeout: Duration) -> bool { unreachable!() 
 
-}
-
-    /// Blocks until a notification is received or a deadline is reached.
-    ///
-    /// Returns `true` if a notification was received.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::time::{Duration, Instant};
-    /// use event_listener::Event;
-    ///
-    /// let event = Event::new();
-    /// let listener = event.listen();
-    ///
-    /// // There are no notification so this times out.
-    /// assert!(!listener.wait_deadline(Instant::now() + Duration::from_secs(1)));
-    /// ```
-    pub fn wait_deadline(self, deadline: Instant) -> bool { unreachable!() 
-
-}
 
     /// Drops this listener and discards its notification (if any) without notifying another
     /// active listener.
@@ -558,39 +433,7 @@ impl EventListener {
 
 }
 
-    /// Returns `true` if this listener listens to the given `Event`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use event_listener::Event;
-    ///
-    /// let event = Event::new();
-    /// let listener = event.listen();
-    ///
-    /// assert!(listener.listens_to(&event));
-    /// ```
-    #[inline]
-    pub fn listens_to(&self, event: &Event) -> bool { unreachable!() 
 
-}
-
-    /// Returns `true` if both listeners listen to the same `Event`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use event_listener::Event;
-    ///
-    /// let event = Event::new();
-    /// let listener1 = event.listen();
-    /// let listener2 = event.listen();
-    ///
-    /// assert!(listener1.same_event(&listener2));
-    /// ```
-    pub fn same_event(&self, other: &EventListener) -> bool { unreachable!() 
-
-}
 
     
 

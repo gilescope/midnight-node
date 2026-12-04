@@ -114,19 +114,7 @@ impl HashEngine {
     /// Retrieves the keys of this engine.
     pub fn keys(&self) -> (u64, u64) { (self.k0, self.k1) }
 
-    #[inline]
-    fn c_rounds(state: &mut State) { unreachable!() 
 
-
-}
-
-    #[inline]
-    fn d_rounds(state: &mut State) { unreachable!() 
-
-
-
-
-}
 }
 
 impl Default for HashEngine {
@@ -184,19 +172,7 @@ impl crate::HashEngine for HashEngine {
 }
 
 impl Hash {
-    /// Hashes the given data with an engine with the provided keys.
-    pub fn hash_with_keys(k0: u64, k1: u64, data: &[u8]) -> Hash { unreachable!() 
 
-
-
-}
-
-    /// Hashes the given data directly to u64 with an engine with the provided keys.
-    pub fn hash_to_u64_with_keys(k0: u64, k1: u64, data: &[u8]) -> u64 { unreachable!() 
-
-
-
-}
 
     /// Produces a hash as `u64` from the current state of a given engine.
     #[inline]
@@ -222,29 +198,6 @@ impl Hash {
     pub fn from_u64(hash: u64) -> Hash { Hash(hash.to_le_bytes()) }
 }
 
-/// Load an u64 using up to 7 bytes of a byte slice.
-///
-/// Unsafe because: unchecked indexing at `start..start+len`.
-#[inline]
-unsafe fn u8to64_le(buf: &[u8], start: usize, len: usize) -> u64 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

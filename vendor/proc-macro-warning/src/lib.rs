@@ -159,11 +159,6 @@ impl DeprecatedWarningBuilder {
 		Self { span: Some(span), ..self }
 	}
 
-	/// Fallibly build a warning.
-	#[deprecated(note = "Use `try_build` instead; Will be removed after Q1 2024")]
-	pub fn maybe_build(self) -> Result<Warning, String> { unreachable!() 
-
-}
 
 	/// Try to build the warning.
 	pub fn try_build(self) -> Result<Warning, String> {

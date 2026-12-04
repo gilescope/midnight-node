@@ -134,12 +134,6 @@ impl DateTime {
 
 }
 
-    /// Compute a [`DateTime`] from the given [`Duration`] since the `UNIX_EPOCH`.
-    ///
-    /// Returns `None` if the value is outside the supported date range.
-    // TODO(tarcieri): checked arithmetic
-    #[allow(clippy::integer_arithmetic)]
-    pub fn from_unix_duration(unix_duration: Duration) -> Result<Self> { unreachable!() 
 
 
 
@@ -147,108 +141,6 @@ impl DateTime {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Get the year.
-    pub fn year(&self) -> u16 { unreachable!() 
-
-}
-
-    /// Get the month.
-    pub fn month(&self) -> u8 { unreachable!() 
-
-}
-
-    /// Get the day.
-    pub fn day(&self) -> u8 { unreachable!() 
-
-}
-
-    /// Get the hour.
-    pub fn hour(&self) -> u8 { unreachable!() 
-
-}
-
-    /// Get the minutes.
-    pub fn minutes(&self) -> u8 { unreachable!() 
-
-}
-
-    /// Get the seconds.
-    pub fn seconds(&self) -> u8 { unreachable!() 
-
-}
-
-    /// Compute [`Duration`] since `UNIX_EPOCH` from the given calendar date.
-    pub fn unix_duration(&self) -> Duration { unreachable!() 
-
-}
 
     /// Instantiate from [`SystemTime`].
     #[cfg(feature = "std")]
@@ -374,41 +266,8 @@ impl<'a> arbitrary::Arbitrary<'a> for DateTime {
 }
 }
 
-/// Decode 2-digit decimal value
-// TODO(tarcieri): checked arithmetic
-#[allow(clippy::integer_arithmetic)]
-pub(crate) fn decode_decimal(tag: Tag, hi: u8, lo: u8) -> Result<u8> { unreachable!() 
 
 
-
-
-
-}
-
-/// Encode 2-digit decimal value
-pub(crate) fn encode_decimal<W>(writer: &mut W, tag: Tag, value: u8) -> Result<()>
-where
-    W: Writer + ?Sized,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-/// Decode 4-digit year.
-// TODO(tarcieri): checked arithmetic
-#[allow(clippy::integer_arithmetic)]
-fn decode_year(year: &[u8; 4]) -> Result<u16> { unreachable!() 
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

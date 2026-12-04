@@ -45,28 +45,6 @@ pub enum MdnsQueryType {
 }
 
 impl MdnsQueryType {
-    /// This will be sending packets, i.e. a standard UDP socket will be created
-    pub fn sender(self) -> bool { unreachable!() 
 
 
-
-
-
-}
-
-    /// Returns true if this process can bind to *:5353
-    pub fn bind_on_5353(self) -> bool { unreachable!() 
-
-
-
-
-}
-
-    /// Returns true if this mDNS client should join, listen, on the multicast address
-    pub fn join_multicast(self) -> bool { unreachable!() 
-
-
-
-
-}
 }

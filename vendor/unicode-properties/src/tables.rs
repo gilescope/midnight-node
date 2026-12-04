@@ -21,20 +21,6 @@ pub const UNICODE_VERSION: (u64, u64, u64) = (17, 0, 0);
 pub mod util {
     
 
-    pub fn bsearch_range_value_table<T: Copy>(c: char, r: &'static [(char, char, T)]) -> Option<T> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 }
 

@@ -257,196 +257,12 @@ where
 
 }
 
-    /// Initializes the global thread pool. This initialization is
-    /// **optional**.  If you do not call this function, the thread pool
-    /// will be automatically initialized with the default
-    /// configuration. Calling `build_global` is not recommended, except
-    /// in two scenarios:
-    ///
-    /// - You wish to change the default configuration.
-    /// - You are running a benchmark, in which case initializing may
-    ///   yield slightly more consistent results, since the worker threads
-    ///   will already be ready to go even in the first iteration.  But
-    ///   this cost is minimal.
-    ///
-    /// Initialization of the global thread pool happens exactly
-    /// once. Once started, the configuration cannot be
-    /// changed. Therefore, if you call `build_global` a second time, it
-    /// will return an error. An `Ok` result indicates that this
-    /// is the first initialization of the thread pool.
-    pub fn build_global(self) -> Result<(), ThreadPoolBuildError> { unreachable!() 
-
-
-
-}
 }
 
 impl ThreadPoolBuilder {
-    /// Creates a scoped `ThreadPool` initialized using this configuration.
-    ///
-    /// This is a convenience function for building a pool using [`std::thread::scope`]
-    /// to spawn threads in a [`spawn_handler`].
-    /// The threads in this pool will start by calling `wrapper`, which should
-    /// do initialization and continue by calling `ThreadBuilder::run()`.
-    ///
-    /// [`spawn_handler`]: Self::spawn_handler()
-    ///
-    /// # Examples
-    ///
-    /// A scoped pool may be useful in combination with scoped thread-local variables.
-    ///
-    /// ```ignore-wasm
-    /// # use rayon_core as rayon;
-    ///
-    /// scoped_tls::scoped_thread_local!(static POOL_DATA: Vec<i32>);
-    ///
-    /// fn main() -> Result<(), rayon::ThreadPoolBuildError> {
-    ///     let pool_data = vec![1, 2, 3];
-    ///
-    ///     // We haven't assigned any TLS data yet.
-    ///     assert!(!POOL_DATA.is_set());
-    ///
-    ///     rayon::ThreadPoolBuilder::new()
-    ///         .build_scoped(
-    ///             // Borrow `pool_data` in TLS for each thread.
-    ///             |thread| POOL_DATA.set(&pool_data, || thread.run()),
-    ///             // Do some work that needs the TLS data.
-    ///             |pool| pool.install(|| assert!(POOL_DATA.is_set())),
-    ///         )?;
-    ///
-    ///     // Once we've returned, `pool_data` is no longer borrowed.
-    ///     drop(pool_data);
-    ///     Ok(())
-    /// }
-    /// ```
-    pub fn build_scoped<W, F, R>(self, wrapper: W, with_pool: F) -> Result<R, ThreadPoolBuildError>
-    where
-        W: Fn(ThreadBuilder) + Sync, // expected to call `run()`
-        F: FnOnce(&ThreadPool) -> R,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<S> ThreadPoolBuilder<S> {
-    /// Sets a custom function for spawning threads.
-    ///
-    /// Note that the threads will not exit until after the pool is dropped. It
-    /// is up to the caller to wait for thread termination if that is important
-    /// for any invariants. For instance, threads created in [`std::thread::scope`]
-    /// will be joined before that scope returns, and this will block indefinitely
-    /// if the pool is leaked. Furthermore, the global thread pool doesn't terminate
-    /// until the entire process exits!
-    ///
-    /// # Examples
-    ///
-    /// A minimal spawn handler just needs to call `run()` from an independent thread.
-    ///
-    /// ```ignore-wasm
-    /// # use rayon_core as rayon;
-    /// fn main() -> Result<(), rayon::ThreadPoolBuildError> {
-    ///     let pool = rayon::ThreadPoolBuilder::new()
-    ///         .spawn_handler(|thread| {
-    ///             std::thread::spawn(|| thread.run());
-    ///             Ok(())
-    ///         })
-    ///         .build()?;
-    ///
-    ///     pool.install(|| println!("Hello from my custom thread!"));
-    ///     Ok(())
-    /// }
-    /// ```
-    ///
-    /// The default spawn handler sets the name and stack size if given, and propagates
-    /// any errors from the thread builder.
-    ///
-    /// ```ignore-wasm
-    /// # use rayon_core as rayon;
-    /// fn main() -> Result<(), rayon::ThreadPoolBuildError> {
-    ///     let pool = rayon::ThreadPoolBuilder::new()
-    ///         .spawn_handler(|thread| {
-    ///             let mut b = std::thread::Builder::new();
-    ///             if let Some(name) = thread.name() {
-    ///                 b = b.name(name.to_owned());
-    ///             }
-    ///             if let Some(stack_size) = thread.stack_size() {
-    ///                 b = b.stack_size(stack_size);
-    ///             }
-    ///             b.spawn(|| thread.run())?;
-    ///             Ok(())
-    ///         })
-    ///         .build()?;
-    ///
-    ///     pool.install(|| println!("Hello from my fully custom thread!"));
-    ///     Ok(())
-    /// }
-    /// ```
-    ///
-    /// This can also be used for a pool of scoped threads like [`crossbeam::scope`],
-    /// or [`std::thread::scope`] introduced in Rust 1.63, which is encapsulated in
-    /// [`build_scoped`].
-    ///
-    /// [`crossbeam::scope`]: https://docs.rs/crossbeam/0.8/crossbeam/fn.scope.html
-    /// [`build_scoped`]: Self::build_scoped()
-    ///
-    /// ```ignore-wasm
-    /// # use rayon_core as rayon;
-    /// fn main() -> Result<(), rayon::ThreadPoolBuildError> {
-    ///     std::thread::scope(|scope| {
-    ///         let pool = rayon::ThreadPoolBuilder::new()
-    ///             .spawn_handler(|thread| {
-    ///                 let mut builder = std::thread::Builder::new();
-    ///                 if let Some(name) = thread.name() {
-    ///                     builder = builder.name(name.to_string());
-    ///                 }
-    ///                 if let Some(size) = thread.stack_size() {
-    ///                     builder = builder.stack_size(size);
-    ///                 }
-    ///                 builder.spawn_scoped(scope, || {
-    ///                     // Add any scoped initialization here, then run!
-    ///                     thread.run()
-    ///                 })?;
-    ///                 Ok(())
-    ///             })
-    ///             .build()?;
-    ///
-    ///         pool.install(|| println!("Hello from my custom scoped thread!"));
-    ///         Ok(())
-    ///     })
-    /// }
-    /// ```
-    pub fn spawn_handler<F>(self, spawn: F) -> ThreadPoolBuilder<CustomSpawn<F>>
-    where
-        F: FnMut(ThreadBuilder) -> io::Result<()>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns a reference to the current spawn handler.
     fn get_spawn_handler(&mut self) -> &mut S {
@@ -491,15 +307,6 @@ impl<S> ThreadPoolBuilder<S> {
         Some(f(index))
     }
 
-    /// Sets a closure which takes a thread index and returns
-    /// the thread's name.
-    pub fn thread_name<F>(mut self, closure: F) -> Self
-    where
-        F: FnMut(usize) -> String + 'static,
-    { unreachable!() 
-
-
-}
 
     /// Sets the number of threads to be used in the rayon thread pool.
     ///
@@ -554,71 +361,13 @@ impl<S> ThreadPoolBuilder<S> {
         self.panic_handler.take()
     }
 
-    /// Normally, whenever Rayon catches a panic, it tries to
-    /// propagate it to someplace sensible, to try and reflect the
-    /// semantics of sequential execution. But in some cases,
-    /// particularly with the `spawn()` APIs, there is no
-    /// obvious place where we should propagate the panic to.
-    /// In that case, this panic handler is invoked.
-    ///
-    /// If no panic handler is set, the default is to abort the
-    /// process, under the principle that panics should not go
-    /// unobserved.
-    ///
-    /// If the panic handler itself panics, this will abort the
-    /// process. To prevent this, wrap the body of your panic handler
-    /// in a call to `std::panic::catch_unwind()`.
-    pub fn panic_handler<H>(mut self, panic_handler: H) -> Self
-    where
-        H: Fn(Box<dyn Any + Send>) + Send + Sync + 'static,
-    { unreachable!() 
-
-
-}
 
     /// Get the stack size of the worker threads
     fn get_stack_size(&self) -> Option<usize> {
         self.stack_size
     }
 
-    /// Sets the stack size of the worker threads
-    pub fn stack_size(mut self, stack_size: usize) -> Self { unreachable!() 
 
-
-}
-
-    /// **(DEPRECATED)** Suggest to worker threads that they execute
-    /// spawned jobs in a "breadth-first" fashion.
-    ///
-    /// Typically, when a worker thread is idle or blocked, it will
-    /// attempt to execute the job from the *top* of its local deque of
-    /// work (i.e., the job most recently spawned). If this flag is set
-    /// to true, however, workers will prefer to execute in a
-    /// *breadth-first* fashion -- that is, they will search for jobs at
-    /// the *bottom* of their local deque. (At present, workers *always*
-    /// steal from the bottom of other workers' deques, regardless of
-    /// the setting of this flag.)
-    ///
-    /// If you think of the tasks as a tree, where a parent task
-    /// spawns its children in the tree, then this flag loosely
-    /// corresponds to doing a breadth-first traversal of the tree,
-    /// whereas the default would be to do a depth-first traversal.
-    ///
-    /// **Note that this is an "execution hint".** Rayon's task
-    /// execution is highly dynamic and the precise order in which
-    /// independent tasks are executed is not intended to be
-    /// guaranteed.
-    ///
-    /// This `breadth_first()` method is now deprecated per [RFC #1],
-    /// and in the future its effect may be removed. Consider using
-    /// [`scope_fifo()`] for a similar effect.
-    ///
-    /// [RFC #1]: https://github.com/rayon-rs/rfcs/blob/main/accepted/rfc0001-scope-scheduling.md
-    #[deprecated(note = "use `scope_fifo` and `spawn_fifo` for similar effect")]
-    pub fn breadth_first(mut self) -> Self { unreachable!() 
-
-
-}
 
     fn get_breadth_first(&self) -> bool {
         self.breadth_first
@@ -629,38 +378,12 @@ impl<S> ThreadPoolBuilder<S> {
         self.start_handler.take()
     }
 
-    /// Sets a callback to be invoked on thread start.
-    ///
-    /// The closure is passed the index of the thread on which it is invoked.
-    /// Note that this same closure may be invoked multiple times in parallel.
-    /// If this closure panics, the panic will be passed to the panic handler.
-    /// If that handler returns, then startup will continue normally.
-    pub fn start_handler<H>(mut self, start_handler: H) -> Self
-    where
-        H: Fn(usize) + Send + Sync + 'static,
-    { unreachable!() 
-
-
-}
 
     /// Returns a current thread exit callback, leaving `None`.
     fn take_exit_handler(&mut self) -> Option<Box<ExitHandler>> {
         self.exit_handler.take()
     }
 
-    /// Sets a callback to be invoked on thread exit.
-    ///
-    /// The closure is passed the index of the thread on which it is invoked.
-    /// Note that this same closure may be invoked multiple times in parallel.
-    /// If this closure panics, the panic will be passed to the panic handler.
-    /// If that handler returns, then the thread will exit normally.
-    pub fn exit_handler<H>(mut self, exit_handler: H) -> Self
-    where
-        H: Fn(usize) + Send + Sync + 'static,
-    { unreachable!() 
-
-
-}
 }
 
 #[allow(deprecated)]
@@ -677,64 +400,13 @@ impl Configuration {
 
 }
 
-    /// Deprecated in favor of `ThreadPoolBuilder::thread_name`.
-    pub fn thread_name<F>(mut self, closure: F) -> Self
-    where
-        F: FnMut(usize) -> String + 'static,
-    { unreachable!() 
 
 
-}
-
-    /// Deprecated in favor of `ThreadPoolBuilder::num_threads`.
-    pub fn num_threads(mut self, num_threads: usize) -> Configuration { unreachable!() 
 
 
-}
-
-    /// Deprecated in favor of `ThreadPoolBuilder::panic_handler`.
-    pub fn panic_handler<H>(mut self, panic_handler: H) -> Configuration
-    where
-        H: Fn(Box<dyn Any + Send>) + Send + Sync + 'static,
-    { unreachable!() 
 
 
-}
 
-    /// Deprecated in favor of `ThreadPoolBuilder::stack_size`.
-    pub fn stack_size(mut self, stack_size: usize) -> Self { unreachable!() 
-
-
-}
-
-    /// Deprecated in favor of `ThreadPoolBuilder::breadth_first`.
-    pub fn breadth_first(mut self) -> Self { unreachable!() 
-
-
-}
-
-    /// Deprecated in favor of `ThreadPoolBuilder::start_handler`.
-    pub fn start_handler<H>(mut self, start_handler: H) -> Configuration
-    where
-        H: Fn(usize) + Send + Sync + 'static,
-    { unreachable!() 
-
-
-}
-
-    /// Deprecated in favor of `ThreadPoolBuilder::exit_handler`.
-    pub fn exit_handler<H>(mut self, exit_handler: H) -> Configuration
-    where
-        H: Fn(usize) + Send + Sync + 'static,
-    { unreachable!() 
-
-
-}
-
-    /// Returns a ThreadPoolBuilder with identical parameters.
-    fn into_builder(self) -> ThreadPoolBuilder { unreachable!() 
-
-}
 }
 
 impl ThreadPoolBuildError {
@@ -781,12 +453,6 @@ impl fmt::Display for ThreadPoolBuildError {
 }
 }
 
-/// Deprecated in favor of `ThreadPoolBuilder::build_global`.
-#[deprecated(note = "use `ThreadPoolBuilder::build_global`")]
-#[allow(deprecated)]
-pub fn initialize(config: Configuration) -> Result<(), Box<dyn Error>> { unreachable!() 
-
-}
 
 impl<S> fmt::Debug for ThreadPoolBuilder<S> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 

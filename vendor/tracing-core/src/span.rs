@@ -185,31 +185,12 @@ impl<'a> Attributes<'a> {
         self.values.record(visitor)
     }
 
-    /// Returns `true` if this set of `Attributes` contains a value for the
-    /// given `Field`.
-    pub fn contains(&self, field: &field::Field) -> bool { unreachable!() 
-
-}
 
     /// Returns true if this set of `Attributes` contains _no_ values.
     pub fn is_empty(&self) -> bool {
         self.values.is_empty()
     }
 
-    /// Returns the set of all [fields] defined by this span's [`Metadata`].
-    ///
-    /// Note that the [`FieldSet`] returned by this method includes *all* the
-    /// fields declared by this span, not just those with values that are recorded
-    /// as part of this set of `Attributes`. Other fields with values not present in
-    /// this `Attributes`' value set may [record] values later.
-    ///
-    /// [fields]: crate::field
-    /// [record]: Attributes::record()
-    /// [`Metadata`]: crate::metadata::Metadata
-    /// [`FieldSet`]: crate::field::FieldSet
-    pub fn fields(&self) -> &FieldSet { unreachable!() 
-
-}
 }
 
 // ===== impl Record =====
@@ -235,10 +216,6 @@ impl<'a> Record<'a> {
 
 }
 
-    /// Returns `true` if this `Record` contains a value for the given `Field`.
-    pub fn contains(&self, field: &field::Field) -> bool { unreachable!() 
-
-}
 
     /// Returns true if this `Record` contains _no_ values.
     pub fn is_empty(&self) -> bool {
@@ -273,21 +250,6 @@ impl Current {
         }
     }
 
-    /// Returns `true` if the `Subscriber` that constructed this `Current` tracks a
-    /// current span.
-    ///
-    /// If this returns `true` and [`id`], [`metadata`], or [`into_inner`]
-    /// return `None`, that indicates that we are currently known to *not* be
-    /// inside a span. If this returns `false`, those methods will also return
-    /// `None`, but in this case, that is because the subscriber does not keep
-    /// track of the currently-entered span.
-    ///
-    /// [`id`]: Current::id()
-    /// [`metadata`]: Current::metadata()
-    /// [`into_inner`]: Current::into_inner()
-    pub fn is_known(&self) -> bool { unreachable!() 
-
-}
 
     /// Consumes `self` and returns the span `Id` and `Metadata` of the current
     /// span, if one exists and is known.
@@ -306,13 +268,6 @@ impl Current {
         }
     }
 
-    /// Borrows the `Metadata` of the current span, if one exists and is known.
-    pub fn metadata(&self) -> Option<&'static Metadata<'static>> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<'a> From<&'a Current> for Option<&'a Id> {

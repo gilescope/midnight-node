@@ -294,14 +294,6 @@ where
 		self
 	}
 
-	/// Add all given voting rules to the builder.
-	pub fn add_all<I>(mut self, rules: I) -> Self
-	where
-		I: IntoIterator<Item = Box<dyn VotingRule<Block, B>>>,
-	{ unreachable!() 
-
-
-}
 
 	/// Return a new `VotingRule` that applies all of the previously added
 	/// voting rules in-order.

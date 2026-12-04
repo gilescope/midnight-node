@@ -92,13 +92,6 @@ impl EncoderState {
 
 }
 
-    /// Finalize the encoding process for a single message.
-    /// The byte at the given index should be replaced with the given value,
-    /// and the sentinel value (typically 0u8) must be inserted at the current
-    /// end of the output buffer, serving as a framing byte.
-    pub fn finalize(self) -> (usize, u8) { unreachable!() 
-
-}
 }
 
 impl<'a> CobsEncoder<'a> {
@@ -159,24 +152,6 @@ impl<'a> CobsEncoder<'a> {
 
 }
 
-    /// Complete encoding of the output message. Does NOT terminate
-    /// the message with the sentinel value
-    pub fn finalize(self) -> usize { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Encodes the `source` buffer into the `dest` buffer.
@@ -199,43 +174,7 @@ pub fn encode(source: &[u8], dest: &mut [u8]) -> usize { unreachable!()
 
 }
 
-/// Attempts to encode the `source` buffer into the `dest` buffer.
-///
-/// This function assumes the typical sentinel value of 0, but does not terminate the encoded
-/// message with the sentinel value. This should be done by the caller to ensure proper framing.
-///
-/// # Returns
-///
-/// The number of bytes written to in the `dest` buffer.
-///
-/// If the destination buffer does not have enough room, an error will be returned.
-pub fn try_encode(source: &[u8], dest: &mut [u8]) -> Result<usize, DestBufTooSmallError> { unreachable!() 
 
-
-
-}
-
-/// Encodes the `source` buffer into the `dest` buffer using an
-/// arbitrary sentinel value.
-///
-/// This is done by first encoding the message with the typical sentinel value
-/// of 0, then XOR-ing each byte of the encoded message with the chosen sentinel
-/// value. This will ensure that the sentinel value doesn't show up in the encoded
-/// message. See the paper "Consistent Overhead Byte Stuffing" for details.
-///
-/// This function does not terminate the encoded message with the sentinel value. This should be
-/// done by the caller to ensure proper framing.
-///
-/// # Returns
-///
-/// The number of bytes written to in the `dest` buffer.
-pub fn encode_with_sentinel(source: &[u8], dest: &mut [u8], sentinel: u8) -> usize { unreachable!() 
-
-
-
-
-
-}
 
 #[cfg(feature = "alloc")]
 /// Encodes the `source` buffer into a vector, using the [encode] function.

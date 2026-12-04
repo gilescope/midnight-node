@@ -36,10 +36,6 @@ impl<T: ReservedValue> PackedOption<T> {
         self.0.is_reserved_value()
     }
 
-    /// Returns `true` if the packed option is a `Some` value.
-    pub fn is_some(&self) -> bool { unreachable!() 
-
-}
 
     /// Expand the packed option into a normal `Option`.
     pub fn expand(self) -> Option<T> {
@@ -60,16 +56,7 @@ impl<T: ReservedValue> PackedOption<T> {
 
 }
 
-    /// Unwrap a packed `Some` value or panic.
-    #[track_caller]
-    pub fn expect(self, msg: &str) -> T { unreachable!() 
 
-}
-
-    /// Takes the value out of the packed option, leaving a `None` in its place.
-    pub fn take(&mut self) -> Option<T> { unreachable!() 
-
-}
 }
 
 impl<T: ReservedValue> Default for PackedOption<T> {

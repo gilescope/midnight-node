@@ -285,74 +285,14 @@ impl SecretKey {
     #[inline]
     pub fn secret_bytes(&self) -> [u8; constants::SECRET_KEY_SIZE] { self.0 }
 
-    /// Negates the secret key.
-    #[inline]
-    #[must_use = "you forgot to use the negated secret key"]
-    pub fn negate(mut self) -> SecretKey { unreachable!() 
 
 
-
-
-
-
-
-
-}
-
-    /// Tweaks a [`SecretKey`] by adding `tweak` modulo the curve order.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if the resulting key would be invalid.
-    #[inline]
-    pub fn add_tweak(mut self, tweak: &Scalar) -> Result<SecretKey, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Tweaks a [`SecretKey`] by multiplying by `tweak` modulo the curve order.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if the resulting key would be invalid.
-    #[inline]
-    pub fn mul_tweak(mut self, tweak: &Scalar) -> Result<SecretKey, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Constructs an ECDSA signature for `msg` using the global [`SECP256K1`] context.
     #[inline]
     #[cfg(feature = "global-context")]
     pub fn sign_ecdsa(&self, msg: Message) -> ecdsa::Signature { SECP256K1.sign_ecdsa(&msg, self) }
 
-    /// Returns the [`Keypair`] for this [`SecretKey`].
-    ///
-    /// This is equivalent to using [`Keypair::from_secret_key`].
-    #[inline]
-    pub fn keypair<C: Signing>(&self, secp: &Secp256k1<C>) -> Keypair { unreachable!() 
-
-}
 
     /// Returns the [`PublicKey`] for this [`SecretKey`].
     ///
@@ -362,14 +302,6 @@ impl SecretKey {
 
 }
 
-    /// Returns the [`XOnlyPublicKey`] (and it's [`Parity`]) for this [`SecretKey`].
-    ///
-    /// This is equivalent to `XOnlyPublicKey::from_keypair(self.keypair(secp))`.
-    #[inline]
-    pub fn x_only_public_key<C: Signing>(&self, secp: &Secp256k1<C>) -> (XOnlyPublicKey, Parity) { unreachable!() 
-
-
-}
 }
 
 #[cfg(feature = "hashes")]
@@ -512,19 +444,6 @@ impl PublicKey {
 
 }
 
-    /// Creates a [`PublicKey`] using the key material from `pk` combined with the `parity`.
-    pub fn from_x_only_public_key(pk: XOnlyPublicKey, parity: Parity) -> PublicKey { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     #[inline]
     /// Serializes the key as a byte-encoded pair of values. In compressed form the y-coordinate is
@@ -559,60 +478,8 @@ impl PublicKey {
         debug_assert_eq!(ret_len, ret.len());
     }
 
-    /// Negates the public key.
-    #[inline]
-    #[must_use = "you forgot to use the negated public key"]
-    pub fn negate<C: Verification>(mut self, secp: &Secp256k1<C>) -> PublicKey { unreachable!() 
 
 
-
-
-
-}
-
-    /// Tweaks a [`PublicKey`] by adding `tweak * G` modulo the curve order.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if the resulting key would be invalid.
-    #[inline]
-    pub fn add_exp_tweak<C: Verification>(
-        mut self,
-        secp: &Secp256k1<C>,
-        tweak: &Scalar,
-    ) -> Result<PublicKey, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Tweaks a [`PublicKey`] by multiplying by `tweak` modulo the curve order.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if the resulting key would be invalid.
-    #[inline]
-    pub fn mul_tweak<C: Verification>(
-        mut self,
-        secp: &Secp256k1<C>,
-        other: &Scalar,
-    ) -> Result<PublicKey, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
     /// Adds a second key to this one, returning the sum.
     ///
@@ -637,84 +504,8 @@ impl PublicKey {
 
 }
 
-    /// Adds the keys in the provided slice together, returning the sum.
-    ///
-    /// # Errors
-    ///
-    /// Errors under any of the following conditions:
-    /// - The result would be the point at infinity, i.e. adding a point to its own negation.
-    /// - The provided slice is empty.
-    /// - The number of elements in the provided slice is greater than `i32::MAX`.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # #[cfg(feature =  "rand-std")] {
-    /// use secp256k1::{rand, Secp256k1, PublicKey};
-    ///
-    /// let secp = Secp256k1::new();
-    /// let mut rng = rand::thread_rng();
-    /// let (_, pk1) = secp.generate_keypair(&mut rng);
-    /// let (_, pk2) = secp.generate_keypair(&mut rng);
-    /// let (_, pk3) = secp.generate_keypair(&mut rng);
-    /// let sum = PublicKey::combine_keys(&[&pk1, &pk2, &pk3]).expect("It's improbable to fail for 3 random public keys");
-    /// # }
-    /// ```
-    pub fn combine_keys(keys: &[&PublicKey]) -> Result<PublicKey, Error> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns the [`XOnlyPublicKey`] (and it's [`Parity`]) for this [`PublicKey`].
-    #[inline]
-    pub fn x_only_public_key(&self) -> (XOnlyPublicKey, Parity) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Checks that `sig` is a valid ECDSA signature for `msg` using this public key.
-    pub fn verify<C: Verification>(
-        &self,
-        secp: &Secp256k1<C>,
-        msg: &Message,
-        sig: &ecdsa::Signature,
-    ) -> Result<(), Error> { unreachable!() 
-
-}
 }
 
 /// This trait enables interaction with the FFI layer and even though it is part of the public API
@@ -813,58 +604,8 @@ impl Keypair {
     )]
     pub fn as_mut_ptr(&mut self) -> *mut ffi::Keypair { self.as_mut_c_ptr() }
 
-    /// Creates a [`Keypair`] directly from a Secp256k1 secret key.
-    #[inline]
-    pub fn from_secret_key<C: Signing>(secp: &Secp256k1<C>, sk: &SecretKey) -> Keypair { unreachable!() 
 
 
-
-
-
-
-
-
-}
-
-    /// Creates a [`Keypair`] directly from a secret key slice.
-    ///
-    /// # Errors
-    ///
-    /// [`Error::InvalidSecretKey`] if the provided data has an incorrect length, exceeds Secp256k1
-    /// field `p` value or the corresponding public key is not even.
-    #[inline]
-    pub fn from_seckey_slice<C: Signing>(
-        secp: &Secp256k1<C>,
-        data: &[u8],
-    ) -> Result<Keypair, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Creates a [`Keypair`] directly from a secret key string.
-    ///
-    /// # Errors
-    ///
-    /// [`Error::InvalidSecretKey`] if corresponding public key for the provided secret key is not even.
-    #[inline]
-    pub fn from_seckey_str<C: Signing>(secp: &Secp256k1<C>, s: &str) -> Result<Keypair, Error> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Creates a [`Keypair`] directly from a secret key string and the global [`SECP256K1`] context.
     ///
@@ -916,48 +657,6 @@ impl Keypair {
 
 }
 
-    /// Tweaks a keypair by first converting the public key to an xonly key and tweaking it.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if the resulting key would be invalid.
-    ///
-    /// NB: Will not error if the tweaked public key has an odd value and can't be used for
-    ///     BIP 340-342 purposes.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # #[cfg(feature =  "rand-std")] {
-    /// use secp256k1::{Secp256k1, Keypair, Scalar};
-    ///
-    /// let secp = Secp256k1::new();
-    /// let tweak = Scalar::random();
-    ///
-    /// let mut keypair = Keypair::new(&secp, &mut rand::thread_rng());
-    /// let tweaked = keypair.add_xonly_tweak(&secp, &tweak).expect("Improbable to fail with a randomly generated tweak");
-    /// # }
-    /// ```
-    // TODO: Add checked implementation
-    #[inline]
-    pub fn add_xonly_tweak<C: Verification>(
-        mut self,
-        secp: &Secp256k1<C>,
-        tweak: &Scalar,
-    ) -> Result<Keypair, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns the [`SecretKey`] for this [`Keypair`].
     ///
@@ -971,13 +670,6 @@ impl Keypair {
     #[inline]
     pub fn public_key(&self) -> PublicKey { PublicKey::from_keypair(self) }
 
-    /// Returns the [`XOnlyPublicKey`] (and it's [`Parity`]) for this [`Keypair`].
-    ///
-    /// This is equivalent to using [`XOnlyPublicKey::from_keypair`].
-    #[inline]
-    pub fn x_only_public_key(&self) -> (XOnlyPublicKey, Parity) { unreachable!() 
-
-}
 
     /// Constructs an schnorr signature for `msg` using the global [`SECP256K1`] context.
     #[inline]
@@ -1219,114 +911,7 @@ impl XOnlyPublicKey {
 
 }
 
-    /// Tweaks an [`XOnlyPublicKey`] by adding the generator multiplied with the given tweak to it.
-    ///
-    /// # Returns
-    ///
-    /// The newly tweaked key plus an opaque type representing the parity of the tweaked key, this
-    /// should be provided to `tweak_add_check` which can be used to verify a tweak more efficiently
-    /// than regenerating it and checking equality.
-    ///
-    /// # Errors
-    ///
-    /// If the resulting key would be invalid.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # #[cfg(feature =  "rand-std")] {
-    /// use secp256k1::{Secp256k1, Keypair, Scalar, XOnlyPublicKey};
-    ///
-    /// let secp = Secp256k1::new();
-    /// let tweak = Scalar::random();
-    ///
-    /// let mut keypair = Keypair::new(&secp, &mut rand::thread_rng());
-    /// let (xonly, _parity) = keypair.x_only_public_key();
-    /// let tweaked = xonly.add_tweak(&secp, &tweak).expect("Improbable to fail with a randomly generated tweak");
-    /// # }
-    /// ```
-    pub fn add_tweak<V: Verification>(
-        mut self,
-        secp: &Secp256k1<V>,
-        tweak: &Scalar,
-    ) -> Result<(XOnlyPublicKey, Parity), Error> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Verifies that a tweak produced by [`XOnlyPublicKey::add_tweak`] was computed correctly.
-    ///
-    /// Should be called on the original untweaked key. Takes the tweaked key and output parity from
-    /// [`XOnlyPublicKey::add_tweak`] as input.
-    ///
-    /// Currently this is not much more efficient than just recomputing the tweak and checking
-    /// equality. However, in future this API will support batch verification, which is
-    /// significantly faster, so it is wise to design protocols with this in mind.
-    ///
-    /// # Returns
-    ///
-    /// True if tweak and check is successful, false otherwise.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # #[cfg(feature =  "rand-std")] {
-    /// use secp256k1::{Secp256k1, Keypair, Scalar};
-    ///
-    /// let secp = Secp256k1::new();
-    /// let tweak = Scalar::random();
-    ///
-    /// let mut keypair = Keypair::new(&secp, &mut rand::thread_rng());
-    /// let (mut public_key, _) = keypair.x_only_public_key();
-    /// let original = public_key;
-    /// let (tweaked, parity) = public_key.add_tweak(&secp, &tweak).expect("Improbable to fail with a randomly generated tweak");
-    /// assert!(original.tweak_add_check(&secp, &tweaked, parity, tweak));
-    /// # }
-    /// ```
-    pub fn tweak_add_check<V: Verification>(
-        &self,
-        secp: &Secp256k1<V>,
-        tweaked_key: &Self,
-        tweaked_parity: Parity,
-        tweak: Scalar,
-    ) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Returns the [`PublicKey`] for this [`XOnlyPublicKey`].
     ///
@@ -1336,15 +921,6 @@ impl XOnlyPublicKey {
 
 }
 
-    /// Checks that `sig` is a valid schnorr signature for `msg` using this public key.
-    pub fn verify<C: Verification>(
-        &self,
-        secp: &Secp256k1<C>,
-        msg: &Message,
-        sig: &schnorr::Signature,
-    ) -> Result<(), Error> { unreachable!() 
-
-}
 }
 
 /// Represents the parity passed between FFI function calls.

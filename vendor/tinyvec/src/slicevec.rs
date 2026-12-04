@@ -62,15 +62,6 @@ where
 }
 
 impl<'s, T> SliceVec<'s, T> {
-  #[inline]
-  pub fn append(&mut self, other: &mut Self)
-  where
-    T: Default,
-  { unreachable!() 
-
-
-
-}
 
   /// A `*mut` pointer to the backing slice.
   ///
@@ -183,79 +174,8 @@ impl<'s, T> SliceVec<'s, T> {
 
 }
 
-  #[inline]
-  pub fn extend_from_slice(&mut self, sli: &[T])
-  where
-    T: Clone,
-  { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-  /// Fill the vector until its capacity has been reached.
-  ///
-  /// Successively fills unused space in the spare slice of the vector with
-  /// elements from the iterator. It then returns the remaining iterator
-  /// without exhausting it. This also allows appending the head of an
-  /// infinite iterator.
-  ///
-  /// This is an alternative to `Extend::extend` method for cases where the
-  /// length of the iterator can not be checked. Since this vector can not
-  /// reallocate to increase its capacity, it is unclear what to do with
-  /// remaining elements in the iterator and the iterator itself. The
-  /// interface also provides no way to communicate this to the caller.
-  ///
-  /// ## Panics
-  /// * If the `next` method of the provided iterator panics.
-  ///
-  /// ## Example
-  ///
-  /// ```rust
-  /// # use tinyvec::*;
-  /// let mut arr = [7, 7, 7, 7];
-  /// let mut sv = SliceVec::from_slice_len(&mut arr, 0);
-  /// let mut to_inf = sv.fill(0..);
-  /// assert_eq!(&sv[..], [0, 1, 2, 3]);
-  /// assert_eq!(to_inf.next(), Some(4));
-  /// ```
-  #[inline]
-  pub fn fill<I: IntoIterator<Item = T>>(&mut self, iter: I) -> I::IntoIter { unreachable!() 
-
-
-
-
-
-}
-
-  /// Wraps up a slice and uses the given length as the initial length.
-  ///
-  /// If you want to simply use the full slice, use `from` instead.
-  ///
-  /// ## Panics
-  ///
-  /// * The length specified must be less than or equal to the capacity of the
-  ///   slice.
-  #[inline]
-  #[must_use]
-  #[allow(clippy::match_wild_err_arm)]
-  pub fn from_slice_len(data: &'s mut [T], len: usize) -> Self { unreachable!() 
-
-
-}
 
   /// Inserts an item at the position given, moving all following elements +1
   /// index.
@@ -418,52 +338,6 @@ impl<'s, T> SliceVec<'s, T> {
 
 }
 
-  /// Resize the vec to the new length.
-  ///
-  /// * If it needs to be longer, it's filled with repeated calls to the
-  ///   provided function.
-  /// * If it needs to be shorter, it's truncated.
-  ///   * If the type needs to drop the truncated slots are filled with calls to
-  ///     the provided function.
-  ///
-  /// ## Example
-  ///
-  /// ```rust
-  /// # use tinyvec::*;
-  /// let mut arr = [1, 2, 3, 7, 7, 7, 7];
-  /// let mut sv = SliceVec::from_slice_len(&mut arr, 3);
-  /// sv.resize_with(5, Default::default);
-  /// assert_eq!(&sv[..], [1, 2, 3, 0, 0]);
-  ///
-  /// let mut arr = [0, 0, 0, 0];
-  /// let mut sv = SliceVec::from_slice_len(&mut arr, 0);
-  /// let mut p = 1;
-  /// sv.resize_with(4, || {
-  ///   p *= 2;
-  ///   p
-  /// });
-  /// assert_eq!(&sv[..], [2, 4, 8, 16]);
-  /// ```
-  #[inline]
-  pub fn resize_with<F: FnMut() -> T>(&mut self, new_len: usize, mut f: F) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
   /// Walk the vec and keep only the elements that pass the predicate given.
   ///
@@ -539,35 +413,6 @@ impl<'s, T> SliceVec<'s, T> {
     }
   }
 
-  /// Splits the collection at the point given.
-  ///
-  /// * `[0, at)` stays in this vec (and this vec is now full).
-  /// * `[at, len)` ends up in the new vec (with any spare capacity).
-  ///
-  /// ## Panics
-  /// * if `at` > `self.len()`
-  ///
-  /// ## Example
-  ///
-  /// ```rust
-  /// # use tinyvec::*;
-  /// let mut arr = [1, 2, 3];
-  /// let mut sv = SliceVec::from(&mut arr);
-  /// let sv2 = sv.split_off(1);
-  /// assert_eq!(&sv[..], [1]);
-  /// assert_eq!(&sv2[..], [2, 3]);
-  /// ```
-  #[inline]
-  pub fn split_off<'a>(&'a mut self, at: usize) -> SliceVec<'s, T> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
   /// Remove an element, swapping the end of the vec into its place.
   ///
@@ -622,23 +467,6 @@ impl<'s, T> SliceVec<'s, T> {
 
 }
 
-  /// Wraps a slice, using the given length as the starting length.
-  ///
-  /// If you want to use the whole length of the slice, you can just use the
-  /// `From` impl.
-  ///
-  /// ## Failure
-  ///
-  /// If the given length is greater than the length of the slice you get
-  /// `None`.
-  #[inline]
-  pub fn try_from_slice_len(data: &'s mut [T], len: usize) -> Option<Self> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<'s, T> SliceVec<'s, T> {

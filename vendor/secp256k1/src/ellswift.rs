@@ -95,44 +95,10 @@ impl ElligatorSwift {
 
 }
 
-    /// Creates an `ElligatorSwift` object from a 64-byte array.
-    pub fn from_array(ellswift: [u8; 64]) -> ElligatorSwift { unreachable!() 
-
-}
 
     /// Returns the 64-byte array representation of this `ElligatorSwift` object.
     pub fn to_array(&self) -> [u8; 64] { self.0.to_array() }
 
-    /// Creates the Elligator Swift encoding from a secret key, using some aux_rand if defined.
-    /// This method is preferred instead of just decoding, because the private key offers extra
-    /// entropy.
-    /// # Example
-    /// ```
-    /// # #[cfg(feature = "alloc")] {
-    ///     use secp256k1::{ellswift::ElligatorSwift, PublicKey, Secp256k1, SecretKey};
-    ///     let secp = Secp256k1::new();
-    ///     let sk = SecretKey::from_slice(&[1; 32]).unwrap();
-    ///     let es = ElligatorSwift::from_seckey(&secp, sk, None);
-    /// # }
-    /// ```
-    pub fn from_seckey<C: Verification>(
-        secp: &Secp256k1<C>,
-        sk: SecretKey,
-        aux_rand: Option<[u8; 32]>,
-    ) -> ElligatorSwift { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Computes the `ElligatorSwift` encoding for a valid public key
     /// # Example
@@ -148,87 +114,7 @@ impl ElligatorSwift {
     /// ```
     pub fn from_pubkey(pk: PublicKey) -> ElligatorSwift { Self::encode(pk) }
 
-    /// Computes a shared secret only known by Alice and Bob. This is obtained by computing
-    /// the x-only Elliptic Curve Diffie-Hellman (ECDH) shared secret between Alice and Bob.
-    /// # Example
-    /// ```
-    /// # #[cfg(feature = "alloc")] {
-    ///     use secp256k1::{
-    ///         ellswift::{ElligatorSwift, ElligatorSwiftParty},
-    ///         PublicKey, SecretKey, XOnlyPublicKey, Secp256k1,
-    ///     };
-    ///     use core::str::FromStr;
-    ///
-    ///     let secp = Secp256k1::new();
-    ///
-    ///     let alice_sk = SecretKey::from_str("e714e76bdd67ad9f495683c37934148f4efc25ce3f01652c8a906498339e1f3a").unwrap();
-    ///     let bob_sk = SecretKey::from_str("b6c4b0e2f8c4359caf356a618cd1649d18790a1d67f7c2d1e4760e04c785db4f").unwrap();
-    ///
-    ///     let alice_es = ElligatorSwift::from_seckey(&secp, alice_sk, None);
-    ///     let bob_es = ElligatorSwift::from_seckey(&secp, bob_sk, None);
-    ///
-    ///     let alice_shared_secret = ElligatorSwift::shared_secret(alice_es, bob_es, alice_sk, ElligatorSwiftParty::A, None);
-    ///     let bob_shared_secret = ElligatorSwift::shared_secret(alice_es, bob_es, bob_sk, ElligatorSwiftParty::B, None);
-    ///
-    ///     assert_eq!(alice_shared_secret, bob_shared_secret);
-    /// # }
-    /// ```
-    pub fn shared_secret(
-        ellswift_a: ElligatorSwift,
-        ellswift_b: ElligatorSwift,
-        secret_key: SecretKey,
-        party: ElligatorSwiftParty,
-        data: Option<&[u8]>,
-    ) -> ElligatorSwiftSharedSecret { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Computes a shared secret, just like `shared_secret`, but with a custom hash function
-    /// for computing the shared secret. For compatibility with other libraries, you should
-    /// use `shared_secret` instead, which is already compatible with BIP324.
-    /// The hash function takes three arguments: the shared point, and the `ElligatorSwift`
-    /// encodings of the two parties and returns a 32-byte shared secret.
-    pub fn shared_secret_with_hasher<F>(
-        ellswift_a: ElligatorSwift,
-        ellswift_b: ElligatorSwift,
-        secret_key: SecretKey,
-        party: ElligatorSwiftParty,
-        mut hash_function: F,
-    ) -> ElligatorSwiftSharedSecret
-    where
-        F: FnMut([u8; 32], [u8; 64], [u8; 64]) -> ElligatorSwiftSharedSecret,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Encodes a public key into an `ElligatorSwift` encoding
     fn encode(pk: PublicKey) -> ElligatorSwift { unreachable!() 
@@ -299,12 +185,6 @@ pub enum ElligatorSwiftParty {
 }
 
 impl ElligatorSwiftParty {
-    fn to_ffi_int(self) -> c_int { unreachable!() 
-
-
-
-
-}
 }
 
 impl FromStr for ElligatorSwift {

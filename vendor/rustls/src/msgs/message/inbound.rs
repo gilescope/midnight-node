@@ -38,20 +38,6 @@ impl<'a> InboundOpaqueMessage<'a> {
         }
     }
 
-    /// Force conversion into a plaintext message.
-    ///
-    /// `range` restricts the resulting message: this function panics if it is out of range for
-    /// the underlying message payload.
-    ///
-    /// This should only be used for messages that are known to be in plaintext. Otherwise, the
-    /// `InboundOpaqueMessage` should be decrypted into a `PlainMessage` using a `MessageDecrypter`.
-    pub fn into_plain_message_range(self, range: Range<usize>) -> InboundPlainMessage<'a> { unreachable!() 
-
-
-
-
-
-}
 
     /// For TLS1.3 (only), checks the length msg.payload is valid and removes the padding.
     ///

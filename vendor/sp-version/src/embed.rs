@@ -29,28 +29,3 @@ pub enum Error {
 	Serialize,
 }
 
-/// Embed the given `version` to the given `wasm` blob.
-///
-/// If there was already a runtime version embedded, this will be overwritten.
-///
-/// Returns the new WASM blob.
-pub fn embed_runtime_version(
-	wasm: &[u8],
-	mut version: crate::RuntimeVersion,
-) -> Result<Vec<u8>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

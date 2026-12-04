@@ -36,35 +36,7 @@ impl RawString {
         }
     }
 
-    pub(crate) fn to_str<'s>(&'s self, input: &'s str) -> &'s str { unreachable!() 
 
-
-
-
-
-
-
-}
-
-    pub(crate) fn to_str_with_default<'s>(
-        &'s self,
-        input: Option<&'s str>,
-        default: &'s str,
-    ) -> &'s str { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub(crate) fn despan(&mut self, input: &str) {
         match &self.0 {

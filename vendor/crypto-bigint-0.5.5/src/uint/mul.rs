@@ -77,14 +77,6 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         self.mul_wide(rhs).0
     }
 
-    /// Square self, returning a concatenated "wide" result.
-    pub fn square(&self) -> <Self as Concat>::Output
-    where
-        Self: Concat,
-    { unreachable!() 
-
-
-}
 
     /// Square self, returning a "wide" result in two parts as (lo, hi).
     pub const fn square_wide(&self) -> (Self, Self) {

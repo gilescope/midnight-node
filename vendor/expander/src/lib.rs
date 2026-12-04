@@ -110,11 +110,6 @@ impl Expander {
         }
     }
 
-    /// Add a header comment.
-    pub fn add_comment(mut self, comment: impl Into<Option<String>>) -> Self { unreachable!() 
-
-
-}
 
     /// Format the resulting file, for readability.
     pub fn fmt(mut self, edition: impl Into<Edition>) -> Self { unreachable!() 
@@ -126,24 +121,6 @@ impl Expander {
 
 }
 
-    /// Format the resulting file, for readability.
-    ///
-    /// Allows to specify `channel` and if a failure is fatal in addition.
-    ///
-    /// Note: Calling [`fn fmt(..)`] afterwards will override settings given.
-    pub fn fmt_full(
-        mut self,
-        channel: impl Into<Channel>,
-        edition: impl Into<Edition>,
-        allow_failure: bool,
-    ) -> Self { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Do not modify the provided tokenstream.
     pub fn dry(mut self, dry: bool) -> Self {

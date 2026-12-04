@@ -220,13 +220,6 @@ pub struct TransactionsHandlerController<H: ExHashT> {
 }
 
 impl<H: ExHashT> TransactionsHandlerController<H> {
-	/// You may call this when new transactions are imported by the transaction pool.
-	///
-	/// All transactions will be fetched from the `TransactionPool` that was passed at
-	/// initialization as part of the configuration and propagated to peers.
-	pub fn propagate_transactions(&self) { unreachable!() 
-
-}
 
 	/// You must call when new a transaction is imported by the transaction pool.
 	///

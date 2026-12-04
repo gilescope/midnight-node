@@ -95,67 +95,8 @@ impl SVCB {
 
 }
 
-    ///  [draft-ietf-dnsop-svcb-https-03 SVCB and HTTPS RRs for DNS, February 2021](https://datatracker.ietf.org/doc/html/draft-ietf-dnsop-svcb-https-03#section-2.4.1)
-    /// ```text
-    /// 2.4.1.  SvcPriority
-    ///
-    ///   When SvcPriority is 0 the SVCB record is in AliasMode
-    ///   (Section 2.4.2).  Otherwise, it is in ServiceMode (Section 2.4.3).
-    ///
-    ///   Within a SVCB RRSet, all RRs SHOULD have the same Mode.  If an RRSet
-    ///   contains a record in AliasMode, the recipient MUST ignore any
-    ///   ServiceMode records in the set.
-    ///
-    ///   RRSets are explicitly unordered collections, so the SvcPriority field
-    ///   is used to impose an ordering on SVCB RRs.  SVCB RRs with a smaller
-    ///   SvcPriority value SHOULD be given preference over RRs with a larger
-    ///   SvcPriority value.
-    ///
-    ///   When receiving an RRSet containing multiple SVCB records with the
-    ///   same SvcPriority value, clients SHOULD apply a random shuffle within
-    ///   a priority level to the records before using them, to ensure uniform
-    ///   load-balancing.
-    /// ```
-    pub fn svc_priority(&self) -> u16 { unreachable!() 
 
-}
 
-    ///  [draft-ietf-dnsop-svcb-https-03 SVCB and HTTPS RRs for DNS, February 2021](https://datatracker.ietf.org/doc/html/draft-ietf-dnsop-svcb-https-03#section-2.5)
-    /// ```text
-    /// 2.5.  Special handling of "." in TargetName
-    ///
-    ///   If TargetName has the value "." (represented in the wire format as a
-    ///    zero-length label), special rules apply.
-    ///
-    /// 2.5.1.  AliasMode
-    ///
-    ///    For AliasMode SVCB RRs, a TargetName of "." indicates that the
-    ///    service is not available or does not exist.  This indication is
-    ///    advisory: clients encountering this indication MAY ignore it and
-    ///    attempt to connect without the use of SVCB.
-    ///
-    /// 2.5.2.  ServiceMode
-    ///
-    ///    For ServiceMode SVCB RRs, if TargetName has the value ".", then the
-    ///    owner name of this record MUST be used as the effective TargetName.
-    ///
-    ///    For example, in the following example "svc2.example.net" is the
-    ///    effective TargetName:
-    ///
-    ///    example.com.      7200  IN HTTPS 0 svc.example.net.
-    ///    svc.example.net.  7200  IN CNAME svc2.example.net.
-    ///    svc2.example.net. 7200  IN HTTPS 1 . port=8002 echconfig="..."
-    ///    svc2.example.net. 300   IN A     192.0.2.2
-    ///    svc2.example.net. 300   IN AAAA  2001:db8::2
-    /// ```
-    pub fn target_name(&self) -> &Name { unreachable!() 
-
-}
-
-    /// See [`SvcParamKey`] for details on each parameter
-    pub fn svc_params(&self) -> &[(SvcParamKey, SvcParamValue)] { unreachable!() 
-
-}
 }
 
 /// ```text

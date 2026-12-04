@@ -80,32 +80,6 @@ impl<'a, B, C> BlockBuilderBuilderStage1<'a, B, C>
 where
 	B: BlockT,
 {
-	/// Fetch the parent block number from the given `header_backend`.
-	///
-	/// The parent block number is used to initialize the block number of the new block.
-	///
-	/// Returns an error if the parent block specified in
-	/// [`on_parent_block`](BlockBuilderBuilder::on_parent_block) does not exist.
-	pub fn fetch_parent_block_number<H: HeaderBackend<B>>(
-		self,
-		header_backend: &H,
-	) -> Result<BlockBuilderBuilderStage2<'a, B, C>, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	/// Provide the block number for the parent block directly.
 	///
@@ -149,11 +123,6 @@ impl<'a, B: BlockT, C> BlockBuilderBuilderStage2<'a, B, C> {
 		self
 	}
 
-	/// Enable proof recording.
-	pub fn enable_proof_recording(mut self) -> Self { unreachable!() 
-
-
-}
 
 	/// Build the block with the given inherent digests.
 	pub fn with_inherent_digests(mut self, inherent_digests: Digest) -> Self {
@@ -371,10 +340,6 @@ where
 		size + self.api.proof_recorder().map_or(0, |pr| pr.estimate_encoded_size())
 	}
 
-	/// Returns the [`ProofRecorder`] used by the block builder.
-	pub fn proof_recorder(&self) -> Option<ProofRecorder<Block>> { unreachable!() 
-
-}
 }
 
 #[cfg(test)]

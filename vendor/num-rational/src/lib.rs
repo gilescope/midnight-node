@@ -81,11 +81,6 @@ impl<T> Ratio<T> {
         Ratio { numer, denom }
     }
 
-    /// Deconstructs a `Ratio` into its numerator and denominator.
-    #[inline]
-    pub fn into_raw(self) -> (T, T) { unreachable!() 
-
-}
 
     /// Gets an immutable reference to the numerator.
     #[inline]
@@ -117,17 +112,7 @@ impl<T: Clone + Integer> Ratio<T> {
         Ratio::new_raw(t, One::one())
     }
 
-    /// Converts to an integer, rounding towards zero.
-    #[inline]
-    pub fn to_integer(&self) -> T { unreachable!() 
 
-}
-
-    /// Returns true if the rational number is an integer (denominator is 1).
-    #[inline]
-    pub fn is_integer(&self) -> bool { unreachable!() 
-
-}
 
     /// Puts self into lowest terms, with `denom` > 0.
     ///
@@ -168,25 +153,7 @@ impl<T: Clone + Integer> Ratio<T> {
         }
     }
 
-    /// Returns a reduced copy of self.
-    ///
-    /// In general, it is not necessary to use this method, as the only
-    /// method of procuring a non-reduced fraction is through `new_raw`.
-    ///
-    /// **Panics if `denom` is zero.**
-    pub fn reduced(&self) -> Ratio<T> { unreachable!() 
 
-
-
-}
-
-    /// Returns the reciprocal.
-    ///
-    /// **Panics if the `Ratio` is zero.**
-    #[inline]
-    pub fn recip(&self) -> Ratio<T> { unreachable!() 
-
-}
 
     #[inline]
     fn into_recip(self) -> Ratio<T> { unreachable!() 
@@ -263,13 +230,6 @@ impl<T: Clone + Integer> Ratio<T> {
 
 }
 
-    /// Returns the fractional part of a number, with division rounded towards zero.
-    ///
-    /// Satisfies `self == self.trunc() + self.fract()`.
-    #[inline]
-    pub fn fract(&self) -> Ratio<T> { unreachable!() 
-
-}
 
     /// Raises the `Ratio` to the power of an exponent.
     #[inline]
@@ -1210,12 +1170,6 @@ impl Error for ParseRatioError {
 }
 
 impl RatioErrorKind {
-    fn description(&self) -> &'static str { unreachable!() 
-
-
-
-
-}
 }
 
 #[cfg(feature = "num-bigint")]

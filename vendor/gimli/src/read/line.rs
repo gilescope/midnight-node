@@ -82,17 +82,6 @@ impl<R: Reader> DebugLine<R> {
 }
 
 impl<T> DebugLine<T> {
-    /// Create a `DebugLine` section that references the data in `self`.
-    ///
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// Used by `DwarfSections::borrow`.
-    pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> DebugLine<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-}
 }
 
 impl<R> Section<R> for DebugLine<R> {
@@ -200,18 +189,6 @@ where
         }
     }
 
-    fn resume<'program>(
-        program: &'program CompleteLineProgram<R, Offset>,
-        sequence: &LineSequence<R>,
-    ) -> ResumedLineRows<'program, R, Offset> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Get a reference to the header for this state machine's line number
     /// program.
@@ -627,17 +604,6 @@ impl LineRow {
         self.address
     }
 
-    /// > An unsigned integer representing the index of an operation within a VLIW
-    /// > instruction. The index of the first operation is 0. For non-VLIW
-    /// > architectures, this register will always be 0.
-    /// >
-    /// > The address and op_index registers, taken together, form an operation
-    /// > pointer that can reference any individual operation with the
-    /// > instruction stream.
-    #[inline]
-    pub fn op_index(&self) -> u64 { unreachable!() 
-
-}
 
     /// "An unsigned integer indicating the identity of the source file
     /// corresponding to a machine instruction."
@@ -674,70 +640,12 @@ impl LineRow {
             .unwrap_or(ColumnType::LeftEdge)
     }
 
-    /// "A boolean indicating that the current instruction is a recommended
-    /// breakpoint location. A recommended breakpoint location is intended to
-    /// “represent” a line, a statement and/or a semantically distinct subpart
-    /// of a statement."
-    #[inline]
-    pub fn is_stmt(&self) -> bool { unreachable!() 
 
-}
 
-    /// "A boolean indicating that the current instruction is the beginning of a
-    /// basic block."
-    #[inline]
-    pub fn basic_block(&self) -> bool { unreachable!() 
 
-}
 
-    /// "A boolean indicating that the current address is that of the first byte
-    /// after the end of a sequence of target machine instructions. end_sequence
-    /// terminates a sequence of lines; therefore other information in the same
-    /// row is not meaningful."
-    #[inline]
-    pub fn end_sequence(&self) -> bool { unreachable!() 
 
-}
 
-    /// "A boolean indicating that the current address is one (of possibly many)
-    /// where execution should be suspended for an entry breakpoint of a
-    /// function."
-    #[inline]
-    pub fn prologue_end(&self) -> bool { unreachable!() 
-
-}
-
-    /// "A boolean indicating that the current address is one (of possibly many)
-    /// where execution should be suspended for an exit breakpoint of a
-    /// function."
-    #[inline]
-    pub fn epilogue_begin(&self) -> bool { unreachable!() 
-
-}
-
-    /// Tag for the current instruction set architecture.
-    ///
-    /// > An unsigned integer whose value encodes the applicable instruction set
-    /// > architecture for the current instruction.
-    /// >
-    /// > The encoding of instruction sets should be shared by all users of a
-    /// > given architecture. It is recommended that this encoding be defined by
-    /// > the ABI authoring committee for each architecture.
-    #[inline]
-    pub fn isa(&self) -> u64 { unreachable!() 
-
-}
-
-    /// "An unsigned integer identifying the block to which the current
-    /// instruction belongs. Discriminator values are assigned arbitrarily by
-    /// the DWARF producer and serve to distinguish among multiple blocks that
-    /// may all be associated with the same source file, line, and column. Where
-    /// only one block exists for a given source position, the discriminator
-    /// value should be zero."
-    #[inline]
-    pub fn discriminator(&self) -> u64 { unreachable!() 
-
-}
 
     /// Execute the given instruction, and return true if a new row in the
     /// line number matrix needs to be generated.
@@ -1051,16 +959,7 @@ where
     R: Reader<Offset = Offset>,
     Offset: ReaderOffset,
 {
-    /// Return the offset of the line number program header in the `.debug_line` section.
-    pub fn offset(&self) -> DebugLineOffset<R::Offset> { unreachable!() 
 
-}
-
-    /// Return the length of the line number program and header, not including
-    /// the length of the encoded length itself.
-    pub fn unit_length(&self) -> R::Offset { unreachable!() 
-
-}
 
     /// Return the encoding parameters for this header's line program.
     pub fn encoding(&self) -> Encoding { unreachable!() 
@@ -1072,11 +971,6 @@ where
 
 }
 
-    /// Get the length of the encoded line number program header, not including
-    /// the length of the encoded length itself.
-    pub fn header_length(&self) -> R::Offset { unreachable!() 
-
-}
 
     /// Get the size in bytes of a target machine address.
     pub fn address_size(&self) -> u8 { unreachable!() 
@@ -1088,43 +982,12 @@ where
 
 }
 
-    /// Get the line encoding parameters for this header's line program.
-    pub fn line_encoding(&self) -> LineEncoding { unreachable!() 
 
-}
 
-    /// Get the minimum instruction length any instruction in this header's line
-    /// program may have.
-    pub fn minimum_instruction_length(&self) -> u8 { unreachable!() 
 
-}
 
-    /// Get the maximum number of operations each instruction in this header's
-    /// line program may have.
-    pub fn maximum_operations_per_instruction(&self) -> u8 { unreachable!() 
 
-}
 
-    /// Get the default value of the `is_stmt` register for this header's line
-    /// program.
-    pub fn default_is_stmt(&self) -> bool { unreachable!() 
-
-}
-
-    /// Get the line base for this header's line program.
-    pub fn line_base(&self) -> i8 { unreachable!() 
-
-}
-
-    /// Get the line range for this header's line program.
-    pub fn line_range(&self) -> u8 { unreachable!() 
-
-}
-
-    /// Get opcode base for this header's line program.
-    pub fn opcode_base(&self) -> u8 { unreachable!() 
-
-}
 
     /// An array of `u8` that specifies the number of LEB128 operands for
     /// each of the standard opcodes.
@@ -1132,18 +995,7 @@ where
 
 }
 
-    /// Get the format of a directory entry.
-    pub fn directory_entry_format(&self) -> &[FileEntryFormat] { unreachable!() 
 
-}
-
-    /// Get the set of include directories for this header's line program.
-    ///
-    /// For DWARF version <= 4, the compilation's current directory is not included
-    /// in the return value, but is implicitly considered to be in the set per spec.
-    pub fn include_directories(&self) -> &[AttributeValue<R, Offset>] { unreachable!() 
-
-}
 
     /// The include directory with the given directory index.
     ///
@@ -1161,53 +1013,11 @@ where
         }
     }
 
-    /// Get the format of a file name entry.
-    pub fn file_name_entry_format(&self) -> &[FileEntryFormat] { unreachable!() 
-
-}
-
-    /// Return true if the file entries may have valid timestamps.
-    ///
-    /// Only returns false if we definitely know that all timestamp fields
-    /// are invalid.
-    pub fn file_has_timestamp(&self) -> bool { unreachable!() 
 
 
 
 
 
-}
-
-    /// Return true if the file entries may have valid sizes.
-    ///
-    /// Only returns false if we definitely know that all size fields
-    /// are invalid.
-    pub fn file_has_size(&self) -> bool { unreachable!() 
-
-
-
-
-
-}
-
-    /// Return true if the file name entry format contains an MD5 field.
-    pub fn file_has_md5(&self) -> bool { unreachable!() 
-
-
-
-}
-
-    /// Return true if the file name entry format contains a source field.
-    pub fn file_has_source(&self) -> bool { unreachable!() 
-
-
-
-}
-
-    /// Get the list of source files that appear in this header's line program.
-    pub fn file_names(&self) -> &[FileEntry<R, Offset>] { unreachable!() 
-
-}
 
     /// The source file with the given file index.
     ///
@@ -1227,35 +1037,7 @@ where
         }
     }
 
-    /// Get the raw, un-parsed `EndianSlice` containing this header's line number
-    /// program.
-    ///
-    /// ```
-    /// # fn foo() {
-    /// use gimli::{LineProgramHeader, EndianSlice, NativeEndian};
-    ///
-    /// fn get_line_number_program_header<'a>() -> LineProgramHeader<EndianSlice<'a, NativeEndian>> {
-    ///     // Get a line number program header from some offset in a
-    ///     // `.debug_line` section...
-    /// #   unimplemented!()
-    /// }
-    ///
-    /// let header = get_line_number_program_header();
-    /// let raw_program = header.raw_program_buf();
-    /// println!("The length of the raw program in bytes is {}", raw_program.len());
-    /// # }
-    /// ```
-    pub fn raw_program_buf(&self) -> R { unreachable!() 
 
-}
-
-    /// Iterate over the instructions in this header's line number program, parsing
-    /// them as we go.
-    pub fn instructions(&self) -> LineInstructions<R> { unreachable!() 
-
-
-
-}
 
     fn parse(
         input: &mut R,
@@ -1426,71 +1208,7 @@ where
 
 }
 
-    /// Construct a new `LineRows` for executing this program to iterate
-    /// over rows in the line information matrix.
-    pub fn rows(self) -> OneShotLineRows<R, Offset> { unreachable!() 
 
-}
-
-    /// Execute the line number program, completing the `IncompleteLineProgram`
-    /// into a `CompleteLineProgram` and producing an array of sequences within
-    /// the line number program that can later be used with
-    /// `CompleteLineProgram::resume_from`.
-    ///
-    /// ```
-    /// # fn foo() {
-    /// use gimli::{IncompleteLineProgram, EndianSlice, NativeEndian};
-    ///
-    /// fn get_line_number_program<'a>() -> IncompleteLineProgram<EndianSlice<'a, NativeEndian>> {
-    ///     // Get a line number program from some offset in a
-    ///     // `.debug_line` section...
-    /// #   unimplemented!()
-    /// }
-    ///
-    /// let program = get_line_number_program();
-    /// let (program, sequences) = program.sequences().unwrap();
-    /// println!("There are {} sequences in this line number program", sequences.len());
-    /// # }
-    /// ```
-    #[allow(clippy::type_complexity)]
-    pub fn sequences(self) -> Result<(CompleteLineProgram<R, Offset>, Vec<LineSequence<R>>)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Deprecated. `CompleteLineNumberProgram` has been renamed to `CompleteLineProgram`.
@@ -1519,33 +1237,6 @@ where
 
 }
 
-    /// Construct a new `LineRows` for executing the subset of the line
-    /// number program identified by 'sequence' and  generating the line information
-    /// matrix.
-    ///
-    /// ```
-    /// # fn foo() {
-    /// use gimli::{IncompleteLineProgram, EndianSlice, NativeEndian};
-    ///
-    /// fn get_line_number_program<'a>() -> IncompleteLineProgram<EndianSlice<'a, NativeEndian>> {
-    ///     // Get a line number program from some offset in a
-    ///     // `.debug_line` section...
-    /// #   unimplemented!()
-    /// }
-    ///
-    /// let program = get_line_number_program();
-    /// let (program, sequences) = program.sequences().unwrap();
-    /// for sequence in &sequences {
-    ///     let mut sm = program.resume_from(sequence);
-    /// }
-    /// # }
-    /// ```
-    pub fn resume_from<'program>(
-        &'program self,
-        sequence: &LineSequence<R>,
-    ) -> ResumedLineRows<'program, R, Offset> { unreachable!() 
-
-}
 }
 
 /// An entry in the `LineProgramHeader`'s `file_names` set.
@@ -1586,14 +1277,6 @@ where
         Ok(entry)
     }
 
-    /// > A slice containing the full or relative path name of
-    /// > a source file. If the entry contains a file name or a relative path
-    /// > name, the file is located relative to either the compilation directory
-    /// > (as specified by the DW_AT_comp_dir attribute given in the compilation
-    /// > unit) or one of the directories in the include_directories section.
-    pub fn path_name(&self) -> AttributeValue<R, Offset> { unreachable!() 
-
-}
 
     /// > An unsigned LEB128 number representing the directory index of the
     /// > directory in which the file was found.
@@ -1617,24 +1300,8 @@ where
         header.directory(self.directory_index)
     }
 
-    /// The implementation-defined time of last modification of the file,
-    /// or 0 if not available.
-    pub fn timestamp(&self) -> u64 { unreachable!() 
 
-}
 
-    /// "An unsigned LEB128 number representing the time of last modification of
-    /// the file, or 0 if not available."
-    // Terminology changed in DWARF version 5.
-    #[doc(hidden)]
-    pub fn last_modification(&self) -> u64 { unreachable!() 
-
-}
-
-    /// The size of the file in bytes, or 0 if not available.
-    pub fn size(&self) -> u64 { unreachable!() 
-
-}
 
     /// "An unsigned LEB128 number representing the length in bytes of the file,
     /// or 0 if not available."
@@ -1644,22 +1311,7 @@ where
 
 }
 
-    /// A 16-byte MD5 digest of the file contents.
-    ///
-    /// Only valid if `LineProgramHeader::file_has_md5` returns `true`.
-    pub fn md5(&self) -> &[u8; 16] { unreachable!() 
 
-}
-
-    /// The source code of this file. (UTF-8 source text string with "\n" line
-    /// endings).
-    ///
-    /// Note: For DWARF v5 files this may return an empty attribute that
-    /// indicates that no source code is available, which this function
-    /// represents as `Some(<zero-length attr>)`.
-    pub fn source(&self) -> Option<AttributeValue<R, Offset>> { unreachable!() 
-
-}
 }
 
 /// The format of a component of an include directory or file name entry.

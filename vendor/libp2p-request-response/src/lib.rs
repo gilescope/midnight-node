@@ -258,16 +258,6 @@ pub struct ResponseChannel<TResponse> {
 }
 
 impl<TResponse> ResponseChannel<TResponse> {
-    /// Checks whether the response channel is still open, i.e.
-    /// the `Behaviour` is still waiting for a
-    /// a response to be sent via [`Behaviour::send_response`]
-    /// and this response channel.
-    ///
-    /// If the response channel is no longer open then the inbound
-    /// request timed out waiting for the response.
-    pub fn is_open(&self) -> bool { unreachable!() 
-
-}
 }
 
 /// The ID of an inbound request.
@@ -313,12 +303,6 @@ impl Default for Config {
 }
 
 impl Config {
-    /// Sets the timeout for inbound and outbound requests.
-    #[deprecated(note = "Use `Config::with_request_timeout` for one-liner constructions.")]
-    pub fn set_request_timeout(&mut self, v: Duration) -> &mut Self { unreachable!() 
-
-
-}
 
     /// Sets the timeout for inbound and outbound requests.
     pub fn with_request_timeout(mut self, v: Duration) -> Self {
@@ -326,11 +310,6 @@ impl Config {
         self
     }
 
-    /// Sets the upper bound for the number of concurrent inbound + outbound streams.
-    pub fn with_max_concurrent_streams(mut self, num_streams: usize) -> Self { unreachable!() 
-
-
-}
 }
 
 /// A request/response protocol for some message codec.
@@ -462,24 +441,7 @@ where
         ch.sender.send(rs)
     }
 
-    /// Adds a known address for a peer that can be used for
-    /// dialing attempts by the `Swarm`, i.e. is returned
-    /// by [`NetworkBehaviour::handle_pending_outbound_connection`].
-    ///
-    /// Addresses added in this way are only removed by `remove_address`.
-    ///
-    /// Returns true if the address was added, false otherwise (i.e. if the
-    /// address is already in the list).
-    #[deprecated(note = "Use `Swarm::add_peer_address` instead.")]
-    pub fn add_address(&mut self, peer: &PeerId, address: Multiaddr) -> bool { unreachable!() 
 
-}
-
-    /// Removes an address of a peer previously added via [`Behaviour::add_address`].
-    #[deprecated(note = "Will be removed with the next breaking release and won't be replaced.")]
-    pub fn remove_address(&mut self, peer: &PeerId, address: &Multiaddr) { unreachable!() 
-
-}
 
     /// Checks whether a peer is currently connected.
     pub fn is_connected(&self, peer: &PeerId) -> bool {
@@ -490,41 +452,7 @@ where
         }
     }
 
-    /// Checks whether an outbound request to the peer with the provided
-    /// [`PeerId`] initiated by [`Behaviour::send_request`] is still
-    /// pending, i.e. waiting for a response.
-    pub fn is_pending_outbound(&self, peer: &PeerId, request_id: &OutboundRequestId) -> bool { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Checks whether an inbound request from the peer with the provided
-    /// [`PeerId`] is still pending, i.e. waiting for a response by the local
-    /// node through [`Behaviour::send_response`].
-    pub fn is_pending_inbound(&self, peer: &PeerId, request_id: &InboundRequestId) -> bool { unreachable!() 
-
-
-
-
-
-
-
-}
 
     /// Returns the next outbound request ID.
     fn next_outbound_request_id(&mut self) -> OutboundRequestId {

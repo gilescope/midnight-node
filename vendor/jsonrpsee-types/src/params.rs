@@ -142,13 +142,6 @@ impl<'a> Params<'a> {
 		Params(self.0.map(|s| Cow::Owned(s.into_owned())))
 	}
 
-	/// Return the length of underlying JSON string in number of bytes.
-	pub fn len_bytes(&self) -> usize { unreachable!() 
-
-
-
-
-}
 
 	/// Return the underlying JSON string as a `&str`.
 	pub fn as_str(&self) -> Option<&str> { unreachable!() 
@@ -351,13 +344,6 @@ pub enum Id<'a> {
 }
 
 impl<'a> Id<'a> {
-	/// If the Id is a number, returns the associated number. Returns None otherwise.
-	pub fn as_number(&self) -> Option<&u64> { unreachable!() 
-
-
-
-
-}
 
 	/// If the Id is a String, returns the associated str. Returns None otherwise.
 	pub fn as_str(&self) -> Option<&str> { unreachable!() 
@@ -367,13 +353,6 @@ impl<'a> Id<'a> {
 
 }
 
-	/// If the ID is Null, returns (). Returns None otherwise.
-	pub fn as_null(&self) -> Option<()> { unreachable!() 
-
-
-
-
-}
 
 	/// Convert `Id<'a>` to `Id<'static>` so that it can be moved across threads.
 	///
@@ -386,14 +365,6 @@ impl<'a> Id<'a> {
 		}
 	}
 
-	/// Extract the underlying number from the ID.
-	pub fn try_parse_inner_as_number(&self) -> Result<u64, InvalidRequestId> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<'a> std::fmt::Display for Id<'a> {

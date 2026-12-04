@@ -361,31 +361,6 @@ impl ClientConfig {
             side: PhantomData,
         }
     }
-    /// Create a builder for a client configuration with no default implementation details.
-    ///
-    /// This API must be used by `no_std` users.
-    ///
-    /// You must provide a specific [`TimeProvider`].
-    ///
-    /// You must provide a specific [`CryptoProvider`].
-    ///
-    /// This will use the provider's configured ciphersuites. You must additionally choose
-    /// which protocol versions to enable, using `with_protocol_versions` or
-    /// `with_safe_default_protocol_versions` and handling the `Result` in case a protocol
-    /// version is not supported by the provider's ciphersuites.
-    ///
-    /// For more information, see the [`ConfigBuilder`] documentation.
-    pub fn builder_with_details(
-        provider: Arc<CryptoProvider>,
-        time_provider: Arc<dyn TimeProvider>,
-    ) -> ConfigBuilder<Self, WantsVersions> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Return true if connections made with this `ClientConfig` will
     /// operate in FIPS mode.
@@ -413,11 +388,6 @@ impl ClientConfig {
         &self.provider
     }
 
-    /// Access configuration options whose use is dangerous and requires
-    /// extra care.
-    pub fn dangerous(&mut self) -> danger::DangerousClientConfig<'_> { unreachable!() 
-
-}
 
     pub(super) fn needs_key_share(&self) -> bool {
         self.supports_version(ProtocolVersion::TLSv1_3, Protocol::Tcp)
@@ -499,32 +469,8 @@ impl Resumption {
         }
     }
 
-    /// Use a custom [`ClientSessionStore`] implementation to store sessions.
-    ///
-    /// By default, enables resuming a TLS 1.2 session with a session id or RFC 5077 ticket.
-    pub fn store(store: Arc<dyn ClientSessionStore>) -> Self { unreachable!() 
 
 
-
-
-}
-
-    /// Disable all use of session resumption.
-    pub fn disabled() -> Self { unreachable!() 
-
-
-
-
-}
-
-    /// Configure whether TLS 1.2 sessions may be resumed, and by what mechanism.
-    ///
-    /// This is meaningless if you've disabled resumption entirely, which is the case in `no-std`
-    /// contexts.
-    pub fn tls12_resumption(mut self, tls12: Tls12Resumption) -> Self { unreachable!() 
-
-
-}
 }
 
 impl Default for Resumption {
@@ -571,10 +517,6 @@ pub(super) mod danger {
     }
 
     impl DangerousClientConfig<'_> {
-        /// Overrides the default `ServerCertVerifier` with something else.
-        pub fn set_certificate_verifier(&mut self, verifier: Arc<dyn ServerCertVerifier>) { unreachable!() 
-
-}
     }
 }
 
@@ -638,22 +580,6 @@ impl EarlyData {
         }
     }
 
-    fn check_write_opt(&mut self, sz: usize) -> Option<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(feature = "std")]
@@ -917,63 +843,10 @@ impl UnbufferedClientConnection {
 
 }
 
-    /// Make a new UnbufferedClientConnection with custom ALPN protocols.
-    pub fn new_with_alpn(
-        config: Arc<ClientConfig>,
-        name: ServerName<'static>,
-        alpn_protocols: Vec<Vec<u8>>,
-    ) -> Result<Self, Error> { unreachable!() 
 
 
 
 
-
-}
-
-    fn new_with_extensions(
-        config: Arc<ClientConfig>,
-        name: ServerName<'static>,
-        extensions: ClientExtensionsInput<'static>,
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Extract secrets, so they can be used when configuring kTLS, for example.
-    /// Should be used with care as it exposes secret key material.
-    #[deprecated = "dangerous_extract_secrets() does not support session tickets or \
-                    key updates, use dangerous_into_kernel_connection() instead"]
-    pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> { unreachable!() 
-
-}
-
-    /// Extract secrets and a [`KernelConnection`] object.
-    ///
-    /// This allows you use rustls to manage keys and then manage encryption and
-    /// decryption yourself (e.g. for kTLS).
-    ///
-    /// Should be used with care as it exposes secret key material.
-    ///
-    /// See the [`crate::kernel`] documentations for details on prerequisites
-    /// for calling this method.
-    pub fn dangerous_into_kernel_connection(
-        self,
-    ) -> Result<(ExtractedSecrets, KernelConnection<ClientConnectionData>), Error> { unreachable!() 
-
-
-
-}
-
-    /// Returns the number of TLS1.3 tickets that have been received.
-    pub fn tls13_tickets_received(&self) -> u32 { unreachable!() 
-
-}
 }
 
 impl Deref for UnbufferedClientConnection {
@@ -991,23 +864,6 @@ impl DerefMut for UnbufferedClientConnection {
 }
 
 impl TransmitTlsData<'_, ClientConnectionData> {
-    /// returns an adapter that allows encrypting early (RTT-0) data before transmitting the
-    /// already encoded TLS data
-    ///
-    /// IF allowed by the protocol
-    pub fn may_encrypt_early_data(&mut self) -> Option<MayEncryptEarlyData<'_>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Allows encrypting early (RTT-0) data

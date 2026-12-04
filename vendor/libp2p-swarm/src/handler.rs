@@ -265,33 +265,7 @@ where
 impl<'a, IP: InboundUpgradeSend, OP: OutboundUpgradeSend, IOI, OOI>
     ConnectionEvent<'a, IP, OP, IOI, OOI>
 {
-    /// Whether the event concerns an outbound stream.
-    pub fn is_outbound(&self) -> bool { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Whether the event concerns an inbound stream.
-    pub fn is_inbound(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// [`ConnectionEvent`] variant that informs the handler about
@@ -556,10 +530,6 @@ impl<TUpgrade, TInfo> SubstreamProtocol<TUpgrade, TInfo> {
         &self.upgrade
     }
 
-    /// Borrows the contained protocol info.
-    pub fn info(&self) -> &TInfo { unreachable!() 
-
-}
 
     /// Borrows the timeout for the protocol upgrade.
     pub fn timeout(&self) -> &Duration {
@@ -624,26 +594,6 @@ impl<TConnectionUpgrade, TOutboundOpenInfo, TCustom>
         }
     }
 
-    /// If this is an `OutboundSubstreamRequest`, maps the protocol (`TConnectionUpgrade`)
-    /// to something else.
-    pub fn map_protocol<F, I>(self, map: F) -> ConnectionHandlerEvent<I, TOutboundOpenInfo, TCustom>
-    where
-        F: FnOnce(TConnectionUpgrade) -> I,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// If this is a `Custom` event, maps the content to something else.
     pub fn map_custom<F, I>(

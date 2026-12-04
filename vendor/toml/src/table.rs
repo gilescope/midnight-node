@@ -25,19 +25,6 @@ impl Table {
 
 }
 
-    /// Interpret a `toml::Table` as an instance of type `T`.
-    ///
-    /// This conversion can fail if the structure of the `Table` does not match the structure
-    /// expected by `T`, for example if `T` is a bool which can't be mapped to a `Table`. It can
-    /// also fail if the structure is correct but `T`'s implementation of `Deserialize` decides
-    /// that something is wrong with the data, for example required struct fields are missing from
-    /// the TOML map or some number is too big to fit in the expected primitive type.
-    pub fn try_into<'de, T>(self) -> Result<T, crate::de::Error>
-    where
-        T: de::Deserialize<'de>,
-    { unreachable!() 
-
-}
 }
 
 #[cfg(feature = "display")]
@@ -359,12 +346,6 @@ impl SerializeMap {
 
 }
 
-    pub(crate) fn with_capacity(capacity: usize) -> Self { unreachable!() 
-
-
-
-
-}
 }
 
 impl ser::SerializeMap for SerializeMap {

@@ -219,40 +219,7 @@ impl Encode<'_, Postgres> for PgHstore {
 }
 }
 
-fn read_length(buf: &mut &[u8]) -> Result<i32, String> { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-fn read_string(buf: &mut &[u8]) -> Result<Option<String>, String> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod test {

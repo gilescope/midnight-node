@@ -21,14 +21,6 @@ impl<S, F> MapFuture<S, F> {
         Self { inner, f }
     }
 
-    /// Returns a new [`Layer`] that produces [`MapFuture`] services.
-    ///
-    /// This is a convenience function that simply calls [`MapFutureLayer::new`].
-    ///
-    /// [`Layer`]: tower_layer::Layer
-    pub fn layer(f: F) -> MapFutureLayer<F> { unreachable!() 
-
-}
 
     /// Get a reference to the inner service
     pub fn get_ref(&self) -> &S { unreachable!() 

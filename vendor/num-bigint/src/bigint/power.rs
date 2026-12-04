@@ -68,27 +68,3 @@ pow_impl!(usize);
 pow_impl!(u128);
 pow_impl!(BigUint);
 
-pub(super) fn modpow(x: &BigInt, exponent: &BigInt, modulus: &BigInt) -> BigInt { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

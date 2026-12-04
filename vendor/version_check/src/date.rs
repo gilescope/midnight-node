@@ -90,88 +90,9 @@ impl Date {
         Date(year | month | day)
     }
 
-    /// Return the original (YYYY, MM, DD).
-    fn to_ymd(&self) -> (u16, u8, u8) { unreachable!() 
 
 
 
-
-}
-
-    /// Returns `true` if `self` occurs on or after `date`.
-    ///
-    /// If `date` occurs before `self`, or if `date` is not in `%Y-%m-%d`
-    /// format, returns `false`.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use version_check::Date;
-    ///
-    /// let date = Date::parse("2020-01-01").unwrap();
-    ///
-    /// assert!(date.at_least("2019-12-31"));
-    /// assert!(date.at_least("2020-01-01"));
-    /// assert!(date.at_least("2014-04-31"));
-    ///
-    /// assert!(!date.at_least("2020-01-02"));
-    /// assert!(!date.at_least("2024-08-18"));
-    /// ```
-    pub fn at_least(&self, date: &str) -> bool { unreachable!() 
-
-
-
-}
-
-    /// Returns `true` if `self` occurs on or before `date`.
-    ///
-    /// If `date` occurs after `self`, or if `date` is not in `%Y-%m-%d`
-    /// format, returns `false`.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use version_check::Date;
-    ///
-    /// let date = Date::parse("2020-01-01").unwrap();
-    ///
-    /// assert!(date.at_most("2020-01-01"));
-    /// assert!(date.at_most("2020-01-02"));
-    /// assert!(date.at_most("2024-08-18"));
-    ///
-    /// assert!(!date.at_most("2019-12-31"));
-    /// assert!(!date.at_most("2014-04-31"));
-    /// ```
-    pub fn at_most(&self, date: &str) -> bool { unreachable!() 
-
-
-
-}
-
-    /// Returns `true` if `self` occurs exactly on `date`.
-    ///
-    /// If `date` is not exactly `self`, or if `date` is not in `%Y-%m-%d`
-    /// format, returns `false`.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use version_check::Date;
-    ///
-    /// let date = Date::parse("2020-01-01").unwrap();
-    ///
-    /// assert!(date.exactly("2020-01-01"));
-    ///
-    /// assert!(!date.exactly("2019-12-31"));
-    /// assert!(!date.exactly("2014-04-31"));
-    /// assert!(!date.exactly("2020-01-02"));
-    /// assert!(!date.exactly("2024-08-18"));
-    /// ```
-    pub fn exactly(&self, date: &str) -> bool { unreachable!() 
-
-
-
-}
 }
 
 impl fmt::Display for Date {

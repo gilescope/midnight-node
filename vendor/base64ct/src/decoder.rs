@@ -59,42 +59,6 @@ impl<'i, E: Encoding> Decoder<'i, E> {
 
 }
 
-    /// Create a new decoder for a byte slice containing Base64 which
-    /// line wraps at the given line length.
-    ///
-    /// Trailing newlines are not supported and must be removed in advance.
-    ///
-    /// Newlines are handled according to what are roughly [RFC7468] conventions:
-    ///
-    /// ```text
-    /// [parsers] MUST handle different newline conventions
-    /// ```
-    ///
-    /// RFC7468 allows any of the following as newlines, and allows a mixture
-    /// of different types of newlines:
-    ///
-    /// ```text
-    /// eol        = CRLF / CR / LF
-    /// ```
-    ///
-    /// # Returns
-    /// - `Ok(decoder)` on success.
-    /// - `Err(Error::InvalidLength)` if the input buffer is empty or the line
-    ///   width is zero.
-    ///
-    /// [RFC7468]: https://datatracker.ietf.org/doc/html/rfc7468
-    pub fn new_wrapped(input: &'i [u8], line_width: usize) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Fill the provided buffer with data decoded from Base64.
     ///
@@ -180,17 +144,7 @@ impl<'i, E: Encoding> Decoder<'i, E> {
 
 }
 
-    /// Get the length of the remaining data after Base64 decoding.
-    ///
-    /// Decreases every time data is decoded.
-    pub fn remaining_len(&self) -> usize { unreachable!() 
 
-}
-
-    /// Has all of the input data been decoded?
-    pub fn is_finished(&self) -> bool { unreachable!() 
-
-}
 
     
 
@@ -294,19 +248,6 @@ impl BlockBuffer {
     /// Size of the buffer in bytes.
     const SIZE: usize = 3;
 
-    /// Fill the buffer by decoding up to 3 bytes of decoded Base64 input.
-    fn fill(&mut self, decoded_input: &[u8]) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 
     
 
@@ -412,16 +353,6 @@ impl<'i> LineReader<'i> {
 
 
 
-    /// Create a new reader which operates over linewrapped data.
-    fn new_wrapped(bytes: &'i [u8], line_width: usize) -> Result<Self, Error> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     
 

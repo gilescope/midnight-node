@@ -32,13 +32,6 @@ pub struct Polyval {
 }
 
 impl Polyval {
-    /// Initialize POLYVAL with the given `H` field element and initial block
-    pub fn new_with_init_block(h: &Key, init_block: u128) -> Self { unreachable!() 
-
-
-
-
-}
 }
 
 impl KeySizeUser for Polyval {
@@ -201,40 +194,4 @@ impl Zeroize for U64x2 {
 }
 }
 
-/// Multiplication in GF(2)[X], truncated to the low 64-bits, with “holes”
-/// (sequences of zeroes) to avoid carry spilling.
-///
-/// When carries do occur, they wind up in a "hole" and are subsequently masked
-/// out of the result.
-fn bmul64(x: u64, y: u64) -> u64 { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Bit-reverse a `u64` in constant time
-fn rev64(mut x: u64) -> u64 { unreachable!() 
-
-
-
-
-
-
-}

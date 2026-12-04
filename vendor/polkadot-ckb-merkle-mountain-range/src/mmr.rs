@@ -43,13 +43,7 @@ impl<T, M, S> MMR<T, M, S> {
 
 }
 
-    pub fn batch(&self) -> &MMRBatch<T, S> { unreachable!() 
 
-}
-
-    pub fn store(&self) -> &S { unreachable!() 
-
-}
 }
 
 impl<T: Clone + PartialEq, M: Merge<Item = T>, S: MMRStoreReadOps<T>> MMR<T, M, S> {
@@ -335,56 +329,6 @@ impl<T: Clone + PartialEq, M: Merge<Item = T>, S: MMRStoreReadOps<T>> MMR<T, M, 
         Ok(MerkleProof::new(self.mmr_size, proof))
     }
 
-    /// Generate node merkle proof for positions
-    /// 1. sort positions
-    /// 2. push merkle proof to proof by peak from left to right
-    /// 3. push bagged right hand side root
-    pub fn gen_node_proof(&self, mut pos_list: Vec<u64>) -> Result<NodeMerkleProof<T, M>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Generate proof that prior merkle root r' is an ancestor of current merkle proof r
     /// 1. calculate positions of peaks of old root r' given mmr size n
@@ -472,9 +416,6 @@ impl<T: Clone + PartialEq, M: Merge<Item = T>> MerkleProof<T, M> {
         }
     }
 
-    pub fn mmr_size(&self) -> u64 { unreachable!() 
-
-}
 
     pub fn proof_items(&self) -> &[T] {
         &self.proof
@@ -484,97 +425,12 @@ impl<T: Clone + PartialEq, M: Merge<Item = T>> MerkleProof<T, M> {
         calculate_root::<_, M, _>(leaves, self.mmr_size, self.proof.iter())
     }
 
-    /// from merkle proof of leaf n to calculate merkle root of n + 1 leaves.
-    /// by observe the MMR construction graph we know it is possible.
-    /// https://github.com/jjyr/merkle-mountain-range#construct
-    /// this is kinda tricky, but it works, and useful
-    pub fn calculate_root_with_new_leaf(
-        &self,
-        mut leaves: Vec<(u64, T)>,
-        new_pos: u64,
-        new_elem: T,
-        new_mmr_size: u64,
-    ) -> Result<T> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub fn verify(&self, root: T, leaves: Vec<(u64, T)>) -> Result<bool> {
         self.calculate_root(leaves)
             .map(|calculated_root| calculated_root == root)
     }
 
-    /// Verifies a old root and all incremental leaves.
-    ///
-    /// If this method returns `true`, it means the following assertion are true:
-    /// - The old root could be generated in the history of the current MMR.
-    /// - All incremental leaves are on the current MMR.
-    /// - The MMR, which could generate the old root, appends all incremental leaves, becomes the
-    ///   current MMR.
-    pub fn verify_incremental(&self, root: T, prev_root: T, incremental: Vec<T>) -> Result<bool> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 fn calculate_peak_root<'a, T: 'a, M: Merge<Item = T>, I: Iterator<Item = &'a T>>(

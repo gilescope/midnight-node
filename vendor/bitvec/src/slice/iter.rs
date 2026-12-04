@@ -991,26 +991,6 @@ where
 
 }
 
-	/// Takes the remnant bit-slice out of the iterator.
-	///
-	/// The first time this is called, it will produce the remnant; on each
-	/// subsequent call, it will produce an empty bit-slice.
-	///
-	/// ## Examples
-	///
-	/// ```rust
-	/// use bitvec::prelude::*;
-	///
-	/// let bits = bits![mut 0; 5];
-	/// let mut chunks = bits.chunks_exact_mut(3);
-	///
-	/// assert_eq!(chunks.take_remainder(), bits![0; 2]);
-	/// assert!(chunks.take_remainder().is_empty());
-	/// ```
-	#[inline]
-	pub fn take_remainder(&mut self) -> &'a mut BitSlice<T::Alias, O> { unreachable!() 
-
-}
 }
 
 group!(ChunksExactMut => &'a mut BitSlice<T::Alias, O> {
@@ -1402,26 +1382,6 @@ where
 
 }
 
-	/// Takes the remnant bit-slice out of the iterator.
-	///
-	/// The first time this is called, it will produce the remnant; on each
-	/// subsequent call, it will produce an empty bit-slice.
-	///
-	/// ## Examples
-	///
-	/// ```rust
-	/// use bitvec::prelude::*;
-	///
-	/// let bits = bits![mut 0; 5];
-	/// let mut chunks = bits.rchunks_exact_mut(3);
-	///
-	/// assert_eq!(chunks.take_remainder(), bits![0; 2]);
-	/// assert!(chunks.take_remainder().is_empty());
-	/// ```
-	#[inline]
-	pub fn take_remainder(&mut self) -> &'a mut BitSlice<T::Alias, O> { unreachable!() 
-
-}
 }
 
 group!(RChunksExactMut => &'a mut BitSlice<T::Alias, O> {
@@ -2555,21 +2515,7 @@ where
 	T: 'a + BitStore,
 	O: BitOrder,
 {
-	/// See [`ChunksExactMut::into_remainder()`][0].
-	///
-	/// [0]: crate::slice::ChunksExactMut::into_remainder
-	#[inline]
-	pub fn into_remainder(self) -> &'a mut BitSlice<T, O> { unreachable!() 
 
-}
-
-	/// See [`ChunksExactMut::take_remainder()`][0]
-	///
-	/// [0]: crate::slice::ChunksExactMut::take_remainder
-	#[inline]
-	pub fn take_remainder(&mut self) -> &'a mut BitSlice<T, O> { unreachable!() 
-
-}
 }
 
 impl<'a, T, O> RChunksExactMutNoAlias<'a, T, O>
@@ -2577,19 +2523,5 @@ where
 	T: 'a + BitStore,
 	O: BitOrder,
 {
-	/// See [`RChunksExactMut::into_remainder()`][0]
-	///
-	/// [0]: crate::slice::RChunksExactMut::into_remainder
-	#[inline]
-	pub fn into_remainder(self) -> &'a mut BitSlice<T, O> { unreachable!() 
 
-}
-
-	/// See [`RChunksExactMut::take_remainder()`][0]
-	///
-	/// [0]:  crate::slice::RChunksExactMut::take_remainder
-	#[inline]
-	pub fn take_remainder(&mut self) -> &'a mut BitSlice<T, O> { unreachable!() 
-
-}
 }

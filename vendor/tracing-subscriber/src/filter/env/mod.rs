@@ -231,47 +231,7 @@ impl EnvFilter {
 
     // === constructors, etc ===
 
-    /// Returns a [builder] that can be used to configure a new [`EnvFilter`]
-    /// instance.
-    ///
-    /// The [`Builder`] type is used to set additional configurations, such as
-    /// [whether regular expressions are enabled](Builder::with_regex) or [the
-    /// default directive](Builder::with_default_directive) before parsing an
-    /// [`EnvFilter`] from a string or environment variable.
-    ///
-    /// [builder]: https://rust-unofficial.github.io/patterns/patterns/creational/builder.html
-    pub fn builder() -> Builder { unreachable!() 
 
-}
-
-    /// Returns a new `EnvFilter` from the value of the `RUST_LOG` environment
-    /// variable, ignoring any invalid filter directives.
-    ///
-    /// If the environment variable is empty or not set, or if it contains only
-    /// invalid directives, a default directive enabling the [`ERROR`] level is
-    /// added.
-    ///
-    /// To set additional configuration options prior to parsing the filter, use
-    /// the [`Builder`] type instead.
-    ///
-    /// This function is equivalent to the following:
-    ///
-    /// ```rust
-    /// use tracing_subscriber::filter::{EnvFilter, LevelFilter};
-    ///
-    /// # fn docs() -> EnvFilter {
-    /// EnvFilter::builder()
-    ///     .with_default_directive(LevelFilter::ERROR.into())
-    ///     .from_env_lossy()
-    /// # }
-    /// ```
-    ///
-    /// [`ERROR`]: tracing::Level::ERROR
-    pub fn from_default_env() -> Self { unreachable!() 
-
-
-
-}
 
     /// Returns a new `EnvFilter` from the value of the given environment
     /// variable, ignoring any invalid filter directives.
@@ -334,73 +294,8 @@ impl EnvFilter {
 
 }
 
-    /// Returns a new `EnvFilter` from the directives in the given string,
-    /// or an error if any are invalid.
-    ///
-    /// If the string is empty, a default directive enabling the [`ERROR`] level
-    /// is added.
-    ///
-    /// To set additional configuration options prior to parsing the filter, use
-    /// the [`Builder`] type instead.
-    ///
-    /// This function is equivalent to the following:
-    ///
-    /// ```rust
-    /// use tracing_subscriber::filter::{EnvFilter, LevelFilter};
-    ///
-    /// # fn docs() -> Result<EnvFilter, tracing_subscriber::filter::ParseError> {
-    /// # let directives = "";
-    /// EnvFilter::builder()
-    ///     .with_default_directive(LevelFilter::ERROR.into())
-    ///     .parse(directives)
-    /// # }
-    /// ```
-    ///
-    /// [`ERROR`]: tracing::Level::ERROR
-    pub fn try_new<S: AsRef<str>>(dirs: S) -> Result<Self, directive::ParseError> { unreachable!() 
 
-}
 
-    /// Returns a new `EnvFilter` from the value of the `RUST_LOG` environment
-    /// variable, or an error if the environment variable is unset or contains
-    /// any invalid filter directives.
-    ///
-    /// To set additional configuration options prior to parsing the filter, use
-    /// the [`Builder`] type instead.
-    ///
-    /// This function is equivalent to the following:
-    ///
-    /// ```rust
-    /// use tracing_subscriber::EnvFilter;
-    ///
-    /// # fn docs() -> Result<EnvFilter, tracing_subscriber::filter::FromEnvError> {
-    /// EnvFilter::builder().try_from_env()
-    /// # }
-    /// ```
-    pub fn try_from_default_env() -> Result<Self, FromEnvError> { unreachable!() 
-
-}
-
-    /// Returns a new `EnvFilter` from the value of the given environment
-    /// variable, or an error if the environment variable is unset or contains
-    /// any invalid filter directives.
-    ///
-    /// To set additional configuration options prior to parsing the filter, use
-    /// the [`Builder`] type instead.
-    ///
-    /// This function is equivalent to the following:
-    ///
-    /// ```rust
-    /// use tracing_subscriber::EnvFilter;
-    ///
-    /// # fn docs() -> Result<EnvFilter, tracing_subscriber::filter::FromEnvError> {
-    /// # let env = "";
-    /// EnvFilter::builder().with_env_var(env).try_from_env()
-    /// # }
-    /// ```
-    pub fn try_from_env<A: AsRef<str>>(env: A) -> Result<Self, FromEnvError> { unreachable!() 
-
-}
 
     /// Add a filtering directive to this `EnvFilter`.
     ///

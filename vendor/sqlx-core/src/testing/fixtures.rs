@@ -60,33 +60,6 @@ macro_rules! fixture_assert (
 );
 
 impl<DB: Database> FixtureSnapshot<DB> {
-    /// Generate a fixture to reproduce this snapshot from an empty database using `INSERT`s.
-    ///
-    /// Note that this doesn't take into account any triggers that might modify the data before
-    /// it's stored.
-    ///
-    /// The `INSERT` statements are ordered on a best-effort basis to satisfy any foreign key
-    /// constraints (data from tables with no foreign keys are inserted first, then the tables
-    /// that reference those tables, and so on).
-    ///
-    /// If a cycle in foreign-key constraints is detected, this returns with an error.
-    pub fn additive_fixture(&self) -> Result<Fixture<DB>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     
 

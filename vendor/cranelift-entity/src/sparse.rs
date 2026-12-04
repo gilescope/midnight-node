@@ -135,10 +135,6 @@ where
 
 }
 
-    /// Return `true` if the map contains a value corresponding to `key`.
-    pub fn contains_key(&self, key: K) -> bool { unreachable!() 
-
-}
 
     /// Insert a value into the map.
     ///
@@ -189,14 +185,6 @@ where
 
 }
 
-    /// Get an iterator over the values in the map.
-    ///
-    /// The iteration order is entirely determined by the preceding sequence of `insert` and
-    /// `remove` operations. In particular, if no elements were removed, this is the insertion
-    /// order.
-    pub fn values(&self) -> slice::Iter<'_, V> { unreachable!() 
-
-}
 
     /// Get the values as a slice.
     pub fn as_slice(&self) -> &[V] { unreachable!() 

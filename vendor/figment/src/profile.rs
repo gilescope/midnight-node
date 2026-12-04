@@ -125,27 +125,6 @@ impl Profile {
 
 }
 
-    /// Constructs a profile from the value of the environment variable with
-    /// name `var`, if one is present, or `default` if one is not. The search
-    /// for `var` is case-insensitive.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use figment::{Profile, Jail};
-    ///
-    /// Jail::expect_with(|jail| {
-    ///     jail.set_env("MY_PROFILE", "secret");
-    ///
-    ///     assert_eq!(Profile::from_env_or("MY_PROFILE", "default"), "secret");
-    ///     assert_eq!(Profile::from_env_or("MY_profile", "default"), "secret");
-    ///     assert_eq!(Profile::from_env_or("other_prof", "default"), "default");
-    ///     Ok(())
-    /// });
-    /// ```
-    pub fn from_env_or<P: Into<Profile>>(var: &str, default: P) -> Self { unreachable!() 
-
-}
 
     /// Converts `self` into an `&UncasedStr`.
     ///
@@ -161,21 +140,6 @@ impl Profile {
         &self.0
     }
 
-    /// Returns `true` iff `self` case-insensitively starts with `prefix`.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use figment::Profile;
-    ///
-    /// let profile = Profile::new("static");
-    /// assert!(profile.starts_with("STAT"));
-    /// assert!(profile.starts_with("stat"));
-    /// assert!(profile.starts_with("static"));
-    /// ```
-    pub fn starts_with(&self, prefix: &str) -> bool { unreachable!() 
-
-}
 
     /// Returns `true` iff `self` is neither "default" nor "global".
     ///

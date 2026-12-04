@@ -112,29 +112,6 @@ impl SharedPollState {
         }
     }
 
-    /// Sets current state to
-    /// - `!POLLING` allowing to use wakers
-    /// - `WOKEN` if the state was changed during `POLLING` phase as waker will be called,
-    ///   or `will_be_woken` flag supplied
-    /// - `!WAKING` as
-    ///   * Wakers called during the `POLLING` phase won't propagate their calls
-    ///   * `POLLING` phase can't start if some of the wakers are active
-    ///     So no wrapped waker can touch the inner waker's cell, it's safe to poll again.
-    fn stop_polling(&self, to_poll: u8, will_be_woken: bool) -> u8 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Toggles state to non-waking, allowing to start polling.
     fn stop_waking(&self) -> u8 { unreachable!() 
@@ -173,10 +150,6 @@ impl<'a, F: FnOnce(&SharedPollState) -> u8> PollStateBomb<'a, F> {
 
 }
 
-    /// Deactivates bomb, forces it to not call provided function when dropped.
-    fn deactivate(mut self) { unreachable!() 
-
-}
 }
 
 impl<F: FnOnce(&SharedPollState) -> u8> Drop for PollStateBomb<'_, F> {
@@ -199,17 +172,6 @@ unsafe impl Send for WrappedWaker {}
 unsafe impl Sync for WrappedWaker {}
 
 impl WrappedWaker {
-    /// Replaces given waker's inner_waker for polling stream/futures which will
-    /// update poll state on `wake_by_ref` call. Use only if you need several
-    /// contexts.
-    ///
-    /// ## Safety
-    ///
-    /// This function will modify waker's `inner_waker` via `UnsafeCell`, so
-    /// it should be used only during `POLLING` phase by one thread at the time.
-    unsafe fn replace_waker(self_arc: &mut Arc<Self>, cx: &Context<'_>) { unreachable!() 
-
-}
 
     /// Attempts to start the waking process for the waker with the given value.
     /// If succeeded, then the stream isn't yet woken and not being polled at the moment.
@@ -369,10 +331,6 @@ impl<St, Fc> FlattenUnorderedWithFlowControllerProj<'_, St, Fc>
 where
     St: Stream,
 {
-    /// Checks if current `inner_streams` bucket size is greater than optional limit.
-    fn is_exceeded_limit(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl<St, Fc> FusedStream for FlattenUnorderedWithFlowController<St, Fc>

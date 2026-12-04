@@ -34,9 +34,6 @@ impl<S: Socket> StdSocket<S> {
         Poll::Ready(Ok(()))
     }
 
-    pub async fn ready(&mut self) -> io::Result<()> { unreachable!() 
-
-}
 }
 
 impl<S: Socket> Read for StdSocket<S> {

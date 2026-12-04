@@ -53,12 +53,6 @@ fn low_bits_of_byte(byte: u8) -> u8 {
     byte & !CONTINUATION_BIT
 }
 
-#[inline]
-#[allow(dead_code)]
-fn low_bits_of_u64(val: u64) -> u8 { unreachable!() 
-
-
-}
 
 /// A module for reading signed and unsigned integers that have been LEB128
 /// encoded.

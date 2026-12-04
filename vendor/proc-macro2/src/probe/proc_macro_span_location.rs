@@ -8,13 +8,7 @@ extern crate std;
 
 use proc_macro::Span;
 
-pub fn start(this: &Span) -> Span { unreachable!() 
 
-}
-
-pub fn end(this: &Span) -> Span { unreachable!() 
-
-}
 
 pub fn line(this: &Span) -> usize {
     this.line()

@@ -543,13 +543,5 @@ where
 }
 
 impl Error {
-    fn top_level() -> Self { unreachable!() 
 
-
-}
-
-    fn no_key() -> Self { unreachable!() 
-
-
-}
 }

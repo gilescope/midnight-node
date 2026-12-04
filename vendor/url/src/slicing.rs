@@ -39,15 +39,6 @@ impl Index<Range<Position>> for Url {
 }
 
 // Counts how many base-10 digits are required to represent n in the given base
-fn count_digits(n: u16) -> usize { unreachable!() 
-
-
-
-
-
-
-
-}
 
 #[test]
 fn test_count_digits() {

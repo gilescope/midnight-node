@@ -198,26 +198,8 @@ impl Fp2 {
         Fp2(blst_fp2 { fp: [c0.0, c1.0] })
     }
 
-    /// Multiplies `self` with `3`, returning the result.
-    pub fn mul3(&self) -> Self { unreachable!() 
 
 
-
-}
-
-    /// Multiplies `self` with `8`, returning the result.
-    pub fn mul8(&self) -> Self { unreachable!() 
-
-
-
-}
-
-    /// Left shift `self` by `count`, returning the result.
-    pub fn shl(&self, count: usize) -> Self { unreachable!() 
-
-
-
-}
 
     pub fn c0(&self) -> Fp {
         Fp(self.0.fp[0])
@@ -227,30 +209,9 @@ impl Fp2 {
         Fp(self.0.fp[1])
     }
 
-    /// Multiply this element by the cubic and quadratic nonresidue 1 + u.
-    pub fn mul_by_nonresidue(&mut self) { unreachable!() 
 
 
 
-
-
-
-}
-
-    /// Norm of Fq2 as extension field in i over Fq
-    pub fn norm(&self) -> Fp { unreachable!() 
-
-}
-
-    pub fn frobenius_map(&mut self, power: usize) { unreachable!() 
-
-
-
-}
-
-    pub fn is_quad_res(&self) -> bool { unreachable!() 
-
-}
 }
 
 impl Field for Fp2 {
@@ -305,10 +266,6 @@ impl Field for Fp2 {
 // `write_raw`. This is all we need to implement [`SerdeObject`] for
 // [`G2Affine`].
 impl Fp2 {
-    pub fn write_raw<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> { unreachable!() 
-
-
-}
 }
 
 impl ff::WithSmallOrderMulGroup<3> for Fp2 {

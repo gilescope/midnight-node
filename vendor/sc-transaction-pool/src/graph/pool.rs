@@ -305,22 +305,6 @@ impl<B: ChainApi, L: EventHandler<B>> Pool<B, L> {
 		);
 	}
 
-	/// Prunes known ready transactions.
-	///
-	/// Used to clear the pool from transactions that were part of recently imported block.
-	/// The main difference from the `prune` is that we do not revalidate any transactions
-	/// and ignore unknown passed hashes.
-	pub fn prune_known(&self, at: &HashAndNumber<B::Block>, hashes: &[ExtrinsicHash<B>]) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
 	/// Prunes ready transactions.
 	///

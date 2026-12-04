@@ -69,11 +69,6 @@ pub fn supported_versions() -> alloc::vec::Vec<u32> {
 	alloc::vec![V14, V15, V16]
 }
 
-/// Transform the IR to the latest stable metadata version.
-pub fn into_latest(metadata: MetadataIR) -> RuntimeMetadataPrefixed { unreachable!() 
-
-
-}
 
 /// Transform the IR to metadata version 14.
 pub fn into_v14(metadata: MetadataIR) -> RuntimeMetadataPrefixed {

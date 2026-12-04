@@ -234,45 +234,6 @@ impl<F: Float> Norm<F> {
     /// adjusted the exponent such that it exceeds this threashold.
     const ZERO_INF_NAN: u32 = F::EXP_SAT - Self::EXP_UNBIAS;
 
-    fn from_float(x: F) -> Self { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// True if the value was zero, infinity, or NaN.
-    fn is_zero_nan_inf(self) -> bool { unreachable!() 
-
-}
-
-    /// The only value we have
-    fn is_zero(self) -> bool { unreachable!() 
-
-
-}
 }

@@ -179,19 +179,6 @@ where
     unsafe { &mut *ptr }
 }
 
-/// `&mut Rc<T>`&ensp;&mdash;&blacktriangleright;&ensp;`&mut T`
-pub fn rc_make_mut<T>(rc: &mut Rc<T>) -> &mut T
-where
-    T: ?Sized + DynClone,
-{ unreachable!() 
-
-
-
-
-
-
-
-}
 
 impl<T> DynClone for T
 where

@@ -58,32 +58,8 @@ impl FieldElement {
     /// Multiplicative identity.
     pub const ONE: Self = Self(FieldElementImpl::ONE);
 
-    /// Determine if this `FieldElement` is zero.
-    ///
-    /// # Returns
-    ///
-    /// If zero, return `Choice(1)`.  Otherwise, return `Choice(0)`.
-    pub fn is_zero(&self) -> Choice { unreachable!() 
 
-}
 
-    /// Determine if this `FieldElement` is even in the SEC1 sense: `self mod 2 == 0`.
-    ///
-    /// # Returns
-    ///
-    /// If even, return `Choice(1)`.  Otherwise, return `Choice(0)`.
-    pub fn is_even(&self) -> Choice { unreachable!() 
-
-}
-
-    /// Determine if this `FieldElement` is odd in the SEC1 sense: `self mod 2 == 1`.
-    ///
-    /// # Returns
-    ///
-    /// If odd, return `Choice(1)`.  Otherwise, return `Choice(0)`.
-    pub fn is_odd(&self) -> Choice { unreachable!() 
-
-}
 
     /// Attempts to parse the given byte array as an SEC1-encoded field element.
     /// Does not check the result for being in the correct range.
@@ -121,28 +97,9 @@ impl FieldElement {
         Self(self.0.normalize())
     }
 
-    /// Weakly normalizes the field element.
-    /// Brings the magnitude to 1, but does not guarantee the value to be less than the modulus.
-    pub fn normalize_weak(&self) -> Self { unreachable!() 
 
-}
 
-    /// Checks if the field element becomes zero if normalized.
-    pub fn normalizes_to_zero(&self) -> Choice { unreachable!() 
 
-}
-
-    /// Multiplies by a single-limb integer.
-    /// Multiplies the magnitude by the same value.
-    pub fn mul_single(&self, rhs: u32) -> Self { unreachable!() 
-
-}
-
-    /// Returns 2*self.
-    /// Doubles the magnitude.
-    pub fn double(&self) -> Self { unreachable!() 
-
-}
 
     /// Returns self * rhs mod p
     /// Brings the magnitude to 1 (but doesn't normalize the result).
@@ -151,22 +108,7 @@ impl FieldElement {
 
 }
 
-    /// Returns self * self.
-    ///
-    /// Brings the magnitude to 1 (but doesn't normalize the result).
-    /// The magnitudes of arguments should be <= 8.
-    pub fn square(&self) -> Self { unreachable!() 
 
-}
-
-    /// Raises the scalar to the power `2^k`
-    fn pow2k(&self, k: usize) -> Self { unreachable!() 
-
-
-
-
-
-}
 
     /// Returns the multiplicative inverse of self, if self is non-zero.
     /// The result has magnitude 1, but is not normalized.

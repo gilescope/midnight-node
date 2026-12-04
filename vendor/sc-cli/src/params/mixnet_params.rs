@@ -45,23 +45,4 @@ pub struct MixnetParams {
 }
 
 impl MixnetParams {
-	/// Returns the mixnet configuration, or `None` if the mixnet is disabled.
-	pub fn config(&self, is_authority: bool) -> Option<sc_mixnet::Config> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }

@@ -224,21 +224,6 @@ impl<'a, I: AsRef<[u8]>> EncodeBuilder<'a, I> {
         }
     }
 
-    /// Change the alphabet that will be used for encoding.
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// let input = [0x60, 0x65, 0xe7, 0x9b, 0xba, 0x2f, 0x78];
-    /// assert_eq!(
-    ///     "he11owor1d",
-    ///     bs58::encode(input)
-    ///         .with_alphabet(bs58::Alphabet::RIPPLE)
-    ///         .into_string());
-    /// ```
-    pub fn with_alphabet(self, alpha: &'a Alphabet) -> EncodeBuilder<'a, I> { unreachable!() 
-
-}
 
     /// Include checksum calculated using the [Base58Check][] algorithm when
     /// encoding.

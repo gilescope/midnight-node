@@ -194,37 +194,9 @@ pub enum ConsensusLog<N: Codec> {
 }
 
 impl<N: Codec> ConsensusLog<N> {
-	/// Try to cast the log entry as a contained signal.
-	pub fn try_into_change(self) -> Option<ScheduledChange<N>> { unreachable!() 
 
 
 
-
-}
-
-	/// Try to cast the log entry as a contained forced signal.
-	pub fn try_into_forced_change(self) -> Option<(N, ScheduledChange<N>)> { unreachable!() 
-
-
-
-
-}
-
-	/// Try to cast the log entry as a contained pause signal.
-	pub fn try_into_pause(self) -> Option<N> { unreachable!() 
-
-
-
-
-}
-
-	/// Try to cast the log entry as a contained resume signal.
-	pub fn try_into_resume(self) -> Option<N> { unreachable!() 
-
-
-
-
-}
 }
 
 /// Proof of voter misbehavior on a given set id. Misbehavior/equivocation in
@@ -343,56 +315,6 @@ impl<H, N> Equivocation<H, N> {
 	}
 }
 
-/// Verifies the equivocation proof by making sure that both votes target
-/// different blocks and that its signatures are valid.
-pub fn check_equivocation_proof<H, N>(report: EquivocationProof<H, N>) -> bool
-where
-	H: Clone + Encode + PartialEq,
-	N: Clone + Encode + PartialEq,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Encode round message localized to a given round and set id.
 pub fn localized_payload<E: Encode>(round: RoundNumber, set_id: SetId, message: &E) -> Vec<u8> {

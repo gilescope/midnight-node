@@ -22,13 +22,6 @@ impl Default for ListsHeader {
 }
 
 impl ListsHeader {
-    /// Return the serialized size of the table header.
-    #[allow(dead_code)]
-    #[inline]
-    fn size(self) -> u8 { unreachable!() 
-
-
-}
 
     /// Return the serialized size of the table header.
     #[inline]
@@ -39,30 +32,3 @@ impl ListsHeader {
 }
 
 // TODO: add an iterator over headers in the appropriate sections section
-#[allow(dead_code)]
-fn parse_header<R: Reader>(input: &mut R) -> Result<ListsHeader> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

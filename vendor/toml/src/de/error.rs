@@ -60,10 +60,6 @@ impl Error {
         self.keys.insert(0, key);
     }
 
-    /// What went wrong
-    pub fn message(&self) -> &str { unreachable!() 
-
-}
 
     /// The start/end index into the original document where the error occurred
     pub fn span(&self) -> Option<core::ops::Range<usize>> {

@@ -73,25 +73,13 @@ const MAX_SURBS_PER_FRAGMENT: usize = FRAGMENT_PAYLOAD_SIZE / SURB_SIZE;
 
 
 
-fn message_id(fragment: &Fragment) -> &MessageId { unreachable!() 
-
-}
-
-fn num_fragments(fragment: &Fragment) -> usize { unreachable!() 
-
-}
 
 
 
 
 
-fn fragment_data_size(fragment: &Fragment) -> usize { unreachable!() 
 
-}
 
-fn fragment_num_surbs(fragment: &Fragment) -> usize { unreachable!() 
-
-}
 
 
 
@@ -105,23 +93,6 @@ enum CheckFragmentErr {
 	PayloadSize { size: usize, max: usize },
 }
 
-fn check_fragment(fragment: &Fragment) -> Result<(), CheckFragmentErr> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct GenericMessage {
@@ -330,27 +301,6 @@ pub struct FragmentBlueprint<'a> {
 }
 
 impl<'a> FragmentBlueprint<'a> {
-	pub fn write_except_surbs(&self, fragment: &mut Fragment) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	pub fn surbs<'fragment>(
 		&self,

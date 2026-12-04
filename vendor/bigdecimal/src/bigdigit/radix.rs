@@ -292,17 +292,6 @@ impl RadixPowerOfTen for RADIX_10p4_i16 {
 }
 
 impl RADIX_10p19_u64 {
-    /// Divide double-wide u64 by radix, storing the quotient in the low u64,
-    /// and returning the remainder
-    pub(crate) fn rotating_div_u64_radix(hi: u64, lo: &mut u64) -> <Self as RadixType>::Base { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

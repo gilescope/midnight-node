@@ -454,28 +454,6 @@ impl Local {
         }
     }
 
-    /// Unpins and then pins the `Local`.
-    #[inline]
-    pub(crate) fn repin(&self) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     
 

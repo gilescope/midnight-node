@@ -58,26 +58,9 @@ impl<'a> BitStringRef<'a> {
 
 }
 
-    /// Get the number of unused bits in this byte slice.
-    pub fn unused_bits(&self) -> u8 { unreachable!() 
 
-}
 
-    /// Is the number of unused bits a value other than 0?
-    pub fn has_unused_bits(&self) -> bool { unreachable!() 
 
-}
-
-    /// Get the length of this `BIT STRING` in bits.
-    pub fn bit_len(&self) -> usize { unreachable!() 
-
-}
-
-    /// Get the number of bytes/octets needed to represent this `BIT STRING`
-    /// when serialized in an octet-aligned manner.
-    pub fn byte_len(&self) -> Length { unreachable!() 
-
-}
 
     /// Is the inner byte slice empty?
     pub fn is_empty(&self) -> bool { unreachable!() 
@@ -99,22 +82,7 @@ impl<'a> BitStringRef<'a> {
 
 }
 
-    /// Borrow the raw bytes of this `BIT STRING`.
-    ///
-    /// Note that the byte string may contain extra unused bits in the final
-    /// octet. If the number of unused bits is expected to be 0, the
-    /// [`BitStringRef::as_bytes`] function can be used instead.
-    pub fn raw_bytes(&self) -> &'a [u8] { unreachable!() 
 
-}
-
-    /// Iterator over the bits of this `BIT STRING`.
-    pub fn bits(self) -> BitStringIter<'a> { unreachable!() 
-
-
-
-
-}
 }
 
 impl_any_conversions!(BitStringRef<'a>, 'a);

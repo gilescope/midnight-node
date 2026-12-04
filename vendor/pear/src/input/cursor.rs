@@ -81,13 +81,6 @@ impl<T: Show> Show for Extent<T> {
 }
 
 impl<T: ?Sized + ToOwned> Extent<&T> {
-    pub fn into_owned(self) -> Extent<T::Owned> { unreachable!() 
-
-
-
-
-
-}
 }
 
 pub trait Indexable: Sized {
@@ -102,21 +95,6 @@ pub trait Indexable: Sized {
 
 use std::ops::{Bound, RangeBounds, Range};
 
-fn abs<R: RangeBounds<usize>>(range: R, start: usize, end: usize) -> Range<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl<'a> Indexable for &'a str {
     type One = char;
@@ -161,19 +139,9 @@ impl<'a, T: Clone> Indexable for &'a [T] {
 }
 
 impl<T: Length> Cursor<T> {
-    fn offset(&self) -> usize { unreachable!() 
-
-}
 }
 
 impl<T: Indexable + Length> Cursor<T> {
-    /// Returns an `Extent` that spans from `a` to `b` if `a..b` is in bounds.
-    pub fn span(&self, a: Extent<T>, b: Extent<T>) -> Option<Extent<T>> { unreachable!() 
-
-
-
-
-}
 }
 
 impl<T: Indexable + Show + Length + PartialEq> Input for Cursor<T>

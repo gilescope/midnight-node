@@ -639,81 +639,14 @@ impl<L, F, S> Filtered<L, F, S> {
         self.id.0
     }
 
-    fn did_enable(&self, f: impl FnOnce()) { unreachable!() 
 
-}
 
-    /// Borrows the [`Filter`](crate::layer::Filter) used by this layer.
-    pub fn filter(&self) -> &F { unreachable!() 
-
-}
-
-    /// Mutably borrows the [`Filter`](crate::layer::Filter) used by this layer.
-    ///
-    /// When this layer can be mutably borrowed, this may be used to mutate the filter.
-    /// Generally, this will primarily be used with the
-    /// [`reload::Handle::modify`](crate::reload::Handle::modify) method.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use tracing::info;
-    /// # use tracing_subscriber::{filter,fmt,reload,Registry,prelude::*};
-    /// # fn main() {
-    /// let filtered_layer = fmt::Layer::default().with_filter(filter::LevelFilter::WARN);
-    /// let (filtered_layer, reload_handle) = reload::Layer::new(filtered_layer);
-    /// #
-    /// # // specifying the Registry type is required
-    /// # let _: &reload::Handle<filter::Filtered<fmt::Layer<Registry>,
-    /// # filter::LevelFilter, Registry>,Registry>
-    /// # = &reload_handle;
-    /// #
-    /// info!("This will be ignored");
-    /// reload_handle.modify(|layer| *layer.filter_mut() = filter::LevelFilter::INFO);
-    /// info!("This will be logged");
-    /// # }
-    /// ```
-    pub fn filter_mut(&mut self) -> &mut F { unreachable!() 
-
-}
 
     /// Borrows the inner [`Layer`] wrapped by this `Filtered` layer.
     pub fn inner(&self) -> &L { unreachable!() 
 
 }
 
-    /// Mutably borrows the inner [`Layer`] wrapped by this `Filtered` layer.
-    ///
-    /// This method is primarily expected to be used with the
-    /// [`reload::Handle::modify`](crate::reload::Handle::modify) method.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use tracing::info;
-    /// # use tracing_subscriber::{filter,fmt,reload,Registry,prelude::*};
-    /// # fn non_blocking<T: std::io::Write>(writer: T) -> (fn() -> std::io::Stdout) {
-    /// #   std::io::stdout
-    /// # }
-    /// # fn main() {
-    /// let filtered_layer = fmt::layer().with_writer(non_blocking(std::io::stderr())).with_filter(filter::LevelFilter::INFO);
-    /// let (filtered_layer, reload_handle) = reload::Layer::new(filtered_layer);
-    /// #
-    /// # // specifying the Registry type is required
-    /// # let _: &reload::Handle<filter::Filtered<fmt::Layer<Registry, _, _, fn() -> std::io::Stdout>,
-    /// # filter::LevelFilter, Registry>, Registry>
-    /// # = &reload_handle;
-    /// #
-    /// info!("This will be logged to stderr");
-    /// reload_handle.modify(|layer| *layer.inner_mut().writer_mut() = non_blocking(std::io::stdout()));
-    /// info!("This will be logged to stdout");
-    /// # }
-    /// ```
-    ///
-    /// [`Layer`]: crate::layer::Layer
-    pub fn inner_mut(&mut self) -> &mut L { unreachable!() 
-
-}
 }
 
 impl<S, L, F> Layer<S> for Filtered<L, F, S>
@@ -915,93 +848,6 @@ impl FilterId {
 
 }
 
-    /// Combines two `FilterId`s, returning a new `FilterId` that will match a
-    /// [`FilterMap`] where the span was disabled by _either_ this `FilterId`
-    /// *or* the combined `FilterId`.
-    ///
-    /// This method is called by [`Context`]s when adding the `FilterId` of a
-    /// [`Filtered`] layer to the context.
-    ///
-    /// This is necessary for cases where we have a tree of nested [`Filtered`]
-    /// layers, like this:
-    ///
-    /// ```text
-    /// Filtered {
-    ///     filter1,
-    ///     Layered {
-    ///         layer1,
-    ///         Filtered {
-    ///              filter2,
-    ///              layer2,
-    ///         },
-    /// }
-    /// ```
-    ///
-    /// We want `layer2` to be affected by both `filter1` _and_ `filter2`.
-    /// Without combining `FilterId`s, this works fine when filtering
-    /// `on_event`/`new_span`, because the outer `Filtered` layer (`filter1`)
-    /// won't call the inner layer's `on_event` or `new_span` callbacks if it
-    /// disabled the event/span.
-    ///
-    /// However, it _doesn't_ work when filtering span lookups and traversals
-    /// (e.g. `scope`). This is because the [`Context`] passed to `layer2`
-    /// would set its filter ID to the filter ID of `filter2`, and would skip
-    /// spans that were disabled by `filter2`. However, what if a span was
-    /// disabled by `filter1`? We wouldn't see it in `new_span`, but we _would_
-    /// see it in lookups and traversals...which we don't want.
-    ///
-    /// When a [`Filtered`] layer adds its ID to a [`Context`], it _combines_ it
-    /// with any previous filter ID that the context had, rather than replacing
-    /// it. That way, `layer2`'s context will check if a span was disabled by
-    /// `filter1` _or_ `filter2`. The way we do this, instead of representing
-    /// `FilterId`s as a number number that we shift a 1 over by to get a mask,
-    /// we just store the actual mask,so we can combine them with a bitwise-OR.
-    ///
-    /// For example, if we consider the following case (pretending that the
-    /// masks are 8 bits instead of 64 just so i don't have to write out a bunch
-    /// of extra zeroes):
-    ///
-    /// - `filter1` has the filter id 1 (`0b0000_0001`)
-    /// - `filter2` has the filter id 2 (`0b0000_0010`)
-    ///
-    /// A span that gets disabled by filter 1 would have the [`FilterMap`] with
-    /// bits `0b0000_0001`.
-    ///
-    /// If the `FilterId` was internally represented as `(bits to shift + 1),
-    /// when `layer2`'s [`Context`] checked if it enabled the  span, it would
-    /// make the mask `0b0000_0010` (`1 << 1`). That bit would not be set in the
-    /// [`FilterMap`], so it would see that it _didn't_ disable  the span. Which
-    /// is *true*, it just doesn't reflect the tree-like shape of the actual
-    /// subscriber.
-    ///
-    /// By having the IDs be masks instead of shifts, though, when the
-    /// [`Filtered`] with `filter2` gets the [`Context`] with `filter1`'s filter ID,
-    /// instead of replacing it, it ors them together:
-    ///
-    /// ```ignore
-    /// 0b0000_0001 | 0b0000_0010 == 0b0000_0011;
-    /// ```
-    ///
-    /// We then test if the span was disabled by  seeing if _any_ bits in the
-    /// mask are `1`:
-    ///
-    /// ```ignore
-    /// filtermap & mask != 0;
-    /// 0b0000_0001 & 0b0000_0011 != 0;
-    /// 0b0000_0001 != 0;
-    /// true;
-    /// ```
-    ///
-    /// [`Context`]: crate::layer::Context
-    pub(crate) fn and(self, FilterId(other): Self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-}
 
     fn is_disabled(self) -> bool { unreachable!() 
 
@@ -1124,30 +970,6 @@ impl FilterState {
 
 }
 
-    fn add_interest(&self, interest: Interest) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     pub(crate) fn event_enabled() -> bool {
         FILTERING
@@ -1170,49 +992,7 @@ impl FilterState {
             .unwrap_or(true)
     }
 
-    /// Executes a closure if the filter with the provided ID did not disable
-    /// the current span/event.
-    ///
-    /// This is used to implement the `on_event` and `new_span` methods for
-    /// `Filtered`.
-    fn did_enable(&self, filter: FilterId, f: impl FnOnce()) { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Run a second filtering pass, e.g. for Layer::event_enabled.
-    fn and(&self, filter: FilterId, f: impl FnOnce() -> bool) -> bool { unreachable!() 
-
-
-
-
-}
 
     /// Clears the current in-progress filter state.
     ///

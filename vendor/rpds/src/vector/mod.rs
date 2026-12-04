@@ -189,30 +189,6 @@ where
         }
     }
 
-    /// Drops the last element.
-    ///
-    /// This will return `true` if the subtree after drop becomes empty (or it already was empty).
-    /// Note that this will prune irrelevant branches, i.e. there will be no branches without
-    /// elements under it.
-    fn drop_last(&mut self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T: Clone, P> Node<T, P>
@@ -269,10 +245,6 @@ mod vector_utils {
 }
 
 impl<T> VectorSync<T> {
-    #[must_use]
-    pub fn new_sync() -> VectorSync<T> { unreachable!() 
-
-}
 }
 
 impl<T> Vector<T> {
@@ -298,19 +270,7 @@ where
         Vector { root: SharedPointer::new(Node::new_empty_leaf()), bits, length: 0 }
     }
 
-    #[must_use]
-    #[inline]
-    pub fn first(&self) -> Option<&T> { unreachable!() 
 
-}
-
-    #[must_use]
-    pub fn last(&self) -> Option<&T> { unreachable!() 
-
-
-
-
-}
 
     #[inline]
     fn height(&self) -> usize {
@@ -343,15 +303,6 @@ where
 
 }
 
-    /// Returns `true` if the operation was successful.
-    pub fn set_mut(&mut self, index: usize, v: T) -> bool { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Sets the given index to v.
     ///
@@ -435,33 +386,7 @@ where
 
 
 
-    #[must_use]
-    pub fn drop_last(&self) -> Option<Vector<T, P>> { unreachable!() 
 
-
-
-}
-
-    pub fn drop_last_mut(&mut self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     #[must_use]
     #[inline]
@@ -792,21 +717,7 @@ where
         if self.non_empty() { IterPtr::current(self.stack_forward.as_ref().unwrap()) } else { None }
     }
 
-    fn advance_backward(&mut self) { unreachable!() 
 
-
-
-
-
-}
-
-    fn current_backward(&self) -> Option<&'a SharedPointer<T, P>> { unreachable!() 
-
-
-
-
-
-}
 }
 
 impl<'a, T, P> Iterator for IterPtr<'a, T, P>

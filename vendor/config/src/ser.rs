@@ -264,11 +264,6 @@ impl<'a> SeqSerializer<'a> {
 
 }
 
-    fn end(self) -> &'a mut ConfigSerializer { unreachable!() 
-
-
-
-}
 }
 
 impl<'a> ser::SerializeSeq for SeqSerializer<'a> {

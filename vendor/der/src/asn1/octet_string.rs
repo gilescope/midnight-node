@@ -28,16 +28,6 @@ impl OctetStringRef {
 
 }
 
-    /// Create an [`OctetStringRef`] from a [`BytesRef`].
-    ///
-    /// Implemented as an inherent method to keep [`BytesRef`] out of the public API.
-    fn from_bytes_ref(bytes_ref: &BytesRef) -> &Self { unreachable!() 
-
-
-
-
-
-}
 
     /// Borrow the inner byte slice.
     #[must_use]
@@ -57,13 +47,6 @@ impl OctetStringRef {
 
 }
 
-    /// Parse `T` from this `OCTET STRING`'s contents.
-    ///
-    /// # Errors
-    /// Returns `T::Error` in the event a decoding error occurred.
-    pub fn decode_into<'a, T: Decode<'a>>(&'a self) -> Result<T, T::Error> { unreachable!() 
-
-}
 }
 
 impl_any_conversions!(&'a OctetStringRef, 'a);

@@ -27,15 +27,7 @@ use num_traits::{Bounded, One, Zero};
 pub struct RationalInfinite(BigUint, BigUint);
 
 impl RationalInfinite {
-	/// Return the numerator reference.
-	pub fn n(&self) -> &BigUint { unreachable!() 
 
-}
-
-	/// Return the denominator reference.
-	pub fn d(&self) -> &BigUint { unreachable!() 
-
-}
 
 	/// Build from a raw `n/d`.
 	pub fn from(n: BigUint, d: BigUint) -> Self { unreachable!() 
@@ -47,10 +39,6 @@ impl RationalInfinite {
 
 }
 
-	/// One.
-	pub fn one() -> Self { unreachable!() 
-
-}
 }
 
 impl PartialOrd for RationalInfinite {
@@ -111,122 +99,21 @@ impl Rational128 {
 
 }
 
-	/// One
-	pub fn one() -> Self { unreachable!() 
 
-}
-
-	/// If it is zero or not
-	pub fn is_zero(&self) -> bool { unreachable!() 
-
-}
 
 	/// Build from a raw `n/d`.
 	pub fn from(n: u128, d: u128) -> Self { unreachable!() 
 
 }
 
-	/// Build from a raw `n/d`. This could lead to / 0 if not properly handled.
-	pub fn from_unchecked(n: u128, d: u128) -> Self { unreachable!() 
 
-}
 
-	/// Return the numerator.
-	pub fn n(&self) -> u128 { unreachable!() 
 
-}
 
-	/// Return the denominator.
-	pub fn d(&self) -> u128 { unreachable!() 
 
-}
 
-	/// Convert `self` to a similar rational number where denominator is the given `den`.
-	//
-	/// This only returns if the result is accurate. `None` is returned if the result cannot be
-	/// accurately calculated.
-	pub fn to_den(self, den: u128) -> Option<Self> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-}
-
-	/// Get the least common divisor of `self` and `other`.
-	///
-	/// This only returns if the result is accurate. `None` is returned if the result cannot be
-	/// accurately calculated.
-	pub fn lcm(&self, other: &Self) -> Option<u128> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// A saturating add that assumes `self` and `other` have the same denominator.
-	pub fn lazy_saturating_add(self, other: Self) -> Self { unreachable!() 
-
-
-
-
-
-}
-
-	/// A saturating subtraction that assumes `self` and `other` have the same denominator.
-	pub fn lazy_saturating_sub(self, other: Self) -> Self { unreachable!() 
-
-
-
-
-
-}
-
-	/// Addition. Simply tries to unify the denominators and add the numerators.
-	///
-	/// Overflow might happen during any of the steps. Error is returned in such cases.
-	pub fn checked_add(self, other: Self) -> Result<Self, &'static str> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Subtraction. Simply tries to unify the denominators and subtract the numerators.
-	///
-	/// Overflow might happen during any of the steps. None is returned in such cases.
-	pub fn checked_sub(self, other: Self) -> Result<Self, &'static str> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl Bounded for Rational128 {

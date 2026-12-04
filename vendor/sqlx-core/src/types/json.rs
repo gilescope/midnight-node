@@ -121,13 +121,7 @@ impl<T> AsMut<T> for Json<T> {
 // UNSTABLE: for driver use only!
 #[doc(hidden)]
 impl<T: Serialize> Json<T> {
-    pub fn encode_to_string(&self) -> Result<String, serde_json::Error> { unreachable!() 
 
-}
-
-    pub fn encode_to(&self, buf: &mut Vec<u8>) -> Result<(), serde_json::Error> { unreachable!() 
-
-}
 }
 
 // UNSTABLE: for driver use only!
@@ -136,13 +130,7 @@ impl<'a, T: 'a> Json<T>
 where
     T: Deserialize<'a>,
 {
-    pub fn decode_from_string(s: &'a str) -> Result<Self, BoxDynError> { unreachable!() 
 
-}
-
-    pub fn decode_from_bytes(bytes: &'a [u8]) -> Result<Self, BoxDynError> { unreachable!() 
-
-}
 }
 
 impl<DB> Type<DB> for JsonValue

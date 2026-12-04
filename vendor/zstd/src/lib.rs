@@ -58,11 +58,6 @@ use std::io;
 /// Default compression level.
 pub use zstd_safe::CLEVEL_DEFAULT as DEFAULT_COMPRESSION_LEVEL;
 
-/// The accepted range of compression levels.
-pub fn compression_level_range(
-) -> std::ops::RangeInclusive<zstd_safe::CompressionLevel> { unreachable!() 
-
-}
 
 /// How large a buffer a compressed block might need, at worst.
 ///

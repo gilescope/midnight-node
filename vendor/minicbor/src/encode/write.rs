@@ -58,10 +58,6 @@ impl<W> Cursor<W> {
 
 }
 
-    /// Set the current position.
-    pub fn set_position(&mut self, pos: usize) { unreachable!() 
-
-}
 
     /// Access the inner writer.
     pub fn get_ref(&self) -> &W { unreachable!() 

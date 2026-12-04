@@ -104,7 +104,4 @@ impl<'c> Rollback<'c> {
 
 
 }
-    fn defuse(mut self) { unreachable!() 
-
-}
 }

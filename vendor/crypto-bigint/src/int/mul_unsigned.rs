@@ -90,26 +90,7 @@ impl<const LIMBS: usize> Int<LIMBS> {
         *product_abs.wrapping_neg_if(lhs_sign).as_int()
     }
 
-    /// Checked multiplication of self with an [`Uint<RHS_LIMBS>`], where the result is to be stored
-    /// in an [`Int<RHS_LIMBS>`].
-    #[deprecated(since = "0.7.0", note = "please use `Uint::checked_mul(_int)` instead")]
-    #[must_use]
-    pub fn checked_mul_unsigned_right<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &Uint<RHS_LIMBS>,
-    ) -> CtOption<Int<RHS_LIMBS>> { unreachable!() 
 
-}
-
-    /// Checked multiplication with a [`Uint`].
-    #[must_use]
-    pub fn checked_mul_unsigned<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &Uint<RHS_LIMBS>,
-    ) -> CtOption<Int<LIMBS>> { unreachable!() 
-
-
-}
 }
 
 impl<const LIMBS: usize, const RHS_LIMBS: usize> CheckedMul<Uint<RHS_LIMBS>> for Int<LIMBS> {

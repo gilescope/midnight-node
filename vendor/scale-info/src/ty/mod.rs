@@ -107,11 +107,6 @@ impl Type {
         TypeBuilder::default()
     }
 
-    /// Create a [`TypeBuilder`](`crate::build::TypeBuilder`) the public API for constructing a
-    /// [`Type`] of [`PortableForm`] for use at runtime.
-    pub fn builder_portable() -> TypeBuilder<PortableForm> { unreachable!() 
-
-}
 }
 
 impl<F> Type<F>
@@ -137,41 +132,9 @@ impl<T> Type<T>
 where
     T: Form,
 {
-    /// Returns the path of the type
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn path(&self) -> &Path<T> { unreachable!() 
 
-}
 
-    /// Returns the generic type parameters of the type
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn type_params(&self) -> &[TypeParameter<T>] { unreachable!() 
 
-}
-
-    /// Returns the definition of the type
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn type_def(&self) -> &TypeDef<T> { unreachable!() 
-
-}
-
-    /// Returns the documentation of the type
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn docs(&self) -> &[T::String] { unreachable!() 
-
-}
 }
 
 /// A generic type parameter.
@@ -215,29 +178,12 @@ impl TypeParameter<MetaForm> {
 }
 
 impl TypeParameter<PortableForm> {
-    /// Create a new [`TypeParameter`] in [`PortableForm`].
-    pub fn new_portable(
-        name: <PortableForm as Form>::String,
-        ty: Option<<PortableForm as Form>::Type>,
-    ) -> Self { unreachable!() 
-
-}
 }
 
 impl<T> TypeParameter<T>
 where
     T: Form,
 {
-    /// Get the type of the parameter.
-    ///
-    /// `None` if the parameter is skipped.
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn ty(&self) -> Option<&T::Type> { unreachable!() 
-
-}
 
     /// Get the name of the parameter.
     #[deprecated(
@@ -438,14 +384,6 @@ where
 
 }
 
-    /// Returns the element type of the array type.
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn type_param(&self) -> &T::Type { unreachable!() 
-
-}
 }
 
 /// A type to refer to tuple types.
@@ -490,36 +428,15 @@ impl TypeDefTuple {
         }
     }
 
-    /// Creates a new unit tuple to represent the unit type, `()`.
-    pub fn unit() -> Self { unreachable!() 
-
-}
 }
 
 impl TypeDefTuple<PortableForm> {
-    /// Creates a new custom type definition from the given types.
-    pub fn new_portable<I>(type_params: I) -> Self
-    where
-        I: IntoIterator<Item = <PortableForm as Form>::Type>,
-    { unreachable!() 
-
-
-
-}
 }
 
 impl<T> TypeDefTuple<T>
 where
     T: Form,
 {
-    /// Returns the types of the tuple fields.
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn fields(&self) -> &[T::Type] { unreachable!() 
-
-}
 }
 
 /// A type to refer to a sequence of elements of the same type.
@@ -567,14 +484,6 @@ where
         Self { type_param }
     }
 
-    /// Returns the element type of the sequence type.
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn type_param(&self) -> &T::Type { unreachable!() 
-
-}
 }
 
 /// A type wrapped in [`Compact`].
@@ -607,14 +516,6 @@ where
         Self { type_param }
     }
 
-    /// Returns the [`Compact`] wrapped type, i.e. the `T` in `Compact<T>`.
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn type_param(&self) -> &T::Type { unreachable!() 
-
-}
 }
 
 /// Type describing a [`bitvec::vec::BitVec`].
@@ -649,23 +550,7 @@ impl<T> TypeDefBitSequence<T>
 where
     T: Form,
 {
-    /// Returns the type of the bit ordering of the [`::bitvec::vec::BitVec`].
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn bit_order_type(&self) -> &T::Type { unreachable!() 
 
-}
-
-    /// Returns underlying type used to store the [`::bitvec::vec::BitVec`].
-    #[deprecated(
-        since = "2.5.0",
-        note = "Prefer to access the fields directly; this getter will be removed in the next major version"
-    )]
-    pub fn bit_store_type(&self) -> &T::Type { unreachable!() 
-
-}
 }
 
 impl TypeDefBitSequence {
@@ -688,14 +573,4 @@ impl TypeDefBitSequence {
 }
 
 impl TypeDefBitSequence<PortableForm> {
-    /// Creates a new [`TypeDefBitSequence`] for the supplied bit order and bit store types.
-    pub fn new_portable(
-        bit_store_type: <PortableForm as Form>::Type,
-        bit_order_type: <PortableForm as Form>::Type,
-    ) -> Self { unreachable!() 
-
-
-
-
-}
 }

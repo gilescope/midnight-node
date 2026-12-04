@@ -524,62 +524,7 @@ impl ArgMatches {
         MatchesError::unwrap(id, self.try_contains_id(id))
     }
 
-    /// Iterate over [`Arg`][crate::Arg] and [`ArgGroup`][crate::ArgGroup] [`Id`]s via [`ArgMatches::ids`].
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// # use clap_builder as clap;
-    /// # use clap::{Command, arg, value_parser};
-    ///
-    /// let m = Command::new("myprog")
-    ///     .arg(arg!(--color <when>)
-    ///         .value_parser(["auto", "always", "never"]))
-    ///     .arg(arg!(--config <path>)
-    ///         .value_parser(value_parser!(std::path::PathBuf)))
-    ///     .get_matches_from(["myprog", "--config=config.toml", "--color=auto"]);
-    /// assert_eq!(m.ids().len(), 2);
-    /// assert_eq!(
-    ///     m.ids()
-    ///         .map(|id| id.as_str())
-    ///         .collect::<Vec<_>>(),
-    ///     ["config", "color"]
-    /// );
-    /// ```
-    pub fn ids(&self) -> IdsRef<'_> { unreachable!() 
 
-
-
-}
-
-    /// Check if any [`Arg`][crate::Arg]s were present on the command line
-    ///
-    /// See [`ArgMatches::subcommand_name()`] or [`ArgMatches::subcommand()`] to check if a
-    /// subcommand was present on the command line.
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// # use clap_builder as clap;
-    /// # use clap::{Command, Arg, ArgAction};
-    /// let mut cmd = Command::new("myapp")
-    ///     .arg(Arg::new("output")
-    ///         .action(ArgAction::Set));
-    ///
-    /// let m = cmd
-    ///     .try_get_matches_from_mut(vec!["myapp", "something"])
-    ///     .unwrap();
-    /// assert!(m.args_present());
-    ///
-    /// let m = cmd
-    ///     .try_get_matches_from_mut(vec!["myapp"])
-    ///     .unwrap();
-    /// assert!(! m.args_present());
-    pub fn args_present(&self) -> bool { unreachable!() 
-
-
-
-}
 
     /// Report where argument value came from
     ///
@@ -983,49 +928,6 @@ impl ArgMatches {
         self.subcommand.take().map(|sc| (sc.name, sc.matches))
     }
 
-    /// The `ArgMatches` for the current [subcommand].
-    ///
-    /// Subcommand values are put in a child [`ArgMatches`]
-    ///
-    /// Returns `None` if the subcommand wasn't present at runtime,
-    ///
-    /// # Panics
-    ///
-    /// If `id` is not a valid subcommand (debug builds).
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// # use clap_builder as clap;
-    /// # use clap::{Command, Arg, ArgAction};
-    /// let app_m = Command::new("myprog")
-    ///     .arg(Arg::new("debug")
-    ///         .short('d')
-    ///         .action(ArgAction::SetTrue)
-    ///     )
-    ///     .subcommand(Command::new("test")
-    ///         .arg(Arg::new("opt")
-    ///             .long("option")
-    ///             .action(ArgAction::Set)))
-    ///     .get_matches_from(vec![
-    ///         "myprog", "-d", "test", "--option", "val"
-    ///     ]);
-    ///
-    /// // Both parent commands, and child subcommands can have arguments present at the same times
-    /// assert!(app_m.get_flag("debug"));
-    ///
-    /// // Get the subcommand's ArgMatches instance
-    /// if let Some(sub_m) = app_m.subcommand_matches("test") {
-    ///     // Use the struct like normal
-    ///     assert_eq!(sub_m.get_one::<String>("opt").map(|s| s.as_str()), Some("val"));
-    /// }
-    /// ```
-    ///
-    /// [subcommand]: crate::Command::subcommand
-    /// [`Command`]: crate::Command
-    pub fn subcommand_matches(&self, name: &str) -> Option<&ArgMatches> { unreachable!() 
-
-}
 
     /// The name of the current [subcommand].
     ///
@@ -1056,23 +958,6 @@ impl ArgMatches {
         self.subcommand.as_ref().map(|sc| &*sc.name)
     }
 
-    /// Check if a subcommand can be queried
-    ///
-    /// By default, `ArgMatches` functions assert on undefined `Id`s to help catch programmer
-    /// mistakes.  In some context, this doesn't work, so users can use this function to check
-    /// before they do a query on `ArgMatches`.
-    #[inline]
-    #[doc(hidden)]
-    pub fn is_valid_subcommand(&self, _name: &str) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 /// # Advanced
@@ -1095,74 +980,9 @@ impl ArgMatches {
             .expect(INTERNAL_ERROR_MSG)) // enforced by `try_get_arg_t`
     }
 
-    /// Non-panicking version of [`ArgMatches::get_many`]
-    pub fn try_get_many<T: Any + Clone + Send + Sync + 'static>(
-        &self,
-        id: &str,
-    ) -> Result<Option<ValuesRef<'_, T>>, MatchesError> { unreachable!() 
 
 
 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Non-panicking version of [`ArgMatches::get_occurrences`]
-    pub fn try_get_occurrences<T: Any + Clone + Send + Sync + 'static>(
-        &self,
-        id: &str,
-    ) -> Result<Option<OccurrencesRef<'_, T>>, MatchesError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Non-panicking version of [`ArgMatches::get_raw`]
-    pub fn try_get_raw(&self, id: &str) -> Result<Option<RawValues<'_>>, MatchesError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Non-panicking version of [`ArgMatches::get_raw_occurrences`]
-    pub fn try_get_raw_occurrences(
-        &self,
-        id: &str,
-    ) -> Result<Option<RawOccurrences<'_>>, MatchesError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Non-panicking version of [`ArgMatches::remove_one`]
     pub fn try_remove_one<T: Any + Clone + Send + Sync + 'static>(
@@ -1198,23 +1018,6 @@ impl ArgMatches {
         Ok(Some(values))
     }
 
-    /// Non-panicking version of [`ArgMatches::remove_occurrences`]
-    pub fn try_remove_occurrences<T: Any + Clone + Send + Sync + 'static>(
-        &mut self,
-        id: &str,
-    ) -> Result<Option<Occurrences<T>>, MatchesError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Non-panicking version of [`ArgMatches::contains_id`]
     pub fn try_contains_id(&self, id: &str) -> Result<bool, MatchesError> {
@@ -1224,17 +1027,6 @@ impl ArgMatches {
         Ok(presence)
     }
 
-    /// Clears the values for the given `id`
-    ///
-    /// Alternative to [`try_remove_*`][ArgMatches::try_remove_one] when the type is not known.
-    ///
-    /// Returns `Err([``MatchesError``])` if the given `id` isn't valid for current `ArgMatches` instance.
-    ///
-    /// Returns `Ok(true)` if there were any matches with the given `id`, `Ok(false)` otherwise.
-    pub fn try_clear_id(&mut self, id: &str) -> Result<bool, MatchesError> { unreachable!() 
-
-
-}
 }
 
 // Private methods
@@ -1885,10 +1677,6 @@ impl Default for Indices<'_> {
 }
 }
 
-#[track_caller]
-fn unwrap_downcast_ref<T: Any + Clone + Send + Sync + 'static>(value: &AnyValue) -> &T { unreachable!() 
-
-}
 
 #[track_caller]
 fn unwrap_downcast_into<T: Any + Clone + Send + Sync + 'static>(value: AnyValue) -> T {

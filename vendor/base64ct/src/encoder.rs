@@ -53,23 +53,6 @@ impl<'o, E: Encoding> Encoder<'o, E> {
 
 }
 
-    /// Create a new encoder which writes line-wrapped output to the given byte
-    /// slice.
-    ///
-    /// Output will be wrapped at the specified interval, using the provided
-    /// line ending. Use [`LineEnding::default()`] to use the conventional line
-    /// ending for the target OS.
-    ///
-    /// Minimum allowed line width is 4.
-    pub fn new_wrapped(
-        output: &'o mut [u8],
-        width: usize,
-        ending: LineEnding,
-    ) -> Result<Self, Error> { unreachable!() 
-
-
-
-}
 
     /// Encode the provided buffer as Base64, writing it to the output buffer.
     ///
@@ -120,18 +103,6 @@ impl<'o, E: Encoding> Encoder<'o, E> {
 
 }
 
-    /// Finish encoding data, returning the resulting Base64 as a `str`
-    /// along with the remaining space in the output buffer.
-    pub fn finish_with_remaining(mut self) -> Result<(&'o str, &'o mut [u8]), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Borrow the remaining data in the buffer.
     fn remaining(&mut self) -> &mut [u8] { unreachable!() 
@@ -195,15 +166,6 @@ impl BlockBuffer {
     /// Base64 encode to 4-bytes of output.
     const SIZE: usize = 3;
 
-    /// Fill the remaining space in the buffer with the input data.
-    fn fill(&mut self, input: &mut &[u8]) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-}
 
     
 

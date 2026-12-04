@@ -35,36 +35,7 @@ impl TlsAcceptor {
 
 }
 
-    pub fn accept_with<IO, F>(&self, stream: IO, f: F) -> Accept<IO>
-    where
-        IO: AsyncRead + AsyncWrite + Unpin,
-        F: FnOnce(&mut ServerConnection),
-    { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Get a read-only reference to underlying config
-    pub fn config(&self) -> &Arc<ServerConfig> { unreachable!() 
-
-}
 }
 
 pub struct LazyConfigAcceptor<IO> {
@@ -86,50 +57,6 @@ where
 
 }
 
-    /// Takes back the client connection. Will return `None` if called more than once or if the
-    /// connection has been accepted.
-    ///
-    /// # Example
-    ///
-    /// ```no_run
-    /// # fn choose_server_config(
-    /// #     _: rustls::server::ClientHello,
-    /// # ) -> std::sync::Arc<rustls::ServerConfig> {
-    /// #     unimplemented!();
-    /// # }
-    /// # #[allow(unused_variables)]
-    /// # async fn listen() {
-    /// use tokio::io::AsyncWriteExt;
-    /// let listener = tokio::net::TcpListener::bind("127.0.0.1:4443").await.unwrap();
-    /// let (stream, _) = listener.accept().await.unwrap();
-    ///
-    /// let acceptor = tokio_rustls::LazyConfigAcceptor::new(rustls::server::Acceptor::default(), stream);
-    /// tokio::pin!(acceptor);
-    ///
-    /// match acceptor.as_mut().await {
-    ///     Ok(start) => {
-    ///         let clientHello = start.client_hello();
-    ///         let config = choose_server_config(clientHello);
-    ///         let stream = start.into_stream(config).await.unwrap();
-    ///         // Proceed with handling the ServerConnection...
-    ///     }
-    ///     Err(err) => {
-    ///         if let Some(mut stream) = acceptor.take_io() {
-    ///             stream
-    ///                 .write_all(
-    ///                     format!("HTTP/1.1 400 Invalid Input\r\n\r\n\r\n{:?}\n", err)
-    ///                         .as_bytes()
-    ///                 )
-    ///                 .await
-    ///                 .unwrap();
-    ///         }
-    ///     }
-    /// }
-    /// # }
-    /// ```
-    pub fn take_io(&mut self) -> Option<IO> { unreachable!() 
-
-}
 }
 
 impl<IO> Future for LazyConfigAcceptor<IO>
@@ -214,39 +141,8 @@ where
 
 }
 
-    pub fn client_hello(&self) -> rustls::server::ClientHello<'_> { unreachable!() 
-
-}
-
-    pub fn into_stream(self, config: Arc<ServerConfig>) -> Accept<IO> { unreachable!() 
-
-}
-
-    pub fn into_stream_with<F>(self, config: Arc<ServerConfig>, f: F) -> Accept<IO>
-    where
-        F: FnOnce(&mut ServerConnection),
-    { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Future returned from `TlsAcceptor::accept` which will resolve
@@ -254,10 +150,6 @@ where
 pub struct Accept<IO>(MidHandshake<TlsStream<IO>>);
 
 impl<IO> Accept<IO> {
-    #[inline]
-    pub fn into_fallible(self) -> FallibleAccept<IO> { unreachable!() 
-
-}
 
     pub fn get_ref(&self) -> Option<&IO> { unreachable!() 
 

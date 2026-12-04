@@ -364,23 +364,6 @@ impl DbInner {
 		}
 	}
 
-	fn get_root(&self, col: ColId, key: &[u8]) -> Result<Option<(Vec<u8>, Children)>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	fn get_node(
 		&self,
@@ -507,16 +490,6 @@ impl DbInner {
 		}
 	}
 
-	fn btree_iter(&self, col: ColId) -> Result<BTreeIterator<'_>> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 	// Commit simply adds the data to the queue and to the overlay and
 	// exits as early as possible.
@@ -1412,20 +1385,7 @@ impl DbInner {
 		}
 	}
 
-	fn clear_stats(&self, column: Option<u8>) -> Result<()> { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-	fn stats(&self) -> StatSummary { unreachable!() 
-
-}
 
 	fn store_err(&self, result: Result<()>) {
 		if let Err(e) = result {
@@ -1439,21 +1399,7 @@ impl DbInner {
 		}
 	}
 
-	fn iter_column_while(&self, c: ColId, f: impl FnMut(ValueIterState) -> bool) -> Result<()> { unreachable!() 
 
-
-
-
-
-}
-
-	fn iter_column_index_while(&self, c: ColId, f: impl FnMut(IterState) -> bool) -> Result<()> { unreachable!() 
-
-
-
-
-
-}
 }
 
 /// Database instance.
@@ -1484,10 +1430,6 @@ impl Db {
 		Self::open_inner(options, OpeningMode::Create)
 	}
 
-	/// Open an existing database in read-only mode.
-	pub fn open_read_only(options: &Options) -> Result<Db> { unreachable!() 
-
-}
 
 	fn open_inner(options: &Options, opening_mode: OpeningMode) -> Result<Db> {
 		assert!(options.is_valid());
@@ -1563,33 +1505,9 @@ impl Db {
 
 }
 
-	pub fn get_tree(
-		&self,
-		col: ColId,
-		key: &[u8],
-	) -> Result<Option<Arc<RwLock<Box<dyn TreeReader + Send + Sync>>>>> { unreachable!() 
 
-}
 
-	pub fn get_root(&self, col: ColId, key: &[u8]) -> Result<Option<(Vec<u8>, Children)>> { unreachable!() 
 
-}
-
-	pub fn get_node(
-		&self,
-		col: ColId,
-		node_address: NodeAddress,
-	) -> Result<Option<(Vec<u8>, Children)>> { unreachable!() 
-
-}
-
-	pub fn get_node_children(
-		&self,
-		col: ColId,
-		node_address: NodeAddress,
-	) -> Result<Option<Children>> { unreachable!() 
-
-}
 
 	/// Commit a set of changes to the database.
 	pub fn commit<I, K>(&self, tx: I) -> Result<()>
@@ -1633,33 +1551,9 @@ impl Db {
 
 }
 
-	pub(crate) fn commit_raw(&self, commit: CommitChangeSet) -> Result<()> { unreachable!() 
 
-}
 
-	/// Returns the number of columns in the database.
-	pub fn num_columns(&self) -> u8 { unreachable!() 
 
-}
-
-	/// Iterate a column and call a function for each value. This is only supported for columns with
-	/// `btree_index` set to `false`. Iteration order is unspecified.
-	/// Unlike `get` the iteration may not include changes made in recent `commit` calls.
-	pub fn iter_column_while(&self, c: ColId, f: impl FnMut(ValueIterState) -> bool) -> Result<()> { unreachable!() 
-
-}
-
-	/// Iterate a column and call a function for each value. This is only supported for columns with
-	/// `btree_index` set to `false`. Iteration order is unspecified. Note that the
-	/// `key` field in the state is the hash of the original key.
-	/// Unlike `get` the iteration may not include changes made in recent `commit` calls.
-	pub(crate) fn iter_column_index_while(
-		&self,
-		c: ColId,
-		f: impl FnMut(IterState) -> bool,
-	) -> Result<()> { unreachable!() 
-
-}
 
 	fn commit_worker(db: Arc<DbInner>) -> Result<()> {
 		let mut more_work = false;
@@ -1718,111 +1612,17 @@ impl Db {
 		Ok(())
 	}
 
-	/// Dump full database stats to the text output.
-	pub fn write_stats_text(
-		&self,
-		writer: &mut impl std::io::Write,
-		column: Option<u8>,
-	) -> Result<()> { unreachable!() 
-
-}
-
-	/// Reset internal database statistics for the database or specified column.
-	pub fn clear_stats(&self, column: Option<u8>) -> Result<()> { unreachable!() 
-
-}
-
-	/// Print database contents in text form to stderr.
-	pub fn dump(&self, check_param: check::CheckOptions) -> Result<()> { unreachable!() 
 
 
 
 
-
-
-
-
-}
-
-	/// Get database statistics.
-	pub fn stats(&self) -> StatSummary { unreachable!() 
-
-}
-
-	pub fn get_num_column_value_entries(&self, col: ColId) -> Result<u64> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 	// We open the DB before to check metadata validity and make sure there are no pending WAL
 	// logs.
-	fn precheck_column_operation(options: &mut Options) -> Result<[u8; 32]> { unreachable!() 
 
 
 
 
-}
-
-	/// Add a new column with options specified by `new_column_options`.
-	pub fn add_column(options: &mut Options, new_column_options: ColumnOptions) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-}
-
-	/// Remove last column from the database.
-	/// Db must be close when called.
-	pub fn drop_last_column(options: &mut Options) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Truncate a column from the database, optionally changing its options.
-	/// Db must be close when called.
-	pub fn reset_column(
-		options: &mut Options,
-		index: u8,
-		new_options: Option<ColumnOptions>,
-	) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-	fn remove_column_files(options: &mut Options, index: u8) -> Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
 	#[cfg(feature = "instrumentation")]
 	pub fn process_reindex(&self) -> Result<()> { unreachable!() 
@@ -1997,52 +1797,7 @@ impl CommitOverlay {
 		self.btree_indexed.get(key).map(|(_, v)| v.as_ref())
 	}
 
-	pub fn btree_next(&self, last_key: &crate::btree::LastKey) -> Option<(RcKey, Option<RcValue>)> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	pub fn btree_prev(&self, last_key: &crate::btree::LastKey) -> Option<(RcKey, Option<RcValue>)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// Different operations allowed for a commit.
@@ -2109,16 +1864,6 @@ impl<Key, Value> Operation<Key, Value> {
 }
 
 impl<K: AsRef<[u8]>, Value> Operation<K, Value> {
-	pub fn to_key_vec(self) -> Operation<Vec<u8>, Value> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 #[derive(Debug, PartialEq, Eq)]

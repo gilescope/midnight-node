@@ -299,30 +299,6 @@ impl Client {
         Self::from_env_ext(false).client.ok()
     }
 
-    /// Acquires a token from this jobserver client.
-    ///
-    /// This function will block the calling thread until a new token can be
-    /// acquired from the jobserver.
-    ///
-    /// # Return value
-    ///
-    /// On successful acquisition of a token an instance of [`Acquired`] is
-    /// returned. This structure, when dropped, will release the token back to
-    /// the jobserver. It's recommended to avoid leaking this value.
-    ///
-    /// # Errors
-    ///
-    /// If an I/O error happens while acquiring a token then this function will
-    /// return immediately with the error. If an error is returned then a token
-    /// was not acquired.
-    pub fn acquire(&self) -> io::Result<Acquired> { unreachable!() 
-
-
-
-
-
-
-}
 
     /// Acquires a token from this jobserver client in a non-blocking way.
     ///
@@ -350,18 +326,6 @@ impl Client {
         }))
     }
 
-    /// Returns amount of tokens in the read-side pipe.
-    ///
-    /// # Return value
-    ///
-    /// Number of bytes available to be read from the jobserver pipe
-    ///
-    /// # Errors
-    ///
-    /// Underlying errors from the ioctl will be passed up.
-    pub fn available(&self) -> io::Result<usize> { unreachable!() 
-
-}
 
     /// Configures a child process to have access to this client's jobserver as
     /// well.
@@ -385,31 +349,6 @@ impl Client {
         self.inner.configure(cmd);
     }
 
-    /// Configures a child process to have access to this client's jobserver as
-    /// well.
-    ///
-    /// This function is required to be called to ensure that a jobserver is
-    /// properly inherited to a child process. If this function is *not* called
-    /// then this [`Client`] will not be accessible in the child process. In
-    /// other words, if not called, then [`Client::from_env`] will return `None`
-    /// in the child process (or the equivalent of [`Client::from_env`] that
-    /// `make` uses).
-    ///
-    /// ## Platform-specific behavior
-    ///
-    /// On Unix and Windows this will clobber the `CARGO_MAKEFLAGS`,
-    /// `MAKEFLAGS` and `MFLAGS` environment variables for the child process,
-    /// and on Unix this will also allow the two file descriptors for
-    /// this client to be inherited to the child.
-    ///
-    /// On platforms other than Unix and Windows this panics.
-    pub fn configure_make(&self, cmd: &mut Command) { unreachable!() 
-
-
-
-
-
-}
 
     fn mflags_env(&self) -> String {
         let arg = self.inner.string_arg();
@@ -507,15 +446,6 @@ impl Client {
         })
     }
 
-    /// Blocks the current thread until a token is acquired.
-    ///
-    /// This is the same as [`Client::acquire`], except that it doesn't return
-    /// an RAII helper. If successful the process will need to guarantee that
-    /// [`Client::release_raw`] is called in the future.
-    pub fn acquire_raw(&self) -> io::Result<()> { unreachable!() 
-
-
-}
 
     /// Releases a jobserver token back to the original jobserver.
     ///

@@ -104,80 +104,6 @@ where
 
 }
 
-    /// Digests the `hash_input` in circuit and returns the assigned output.
-    fn digest(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        hash_input: &[Value<u8>],
-    ) -> Result<(Vec<KeccakF::AssignedByte>, KeccakF::Digest), Error> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A wrapper gadget that computs a SHA3_256 digest.
@@ -219,15 +145,6 @@ where
 
 }
 
-    /// Digests the `hash_input` in circuit and returns the assigned output.
-    pub fn digest(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        hash_input: &[Value<u8>],
-    ) -> Result<(Vec<KeccakF::AssignedByte>, KeccakF::Digest), Error> { unreachable!() 
-
-
-}
 }
 
 /// A wrapper gadget that computs a Keccak_256 digest.
@@ -269,23 +186,9 @@ where
 
 }
 
-    /// Digests the `hash_input` in circuit. Takes the input in unassigned form,
-    /// and returns both the assigned input and the assigned output (digest).
-    pub fn digest(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        hash_input: &[Value<u8>],
-    ) -> Result<(Vec<KeccakF::AssignedByte>, KeccakF::Digest), Error> { unreachable!() 
-
-
-}
 }
 
 // The load function only needs to be defined for either Keccak or Sha, since
 // they share the same tables.
 impl<F: PrimeField> Keccak256<F, PackedChip<F>> {
-    /// Loads the tables of the underlying packed chip.
-    pub fn load_table(&self, layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
-
-}
 }

@@ -488,10 +488,6 @@ impl<B: ChainApi, L: EventHandler<B>> ValidatedPool<B, L> {
 		self.event_dispatcher.write().create_watcher(tx_hash)
 	}
 
-	/// Provides a list of hashes for all watched transactions in the pool.
-	pub fn watched_transactions(&self) -> Vec<ExtrinsicHash<B>> { unreachable!() 
-
-}
 
 	/// Resubmits revalidated transactions back to the pool.
 	///
@@ -812,10 +808,6 @@ impl<B: ChainApi, L: EventHandler<B>> ValidatedPool<B, L> {
 		self.pool.read().ready()
 	}
 
-	/// Returns a Vec of hashes and extrinsics in the future pool.
-	pub fn futures(&self) -> Vec<(ExtrinsicHash<B>, ExtrinsicFor<B>)> { unreachable!() 
-
-}
 
 	/// Returns pool status.
 	pub fn status(&self) -> PoolStatus {

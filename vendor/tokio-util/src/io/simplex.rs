@@ -36,7 +36,6 @@ struct Inner {
 }
 
 impl Inner {
-    fn with_capacity(capacity: usize) -> Self { unreachable!() 
 
 
 
@@ -44,43 +43,6 @@ impl Inner {
 
 
 
-}
-
-    fn register_receiver_waker(&mut self, waker: &Waker) -> Option<Waker> { unreachable!() 
-
-
-
-
-}
-
-    fn register_sender_waker(&mut self, waker: &Waker) -> Option<Waker> { unreachable!() 
-
-
-
-
-}
-
-    fn take_receiver_waker(&mut self) -> Option<Waker> { unreachable!() 
-
-}
-
-    fn take_sender_waker(&mut self) -> Option<Waker> { unreachable!() 
-
-}
-
-    fn is_closed(&self) -> bool { unreachable!() 
-
-}
-
-    fn close_receiver(&mut self) -> Option<Waker> { unreachable!() 
-
-
-}
-
-    fn close_sender(&mut self) -> Option<Waker> { unreachable!() 
-
-
-}
 }
 
 /// Receiver of the simplex channel.

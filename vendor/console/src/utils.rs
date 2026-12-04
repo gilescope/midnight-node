@@ -18,25 +18,14 @@ fn default_colors_enabled(out: &Term) -> bool {
         || &env::var("CLICOLOR_FORCE").unwrap_or_else(|_| "0".into()) != "0"
 }
 
-fn default_true_colors_enabled(out: &Term) -> bool { unreachable!() 
-
-}
 
 fn stdout_colors() -> &'static AtomicBool {
     static ENABLED: OnceLock<AtomicBool> = OnceLock::new();
     ENABLED.get_or_init(|| AtomicBool::new(default_colors_enabled(&Term::stdout())))
 }
-fn stdout_true_colors() -> &'static AtomicBool { unreachable!() 
-
-
-}
 fn stderr_colors() -> &'static AtomicBool {
     static ENABLED: OnceLock<AtomicBool> = OnceLock::new();
     ENABLED.get_or_init(|| AtomicBool::new(default_colors_enabled(&Term::stderr())))
-}
-fn stderr_true_colors() -> &'static AtomicBool { unreachable!() 
-
-
 }
 
 /// Returns `true` if colors should be enabled for stdout.
@@ -304,83 +293,6 @@ impl Style {
         }
     }
 
-    /// Creates a style from a dotted string.
-    ///
-    /// Effectively the string is split at each dot and then the
-    /// terms in between are applied.  For instance `red.on_blue` will
-    /// create a string that is red on blue background. `9.on_12` is
-    /// the same, but using 256 color numbers. Unknown terms are
-    /// ignored.
-    pub fn from_dotted_str(s: &str) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Apply the style to something that can be displayed.
     pub fn apply_to<D>(&self, val: D) -> StyledObject<D> {
@@ -596,21 +508,7 @@ pub struct StyledObject<D> {
 }
 
 impl<D> StyledObject<D> {
-    /// Forces styling on or off.
-    ///
-    /// This overrides the automatic detection.
-    #[inline]
-    pub fn force_styling(mut self, value: bool) -> StyledObject<D> { unreachable!() 
 
-
-}
-
-    /// Specifies that style is applying to something being written on stderr
-    #[inline]
-    pub fn for_stderr(mut self) -> StyledObject<D> { unreachable!() 
-
-
-}
 
     /// Specifies that style is applying to something being written on stdout
     ///
@@ -867,17 +765,6 @@ impl fmt::Display for Emoji<'_, '_> {
 }
 }
 
-fn str_width(s: &str) -> usize { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 
 #[cfg(feature = "ansi-parsing")]
 pub(crate) fn char_width(c: char) -> usize { unreachable!() 

@@ -144,24 +144,12 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         }
     }
 
-    /// Borrow the inner limbs as a mutable array of [`Word`]s.
-    pub fn as_words_mut(&mut self) -> &mut [Word; LIMBS] { unreachable!() 
-
-
-
-
-
-}
 
     /// Borrow the limbs of this [`Uint`].
     pub const fn as_limbs(&self) -> &[Limb; LIMBS] {
         &self.limbs
     }
 
-    /// Borrow the limbs of this [`Uint`] mutably.
-    pub fn as_limbs_mut(&mut self) -> &mut [Limb; LIMBS] { unreachable!() 
-
-}
 
     /// Convert this [`Uint`] into its inner limbs.
     pub const fn to_limbs(self) -> [Limb; LIMBS] {

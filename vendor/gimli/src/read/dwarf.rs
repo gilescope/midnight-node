@@ -110,59 +110,7 @@ impl<T> DwarfSections<T> {
 
 }
 
-    /// Create a `Dwarf` structure that references the data in `self`.
-    pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> Dwarf<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Create a `Dwarf` structure that references the data in `self` and `sup`.
-    ///
-    /// This is like `borrow`, but also includes the supplementary object file.
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// ## Example Usage
-    ///
-    /// ```rust,no_run
-    /// # fn example() -> Result<(), gimli::Error> {
-    /// # let loader = |name| -> Result<_, gimli::Error> { unimplemented!() };
-    /// # let sup_loader = |name| -> Result<_, gimli::Error> { unimplemented!() };
-    /// // Read the DWARF sections into `Vec`s with whatever object loader you're using.
-    /// let dwarf_sections: gimli::DwarfSections<Vec<u8>> = gimli::DwarfSections::load(loader)?;
-    /// let dwarf_sup_sections: gimli::DwarfSections<Vec<u8>> = gimli::DwarfSections::load(sup_loader)?;
-    /// // Create references to the DWARF sections.
-    /// let dwarf = dwarf_sections.borrow_with_sup(&dwarf_sup_sections, |section| {
-    ///     gimli::EndianSlice::new(&section, gimli::LittleEndian)
-    /// });
-    /// # unreachable!()
-    /// # }
-    /// ```
-    pub fn borrow_with_sup<'a, F, R>(&'a self, sup: &'a Self, mut borrow: F) -> Dwarf<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-
-
-}
 }
 
 /// All of the commonly used DWARF sections, and other common information.
@@ -270,90 +218,16 @@ impl<T> Dwarf<T> {
 
 }
 
-    /// Create a `Dwarf` structure that references the data in `self`.
-    ///
-    /// This is useful when `R` implements `Reader` but `T` does not.
-    ///
-    /// ## Example Usage
-    ///
-    /// It can be useful to load DWARF sections into owned data structures,
-    /// such as `Vec`. However, we do not implement the `Reader` trait
-    /// for `Vec`, because it would be very inefficient, but this trait
-    /// is required for all of the methods that parse the DWARF data.
-    /// So we first load the DWARF sections into `Vec`s, and then use
-    /// `borrow` to create `Reader`s that reference the data.
-    ///
-    /// ```rust,no_run
-    /// # fn example() -> Result<(), gimli::Error> {
-    /// # let loader = |name| -> Result<_, gimli::Error> { unimplemented!() };
-    /// # let sup_loader = |name| -> Result<_, gimli::Error> { unimplemented!() };
-    /// // Read the DWARF sections into `Vec`s with whatever object loader you're using.
-    /// let mut owned_dwarf: gimli::Dwarf<Vec<u8>> = gimli::Dwarf::load(loader)?;
-    /// owned_dwarf.load_sup(sup_loader)?;
-    /// // Create references to the DWARF sections.
-    /// let dwarf = owned_dwarf.borrow(|section| {
-    ///     gimli::EndianSlice::new(&section, gimli::LittleEndian)
-    /// });
-    /// # unreachable!()
-    /// # }
-    /// ```
-    #[deprecated(note = "use `DwarfSections::borrow` instead")]
-    pub fn borrow<'a, F, R>(&'a self, mut borrow: F) -> Dwarf<R>
-    where
-        F: FnMut(&'a T) -> R,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Store the DWARF sections for the supplementary object file.
     pub fn set_sup(&mut self, sup: Dwarf<T>) {
         self.sup = Some(Arc::new(sup));
     }
 
-    /// Return a reference to the DWARF sections for the supplementary object file.
-    pub fn sup(&self) -> Option<&Dwarf<T>> { unreachable!() 
-
-}
 }
 
 impl<R: Reader> Dwarf<R> {
-    /// Parse abbreviations and store them in the cache.
-    ///
-    /// This will iterate over the units in `self.debug_info` to determine the
-    /// abbreviations offsets.
-    ///
-    /// Errors during parsing abbreviations are also stored in the cache.
-    /// Errors during iterating over the units are ignored.
-    pub fn populate_abbreviations_cache(&mut self, strategy: AbbreviationsCacheStrategy) { unreachable!() 
 
-
-}
-
-    /// Iterate the unit headers in the `.debug_info` section.
-    ///
-    /// Can be [used with
-    /// `FallibleIterator`](./index.html#using-with-fallibleiterator).
-    #[inline]
-    pub fn units(&self) -> DebugInfoUnitHeadersIter<R> { unreachable!() 
-
-}
 
     /// Construct a new `Unit` from the given unit header.
     #[inline]
@@ -361,14 +235,6 @@ impl<R: Reader> Dwarf<R> {
         Unit::new(self, header)
     }
 
-    /// Iterate the type-unit headers in the `.debug_types` section.
-    ///
-    /// Can be [used with
-    /// `FallibleIterator`](./index.html#using-with-fallibleiterator).
-    #[inline]
-    pub fn type_units(&self) -> DebugTypesUnitHeadersIter<R> { unreachable!() 
-
-}
 
     /// Parse the abbreviations for a compilation unit.
     #[inline]
@@ -502,14 +368,6 @@ impl<R: Reader> Dwarf<R> {
         )
     }
 
-    /// Iterate over the `RawRngListEntry`ies starting at the given offset.
-    pub fn raw_ranges(
-        &self,
-        unit: &Unit<R>,
-        offset: RangeListsOffset<R::Offset>,
-    ) -> Result<RawRngListIter<R>> { unreachable!() 
-
-}
 
     /// Try to return an attribute value as a range list offset.
     ///
@@ -534,226 +392,17 @@ impl<R: Reader> Dwarf<R> {
         }
     }
 
-    /// Try to return an attribute value as a range list entry iterator.
-    ///
-    /// If the attribute value is one of:
-    ///
-    /// - a `DW_FORM_sec_offset` reference to the `.debug_ranges` or `.debug_rnglists` sections
-    /// - a `DW_FORM_rnglistx` index into the `.debug_rnglists` entries for the unit
-    ///
-    /// then return an iterator over the entries in the range list.
-    /// Returns `None` for other forms.
-    pub fn attr_ranges(
-        &self,
-        unit: &Unit<R>,
-        attr: AttributeValue<R>,
-    ) -> Result<Option<RngListIter<R>>> { unreachable!() 
 
 
 
 
-}
 
-    /// Return an iterator for the address ranges of a `DebuggingInformationEntry`.
-    ///
-    /// This uses `DW_AT_low_pc`, `DW_AT_high_pc` and `DW_AT_ranges`.
-    pub fn die_ranges(
-        &self,
-        unit: &Unit<R>,
-        entry: &DebuggingInformationEntry<'_, '_, R>,
-    ) -> Result<RangeIter<R>> { unreachable!() 
 
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Return an iterator for the address ranges of a `Unit`.
-    ///
-    /// This uses `DW_AT_low_pc`, `DW_AT_high_pc` and `DW_AT_ranges` of the
-    /// root `DebuggingInformationEntry`.
-    pub fn unit_ranges(&self, unit: &Unit<R>) -> Result<RangeIter<R>> { unreachable!() 
-
-
-
-
-}
-
-    /// Return the location list offset at the given index.
-    pub fn locations_offset(
-        &self,
-        unit: &Unit<R>,
-        index: DebugLocListsIndex<R::Offset>,
-    ) -> Result<LocationListsOffset<R::Offset>> { unreachable!() 
-
-
-}
-
-    /// Iterate over the `LocationListEntry`s starting at the given offset.
-    pub fn locations(
-        &self,
-        unit: &Unit<R>,
-        offset: LocationListsOffset<R::Offset>,
-    ) -> Result<LocListIter<R>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Iterate over the raw `LocationListEntry`s starting at the given offset.
-    pub fn raw_locations(
-        &self,
-        unit: &Unit<R>,
-        offset: LocationListsOffset<R::Offset>,
-    ) -> Result<RawLocListIter<R>> { unreachable!() 
-
-
-
-
-}
-
-    /// Try to return an attribute value as a location list offset.
-    ///
-    /// If the attribute value is one of:
-    ///
-    /// - a `DW_FORM_sec_offset` reference to the `.debug_loc` or `.debug_loclists` sections
-    /// - a `DW_FORM_loclistx` index into the `.debug_loclists` entries for the unit
-    ///
-    /// then return the location list offset of the location list.
-    /// Returns `None` for other forms.
-    pub fn attr_locations_offset(
-        &self,
-        unit: &Unit<R>,
-        attr: AttributeValue<R>,
-    ) -> Result<Option<LocationListsOffset<R::Offset>>> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Try to return an attribute value as a location list entry iterator.
-    ///
-    /// If the attribute value is one of:
-    ///
-    /// - a `DW_FORM_sec_offset` reference to the `.debug_loc` or `.debug_loclists` sections
-    /// - a `DW_FORM_loclistx` index into the `.debug_loclists` entries for the unit
-    ///
-    /// then return an iterator over the entries in the location list.
-    /// Returns `None` for other forms.
-    pub fn attr_locations(
-        &self,
-        unit: &Unit<R>,
-        attr: AttributeValue<R>,
-    ) -> Result<Option<LocListIter<R>>> { unreachable!() 
-
-
-
-
-}
-
-    /// Call `Reader::lookup_offset_id` for each section, and return the first match.
-    ///
-    /// The first element of the tuple is `true` for supplementary sections.
-    pub fn lookup_offset_id(&self, id: ReaderOffsetId) -> Option<(bool, SectionId, R::Offset)> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns a string representation of the given error.
-    ///
-    /// This uses information from the DWARF sections to provide more information in some cases.
-    pub fn format_error(&self, err: Error) -> String { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Return a fallible iterator over the macro information from `.debug_macinfo` for the given offset.
-    pub fn macinfo(&self, offset: DebugMacinfoOffset<R::Offset>) -> Result<MacroIter<R>> { unreachable!() 
-
-}
-
-    /// Return a fallible iterator over the macro information from `.debug_macro` for the given offset.
-    pub fn macros(&self, offset: DebugMacroOffset<R::Offset>) -> Result<MacroIter<R>> { unreachable!() 
-
-}
 }
 
 impl<R: Clone> Dwarf<R> {
@@ -856,29 +505,6 @@ impl<T> DwarfPackageSections<T> {
 
 }
 
-    /// Create a `DwarfPackage` structure that references the data in `self`.
-    pub fn borrow<'a, F, R>(&'a self, mut borrow: F, empty: R) -> Result<DwarfPackage<R>>
-    where
-        F: FnMut(&'a T) -> R,
-        R: Reader,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// The sections from a `.dwp` file, with parsed indices.
@@ -985,19 +611,6 @@ impl<R: Reader> DwarfPackage<R> {
         self.cu_sections(row, parent).map(Some)
     }
 
-    /// Find the type unit with the given type signature and return its section
-    /// contributions.
-    pub fn find_tu(
-        &self,
-        signature: DebugTypeSignature,
-        parent: &Dwarf<R>,
-    ) -> Result<Option<Dwarf<R>>> { unreachable!() 
-
-
-
-
-
-}
 
     /// Return the section contributions of the compilation unit at the given index.
     ///
@@ -1008,14 +621,6 @@ impl<R: Reader> DwarfPackage<R> {
 
 }
 
-    /// Return the section contributions of the compilation unit at the given index.
-    ///
-    /// The index must be in the range `1..tu_index.unit_count`.
-    ///
-    /// This function should only be needed by low level parsers.
-    pub fn tu_sections(&self, index: u32, parent: &Dwarf<R>) -> Result<Dwarf<R>> { unreachable!() 
-
-}
 
     /// Return the section contributions of a unit.
     ///
@@ -1297,10 +902,6 @@ impl<R: Reader> Unit<R> {
         Ok(unit)
     }
 
-    /// Return a reference to this unit and its associated `Dwarf`.
-    pub fn unit_ref<'a>(&'a self, dwarf: &'a Dwarf<R>) -> UnitRef<'a, R> { unreachable!() 
-
-}
 
     /// Return the encoding parameters for this unit.
     #[inline]
@@ -1322,25 +923,7 @@ impl<R: Reader> Unit<R> {
 
 }
 
-    /// Navigate this unit's `DebuggingInformationEntry`s
-    /// starting at the given offset.
-    #[inline]
-    pub fn entries_at_offset(
-        &self,
-        offset: UnitOffset<R::Offset>,
-    ) -> Result<EntriesCursor<'_, '_, R>> { unreachable!() 
 
-}
-
-    /// Navigate this unit's `DebuggingInformationEntry`s as a tree
-    /// starting at the given offset.
-    #[inline]
-    pub fn entries_tree(
-        &self,
-        offset: Option<UnitOffset<R::Offset>>,
-    ) -> Result<EntriesTree<'_, '_, R>> { unreachable!() 
-
-}
 
     /// Read the raw data that defines the Debugging Information Entries.
     #[inline]
@@ -1416,14 +999,6 @@ impl<'a, R: Reader> UnitRef<'a, R> {
 
 }
 
-    /// Return the string offset at the given index.
-    #[inline]
-    pub fn string_offset(
-        &self,
-        index: DebugStrOffsetsIndex<R::Offset>,
-    ) -> Result<DebugStrOffset<R::Offset>> { unreachable!() 
-
-}
 
     /// Return the string at the given offset in `.debug_str`.
     #[inline]
@@ -1451,176 +1026,32 @@ impl<'a, R: Reader> UnitRef<'a, R> {
         self.dwarf.attr_string(self.unit, attr)
     }
 
-    /// Return the address at the given index.
-    pub fn address(&self, index: DebugAddrIndex<R::Offset>) -> Result<u64> { unreachable!() 
 
-}
 
-    /// Try to return an attribute value as an address.
-    ///
-    /// See [`Dwarf::attr_address`] for more information.
-    pub fn attr_address(&self, attr: AttributeValue<R>) -> Result<Option<u64>> { unreachable!() 
 
-}
-
-    /// Return the range list offset for the given raw offset.
-    ///
-    /// This handles adding `DW_AT_GNU_ranges_base` if required.
-    pub fn ranges_offset_from_raw(
-        &self,
-        offset: RawRangeListsOffset<R::Offset>,
-    ) -> RangeListsOffset<R::Offset> { unreachable!() 
-
-}
-
-    /// Return the range list offset at the given index.
-    pub fn ranges_offset(
-        &self,
-        index: DebugRngListsIndex<R::Offset>,
-    ) -> Result<RangeListsOffset<R::Offset>> { unreachable!() 
-
-}
 
     /// Iterate over the `RangeListEntry`s starting at the given offset.
     pub fn ranges(&self, offset: RangeListsOffset<R::Offset>) -> Result<RngListIter<R>> { unreachable!() 
 
 }
 
-    /// Iterate over the `RawRngListEntry`ies starting at the given offset.
-    pub fn raw_ranges(&self, offset: RangeListsOffset<R::Offset>) -> Result<RawRngListIter<R>> { unreachable!() 
 
-}
 
-    /// Try to return an attribute value as a range list offset.
-    ///
-    /// See [`Dwarf::attr_ranges_offset`] for more information.
-    pub fn attr_ranges_offset(
-        &self,
-        attr: AttributeValue<R>,
-    ) -> Result<Option<RangeListsOffset<R::Offset>>> { unreachable!() 
 
-}
 
-    /// Try to return an attribute value as a range list entry iterator.
-    ///
-    /// See [`Dwarf::attr_ranges`] for more information.
-    pub fn attr_ranges(&self, attr: AttributeValue<R>) -> Result<Option<RngListIter<R>>> { unreachable!() 
 
-}
 
-    /// Return an iterator for the address ranges of a `DebuggingInformationEntry`.
-    ///
-    /// This uses `DW_AT_low_pc`, `DW_AT_high_pc` and `DW_AT_ranges`.
-    pub fn die_ranges(&self, entry: &DebuggingInformationEntry<'_, '_, R>) -> Result<RangeIter<R>> { unreachable!() 
 
-}
 
-    /// Return an iterator for the address ranges of the `Unit`.
-    ///
-    /// This uses `DW_AT_low_pc`, `DW_AT_high_pc` and `DW_AT_ranges` of the
-    /// root `DebuggingInformationEntry`.
-    pub fn unit_ranges(&self) -> Result<RangeIter<R>> { unreachable!() 
 
-}
 
-    /// Return the location list offset at the given index.
-    pub fn locations_offset(
-        &self,
-        index: DebugLocListsIndex<R::Offset>,
-    ) -> Result<LocationListsOffset<R::Offset>> { unreachable!() 
 
-}
-
-    /// Iterate over the `LocationListEntry`s starting at the given offset.
-    pub fn locations(&self, offset: LocationListsOffset<R::Offset>) -> Result<LocListIter<R>> { unreachable!() 
-
-}
-
-    /// Iterate over the raw `LocationListEntry`s starting at the given offset.
-    pub fn raw_locations(
-        &self,
-        offset: LocationListsOffset<R::Offset>,
-    ) -> Result<RawLocListIter<R>> { unreachable!() 
-
-}
-
-    /// Try to return an attribute value as a location list offset.
-    ///
-    /// See [`Dwarf::attr_locations_offset`] for more information.
-    pub fn attr_locations_offset(
-        &self,
-        attr: AttributeValue<R>,
-    ) -> Result<Option<LocationListsOffset<R::Offset>>> { unreachable!() 
-
-}
-
-    /// Try to return an attribute value as a location list entry iterator.
-    ///
-    /// See [`Dwarf::attr_locations`] for more information.
-    pub fn attr_locations(&self, attr: AttributeValue<R>) -> Result<Option<LocListIter<R>>> { unreachable!() 
-
-}
-
-    /// Try to return an iterator for the list of macros at the given `.debug_macinfo` offset.
-    pub fn macinfo(&self, offset: DebugMacinfoOffset<R::Offset>) -> Result<MacroIter<R>> { unreachable!() 
-
-}
-
-    /// Try to return an iterator for the list of macros at the given `.debug_macro` offset.
-    pub fn macros(&self, offset: DebugMacroOffset<R::Offset>) -> Result<MacroIter<R>> { unreachable!() 
-
-}
 }
 
 impl<T: ReaderOffset> UnitSectionOffset<T> {
-    /// Convert an offset to be relative to the start of the given unit,
-    /// instead of relative to the start of the section.
-    ///
-    /// Returns `None` if the offset is not within the unit entries.
-    pub fn to_unit_offset<R>(&self, unit: &Unit<R>) -> Option<UnitOffset<T>>
-    where
-        R: Reader<Offset = T>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<T: ReaderOffset> UnitOffset<T> {
-    /// Convert an offset to be relative to the start of the .debug_info section,
-    /// instead of relative to the start of the given compilation unit.
-    ///
-    /// Does not check that the offset is valid.
-    pub fn to_unit_section_offset<R>(&self, unit: &Unit<R>) -> UnitSectionOffset<T>
-    where
-        R: Reader<Offset = T>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 /// An iterator for the address ranges of a `DebuggingInformationEntry`.

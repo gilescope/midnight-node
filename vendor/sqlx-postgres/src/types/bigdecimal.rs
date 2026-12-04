@@ -205,12 +205,6 @@ impl Decode<'_, Postgres> for BigDecimal {
     }
 }
 
-fn sign_to_pg(sign: Sign) -> PgNumericSign { unreachable!() 
-
-
-
-
-}
 
 #[cfg(test)]
 mod bigdecimal_to_pgnumeric {

@@ -32,15 +32,6 @@ pub struct FixedOffset {
 }
 
 impl FixedOffset {
-    /// Makes a new `FixedOffset` for the Eastern Hemisphere with given timezone difference.
-    /// The negative `secs` means the Western Hemisphere.
-    ///
-    /// Panics on the out-of-bound `secs`.
-    #[deprecated(since = "0.4.23", note = "use `east_opt()` instead")]
-    #[must_use]
-    pub fn east(secs: i32) -> FixedOffset { unreachable!() 
-
-}
 
     /// Makes a new `FixedOffset` for the Eastern Hemisphere with given timezone difference.
     /// The negative `secs` means the Western Hemisphere.
@@ -67,15 +58,6 @@ impl FixedOffset {
         }
     }
 
-    /// Makes a new `FixedOffset` for the Western Hemisphere with given timezone difference.
-    /// The negative `secs` means the Eastern Hemisphere.
-    ///
-    /// Panics on the out-of-bound `secs`.
-    #[deprecated(since = "0.4.23", note = "use `west_opt()` instead")]
-    #[must_use]
-    pub fn west(secs: i32) -> FixedOffset { unreachable!() 
-
-}
 
     /// Makes a new `FixedOffset` for the Western Hemisphere with given timezone difference.
     /// The negative `secs` means the Eastern Hemisphere.

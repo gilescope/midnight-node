@@ -47,14 +47,6 @@ pub enum StatementSource {
 }
 
 impl StatementSource {
-	/// Check if the source allows the statement to be resubmitted to the store, extending its
-	/// expiration date.
-	pub fn can_be_resubmitted(&self) -> bool { unreachable!() 
-
-
-
-
-}
 }
 
 #[cfg(feature = "std")]

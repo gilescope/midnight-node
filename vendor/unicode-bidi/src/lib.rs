@@ -675,13 +675,6 @@ impl<'text> BidiInfo<'text> {
 
 }
 
-    /// If processed text has any computed RTL levels
-    ///
-    /// This information is usually used to skip re-ordering of text when no RTL level is present
-    #[inline]
-    pub fn has_rtl(&self) -> bool { unreachable!() 
-
-}
 }
 
 /// Bidi information of text treated as a single paragraph.
@@ -850,58 +843,9 @@ impl<'text> ParagraphBidiInfo<'text> {
 
 }
 
-    /// If processed text has any computed RTL levels
-    ///
-    /// This information is usually used to skip re-ordering of text when no RTL level is present
-    #[inline]
-    pub fn has_rtl(&self) -> bool { unreachable!() 
 
 }
 
-    /// Return the paragraph's Direction (Ltr, Rtl, or Mixed) based on its levels.
-    #[inline]
-    pub fn direction(&self) -> Direction { unreachable!() 
-
-}
-}
-
-/// Return a line of the text in display order based on resolved levels.
-///
-/// `text`   the full text passed to the `BidiInfo` or `ParagraphBidiInfo` for analysis
-/// `line`   a range of byte indices within `text` corresponding to one line
-/// `levels` array of `Level` values, with `line`'s levels reordered into visual order
-/// `runs`   array of `LevelRun`s in visual order
-///
-/// (`levels` and `runs` are the result of calling `BidiInfo::visual_runs()` or
-/// `ParagraphBidiInfo::visual_runs()` for the line of interest.)
-///
-/// Returns: the reordered text of the line.
-///
-/// This does not apply [Rule L3] or [Rule L4] around combining characters or mirroring.
-///
-/// [Rule L3]: https://www.unicode.org/reports/tr9/#L3
-/// [Rule L4]: https://www.unicode.org/reports/tr9/#L4
-fn reorder_line(
-    text: &str,
-    line: Range<usize>,
-    levels: Vec<Level>,
-    runs: Vec<LevelRun>,
-) -> Cow<'_, str> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Find the level runs within a line and return them in visual order.
 ///
@@ -1216,18 +1160,7 @@ impl<'a, 'text> Paragraph<'a, 'text> {
 
 }
 
-    /// Returns if the paragraph is Left direction, right direction or mixed.
-    #[inline]
-    pub fn direction(&self) -> Direction { unreachable!() 
 
-}
-
-    /// Returns the `Level` of a certain character in the paragraph.
-    #[inline]
-    pub fn level_at(&self, pos: usize) -> Level { unreachable!() 
-
-
-}
 }
 
 /// Return the directionality of the paragraph (Left, Right or Mixed) from its levels.
@@ -1306,48 +1239,8 @@ pub fn get_base_direction_full<'a, T: TextSource<'a> + ?Sized>(text: &'a T) -> D
 
 }
 
-#[inline]
-pub fn get_base_direction_with_data_source<'a, D: BidiDataSource, T: TextSource<'a> + ?Sized>(
-    data_source: &D,
-    text: &'a T,
-) -> Direction { unreachable!() 
-
-}
-
-#[inline]
-pub fn get_base_direction_full_with_data_source<
-    'a,
-    D: BidiDataSource,
-    T: TextSource<'a> + ?Sized,
->(
-    data_source: &D,
-    text: &'a T,
-) -> Direction { unreachable!() 
-
-}
-
-fn get_base_direction_impl<'a, D: BidiDataSource, T: TextSource<'a> + ?Sized>(
-    data_source: &D,
-    text: &'a T,
-    use_full_text: bool,
-) -> Direction { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Implementation of TextSource for UTF-8 text (a string slice).
 impl<'text> TextSource<'text> for str {

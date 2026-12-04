@@ -29,10 +29,6 @@ where
     T::BlockSize: IsLess<U256>,
     Le<T::BlockSize, U256>: NonZero,
 {
-    /// Return reference to the core type.
-    pub fn get_core(&self) -> &T { unreachable!() 
-
-}
 
     /// Return reference to the core type.
     pub fn from_core(core: T) -> Self { unreachable!() 
@@ -58,11 +54,6 @@ where
 
 
 
-    /// Return size of the internal buffer in bytes.
-    #[inline]
-    fn size(&self) -> usize { unreachable!() 
-
-}
 
     
 

@@ -357,9 +357,6 @@ impl<T: Storable<D>, D: DB> PersistentQueue<T, D> {
         self.queue.get(&self.start)
     }
 
-    pub fn back(&self) -> Option<&T> { unreachable!() 
-
-}
 
     pub fn push_front(&self, value: T) -> Self {
         let start = self.start.wrapping_sub(1);
@@ -389,16 +386,6 @@ impl<T: Storable<D>, D: DB> PersistentQueue<T, D> {
         }
     }
 
-    pub fn remove_back(&self) -> Self { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 //#[derive(Storable)]
@@ -437,25 +424,12 @@ impl<T: Storable<D>, D: DB> Queue<T, D> {
         self.persistent_queue.is_empty() && self.transient_queue.is_empty()
     }
 
-    pub fn front(&self) -> Option<&T> { unreachable!() 
 
-
-
-}
-
-    pub fn back(&self) -> Option<&T> { unreachable!() 
-
-
-
-}
 
     pub fn push_front(&mut self, value: T) {
         self.transient_queue.push(value)
     }
 
-    pub fn push_back(&mut self, value: T) { unreachable!() 
-
-}
 
     pub fn remove_front(&mut self) -> Option<T> {
         if let Some(value) = self.transient_queue.pop() {
@@ -468,19 +442,6 @@ impl<T: Storable<D>, D: DB> Queue<T, D> {
         res
     }
 
-    pub fn remove_back(&mut self) -> Option<T> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 pub trait TranslationTable<D: DB>: Send + Sync + 'static {
@@ -647,19 +608,6 @@ impl<TABLE: TranslationTable<D>, D: DB> TranslationState<TABLE, D> {
         Ok(s0)
     }
 
-    pub fn change_target(
-        &self,
-        id: &TranslationId,
-        node: Sp<dyn Any + Send + Sync, D>,
-    ) -> io::Result<Self> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     pub fn run(&self, mut limit: CostDuration) -> io::Result<Self> {
         let mut cur = InflightTranslationState::from(self.clone());
@@ -772,25 +720,7 @@ impl<A: Storable<D> + Tagged, B: Storable<D> + Tagged, TABLE: TranslationTable<D
         })
     }
 
-    pub fn change_target(&self, target: Sp<A, D>) -> io::Result<Self> { unreachable!() 
 
-
-
-
-
-
-}
-
-    pub fn last_state(&self) -> io::Result<Sp<A, D>> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     pub fn run(&self, limit: CostDuration) -> io::Result<Self> {
         Ok(TypedTranslationState {

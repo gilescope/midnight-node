@@ -191,13 +191,6 @@ pub enum BlockImportStatus<BlockNumber: fmt::Debug + PartialEq> {
 }
 
 impl<BlockNumber: fmt::Debug + PartialEq> BlockImportStatus<BlockNumber> {
-	/// Returns the imported block number.
-	pub fn number(&self) -> &BlockNumber { unreachable!() 
-
-
-
-
-}
 }
 
 /// Block import error.

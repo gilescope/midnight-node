@@ -19,32 +19,8 @@ pub struct Error {
 }
 
 impl Error {
-    /// The end of the input bytes has been reached.
-    pub fn end_of_input() -> Self { unreachable!() 
 
 
-
-
-
-}
-
-    /// A type error.
-    pub fn type_mismatch(ty: Type) -> Self { unreachable!() 
-
-
-
-
-
-}
-
-    /// A tag error.
-    pub fn tag_mismatch(tg: Tag) -> Self { unreachable!() 
-
-
-
-
-
-}
 
     /// Construct an error with a generic message.
     ///
@@ -86,49 +62,10 @@ impl Error {
 
 }
 
-    /// An unknown enum variant (denoted by the given index) was encountered.
-    #[doc(hidden)]
-    pub fn unknown_variant(idx: i64) -> Self { unreachable!() 
 
 
 
 
-
-}
-
-    /// A value, expected at the given index, was missing.
-    #[doc(hidden)]
-    pub fn missing_value(idx: i64) -> Self { unreachable!() 
-
-
-
-
-
-}
-
-    pub(crate) fn invalid_char(item: u32) -> Self { unreachable!() 
-
-
-
-
-
-}
-
-    pub(crate) fn utf8(err: str::Utf8Error) -> Self { unreachable!() 
-
-
-
-
-
-}
-
-    pub(crate) fn overflow(item: u64) -> Self { unreachable!() 
-
-
-
-
-
-}
 
     /// Set the decoding position where the error happened.
     pub fn at(mut self, pos: usize) -> Self { unreachable!() 
@@ -158,21 +95,9 @@ impl Error {
 
 }
 
-    pub fn is_end_of_input(&self) -> bool { unreachable!() 
 
-}
 
-    pub fn is_type_mismatch(&self) -> bool { unreachable!() 
 
-}
-
-    pub fn is_tag_mismatch(&self) -> bool { unreachable!() 
-
-}
-
-    pub fn is_message(&self) -> bool { unreachable!() 
-
-}
 
     /// Byte index of the input at which the error occurred.
     pub fn position(&self) -> Option<usize> { unreachable!() 
@@ -184,15 +109,7 @@ impl Error {
 
 }
 
-    #[doc(hidden)]
-    pub fn is_unknown_variant(&self) -> bool { unreachable!() 
 
-}
-
-    #[doc(hidden)]
-    pub fn is_missing_value(&self) -> bool { unreachable!() 
-
-}
 }
 
 /// Internal error representation.

@@ -152,12 +152,6 @@ impl<'a> Request<'a> {
 }
 
 impl<'a, T> Request<'a, T> {
-	/// Create new POST request with given body.
-	pub fn post(url: &'a str, body: T) -> Self { unreachable!() 
-
-
-
-}
 }
 
 impl<'a, T: Default> Request<'a, T> {
@@ -166,17 +160,7 @@ impl<'a, T: Default> Request<'a, T> {
 
 }
 
-	/// Change the method of the request
-	pub fn method(mut self, method: Method) -> Self { unreachable!() 
 
-
-}
-
-	/// Change the URL of the request.
-	pub fn url(mut self, url: &'a str) -> Self { unreachable!() 
-
-
-}
 
 	/// Set the body of the request.
 	pub fn body(mut self, body: T) -> Self { unreachable!() 
@@ -184,17 +168,7 @@ impl<'a, T: Default> Request<'a, T> {
 
 }
 
-	/// Add a header.
-	pub fn add_header(mut self, name: &str, value: &str) -> Self { unreachable!() 
 
-
-}
-
-	/// Set the deadline of the request.
-	pub fn deadline(mut self, deadline: Timestamp) -> Self { unreachable!() 
-
-
-}
 }
 
 impl<'a, I: AsRef<[u8]>, T: IntoIterator<Item = I>> Request<'a, T> {
@@ -259,50 +233,8 @@ impl PendingRequest {
 
 }
 
-	/// Attempts to wait for the request to finish,
-	/// but will return `Err` in case the deadline is reached.
-	pub fn try_wait(
-		self,
-		deadline: impl Into<Option<Timestamp>>,
-	) -> Result<HttpResult, PendingRequest> { unreachable!() 
 
 
-
-}
-
-	/// Wait for all provided requests.
-	pub fn wait_all(requests: Vec<PendingRequest>) -> Vec<HttpResult> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-	/// Attempt to wait for all provided requests, but up to given deadline.
-	///
-	/// Requests that are complete will resolve to an `Ok` others will return a `DeadlineReached`
-	/// error.
-	pub fn try_wait_all(
-		requests: Vec<PendingRequest>,
-		deadline: impl Into<Option<Timestamp>>,
-	) -> Vec<Result<HttpResult, PendingRequest>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// A HTTP response.
@@ -321,13 +253,6 @@ impl Response {
 
 }
 
-	/// Retrieve the headers for this response.
-	pub fn headers(&mut self) -> &Headers { unreachable!() 
-
-
-
-
-}
 
 	/// Retrieve the body of this response.
 	pub fn body(&self) -> ResponseBody { unreachable!() 
@@ -379,11 +304,6 @@ impl ResponseBody {
 
 }
 
-	/// Set the deadline for reading the body.
-	pub fn deadline(&mut self, deadline: impl Into<Option<Timestamp>>) { unreachable!() 
-
-
-}
 
 	/// Return an error that caused the iterator to return `None`.
 	///
@@ -453,10 +373,6 @@ impl Headers {
 
 }
 
-	/// Convert this headers into an iterator.
-	pub fn into_iter(&self) -> HeadersIterator<'_> { unreachable!() 
-
-}
 }
 
 /// A custom iterator traversing all the headers.

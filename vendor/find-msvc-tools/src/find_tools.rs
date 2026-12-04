@@ -141,22 +141,6 @@ pub fn find(arch_or_target: &str, tool: &str) -> Option<Command> { unreachable!(
 
 }
 
-/// Similar to the `find` function above, this function will attempt the same
-/// operation (finding a MSVC tool in a local install) but instead returns a
-/// `Tool` which may be introspected.
-pub fn find_tool(arch_or_target: &str, tool: &str) -> Option<Tool> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 
 pub fn find_tool_with_env(full_arch: &str, tool: &str, env_getter: &dyn EnvGetter) -> Option<Tool> {
     // We only need the arch.
@@ -220,20 +204,8 @@ impl Sdk {
         self.include.iter().map(PathBuf::as_path)
     }
 
-    /// The Windows SDK version that was found.
-    pub fn sdk_version(&self) -> &str { unreachable!() 
-
-}
 }
 
-/// Find the directories of the latest installed Windows SDK.
-///
-/// It's not necessary to call this if using [`find`] or [`find_tool`] as they will populate the relvant
-/// environment variables with the SDK directories.
-pub fn find_windows_sdk(full_arch: &str) -> Option<Sdk> { unreachable!() 
-
-
-}
 
 /// A version of Visual Studio
 #[derive(Debug, PartialEq, Eq, Copy, Clone)]
@@ -256,67 +228,7 @@ pub enum VsVers {
     Vs18,
 }
 
-/// Find the most recent installed version of Visual Studio
-///
-/// This is used by the cmake crate to figure out the correct
-/// generator.
-#[allow(clippy::disallowed_methods)]
-pub fn find_vs_version() -> Result<VsVers, String> { unreachable!() 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// To find the Universal CRT we look in a specific registry key for where
-/// all the Universal CRTs are located and then sort them asciibetically to
-/// find the newest version. While this sort of sorting isn't ideal,  it is
-/// what vcvars does so that's good enough for us.
-///
-/// Returns a pair of (root, version) for the ucrt dir if found
-pub fn get_ucrt_dir() -> Option<(PathBuf, String)> { unreachable!() 
-
-}
 
 /// Windows Implementation.
 #[cfg(windows)]

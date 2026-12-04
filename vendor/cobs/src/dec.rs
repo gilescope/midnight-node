@@ -69,80 +69,6 @@ pub enum DecodeError {
 }
 
 impl DecoderState {
-    /// Push a single encoded byte into the state machine. If the input was
-    /// unexpected, such as an early end of a framed message segment, an Error will
-    /// be returned, and the current associated output buffer contents should be discarded.
-    ///
-    /// If a complete message is indicated, the decoding state machine will automatically
-    /// reset itself to the Idle state, and may be used to begin decoding another message.
-    ///
-    /// NOTE: Sentinel value must be included in the input to this function for the
-    /// decoding to complete
-    pub fn feed(&mut self, data: u8) -> Result<DecodeResult, DecodeError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a> CobsDecoder<'a> {
@@ -156,28 +82,6 @@ impl<'a> CobsDecoder<'a> {
 
 }
 
-    /// Push a single byte into the streaming CobsDecoder. Return values mean:
-    ///
-    /// * Ok(None) - State machine okay, more data needed
-    /// * Ok(Some(N)) - A message of N bytes was successfully decoded
-    /// * Err([DecodeError]) - Message decoding failed
-    ///
-    /// NOTE: Sentinel value must be included in the input to this function for the
-    /// decoding to complete
-    pub fn feed(&mut self, data: u8) -> Result<Option<usize>, DecodeError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Push a slice of bytes into the streaming CobsDecoder. Return values mean:
     ///
@@ -313,35 +217,7 @@ pub fn decode_in_place(buff: &mut [u8]) -> Result<usize, DecodeError> { unreacha
 
 }
 
-/// Decodes the `source` buffer into the `dest` buffer using an arbitrary sentinel value.
-///
-/// This is done by XOR-ing each byte of the source message with the chosen sentinel value,
-/// which transforms the message into the same message encoded with a sentinel value of 0.
-/// Then the regular decoding transformation is performed.
-///
-/// The returned `usize` is the number of bytes used for the DECODED value,
-/// NOT the number of source bytes consumed during decoding.
-pub fn decode_with_sentinel(
-    source: &[u8],
-    dest: &mut [u8],
-    sentinel: u8,
-) -> Result<usize, DecodeError> { unreachable!() 
 
-
-
-
-}
-
-/// Decodes a message in-place using an arbitrary sentinel value.
-///
-/// The returned `usize` is the number of bytes used for the DECODED value,
-/// NOT the number of source bytes consumed during decoding.
-pub fn decode_in_place_with_sentinel(buff: &mut [u8], sentinel: u8) -> Result<usize, DecodeError> { unreachable!() 
-
-
-
-
-}
 
 #[cfg(feature = "alloc")]
 /// Decodes the `source` buffer into a vector.

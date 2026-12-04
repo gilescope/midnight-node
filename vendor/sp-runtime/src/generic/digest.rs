@@ -58,10 +58,6 @@ impl Digest {
 		self.logs.pop()
 	}
 
-	/// Get reference to the first digest item that matches the passed predicate.
-	pub fn log<T: ?Sized, F: Fn(&DigestItem) -> Option<&T>>(&self, predicate: F) -> Option<&T> { unreachable!() 
-
-}
 
 	/// Get a conversion of the first digest item that successfully converts using the function.
 	pub fn convert_first<T, F: Fn(&DigestItem) -> Option<T>>(&self, predicate: F) -> Option<T> {
@@ -237,25 +233,13 @@ impl DigestItem {
 		self.dref().as_pre_runtime()
 	}
 
-	/// Returns `Some` if this entry is the `Consensus` entry.
-	pub fn as_consensus(&self) -> Option<(ConsensusEngineId, &[u8])> { unreachable!() 
-
-}
 
 	/// Returns `Some` if this entry is the `Seal` entry.
 	pub fn as_seal(&self) -> Option<(ConsensusEngineId, &[u8])> {
 		self.dref().as_seal()
 	}
 
-	/// Returns Some if `self` is a `DigestItem::Other`.
-	pub fn as_other(&self) -> Option<&[u8]> { unreachable!() 
 
-}
-
-	/// Returns the opaque data contained in the item if `Some` if this entry has the id given.
-	pub fn try_as_raw(&self, id: OpaqueDigestItemId) -> Option<&[u8]> { unreachable!() 
-
-}
 
 	/// Returns the data decoded as `T`, if the `id` is matching.
 	pub fn try_to<T: Decode>(&self, id: OpaqueDigestItemId) -> Option<T> {
@@ -326,13 +310,6 @@ impl<'a> DigestItemRef<'a> {
 		}
 	}
 
-	/// Cast this digest item into `Consensus`
-	pub fn as_consensus(&self) -> Option<(ConsensusEngineId, &'a [u8])> { unreachable!() 
-
-
-
-
-}
 
 	/// Cast this digest item into `Seal`
 	pub fn as_seal(&self) -> Option<(ConsensusEngineId, &'a [u8])> {
@@ -342,13 +319,6 @@ impl<'a> DigestItemRef<'a> {
 		}
 	}
 
-	/// Cast this digest item into `PreRuntime`
-	pub fn as_other(&self) -> Option<&'a [u8]> { unreachable!() 
-
-
-
-
-}
 
 	/// Try to match this digest item to the given opaque item identifier; if it matches, then
 	/// return the opaque data it contains.

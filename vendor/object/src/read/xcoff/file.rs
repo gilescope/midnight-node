@@ -66,36 +66,11 @@ where
         })
     }
 
-    /// Returns the raw data.
-    pub fn data(&self) -> R { unreachable!() 
 
-}
 
-    /// Returns the raw XCOFF file header.
-    #[deprecated(note = "Use `xcoff_header` instead")]
-    pub fn raw_header(&self) -> &'data Xcoff { unreachable!() 
 
-}
 
-    /// Get the raw XCOFF file header.
-    pub fn xcoff_header(&self) -> &'data Xcoff { unreachable!() 
 
-}
-
-    /// Get the raw XCOFF auxiliary header.
-    pub fn xcoff_aux_header(&self) -> Option<&'data Xcoff::AuxHeader> { unreachable!() 
-
-}
-
-    /// Get the XCOFF section table.
-    pub fn xcoff_section_table(&self) -> &SectionTable<'data, Xcoff> { unreachable!() 
-
-}
-
-    /// Get the XCOFF symbol table.
-    pub fn xcoff_symbol_table(&self) -> &SymbolTable<'data, Xcoff, R> { unreachable!() 
-
-}
 }
 
 impl<'data, Xcoff, R> read::private::Sealed for XcoffFile<'data, Xcoff, R>

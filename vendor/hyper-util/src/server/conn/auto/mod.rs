@@ -136,29 +136,7 @@ impl<E> Builder<E> {
 
 }
 
-    /// Returns `true` if this builder can serve an HTTP/1.1-based connection.
-    pub fn is_http1_available(&self) -> bool { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-    /// Returns `true` if this builder can serve an HTTP/2-based connection.
-    pub fn is_http2_available(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Set whether HTTP/1 connections will write header names as title case at
     /// the socket level.
@@ -209,40 +187,6 @@ impl<E> Builder<E> {
 
 }
 
-    /// Bind a connection together with a [`Service`].
-    pub fn serve_connection<I, S, B>(&self, io: I, service: S) -> Connection<'_, I, S, E>
-    where
-        S: Service<Request<Incoming>, Response = Response<B>>,
-        S::Future: 'static,
-        S::Error: Into<Box<dyn StdError + Send + Sync>>,
-        B: Body + 'static,
-        B::Error: Into<Box<dyn StdError + Send + Sync>>,
-        I: Read + Write + Unpin + 'static,
-        E: HttpServerConnExec<S::Future, B>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Bind a connection together with a [`Service`], with the ability to
     /// handle HTTP upgrades. This requires that the IO object implements
@@ -447,51 +391,7 @@ where
     B::Error: Into<Box<dyn StdError + Send + Sync>>,
     E: HttpServerConnExec<S::Future, B>,
 {
-    /// Start a graceful shutdown process for this connection.
-    ///
-    /// This `Connection` should continue to be polled until shutdown can finish.
-    ///
-    /// # Note
-    ///
-    /// This should only be called while the `Connection` future is still pending. If called after
-    /// `Connection::poll` has resolved, this does nothing.
-    pub fn graceful_shutdown(self: Pin<&mut Self>) { unreachable!() 
 
-
-
-
-
-
-
-
-
-}
-
-    /// Make this Connection static, instead of borrowing from Builder.
-    pub fn into_owned(self) -> Connection<'static, I, S, E>
-    where
-        Builder<E>: Clone,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<I, S, E, B> Future for Connection<'_, I, S, E>

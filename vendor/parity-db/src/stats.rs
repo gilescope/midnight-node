@@ -195,13 +195,6 @@ impl ColumnStats {
 
 }
 
-	pub fn summary(&self) -> ColumnStatSummary { unreachable!() 
-
-
-
-
-
-}
 
 	pub fn to_slice(&self, data: &mut [u8]) {
 		let mut cursor = Cursor::new(data);

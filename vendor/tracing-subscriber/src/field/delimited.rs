@@ -63,21 +63,6 @@ impl<D, V> VisitDelimited<D, V> {
 
 }
 
-    fn delimit(&mut self)
-    where
-        V: VisitFmt,
-        D: AsRef<str>,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl<D, V> Visit for VisitDelimited<D, V>

@@ -432,10 +432,6 @@ impl Memory {
         }
     }
 
-    /// Is this a shared memory?
-    pub fn is_shared_memory(&self) -> bool { unreachable!() 
-
-}
 
     /// If the [Memory] is a [SharedMemory], unwrap it and return a clone to
     /// that shared memory.

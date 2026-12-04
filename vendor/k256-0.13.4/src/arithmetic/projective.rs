@@ -63,34 +63,9 @@ impl ProjectivePoint {
         Self::IDENTITY
     }
 
-    /// Returns the base point of SECP256k1.
-    #[deprecated(since = "0.10.2", note = "use `ProjectivePoint::GENERATOR` instead")]
-    pub fn generator() -> ProjectivePoint { unreachable!() 
-
-}
-
-    /// Returns the affine representation of this point.
-    pub fn to_affine(&self) -> AffinePoint { unreachable!() 
 
 
 
-
-}
-
-    pub(super) fn to_affine_internal(self, zinv: FieldElement) -> AffinePoint { unreachable!() 
-
-
-
-}
-
-    /// Returns `-self`.
-    fn neg(&self) -> ProjectivePoint { unreachable!() 
-
-
-
-
-
-}
 
     /// Returns `self + other`.
     fn add(&self, other: &ProjectivePoint) -> ProjectivePoint { unreachable!() 
@@ -136,113 +111,11 @@ impl ProjectivePoint {
 
 }
 
-    /// Returns `self + other`.
-    fn add_mixed(&self, other: &AffinePoint) -> ProjectivePoint { unreachable!() 
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Doubles this point.
-    #[inline]
-    pub fn double(&self) -> ProjectivePoint { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns `self - other`.
-    fn sub(&self, other: &ProjectivePoint) -> ProjectivePoint { unreachable!() 
-
-}
-
-    /// Returns `self - other`.
-    fn sub_mixed(&self, other: &AffinePoint) -> ProjectivePoint { unreachable!() 
-
-}
-
-    /// Calculates SECP256k1 endomorphism: `self * lambda`.
-    pub fn endomorphism(&self) -> Self { unreachable!() 
-
-
-
-
-
-}
-
-    /// Check whether `self` is equal to an affine point.
-    ///
-    /// This is a lot faster than first converting `self` to an `AffinePoint` and then doing the
-    /// comparison. It is a little bit faster than converting `other` to a `ProjectivePoint` first.
-    pub fn eq_affine(&self, other: &AffinePoint) -> Choice { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl From<AffinePoint> for ProjectivePoint {
@@ -281,36 +154,6 @@ impl BatchNormalize<[ProjectivePoint]> for ProjectivePoint {
 }
 }
 
-fn batch_normalize_generic<P, Z, O>(points: &P, zs: &mut Z, out: &mut O)
-where
-    FieldElement: BatchInvert<Z>,
-    P: AsRef<[ProjectivePoint]> + ?Sized,
-    Z: AsMut<[FieldElement]> + ?Sized,
-    O: AsMut<[AffinePoint]> + ?Sized,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl From<&AffinePoint> for ProjectivePoint {
     fn from(p: &AffinePoint) -> Self { unreachable!() 

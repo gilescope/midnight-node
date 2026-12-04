@@ -104,17 +104,6 @@ impl<'a, T> Scattered<'a, T> {
 }
 
 impl<'a, T: Copy> Scattered<'a, T> {
-	/// Copy all elements into `dst`. `dst.len()` must equal `self.len()`.
-	pub fn copy_to_slice(&self, dst: &mut [T]) { unreachable!() 
-
-
-
-
-
-
-
-
-}
 }
 
 impl<'a, T: Clone> Scattered<'a, T> {

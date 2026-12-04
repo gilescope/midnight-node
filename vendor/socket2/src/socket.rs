@@ -193,40 +193,6 @@ impl Socket {
         sys::connect(self.as_raw(), address)
     }
 
-    /// Initiate a connection on this socket to the specified address, only
-    /// only waiting for a certain period of time for the connection to be
-    /// established.
-    ///
-    /// Unlike many other methods on `Socket`, this does *not* correspond to a
-    /// single C function. It sets the socket to nonblocking mode, connects via
-    /// connect(2), and then waits for the connection to complete with poll(2)
-    /// on Unix and select on Windows. When the connection is complete, the
-    /// socket is set back to blocking mode. On Unix, this will loop over
-    /// `EINTR` errors.
-    ///
-    /// # Warnings
-    ///
-    /// The non-blocking state of the socket is overridden by this function -
-    /// it will be returned in blocking mode on success, and in an indeterminate
-    /// state on failure.
-    ///
-    /// If the connection request times out, it may still be processing in the
-    /// background - a second call to `connect` or `connect_timeout` may fail.
-    pub fn connect_timeout(&self, addr: &SockAddr, timeout: Duration) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Mark a socket as ready to accept incoming connection requests using
     /// [`Socket::accept()`].
@@ -294,13 +260,6 @@ impl Socket {
 
 }
 
-    /// Accept a new incoming connection from this listener.
-    ///
-    /// This function directly corresponds to the `accept(2)` function on
-    /// Windows and Unix.
-    pub fn accept_raw(&self) -> io::Result<(Socket, SockAddr)> { unreachable!() 
-
-}
 
     /// Returns the socket address of the local half of this socket.
     ///
@@ -529,17 +488,6 @@ impl Socket {
 
 }
 
-    /// Identical to [`recv_from`] but allows for specification of arbitrary
-    /// flags to the underlying `recvfrom` call.
-    ///
-    /// [`recv_from`]: Socket::recv_from
-    pub fn recv_from_with_flags(
-        &self,
-        buf: &mut [MaybeUninit<u8>],
-        flags: c_int,
-    ) -> io::Result<(usize, SockAddr)> { unreachable!() 
-
-}
 
     /// Receives data from the socket. Returns the amount of bytes read, the
     /// [`RecvFlags`] and the remote address from the data is coming. Unlike
@@ -698,18 +646,6 @@ impl Socket {
 
 }
 
-    /// Identical to [`send_to`] but allows for specification of arbitrary flags
-    /// to the underlying `sendto` call.
-    ///
-    /// [`send_to`]: Socket::send_to
-    pub fn send_to_with_flags(
-        &self,
-        buf: &[u8],
-        addr: &SockAddr,
-        flags: c_int,
-    ) -> io::Result<usize> { unreachable!() 
-
-}
 
     /// Send data to a peer listening on `addr`. Returns the amount of bytes
     /// written.
@@ -882,20 +818,6 @@ impl Socket {
 
 }
 
-    /// Set the value of the `SO_BROADCAST` option for this socket.
-    ///
-    /// When enabled, this socket is allowed to send packets to a broadcast
-    /// address.
-    pub fn set_broadcast(&self, broadcast: bool) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Get the value of the `SO_ERROR` option on this socket.
     ///
@@ -1089,21 +1011,7 @@ impl Socket {
         }
     }
 
-    /// Get value for the `SO_RCVTIMEO` option on this socket.
-    ///
-    /// If the returned timeout is `None`, then `read` and `recv` calls will
-    /// block indefinitely.
-    pub fn read_timeout(&self) -> io::Result<Option<Duration>> { unreachable!() 
 
-}
-
-    /// Set value for the `SO_RCVTIMEO` option on this socket.
-    ///
-    /// If `timeout` is `None`, then `read` and `recv` calls will block
-    /// indefinitely.
-    pub fn set_read_timeout(&self, duration: Option<Duration>) -> io::Result<()> { unreachable!() 
-
-}
 
     /// Get the value of the `SO_REUSEADDR` option on this socket.
     ///
@@ -1160,21 +1068,7 @@ impl Socket {
         }
     }
 
-    /// Get value for the `SO_SNDTIMEO` option on this socket.
-    ///
-    /// If the returned timeout is `None`, then `write` and `send` calls will
-    /// block indefinitely.
-    pub fn write_timeout(&self) -> io::Result<Option<Duration>> { unreachable!() 
 
-}
-
-    /// Set value for the `SO_SNDTIMEO` option on this socket.
-    ///
-    /// If `timeout` is `None`, then `write` and `send` calls will block
-    /// indefinitely.
-    pub fn set_write_timeout(&self, duration: Option<Duration>) -> io::Result<()> { unreachable!() 
-
-}
 }
 
 
@@ -1596,16 +1490,6 @@ impl Socket {
         }
     }
 
-    /// Get the value of the `IP_TTL` option for this socket.
-    ///
-    /// For more information about this option, see [`set_ttl_v4`].
-    ///
-    /// [`set_ttl_v4`]: Socket::set_ttl_v4
-    pub fn ttl_v4(&self) -> io::Result<u32> { unreachable!() 
-
-
-
-}
 
     /// Set the value of the `IP_TTL` option for this socket.
     ///
@@ -2011,41 +1895,8 @@ impl Socket {
         }
     }
 
-    /// Get the value of the `IPV6_UNICAST_HOPS` option for this socket.
-    ///
-    /// Specifies the hop limit for ipv6 unicast packets
-    pub fn unicast_hops_v6(&self) -> io::Result<u32> { unreachable!() 
 
 
-
-
-}
-
-    /// Set the value for the `IPV6_UNICAST_HOPS` option on this socket.
-    ///
-    /// Specifies the hop limit for ipv6 unicast packets
-    pub fn set_unicast_hops_v6(&self, hops: u32) -> io::Result<()> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Get the value of the `IPV6_V6ONLY` option for this socket.
-    ///
-    /// For more information about this option, see [`set_only_v6`].
-    ///
-    /// [`set_only_v6`]: Socket::set_only_v6
-    pub fn only_v6(&self) -> io::Result<bool> { unreachable!() 
-
-
-
-
-}
 
     /// Set the value for the `IPV6_V6ONLY` option on this socket.
     ///

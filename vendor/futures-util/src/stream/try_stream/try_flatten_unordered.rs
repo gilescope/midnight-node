@@ -75,10 +75,6 @@ impl<T> Single<T> {
 
 }
 
-    /// Attempts to take inner item immediately. Will always succeed if the stream isn't terminated.
-    fn next_immediate(&mut self) -> Option<T> { unreachable!() 
-
-}
 }
 
 impl<T> Unpin for Single<T> {}

@@ -80,16 +80,6 @@ pub fn spooled_tempfile_in<P: AsRef<Path>>(max_size: usize, dir: P) -> SpooledTe
 
 }
 
-/// Write a cursor into a temporary file, returning the temporary file.
-fn cursor_to_tempfile(cursor: &Cursor<Vec<u8>>, p: &Option<PathBuf>) -> io::Result<File> { unreachable!() 
-
-
-
-
-
-
-
-}
 
 impl SpooledTempFile {
     /// Construct a new [`SpooledTempFile`].
@@ -102,33 +92,8 @@ impl SpooledTempFile {
 
 }
 
-    /// Construct a new [`SpooledTempFile`], backed by a file in the specified directory.
-    #[must_use]
-    pub fn new_in<P: AsRef<Path>>(max_size: usize, dir: P) -> SpooledTempFile { unreachable!() 
 
 
-
-
-
-}
-
-    /// Returns true if the file has been rolled over to disk.
-    #[must_use]
-    pub fn is_rolled(&self) -> bool { unreachable!() 
-
-
-
-
-}
-
-    /// Rolls over to a file on disk, regardless of current size. Does nothing
-    /// if already rolled over.
-    pub fn roll(&mut self) -> io::Result<()> { unreachable!() 
-
-
-
-
-}
 
     /// Truncate the file to the specified size.
     pub fn set_len(&mut self, size: u64) -> Result<(), io::Error> { unreachable!() 
@@ -150,13 +115,6 @@ impl SpooledTempFile {
 
 }
 
-    /// Convert into a regular unnamed temporary file, writing it to disk if necessary.
-    pub fn into_file(self) -> io::Result<File> { unreachable!() 
-
-
-
-
-}
 }
 
 impl Read for SpooledTempFile {

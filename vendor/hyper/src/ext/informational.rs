@@ -24,13 +24,6 @@ where
 
 }
 
-pub(crate) fn on_informational_raw<B, C>(req: &mut http::Request<B>, callback: C)
-where
-    C: OnInformationalCallback + Send + Sync + 'static,
-{ unreachable!() 
-
-
-}
 
 // Sealed, not actually nameable bounds
 pub(crate) trait OnInformationalCallback {
@@ -69,18 +62,10 @@ where
 pub struct Response<'a>(&'a http::Response<()>);
 
 impl Response<'_> {
-    #[inline]
-    pub fn status(&self) -> http::StatusCode { unreachable!() 
-
-}
 
     #[inline]
     pub fn version(&self) -> http::Version { unreachable!() 
 
 }
 
-    #[inline]
-    pub fn headers(&self) -> &http::HeaderMap { unreachable!() 
-
-}
 }

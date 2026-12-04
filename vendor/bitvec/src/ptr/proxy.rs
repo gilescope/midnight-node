@@ -122,29 +122,7 @@ where
 	T: BitStore,
 	O: BitOrder,
 {
-	/// Moves `src` into the referenced bit, returning the previous value.
-	///
-	/// ## Original
-	///
-	/// [`mem::replace`](core::mem::replace)
-	#[inline]
-	pub fn replace(&mut self, src: bool) -> bool { unreachable!() 
 
-}
-
-	/// Swaps the bit values of two proxies.
-	///
-	/// ## Original
-	///
-	/// [`mem::swap`](core::mem::swap)
-	#[inline]
-	pub fn swap<T2, O2>(&mut self, other: &mut BitRef<Mut, T2, O2>)
-	where
-		T2: BitStore,
-		O2: BitOrder,
-	{ unreachable!() 
-
-}
 
 	/// Commits a bit into the proxied location.
 	///

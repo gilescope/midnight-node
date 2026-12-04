@@ -68,30 +68,6 @@ pub struct EcdsaKeyPair {
 derive_debug_via_field!(EcdsaKeyPair, stringify!(EcdsaKeyPair), public_key);
 
 impl EcdsaKeyPair {
-    /// Generates a new key pair and returns the key pair serialized as a
-    /// PKCS#8 document.
-    ///
-    /// The PKCS#8 document will be a v1 `OneAsymmetricKey` with the public key
-    /// included in the `ECPrivateKey` structure, as described in
-    /// [RFC 5958 Section 2] and [RFC 5915]. The `ECPrivateKey` structure will
-    /// not have a `parameters` field so the generated key is compatible with
-    /// PKCS#11.
-    ///
-    /// [RFC 5915]: https://tools.ietf.org/html/rfc5915
-    /// [RFC 5958 Section 2]: https://tools.ietf.org/html/rfc5958#section-2
-    pub fn generate_pkcs8(
-        alg: &'static EcdsaSigningAlgorithm,
-        rng: &dyn rand::SecureRandom,
-    ) -> Result<pkcs8::Document, error::Unspecified> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Constructs an ECDSA key pair by parsing an unencrypted PKCS#8 v1
     /// id-ecPublicKey `ECPrivateKey` key.
@@ -117,36 +93,6 @@ impl EcdsaKeyPair {
         Self::new(alg, key_pair, rng)
     }
 
-    /// Constructs an ECDSA key pair from the private key and public key bytes
-    ///
-    /// The private key must encoded as a big-endian fixed-length integer. For
-    /// example, a P-256 private key must be 32 bytes prefixed with leading
-    /// zeros as needed.
-    ///
-    /// The public key is encoding in uncompressed form using the
-    /// Octet-String-to-Elliptic-Curve-Point algorithm in
-    /// [SEC 1: Elliptic Curve Cryptography, Version 2.0].
-    ///
-    /// This is intended for use by code that deserializes key pairs. It is
-    /// recommended to use `EcdsaKeyPair::from_pkcs8()` (with a PKCS#8-encoded
-    /// key) instead.
-    ///
-    /// [SEC 1: Elliptic Curve Cryptography, Version 2.0]:
-    ///     http://www.secg.org/sec1-v2.pdf
-    pub fn from_private_key_and_public_key(
-        alg: &'static EcdsaSigningAlgorithm,
-        private_key: &[u8],
-        public_key: &[u8],
-        rng: &dyn rand::SecureRandom,
-    ) -> Result<Self, error::KeyRejected> { unreachable!() 
-
-
-
-
-
-
-
-}
 
     fn new(
         alg: &'static EcdsaSigningAlgorithm,

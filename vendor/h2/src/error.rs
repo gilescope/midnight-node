@@ -63,13 +63,6 @@ impl Error {
         matches!(self.kind, Kind::Io(..))
     }
 
-    /// Returns the error if the error is an io::Error
-    pub fn get_io(&self) -> Option<&io::Error> { unreachable!() 
-
-
-
-
-}
 
     /// Returns the error if the error is an io::Error
     pub fn into_io(self) -> Option<io::Error> {
@@ -85,35 +78,9 @@ impl Error {
         }
     }
 
-    /// Returns true if the error is from a `GOAWAY`.
-    pub fn is_go_away(&self) -> bool { unreachable!() 
-
-}
-
-    /// Returns true if the error is from a `RST_STREAM`.
-    pub fn is_reset(&self) -> bool { unreachable!() 
-
-}
-
-    /// Returns true if the error was received in a frame from the remote.
-    ///
-    /// Such as from a received `RST_STREAM` or `GOAWAY` frame.
-    pub fn is_remote(&self) -> bool { unreachable!() 
 
 
 
-
-}
-
-    /// Returns true if the error was created by `h2`.
-    ///
-    /// Such as noticing some protocol error and sending a GOAWAY or RST_STREAM.
-    pub fn is_library(&self) -> bool { unreachable!() 
-
-
-
-
-}
 }
 
 impl From<proto::Error> for Error {

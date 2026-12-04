@@ -743,25 +743,13 @@ pub mod pallet {
 }
 
 impl<T: Config> Pallet<T> {
-	/// Public function to access the current set of validators.
-	pub fn validators() -> Vec<T::ValidatorId> { unreachable!() 
-
-}
 
 	/// Public function to access the current session index.
 	pub fn current_index() -> SessionIndex {
 		CurrentIndex::<T>::get()
 	}
 
-	/// Public function to access the queued keys.
-	pub fn queued_keys() -> Vec<(T::ValidatorId, T::Keys)> { unreachable!() 
 
-}
-
-	/// Public function to access the disabled validators.
-	pub fn disabled_validators() -> Vec<u32> { unreachable!() 
-
-}
 
 	/// Move on to next session. Register new validator set and session keys. Changes to the
 	/// validator set have a session of delay to take effect. This allows for equivocation
@@ -1019,9 +1007,6 @@ impl<T: Config> Pallet<T> {
 		NextKeys::<T>::get(v)
 	}
 
-	fn take_keys(v: &T::ValidatorId) -> Option<T::Keys> { unreachable!() 
-
-}
 
 	fn put_keys(v: &T::ValidatorId, keys: &T::Keys) {
 		NextKeys::<T>::insert(v, keys);
@@ -1040,102 +1025,10 @@ impl<T: Config> Pallet<T> {
 		KeyOwner::<T>::remove((id, key_data));
 	}
 
-	/// Disable the validator of index `i` with a specified severity,
-	/// returns `false` if the validator is not found.
-	///
-	/// Note: If validator is already disabled, the severity will
-	/// be updated if the new one is higher.
-	pub fn disable_index_with_severity(i: u32, severity: OffenceSeverity) -> bool { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Disable the validator of index `i` with a default severity (defaults to most severe),
-	/// returns `false` if the validator is not found.
-	pub fn disable_index(i: u32) -> bool { unreachable!() 
-
-
-}
-
-	/// Re-enable the validator of index `i`, returns `false` if the validator was not disabled.
-	pub fn reenable_index(i: u32) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-	/// Convert a validator ID to an index.
-	/// (If using with the staking pallet, this would be their *stash* account.)
-	pub fn validator_id_to_index(id: &T::ValidatorId) -> Option<u32> { unreachable!() 
-
-}
-
-	/// Report an offence for the given validator and let disabling strategy decide
-	/// what changes to disabled validators should be made.
-	pub fn report_offence(validator: T::ValidatorId, severity: OffenceSeverity) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 	#[cfg(any(test, feature = "try-runtime"))]
 	pub fn do_try_state() -> Result<(), sp_runtime::TryRuntimeError> {

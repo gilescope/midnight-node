@@ -372,34 +372,12 @@ impl<B: Buf> SendStream<B> {
         self.inner.poll_reset(cx, proto::PollReset::Streaming)
     }
 
-    /// Returns the stream ID of this `SendStream`.
-    ///
-    /// # Panics
-    ///
-    /// If the lock on the stream store has been poisoned.
-    pub fn stream_id(&self) -> StreamId { unreachable!() 
-
-}
 }
 
 // ===== impl StreamId =====
 
 impl StreamId {
-    pub(crate) fn from_internal(id: crate::frame::StreamId) -> Self { unreachable!() 
 
-}
-
-    /// Returns the `u32` corresponding to this `StreamId`
-    ///
-    /// # Note
-    ///
-    /// This is the same as the `From<StreamId>` implementation, but
-    /// included as an inherent method because that implementation doesn't
-    /// appear in rustdocs, as well as a way to force the type instead of
-    /// relying on inference.
-    pub fn as_u32(&self) -> u32 { unreachable!() 
-
-}
 }
 // ===== impl RecvStream =====
 
@@ -408,15 +386,7 @@ impl RecvStream {
         RecvStream { inner }
     }
 
-    /// Get the next data frame.
-    pub async fn data(&mut self) -> Option<Result<Bytes, crate::Error>> { unreachable!() 
 
-}
-
-    /// Get optional trailers for this stream.
-    pub async fn trailers(&mut self) -> Result<Option<HeaderMap>, crate::Error> { unreachable!() 
-
-}
 
     /// Poll for the next data frame.
     pub fn poll_data(&mut self, cx: &mut Context<'_>) -> Poll<Option<Result<Bytes, crate::Error>>> {
@@ -450,14 +420,6 @@ impl RecvStream {
         &mut self.inner
     }
 
-    /// Returns the stream ID of this stream.
-    ///
-    /// # Panics
-    ///
-    /// If the lock on the stream store has been poisoned.
-    pub fn stream_id(&self) -> StreamId { unreachable!() 
-
-}
 }
 
 #[cfg(feature = "stream")]
@@ -495,23 +457,8 @@ impl FlowControl {
         FlowControl { inner }
     }
 
-    /// Returns the stream ID of the stream whose capacity will
-    /// be released by this `FlowControl`.
-    pub fn stream_id(&self) -> StreamId { unreachable!() 
 
-}
 
-    /// Get the current available capacity of data this stream *could* receive.
-    pub fn available_capacity(&self) -> isize { unreachable!() 
-
-}
-
-    /// Get the currently *used* capacity for this stream.
-    ///
-    /// This is the amount of bytes that can be released back to the remote.
-    pub fn used_capacity(&self) -> usize { unreachable!() 
-
-}
 
     /// Release window capacity back to remote stream.
     ///
@@ -546,11 +493,6 @@ impl PingPong {
         PingPong { inner }
     }
 
-    /// Send a PING frame and wait for the peer to send the pong.
-    pub async fn ping(&mut self, ping: Ping) -> Result<Pong, crate::Error> { unreachable!() 
-
-
-}
 
     #[doc(hidden)]
     pub fn send_ping(&mut self, ping: Ping) -> Result<(), crate::Error> {

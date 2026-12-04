@@ -45,10 +45,6 @@ impl<'a> AnyRef<'a> {
 
 }
 
-    /// Infallible creation of an [`AnyRef`] from a [`BytesRef`].
-    pub(crate) fn from_tag_and_value(tag: Tag, value: BytesRef<'a>) -> Self { unreachable!() 
-
-}
 
     /// Get the raw value for this [`AnyRef`] type as a byte slice.
     pub fn value(self) -> &'a [u8] { unreachable!() 
@@ -79,17 +75,6 @@ impl<'a> AnyRef<'a> {
 
 }
 
-    /// Attempt to decode this value an ASN.1 `SEQUENCE`, creating a new
-    /// nested reader and calling the provided argument with it.
-    pub fn sequence<F, T>(self, f: F) -> Result<T>
-    where
-        F: FnOnce(&mut SliceReader<'a>) -> Result<T>,
-    { unreachable!() 
-
-
-
-
-}
 }
 
 impl<'a> Choice<'a> for AnyRef<'a> {
