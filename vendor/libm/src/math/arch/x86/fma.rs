@@ -7,7 +7,41 @@ use super::detect::{cpu_flags, get_cpu_features};
 use crate::support::Round;
 use crate::support::feature_detect::select_once;
 
+pub fn fma(x: f64, y: f64, z: f64) -> f64 { unreachable!() 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+pub fn fmaf(x: f32, y: f32, z: f32) -> f32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 
 

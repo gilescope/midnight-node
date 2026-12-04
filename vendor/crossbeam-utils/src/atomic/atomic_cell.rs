@@ -807,5 +807,23 @@ where
     }
 }
 
+/// Atomically writes `val` to `dst`.
+///
+/// This operation uses the `Release` ordering. If possible, an atomic instructions is used, and a
+/// global lock otherwise.
+unsafe fn atomic_store<T>(dst: *mut T, val: T) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 

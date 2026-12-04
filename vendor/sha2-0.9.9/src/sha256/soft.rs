@@ -37,6 +37,12 @@ fn add(a: [u32; 4], b: [u32; 4]) -> [u32; 4] {
 
 
 
+fn schedule(v0: [u32; 4], v1: [u32; 4], v2: [u32; 4], v3: [u32; 4]) -> [u32; 4] { unreachable!() 
+
+
+
+
+}
 
 macro_rules! rounds4 {
     ($abef:ident, $cdgh:ident, $rest:expr, $i:expr) => {{

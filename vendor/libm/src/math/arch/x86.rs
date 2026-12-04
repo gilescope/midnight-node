@@ -5,6 +5,18 @@ mod fma;
 
 pub use fma::{fma, fmaf};
 
+pub fn sqrtf(mut x: f32) -> f32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 pub fn sqrt(mut x: f64) -> f64 { unreachable!() 
 

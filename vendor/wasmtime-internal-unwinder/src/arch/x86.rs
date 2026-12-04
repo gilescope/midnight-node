@@ -20,6 +20,27 @@ pub unsafe fn get_next_older_pc_from_fp(fp: usize) -> usize {
     unsafe { *(fp as *mut usize).offset(1) }
 }
 
+pub unsafe fn resume_to_exception_handler(
+    pc: usize,
+    sp: usize,
+    fp: usize,
+    payload1: usize,
+    payload2: usize,
+) -> ! { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 // And the current frame pointer points to the next older frame pointer.
 pub const NEXT_OLDER_FP_FROM_FP_OFFSET: usize = 0;

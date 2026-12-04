@@ -27,6 +27,12 @@ pub mod cpu_flags {
     }
 }
 
+/// Get CPU features, loading from a cache if available.
+pub fn get_cpu_features() -> Flags { unreachable!() 
+
+
+
+}
 
 
 #[cfg(test)]

@@ -48,6 +48,15 @@ macro_rules! debug_assert_outline_atomics {
     };
 }
 
+#[cold]
+pub(crate) unsafe fn atomic_load(src: *mut Udw, order: Ordering) -> Udw { unreachable!() 
+
+
+
+
+
+
+}
 fn_alias! {
     #[cold]
     pub(crate) unsafe fn(src: *mut Udw) -> Udw;
@@ -76,6 +85,24 @@ fn_alias! {
     atomic_store_seqcst = atomic_store(Ordering::SeqCst);
 }
 
+#[cold]
+pub(crate) unsafe fn atomic_compare_exchange(
+    dst: *mut Udw,
+    old: Udw,
+    new: Udw,
+    success: Ordering,
+    failure: Ordering,
+) -> (Udw, bool) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 fn_alias! {
     #[cold]
     pub(crate) unsafe fn(dst: *mut Udw, old: Udw, new: Udw) -> (Udw, bool);

@@ -175,6 +175,10 @@ impl SecretKey {
 }
 
 
+    /// Converts a `SecretKey` into a raw bytes representation
+    pub fn repr(&self) -> [u8; Self::BYTES] { unreachable!() 
+
+}
 
     /// Derives the public key from the secret key.
     pub fn public_key(&self) -> PublicKey { unreachable!() 
