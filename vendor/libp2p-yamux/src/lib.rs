@@ -22,7 +22,6 @@
 
 #![cfg_attr(docsrs, feature(doc_cfg, doc_auto_cfg))]
 
-use either::Either;
 use futures::{prelude::*, ready};
 use libp2p_core::muxing::{StreamMuxer, StreamMuxerEvent};
 use libp2p_core::upgrade::{InboundConnectionUpgrade, OutboundConnectionUpgrade, UpgradeInfo};
@@ -39,7 +38,7 @@ use thiserror::Error;
 /// A Yamux connection.
 #[derive(Debug)]
 pub struct Muxer<C> {
-    connection: Either<yamux012::Connection<C>, yamux013::Connection<C>>,
+    connection: yamux013::Connection<C>,
     /// Temporarily buffers inbound streams in case our node is performing backpressure on the remote.
     ///
     /// The only way how yamux can make progress is by calling [`yamux013::Connection::poll_next_inbound`]. However, the
@@ -65,7 +64,7 @@ where
     C: AsyncRead + AsyncWrite + Send + Unpin + 'static,
 {
     /// Create a new Yamux connection.
-    fn new(connection: Either<yamux012::Connection<C>, yamux013::Connection<C>>) -> Self {
+    fn new(connection: yamux013::Connection<C>) -> Self {
         Muxer {
             connection,
             inbound_stream_buffer: VecDeque::default(),
@@ -103,23 +102,13 @@ where
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
     ) -> Poll<Result<Self::Substream, Self::Error>> {
-        let stream = match self.connection.as_mut() {
-            Either::Left(c) => ready!(c.poll_new_outbound(cx))
-                .map_err(|e| Error(Either::Left(e)))
-                .map(|s| Stream(Either::Left(s))),
-            Either::Right(c) => ready!(c.poll_new_outbound(cx))
-                .map_err(|e| Error(Either::Right(e)))
-                .map(|s| Stream(Either::Right(s))),
-        }?;
-        Poll::Ready(Ok(stream))
+        let stream = ready!(self.connection.poll_new_outbound(cx)).map_err(Error)?;
+        Poll::Ready(Ok(Stream(stream)))
     }
 
     #[tracing::instrument(level = "trace", name = "StreamMuxer::poll_close", skip(self, cx))]
     fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        match self.connection.as_mut() {
-            Either::Left(c) => c.poll_close(cx).map_err(|e| Error(Either::Left(e))),
-            Either::Right(c) => c.poll_close(cx).map_err(|e| Error(Either::Right(e))),
-        }
+        self.connection.poll_close(cx).map_err(Error)
     }
 
     #[tracing::instrument(level = "trace", name = "StreamMuxer::poll", skip(self, cx))]
@@ -153,7 +142,7 @@ where
 
 /// A stream produced by the yamux multiplexer.
 #[derive(Debug)]
-pub struct Stream(Either<yamux012::Stream, yamux013::Stream>);
+pub struct Stream(yamux013::Stream);
 
 impl AsyncRead for Stream {
     fn poll_read(
@@ -161,7 +150,7 @@ impl AsyncRead for Stream {
         cx: &mut Context<'_>,
         buf: &mut [u8],
     ) -> Poll<io::Result<usize>> {
-        either::for_both!(self.0.as_mut(), s => Pin::new(s).poll_read(cx, buf))
+        Pin::new(&mut self.0).poll_read(cx, buf)
     }
 
     fn poll_read_vectored(
@@ -169,7 +158,7 @@ impl AsyncRead for Stream {
         cx: &mut Context<'_>,
         bufs: &mut [IoSliceMut<'_>],
     ) -> Poll<io::Result<usize>> {
-        either::for_both!(self.0.as_mut(), s => Pin::new(s).poll_read_vectored(cx, bufs))
+        Pin::new(&mut self.0).poll_read_vectored(cx, bufs)
     }
 }
 
@@ -179,7 +168,7 @@ impl AsyncWrite for Stream {
         cx: &mut Context<'_>,
         buf: &[u8],
     ) -> Poll<io::Result<usize>> {
-        either::for_both!(self.0.as_mut(), s => Pin::new(s).poll_write(cx, buf))
+        Pin::new(&mut self.0).poll_write(cx, buf)
     }
 
     fn poll_write_vectored(
@@ -187,15 +176,15 @@ impl AsyncWrite for Stream {
         cx: &mut Context<'_>,
         bufs: &[IoSlice<'_>],
     ) -> Poll<io::Result<usize>> {
-        either::for_both!(self.0.as_mut(), s => Pin::new(s).poll_write_vectored(cx, bufs))
+        Pin::new(&mut self.0).poll_write_vectored(cx, bufs)
     }
 
     fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
-        either::for_both!(self.0.as_mut(), s => Pin::new(s).poll_flush(cx))
+        Pin::new(&mut self.0).poll_flush(cx)
     }
 
     fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
-        either::for_both!(self.0.as_mut(), s => Pin::new(s).poll_close(cx))
+        Pin::new(&mut self.0).poll_close(cx)
     }
 }
 
@@ -204,75 +193,21 @@ where
     C: AsyncRead + AsyncWrite + Unpin + 'static,
 {
     fn poll_inner(&mut self, cx: &mut Context<'_>) -> Poll<Result<Stream, Error>> {
-        let stream = match self.connection.as_mut() {
-            Either::Left(c) => ready!(c.poll_next_inbound(cx))
-                .ok_or(Error(Either::Left(yamux012::ConnectionError::Closed)))?
-                .map_err(|e| Error(Either::Left(e)))
-                .map(|s| Stream(Either::Left(s)))?,
-            Either::Right(c) => ready!(c.poll_next_inbound(cx))
-                .ok_or(Error(Either::Right(yamux013::ConnectionError::Closed)))?
-                .map_err(|e| Error(Either::Right(e)))
-                .map(|s| Stream(Either::Right(s)))?,
-        };
-
-        Poll::Ready(Ok(stream))
+        let stream = ready!(self.connection.poll_next_inbound(cx))
+            .ok_or(Error(yamux013::ConnectionError::Closed))?
+            .map_err(Error)?;
+        Poll::Ready(Ok(Stream(stream)))
     }
 }
 
 /// The yamux configuration.
 #[derive(Debug, Clone)]
-pub struct Config(Either<Config012, Config013>);
+pub struct Config(Config013);
 
 impl Default for Config {
     fn default() -> Self {
-        Self(Either::Right(Config013::default()))
+        Self(Config013::default())
     }
-}
-
-#[derive(Debug, Clone)]
-struct Config012 {
-    inner: yamux012::Config,
-    mode: Option<yamux012::Mode>,
-}
-
-impl Default for Config012 {
-    fn default() -> Self { unreachable!() 
-
-
-
-
-
-}
-}
-
-/// The window update mode determines when window updates are
-/// sent to the remote, giving it new credit to send more data.
-pub struct WindowUpdateMode(yamux012::WindowUpdateMode);
-
-impl WindowUpdateMode {
-
-}
-
-impl Config {
-
-
-
-
-
-
-    
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 impl UpgradeInfo for Config {
@@ -293,16 +228,7 @@ where
     type Future = future::Ready<Result<Self::Output, Self::Error>>;
 
     fn upgrade_inbound(self, io: C, _: Self::Info) -> Self::Future {
-        let connection = match self.0 {
-            Either::Left(Config012 { inner, mode }) => Either::Left(yamux012::Connection::new(
-                io,
-                inner,
-                mode.unwrap_or(yamux012::Mode::Server),
-            )),
-            Either::Right(Config013(cfg)) => {
-                Either::Right(yamux013::Connection::new(io, cfg, yamux013::Mode::Server))
-            }
-        };
+        let connection = yamux013::Connection::new(io, (self.0).0, yamux013::Mode::Server);
 
         future::ready(Ok(Muxer::new(connection)))
     }
@@ -317,16 +243,7 @@ where
     type Future = future::Ready<Result<Self::Output, Self::Error>>;
 
     fn upgrade_outbound(self, io: C, _: Self::Info) -> Self::Future {
-        let connection = match self.0 {
-            Either::Left(Config012 { inner, mode }) => Either::Left(yamux012::Connection::new(
-                io,
-                inner,
-                mode.unwrap_or(yamux012::Mode::Client),
-            )),
-            Either::Right(Config013(cfg)) => {
-                Either::Right(yamux013::Connection::new(io, cfg, yamux013::Mode::Client))
-            }
-        };
+        let connection = yamux013::Connection::new(io, (self.0).0, yamux013::Mode::Client);
 
         future::ready(Ok(Muxer::new(connection)))
     }
@@ -348,7 +265,7 @@ impl Default for Config013 {
 /// The Yamux [`StreamMuxer`] error type.
 #[derive(Debug, Error)]
 #[error(transparent)]
-pub struct Error(Either<yamux012::ConnectionError, yamux013::ConnectionError>);
+pub struct Error(yamux013::ConnectionError);
 
 impl From<Error> for io::Error {
     fn from(err: Error) -> Self { unreachable!() 
@@ -363,23 +280,4 @@ impl From<Error> for io::Error {
 
 
 }
-}
-
-#[cfg(test)]
-mod test {
-    use super::*;
-    #[test]
-    fn config_set_switches_to_v012() {
-        // By default we use yamux v0.13. Thus we provide the benefits of yamux v0.13 to all users
-        // that do not depend on any of the behaviors (i.e. configuration options) of v0.12.
-        let mut cfg = Config::default();
-        assert!(matches!(
-            cfg,
-            Config(Either::Right(Config013(yamux013::Config { .. })))
-        ));
-
-        // In case a user makes any configurations, use yamux v0.12 instead.
-        cfg.set_max_num_streams(42);
-        assert!(matches!(cfg, Config(Either::Left(Config012 { .. }))));
-    }
 }

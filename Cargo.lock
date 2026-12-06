@@ -5357,13 +5357,11 @@ version = "0.46.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "788b61c80789dba9760d8c669a5bedb642c8267555c803fabd8396e4ca5c5882"
 dependencies = [
- "either",
  "futures",
  "libp2p-core",
  "thiserror 1.0.69",
  "tracing",
- "yamux 0.12.2",
- "yamux 0.13.10",
+ "yamux",
 ]
 
 [[package]]
@@ -6135,7 +6133,7 @@ dependencies = [
  "time-source",
  "tokio",
  "tokio-util",
- "yamux 0.13.10",
+ "yamux",
 ]
 
 [[package]]
@@ -15433,7 +15431,6 @@ dependencies = [
  "anyhow",
  "cranelift-bitset",
  "cranelift-entity",
- "gimli",
  "indexmap 2.13.1",
  "log",
  "object",
@@ -16311,20 +16308,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d7d8a75eaf6557bb84a65ace8609883db44a29951042ada9b393151532e41fcb"
 dependencies = [
  "xml-rs",
-]
-
-[[package]]
-name = "yamux"
-version = "0.12.2"
-source = "git+https://github.com/midnightntwrk/rust-yamux?branch=yamux-v0.12.2#8ed778c706ff6fd82228f3fde29b75896f48891b"
-dependencies = [
- "futures",
- "log",
- "nohash-hasher",
- "parking_lot",
- "pin-project",
- "rand 0.8.5",
- "static_assertions",
 ]
 
 [[package]]

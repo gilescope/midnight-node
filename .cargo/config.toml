@@ -51,11 +51,6 @@ git = "https://github.com/midnightntwrk/rs-merkle.git"
 rev = "7c997a5"
 replace-with = "vendored-sources"
 
-[source."git+https://github.com/midnightntwrk/rust-yamux?branch=yamux-v0.12.2"]
-git = "https://github.com/midnightntwrk/rust-yamux"
-branch = "yamux-v0.12.2"
-replace-with = "vendored-sources"
-
 [source."git+https://github.com/midnightntwrk/whisky?branch=wasm-bindgen-update"]
 git = "https://github.com/midnightntwrk/whisky"
 branch = "wasm-bindgen-update"
