@@ -42,8 +42,8 @@ pub type Context = [u8; 32];
 /// NOTE: This MUST remain equivalent to the type `Alias` in the crate `verifiable`.
 pub type Alias = [u8; 32];
 
-/// The type we use to identify different rings.
-pub type RingIndex = u32;
+
+
 
 /// Data type for arbitrary information handled by the statement oracle.
 pub type Data = BoundedVec<u8, ConstU32<32>>;
@@ -54,8 +54,8 @@ pub const MAX_STATEMENT_DATA_SIZE: u32 = 256;
 /// Data type for custom statement information handled by the statement oracle.
 pub type CustomStatement = BoundedVec<u8, ConstU32<MAX_STATEMENT_DATA_SIZE>>;
 
-/// The type used to represent the hash of the evidence used in statements by the statement oracle.
-pub type EvidenceHash = [u8; 32];
+
+
 
 /// Maximum length of the context passed in the oracle's judgements.
 pub const CONTEXT_SIZE: u32 = 64;

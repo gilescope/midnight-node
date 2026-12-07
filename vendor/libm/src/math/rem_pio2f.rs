@@ -16,7 +16,7 @@
 
 use super::rem_pio2_large;
 
-const TOINT: f64 = 1.5 / f64::EPSILON;
+
 
 /// 53 bits of 2/pi
 const INV_PIO2: f64 = 6.36619772367581382433e-01; /* 0x3FE45F30, 0x6DC9C883 */

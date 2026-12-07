@@ -1918,16 +1918,16 @@ impl ClientBuilder {
 
 
 
-    /// Whether to send data on the first flight ("early data") in TLS 1.3 handshakes
-    /// for HTTP/3 connections.
-    ///
-    /// The default is false.
-    #[cfg(feature = "http3")]
-    #[cfg_attr(docsrs, doc(cfg(all(reqwest_unstable, feature = "http3",))))]
-    pub fn tls_early_data(mut self, enabled: bool) -> ClientBuilder { unreachable!() 
+    
 
 
-}
+
+
+
+
+
+
+
 
     /// Maximum duration of inactivity to accept before timing out the QUIC connection.
     ///

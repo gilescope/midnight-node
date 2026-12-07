@@ -127,9 +127,9 @@ impl TryFrom<BitLength<u64>> for BitLength<core::num::NonZeroU64> {
     }
 }
 
-const _TEST_AS_USIZE_BYTES_ROUNDED_UP_EVEN: () =
-    assert!(BitLength::from_bits(8192).as_usize_bytes_rounded_up() == 8192 / 8);
-const _TEST_AS_USIZE_BYTES_ROUNDED_UP_ONE_BIT_HIGH: () =
-    assert!(BitLength::from_bits(8192 + 1).as_usize_bytes_rounded_up() == (8192 / 8) + 1);
-const _TEST_AS_USIZE_BYTES_ROUNDED_UP_SEVEN_BITS_HIGH: () =
-    assert!(BitLength::from_bits(8192 + 7).as_usize_bytes_rounded_up() == (8192 / 8) + 1);
+
+
+
+
+
+

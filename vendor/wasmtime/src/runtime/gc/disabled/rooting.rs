@@ -99,21 +99,21 @@ impl<T: GcRef> Rooted<T> {
         match self.inner {}
     }
 
-    pub fn to_manually_rooted(&self, _store: impl AsContextMut) -> Result<ManuallyRooted<T>> {
-        match self.inner {}
-    }
+    
 
-    pub fn rooted_eq(a: Self, _b: Self) -> bool {
-        match a.inner {}
-    }
 
-    pub fn ref_eq(
-        _store: impl AsContext,
-        a: &impl RootedGcRef<T>,
-        _b: &impl RootedGcRef<T>,
-    ) -> Result<bool> {
-        a.assert_unreachable()
-    }
+
+    
+
+
+
+    
+
+
+
+
+
+
 }
 
 /// This type has been disabled because the `gc` cargo feature was not enabled
@@ -187,17 +187,17 @@ where
         match self.inner {}
     }
 
-    pub fn unroot(self, _store: impl AsContextMut) {
-        match self.inner {}
-    }
+    
 
-    pub fn to_rooted(&self, _context: impl AsContextMut) -> Rooted<T> {
-        match self.inner {}
-    }
 
-    pub fn into_rooted(self, _context: impl AsContextMut) -> Rooted<T> {
-        match self.inner {}
-    }
+
+    
+
+
+
+    
+
+
 }
 
 impl<T: GcRef> RootedGcRefImpl<T> for ManuallyRooted<T> {

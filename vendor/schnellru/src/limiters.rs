@@ -83,10 +83,10 @@ impl ByMemoryUsage {
         ByMemoryUsage { max_bytes }
     }
 
-    /// Returns the max memory usage.
-    pub const fn max_memory_usage(&self) -> usize {
-        self.max_bytes
-    }
+    
+
+
+
 }
 
 impl<K, V> Limiter<K, V> for ByMemoryUsage {

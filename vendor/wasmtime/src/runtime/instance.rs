@@ -495,10 +495,7 @@ impl OwnedImports {
         }
     }
 
-    /// Note that this is unsafe as the validity of `item` is not verified and
-    /// it contains a bunch of raw pointers.
-    #[cfg(feature = "component-model")]
-    pub(crate) fn push_export(&mut self, store: &StoreOpaque, item: &crate::runtime::vm::Export) { unreachable!() 
+    
 
 
 
@@ -523,7 +520,10 @@ impl OwnedImports {
 
 
 
-}
+
+
+
+
 
     pub(crate) fn as_ref(&self) -> Imports<'_> {
         Imports {

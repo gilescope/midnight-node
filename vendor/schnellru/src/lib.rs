@@ -366,32 +366,32 @@ where
     K: Hash + PartialEq,
     S: BuildHasher,
 {
-    /// Creates a new empty map with a given `memory_budget` and `hasher`.
-    ///
-    /// This will configure the limiter so that the map can use at most `memory_budget`
-    /// bytes of memory.
-    ///
-    /// This does not preallocate any memory.
-    pub const fn with_memory_budget_and_hasher(memory_budget: usize, hasher: S) -> Self {
-        let limiter = ByMemoryUsage::new(memory_budget);
-        Self::with_hasher(limiter, hasher)
-    }
+    
+
+
+
+
+
+
+
+
+
 }
 
 impl<K, V> LruMap<K, V, ByMemoryUsage, RandomState>
 where
     K: Hash + PartialEq,
 {
-    /// Creates a new empty map with a given `memory_budget`.
-    ///
-    /// This will configure the limiter so that the map can use at most `memory_budget`
-    /// bytes of memory.
-    ///
-    /// This does not preallocate any memory.
-    #[cfg(feature = "runtime-rng")]
-    pub fn with_memory_budget(memory_budget: usize) -> Self {
-        Self::with_memory_budget_and_hasher(memory_budget, RandomState::default())
-    }
+    
+
+
+
+
+
+
+
+
+
 }
 
 impl<K, V, L, S> LruMap<K, V, L, S>
@@ -573,16 +573,16 @@ where
         self.map.allocation_info().1.size()
     }
 
-    /// Returns a pointer to the underlying memory allocation.
-    #[doc(hidden)]
-    pub fn allocation_pointer(&self) -> *const u8 {
-        let (ptr, layout) = self.map.allocation_info();
-        if layout.size() == 0 {
-            core::ptr::null()
-        } else {
-            ptr.as_ptr() as *const u8
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
 
     /// Returns the number of elements in the map.
     pub fn len(&self) -> usize {

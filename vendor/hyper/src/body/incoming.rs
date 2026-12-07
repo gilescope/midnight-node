@@ -170,8 +170,7 @@ impl Incoming {
         })
     }
 
-    #[cfg(feature = "ffi")]
-    pub(crate) fn as_ffi_mut(&mut self) -> &mut crate::ffi::UserBody { unreachable!() 
+    
 
 
 
@@ -183,7 +182,8 @@ impl Incoming {
 
 
 
-}
+
+
 }
 
 impl Body for Incoming {

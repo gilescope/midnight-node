@@ -91,11 +91,11 @@ impl From<usize> for ConnectionId {
 /// Max response size.
 pub type MaxResponseSize = usize;
 
-/// Raw response from an RPC
-/// A tuple containing:
-///   - Call result as a `String`,
-///   - a [`mpsc::UnboundedReceiver<String>`] to receive future subscription results
-pub type RawRpcResponse = (String, mpsc::Receiver<String>);
+
+
+
+
+
 
 /// The error that can occur when [`Methods::call`] or [`Methods::subscribe`] is invoked.
 #[derive(thiserror::Error, Debug)]

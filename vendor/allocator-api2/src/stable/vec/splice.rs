@@ -117,19 +117,19 @@ impl<T, A: Allocator> Drain<'_, T, A> {
         true
     }
 
-    /// Makes room for inserting more elements before the tail.
-    #[inline(always)]
-    unsafe fn move_tail(&mut self, additional: usize) {
-        let vec = unsafe { self.vec.as_mut() };
-        let len = self.tail_start + self.tail_len;
-        vec.buf.reserve(len, additional);
+    
 
-        let new_tail_start = self.tail_start + additional;
-        unsafe {
-            let src = vec.as_ptr().add(self.tail_start);
-            let dst = vec.as_mut_ptr().add(new_tail_start);
-            ptr::copy(src, dst, self.tail_len);
-        }
-        self.tail_start = new_tail_start;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

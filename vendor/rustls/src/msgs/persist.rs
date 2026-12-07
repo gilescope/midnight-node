@@ -212,11 +212,11 @@ impl Tls12ClientSessionValue {
         self.suite
     }
 
-    #[doc(hidden)]
-    /// Test only: rewind epoch by `delta` seconds.
-    pub fn rewind_epoch(&mut self, delta: u32) { unreachable!() 
+    
 
-}
+
+
+
 }
 
 #[cfg(feature = "tls12")]

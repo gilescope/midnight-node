@@ -69,10 +69,10 @@ impl Error {
         Error(Kind::AtCapacity)
     }
 
-    /// Returns `true` if the error was caused by the timer being at capacity.
-    pub fn is_at_capacity(&self) -> bool {
-        matches!(self.0, Kind::AtCapacity)
-    }
+    
+
+
+
 
     /// Creates an error representing a misconfigured timer.
     pub fn invalid() -> Error {

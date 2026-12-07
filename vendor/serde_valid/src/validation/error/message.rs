@@ -11,13 +11,13 @@ impl<E> Message<E> {
         Self { error, format }
     }
 
-    #[cfg(feature = "fluent")]
-    pub fn fluent_message(&self) -> Option<&crate::features::fluent::Message> { unreachable!() 
+    
 
 
 
 
-}
+
+
 }
 
 impl<E> FormatDefault for Message<E>

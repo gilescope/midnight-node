@@ -162,10 +162,10 @@ impl<E, I, L> Configuration<E, I, L> {
         generate()
     }
 
-    /// Clear the byte limit.
-    pub const fn with_no_limit(self) -> Configuration<E, I, NoLimit> {
-        generate()
-    }
+    
+
+
+
 }
 
 /// Indicates a type is valid for controlling the bincode configuration

@@ -182,23 +182,23 @@ impl<const LIMBS: usize> OddUint<LIMBS> {
         }
     }
 
-    /// Compute the greatest common divisor of `self` and `rhs`.
-    ///
-    /// Executes in variable time w.r.t. all input parameters.
-    ///
-    /// This function switches between the "classic" and "optimized" algorithm at a best-effort
-    /// threshold. When using [Uint]s with `LIMBS` close to the threshold, it may be useful to
-    /// manually test whether the classic or optimized algorithm is faster for your machine.
-    #[doc(hidden)]
-    #[inline(always)]
-    #[must_use]
-    pub const fn bingcd_vartime(&self, rhs: &Uint<LIMBS>) -> Self {
-        if LIMBS < 4 {
-            self.classic_bingcd_vartime(rhs)
-        } else {
-            self.optimized_bingcd_vartime(rhs)
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Compute the greatest common divisor of `self` and `rhs`.
     #[doc(hidden)]

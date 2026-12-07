@@ -313,13 +313,13 @@ impl From<Type> for c_int {
 pub struct Protocol(c_int);
 
 impl Protocol {
-    /// Protocol corresponding to `ICMPv4`.
-    #[cfg(not(target_os = "wasi"))]
-    pub const ICMPV4: Protocol = Protocol(sys::IPPROTO_ICMP);
+    
 
-    /// Protocol corresponding to `ICMPv6`.
-    #[cfg(not(target_os = "wasi"))]
-    pub const ICMPV6: Protocol = Protocol(sys::IPPROTO_ICMPV6);
+
+
+    
+
+
 
     /// Protocol corresponding to `TCP`.
     pub const TCP: Protocol = Protocol(sys::IPPROTO_TCP);
@@ -339,21 +339,21 @@ impl Protocol {
     #[cfg(all(feature = "all", any(target_os = "freebsd", target_os = "linux")))]
     pub const SCTP: Protocol = Protocol(sys::IPPROTO_SCTP);
 
-    /// Protocol corresponding to `UDPLITE`.
-    #[cfg(all(
-        feature = "all",
-        any(
-            target_os = "android",
-            target_os = "freebsd",
-            target_os = "fuchsia",
-            target_os = "linux",
-        )
-    ))]
-    pub const UDPLITE: Protocol = Protocol(sys::IPPROTO_UDPLITE);
+    
 
-    /// Protocol corresponding to `DIVERT`.
-    #[cfg(all(feature = "all", any(target_os = "freebsd", target_os = "openbsd")))]
-    pub const DIVERT: Protocol = Protocol(sys::IPPROTO_DIVERT);
+
+
+
+
+
+
+
+
+
+
+    
+
+
 }
 
 impl From<c_int> for Protocol {
@@ -622,13 +622,13 @@ impl<'addr, 'bufs, 'control> MsgHdr<'addr, 'bufs, 'control> {
         self
     }
 
-    /// Set the flags of the message.
-    ///
-    /// Corresponds to setting `msg_flags` on Unix and `dwFlags` on Windows.
-    pub fn with_flags(mut self, flags: sys::c_int) -> Self {
-        sys::set_msghdr_flags(&mut self.inner, flags);
-        self
-    }
+    
+
+
+
+
+
+
 }
 
 #[cfg(not(any(target_os = "redox", target_os = "wasi")))]
@@ -699,14 +699,14 @@ impl<'addr, 'bufs, 'control> MsgHdrMut<'addr, 'bufs, 'control> {
         sys::msghdr_flags(&self.inner)
     }
 
-    /// Gets the length of the control buffer.
-    ///
-    /// Can be used to determine how much, if any, of the control buffer was filled by `recvmsg`.
-    ///
-    /// Corresponds to `msg_controllen` on Unix and `Control.len` on Windows.
-    pub fn control_len(&self) -> usize {
-        sys::msghdr_control_len(&self.inner)
-    }
+    
+
+
+
+
+
+
+
 }
 
 #[cfg(not(any(target_os = "redox", target_os = "wasi")))]

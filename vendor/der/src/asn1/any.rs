@@ -188,19 +188,19 @@ mod allocating {
 
 }
 
-        /// Attempt to decode this [`Any`] type into the inner value with the given encoding rules.
-        ///
-        /// # Errors
-        /// Returns `T::Error` if a decoding error occurred.
-        pub fn decode_as_encoding<'a, T>(
-            &'a self,
-            encoding: EncodingRules,
-        ) -> Result<T, <T as DecodeValue<'a>>::Error>
-        where
-            T: Choice<'a> + DecodeValue<'a>,
-        { unreachable!() 
+        
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
         /// Encode the provided type as an [`Any`] value.
         ///

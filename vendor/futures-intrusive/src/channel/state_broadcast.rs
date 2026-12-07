@@ -638,21 +638,7 @@ mod if_alloc {
 }
         }
 
-        /// Creates a new state broadcast channel which can be used to exchange values
-        /// of type `T` between concurrent tasks.
-        /// The ends of the Channel are represented through
-        /// the returned Sender and Receiver.
-        ///
-        /// As soon es either the senders or receivers is closed, the channel
-        /// itself will be closed.
-        pub fn generic_state_broadcast_channel<MutexType, T>() -> (
-            GenericStateSender<MutexType, T>,
-            GenericStateReceiver<MutexType, T>,
-        )
-        where
-            MutexType: RawMutex,
-            T: Clone + Send,
-        { unreachable!() 
+        
 
 
 
@@ -667,7 +653,21 @@ mod if_alloc {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         impl<MutexType, T> GenericStateSender<MutexType, T>
         where
@@ -726,30 +726,30 @@ mod if_alloc {
         mod if_std {
             use super::*;
 
-            /// A [`GenericStateSender`] implementation backed by [`parking_lot`].
-            pub type StateSender<T> =
-                GenericStateSender<parking_lot::RawMutex, T>;
-            /// A [`GenericStateReceiver`] implementation backed by [`parking_lot`].
-            pub type StateReceiver<T> =
-                GenericStateReceiver<parking_lot::RawMutex, T>;
+            
 
-            /// Creates a new state broadcast channel.
-            ///
-            /// Refer to [`generic_state_broadcast_channel`] for details.
-            ///
-            /// Example for creating a channel to transmit an integer value:
-            ///
-            /// ```
-            /// # use futures_intrusive::channel::shared::state_broadcast_channel;
-            /// let (sender, receiver) = state_broadcast_channel::<i32>();
-            /// ```
-            pub fn state_broadcast_channel<T>(
-            ) -> (StateSender<T>, StateReceiver<T>)
-            where
-                T: Clone + Send,
-            { unreachable!() 
 
-}
+            
+
+
+
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         }
 
         #[cfg(feature = "std")]

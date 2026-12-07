@@ -125,15 +125,15 @@ impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>, X> Signer<T, C, X> 
 
 
 
-	/// Return all available accounts in keystore.
-	pub fn keystore_accounts() -> impl Iterator<Item = Account<T>> {
-		C::RuntimeAppPublic::all().into_iter().enumerate().map(|(index, key)| {
-			let generic_public = C::GenericPublic::from(key);
-			let public: T::Public = generic_public.into();
-			let account_id = public.clone().into_account();
-			Account::new(index, account_id, public)
-		})
-	}
+	
+
+
+
+
+
+
+
+
 }
 
 impl<T: SigningTypes, C: AppCrypto<T::Public, T::Signature>> Signer<T, C, ForAll> {

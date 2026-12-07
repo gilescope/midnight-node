@@ -146,34 +146,34 @@ impl Term {
 
 
 
-    /// Return a terminal for the given Read/Write pair styled like stderr.
-    #[cfg(unix)]
-    pub fn read_write_pair<R, W>(read: R, write: W) -> Term
-    where
-        R: Read + Debug + AsRawFd + Send + 'static,
-        W: Write + Debug + AsRawFd + Send + 'static,
-    {
-        Self::read_write_pair_with_style(read, write, Style::new().for_stderr())
-    }
+    
 
-    /// Return a terminal for the given Read/Write pair.
-    #[cfg(unix)]
-    pub fn read_write_pair_with_style<R, W>(read: R, write: W, style: Style) -> Term
-    where
-        R: Read + Debug + AsRawFd + Send + 'static,
-        W: Write + Debug + AsRawFd + Send + 'static,
-    {
-        Term::with_inner(TermInner {
-            target: TermTarget::ReadWritePair(ReadWritePair {
-                read: Arc::new(Mutex::new(read)),
-                write: Arc::new(Mutex::new(write)),
-                style,
-            }),
-            buffer: None,
-            prompt: RwLock::new(String::new()),
-            prompt_guard: Mutex::new(()),
-        })
-    }
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

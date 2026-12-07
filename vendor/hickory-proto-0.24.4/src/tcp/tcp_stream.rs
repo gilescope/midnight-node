@@ -134,27 +134,27 @@ impl<S: Connect> TcpStream<S> {
         (stream_fut, message_sender)
     }
 
-    /// Creates a new future of the eventually establish a IO stream connection or fail trying
-    ///
-    /// # Arguments
-    ///
-    /// * `name_server` - the IP and Port of the DNS server to connect to
-    /// * `bind_addr` - the IP and port to connect from
-    /// * `timeout` - connection timeout
-    #[allow(clippy::type_complexity)]
-    pub fn with_bind_addr_and_timeout(
-        name_server: SocketAddr,
-        bind_addr: Option<SocketAddr>,
-        timeout: Duration,
-    ) -> (
-        impl Future<Output = Result<Self, io::Error>> + Send,
-        BufDnsStreamHandle,
-    ) {
-        let (message_sender, outbound_messages) = BufDnsStreamHandle::new(name_server);
-        let stream_fut = Self::connect(name_server, bind_addr, timeout, outbound_messages);
+    
 
-        (stream_fut, message_sender)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     async fn connect(
         name_server: SocketAddr,

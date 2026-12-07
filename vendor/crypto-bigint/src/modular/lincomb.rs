@@ -154,13 +154,6 @@ pub const fn lincomb_monty_form<const LIMBS: usize>(
     }
 }
 
-#[cfg(feature = "alloc")]
-pub fn lincomb_boxed_monty_form(
-    mut products: &[(&BoxedMontyForm, &BoxedMontyForm)],
-    modulus: &Odd<BoxedUint>,
-    mod_neg_inv: Limb,
-    mod_leading_zeros: u32,
-) -> BoxedUint { unreachable!() 
 
 
 
@@ -197,4 +190,11 @@ pub fn lincomb_boxed_monty_form(
 
 
 
-}
+
+
+
+
+
+
+
+

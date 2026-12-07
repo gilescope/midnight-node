@@ -525,8 +525,8 @@ use openssl::error::ErrorStack as SslErrorStack;
 #[cfg(feature = "ring")]
 use ring::error::{KeyRejected, Unspecified};
 
-/// An alias for dnssec results returned by functions of this crate
-pub type DnsSecResult<T> = ::std::result::Result<T, DnsSecError>;
+
+
 
 /// The error kind for dnssec errors that get returned in the crate
 #[allow(unreachable_pub)]

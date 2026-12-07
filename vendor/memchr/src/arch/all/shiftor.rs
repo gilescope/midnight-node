@@ -23,7 +23,7 @@ pub struct Finder {
 }
 
 impl Finder {
-    const MAX_NEEDLE_LEN: usize = (Mask::BITS - 1) as usize;
+    
 
     /// Create a new Shift-Or forward searcher for the given `needle`.
     ///

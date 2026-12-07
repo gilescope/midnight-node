@@ -263,54 +263,54 @@ where
         }
     }
 
-    /// Returns the bucket index in the table for an entry with the given hash
-    /// and which satisfies the equality function passed.
-    ///
-    /// This can be used to store a borrow-free "reference" to the entry, later using
-    /// [`get_bucket`][Self::get_bucket], [`get_bucket_mut`][Self::get_bucket_mut], or
-    /// [`get_bucket_entry`][Self::get_bucket_entry] to access it again without hash probing.
-    ///
-    /// The index is only meaningful as long as the table is not resized and no entries are added
-    /// or removed. After such changes, it may end up pointing to a different entry or none at all.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # #[cfg(feature = "nightly")]
-    /// # fn test() {
-    /// use hashbrown::{HashTable, DefaultHashBuilder};
-    /// use std::hash::BuildHasher;
-    ///
-    /// let mut table = HashTable::new();
-    /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
-    /// table.insert_unique(hasher(&1), (1, 1), |val| hasher(&val.0));
-    /// table.insert_unique(hasher(&2), (2, 2), |val| hasher(&val.0));
-    /// table.insert_unique(hasher(&3), (3, 3), |val| hasher(&val.0));
-    ///
-    /// let index = table.find_bucket_index(hasher(&2), |val| val.0 == 2).unwrap();
-    /// assert_eq!(table.get_bucket(index), Some(&(2, 2)));
-    ///
-    /// // Mutation would invalidate any normal reference
-    /// for (_key, value) in &mut table {
-    ///     *value *= 11;
-    /// }
-    ///
-    /// // The index still reaches the same key with the updated value
-    /// assert_eq!(table.get_bucket(index), Some(&(2, 22)));
-    /// # }
-    /// # fn main() {
-    /// #     #[cfg(feature = "nightly")]
-    /// #     test()
-    /// # }
-    /// ```
-    #[cfg_attr(feature = "inline-more", inline)]
-    pub fn find_bucket_index(&self, hash: u64, eq: impl FnMut(&T) -> bool) -> Option<usize> { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Returns an `Entry` for an entry in the table with the given hash
     /// and which satisfies the equality function passed.

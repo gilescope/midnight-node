@@ -570,34 +570,34 @@ where
 
 }
 
-    /// Parse a signature from ASN.1 DER and associate the given digest's OID with it.
-    ///
-    /// # Errors
-    /// Returns [`Error`] if `input` failed to parse as an ASN.1 DER-encoded ECDSA signature,
-    /// or if `D` is not a valid digest.
-    #[cfg(feature = "der")]
-    pub fn from_der_with_digest<D>(der_bytes: &[u8]) -> Result<Self>
-    where
-        D: AssociatedOid + Digest,
-        der::MaxSize<C>: ArraySize,
-        <FieldBytesSize<C> as Add>::Output: Add<der::MaxOverhead> + ArraySize,
-    { unreachable!() 
+    
 
-}
 
-    /// Parse a signature from ASN.1 DER and associate the given OID with it.
-    ///
-    /// # Errors
-    /// Returns [`Error`] if `input` failed to parse as an ASN.1 DER-encoded ECDSA signature,
-    /// or if `D` is not a valid digest.
-    #[cfg(feature = "der")]
-    pub fn from_der_with_oid(der_bytes: &[u8], oid: ObjectIdentifier) -> Result<Self>
-    where
-        der::MaxSize<C>: ArraySize,
-        <FieldBytesSize<C> as Add>::Output: Add<der::MaxOverhead> + ArraySize,
-    { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Get the fixed-width ECDSA signature.
     pub fn signature(&self) -> &Signature<C> { unreachable!() 

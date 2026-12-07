@@ -533,40 +533,40 @@ impl<R: RawRwLock, T: ?Sized> RwLock<R, T> {
 
 
 
-    /// Creates a new `RwLockReadGuard` without checking if the lock is held.
-    ///
-    /// # Safety
-    ///
-    /// This method must only be called if the thread logically holds a read lock.
-    ///
-    /// This function does not increment the read count of the lock. Calling this function when a
-    /// guard has already been produced is undefined behaviour unless the guard was forgotten
-    /// with `mem::forget`.`
-    #[cfg(feature = "arc_lock")]
-    #[inline]
-    pub unsafe fn make_arc_read_guard_unchecked(self: &Arc<Self>) -> ArcRwLockReadGuard<R, T> { unreachable!() 
+    
 
 
 
 
-}
-
-    /// Creates a new `RwLockWriteGuard` without checking if the lock is held.
-    ///
-    /// # Safety
-    ///
-    /// This method must only be called if the thread logically holds a write lock.
-    ///
-    /// Calling this function when a guard has already been produced is undefined behaviour unless
-    /// the guard was forgotten with `mem::forget`.
-    #[cfg(feature = "arc_lock")]
-    #[inline]
-    pub unsafe fn make_arc_write_guard_unchecked(self: &Arc<Self>) -> ArcRwLockWriteGuard<R, T> { unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Locks this `RwLock` with read access, through an `Arc`.
     ///
@@ -581,50 +581,50 @@ impl<R: RawRwLock, T: ?Sized> RwLock<R, T> {
 
 }
 
-    /// Attempts to lock this `RwLock` with read access, through an `Arc`.
-    ///
-    /// This method is similar to the `try_read` method; however, it requires the `RwLock` to be inside of an
-    /// `Arc` and the resulting read guard has no lifetime requirements.
-    #[cfg(feature = "arc_lock")]
-    #[inline]
-    #[track_caller]
-    pub fn try_read_arc(self: &Arc<Self>) -> Option<ArcRwLockReadGuard<R, T>> { unreachable!() 
+    
 
 
 
 
 
 
-}
-
-    /// Locks this `RwLock` with write access, through an `Arc`.
-    ///
-    /// This method is similar to the `write` method; however, it requires the `RwLock` to be inside of an `Arc`
-    /// and the resulting write guard has no lifetime requirements.
-    #[cfg(feature = "arc_lock")]
-    #[inline]
-    #[track_caller]
-    pub fn write_arc(self: &Arc<Self>) -> ArcRwLockWriteGuard<R, T> { unreachable!() 
-
-
-
-}
-
-    /// Attempts to lock this `RwLock` with writ access, through an `Arc`.
-    ///
-    /// This method is similar to the `try_write` method; however, it requires the `RwLock` to be inside of an
-    /// `Arc` and the resulting write guard has no lifetime requirements.
-    #[cfg(feature = "arc_lock")]
-    #[inline]
-    #[track_caller]
-    pub fn try_write_arc(self: &Arc<Self>) -> Option<ArcRwLockWriteGuard<R, T>> { unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<R: RawRwLockFair, T: ?Sized> RwLock<R, T> {
@@ -652,156 +652,156 @@ impl<R: RawRwLockTimed, T: ?Sized> RwLock<R, T> {
     }
 
 
-    /// Attempts to acquire this `RwLock` with read access until a timeout is reached, through an `Arc`.
-    ///
-    /// This method is similar to the `try_read_for` method; however, it requires the `RwLock` to be inside of an
-    /// `Arc` and the resulting read guard has no lifetime requirements.
-    #[cfg(feature = "arc_lock")]
-    #[inline]
-    #[track_caller]
-    pub fn try_read_arc_for(
-        self: &Arc<Self>,
-        timeout: R::Duration,
-    ) -> Option<ArcRwLockReadGuard<R, T>> { unreachable!() 
+    
 
 
 
 
 
 
-}
-
-    /// Attempts to acquire this `RwLock` with read access until a timeout is reached, through an `Arc`.
-    ///
-    /// This method is similar to the `try_read_until` method; however, it requires the `RwLock` to be inside of
-    /// an `Arc` and the resulting read guard has no lifetime requirements.
-    #[cfg(feature = "arc_lock")]
-    #[inline]
-    #[track_caller]
-    pub fn try_read_arc_until(
-        self: &Arc<Self>,
-        timeout: R::Instant,
-    ) -> Option<ArcRwLockReadGuard<R, T>> { unreachable!() 
 
 
 
 
 
 
-}
-
-    /// Attempts to acquire this `RwLock` with write access until a timeout is reached, through an `Arc`.
-    ///
-    /// This method is similar to the `try_write_for` method; however, it requires the `RwLock` to be inside of
-    /// an `Arc` and the resulting write guard has no lifetime requirements.
-    #[cfg(feature = "arc_lock")]
-    #[inline]
-    #[track_caller]
-    pub fn try_write_arc_for(
-        self: &Arc<Self>,
-        timeout: R::Duration,
-    ) -> Option<ArcRwLockWriteGuard<R, T>> { unreachable!() 
 
 
 
 
 
 
-}
-
-    /// Attempts to acquire this `RwLock` with read access until a timeout is reached, through an `Arc`.
-    ///
-    /// This method is similar to the `try_write_until` method; however, it requires the `RwLock` to be inside of
-    /// an `Arc` and the resulting read guard has no lifetime requirements.
-    #[cfg(feature = "arc_lock")]
-    #[inline]
-    #[track_caller]
-    pub fn try_write_arc_until(
-        self: &Arc<Self>,
-        timeout: R::Instant,
-    ) -> Option<ArcRwLockWriteGuard<R, T>> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<R: RawRwLockRecursive, T: ?Sized> RwLock<R, T> {
 
 
-    /// Locks this `RwLock` with shared read access, through an `Arc`.
-    ///
-    /// This method is similar to the `read_recursive` method; however, it requires the `RwLock` to be inside of
-    /// an `Arc` and the resulting read guard has no lifetime requirements.
-    #[cfg(feature = "arc_lock")]
-    #[inline]
-    #[track_caller]
-    pub fn read_arc_recursive(self: &Arc<Self>) -> ArcRwLockReadGuard<R, T> { unreachable!() 
-
-
-
-}
-
-    /// Attempts to lock this `RwLock` with shared read access, through an `Arc`.
-    ///
-    /// This method is similar to the `try_read_recursive` method; however, it requires the `RwLock` to be inside
-    /// of an `Arc` and the resulting read guard has no lifetime requirements.
-    #[cfg(feature = "arc_lock")]
-    #[inline]
-    #[track_caller]
-    pub fn try_read_recursive_arc(self: &Arc<Self>) -> Option<ArcRwLockReadGuard<R, T>> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<R: RawRwLockRecursiveTimed, T: ?Sized> RwLock<R, T> {
 
 
-    /// Attempts to lock this `RwLock` with read access until a timeout is reached, through an `Arc`.
-    ///
-    /// This method is similar to the `try_read_recursive_for` method; however, it requires the `RwLock` to be
-    /// inside of an `Arc` and the resulting read guard has no lifetime requirements.
-    #[cfg(feature = "arc_lock")]
-    #[inline]
-    #[track_caller]
-    pub fn try_read_arc_recursive_for(
-        self: &Arc<Self>,
-        timeout: R::Duration,
-    ) -> Option<ArcRwLockReadGuard<R, T>> { unreachable!() 
+    
 
 
 
 
 
 
-}
-
-    /// Attempts to lock this `RwLock` with read access until a timeout is reached, through an `Arc`.
-    ///
-    /// This method is similar to the `try_read_recursive_until` method; however, it requires the `RwLock` to be
-    /// inside of an `Arc` and the resulting read guard has no lifetime requirements.
-    #[cfg(feature = "arc_lock")]
-    #[inline]
-    #[track_caller]
-    pub fn try_read_arc_recursive_until(
-        self: &Arc<Self>,
-        timeout: R::Instant,
-    ) -> Option<ArcRwLockReadGuard<R, T>> { unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<R: RawRwLockUpgrade, T: ?Sized> RwLock<R, T> {
@@ -840,25 +840,25 @@ impl<R: RawRwLockUpgrade, T: ?Sized> RwLock<R, T> {
     }
 
 
-    /// Creates a new `ArcRwLockUpgradableReadGuard` without checking if the lock is held.
-    ///
-    /// # Safety
-    ///
-    /// This method must only be called if the thread logically holds an upgradable read lock.
-    ///
-    /// This function does not increment the read count of the lock. Calling this function when a
-    /// guard has already been produced is undefined behaviour unless the guard was forgotten
-    /// with `mem::forget`.`
-    #[cfg(feature = "arc_lock")]
-    #[inline]
-    pub unsafe fn make_upgradable_arc_guard_unchecked(
-        self: &Arc<Self>,
-    ) -> ArcRwLockUpgradableReadGuard<R, T> { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Locks this `RwLock` with upgradable read access, through an `Arc`.
     ///
@@ -873,63 +873,63 @@ impl<R: RawRwLockUpgrade, T: ?Sized> RwLock<R, T> {
 
 }
 
-    /// Attempts to lock this `RwLock` with upgradable read access, through an `Arc`.
-    ///
-    /// This method is similar to the `try_upgradable_read` method; however, it requires the `RwLock` to be
-    /// inside of an `Arc` and the resulting read guard has no lifetime requirements.
-    #[cfg(feature = "arc_lock")]
-    #[inline]
-    #[track_caller]
-    pub fn try_upgradable_read_arc(self: &Arc<Self>) -> Option<ArcRwLockUpgradableReadGuard<R, T>> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
 }
 
 impl<R: RawRwLockUpgradeTimed, T: ?Sized> RwLock<R, T> {
 
 
-    /// Attempts to lock this `RwLock` with upgradable access until a timeout is reached, through an `Arc`.
-    ///
-    /// This method is similar to the `try_upgradable_read_for` method; however, it requires the `RwLock` to be
-    /// inside of an `Arc` and the resulting read guard has no lifetime requirements.
-    #[cfg(feature = "arc_lock")]
-    #[inline]
-    #[track_caller]
-    pub fn try_upgradable_read_arc_for(
-        self: &Arc<Self>,
-        timeout: R::Duration,
-    ) -> Option<ArcRwLockUpgradableReadGuard<R, T>> { unreachable!() 
+    
 
 
 
 
 
 
-}
-
-    /// Attempts to lock this `RwLock` with upgradable access until a timeout is reached, through an `Arc`.
-    ///
-    /// This method is similar to the `try_upgradable_read_until` method; however, it requires the `RwLock` to be
-    /// inside of an `Arc` and the resulting read guard has no lifetime requirements.
-    #[cfg(feature = "arc_lock")]
-    #[inline]
-    #[track_caller]
-    pub fn try_upgradable_read_arc_until(
-        self: &Arc<Self>,
-        timeout: R::Instant,
-    ) -> Option<ArcRwLockUpgradableReadGuard<R, T>> { unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<R: RawRwLock, T: ?Sized + Default> Default for RwLock<R, T> {
@@ -1820,18 +1820,7 @@ impl<R: RawRwLockUpgradeDowngrade, T: ?Sized> ArcRwLockUpgradableReadGuard<R, T>
 
 }
 
-    /// First, tries to atomically upgrade an upgradable read lock into an exclusive write lock.
-    ///
-    /// If the access could not be granted at this time, then `None` is returned.
-    ///
-    /// Otherwise, calls the provided closure with an exclusive reference to the lock's data,
-    /// and finally downgrades the lock back to an upgradable read lock.
-    /// The closure's return value is wrapped in `Some` and returned.
-    ///
-    /// This function only requires a mutable reference to the guard, unlike
-    /// `try_upgrade` which takes the guard by value.
-    #[track_caller]
-    pub fn try_with_upgraded<Ret, F: FnOnce(&mut T) -> Ret>(&mut self, f: F) -> Option<Ret> { unreachable!() 
+    
 
 
 
@@ -1844,7 +1833,18 @@ impl<R: RawRwLockUpgradeDowngrade, T: ?Sized> ArcRwLockUpgradableReadGuard<R, T>
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "arc_lock")]
@@ -1905,24 +1905,7 @@ impl<R: RawRwLockUpgradeTimed, T: ?Sized> ArcRwLockUpgradableReadGuard<R, T> {
 impl<R: RawRwLockUpgradeTimed + RawRwLockUpgradeDowngrade, T: ?Sized>
     ArcRwLockUpgradableReadGuard<R, T>
 {
-    /// Tries to atomically upgrade an upgradable read lock into an exclusive
-    /// write lock, until a timeout is reached.
-    ///
-    /// If the access could not be granted before the timeout expires, then
-    /// `None` is returned.
-    ///
-    /// Otherwise, calls the provided closure with an exclusive reference to the lock's data,
-    /// and finally downgrades the lock back to an upgradable read lock.
-    /// The closure's return value is wrapped in `Some` and returned.
-    ///
-    /// This function only requires a mutable reference to the guard, unlike
-    /// `try_upgrade_for` which takes the guard by value.
-    #[track_caller]
-    pub fn try_with_upgraded_for<Ret, F: FnOnce(&mut T) -> Ret>(
-        &mut self,
-        timeout: R::Duration,
-        f: F,
-    ) -> Option<Ret> { unreachable!() 
+    
 
 
 
@@ -1935,26 +1918,6 @@ impl<R: RawRwLockUpgradeTimed + RawRwLockUpgradeDowngrade, T: ?Sized>
 
 
 
-}
-
-    /// Tries to atomically upgrade an upgradable read lock into an exclusive
-    /// write lock, until a timeout is reached.
-    ///
-    /// If the access could not be granted before the timeout expires, then
-    /// `None` is returned.
-    ///
-    /// Otherwise, calls the provided closure with an exclusive reference to the lock's data,
-    /// and finally downgrades the lock back to an upgradable read lock.
-    /// The closure's return value is wrapped in `Some` and returned.
-    ///
-    /// This function only requires a mutable reference to the guard, unlike
-    /// `try_upgrade_until` which takes the guard by value.
-    #[track_caller]
-    pub fn try_with_upgraded_until<Ret, F: FnOnce(&mut T) -> Ret>(
-        &mut self,
-        timeout: R::Instant,
-        f: F,
-    ) -> Option<Ret> { unreachable!() 
 
 
 
@@ -1967,7 +1930,44 @@ impl<R: RawRwLockUpgradeTimed + RawRwLockUpgradeDowngrade, T: ?Sized>
 
 
 
-}
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "arc_lock")]

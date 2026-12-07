@@ -54,15 +54,15 @@ impl<const LIMBS: usize> Int<LIMBS> {
         self.div_rem_unsigned(rhs).0
     }
 
-    /// Compute the remainder.
-    /// The remainder will have the same sign as `self` (or be zero).
-    #[must_use]
-    pub const fn rem_unsigned<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &NonZero<Uint<RHS_LIMBS>>,
-    ) -> Int<RHS_LIMBS> {
-        self.div_rem_unsigned(rhs).1
-    }
+    
+
+
+
+
+
+
+
+
 }
 
 /// Vartime checked division operations.
@@ -115,19 +115,19 @@ impl<const LIMBS: usize> Int<LIMBS> {
         self.div_rem_unsigned_vartime(rhs).0
     }
 
-    /// Variable time equivalent of [`Self::rem_unsigned`].
-    ///
-    /// This is variable only with respect to `rhs`.
-    ///
-    /// When used with a fixed `rhs`, this function is constant-time with respect
-    /// to `self`.
-    #[must_use]
-    pub const fn rem_unsigned_vartime<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &NonZero<Uint<RHS_LIMBS>>,
-    ) -> Int<RHS_LIMBS> {
-        self.div_rem_unsigned_vartime(rhs).1
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Checked div-floor operations

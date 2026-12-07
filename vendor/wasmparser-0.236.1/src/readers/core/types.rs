@@ -86,10 +86,10 @@ impl PackedIndex {
     const KIND_MASK: u32 = 0b11 << 20;
     const INDEX_MASK: u32 = (1 << 20) - 1;
 
-    const MODULE_KIND: u32 = 0b00 << 20;
-    const REC_GROUP_KIND: u32 = 0b01 << 20;
-    #[cfg(feature = "validate")]
-    const ID_KIND: u32 = 0b10 << 20;
+    
+    
+    
+
 
 
 
@@ -245,57 +245,57 @@ impl RecGroup {
         types.iter().map(|(_, ty)| ty)
     }
 
-    /// Return a mutable borrow of the list of subtypes in this
-    /// recursive type group.
-    #[cfg(feature = "validate")]
-    pub(crate) fn types_mut(&mut self) -> impl ExactSizeIterator<Item = &mut SubType> + '_ {
-        let types = match &mut self.inner {
-            RecGroupInner::Implicit(ty) => core::slice::from_mut(ty),
-            RecGroupInner::Explicit(types) => types,
-        };
-        types.iter_mut().map(|(_, ty)| ty)
-    }
+    
 
-    /// Returns an owning iterator of all subtypes in this recursion
-    /// group.
-    pub fn into_types(self) -> impl ExactSizeIterator<Item = SubType> {
-        self.into_types_and_offsets().map(|(_, ty)| ty)
-    }
 
-    /// Returns an owning iterator of all subtypes in this recursion
-    /// group, along with their offset.
-    pub fn into_types_and_offsets(self) -> impl ExactSizeIterator<Item = (usize, SubType)> {
-        return match self.inner {
-            RecGroupInner::Implicit(tup) => Iter::Implicit(Some(tup)),
-            RecGroupInner::Explicit(types) => Iter::Explicit(types.into_iter()),
-        };
 
-        enum Iter {
-            Implicit(Option<(usize, SubType)>),
-            Explicit(alloc::vec::IntoIter<(usize, SubType)>),
-        }
 
-        impl Iterator for Iter {
-            type Item = (usize, SubType);
 
-            fn next(&mut self) -> Option<(usize, SubType)> {
-                match self {
-                    Self::Implicit(ty) => ty.take(),
-                    Self::Explicit(types) => types.next(),
-                }
-            }
 
-            fn size_hint(&self) -> (usize, Option<usize>) {
-                match self {
-                    Self::Implicit(None) => (0, Some(0)),
-                    Self::Implicit(Some(_)) => (1, Some(1)),
-                    Self::Explicit(types) => types.size_hint(),
-                }
-            }
-        }
 
-        impl ExactSizeIterator for Iter {}
-    }
+
+
+
+    
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 
@@ -508,13 +508,13 @@ impl FuncType {
 
 }
 
-    /// Returns an exclusive slice to the parameter types of the
-    /// [`FuncType`].
-    #[inline]
-    #[cfg(feature = "validate")]
-    pub(crate) fn params_mut(&mut self) -> &mut [ValType] { unreachable!() 
+    
 
-}
+
+
+
+
+
 
     /// Returns a shared slice to the result types of the [`FuncType`].
     #[inline]
@@ -522,13 +522,13 @@ impl FuncType {
 
 }
 
-    /// Returns an exclusive slice to the result types of the
-    /// [`FuncType`].
-    #[inline]
-    #[cfg(feature = "validate")]
-    pub(crate) fn results_mut(&mut self) -> &mut [ValType] { unreachable!() 
+    
 
-}
+
+
+
+
+
 }
 
 /// Represents a type of an array in a WebAssembly module.
@@ -1041,11 +1041,11 @@ impl RefType {
         self.as_u32() & Self::ABSTYPE_MASK
     }
 
-    /// Is this the abstract untyped function reference type aka `(ref
-    /// null func)` aka `funcref` aka `anyfunc`?
-    pub const fn is_func_ref(&self) -> bool {
-        !self.is_concrete_type_ref() && self.abstype() == Self::FUNC_ABSTYPE
-    }
+    
+
+
+
+
 
     /// Is this the abstract external reference type aka `(ref null
     /// extern)` aka `externref`?
@@ -1053,23 +1053,23 @@ impl RefType {
         !self.is_concrete_type_ref() && self.abstype() == Self::EXTERN_ABSTYPE
     }
 
-    /// Is this the abstract untyped array reference type aka `(ref null
-    /// array)` aka `arrayref`?
-    pub const fn is_array_ref(&self) -> bool {
-        !self.is_concrete_type_ref() && self.abstype() == Self::ARRAY_ABSTYPE
-    }
+    
 
-    /// Is this the abstract untyped struct reference type aka `(ref
-    /// null struct)` aka `structref`?
-    pub const fn is_struct_ref(&self) -> bool {
-        !self.is_concrete_type_ref() && self.abstype() == Self::STRUCT_ABSTYPE
-    }
 
-    /// Is this the abstract untyped cont reference type aka `(ref
-    /// null cont)` aka `contref`?
-    pub const fn is_cont_ref(&self) -> bool {
-        !self.is_concrete_type_ref() && self.abstype() == Self::CONT_ABSTYPE
-    }
+
+
+
+    
+
+
+
+
+
+    
+
+
+
+
 
     /// Is this ref type nullable?
     pub const fn is_nullable(&self) -> bool {
@@ -1333,8 +1333,7 @@ impl AbstractHeapType {
         }
     }
 
-    #[cfg(feature = "validate")]
-    pub(crate) fn is_subtype_of(&self, other: AbstractHeapType) -> bool { unreachable!() 
+    
 
 
 
@@ -1355,7 +1354,8 @@ impl AbstractHeapType {
 
 
 
-}
+
+
 }
 
 
@@ -1465,31 +1465,31 @@ pub struct TagType {
 pub type TypeSectionReader<'a> = SectionLimited<'a, RecGroup>;
 
 impl<'a> TypeSectionReader<'a> {
-    /// Returns an iterator over this type section which will only yield
-    /// function types and any usage of GC types from the GC proposal will
-    /// be translated into an error.
-    pub fn into_iter_err_on_gc_types(self) -> impl Iterator<Item = Result<FuncType>> + 'a {
-        self.into_iter_with_offsets().map(|item| {
-            let (offset, group) = item?;
-            let mut types = group.into_types();
-            let ty = match (types.next(), types.next()) {
-                (Some(ty), None) => ty,
-                _ => bail!(offset, "gc proposal not supported"),
-            };
-            if !ty.is_final || ty.supertype_idx.is_some() {
-                bail!(offset, "gc proposal not supported");
-            }
-            match ty.composite_type.inner {
-                CompositeInnerType::Func(f) => Ok(f),
-                CompositeInnerType::Array(_) | CompositeInnerType::Struct(_) => {
-                    bail!(offset, "gc proposal not supported");
-                }
-                CompositeInnerType::Cont(_) => {
-                    bail!(offset, "stack switching proposal not supported");
-                }
-            }
-        })
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 

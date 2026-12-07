@@ -1140,12 +1140,12 @@ mod value {
             Lit::from_str(token, &repr)
         }
 
-        #[cfg(fuzzing)]
-        #[doc(hidden)]
-        pub fn from_str_for_fuzzing(repr: &str) -> Self { unreachable!() 
+        
 
 
-}
+
+
+
 
         fn from_str(token: Literal, repr: &str) -> Self {
             match byte(repr, 0) {

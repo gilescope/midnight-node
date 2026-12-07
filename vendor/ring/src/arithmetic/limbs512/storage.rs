@@ -29,8 +29,8 @@ use core::mem::{align_of, size_of};
 #[repr(C, align(64))]
 pub struct AlignedStorage<const N: usize>([Limb; N]);
 
-const _LIMB_SIZE_DIVIDES_ALIGNMENT: () =
-    assert!(align_of::<AlignedStorage<1>>() % size_of::<Limb>() == 0);
+
+
 
 pub const LIMBS_PER_CHUNK: usize = 512 / LIMB_BITS;
 

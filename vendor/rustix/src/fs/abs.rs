@@ -62,8 +62,6 @@ pub fn readlink<P: path::Arg, B: Into<Vec<u8>>>(path: P, reuse: B) -> io::Result
 
 }
 
-#[cfg(feature = "alloc")]
-fn _readlink(path: &CStr, mut buffer: Vec<u8>) -> io::Result<CString> { unreachable!() 
 
 
 
@@ -83,7 +81,9 @@ fn _readlink(path: &CStr, mut buffer: Vec<u8>) -> io::Result<CString> { unreacha
 
 
 
-}
+
+
+
 
 /// `rename(old_path, new_path)`—Renames a file or directory.
 ///

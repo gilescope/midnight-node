@@ -68,9 +68,9 @@ impl Length {
     /// Maximum length (`u32::MAX`).
     pub const MAX: Self = Self::new(u32::MAX);
 
-    /// Length of end-of-content octets (i.e. `00 00`).
-    #[cfg(feature = "ber")]
-    pub(crate) const EOC_LEN: Self = Self::new(2);
+    
+
+
 
     /// Create a new [`Length`] for any value which fits inside of a [`u16`].
     ///
@@ -112,14 +112,7 @@ impl Length {
 
 
 
-    /// If the length is indefinite, compute a length with the EOC marker removed
-    /// (i.e. the final two bytes `00 00`).
-    ///
-    /// Otherwise (as should always be the case with DER), the length is unchanged.
-    ///
-    /// This method notably preserves the `indefinite` flag when performing arithmetic.
-    #[cfg(feature = "ber")]
-    pub(crate) fn sans_eoc(self) -> Self { unreachable!() 
+    
 
 
 
@@ -132,7 +125,14 @@ impl Length {
 
 
 
-}
+
+
+
+
+
+
+
+
 
 }
 

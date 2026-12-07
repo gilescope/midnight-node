@@ -49,25 +49,25 @@ where
         &self.writer
     }
 
-    /// Returns a mutable reference to the inner reader.
-    pub fn reader_mut(&mut self) -> &mut R {
-        &mut self.reader
-    }
+    
+
+
+
 
     /// Returns a mutable reference to the inner writer.
     pub fn writer_mut(&mut self) -> &mut W {
         &mut self.writer
     }
 
-    /// Returns a pinned mutable reference to the inner reader.
-    pub fn reader_pin_mut(self: Pin<&mut Self>) -> Pin<&mut R> {
-        self.project().reader
-    }
+    
 
-    /// Returns a pinned mutable reference to the inner writer.
-    pub fn writer_pin_mut(self: Pin<&mut Self>) -> Pin<&mut W> {
-        self.project().writer
-    }
+
+
+
+    
+
+
+
 }
 
 impl<R, W> AsyncRead for Join<R, W>

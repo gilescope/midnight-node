@@ -19,10 +19,10 @@ use alloc::{string::String, vec::Vec};
 
 #[cfg(feature = "alloc")]
 const RADIX_ENCODING_LIMBS_LARGE: usize = 16;
-#[cfg(feature = "alloc")]
-const RADIX_ENCODING_THRESHOLD_LARGE: usize = 24;
 
-const RADIX_ENCODING_MIN: u32 = 2;
+
+
+
 const RADIX_ENCODING_MAX: u32 = 36;
 
 impl<const LIMBS: usize> Uint<LIMBS> {
@@ -671,14 +671,6 @@ pub(crate) fn radix_encode_limbs_to_string(radix: u32, limbs: &[Limb]) -> String
 
 }
 
-/// Encode a slice of limbs to a string in base `radix`. The contents of the slice
-/// will be used as a working buffer. The result will have no leading zeros unless
-/// the value itself is zero.
-///
-/// # Panics
-/// - if `radix` is not in the range from 2 to 36.
-#[cfg(feature = "alloc")]
-pub(crate) fn radix_encode_limbs_mut_to_string(radix: u32, limbs: &mut UintRef) -> String { unreachable!() 
 
 
 
@@ -705,16 +697,6 @@ pub(crate) fn radix_encode_limbs_mut_to_string(radix: u32, limbs: &mut UintRef) 
 
 
 
-}
-
-/// For `radix` values which are a power of two, encode the mutable limb slice to
-/// the output buffer as ASCII characters in base `radix`. Leading zeros are added to
-/// fill `out`. The slice `limbs` is used as a working buffer. Output will be truncated
-/// if the provided buffer is too small.
-#[cfg(feature = "alloc")]
-#[allow(clippy::cast_possible_truncation, reason = "needs triage")]
-#[allow(clippy::integer_division_remainder_used, reason = "needs triage")]
-fn radix_encode_limbs_by_shifting(radix: u32, limbs: &UintRef, out: &mut [u8]) { unreachable!() 
 
 
 
@@ -741,7 +723,25 @@ fn radix_encode_limbs_by_shifting(radix: u32, limbs: &UintRef, out: &mut [u8]) {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Parameter set used to perform radix encoding by division.
 #[cfg(feature = "alloc")]
@@ -805,16 +805,16 @@ impl RadixDivisionParams {
         res
     };
 
-    #[allow(trivial_numeric_casts)]
-    pub const fn for_radix(radix: u32) -> Self {
-        assert!(
-            !(radix < RADIX_ENCODING_MIN || radix > RADIX_ENCODING_MAX),
-            "invalid radix for division"
-        );
-        let ret = Self::ALL[(radix + radix.leading_zeros() - 33) as usize];
-        assert!(ret.radix == radix, "radix lookup failure");
-        ret
-    }
+    
+
+
+
+
+
+
+
+
+
 
     /// Get the minimum size of the required output buffer for encoding a set of limbs.
     pub const fn encoded_size(&self, limb_count: usize) -> usize {
@@ -822,11 +822,7 @@ impl RadixDivisionParams {
         limb_count * (self.digits_per_limb + 1)
     }
 
-    /// Encode the mutable limb slice to the output buffer as ASCII characters in base
-    /// `radix`. Leading zeros are added to fill `out`. The slice `limbs` is used as a
-    /// working buffer. Output will be truncated if the provided buffer is too small.
-    #[allow(clippy::cast_possible_truncation)]
-    pub fn encode_limbs(&self, mut limbs: &mut UintRef, out: &mut [u8]) { unreachable!() 
+    
 
 
 
@@ -864,17 +860,13 @@ impl RadixDivisionParams {
 
 
 
-}
 
-    #[allow(trivial_numeric_casts, reason = "needs triage")]
-    #[allow(clippy::cast_possible_truncation, reason = "needs triage")]
-    #[allow(clippy::integer_division_remainder_used, reason = "needs triage")]
-    fn encode_limbs_small(&self, mut limbs: &mut UintRef, out: &mut [u8]) { unreachable!() 
 
 
 
 
 
+    
 
 
 
@@ -903,7 +895,15 @@ impl RadixDivisionParams {
 
 
 
-}
+
+
+
+
+
+
+
+
+
 }
 
 /// Compute the maximum radix divisor for a number of limbs.

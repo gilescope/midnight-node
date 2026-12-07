@@ -85,13 +85,13 @@ impl Generics {
         })
     }
 
-    /// Returns an iterator which contains only the const generics
-    pub fn iter_consts(&self) -> impl Iterator<Item = &ConstGeneric> {
-        self.iter().filter_map(|g| match g {
-            Generic::Const(s) => Some(s),
-            _ => None,
-        })
-    }
+    
+
+
+
+
+
+
 
     
 

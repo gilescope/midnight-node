@@ -349,19 +349,7 @@ impl Error {
         )
     }
 
-    #[cfg(feature = "fluent")]
-    pub fn fluent_need_item(message_type: &MetaListCustomMessage, path: &syn::Path) -> Self { unreachable!() 
-
-
-
-
-}
-
-    #[cfg(feature = "fluent")]
-    pub fn fluent_allow_key(
-        message_type: &MetaListCustomMessage,
-        nested_meta: &crate::types::NestedMeta,
-    ) -> Self { unreachable!() 
+    
 
 
 
@@ -369,13 +357,7 @@ impl Error {
 
 
 
-}
-
-    #[cfg(feature = "fluent")]
-    pub fn fluent_allow_args(
-        message_type: &MetaListCustomMessage,
-        nested_meta: &crate::types::NestedMeta,
-    ) -> Self { unreachable!() 
+    
 
 
 
@@ -383,7 +365,25 @@ impl Error {
 
 
 
-}
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
 
     #[cfg(feature = "fluent")]
     pub fn l10n_need_fn_call(expr: &syn::Expr) -> Self { unreachable!() 
@@ -393,38 +393,38 @@ impl Error {
 
 }
 
-    #[cfg(feature = "fluent")]
-    pub fn l10n_fn_name_not_allow(fn_name: &syn::Expr) -> Self { unreachable!() 
-
-
-
-
-}
-
-    #[cfg(feature = "fluent")]
-    pub fn fluent_id_must_be_str_lit(expr: &syn::Expr) -> Self { unreachable!() 
-
-
-
-
-}
-
-    #[cfg(feature = "fluent")]
-    pub fn fluent_id_not_found(paren: &syn::token::Paren) -> Self { unreachable!() 
-
-
-
-
-}
-
-    #[cfg(feature = "fluent")]
-    pub fn fluent_allow_arg(expr: &syn::Expr) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+    
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
 
     pub fn literal_only(span: impl Spanned) -> Self {
         Self::new(span.span(), "Allow literal only.")

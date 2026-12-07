@@ -33,11 +33,11 @@ pub enum Mutability {
 
 impl Mutability {
 
-    /// Is this variable?
-    #[inline]
-    pub fn is_var(&self) -> bool {
-        *self == Self::Var
-    }
+    
+
+
+
+
 }
 
 /// Indicator of whether a type is final or not.
@@ -1276,17 +1276,17 @@ impl From<RefType> for StorageType {
 }
 
 impl StorageType {
-    /// Is this an `i8`?
-    #[inline]
-    pub fn is_i8(&self) -> bool {
-        matches!(self, Self::I8)
-    }
+    
 
-    /// Is this an `i16`?
-    #[inline]
-    pub fn is_i16(&self) -> bool {
-        matches!(self, Self::I16)
-    }
+
+
+
+
+    
+
+
+
+
 
 
     /// Get this storage type's underlying value type, if any.

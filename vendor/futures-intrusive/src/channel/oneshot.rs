@@ -317,21 +317,7 @@ mod if_alloc {
 }
         }
 
-        /// Creates a new oneshot channel which can be used to exchange values
-        /// of type `T` between concurrent tasks.
-        /// The ends of the Channel are represented through
-        /// the returned Sender and Receiver.
-        ///
-        /// As soon es either the senders or receivers is closed, the channel
-        /// itself will be closed.
-        pub fn generic_oneshot_channel<MutexType, T>() -> (
-            GenericOneshotSender<MutexType, T>,
-            GenericOneshotReceiver<MutexType, T>,
-        )
-        where
-            MutexType: RawMutex,
-            T: Send,
-        { unreachable!() 
+        
 
 
 
@@ -343,7 +329,21 @@ mod if_alloc {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         impl<MutexType, T> GenericOneshotSender<MutexType, T>
         where
@@ -380,29 +380,29 @@ mod if_alloc {
         mod if_std {
             use super::*;
 
-            /// A [`GenericOneshotSender`] implementation backed by [`parking_lot`].
-            pub type OneshotSender<T> =
-                GenericOneshotSender<parking_lot::RawMutex, T>;
-            /// A [`GenericOneshotReceiver`] implementation backed by [`parking_lot`].
-            pub type OneshotReceiver<T> =
-                GenericOneshotReceiver<parking_lot::RawMutex, T>;
+            
 
-            /// Creates a new oneshot channel.
-            ///
-            /// Refer to [`generic_oneshot_channel`] for details.
-            ///
-            /// Example for creating a channel to transmit an integer value:
-            ///
-            /// ```
-            /// # use futures_intrusive::channel::shared::oneshot_channel;
-            /// let (sender, receiver) = oneshot_channel::<i32>();
-            /// ```
-            pub fn oneshot_channel<T>() -> (OneshotSender<T>, OneshotReceiver<T>)
-            where
-                T: Send,
-            { unreachable!() 
 
-}
+            
+
+
+
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         }
 
         #[cfg(feature = "std")]

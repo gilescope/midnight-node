@@ -1710,9 +1710,7 @@ impl<T: Clone, A: Allocator + Clone> RawTable<T, A> {
 
 }
 
-    /// Variant of `clone_from` to use when a hasher is available.
-    #[cfg(feature = "raw")]
-    pub fn clone_from_with_hasher(&mut self, source: &Self, hasher: impl Fn(&T) -> u64) { unreachable!() 
+    
 
 
 
@@ -1752,7 +1750,9 @@ impl<T: Clone, A: Allocator + Clone> RawTable<T, A> {
 
 
 
-}
+
+
+
 }
 
 impl<T, A: Allocator + Clone + Default> Default for RawTable<T, A> {

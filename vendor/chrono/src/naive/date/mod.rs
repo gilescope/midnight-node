@@ -203,18 +203,18 @@ impl NaiveDate {
         }
     }
 
-    /// Makes a new `NaiveDate` from the [ordinal date](#ordinal-date)
-    /// (year and day of the year).
-    ///
-    /// # Panics
-    ///
-    /// Panics if the specified ordinal day does not exist, on invalid values for `ordinal`, or if
-    /// `year` is out of range for `NaiveDate`.
-    #[deprecated(since = "0.4.23", note = "use `from_yo_opt()` instead")]
-    #[must_use]
-    pub const fn from_yo(year: i32, ordinal: u32) -> NaiveDate {
-        expect(NaiveDate::from_yo_opt(year, ordinal), "invalid or out-of-range date")
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
 
     /// Makes a new `NaiveDate` from the [ordinal date](#ordinal-date)
     /// (year and day of the year).
@@ -247,19 +247,19 @@ impl NaiveDate {
         NaiveDate::from_ordinal_and_flags(year, ordinal, flags)
     }
 
-    /// Makes a new `NaiveDate` from the [ISO week date](#week-date)
-    /// (year, week number and day of the week).
-    /// The resulting `NaiveDate` may have a different year from the input year.
-    ///
-    /// # Panics
-    ///
-    /// Panics if the specified week does not exist in that year, on invalid values for `week`, or
-    /// if the resulting date is out of range for `NaiveDate`.
-    #[deprecated(since = "0.4.23", note = "use `from_isoywd_opt()` instead")]
-    #[must_use]
-    pub const fn from_isoywd(year: i32, week: u32, weekday: Weekday) -> NaiveDate {
-        expect(NaiveDate::from_isoywd_opt(year, week, weekday), "invalid or out-of-range date")
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Makes a new `NaiveDate` from the [ISO week date](#week-date)
     /// (year, week number and day of the week).
@@ -339,18 +339,18 @@ impl NaiveDate {
         NaiveDate::from_ordinal_and_flags(year, ordinal, flags)
     }
 
-    /// Makes a new `NaiveDate` from a day's number in the proleptic Gregorian calendar, with
-    /// January 1, 1 being day 1.
-    ///
-    /// # Panics
-    ///
-    /// Panics if the date is out of range.
-    #[deprecated(since = "0.4.23", note = "use `from_num_days_from_ce_opt()` instead")]
-    #[inline]
-    #[must_use]
-    pub const fn from_num_days_from_ce(days: i32) -> NaiveDate {
-        expect(NaiveDate::from_num_days_from_ce_opt(days), "out-of-range date")
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
 
     /// Makes a new `NaiveDate` from a day's number in the proleptic Gregorian calendar, with
     /// January 1, 1 being day 1.
@@ -384,34 +384,34 @@ impl NaiveDate {
         NaiveDate::from_ordinal_and_flags(year_div_400 * 400 + year_mod_400 as i32, ordinal, flags)
     }
 
-    /// Makes a new `NaiveDate` from a day's number in the proleptic Gregorian calendar, with
-    /// January 1, 1970 being day 0.
-    ///
-    /// # Errors
-    ///
-    /// Returns `None` if the date is out of range.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use chrono::NaiveDate;
-    ///
-    /// let from_ndays_opt = NaiveDate::from_epoch_days;
-    /// let from_ymd = |y, m, d| NaiveDate::from_ymd_opt(y, m, d).unwrap();
-    ///
-    /// assert_eq!(from_ndays_opt(-719_162), Some(from_ymd(1, 1, 1)));
-    /// assert_eq!(from_ndays_opt(1), Some(from_ymd(1970, 1, 2)));
-    /// assert_eq!(from_ndays_opt(0), Some(from_ymd(1970, 1, 1)));
-    /// assert_eq!(from_ndays_opt(-1), Some(from_ymd(1969, 12, 31)));
-    /// assert_eq!(from_ndays_opt(13036), Some(from_ymd(2005, 9, 10)));
-    /// assert_eq!(from_ndays_opt(100_000_000), None);
-    /// assert_eq!(from_ndays_opt(-100_000_000), None);
-    /// ```
-    #[must_use]
-    pub const fn from_epoch_days(days: i32) -> Option<NaiveDate> {
-        let ce_days = try_opt!(days.checked_add(UNIX_EPOCH_DAY as i32));
-        NaiveDate::from_num_days_from_ce_opt(ce_days)
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Makes a new `NaiveDate` by counting the number of occurrences of a particular day-of-week
     /// since the beginning of the given month. For instance, if you want the 2nd Friday of March
@@ -687,20 +687,20 @@ impl NaiveDate {
         NaiveDateTime::new(*self, time)
     }
 
-    /// Makes a new `NaiveDateTime` from the current date, hour, minute and second.
-    ///
-    /// No [leap second](./struct.NaiveTime.html#leap-second-handling) is allowed here;
-    /// use `NaiveDate::and_hms_*` methods with a subsecond parameter instead.
-    ///
-    /// # Panics
-    ///
-    /// Panics on invalid hour, minute and/or second.
-    #[deprecated(since = "0.4.23", note = "use `and_hms_opt()` instead")]
-    #[inline]
-    #[must_use]
-    pub const fn and_hms(&self, hour: u32, min: u32, sec: u32) -> NaiveDateTime {
-        expect(self.and_hms_opt(hour, min, sec), "invalid time")
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Makes a new `NaiveDateTime` from the current date, hour, minute and second.
     ///
@@ -729,20 +729,20 @@ impl NaiveDate {
         Some(self.and_time(time))
     }
 
-    /// Makes a new `NaiveDateTime` from the current date, hour, minute, second and millisecond.
-    ///
-    /// The millisecond part is allowed to exceed 1,000 in order to represent a [leap second](
-    /// ./struct.NaiveTime.html#leap-second-handling), but only when `sec == 59`.
-    ///
-    /// # Panics
-    ///
-    /// Panics on invalid hour, minute, second and/or millisecond.
-    #[deprecated(since = "0.4.23", note = "use `and_hms_milli_opt()` instead")]
-    #[inline]
-    #[must_use]
-    pub const fn and_hms_milli(&self, hour: u32, min: u32, sec: u32, milli: u32) -> NaiveDateTime {
-        expect(self.and_hms_milli_opt(hour, min, sec, milli), "invalid time")
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Makes a new `NaiveDateTime` from the current date, hour, minute, second and millisecond.
     ///
@@ -779,34 +779,34 @@ impl NaiveDate {
         Some(self.and_time(time))
     }
 
-    /// Makes a new `NaiveDateTime` from the current date, hour, minute, second and microsecond.
-    ///
-    /// The microsecond part is allowed to exceed 1,000,000 in order to represent a [leap second](
-    /// ./struct.NaiveTime.html#leap-second-handling), but only when `sec == 59`.
-    ///
-    /// # Panics
-    ///
-    /// Panics on invalid hour, minute, second and/or microsecond.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use chrono::{Datelike, NaiveDate, NaiveDateTime, Timelike, Weekday};
-    ///
-    /// let d = NaiveDate::from_ymd_opt(2015, 6, 3).unwrap();
-    ///
-    /// let dt: NaiveDateTime = d.and_hms_micro_opt(12, 34, 56, 789_012).unwrap();
-    /// assert_eq!(dt.year(), 2015);
-    /// assert_eq!(dt.weekday(), Weekday::Wed);
-    /// assert_eq!(dt.second(), 56);
-    /// assert_eq!(dt.nanosecond(), 789_012_000);
-    /// ```
-    #[deprecated(since = "0.4.23", note = "use `and_hms_micro_opt()` instead")]
-    #[inline]
-    #[must_use]
-    pub const fn and_hms_micro(&self, hour: u32, min: u32, sec: u32, micro: u32) -> NaiveDateTime {
-        expect(self.and_hms_micro_opt(hour, min, sec, micro), "invalid time")
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Makes a new `NaiveDateTime` from the current date, hour, minute, second and microsecond.
     ///
@@ -843,20 +843,20 @@ impl NaiveDate {
         Some(self.and_time(time))
     }
 
-    /// Makes a new `NaiveDateTime` from the current date, hour, minute, second and nanosecond.
-    ///
-    /// The nanosecond part is allowed to exceed 1,000,000,000 in order to represent a [leap second](
-    /// ./struct.NaiveTime.html#leap-second-handling), but only when `sec == 59`.
-    ///
-    /// # Panics
-    ///
-    /// Panics on invalid hour, minute, second and/or nanosecond.
-    #[deprecated(since = "0.4.23", note = "use `and_hms_nano_opt()` instead")]
-    #[inline]
-    #[must_use]
-    pub const fn and_hms_nano(&self, hour: u32, min: u32, sec: u32, nano: u32) -> NaiveDateTime {
-        expect(self.and_hms_nano_opt(hour, min, sec, nano), "invalid time")
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Makes a new `NaiveDateTime` from the current date, hour, minute, second and nanosecond.
     ///
@@ -1267,67 +1267,67 @@ impl NaiveDate {
 
 }
 
-    /// Returns an iterator that steps by days across all representable dates.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use chrono::NaiveDate;
-    ///
-    /// let expected = [
-    ///     NaiveDate::from_ymd_opt(2016, 2, 27).unwrap(),
-    ///     NaiveDate::from_ymd_opt(2016, 2, 28).unwrap(),
-    ///     NaiveDate::from_ymd_opt(2016, 2, 29).unwrap(),
-    ///     NaiveDate::from_ymd_opt(2016, 3, 1).unwrap(),
-    /// ];
-    ///
-    /// let mut count = 0;
-    /// for (idx, d) in NaiveDate::from_ymd_opt(2016, 2, 27).unwrap().iter_days().take(4).enumerate() {
-    ///     assert_eq!(d, expected[idx]);
-    ///     count += 1;
-    /// }
-    /// assert_eq!(count, 4);
-    ///
-    /// for d in NaiveDate::from_ymd_opt(2016, 3, 1).unwrap().iter_days().rev().take(4) {
-    ///     count -= 1;
-    ///     assert_eq!(d, expected[count]);
-    /// }
-    /// ```
-    #[inline]
-    pub const fn iter_days(&self) -> NaiveDateDaysIterator {
-        NaiveDateDaysIterator { value: *self }
-    }
+    
 
-    /// Returns an iterator that steps by weeks across all representable dates.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use chrono::NaiveDate;
-    ///
-    /// let expected = [
-    ///     NaiveDate::from_ymd_opt(2016, 2, 27).unwrap(),
-    ///     NaiveDate::from_ymd_opt(2016, 3, 5).unwrap(),
-    ///     NaiveDate::from_ymd_opt(2016, 3, 12).unwrap(),
-    ///     NaiveDate::from_ymd_opt(2016, 3, 19).unwrap(),
-    /// ];
-    ///
-    /// let mut count = 0;
-    /// for (idx, d) in NaiveDate::from_ymd_opt(2016, 2, 27).unwrap().iter_weeks().take(4).enumerate() {
-    ///     assert_eq!(d, expected[idx]);
-    ///     count += 1;
-    /// }
-    /// assert_eq!(count, 4);
-    ///
-    /// for d in NaiveDate::from_ymd_opt(2016, 3, 19).unwrap().iter_weeks().rev().take(4) {
-    ///     count -= 1;
-    ///     assert_eq!(d, expected[count]);
-    /// }
-    /// ```
-    #[inline]
-    pub const fn iter_weeks(&self) -> NaiveDateWeeksIterator {
-        NaiveDateWeeksIterator { value: *self }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Returns the [`NaiveWeek`] that the date belongs to, starting with the [`Weekday`]
     /// specified.
@@ -1412,22 +1412,22 @@ impl NaiveDate {
         ndays + self.ordinal() as i32
     }
 
-    /// Counts the days in the proleptic Gregorian calendar, with January 1, Year 1970 as day 0.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use chrono::NaiveDate;
-    ///
-    /// let from_ymd = |y, m, d| NaiveDate::from_ymd_opt(y, m, d).unwrap();
-    ///
-    /// assert_eq!(from_ymd(1, 1, 1).to_epoch_days(), -719162);
-    /// assert_eq!(from_ymd(1970, 1, 1).to_epoch_days(), 0);
-    /// assert_eq!(from_ymd(2005, 9, 10).to_epoch_days(), 13036);
-    /// ```
-    pub const fn to_epoch_days(&self) -> i32 {
-        self.num_days_from_ce() - UNIX_EPOCH_DAY as i32
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Create a new `NaiveDate` from a raw year-ordinal-flags `i32`.
     ///

@@ -94,11 +94,11 @@ const EOF: u16 = u16::max_value();
 pub struct AmbiguousLanguages([bool; language::MAX_NB_LANGUAGES]);
 
 impl AmbiguousLanguages {
-	/// Presents the possible languages in the form of a slice of booleans
-	/// that correspond to the occurrences in [Language::ALL].
-	pub fn as_bools(&self) -> &[bool; language::MAX_NB_LANGUAGES] {
-		&self.0
-	}
+	
+
+
+
+
 
 	/// An iterator over the possible languages.
 	pub fn iter(&self) -> impl Iterator<Item = Language> + '_ {

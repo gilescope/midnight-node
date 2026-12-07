@@ -367,8 +367,8 @@ impl StatementsForAccount {
 
 }
 
-/// Default number of concurrent workers for statement validation.
-pub const DEFAULT_NETWORK_WORKERS: usize = 1;
+
+
 
 /// Default maximum statements per second per peer before rate limiting kicks in.
 pub use sc_network_statement::config::DEFAULT_STATEMENTS_PER_SECOND as DEFAULT_RATE_LIMIT;

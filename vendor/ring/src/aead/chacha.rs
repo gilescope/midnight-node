@@ -177,19 +177,19 @@ impl Counter {
         Self([ctr, n0, n1, n2])
     }
 
-    /// This is "less safe" because it hands off management of the counter to
-    /// the caller.
-    #[cfg(any(
-        test,
-        not(any(
-            all(target_arch = "aarch64", target_endian = "little"),
-            all(target_arch = "arm", target_endian = "little"),
-            target_arch = "x86_64"
-        ))
-    ))]
-    fn into_words_less_safe(self) -> [u32; 4] {
-        self.0
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub const KEY_LEN: usize = 32;

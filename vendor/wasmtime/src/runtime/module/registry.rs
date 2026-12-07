@@ -117,14 +117,14 @@ impl ModuleRegistry {
             .unwrap())
     }
 
-    /// Registers a new component with the registry.
-    ///
-    /// Returns an error if `component` was not compiled by `engine`.
-    #[cfg(feature = "component-model")]
-    pub fn register_component(&mut self, component: &Component, engine: &Engine) -> Result<()> { unreachable!() 
+    
 
 
-}
+
+
+
+
+
 
     /// Registers a new module or component with the registry.
     ///

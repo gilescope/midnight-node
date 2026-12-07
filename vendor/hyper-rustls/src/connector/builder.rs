@@ -96,14 +96,7 @@ impl ConnectorBuilder<WantsTlsConfig> {
 
 }
 
-    /// Shorthand for using a custom [`CryptoProvider`] and the platform verifier.
-    ///
-    /// See [`ConfigBuilderExt::with_platform_verifier()`].
-    #[cfg(feature = "rustls-platform-verifier")]
-    pub fn with_provider_and_platform_verifier(
-        self,
-        provider: impl Into<Arc<CryptoProvider>>,
-    ) -> std::io::Result<ConnectorBuilder<WantsSchemes>> { unreachable!() 
+    
 
 
 
@@ -111,7 +104,14 @@ impl ConnectorBuilder<WantsTlsConfig> {
 
 
 
-}
+
+
+
+
+
+
+
+
 
     /// Shorthand for using rustls' default crypto provider and safe defaults, with
     /// native roots.
@@ -129,14 +129,7 @@ impl ConnectorBuilder<WantsTlsConfig> {
 
 }
 
-    /// Shorthand for using a custom [`CryptoProvider`] and native roots
-    ///
-    /// See [`ConfigBuilderExt::with_native_roots`]
-    #[cfg(feature = "rustls-native-certs")]
-    pub fn with_provider_and_native_roots(
-        self,
-        provider: impl Into<Arc<CryptoProvider>>,
-    ) -> std::io::Result<ConnectorBuilder<WantsSchemes>> { unreachable!() 
+    
 
 
 
@@ -144,7 +137,14 @@ impl ConnectorBuilder<WantsTlsConfig> {
 
 
 
-}
+
+
+
+
+
+
+
+
 
     /// Shorthand for using rustls' default crypto provider and its
     /// safe defaults.

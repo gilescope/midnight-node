@@ -4273,50 +4273,7 @@ impl<'map, 'key, K, Q: ?Sized, V, S, A: Allocator> VacantEntryRef<'map, 'key, K,
 
 }
 
-    /// Sets the key and value of the entry and returns an [`OccupiedEntry`],
-    /// without checking the equivalence of the key.
-    ///
-    /// See [`insert_entry_with_key`](Self::insert_entry_with_key) for more information.
-    ///
-    /// # Safety
-    ///
-    /// This operation is safe if the keys are equivalent.
-    ///
-    /// Additionally, this operation (and following operations) are guaranteed
-    /// to not violate memory safety.
-    ///
-    /// However this operation is still unsafe because the resulting `HashMap`
-    /// may be passed to unsafe code which does expect the map to behave
-    /// correctly. If the map has keys at unexpected positions inside it,
-    /// future operations may panic, loop forever, or return unexpected results,
-    /// potentially violating memory safety.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use hashbrown::hash_map::EntryRef;
-    /// use hashbrown::HashMap;
-    ///
-    /// let mut map = HashMap::<(String, String), char>::new();
-    /// let k = ("c".to_string(), "C".to_string());
-    /// let r = match map.entry_ref(&k) {
-    ///   // SAFETY: We trust the `Clone` implementation to return an equivalent key
-    ///   EntryRef::Vacant(r) => unsafe { r.insert_entry_with_key_unchecked(k.clone(), 'c') },
-    ///   // In this branch we avoid the clone.
-    ///   EntryRef::Occupied(r) => r,
-    /// };
-    /// assert_eq!(r.get(), &'c');
-    /// ```
-    #[cfg_attr(feature = "inline-more", inline)]
-    pub unsafe fn insert_entry_with_key_unchecked(
-        self,
-        key: K,
-        value: V,
-    ) -> OccupiedEntry<'map, K, V, S, A>
-    where
-        K: Hash,
-        S: BuildHasher,
-    { unreachable!() 
+    
 
 
 
@@ -4327,7 +4284,50 @@ impl<'map, 'key, K, Q: ?Sized, V, S, A: Allocator> VacantEntryRef<'map, 'key, K,
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 }
 

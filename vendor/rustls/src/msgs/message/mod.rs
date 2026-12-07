@@ -178,12 +178,12 @@ impl Message<'_> {
 
 }
 
-    #[cfg(test)]
-    pub(crate) fn into_wire_bytes(self) -> Vec<u8> {
-        PlainMessage::from(self)
-            .into_unencrypted_opaque()
-            .encode()
-    }
+    
+
+
+
+
+
 }
 
 impl TryFrom<PlainMessage> for Message<'static> {

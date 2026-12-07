@@ -54,10 +54,7 @@ pub enum SubArchitecture {
 }
 
 impl Architecture {
-    /// The size of an address value for this architecture.
-    ///
-    /// Returns `None` for unknown architectures.
-    pub fn address_size(self) -> Option<AddressSize> { unreachable!() 
+    
 
 
 
@@ -96,7 +93,10 @@ impl Architecture {
 
 
 
-}
+
+
+
+
 }
 
 /// The size of an address value for an architecture.

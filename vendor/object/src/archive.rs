@@ -8,13 +8,13 @@ use crate::pod::Pod;
 /// File identification bytes stored at the beginning of the file.
 pub const MAGIC: [u8; 8] = *b"!<arch>\n";
 
-/// File identification bytes at the beginning of AIX big archive.
-pub const AIX_BIG_MAGIC: [u8; 8] = *b"<bigaf>\n";
 
-/// File identification bytes stored at the beginning of a thin archive.
-///
-/// A thin archive only contains a symbol table and file names.
-pub const THIN_MAGIC: [u8; 8] = *b"!<thin>\n";
+
+
+
+
+
+
 
 /// The terminator for each archive member header.
 pub const TERMINATOR: [u8; 2] = *b"`\n";

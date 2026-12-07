@@ -158,15 +158,15 @@ mod markdown {
 
 
 }
-        fn endline(&mut self) { unreachable!() 
+        
 
 
 
-}
-        fn new_paragraph(&mut self) { unreachable!() 
+
+        
 
 
-}
+
 
         fn write_fmt(&mut self, arguments: fmt::Arguments<'_>) { unreachable!() 
 
@@ -181,30 +181,30 @@ mod markdown {
 
 }
 
-        fn start_link(&mut self, dest_url: pulldown_cmark::CowStr<'_>) { unreachable!() 
-
-}
-        fn end_link(&mut self) { unreachable!() 
-
-}
-
-        fn start_style(&mut self, style: Style) { unreachable!() 
+        
 
 
-}
-        fn end_style(&mut self, style: Style) { unreachable!() 
+        
 
 
 
+        
 
 
-}
+
+        
+
+
+
+
+
+
 
         fn reset(&mut self) { unreachable!() 
 
 }
 
-        fn apply_styles(&mut self) { unreachable!() 
+        
 
 
 
@@ -212,7 +212,7 @@ mod markdown {
 
 
 
-}
+
 
         fn remove_prefix(&mut self, quote_prefix: &str) { unreachable!() 
 

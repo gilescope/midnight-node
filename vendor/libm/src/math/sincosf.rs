@@ -17,11 +17,11 @@
 use super::{k_cosf, k_sinf, rem_pio2f};
 
 /* Small multiples of pi/2 rounded to double precision. */
-const PI_2: f64 = 0.5 * 3.1415926535897931160E+00;
-const S1PIO2: f64 = 1.0 * PI_2; /* 0x3FF921FB, 0x54442D18 */
-const S2PIO2: f64 = 2.0 * PI_2; /* 0x400921FB, 0x54442D18 */
-const S3PIO2: f64 = 3.0 * PI_2; /* 0x4012D97C, 0x7F3321D2 */
-const S4PIO2: f64 = 4.0 * PI_2; /* 0x401921FB, 0x54442D18 */
+
+ /* 0x3FF921FB, 0x54442D18 */
+ /* 0x400921FB, 0x54442D18 */
+ /* 0x4012D97C, 0x7F3321D2 */
+ /* 0x401921FB, 0x54442D18 */
 
 /// Both the sine and cosine of `x` (f32).
 ///

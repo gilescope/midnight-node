@@ -216,18 +216,18 @@ where
     Ok(e.into_writer())
 }
 
-/// Encode a type implementing [`Encode`] and return the encoded byte vector.
-///
-/// *Requires feature* `"alloc"`.
-#[cfg(feature = "alloc")]
-pub fn to_vec_with<C, T>(x: T, ctx: &mut C) -> Result<Vec<u8>, encode::Error<Infallible>>
-where
-    T: Encode<C>
-{ unreachable!() 
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
 /// Display the given CBOR bytes in [diagnostic notation][1].
 ///
@@ -273,5 +273,5 @@ where
 
 
 // Ensure we can safely cast a `usize` to a `u64`.
-const __USIZE_FITS_INTO_U64: () =
-    assert!(core::mem::size_of::<usize>() <= core::mem::size_of::<u64>());
+
+

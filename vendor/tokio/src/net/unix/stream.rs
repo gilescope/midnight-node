@@ -963,10 +963,10 @@ impl UnixStream {
         self.io.peer_addr().map(SocketAddr)
     }
 
-    /// Returns effective credentials of the process which called `connect` or `pair`.
-    pub fn peer_cred(&self) -> io::Result<UCred> {
-        ucred::get_peer_cred(self)
-    }
+    
+
+
+
 
     /// Returns the value of the `SO_ERROR` option.
     pub fn take_error(&self) -> io::Result<Option<io::Error>> {

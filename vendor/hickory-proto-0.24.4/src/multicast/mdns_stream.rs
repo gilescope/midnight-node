@@ -139,20 +139,20 @@ impl MdnsStream {
 
 }
 
-    /// On Windows, unlike all Unix variants, it is improper to bind to the multicast address
-    ///
-    /// see https://msdn.microsoft.com/en-us/library/windows/desktop/ms737550(v=vs.85).aspx
-    #[cfg(windows)]
-    #[cfg_attr(docsrs, doc(cfg(windows)))]
-    fn bind_multicast(socket: &Socket, multicast_addr: &SocketAddr) -> io::Result<()> {
-        let multicast_addr = match *multicast_addr {
-            SocketAddr::V4(addr) => SocketAddr::new(Ipv4Addr::new(0, 0, 0, 0).into(), addr.port()),
-            SocketAddr::V6(addr) => {
-                SocketAddr::new(Ipv6Addr::new(0, 0, 0, 0, 0, 0, 0, 0).into(), addr.port())
-            }
-        };
-        socket.bind(&socket2::SockAddr::from(multicast_addr))
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     
 

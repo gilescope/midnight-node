@@ -336,36 +336,36 @@ impl Handle {
         waker_list.wake_all();
     }
 
-    #[cfg(all(tokio_unstable, feature = "rt-multi-thread"))]
-    pub(crate) fn process_at_time_alt(
-        &self,
-        wheel: &mut time_alt::Wheel,
-        mut now: u64,
-        wake_queue: &mut time_alt::WakeQueue,
-    ) {
-        if now < wheel.elapsed() {
-            // Time went backwards! This normally shouldn't happen as the Rust language
-            // guarantees that an Instant is monotonic, but can happen when running
-            // Linux in a VM on a Windows host due to std incorrectly trusting the
-            // hardware clock to be monotonic.
-            //
-            // See <https://github.com/tokio-rs/tokio/issues/3619> for more information.
-            now = wheel.elapsed();
-        }
+    
 
-        wheel.take_expired(now, wake_queue);
-    }
 
-    #[cfg(all(tokio_unstable, feature = "rt-multi-thread"))]
-    pub(crate) fn shutdown_alt(&self, wheel: &mut time_alt::Wheel) {
-        // self.is_shutdown.store(true, Ordering::SeqCst);
-        // Advance time forward to the end of time.
-        // This will ensure that all timers are fired.
-        let max_tick = u64::MAX;
-        let mut wake_queue = time_alt::WakeQueue::new();
-        self.process_at_time_alt(wheel, max_tick, &mut wake_queue);
-        wake_queue.wake_all();
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
 
     /// Removes a registered timer from the driver.
     ///

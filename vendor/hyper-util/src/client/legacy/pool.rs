@@ -850,7 +850,7 @@ mod tests {
     #[derive(Clone, Debug, PartialEq, Eq, Hash)]
     struct KeyImpl(http::uri::Scheme, http::uri::Authority);
 
-    type KeyTuple = (http::uri::Scheme, http::uri::Authority);
+    
 
     /// Test unique reservations.
     #[derive(Debug, PartialEq, Eq)]

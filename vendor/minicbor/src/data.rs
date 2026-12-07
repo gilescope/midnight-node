@@ -365,11 +365,11 @@ impl<const N: u64, T> DerefMut for Tagged<N, T> {
 #[derive(Debug, Copy, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Int { neg: bool, val: u64 }
 
-/// Max. CBOR integer value (2<sup>64</sup> - 1).
-pub const MAX_INT: Int = Int { neg: false, val: u64::MAX };
 
-/// Min. CBOR integer value (-2<sup>64</sup>).
-pub const MIN_INT: Int = Int { neg: true, val: u64::MAX };
+
+
+
+
 
 impl Int {
 

@@ -1124,13 +1124,13 @@ pub(crate) mod tests {
 	};
 
 	impl<B: super::Block, AuthorityId: AuthorityIdBound> PersistedState<B, AuthorityId> {
-		pub fn active_round(&self) -> Result<&Rounds<B, AuthorityId>, Error> {
-			self.voting_oracle.active_rounds()
-		}
+		
 
-		pub fn best_grandpa_number(&self) -> NumberFor<B> {
-			*self.voting_oracle.best_grandpa_block_header.number()
-		}
+
+
+		
+
+
 	}
 
 	impl<B: super::Block> VoterOracle<B, ecdsa_crypto::AuthorityId> {

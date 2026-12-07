@@ -428,10 +428,10 @@ mod heapless_vec {
 
 #[cfg(feature = "use-std")]
 mod std_vec {
-    /// The `StdVec` flavor is a wrapper type around a `std::vec::Vec`.
-    ///
-    /// This type is only available when the (non-default) `use-std` feature is active
-    pub type StdVec = super::alloc_vec::AllocVec;
+    
+
+
+
 }
 
 #[cfg(feature = "alloc")]

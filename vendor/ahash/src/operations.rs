@@ -65,19 +65,19 @@ pub(crate) fn shuffle(a: u128) -> u128 {
     }
 }
 
-#[allow(unused)] //not used by fallback
-#[inline(always)]
-pub(crate) fn add_and_shuffle(a: u128, b: u128) -> u128 {
-    let sum = add_by_64s(a.convert(), b.convert());
-    shuffle(sum.convert())
-}
 
-#[allow(unused)] //not used by fallback
-#[inline(always)]
-pub(crate) fn shuffle_and_add(base: u128, to_add: u128) -> u128 {
-    let shuffled: [u64; 2] = shuffle(base).convert();
-    add_by_64s(shuffled, to_add.convert()).convert()
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(all(any(target_arch = "x86", target_arch = "x86_64"), target_feature = "sse2", not(miri)))]
 #[inline(always)]

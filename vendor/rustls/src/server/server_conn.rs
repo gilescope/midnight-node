@@ -1000,10 +1000,10 @@ impl EarlyDataState {
         };
     }
 
-    #[cfg(feature = "std")]
-    fn was_accepted(&self) -> bool { unreachable!() 
+    
 
-}
+
+
 
     pub(super) fn was_rejected(&self) -> bool {
         matches!(self, Self::Rejected)

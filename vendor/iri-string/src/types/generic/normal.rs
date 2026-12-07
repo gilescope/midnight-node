@@ -228,48 +228,7 @@ impl<S: Spec> RiStr<S> {
 
 #[cfg(feature = "alloc")]
 impl<S: Spec> RiString<S> {
-    /// Splits the IRI into an absolute IRI part and a fragment part.
-    ///
-    /// A leading `#` character is truncated if the fragment part exists.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use std::convert::TryFrom;
-    /// # use iri_string::{spec::IriSpec, types::{IriFragmentString, IriString}, validate::Error};
-    /// let iri = "foo://bar/baz?qux=quux#corge".parse::<IriString>()?;
-    /// let (absolute, fragment) = iri.into_absolute_and_fragment();
-    /// let fragment_expected = IriFragmentString::try_from("corge".to_owned())
-    ///     .map_err(|e| e.validation_error())?;
-    /// assert_eq!(absolute, "foo://bar/baz?qux=quux");
-    /// assert_eq!(fragment, Some(fragment_expected));
-    /// # Ok::<_, Error>(())
-    ///
-    /// ```
-    ///
-    /// ```
-    /// use std::convert::TryFrom;
-    /// # use iri_string::{spec::IriSpec, types::{IriFragmentString, IriString}, validate::Error};
-    /// let iri = "foo://bar/baz?qux=quux#".parse::<IriString>()?;
-    /// let (absolute, fragment) = iri.into_absolute_and_fragment();
-    /// let fragment_expected = IriFragmentString::try_from("".to_owned())
-    ///     .map_err(|e| e.validation_error())?;
-    /// assert_eq!(absolute, "foo://bar/baz?qux=quux");
-    /// assert_eq!(fragment, Some(fragment_expected));
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// ```
-    /// use std::convert::TryFrom;
-    /// # use iri_string::{spec::IriSpec, types::IriString, validate::Error};
-    /// let iri = "foo://bar/baz?qux=quux".parse::<IriString>()?;
-    /// let (absolute, fragment) = iri.into_absolute_and_fragment();
-    /// assert_eq!(absolute, "foo://bar/baz?qux=quux");
-    /// assert_eq!(fragment, None);
-    /// # Ok::<_, Error>(())
-    /// ```
-    #[must_use]
-    pub fn into_absolute_and_fragment(self) -> (RiAbsoluteString<S>, Option<RiFragmentString<S>>) { unreachable!() 
+    
 
 
 
@@ -290,29 +249,6 @@ impl<S: Spec> RiString<S> {
 
 
 
-}
-
-    /// Strips the fragment part if exists, and returns an [`RiAbsoluteString`].
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use iri_string::{spec::IriSpec, types::IriString, validate::Error};
-    /// let iri = "foo://bar/baz?qux=quux#corge".parse::<IriString>()?;
-    /// assert_eq!(iri.into_absolute(), "foo://bar/baz?qux=quux");
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// ```
-    /// # use iri_string::{spec::IriSpec, types::IriString, validate::Error};
-    /// let iri = "foo://bar/baz?qux=quux".parse::<IriString>()?;
-    /// assert_eq!(iri.into_absolute(), "foo://bar/baz?qux=quux");
-    /// # Ok::<_, Error>(())
-    /// ```
-    ///
-    /// [`RiAbsoluteString`]: struct.RiAbsoluteString.html
-    #[must_use]
-    pub fn into_absolute(self) -> RiAbsoluteString<S> { unreachable!() 
 
 
 
@@ -322,7 +258,71 @@ impl<S: Spec> RiString<S> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Sets the fragment part to the given string.
     ///

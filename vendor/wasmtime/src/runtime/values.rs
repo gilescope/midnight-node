@@ -94,23 +94,23 @@ impl Val {
         Val::FuncRef(None)
     }
 
-    /// Returns the null function reference value.
-    ///
-    /// The return value has type `(ref null extern)` aka `nullexternref` and is
-    /// a subtype of all external references.
-    #[inline]
-    pub const fn null_extern_ref() -> Val {
-        Val::ExternRef(None)
-    }
+    
 
-    /// Returns the null function reference value.
-    ///
-    /// The return value has type `(ref null any)` aka `nullref` and is a
-    /// subtype of all internal references.
-    #[inline]
-    pub const fn null_any_ref() -> Val {
-        Val::AnyRef(None)
-    }
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
 
     /// Returns the default value for the given type, if any exists.
     ///

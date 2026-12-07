@@ -80,11 +80,11 @@ impl<const N: usize, const PREFIX: bool> Buffer<N, PREFIX> {
         self.const_format_inner::<false>(array)
     }
 
-    /// Print an array of bytes into this buffer.
-    #[inline]
-    pub const fn const_format_upper(self, array: &[u8; N]) -> Self {
-        self.const_format_inner::<true>(array)
-    }
+    
+
+
+
+
 
     /// Same as `encode_to_slice_inner`, but const-stable.
     const fn const_format_inner<const UPPER: bool>(mut self, array: &[u8; N]) -> Self {
@@ -106,44 +106,44 @@ impl<const N: usize, const PREFIX: bool> Buffer<N, PREFIX> {
         self.format_inner::<false>(array)
     }
 
-    /// Print an array of bytes into this buffer and return a reference to its
-    /// *upper* hex string representation within the buffer.
-    #[inline]
-    pub fn format_upper(&mut self, array: &[u8; N]) -> &mut str {
-        // length of array is guaranteed to be N.
-        self.format_inner::<true>(array)
-    }
+    
 
-    /// Print a slice of bytes into this buffer and return a reference to its
-    /// *lower* hex string representation within the buffer.
-    ///
-    /// # Panics
-    ///
-    /// If the slice is not exactly `N` bytes long.
-    #[track_caller]
-    #[inline]
-    pub fn format_slice<T: AsRef<[u8]>>(&mut self, slice: T) -> &mut str {
-        self.format_slice_inner::<false>(slice.as_ref())
-    }
 
-    /// Print a slice of bytes into this buffer and return a reference to its
-    /// *upper* hex string representation within the buffer.
-    ///
-    /// # Panics
-    ///
-    /// If the slice is not exactly `N` bytes long.
-    #[track_caller]
-    #[inline]
-    pub fn format_slice_upper<T: AsRef<[u8]>>(&mut self, slice: T) -> &mut str {
-        self.format_slice_inner::<true>(slice.as_ref())
-    }
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
 
     // Checks length
-    #[track_caller]
-    fn format_slice_inner<const UPPER: bool>(&mut self, slice: &[u8]) -> &mut str {
-        assert_eq!(slice.len(), N, "length mismatch");
-        self.format_inner::<UPPER>(slice)
-    }
+    
+
+
+
+
 
     // Doesn't check length
     #[inline]
@@ -206,19 +206,19 @@ impl<const N: usize, const PREFIX: bool> Buffer<N, PREFIX> {
         unsafe { &*self.as_ptr().cast::<[u8; LEN]>() }
     }
 
-    /// Returns a mutable reference the underlying stack-allocated byte array.
-    ///
-    /// # Panics
-    ///
-    /// If `LEN` does not equal `Self::LEN`.
-    ///
-    /// See [`as_byte_array`](Buffer::as_byte_array) for more information.
-    #[inline]
-    pub fn as_mut_byte_array<const LEN: usize>(&mut self) -> &mut [u8; LEN] {
-        maybe_const_assert!(LEN == Self::LEN, "`LEN` must be equal to `Self::LEN`");
-        // SAFETY: [u16; N] is layout-compatible with [u8; N * 2].
-        unsafe { &mut *self.as_mut_ptr().cast::<[u8; LEN]>() }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Returns a reference to the underlying bytes.
     #[inline]

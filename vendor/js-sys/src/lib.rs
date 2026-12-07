@@ -5850,24 +5850,24 @@ impl Number {
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MIN_SAFE_INTEGER)
     pub const MIN_SAFE_INTEGER: f64 = -9007199254740991.0;
-    /// The smallest positive representable number—that is, the positive number closest to zero
-    /// (without actually being zero).
-    ///
-    /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MIN_VALUE)
-    // Cannot use f64::MIN_POSITIVE since that is the smallest **normal** positive number.
-    pub const MIN_VALUE: f64 = 5E-324;
+    
+
+
+
+
+
     /// Special "Not a Number" value.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/NaN)
     pub const NAN: f64 = f64::NAN;
-    /// Special value representing negative infinity. Returned on overflow.
-    ///
-    /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/NEGATIVE_INFINITY)
-    pub const NEGATIVE_INFINITY: f64 = f64::NEG_INFINITY;
-    /// Special value representing infinity. Returned on overflow.
-    ///
-    /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/POSITIVE_INFINITY)
-    pub const POSITIVE_INFINITY: f64 = f64::INFINITY;
+    
+
+
+
+    
+
+
+
 
     /// Applies the binary `**` JS operator on the two `Number`s.
     ///
@@ -9544,25 +9544,25 @@ impl JsString {
         val.dyn_ref()
     }
 
-    /// Returns whether this string is a valid UTF-16 string.
-    ///
-    /// This is useful for learning whether `String::from(..)` will return a
-    /// lossless representation of the JS string. If this string contains
-    /// unpaired surrogates then `String::from` will succeed but it will be a
-    /// lossy representation of the JS string because unpaired surrogates will
-    /// become replacement characters.
-    ///
-    /// If this function returns `false` then to get a lossless representation
-    /// of the string you'll need to manually use the `iter` method (or the
-    /// `char_code_at` accessor) to view the raw character codes.
-    ///
-    /// For more information, see the documentation on [JS strings vs Rust
-    /// strings][docs]
-    ///
-    /// [docs]: https://wasm-bindgen.github.io/wasm-bindgen/reference/types/str.html
-    pub fn is_valid_utf16(&self) -> bool {
-        core::char::decode_utf16(self.iter()).all(|i| i.is_ok())
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Returns an iterator over the `u16` character codes that make up this JS
     /// string.
@@ -12787,9 +12787,9 @@ impl<T> PromiseState<T> {
         self.get_status() == "fulfilled"
     }
 
-    pub fn is_rejected(&self) -> bool {
-        self.get_status() == "rejected"
-    }
+    
+
+
 }
 
 // Promise
@@ -13319,75 +13319,75 @@ impl Default for Float16Array {
 impl TypedArray for Float16Array {}
 
 impl Float16Array {
-    fn as_uint16_view(&self) -> Uint16Array {
-        let buffer = self.buffer();
-        Uint16Array::new_with_byte_offset_and_length(
-            buffer.as_ref(),
-            self.byte_offset(),
-            self.length(),
-        )
-    }
+    
 
-    /// Creates an array from raw IEEE 754 binary16 bit patterns.
-    ///
-    /// This pairs naturally with the optional `half` crate:
-    ///
-    /// ```rust
-    /// use half::f16;
-    /// use js_sys::Float16Array;
-    ///
-    /// let values = [f16::from_f32(1.0), f16::from_f32(-2.0)];
-    /// let bits = values.map(f16::to_bits);
-    /// let array = Float16Array::new_from_u16_slice(&bits);
-    /// ```
-    pub fn new_from_u16_slice(slice: &[u16]) -> Float16Array {
-        let array = Float16Array::new_with_length(slice.len() as u32);
-        array.copy_from_u16_slice(slice);
-        array
-    }
 
-    /// Copy the raw IEEE 754 binary16 bit patterns from this JS typed array
-    /// into the destination Rust slice.
-    ///
-    /// # Panics
-    ///
-    /// This function will panic if this typed array's length is different than
-    /// the length of the provided `dst` array.
-    ///
-    /// Values copied into `dst` can be converted back into `half::f16` with
-    /// `half::f16::from_bits`.
-    pub fn copy_to_u16_slice(&self, dst: &mut [u16]) {
-        self.as_uint16_view().copy_to(dst);
-    }
 
-    /// Copy raw IEEE 754 binary16 bit patterns from the source Rust slice into
-    /// this JS typed array.
-    ///
-    /// # Panics
-    ///
-    /// This function will panic if this typed array's length is different than
-    /// the length of the provided `src` array.
-    ///
-    /// When using the optional `half` crate, populate `src` with
-    /// `half::f16::to_bits()`.
-    pub fn copy_from_u16_slice(&self, src: &[u16]) {
-        self.as_uint16_view().copy_from(src);
-    }
 
-    /// Efficiently copies the contents of this JS typed array into a new Vec of
-    /// raw IEEE 754 binary16 bit patterns.
-    ///
-    /// This makes it easy to round-trip through the optional `half` crate:
-    ///
-    /// ```rust
-    /// use half::f16;
-    ///
-    /// let bits = array.to_u16_vec();
-    /// let values: Vec<f16> = bits.into_iter().map(f16::from_bits).collect();
-    /// ```
-    pub fn to_u16_vec(&self) -> Vec<u16> {
-        self.as_uint16_view().to_vec()
-    }
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 macro_rules! arrays {

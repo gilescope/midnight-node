@@ -793,24 +793,7 @@ impl EchConfigListBytes<'_> {
 
 #[cfg(feature = "alloc")]
 impl EchConfigListBytes<'static> {
-    /// Convert an iterator over PEM items into an `EchConfigListBytes` and private key.
-    ///
-    /// This handles the "ECHConfig file" format specified in
-    /// <https://www.ietf.org/archive/id/draft-farrell-tls-pemesni-05.html#name-echconfig-file>
-    ///
-    /// Use it like:
-    ///
-    /// ```rust
-    /// # #[cfg(all(feature = "alloc", feature = "std"))] {
-    /// # use rustls_pki_types::{EchConfigListBytes, pem::PemObject};
-    /// let (config, key) = EchConfigListBytes::config_and_key_from_iter(
-    ///     PemObject::pem_file_iter("tests/data/ech.pem").unwrap()
-    /// ).unwrap();
-    /// # }
-    /// ```
-    pub fn config_and_key_from_iter(
-        iter: impl Iterator<Item = Result<(SectionKind, Vec<u8>), pem::Error>>,
-    ) -> Result<(Self, PrivatePkcs8KeyDer<'static>), pem::Error> { unreachable!() 
+    
 
 
 
@@ -832,7 +815,24 @@ impl EchConfigListBytes<'static> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "alloc")]

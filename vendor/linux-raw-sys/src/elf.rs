@@ -26,7 +26,7 @@ pub const ELFDATA: u8 = 2; // ELFDATA2MSB
 pub const ELFOSABI_SYSV: u8 = 0;
 pub const ELFOSABI_LINUX: u8 = 3;
 // At present all of our supported platforms use 0.
-pub const ELFABIVERSION: u8 = 0;
+
 pub const ET_DYN: u16 = 3;
 pub const EI_NIDENT: usize = 16;
 pub const SHN_UNDEF: u16 = 0;
@@ -60,7 +60,7 @@ pub const STB_WEAK: u8 = 2;
 pub const STB_GLOBAL: u8 = 1;
 pub const STT_NOTYPE: u8 = 0;
 pub const STT_FUNC: u8 = 2;
-pub const STN_UNDEF: u32 = 0;
+
 pub const VER_FLG_BASE: u16 = 0x1;
 pub const VER_DEF_CURRENT: u16 = 1;
 pub const STV_DEFAULT: u8 = 0;
@@ -88,20 +88,20 @@ pub const EM_CURRENT: u16 = 183; // EM_AARCH64
 #[cfg(target_arch = "riscv64")]
 pub const EM_CURRENT: u16 = 243; // EM_RISCV
 
-#[inline]
-pub const fn ELF_ST_VISIBILITY(o: u8) -> u8 {
-    o & 0x03
-}
 
-#[inline]
-pub const fn ELF_ST_BIND(val: u8) -> u8 {
-    val >> 4
-}
 
-#[inline]
-pub const fn ELF_ST_TYPE(val: u8) -> u8 {
-    val & 0xf
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[repr(C)]
 pub struct Elf_Ehdr {

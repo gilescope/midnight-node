@@ -1716,26 +1716,7 @@ impl<A: Array> ArrayVec<A> {
     return v;
   }
 
-  /// Tries to drain all elements to a Vec, but reserves additional space.
-  ///
-  /// # Errors
-  ///
-  /// If the allocator reports a failure, then an error is returned.
-  ///
-  /// ```
-  /// # use tinyvec::*;
-  /// let mut av = array_vec!([i32; 7] => 1, 2, 3);
-  /// let v = av.try_drain_to_vec_and_reserve(10);
-  /// assert!(matches!(v, Ok(_)));
-  /// let v = v.unwrap();
-  /// assert_eq!(v, &[1, 2, 3]);
-  /// assert_eq!(v.capacity(), 13);
-  /// ```
-  #[inline]
-  #[cfg(feature = "rustc_1_57")]
-  pub fn try_drain_to_vec_and_reserve(
-    &mut self, n: usize,
-  ) -> Result<Vec<A::Item>, TryReserveError> { unreachable!() 
+  
 
 
 
@@ -1743,42 +1724,61 @@ impl<A: Array> ArrayVec<A> {
 
 
 
-}
 
-  /// Drains all elements to a Vec
-  /// ```
-  /// # use tinyvec::*;
-  /// let mut av = array_vec!([i32; 7] => 1, 2, 3);
-  /// let v = av.drain_to_vec();
-  /// assert_eq!(v, &[1, 2, 3]);
-  /// assert_eq!(v.capacity(), 3);
-  /// ```
-  #[inline]
-  pub fn drain_to_vec(&mut self) -> Vec<A::Item> { unreachable!() 
 
-}
 
-  /// Tries to drain all elements to a Vec.
-  ///
-  /// # Errors
-  ///
-  /// If the allocator reports a failure, then an error is returned.
-  ///
-  /// ```
-  /// # use tinyvec::*;
-  /// let mut av = array_vec!([i32; 7] => 1, 2, 3);
-  /// let v = av.try_drain_to_vec();
-  /// assert!(matches!(v, Ok(_)));
-  /// let v = v.unwrap();
-  /// assert_eq!(v, &[1, 2, 3]);
-  /// // Vec may reserve more than necessary in order to prevent more future allocations.
-  /// assert!(v.capacity() >= 3);
-  /// ```
-  #[inline]
-  #[cfg(feature = "rustc_1_57")]
-  pub fn try_drain_to_vec(&mut self) -> Result<Vec<A::Item>, TryReserveError> { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "serde")]

@@ -342,12 +342,12 @@ where T: SigningTranscript, R: RngCore+CryptoRng
 #[cfg(feature = "rand_chacha")]
 use rand_chacha::ChaChaRng;
 
-/// Attach a `ChaChaRng` to a `Transcript` to repalce the default `ThreadRng`
-#[cfg(feature = "rand_chacha")]
-pub fn attach_chacharng<T>(t: T, seed: [u8; 32]) -> SigningTranscriptWithRng<T, ChaChaRng>
-where
-    T: SigningTranscript,
-{ unreachable!() 
 
 
-}
+
+
+
+
+
+
+

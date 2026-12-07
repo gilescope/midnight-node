@@ -179,17 +179,17 @@ pub const URL_SAFE: Alphabet = Alphabet::from_str_unchecked(
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_",
 );
 
-/// The `crypt(3)` alphabet (with `.` and `/` as the _first_ two characters).
-///
-/// Not standardized, but folk wisdom on the net asserts that this alphabet is what crypt uses.
-pub const CRYPT: Alphabet = Alphabet::from_str_unchecked(
-    "./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
-);
 
-/// The bcrypt alphabet.
-pub const BCRYPT: Alphabet = Alphabet::from_str_unchecked(
-    "./ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",
-);
+
+
+
+
+
+
+
+
+
+
 
 /// The alphabet used in IMAP-modified UTF-7 (with `+` and `,`).
 ///

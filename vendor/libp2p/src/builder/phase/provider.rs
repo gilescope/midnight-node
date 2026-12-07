@@ -47,14 +47,14 @@ impl SwarmBuilder<NoProviderSpecified, ProviderPhase> {
         }
     }
 
-    /// Configures the SwarmBuilder for WebAssembly using WasmBindgen.
-    /// This method is available when the `wasm-bindgen` feature is enabled.
-    #[cfg(feature = "wasm-bindgen")]
-    pub fn with_wasm_bindgen(self) -> SwarmBuilder<WasmBindgen, TcpPhase> { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
 }

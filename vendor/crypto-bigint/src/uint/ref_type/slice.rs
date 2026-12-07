@@ -12,15 +12,15 @@ impl UintRef {
         self.copy_from_slice(&rhs.limbs);
     }
 
-    /// Conditionally copy the contents from a [`UintRef`].
-    ///
-    /// # Panics
-    /// If `self.nlimbs() != rhs.nlimbs()`
-    #[inline(always)]
-    #[track_caller]
-    pub const fn conditional_copy_from(&mut self, rhs: &UintRef, copy: Choice) {
-        self.conditional_copy_from_slice(&rhs.limbs, copy);
-    }
+    
+
+
+
+
+
+
+
+
 
     /// Copy the contents from a limb slice.
     ///

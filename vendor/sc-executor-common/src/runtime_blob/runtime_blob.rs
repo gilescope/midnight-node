@@ -148,41 +148,41 @@ impl RuntimeBlob {
 		Ok(())
 	}
 
-	/// Modifies the blob's memory section according to the given `heap_alloc_strategy`.
-	///
-	/// Will return an error in case there is no memory section present,
-	/// or if the memory section is empty.
-	///
-	/// Only valid for WASM programs; will return an error if the blob is a PolkaVM program.
-	#[deprecated]
-	pub fn setup_memory_according_to_heap_alloc_strategy(
-		&mut self,
-		heap_alloc_strategy: HeapAllocStrategy,
-	) -> Result<(), WasmError> {
-		let raw_module = self.as_webassembly_blob_mut()?;
-		let memory_section = raw_module
-			.memory_section_mut()
-			.ok_or_else(|| WasmError::Other("no memory section found".into()))?;
+	
 
-		if memory_section.entries().is_empty() {
-			return Err(WasmError::Other("memory section is empty".into()));
-		}
-		for memory_ty in memory_section.entries_mut() {
-			let initial = memory_ty.limits().initial();
-			let (min, max) = match heap_alloc_strategy {
-				HeapAllocStrategy::Dynamic { maximum_pages } => {
-					// Ensure `initial <= maximum_pages`
-					(maximum_pages.map(|m| m.min(initial)).unwrap_or(initial), maximum_pages)
-				},
-				HeapAllocStrategy::Static { extra_pages } => {
-					let pages = initial.saturating_add(extra_pages);
-					(pages, Some(pages))
-				},
-			};
-			*memory_ty = MemoryType::new(min, max);
-		}
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	/// Scans the wasm blob for the first section with the name that matches the given. Returns the
 	/// contents of the custom section if found or `None` otherwise.

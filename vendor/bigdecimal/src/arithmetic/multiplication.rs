@@ -18,15 +18,15 @@ use crate::bigdigit::{
 };
 
 type BigDigitVec = DigitVec<RADIX_u64, LittleEndian>;
-type BigDigitVecBe = DigitVec<RADIX_u64, BigEndian>;
-type BigDigitSliceU64<'a> = DigitSlice<'a, RADIX_u64, LittleEndian>;
+
+
 
 type BigDigitVecP19 = DigitVec<RADIX_10p19_u64, LittleEndian>;
 type BigDigitSliceP19<'a> = DigitSlice<'a, RADIX_10p19_u64, LittleEndian>;
 
-type SmallDigitVec = DigitVec<RADIX_10_u8, LittleEndian>;
 
-const BASE2_BIGINT_MUL_THRESHOLD: u64 = 128;
+
+
 
 
 pub(crate) fn multiply_decimals_with_context<'a, A, B>(

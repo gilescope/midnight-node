@@ -310,18 +310,18 @@ impl<S: Spec> RiReferenceString<S> {
 
 }
 
-    /// Returns the string as [`RiRelativeString`], if it is valid as an IRI.
-    ///
-    /// If it is not an IRI, then [`RiString`] is returned as `Err(_)`.
-    ///
-    /// [`RiRelativeString`]: struct.RiRelativeString.html
-    /// [`RiString`]: struct.RiString.html
-    pub fn into_relative_iri(self) -> Result<RiRelativeString<S>, RiString<S>> { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+
+
+
+
 
     /// Sets the fragment part to the given string.
     ///

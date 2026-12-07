@@ -90,8 +90,8 @@ impl Key {
 /// The length of key.
 pub const KEY_LEN: usize = chacha::KEY_LEN * 2;
 
-/// The length in bytes of the `packet_length` field in a SSH packet.
-pub const PACKET_LENGTH_LEN: usize = 4; // 32 bits
+
+ // 32 bits
 
 /// The length in bytes of an authentication tag.
 pub const TAG_LEN: usize = super::TAG_LEN;

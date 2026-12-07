@@ -51,12 +51,7 @@ impl<DB: Database> Describe<DB> {
 
 #[cfg(feature = "any")]
 impl<DB: Database> Describe<DB> {
-    #[doc(hidden)]
-    pub fn try_into_any(self) -> crate::Result<Describe<crate::any::Any>>
-    where
-        crate::any::AnyColumn: for<'a> TryFrom<&'a DB::Column, Error = crate::Error>,
-        crate::any::AnyTypeInfo: for<'a> TryFrom<&'a DB::TypeInfo, Error = crate::Error>,
-    { unreachable!() 
+    
 
 
 
@@ -91,5 +86,10 @@ impl<DB: Database> Describe<DB> {
 
 
 
-}
+
+
+
+
+
+
 }

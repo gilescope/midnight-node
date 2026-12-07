@@ -9,7 +9,7 @@ use once_cell::sync::OnceCell;
 use std::fmt::{Debug, Formatter};
 use url::Url;
 
-static DRIVERS: OnceCell<&'static [AnyDriver]> = OnceCell::new();
+
 
 #[macro_export]
 macro_rules! declare_driver_with_optional_migrate {

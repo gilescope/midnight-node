@@ -73,13 +73,13 @@ pub type ErrorCode = usize;
 /// Either a success code (usually number of bytes written), or an error code.
 pub type SafeResult = Result<usize, ErrorCode>;
 
-/// The error code zstd itself returns when an allocation fails
-/// (`-ZSTD_error_memory_allocation` as a `size_t`), for the places where a
-/// context is allocated on the Rust side of a call.
-#[cfg(feature = "experimental")]
-const MEMORY_ALLOCATION_ERROR: ErrorCode =
-    (zstd_sys::ZSTD_ErrorCode::ZSTD_error_memory_allocation as usize)
-        .wrapping_neg();
+
+
+
+
+
+
+
 
 /// The error code zstd itself returns for a parameter it does not support
 /// (`-ZSTD_error_parameter_unsupported` as a `size_t`), for the parameters
@@ -318,17 +318,7 @@ impl<'a> CCtx<'a> {
 
 
 
-    /// Wraps the `ZSTD_initCStream_srcSize()` function.
-    #[cfg(feature = "experimental")]
-    #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-    #[deprecated(
-        note = "Use reset, set_parameter, and set_pledged_src_size instead."
-    )]
-    pub fn init_src_size(
-        &mut self,
-        compression_level: CompressionLevel,
-        pledged_src_size: u64,
-    ) -> SafeResult { unreachable!() 
+    
 
 
 
@@ -340,7 +330,17 @@ impl<'a> CCtx<'a> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
     /// Wraps the `ZSTD_initCStream_usingDict()` function.
     #[cfg(feature = "experimental")]
@@ -367,26 +367,7 @@ impl<'a> CCtx<'a> {
 
 }
 
-    /// Wraps the `ZSTD_initCStream_usingCDict()` function.
-    ///
-    /// Dictionary must outlive the context.
-    ///
-    /// ```compile_fail,E0515
-    /// # #![allow(deprecated)]
-    /// fn compressor() -> zstd_safe::CCtx<'static> {
-    ///     let cdict = zstd_safe::CDict::create(b"dictionary", 3);
-    ///     let mut cctx = zstd_safe::CCtx::create();
-    ///     cctx.init_using_cdict(&cdict).unwrap();
-    ///     cctx // `cdict` would be dropped while `cctx` still points at it.
-    /// }
-    /// ```
-    #[cfg(feature = "experimental")]
-    #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-    #[deprecated(note = "Use reset and ref_cdict instead.")]
-    pub fn init_using_cdict<'b>(&mut self, cdict: &'a CDict<'b>) -> SafeResult
-    where
-        'b: 'a, // Dictionary outlives the stream.
-    { unreachable!() 
+    
 
 
 
@@ -396,7 +377,26 @@ impl<'a> CCtx<'a> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Tries to load a dictionary.
     ///
@@ -790,44 +790,44 @@ impl<'a> CCtx<'a> {
 
 
 
-    /// Use a shared thread pool for this context.
-    ///
-    /// Thread pool must outlive the context.
-    #[cfg(all(feature = "experimental", feature = "zstdmt"))]
-    #[cfg_attr(
-        feature = "doc-cfg",
-        doc(cfg(all(feature = "experimental", feature = "zstdmt")))
-    )]
-    pub fn ref_thread_pool<'b>(&mut self, pool: &'b ThreadPool) -> SafeResult
-    where
-        'b: 'a,
-    { unreachable!() 
-
-
-
-}
-
-    /// Return to using a private thread pool for this context.
-    #[cfg(all(feature = "experimental", feature = "zstdmt"))]
-    #[cfg_attr(
-        feature = "doc-cfg",
-        doc(cfg(all(feature = "experimental", feature = "zstdmt")))
-    )]
-    pub fn disable_thread_pool(&mut self) -> SafeResult { unreachable!() 
+    
 
 
 
 
 
 
-}
-
-    #[cfg(feature = "experimental")]
-    #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-    pub fn get_frame_progression(&self) -> FrameProgression { unreachable!() 
 
 
-}
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
 }
 
 impl<'a> Drop for CCtx<'a> {
@@ -965,26 +965,7 @@ impl<'a> DCtx<'a> {
 
 }
 
-    /// Wraps the `ZSTD_initDStream_usingDDict()` function.
-    ///
-    /// Dictionary must outlive the context.
-    ///
-    /// ```compile_fail,E0515
-    /// # #![allow(deprecated)]
-    /// fn decompressor() -> zstd_safe::DCtx<'static> {
-    ///     let ddict = zstd_safe::DDict::create(b"dictionary");
-    ///     let mut dctx = zstd_safe::DCtx::create();
-    ///     dctx.init_using_ddict(&ddict).unwrap();
-    ///     dctx // `ddict` would be dropped while `dctx` still points at it.
-    /// }
-    /// ```
-    #[cfg(feature = "experimental")]
-    #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-    #[deprecated(note = "Use reset and ref_ddict instead.")]
-    pub fn init_using_ddict<'b>(&mut self, ddict: &'a DDict<'b>) -> SafeResult
-    where
-        'b: 'a,
-    { unreachable!() 
+    
 
 
 
@@ -992,7 +973,26 @@ impl<'a> DCtx<'a> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Resets the state of the context.
     ///
@@ -1576,19 +1576,19 @@ pub unsafe trait WriteBuf {
 }
 }
 
-/// The position of a `Cursor`, as an index into the buffer it wraps.
-///
-/// `Cursor` stores the position as a `u64` and lets it be set anywhere, so on a
-/// target where `usize` is narrower it can name an offset no buffer can hold.
-/// Saturating leaves such a position out of range, where the bounds checks
-/// below reject it; casting would wrap it around into a valid-looking offset
-/// and quietly read or write the wrong part of the buffer.
-#[cfg(feature = "std")]
-fn cursor_position<T>(cursor: &std::io::Cursor<T>) -> usize { unreachable!() 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(feature = "std")]
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "std")))]
@@ -1987,25 +1987,25 @@ pub type DStream<'a> = DCtx<'a>;
 
 
 
-/// Wraps the `ZSTD_findDecompressedSize()` function.
-///
-/// `src` should be exactly a sequence of ZSTD frames.
-#[cfg(feature = "experimental")]
-#[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-pub fn find_decompressed_size(
-    src: &[u8],
-) -> Result<Option<u64>, ContentSizeError> { unreachable!() 
 
 
 
-}
 
-/// Wraps the `ZSTD_isFrame()` function.
-#[cfg(feature = "experimental")]
-#[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-pub fn is_frame(buffer: &[u8]) -> bool { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2275,14 +2275,6 @@ pub enum DParameter {
     RefMultipleDDicts(bool),
 }
 
-/// Wraps the `ZDICT_trainFromBuffer()` function.
-#[cfg(feature = "zdict_builder")]
-#[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "zdict_builder")))]
-pub fn train_from_buffer<C: WriteBuf + ?Sized>(
-    dict_buffer: &mut C,
-    samples_buffer: &[u8],
-    samples_sizes: &[usize],
-) -> SafeResult { unreachable!() 
 
 
 
@@ -2305,16 +2297,24 @@ pub fn train_from_buffer<C: WriteBuf + ?Sized>(
 
 
 
-}
-
-/// Wraps the `ZDICT_getDictID()` function.
-#[cfg(feature = "zdict_builder")]
-#[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "zdict_builder")))]
-pub fn get_dict_id(dict_buffer: &[u8]) -> Option<NonZeroU32> { unreachable!() 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Wraps the `ZSTD_getBlockSize()` function.
 #[cfg(feature = "experimental")]
@@ -2326,10 +2326,6 @@ pub fn get_block_size(cctx: &CCtx) -> usize { unreachable!()
 
 }
 
-/// Wraps the `ZSTD_decompressBound` function
-#[cfg(feature = "experimental")]
-#[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-pub fn decompress_bound(data: &[u8]) -> Result<u64, ErrorCode> { unreachable!() 
 
 
 
@@ -2337,31 +2333,35 @@ pub fn decompress_bound(data: &[u8]) -> Result<u64, ErrorCode> { unreachable!()
 
 
 
-}
-
-/// Given a buffer of size `src_size`, returns the maximum number of sequences that can ge
-/// generated.
-#[cfg(feature = "experimental")]
-#[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-pub fn sequence_bound(src_size: usize) -> usize { unreachable!() 
-
-
-}
-
-/// Returns the minimum extra space when output and input buffer overlap.
-///
-/// When using in-place decompression, the output buffer must be at least this much bigger (in
-/// bytes) than the input buffer. The extra space must be at the front of the output buffer (the
-/// input buffer must be at the end of the output buffer).
-#[cfg(feature = "experimental")]
-#[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-pub fn decompression_margin(
-    compressed_data: &[u8],
-) -> Result<usize, ErrorCode> { unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

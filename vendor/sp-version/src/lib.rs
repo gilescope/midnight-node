@@ -709,12 +709,12 @@ pub fn core_version_from_apis(apis: &ApisVec) -> Option<u32> {
 
 #[cfg(feature = "std")]
 impl RuntimeVersion {
-	/// Check if this version matches other version for calling into runtime.
-	pub fn can_call_with(&self, other: &RuntimeVersion) -> bool { unreachable!() 
+	
 
 
 
-}
+
+
 
 	/// Check if the given api with `api_id` is implemented and the version passes the given
 	/// `predicate`.

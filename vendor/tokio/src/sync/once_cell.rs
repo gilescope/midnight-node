@@ -494,19 +494,19 @@ impl<T> fmt::Display for SetError<T> {
 impl<T: fmt::Debug> Error for SetError<T> {}
 
 impl<T> SetError<T> {
-    /// Whether `SetError` is `SetError::AlreadyInitializedError`.
-    pub fn is_already_init_err(&self) -> bool {
-        match self {
-            SetError::AlreadyInitializedError(_) => true,
-            SetError::InitializingError(_) => false,
-        }
-    }
+    
 
-    /// Whether `SetError` is `SetError::InitializingError`
-    pub fn is_initializing_err(&self) -> bool {
-        match self {
-            SetError::AlreadyInitializedError(_) => false,
-            SetError::InitializingError(_) => true,
-        }
-    }
+
+
+
+
+
+
+    
+
+
+
+
+
+
 }

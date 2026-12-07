@@ -55,6 +55,6 @@ pub fn assert_unpin<T: Unpin>(_: &T) {}
 #[inline(always)]
 pub fn assert_fused_future<T: Future + FusedFuture>(_: &T) {}
 
-#[doc(hidden)]
-#[inline(always)]
-pub fn assert_fused_stream<T: Stream + FusedStream>(_: &T) {}
+
+
+

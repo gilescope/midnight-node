@@ -190,8 +190,8 @@ mod feat_zlib_rs {
 }
     }
 
-    /// Largest LZ77 window, matching `InflateConfig::default()`.
-    const ZLIB_WINDOW_BITS: u8 = 15;
+    
+
 }
 
 #[cfg(feature = "zlib")]
@@ -276,15 +276,15 @@ mod feat_brotli {
     /// Chosen based on brotli `examples/compress.rs`.
     const BUFFER_SIZE: usize = 4096;
 
-    /// This is the default lgwin parameter, see `BrotliEncoderInitParams()`
-    const LGWIN: u32 = 22;
+    
 
-    /// Compression quality we use for interactive compressions.
-    /// See <https://blog.cloudflare.com/results-experimenting-brotli> for data.
-    const QUALITY_FAST: u32 = 4;
 
-    /// Compression quality we use for offline compressions (the maximum).
-    const QUALITY_SLOW: u32 = 11;
+    
+
+
+
+    
+
 }
 
 #[cfg(feature = "brotli")]

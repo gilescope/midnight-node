@@ -344,15 +344,7 @@ impl<'a> BinaryReader<'a> {
 
 
 
-    #[cfg(feature = "simd")]
-    pub(super) fn visit_0xfd_operator<T>(
-        &mut self,
-        pos: usize,
-        visitor: &mut T,
-    ) -> Result<<T as VisitOperator<'a>>::Output>
-    where
-        T: VisitSimdOperator<'a>,
-    { unreachable!() 
+    
 
 
 
@@ -659,23 +651,31 @@ impl<'a> BinaryReader<'a> {
 
 
 
-}
 
 
 
 
 
-    #[cfg(feature = "simd")]
-    fn read_lane_index(&mut self) -> Result<u8> { unreachable!() 
 
-}
 
-    #[cfg(feature = "simd")]
-    fn read_v128(&mut self) -> Result<V128> { unreachable!() 
 
 
 
-}
+
+
+
+
+    
+
+
+
+
+    
+
+
+
+
+
 
 
 }

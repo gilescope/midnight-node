@@ -1063,7 +1063,7 @@ impl PgTypeInfo {
     pub(crate) const JSONB_ARRAY: Self = Self(PgType::JsonbArray);
 
     pub(crate) const JSONPATH: Self = Self(PgType::Jsonpath);
-    pub(crate) const JSONPATH_ARRAY: Self = Self(PgType::JsonpathArray);
+    
 
     //
     // network address types
@@ -1077,10 +1077,10 @@ impl PgTypeInfo {
     pub(crate) const INET_ARRAY: Self = Self(PgType::InetArray);
 
     pub(crate) const MACADDR: Self = Self(PgType::Macaddr);
-    pub(crate) const MACADDR_ARRAY: Self = Self(PgType::MacaddrArray);
+    
 
     pub(crate) const MACADDR8: Self = Self(PgType::Macaddr8);
-    pub(crate) const MACADDR8_ARRAY: Self = Self(PgType::Macaddr8Array);
+    
 
     //
     // character types
@@ -1089,15 +1089,15 @@ impl PgTypeInfo {
 
     // internal type for object names
     pub(crate) const NAME: Self = Self(PgType::Name);
-    pub(crate) const NAME_ARRAY: Self = Self(PgType::NameArray);
+    
 
     // character type, fixed-length, blank-padded
     pub(crate) const BPCHAR: Self = Self(PgType::Bpchar);
-    pub(crate) const BPCHAR_ARRAY: Self = Self(PgType::BpcharArray);
+    
 
     // character type, variable-length with limit
     pub(crate) const VARCHAR: Self = Self(PgType::Varchar);
-    pub(crate) const VARCHAR_ARRAY: Self = Self(PgType::VarcharArray);
+    
 
     // character type, variable-length
     pub(crate) const TEXT: Self = Self(PgType::Text);
@@ -1170,7 +1170,7 @@ impl PgTypeInfo {
 
     // time of day (no date), with time zone
     pub(crate) const TIMETZ: Self = Self(PgType::Timetz);
-    pub(crate) const TIMETZ_ARRAY: Self = Self(PgType::TimetzArray);
+    
 
     // time interval
     pub(crate) const INTERVAL: Self = Self(PgType::Interval);
@@ -1183,31 +1183,31 @@ impl PgTypeInfo {
 
     // point on a plane
     pub(crate) const POINT: Self = Self(PgType::Point);
-    pub(crate) const POINT_ARRAY: Self = Self(PgType::PointArray);
+    
 
     // infinite line
     pub(crate) const LINE: Self = Self(PgType::Line);
-    pub(crate) const LINE_ARRAY: Self = Self(PgType::LineArray);
+    
 
     // finite line segment
     pub(crate) const LSEG: Self = Self(PgType::Lseg);
-    pub(crate) const LSEG_ARRAY: Self = Self(PgType::LsegArray);
+    
 
     // rectangular box
     pub(crate) const BOX: Self = Self(PgType::Box);
-    pub(crate) const BOX_ARRAY: Self = Self(PgType::BoxArray);
+    
 
     // open or closed path
     pub(crate) const PATH: Self = Self(PgType::Path);
-    pub(crate) const PATH_ARRAY: Self = Self(PgType::PathArray);
+    
 
     // polygon
     pub(crate) const POLYGON: Self = Self(PgType::Polygon);
-    pub(crate) const POLYGON_ARRAY: Self = Self(PgType::PolygonArray);
+    
 
     // circle
     pub(crate) const CIRCLE: Self = Self(PgType::Circle);
-    pub(crate) const CIRCLE_ARRAY: Self = Self(PgType::CircleArray);
+    
 
     //
     // bit string types
@@ -1215,10 +1215,10 @@ impl PgTypeInfo {
     //
 
     pub(crate) const BIT: Self = Self(PgType::Bit);
-    pub(crate) const BIT_ARRAY: Self = Self(PgType::BitArray);
+    
 
     pub(crate) const VARBIT: Self = Self(PgType::Varbit);
-    pub(crate) const VARBIT_ARRAY: Self = Self(PgType::VarbitArray);
+    
 
     //
     // range types

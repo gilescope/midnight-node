@@ -547,13 +547,13 @@ impl EarlyData {
         matches!(self.state, EarlyDataState::Ready | EarlyDataState::Accepted)
     }
 
-    #[cfg(feature = "std")]
-    fn is_accepted(&self) -> bool { unreachable!() 
+    
 
 
 
 
-}
+
+
 
     pub(super) fn enable(&mut self, max_data: usize) {
         assert_eq!(self.state, EarlyDataState::Disabled);
@@ -633,10 +633,10 @@ mod connection {
     }
 
     impl super::EarlyData {
-        fn check_write(&mut self, sz: usize) -> io::Result<usize> { unreachable!() 
+        
 
 
-}
+
 
         fn bytes_left(&self) -> usize { unreachable!() 
 

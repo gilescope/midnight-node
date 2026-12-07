@@ -281,33 +281,33 @@ impl From<Timespec> for LibcTimespec {
 }
 }
 
-#[cfg(not(fix_y2038))]
-pub(crate) fn as_libc_timespec_ptr(timespec: &Timespec) -> *const c::timespec { unreachable!() 
 
 
 
 
 
-}
-
-#[cfg(not(fix_y2038))]
-pub(crate) fn as_libc_timespec_mut_ptr(
-    timespec: &mut core::mem::MaybeUninit<Timespec>,
-) -> *mut c::timespec { unreachable!() 
 
 
 
 
 
-}
-
-#[cfg(not(fix_y2038))]
-pub(crate) fn option_as_libc_timespec_ptr(timespec: Option<&Timespec>) -> *const c::timespec { unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// As described [here], Apple platforms may return a negative nanoseconds
 /// value in some cases; adjust it so that nanoseconds is always in

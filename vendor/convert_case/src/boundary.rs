@@ -297,20 +297,20 @@ impl Boundary {
         ]
     }
 
-    /// Returns the boundaries that are letters followed by digits.
-    /// ```
-    /// # use convert_case::Boundary;
-    /// assert_eq!(
-    ///     Boundary::letter_digit(),
-    ///     [
-    ///         Boundary::LowerDigit,
-    ///         Boundary::UpperDigit,
-    ///     ],
-    /// );
-    /// ```
-    pub const fn letter_digit() -> [Boundary; 2] {
-        [Boundary::LowerDigit, Boundary::UpperDigit]
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Returns the boundaries that are digits followed by letters.
     /// ```

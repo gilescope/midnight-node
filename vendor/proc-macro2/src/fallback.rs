@@ -498,10 +498,10 @@ impl SourceMap {
         &self.files[i]
     }
 
-    fn fileinfo_mut(&mut self, span: Span) -> &mut FileInfo { unreachable!() 
+    
 
 
-}
+
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]

@@ -146,9 +146,9 @@ impl SerializedSignature {
     #[inline]
     pub fn len(&self) -> usize { self.len }
 
-    /// Set the length of the object.
-    #[inline]
-    pub(crate) fn set_len_unchecked(&mut self, len: usize) { self.len = len; }
+    
+
+
 
     /// Convert the serialized signature into the Signature struct.
     /// (This DER deserializes it)

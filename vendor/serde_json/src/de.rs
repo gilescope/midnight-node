@@ -737,9 +737,7 @@ impl<'de, R: Read<'de>> Deserializer<R> {
         }
     }
 
-    #[cfg(feature = "float_roundtrip")]
-    #[cold]
-    fn parse_long_decimal(&mut self, positive: bool, integer_end: usize) -> Result<f64> { unreachable!() 
+    
 
 
 
@@ -758,28 +756,11 @@ impl<'de, R: Read<'de>> Deserializer<R> {
 
 
 
-}
-
-    #[cfg(feature = "float_roundtrip")]
-    fn parse_long_exponent(&mut self, positive: bool, integer_end: usize) -> Result<f64> { unreachable!() 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    
 
 
 
@@ -806,7 +787,26 @@ impl<'de, R: Read<'de>> Deserializer<R> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     // This cold code should not be inlined into the middle of the hot
     // decimal-parsing loop above.
@@ -873,13 +873,7 @@ impl<'de, R: Read<'de>> Deserializer<R> {
         Ok(if positive { 0.0 } else { -0.0 })
     }
 
-    #[cfg(feature = "float_roundtrip")]
-    fn f64_long_from_parts(
-        &mut self,
-        positive: bool,
-        integer_end: usize,
-        exponent: i32,
-    ) -> Result<f64> { unreachable!() 
+    
 
 
 
@@ -894,7 +888,13 @@ impl<'de, R: Read<'de>> Deserializer<R> {
 
 
 
-}
+
+
+
+
+
+
+
 
     fn parse_any_signed_number(&mut self) -> Result<ParserNumber> {
         let peek = match tri!(self.peek()) {

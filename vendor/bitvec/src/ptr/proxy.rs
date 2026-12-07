@@ -90,16 +90,16 @@ where
 
 }
 
-	/// Decays the bit-reference to an ordinary bit-pointer.
-	///
-	/// ## Original
-	///
-	/// The syntax `&val as *T`.
-	#[inline]
-	#[cfg(not(tarpaulin_include))]
-	pub fn into_bitptr(self) -> BitPtr<M, T, O> { unreachable!() 
+	
 
-}
+
+
+
+
+
+
+
+
 
 	/// Removes a layer of `::Alias` marking from a bit-reference.
 	///

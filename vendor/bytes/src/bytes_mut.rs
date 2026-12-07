@@ -1792,15 +1792,15 @@ fn _split_to_must_use() {}
 /// ```
 fn _split_off_must_use() {}
 
-/// ```compile_fail
-/// use bytes::BytesMut;
-/// #[deny(unused_must_use)]
-/// {
-///     let mut b1 = BytesMut::from("hello world");
-///     b1.split();
-/// }
-/// ```
-fn _split_must_use() {}
+
+
+
+
+
+
+
+
+
 
 // fuzz tests
 #[cfg(all(test, loom))]

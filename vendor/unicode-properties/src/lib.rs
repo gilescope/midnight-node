@@ -84,44 +84,44 @@ pub mod emoji {
 }
     }
 
-    #[inline]
-    /// Checks whether this character is the U+200D ZERO WIDTH JOINER (ZWJ) character.
-    ///
-    /// It can be used between the elements of a sequence of characters to indicate that
-    /// a single glyph should be presented if available.
-    pub fn is_zwj(c: char) -> bool { unreachable!() 
+    
 
-}
 
-    #[inline]
-    /// Checks whether this character is the U+FE0F VARIATION SELECTOR-16 (VS16) character, used to
-    /// request an emoji presentation for an emoji character.
-    pub fn is_emoji_presentation_selector(c: char) -> bool { unreachable!() 
 
-}
 
-    #[inline]
-    /// Checks whether this character is the U+FE0E VARIATION SELECTOR-15 (VS15) character, used to
-    /// request a text presentation for an emoji character.
-    pub fn is_text_presentation_selector(c: char) -> bool { unreachable!() 
 
-}
 
-    #[inline]
-    /// Checks whether this character is one of the Regional Indicator characters.
-    ///
-    /// A pair of REGIONAL INDICATOR symbols is referred to as an emoji_flag_sequence.
-    pub fn is_regional_indicator(c: char) -> bool { unreachable!() 
 
-}
 
-    #[inline]
-    /// Checks whether this character is one of the Tag Characters.
-    ///
-    /// These can be used in indicating variants or extensions of emoji characters.
-    pub fn is_tag_character(c: char) -> bool { unreachable!() 
+    
 
-}
+
+
+
+
+
+    
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
 }
 
 #[cfg(feature = "general-category")]

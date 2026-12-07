@@ -755,17 +755,7 @@ impl<D: DB> StorageBackend<D> {
 
 }
 
-    #[cfg(feature = "gc-v1")]
-    /// Acts a [`gc`], but forcibly overrides the database roots with a specified root set.
-    ///
-    /// **Warning**: this effectively unpersists any roots not passed in. This is irreversible, and
-    /// should only be done if this is the deliberate goal, for instance because roots that are
-    /// still required are being tracked elsewhere.
-    pub fn gc_override_gc_roots(
-        &mut self,
-        bound: std::time::Duration,
-        roots: impl for<'a> FnOnce(&'a mut D) -> Vec<ArenaHash<D::Hasher>>,
-    ) -> usize { unreachable!() 
+    
 
 
 
@@ -784,7 +774,17 @@ impl<D: DB> StorageBackend<D> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
     #[cfg(all(test, feature = "gc-v1"))]
     pub(crate) fn gc_budgeted(

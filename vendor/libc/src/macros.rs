@@ -1566,12 +1566,12 @@ mod macro_checks {
         }
     }
 
-    fn assert_impls_default<T: Default>() {}
+    
 
-    fn check_default() {
-        assert_impls_default::<S3>();
-        assert_impls_default::<S4>();
-    }
+    
+
+
+
 
     // Types configured out entirely, checking that the generated impls carry
     // the same `cfg` as the type. Without it they fail to compile with "cannot

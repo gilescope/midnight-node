@@ -35,10 +35,10 @@ macro_rules! exponential_out {
 
 type CacheNode<HO> = Option<ChildReference<HO>>;
 
-#[inline(always)]
-fn new_vec_slice_buffer<HO>() -> [CacheNode<HO>; 16] {
-	exponential_out!(@3, [None, None])
-}
+
+
+
+
 
 type ArrayNode<T> = [CacheNode<TrieHash<T>>; 16];
 
@@ -62,49 +62,49 @@ where
 
 }
 
-	#[inline(always)]
-	fn set_cache_value(&mut self, depth: usize, value: Option<V>) {
-		if self.0.is_empty() || self.0[self.0.len() - 1].2 < depth {
-			self.0.push((new_vec_slice_buffer(), None, depth));
-		}
-		let last = self.0.len() - 1;
-		debug_assert!(self.0[last].2 <= depth);
-		self.0[last].1 = value;
-	}
+	
 
-	#[inline(always)]
-	fn set_node(&mut self, depth: usize, nibble_index: usize, node: CacheNode<TrieHash<T>>) {
-		if self.0.is_empty() || self.0[self.0.len() - 1].2 < depth {
-			self.0.push((new_vec_slice_buffer(), None, depth));
-		}
 
-		let last = self.0.len() - 1;
-		debug_assert!(self.0[last].2 == depth);
 
-		self.0[last].0.as_mut()[nibble_index] = node;
-	}
 
-	#[inline(always)]
-	fn last_depth(&self) -> usize {
-		let ix = self.0.len();
-		if ix > 0 {
-			let last = ix - 1;
-			self.0[last].2
-		} else {
-			0
-		}
-	}
 
-	#[inline(always)]
-	fn last_last_depth(&self) -> usize {
-		let ix = self.0.len();
-		if ix > 1 {
-			let last = ix - 2;
-			self.0[last].2
-		} else {
-			0
-		}
-	}
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
 
 	#[inline(always)]
 	fn is_empty(&self) -> bool {
@@ -117,50 +117,50 @@ where
 
 
 
-	#[inline(always)]
-	fn standard_extension(
-		&mut self,
-		key_branch: &[u8],
-		callback: &mut impl ProcessEncodedNode<TrieHash<T>>,
-		branch_d: usize,
-		is_root: bool,
-		nkey: Option<(usize, usize)>,
-	) -> ChildReference<TrieHash<T>> {
-		let last = self.0.len() - 1;
-		assert_eq!(self.0[last].2, branch_d);
+	
 
-		let (children, v, depth) = self.0.pop().expect("checked");
 
-		debug_assert!(branch_d == depth);
-		let pr = NibbleSlice::new_offset(&key_branch, branch_d);
 
-		let hashed;
-		let value = if let Some(v) = v.as_ref() {
-			Some(if let Some(value) = Value::new_inline(v.as_ref(), T::MAX_INLINE_VALUE) {
-				value
-			} else {
-				let mut prefix = NibbleSlice::new_offset(&key_branch, 0);
-				prefix.advance(branch_d);
-				hashed = callback.process_inner_hashed_value(prefix.left(), v.as_ref());
-				Value::Node(hashed.as_ref())
-			})
-		} else {
-			None
-		};
 
-		// encode branch
-		let encoded = T::Codec::branch_node(children.iter(), value);
-		let branch_hash = callback.process(pr.left(), encoded, is_root && nkey.is_none());
 
-		if let Some(nkeyix) = nkey {
-			let pr = NibbleSlice::new_offset(&key_branch, nkeyix.0);
-			let nib = pr.right_range_iter(nkeyix.1);
-			let encoded = T::Codec::extension_node(nib, nkeyix.1, branch_hash);
-			callback.process(pr.left(), encoded, is_root)
-		} else {
-			branch_hash
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	#[inline(always)]
 	fn no_extension(

@@ -120,9 +120,9 @@ impl Output {
     /// See type-level documentation about [`Output`] for more information.
     pub const MAX_LENGTH: usize = 64;
 
-    /// Maximum length of [`Output`] when encoded as B64 string: 86-bytes
-    /// (i.e. 86 ASCII characters)
-    pub const B64_MAX_LENGTH: usize = ((Self::MAX_LENGTH * 4) / 3) + 1;
+    
+
+
 
     /// Create a [`Output`] from the given byte slice, validating it according
     /// to [`Output::MIN_LENGTH`] and [`Output::MAX_LENGTH`] restrictions.

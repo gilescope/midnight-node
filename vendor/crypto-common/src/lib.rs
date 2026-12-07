@@ -49,11 +49,11 @@ pub type Key<B> = Array<u8, <B as KeySizeUser>::KeySize>;
 /// Initialization vector (nonce) used by [`IvSizeUser`] implementors.
 pub type Iv<B> = Array<u8, <B as IvSizeUser>::IvSize>;
 
-/// Alias for `AddBlockSize<A, B> = Sum<T, B::BlockSize>`
-pub type AddBlockSize<T, B> = Sum<T, <B as BlockSizeUser>::BlockSize>;
 
-/// Alias for `SubBlockSize<A, B> = Diff<T, B::BlockSize>`
-pub type SubBlockSize<T, B> = Diff<T, <B as BlockSizeUser>::BlockSize>;
+
+
+
+
 
 /// Types which process data in blocks.
 pub trait BlockSizeUser {

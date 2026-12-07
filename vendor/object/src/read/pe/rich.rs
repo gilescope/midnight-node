@@ -66,15 +66,15 @@ impl<'data> RichHeaderInfo<'data> {
 
 }
 
-    /// Returns an iterator over the unmasked entries.
-    pub fn unmasked_entries(&self) -> impl Iterator<Item = RichHeaderEntry> + 'data {
-        let xor_key = self.xor_key;
-        self.masked_entries
-            .iter()
-            .map(move |entry| RichHeaderEntry {
-                comp_id: entry.masked_comp_id.get(LE) ^ xor_key,
-                count: entry.masked_count.get(LE) ^ xor_key,
-            })
-    }
+    
+
+
+
+
+
+
+
+
+
 }
 

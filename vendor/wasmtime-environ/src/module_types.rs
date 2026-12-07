@@ -101,12 +101,7 @@ impl ModuleTypes {
 /// Methods that only exist for `ModuleTypesBuilder`.
 #[cfg(feature = "compile")]
 impl ModuleTypes {
-    /// Associate `trampoline_ty` as the trampoline type for `for_ty`.
-    pub fn set_trampoline_type(
-        &mut self,
-        for_ty: ModuleInternedTypeIndex,
-        trampoline_ty: ModuleInternedTypeIndex,
-    ) { unreachable!() 
+    
 
 
 
@@ -120,30 +115,35 @@ impl ModuleTypes {
 
 
 
-}
 
-    /// Adds a new rec group to this interned list of types.
-    pub fn push_rec_group(
-        &mut self,
-        range: Range<ModuleInternedTypeIndex>,
-    ) -> ModuleInternedRecGroupIndex { unreachable!() 
 
-}
+
+
+
+
+
+    
+
+
+
+
+
+
 
     /// Reserves space for `amt` more types.
     pub fn reserve(&mut self, amt: usize) { unreachable!() 
 
 }
 
-    /// Returns the next return value of `push_rec_group`.
-    pub fn next_rec_group(&self) -> ModuleInternedRecGroupIndex { unreachable!() 
+    
 
-}
 
-    /// Returns the next return value of `push`.
-    pub fn next_ty(&self) -> ModuleInternedTypeIndex { unreachable!() 
 
-}
+
+    
+
+
+
 }
 
 impl Index<ModuleInternedTypeIndex> for ModuleTypes {

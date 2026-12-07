@@ -179,16 +179,7 @@ pub mod registration {
 	
 	
 
-	/// Create a new inherent data provider instance for a given parent block hash.
-	pub fn new_data_provider<B, C>(
-		client: &C,
-		parent: &B::Hash,
-		retention_period: NumberFor<B>,
-	) -> Result<InherentDataProvider, Error>
-	where
-		B: BlockT,
-		C: IndexedBody<B>,
-	{ unreachable!() 
+	
 
 
 
@@ -204,7 +195,16 @@ pub mod registration {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 
 	/// Build a proof for a given source of randomness and indexed transactions.
 	pub fn build_proof(

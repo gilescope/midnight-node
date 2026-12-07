@@ -453,16 +453,16 @@ where
         })
     }
 
-    fn label_types(
-        &self,
-        ty: BlockType,
-        kind: FrameKind,
-    ) -> Result<impl PreciseIterator<Item = ValType> + 'resources> {
-        Ok(match kind {
-            FrameKind::Loop => Either::A(self.params(ty)?),
-            _ => Either::B(self.results(ty)?),
-        })
-    }
+    
+
+
+
+
+
+
+
+
+
 
 
 

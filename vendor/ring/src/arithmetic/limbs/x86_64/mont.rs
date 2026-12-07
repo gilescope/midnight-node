@@ -28,7 +28,7 @@ use crate::{
 };
 use core::num::NonZeroUsize;
 
-const _512_IS_LIMB_BITS_TIMES_8: () = assert!(8 * Limb::BITS == 512);
+
 
 #[inline]
 pub(in super::super::super) fn mul_mont5(

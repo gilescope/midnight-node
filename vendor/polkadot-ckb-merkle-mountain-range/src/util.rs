@@ -19,7 +19,7 @@ impl<T> MemStore<T> {
 
 
 
-pub type MemMMR<'a, T, M> = MMR<T, M, &'a MemStore<T>>;
+
 
 pub trait VeqDequeExt<T: Ord> {
     fn insert_sorted(&mut self, value: T);

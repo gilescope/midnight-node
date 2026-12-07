@@ -34,8 +34,8 @@ pub mod nibble_ops {
 	pub const NIBBLE_LENGTH: usize = 16;
 	/// Nibble (half a byte).
 	pub const PADDING_BITMASK: u8 = 0x0F;
-	/// Size of header.
-	pub const CONTENT_HEADER_SIZE: u8 = 1;
+	
+
 
 	/// Mask a byte, keeping left nibble.
 	#[inline(always)]

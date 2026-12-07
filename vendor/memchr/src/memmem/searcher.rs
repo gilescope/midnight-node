@@ -246,89 +246,89 @@ type SearcherKindFn = unsafe fn(
 
 
 
-/// Reads from the `sse2` field of `SearcherKind` to execute the x86_64 SSE2
-/// vectorized substring search implementation.
-///
-/// # Safety
-///
-/// Callers must ensure that the `searcher.kind.sse2` union field is set.
-#[cfg(all(target_arch = "x86_64", target_feature = "sse2"))]
-unsafe fn searcher_kind_sse2(
-    searcher: &Searcher,
-    _prestate: &mut PrefilterState,
-    haystack: &[u8],
-    needle: &[u8],
-) -> Option<usize> {
-    let finder = &searcher.kind.sse2;
-    if haystack.len() < finder.min_haystack_len() {
-        searcher.rabinkarp.find(haystack, needle)
-    } else {
-        finder.find(haystack, needle)
-    }
-}
 
-/// Reads from the `avx2` field of `SearcherKind` to execute the x86_64 AVX2
-/// vectorized substring search implementation.
-///
-/// # Safety
-///
-/// Callers must ensure that the `searcher.kind.avx2` union field is set.
-#[cfg(all(target_arch = "x86_64", target_feature = "sse2"))]
-unsafe fn searcher_kind_avx2(
-    searcher: &Searcher,
-    _prestate: &mut PrefilterState,
-    haystack: &[u8],
-    needle: &[u8],
-) -> Option<usize> {
-    let finder = &searcher.kind.avx2;
-    if haystack.len() < finder.min_haystack_len() {
-        searcher.rabinkarp.find(haystack, needle)
-    } else {
-        finder.find(haystack, needle)
-    }
-}
 
-/// Reads from the `simd128` field of `SearcherKind` to execute the wasm32
-/// simd128 vectorized substring search implementation.
-///
-/// # Safety
-///
-/// Callers must ensure that the `searcher.kind.simd128` union field is set.
-#[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
-unsafe fn searcher_kind_simd128(
-    searcher: &Searcher,
-    _prestate: &mut PrefilterState,
-    haystack: &[u8],
-    needle: &[u8],
-) -> Option<usize> {
-    let finder = &searcher.kind.simd128;
-    if haystack.len() < finder.min_haystack_len() {
-        searcher.rabinkarp.find(haystack, needle)
-    } else {
-        finder.find(haystack, needle)
-    }
-}
 
-/// Reads from the `neon` field of `SearcherKind` to execute the aarch64 neon
-/// vectorized substring search implementation.
-///
-/// # Safety
-///
-/// Callers must ensure that the `searcher.kind.neon` union field is set.
-#[cfg(target_arch = "aarch64")]
-unsafe fn searcher_kind_neon(
-    searcher: &Searcher,
-    _prestate: &mut PrefilterState,
-    haystack: &[u8],
-    needle: &[u8],
-) -> Option<usize> {
-    let finder = &searcher.kind.neon;
-    if haystack.len() < finder.min_haystack_len() {
-        searcher.rabinkarp.find(haystack, needle)
-    } else {
-        finder.find(haystack, needle)
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// A reverse substring searcher.
 #[derive(Clone, Debug)]
@@ -710,17 +710,17 @@ pub(crate) struct PrefilterState {
 }
 
 impl PrefilterState {
-    /// The minimum number of skip attempts to try before considering whether
-    /// a prefilter is effective or not.
-    const MIN_SKIPS: u32 = 50;
+    
 
-    /// The minimum amount of bytes that skipping must average.
-    ///
-    /// This value was chosen based on varying it and checking
-    /// the microbenchmarks. In particular, this can impact the
-    /// pathological/repeated-{huge,small} benchmarks quite a bit if it's set
-    /// too low.
-    const MIN_SKIP_BYTES: u32 = 8;
+
+
+    
+
+
+
+
+
+
 
     /// Create a fresh prefilter state.
     #[inline]

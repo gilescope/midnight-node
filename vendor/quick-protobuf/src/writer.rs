@@ -83,11 +83,11 @@ impl<W: WriterBackend> Writer<W> {
         self.write_varint(v as u64)
     }
 
-    /// Writes a `int64` which is internally coded as a `varint`
-    #[cfg_attr(std, inline(always))]
-    pub fn write_int64(&mut self, v: i64) -> Result<()> {
-        self.write_varint(v as u64)
-    }
+    
+
+
+
+
 
     /// Writes a `uint32` which is internally coded as a `varint`
     #[cfg_attr(std, inline(always))]
@@ -95,59 +95,59 @@ impl<W: WriterBackend> Writer<W> {
         self.write_varint(v as u64)
     }
 
-    /// Writes a `uint64` which is internally coded as a `varint`
-    #[cfg_attr(std, inline(always))]
-    pub fn write_uint64(&mut self, v: u64) -> Result<()> {
-        self.write_varint(v)
-    }
+    
 
-    /// Writes a `sint32` which is internally coded as a `varint`
-    #[cfg_attr(std, inline(always))]
-    pub fn write_sint32(&mut self, v: i32) -> Result<()> {
-        self.write_varint(((v << 1) ^ (v >> 31)) as u64)
-    }
 
-    /// Writes a `sint64` which is internally coded as a `varint`
-    #[cfg_attr(std, inline(always))]
-    pub fn write_sint64(&mut self, v: i64) -> Result<()> {
-        self.write_varint(((v << 1) ^ (v >> 63)) as u64)
-    }
 
-    /// Writes a `fixed64` which is little endian coded `u64`
-    #[cfg_attr(std, inline(always))]
-    pub fn write_fixed64(&mut self, v: u64) -> Result<()> {
-        self.inner.pb_write_u64(v)
-    }
 
-    /// Writes a `fixed32` which is little endian coded `u32`
-    #[cfg_attr(std, inline(always))]
-    pub fn write_fixed32(&mut self, v: u32) -> Result<()> {
-        self.inner.pb_write_u32(v)
-    }
 
-    /// Writes a `sfixed64` which is little endian coded `i64`
-    #[cfg_attr(std, inline(always))]
-    pub fn write_sfixed64(&mut self, v: i64) -> Result<()> {
-        self.inner.pb_write_i64(v)
-    }
+    
 
-    /// Writes a `sfixed32` which is little endian coded `i32`
-    #[cfg_attr(std, inline(always))]
-    pub fn write_sfixed32(&mut self, v: i32) -> Result<()> {
-        self.inner.pb_write_i32(v)
-    }
 
-    /// Writes a `float`
-    #[cfg_attr(std, inline(always))]
-    pub fn write_float(&mut self, v: f32) -> Result<()> {
-        self.inner.pb_write_f32(v)
-    }
 
-    /// Writes a `double`
-    #[cfg_attr(std, inline(always))]
-    pub fn write_double(&mut self, v: f64) -> Result<()> {
-        self.inner.pb_write_f64(v)
-    }
+
+
+    
+
+
+
+
+
+    
+
+
+
+
+
+    
+
+
+
+
+
+    
+
+
+
+
+
+    
+
+
+
+
+
+    
+
+
+
+
+
+    
+
+
+
+
 
     /// Writes a `bool` 1 = true, 0 = false
     #[cfg_attr(std, inline(always))]
@@ -175,17 +175,17 @@ impl<W: WriterBackend> Writer<W> {
     }
 
 
-    /// Writes packed repeated field when we know the size of items
-    ///
-    /// `item_size` is internally used to compute the total length
-    /// As the length is fixed (and the same as rust internal representation, we can directly dump
-    /// all data at once
-    #[cfg_attr(std, inline)]
-    pub fn write_packed_fixed<M>(&mut self, v: &[M]) -> Result<()> { unreachable!() 
+    
 
 
 
-}
+
+
+
+
+
+
+
 
     /// Writes a message which implements `MessageWrite`
     #[cfg_attr(std, inline)]

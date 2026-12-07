@@ -419,11 +419,11 @@ impl ThreadPoolBuildError {
     }
 }
 
-const GLOBAL_POOL_ALREADY_INITIALIZED: &str =
-    "The global thread pool has already been initialized.";
 
-const CURRENT_THREAD_ALREADY_IN_POOL: &str =
-    "The current thread is already part of another thread pool.";
+
+
+
+
 
 
 impl fmt::Display for ThreadPoolBuildError {

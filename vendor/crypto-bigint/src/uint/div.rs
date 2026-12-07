@@ -189,14 +189,14 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         self.div_rem(rhs).0
     }
 
-    /// Wrapped division is just normal division i.e. `self` / `rhs`.
-    ///
-    /// There’s no way wrapping could ever happen.
-    /// This function exists, so that all operations are accounted for in the wrapping operations.
-    #[must_use]
-    pub const fn wrapping_div_vartime<const RHS: usize>(&self, rhs: &NonZero<Uint<RHS>>) -> Self {
-        self.div_rem_vartime(rhs).0
-    }
+    
+
+
+
+
+
+
+
 
 
     /// This function exists, so that all operations are accounted for in the wrapping operations.

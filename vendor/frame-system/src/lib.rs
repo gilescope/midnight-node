@@ -2076,14 +2076,14 @@ impl<T: Config> Pallet<T> {
 		<ParentHash<T>>::put(n);
 	}
 
-	/// Set the current block weight. This should only be used in some integration tests.
-	#[cfg(any(feature = "std", test))]
-	pub fn set_block_consumed_resources(weight: Weight, len: usize) {
-		BlockWeight::<T>::mutate(|current_weight| {
-			current_weight.set(weight, DispatchClass::Normal)
-		});
-		BlockSize::<T>::put(len as u32);
-	}
+	
+
+
+
+
+
+
+
 
 	/// Reset events.
 	///
@@ -2471,9 +2471,9 @@ pub mod pallet_prelude {
 	pub type ExtrinsicFor<T> =
 		<<T as crate::Config>::Block as sp_runtime::traits::Block>::Extrinsic;
 
-	/// Type alias for the `RuntimeCall` associated type of system config.
-	pub type RuntimeCallFor<T> = <T as crate::Config>::RuntimeCall;
+	
 
-	/// Type alias for the `AccountId` associated type of system config.
-	pub type AccountIdFor<T> = <T as crate::Config>::AccountId;
+
+	
+
 }

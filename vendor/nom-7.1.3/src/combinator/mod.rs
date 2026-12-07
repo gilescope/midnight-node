@@ -125,36 +125,36 @@ where
   }
 }
 
-/// Applies a parser over the result of another one.
-///
-/// ```rust
-/// # use nom::{Err,error::ErrorKind, IResult};
-/// use nom::character::complete::digit1;
-/// use nom::bytes::complete::take;
-/// use nom::combinator::map_parser;
-/// # fn main() {
-///
-/// let mut parse = map_parser(take(5u8), digit1);
-///
-/// assert_eq!(parse("12345"), Ok(("", "12345")));
-/// assert_eq!(parse("123ab"), Ok(("", "123")));
-/// assert_eq!(parse("123"), Err(Err::Error(("123", ErrorKind::Eof))));
-/// # }
-/// ```
-pub fn map_parser<I, O1, O2, E: ParseError<I>, F, G>(
-  mut parser: F,
-  mut applied_parser: G,
-) -> impl FnMut(I) -> IResult<I, O2, E>
-where
-  F: Parser<I, O1, E>,
-  G: Parser<O1, O2, E>,
-{
-  move |input: I| {
-    let (input, o1) = parser.parse(input)?;
-    let (_, o2) = applied_parser.parse(o1)?;
-    Ok((input, o2))
-  }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Creates a new parser from the output of the first parser, then apply that parser over the rest of the input.
 ///
@@ -334,35 +334,35 @@ where
   }
 }
 
-/// Succeeds if all the input has been consumed by its child parser.
-///
-/// ```rust
-/// # use nom::{Err,error::ErrorKind, IResult};
-/// use nom::combinator::all_consuming;
-/// use nom::character::complete::alpha1;
-/// # fn main() {
-///
-/// let mut parser = all_consuming(alpha1);
-///
-/// assert_eq!(parser("abcd"), Ok(("", "abcd")));
-/// assert_eq!(parser("abcd;"),Err(Err::Error((";", ErrorKind::Eof))));
-/// assert_eq!(parser("123abcd;"),Err(Err::Error(("123abcd;", ErrorKind::Alpha))));
-/// # }
-/// ```
-pub fn all_consuming<I, O, E: ParseError<I>, F>(mut f: F) -> impl FnMut(I) -> IResult<I, O, E>
-where
-  I: InputLength,
-  F: Parser<I, O, E>,
-{
-  move |input: I| {
-    let (input, res) = f.parse(input)?;
-    if input.input_len() == 0 {
-      Ok((input, res))
-    } else {
-      Err(Err::Error(E::from_error_kind(input, ErrorKind::Eof)))
-    }
-  }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Returns the result of the child parser if it satisfies a verification function.
 ///

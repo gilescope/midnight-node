@@ -620,11 +620,7 @@ impl<Data> ConnectionCommon<Data> {
         }
     }
 
-    /// Extract the first handshake message.
-    ///
-    /// This is a shortcut to the `process_new_packets()` -> `process_msg()` ->
-    /// `process_handshake_messages()` path, specialized for the first handshake message.
-    pub(crate) fn first_handshake_message(&mut self) -> Result<Option<Message<'static>>, Error> { unreachable!() 
+    
 
 
 
@@ -645,11 +641,15 @@ impl<Data> ConnectionCommon<Data> {
 
 
 
-}
 
-    pub(crate) fn replace_state(&mut self, new: Box<dyn State<Data>>) { unreachable!() 
 
-}
+
+
+
+
+    
+
+
 
     /// Read TLS content from `rd` into the internal buffer.
     ///

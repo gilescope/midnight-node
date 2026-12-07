@@ -720,17 +720,17 @@ mod tests {
             )
         }
 
-        #[allow(unused)] // may want this for future tests
-        fn assert_last_closed(&self, span: Option<&str>) {
-            let lock = self.state.lock().unwrap();
-            let last = lock.closed.last().map(|(span, _)| span);
-            assert_eq!(
-                last,
-                span.as_ref(),
-                "expected {:?} to have closed last",
-                span
-            );
-        }
+        
+
+
+
+
+
+
+
+
+
+
 
         fn assert_closed_in_order(&self, order: impl AsRef<[&'static str]>) {
             let lock = self.state.lock().unwrap();

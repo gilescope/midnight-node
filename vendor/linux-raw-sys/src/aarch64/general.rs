@@ -54,7 +54,7 @@ pub type __poll_t = crate::ctypes::c_uint;
 pub type cap_user_header_t = *mut __user_cap_header_struct;
 pub type cap_user_data_t = *mut __user_cap_data_struct;
 pub type __kernel_rwf_t = crate::ctypes::c_int;
-pub type old_sigset_t = crate::ctypes::c_ulong;
+
 pub type __signalfn_t = ::core::option::Option<unsafe extern "C" fn(arg1: crate::ctypes::c_int)>;
 pub type __sighandler_t = __signalfn_t;
 pub type __restorefn_t = ::core::option::Option<unsafe extern "C" fn()>;
@@ -1770,8 +1770,8 @@ pub const SHADOW_STACK_SET_TOKEN: u32 = 1;
 pub const SHADOW_STACK_SET_MARKER: u32 = 2;
 pub const PROT_BTI: u32 = 16;
 pub const PROT_MTE: u32 = 32;
-pub const PKEY_DISABLE_EXECUTE: u32 = 4;
-pub const PKEY_DISABLE_READ: u32 = 8;
+
+
 pub const HUGETLB_FLAG_ENCODE_SHIFT: u32 = 26;
 pub const HUGETLB_FLAG_ENCODE_MASK: u32 = 63;
 pub const HUGETLB_FLAG_ENCODE_16KB: u32 = 939524096;
@@ -1924,8 +1924,8 @@ pub const SA_RESTORER: u32 = 67108864;
 pub const MINSIGSTKSZ: u32 = 5120;
 pub const SIGSTKSZ: u32 = 16384;
 pub const _NSIG: u32 = 64;
-pub const _NSIG_BPW: u32 = 64;
-pub const _NSIG_WORDS: u32 = 1;
+
+
 pub const SIGHUP: u32 = 1;
 pub const SIGINT: u32 = 2;
 pub const SIGQUIT: u32 = 3;
@@ -2953,13 +2953,13 @@ let byte_index = index / 8;
 let byte = self.storage.as_ref()[byte_index];
 Self::extract_bit(byte, index)
 }
-#[inline]
-pub unsafe fn raw_get_bit(this: *const Self, index: usize) -> bool {
-debug_assert!(index / 8 < core::mem::size_of::<Storage>());
-let byte_index = index / 8;
-let byte = unsafe { *(core::ptr::addr_of!((*this).storage) as *const u8).offset(byte_index as isize) };
-Self::extract_bit(byte, index)
-}
+
+
+
+
+
+
+
 #[inline]
 fn change_bit(byte: u8, index: usize, val: bool) -> u8 {
 let bit_index = if cfg!(target_endian = "big") { 7 - (index % 8) } else { index % 8 };
@@ -2977,13 +2977,13 @@ let byte_index = index / 8;
 let byte = &mut self.storage.as_mut()[byte_index];
 *byte = Self::change_bit(*byte, index, val);
 }
-#[inline]
-pub unsafe fn raw_set_bit(this: *mut Self, index: usize, val: bool) {
-debug_assert!(index / 8 < core::mem::size_of::<Storage>());
-let byte_index = index / 8;
-let byte = unsafe { (core::ptr::addr_of_mut!((*this).storage) as *mut u8).offset(byte_index as isize) };
-unsafe { *byte = Self::change_bit(*byte, index, val) };
-}
+
+
+
+
+
+
+
 #[inline]
 pub fn get(&self, bit_offset: usize, bit_width: u8) -> u64 {
 debug_assert!(bit_width <= 64);
@@ -2998,20 +2998,20 @@ val |= 1 << index;
 }
 val
 }
-#[inline]
-pub unsafe fn raw_get(this: *const Self, bit_offset: usize, bit_width: u8) -> u64 {
-debug_assert!(bit_width <= 64);
-debug_assert!(bit_offset / 8 < core::mem::size_of::<Storage>());
-debug_assert!((bit_offset + (bit_width as usize)) / 8 <= core::mem::size_of::<Storage>());
-let mut val = 0;
-for i in 0..(bit_width as usize) {
-if unsafe { Self::raw_get_bit(this, i + bit_offset) } {
-let index = if cfg!(target_endian = "big") { bit_width as usize - 1 - i } else { i };
-val |= 1 << index;
-}
-}
-val
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #[inline]
 pub fn set(&mut self, bit_offset: usize, bit_width: u8, val: u64) {
 debug_assert!(bit_width <= 64);
@@ -3024,18 +3024,18 @@ let index = if cfg!(target_endian = "big") { bit_width as usize - 1 - i } else {
 self.set_bit(index + bit_offset, val_bit_is_set);
 }
 }
-#[inline]
-pub unsafe fn raw_set(this: *mut Self, bit_offset: usize, bit_width: u8, val: u64) {
-debug_assert!(bit_width <= 64);
-debug_assert!(bit_offset / 8 < core::mem::size_of::<Storage>());
-debug_assert!((bit_offset + (bit_width as usize)) / 8 <= core::mem::size_of::<Storage>());
-for i in 0..(bit_width as usize) {
-let mask = 1 << i;
-let val_bit_is_set = val & mask == mask;
-let index = if cfg!(target_endian = "big") { bit_width as usize - 1 - i } else { i };
-unsafe { Self::raw_set_bit(this, index + bit_offset, val_bit_is_set) };
-}
-}
+
+
+
+
+
+
+
+
+
+
+
+
 }
 impl<T> __IncompleteArrayField<T> {
 #[inline]
@@ -3068,165 +3068,165 @@ impl membarrier_cmd {
 pub const MEMBARRIER_CMD_SHARED: membarrier_cmd = membarrier_cmd::MEMBARRIER_CMD_GLOBAL;
 }
 impl user_desc {
-#[inline]
-pub fn seg_32bit(&self) -> crate::ctypes::c_uint {
-unsafe { ::core::mem::transmute(self._bitfield_1.get(0usize, 1u8) as u32) }
-}
-#[inline]
-pub fn set_seg_32bit(&mut self, val: crate::ctypes::c_uint) {
-unsafe {
-let val: u32 = ::core::mem::transmute(val);
-self._bitfield_1.set(0usize, 1u8, val as u64)
-}
-}
-#[inline]
-pub unsafe fn seg_32bit_raw(this: *const Self) -> crate::ctypes::c_uint {
-unsafe { ::core::mem::transmute(<__BindgenBitfieldUnit<[u8; 1usize]>>::raw_get(::core::ptr::addr_of!((*this)._bitfield_1), 0usize, 1u8) as u32) }
-}
-#[inline]
-pub unsafe fn set_seg_32bit_raw(this: *mut Self, val: crate::ctypes::c_uint) {
-unsafe {
-let val: u32 = ::core::mem::transmute(val);
-<__BindgenBitfieldUnit<[u8; 1usize]>>::raw_set(::core::ptr::addr_of_mut!((*this)._bitfield_1), 0usize, 1u8, val as u64)
-}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #[inline]
 pub fn contents(&self) -> crate::ctypes::c_uint {
 unsafe { ::core::mem::transmute(self._bitfield_1.get(1usize, 2u8) as u32) }
 }
-#[inline]
-pub fn set_contents(&mut self, val: crate::ctypes::c_uint) {
-unsafe {
-let val: u32 = ::core::mem::transmute(val);
-self._bitfield_1.set(1usize, 2u8, val as u64)
-}
-}
-#[inline]
-pub unsafe fn contents_raw(this: *const Self) -> crate::ctypes::c_uint {
-unsafe { ::core::mem::transmute(<__BindgenBitfieldUnit<[u8; 1usize]>>::raw_get(::core::ptr::addr_of!((*this)._bitfield_1), 1usize, 2u8) as u32) }
-}
-#[inline]
-pub unsafe fn set_contents_raw(this: *mut Self, val: crate::ctypes::c_uint) {
-unsafe {
-let val: u32 = ::core::mem::transmute(val);
-<__BindgenBitfieldUnit<[u8; 1usize]>>::raw_set(::core::ptr::addr_of_mut!((*this)._bitfield_1), 1usize, 2u8, val as u64)
-}
-}
-#[inline]
-pub fn read_exec_only(&self) -> crate::ctypes::c_uint {
-unsafe { ::core::mem::transmute(self._bitfield_1.get(3usize, 1u8) as u32) }
-}
-#[inline]
-pub fn set_read_exec_only(&mut self, val: crate::ctypes::c_uint) {
-unsafe {
-let val: u32 = ::core::mem::transmute(val);
-self._bitfield_1.set(3usize, 1u8, val as u64)
-}
-}
-#[inline]
-pub unsafe fn read_exec_only_raw(this: *const Self) -> crate::ctypes::c_uint {
-unsafe { ::core::mem::transmute(<__BindgenBitfieldUnit<[u8; 1usize]>>::raw_get(::core::ptr::addr_of!((*this)._bitfield_1), 3usize, 1u8) as u32) }
-}
-#[inline]
-pub unsafe fn set_read_exec_only_raw(this: *mut Self, val: crate::ctypes::c_uint) {
-unsafe {
-let val: u32 = ::core::mem::transmute(val);
-<__BindgenBitfieldUnit<[u8; 1usize]>>::raw_set(::core::ptr::addr_of_mut!((*this)._bitfield_1), 3usize, 1u8, val as u64)
-}
-}
-#[inline]
-pub fn limit_in_pages(&self) -> crate::ctypes::c_uint {
-unsafe { ::core::mem::transmute(self._bitfield_1.get(4usize, 1u8) as u32) }
-}
-#[inline]
-pub fn set_limit_in_pages(&mut self, val: crate::ctypes::c_uint) {
-unsafe {
-let val: u32 = ::core::mem::transmute(val);
-self._bitfield_1.set(4usize, 1u8, val as u64)
-}
-}
-#[inline]
-pub unsafe fn limit_in_pages_raw(this: *const Self) -> crate::ctypes::c_uint {
-unsafe { ::core::mem::transmute(<__BindgenBitfieldUnit<[u8; 1usize]>>::raw_get(::core::ptr::addr_of!((*this)._bitfield_1), 4usize, 1u8) as u32) }
-}
-#[inline]
-pub unsafe fn set_limit_in_pages_raw(this: *mut Self, val: crate::ctypes::c_uint) {
-unsafe {
-let val: u32 = ::core::mem::transmute(val);
-<__BindgenBitfieldUnit<[u8; 1usize]>>::raw_set(::core::ptr::addr_of_mut!((*this)._bitfield_1), 4usize, 1u8, val as u64)
-}
-}
-#[inline]
-pub fn seg_not_present(&self) -> crate::ctypes::c_uint {
-unsafe { ::core::mem::transmute(self._bitfield_1.get(5usize, 1u8) as u32) }
-}
-#[inline]
-pub fn set_seg_not_present(&mut self, val: crate::ctypes::c_uint) {
-unsafe {
-let val: u32 = ::core::mem::transmute(val);
-self._bitfield_1.set(5usize, 1u8, val as u64)
-}
-}
-#[inline]
-pub unsafe fn seg_not_present_raw(this: *const Self) -> crate::ctypes::c_uint {
-unsafe { ::core::mem::transmute(<__BindgenBitfieldUnit<[u8; 1usize]>>::raw_get(::core::ptr::addr_of!((*this)._bitfield_1), 5usize, 1u8) as u32) }
-}
-#[inline]
-pub unsafe fn set_seg_not_present_raw(this: *mut Self, val: crate::ctypes::c_uint) {
-unsafe {
-let val: u32 = ::core::mem::transmute(val);
-<__BindgenBitfieldUnit<[u8; 1usize]>>::raw_set(::core::ptr::addr_of_mut!((*this)._bitfield_1), 5usize, 1u8, val as u64)
-}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #[inline]
 pub fn useable(&self) -> crate::ctypes::c_uint {
 unsafe { ::core::mem::transmute(self._bitfield_1.get(6usize, 1u8) as u32) }
 }
-#[inline]
-pub fn set_useable(&mut self, val: crate::ctypes::c_uint) {
-unsafe {
-let val: u32 = ::core::mem::transmute(val);
-self._bitfield_1.set(6usize, 1u8, val as u64)
-}
-}
-#[inline]
-pub unsafe fn useable_raw(this: *const Self) -> crate::ctypes::c_uint {
-unsafe { ::core::mem::transmute(<__BindgenBitfieldUnit<[u8; 1usize]>>::raw_get(::core::ptr::addr_of!((*this)._bitfield_1), 6usize, 1u8) as u32) }
-}
-#[inline]
-pub unsafe fn set_useable_raw(this: *mut Self, val: crate::ctypes::c_uint) {
-unsafe {
-let val: u32 = ::core::mem::transmute(val);
-<__BindgenBitfieldUnit<[u8; 1usize]>>::raw_set(::core::ptr::addr_of_mut!((*this)._bitfield_1), 6usize, 1u8, val as u64)
-}
-}
-#[inline]
-pub fn new_bitfield_1(seg_32bit: crate::ctypes::c_uint, contents: crate::ctypes::c_uint, read_exec_only: crate::ctypes::c_uint, limit_in_pages: crate::ctypes::c_uint, seg_not_present: crate::ctypes::c_uint, useable: crate::ctypes::c_uint) -> __BindgenBitfieldUnit<[u8; 1usize]> {
-let mut __bindgen_bitfield_unit: __BindgenBitfieldUnit<[u8; 1usize]> = Default::default();
-__bindgen_bitfield_unit.set(0usize, 1u8, {
-let seg_32bit: u32 = unsafe { ::core::mem::transmute(seg_32bit) };
-seg_32bit as u64
-});
-__bindgen_bitfield_unit.set(1usize, 2u8, {
-let contents: u32 = unsafe { ::core::mem::transmute(contents) };
-contents as u64
-});
-__bindgen_bitfield_unit.set(3usize, 1u8, {
-let read_exec_only: u32 = unsafe { ::core::mem::transmute(read_exec_only) };
-read_exec_only as u64
-});
-__bindgen_bitfield_unit.set(4usize, 1u8, {
-let limit_in_pages: u32 = unsafe { ::core::mem::transmute(limit_in_pages) };
-limit_in_pages as u64
-});
-__bindgen_bitfield_unit.set(5usize, 1u8, {
-let seg_not_present: u32 = unsafe { ::core::mem::transmute(seg_not_present) };
-seg_not_present as u64
-});
-__bindgen_bitfield_unit.set(6usize, 1u8, {
-let useable: u32 = unsafe { ::core::mem::transmute(useable) };
-useable as u64
-});
-__bindgen_bitfield_unit
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

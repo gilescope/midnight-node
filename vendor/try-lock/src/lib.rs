@@ -95,23 +95,23 @@ impl<T> TryLock<T> {
         }
     }
 
-    /// Try to acquire the lock of this value using the lock and unlock orderings.
-    ///
-    /// If the lock is already acquired by someone else, this returns
-    /// `None`. You can try to acquire again whenever you want, perhaps
-    /// by spinning a few times, or by using some other means of
-    /// notification.
-    #[inline]
-    #[deprecated(
-        since = "0.2.3",
-        note = "This method is actually unsafe because it unsafely allows \
-        the use of weaker memory ordering. Please use try_lock_explicit instead"
-    )]
-    pub fn try_lock_order(&self, lock_order: Ordering, unlock_order: Ordering) -> Option<Locked<T>> {
-        unsafe {
-            self.try_lock_explicit_unchecked(lock_order, unlock_order)
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Try to acquire the lock of this value using the specified lock and
     /// unlock orderings.

@@ -825,10 +825,10 @@ impl<B: ChainApi, L: EventHandler<B>> ValidatedPool<B, L> {
 		Ok(())
 	}
 
-	/// Notify the event_dispatcher of retracted blocks
-	pub fn on_block_retracted(&self, block_hash: BlockHash<B>) {
-		self.event_dispatcher.write().retracted(block_hash)
-	}
+	
+
+
+
 
 	/// Resends ready and future events for all the ready and future transactions that are already
 	/// in the pool.

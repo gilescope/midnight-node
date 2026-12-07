@@ -592,12 +592,6 @@ pub trait VisitOperator<'a> {
     crate::for_each_visit_operator!(define_visit_operator);
 }
 
-/// Special handler for visiting `simd` and `relaxed-simd` [`Operator`] variants.
-#[cfg(feature = "simd")]
-fn visit_simd_operator<'a, V>(visitor: &mut V, op: &Operator<'a>) -> V::Output
-where
-    V: VisitOperator<'a> + ?Sized,
-{ unreachable!() 
 
 
 
@@ -610,7 +604,13 @@ where
 
 
 
-}
+
+
+
+
+
+
+
 
 /// Trait implemented by types that can visit all Wasm `simd` and `relaxed-simd` [`Operator`]s.
 #[cfg(feature = "simd")]

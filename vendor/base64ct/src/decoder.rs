@@ -124,12 +124,7 @@ impl<'i, E: Encoding> Decoder<'i, E> {
 
 }
 
-    /// Decode all remaining Base64 data, placing the result into `buf`.
-    ///
-    /// If successful, this function will return the total number of bytes
-    /// decoded into `buf`.
-    #[cfg(feature = "alloc")]
-    pub fn decode_to_end<'o>(&mut self, buf: &'o mut Vec<u8>) -> Result<&'o [u8], Error> { unreachable!() 
+    
 
 
 
@@ -142,7 +137,12 @@ impl<'i, E: Encoding> Decoder<'i, E> {
 
 
 
-}
+
+
+
+
+
+
 
 
 

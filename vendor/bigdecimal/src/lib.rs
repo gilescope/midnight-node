@@ -245,16 +245,16 @@ impl BigDecimal {
         self.into()
     }
 
-    /// Count of decimal digits
-    ///
-    /// Zero is considered to be one digit.
-    ///
-    pub fn decimal_digit_count(&self) -> u64 {
-        if self.is_zero() {
-            return 1;
-        }
-        count_decimal_digits_uint(self.int_val.magnitude())
-    }
+    
+
+
+
+
+
+
+
+
+
 
     /// Position of most significant digit of this decimal
     ///
@@ -425,50 +425,50 @@ impl BigDecimal {
         }
     }
 
-    /// Return a new BigDecimal object with same value and given scale,
-    /// padding with zeros or truncating digits as needed
-    ///
-    /// Useful for aligning decimals before adding/subtracting.
-    ///
-    fn take_and_scale(mut self, new_scale: i64) -> BigDecimal {
-        self.set_scale(new_scale);
-        self
-    }
+    
 
-    /// Change to requested scale by multiplying or truncating
-    fn set_scale(&mut self, new_scale: i64) {
-        if self.int_val.is_zero() {
-            self.scale = new_scale;
-            return;
-        }
 
-        match diff(new_scale, self.scale) {
-            (Ordering::Greater, scale_diff) => {
-                self.scale = new_scale;
-                if scale_diff < 20 {
-                    self.int_val *= ten_to_the_u64(scale_diff as u8);
-                } else {
-                    self.int_val *= ten_to_the(scale_diff);
-                }
-            }
-            (Ordering::Less, scale_diff) => {
-                self.scale = new_scale;
-                if scale_diff < 20 {
-                    self.int_val /= ten_to_the_u64(scale_diff as u8);
-                } else {
-                    self.int_val /= ten_to_the(scale_diff);
-                }
-            }
-            (Ordering::Equal, _) => {}
-        }
-    }
 
-    /// set scale only if new_scale is greater than current
-    pub(crate) fn extend_scale_to(&mut self, new_scale: i64) {
-        if new_scale > self.scale {
-            self.set_scale(new_scale)
-        }
-    }
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
 
     /// Take and return bigdecimal with the given sign
     ///
@@ -601,39 +601,39 @@ impl BigDecimal {
         (self.int_val.clone(), self.scale)
     }
 
-    /// Take BigDecimal and split into `num::BigInt` of digits, and the scale
-    ///
-    /// Scale is number of digits after the decimal point, can be negative.
-    ///
-    pub fn into_bigint_and_scale(self) -> (BigInt, i64) {
-        (self.int_val, self.scale)
-    }
+    
 
-    /// Return digits as borrowed Cow of integer digits, and its scale
-    ///
-    /// Scale is number of digits after the decimal point, can be negative.
-    ///
-    pub fn as_bigint_and_scale(&self) -> (Cow<'_, BigInt>, i64) {
-        let cow_int = Cow::Borrowed(&self.int_val);
-        (cow_int, self.scale)
-    }
 
-    /// Convert into the internal big integer value and an exponent. Note that a positive
-    /// exponent indicates a negative power of 10.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use bigdecimal::{BigDecimal, num_bigint::BigInt};
-    ///
-    /// let n: BigDecimal = "1.23456".parse().unwrap();
-    /// let expected = ("123456".parse::<num_bigint::BigInt>().unwrap(), 5);
-    /// assert_eq!(n.into_bigint_and_exponent(), expected);
-    /// ```
-    #[inline]
-    pub fn into_bigint_and_exponent(self) -> (BigInt, i64) {
-        (self.int_val, self.scale)
-    }
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Number of digits in the non-scaled integer representation
     ///
@@ -1307,11 +1307,11 @@ impl<'a> BigDecimalRef<'a> {
         }
     }
 
-    /// Borrow digits as Cow
-    pub(crate) fn to_cow_biguint_and_scale(&self) -> (Cow<'_, BigUint>, i64) {
-        let cow_int = Cow::Borrowed(self.digits);
-        (cow_int, self.scale)
-    }
+    
+
+
+
+
 
     /// Sign of decimal
     pub fn sign(&self) -> Sign {
@@ -1343,18 +1343,18 @@ impl<'a> BigDecimalRef<'a> {
         self.count_digits() as i64 - self.scale - 1
     }
 
-    /// Return the number of trailing zeros in the referenced integer
-    #[allow(dead_code)]
-    fn count_trailing_zeroes(&self) -> usize {
-        if self.digits.is_zero() || self.digits.is_odd() {
-            return 0;
-        }
+    
 
-        let digit_pairs = self.digits.to_radix_le(100);
-        let loc = digit_pairs.iter().position(|&d| d != 0).unwrap_or(0);
 
-        2 * loc + usize::from(digit_pairs[loc] % 10 == 0)
-    }
+
+
+
+
+
+
+
+
+
 
     /// Split into components
     pub(crate) fn as_parts(&self) -> (Sign, i64, &BigUint) {
@@ -1370,12 +1370,12 @@ impl<'a> BigDecimalRef<'a> {
         }
     }
 
-    /// Create BigDecimal from this reference, rounding to precision and
-    /// with rounding-mode of the given context
-    ///
-    pub fn round_with_context(&self, ctx: &Context) -> BigDecimal {
-        ctx.round_decimal_ref(*self)
-    }
+    
+
+
+
+
+
 
     /// Multiply another decimal-ref, limiting the precision using Context
     pub fn mul_with_context<T: Into<BigDecimalRef<'a>>>(
@@ -1416,21 +1416,21 @@ impl<'a> BigDecimalRef<'a> {
         }
     }
 
-    /// Take square root of absolute-value of the number
-    pub fn sqrt_abs_with_context(&self, ctx: &Context) -> BigDecimal {
-        let (_, scale, uint) = self.as_parts();
-        arithmetic::sqrt::impl_sqrt(uint, scale, ctx)
-    }
+    
 
-    /// Take square root, copying sign of the initial decimal
-    pub fn sqrt_copysign_with_context(&self, ctx: &Context) -> BigDecimal {
-        let (sign, scale, uint) = self.as_parts();
-        let mut result = arithmetic::sqrt::impl_sqrt(uint, scale, ctx);
-        if sign == Sign::Minus {
-            result.int_val = result.int_val.neg();
-        }
-        result
-    }
+
+
+
+
+    
+
+
+
+
+
+
+
+
 
     /// Return if the referenced decimal is zero
     pub fn is_zero(&self) -> bool {

@@ -142,29 +142,29 @@ impl UncasedStr {
             .unwrap_or(false)
     }
 
-    /// Converts a `Box<UncasedStr>` into an `Uncased` without copying or
-    /// allocating.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use uncased::Uncased;
-    ///
-    /// let uncased = Uncased::new("Hello!");
-    /// let boxed = uncased.clone().into_boxed_uncased();
-    /// assert_eq!(boxed.into_uncased(), uncased);
-    /// ```
-    #[inline(always)]
-    #[cfg(feature = "alloc")]
-    #[cfg_attr(nightly, doc(cfg(feature = "alloc")))]
-    pub fn into_uncased(self: alloc::boxed::Box<UncasedStr>) -> crate::Uncased<'static> {
-        // This is the inverse of a `newtype`-like transformation. The
-        // `repr(transparent)` ensures that this is safe and correct.
-        unsafe {
-            let raw_str = alloc::boxed::Box::into_raw(self) as *mut str;
-            crate::Uncased::from(alloc::boxed::Box::from_raw(raw_str).into_string())
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<'a> From<&'a str> for &'a UncasedStr {

@@ -44,18 +44,18 @@ pub const ML_DSA_65: AlgorithmIdentifier =
 pub const ML_DSA_87: AlgorithmIdentifier =
     AlgorithmIdentifier::from_slice(include_bytes!("data/alg-ml-dsa-87.der"));
 
-/// AlgorithmIdentifier for `id-ecPublicKey` with named curve `secp256k1`.
-///
-/// This is:
-///
-/// ```text
-/// # ecPublicKey
-/// OBJECT_IDENTIFIER { 1.2.840.10045.2.1 }
-/// # secp256k1
-/// OBJECT_IDENTIFIER { 1.3.132.0.10 }
-/// ```
-pub const ECDSA_P256K1: AlgorithmIdentifier =
-    AlgorithmIdentifier::from_slice(include_bytes!("data/alg-ecdsa-p256k1.der"));
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// AlgorithmIdentifier for `id-ecPublicKey` with named curve `secp256r1`.
 ///
@@ -83,18 +83,18 @@ pub const ECDSA_P256: AlgorithmIdentifier =
 pub const ECDSA_P384: AlgorithmIdentifier =
     AlgorithmIdentifier::from_slice(include_bytes!("data/alg-ecdsa-p384.der"));
 
-/// AlgorithmIdentifier for `id-ecPublicKey` with named curve `secp521r1`.
-///
-/// This is:
-///
-/// ```text
-/// # ecPublicKey
-/// OBJECT_IDENTIFIER { 1.2.840.10045.2.1 }
-/// # secp521r1
-/// OBJECT_IDENTIFIER { 1.3.132.0.35 }
-/// ```
-pub const ECDSA_P521: AlgorithmIdentifier =
-    AlgorithmIdentifier::from_slice(include_bytes!("data/alg-ecdsa-p521.der"));
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// AlgorithmIdentifier for `ecdsa-with-SHA256`.
 ///
@@ -118,16 +118,16 @@ pub const ECDSA_SHA256: AlgorithmIdentifier =
 pub const ECDSA_SHA384: AlgorithmIdentifier =
     AlgorithmIdentifier::from_slice(include_bytes!("data/alg-ecdsa-sha384.der"));
 
-/// AlgorithmIdentifier for `ecdsa-with-SHA512`.
-///
-/// This is:
-///
-/// ```text
-/// # ecdsa-with-SHA512
-/// OBJECT_IDENTIFIER { 1.2.840.10045.4.3.4 }
-/// ```
-pub const ECDSA_SHA512: AlgorithmIdentifier =
-    AlgorithmIdentifier::from_slice(include_bytes!("data/alg-ecdsa-sha512.der"));
+
+
+
+
+
+
+
+
+
+
 
 /// AlgorithmIdentifier for `rsaEncryption`.
 ///

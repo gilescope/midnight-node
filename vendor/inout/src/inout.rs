@@ -115,16 +115,16 @@ impl<'inp, 'out, T, N: ArrayLength<T>> InOut<'inp, 'out, GenericArray<T, N>> {
         }
     }
 
-    /// Convert `InOut` array to `InOutBuf`.
-    #[inline(always)]
-    pub fn into_buf(self) -> InOutBuf<'inp, 'out, T> {
-        InOutBuf {
-            in_ptr: self.in_ptr as *const T,
-            out_ptr: self.out_ptr as *mut T,
-            len: N::USIZE,
-            _pd: PhantomData,
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
 }
 
 impl<'inp, 'out, N: ArrayLength<u8>> InOut<'inp, 'out, GenericArray<u8, N>> {

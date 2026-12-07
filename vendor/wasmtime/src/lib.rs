@@ -421,7 +421,7 @@ pub use anyhow::{Error, Result};
 #[cfg(feature = "reexport-wasmparser")]
 pub use wasmparser;
 
-fn _assert_send_and_sync<T: Send + Sync>() {}
+
 
 
 #[cfg(feature = "runtime")]

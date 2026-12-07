@@ -388,10 +388,10 @@ impl<T: AsRef<UintRef> + ?Sized> NonZero<T> {
 
 }
 
-    /// Convert to a [`NonZeroBoxedUint`].
-    pub(crate) fn to_boxed(&self) -> NonZeroBoxedUint { unreachable!() 
+    
 
-}
+
+
 }
 
 impl<T: ToUnsigned + ?Sized> NonZero<T> {

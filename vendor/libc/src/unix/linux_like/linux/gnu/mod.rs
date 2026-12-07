@@ -524,40 +524,40 @@ pub const __UT_LINESIZE: usize = 32;
 pub const __UT_NAMESIZE: usize = 32;
 pub const __UT_HOSTSIZE: usize = 256;
 pub const EMPTY: c_short = 0;
-pub const RUN_LVL: c_short = 1;
-pub const BOOT_TIME: c_short = 2;
-pub const NEW_TIME: c_short = 3;
-pub const OLD_TIME: c_short = 4;
-pub const INIT_PROCESS: c_short = 5;
-pub const LOGIN_PROCESS: c_short = 6;
-pub const USER_PROCESS: c_short = 7;
-pub const DEAD_PROCESS: c_short = 8;
-pub const ACCOUNTING: c_short = 9;
+
+
+
+
+
+
+
+
+
 
 // dlfcn.h
-pub const LM_ID_BASE: c_long = 0;
-pub const LM_ID_NEWLM: c_long = -1;
 
-pub const RTLD_DI_LMID: c_int = 1;
-pub const RTLD_DI_LINKMAP: c_int = 2;
-pub const RTLD_DI_CONFIGADDR: c_int = 3;
-pub const RTLD_DI_SERINFO: c_int = 4;
-pub const RTLD_DI_SERINFOSIZE: c_int = 5;
-pub const RTLD_DI_ORIGIN: c_int = 6;
-pub const RTLD_DI_PROFILENAME: c_int = 7;
-pub const RTLD_DI_PROFILEOUT: c_int = 8;
-pub const RTLD_DI_TLS_MODID: c_int = 9;
-pub const RTLD_DI_TLS_DATA: c_int = 10;
 
-pub const SOL_RXRPC: c_int = 272;
-pub const SOL_PPPOL2TP: c_int = 273;
-pub const SOL_PNPIPE: c_int = 275;
-pub const SOL_RDS: c_int = 276;
-pub const SOL_IUCV: c_int = 277;
-pub const SOL_CAIF: c_int = 278;
-pub const SOL_NFC: c_int = 280;
 
-pub const MSG_TRYHARD: c_int = 4;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub const LC_PAPER: c_int = 7;
 pub const LC_NAME: c_int = 8;
@@ -586,180 +586,180 @@ pub const LC_ALL_MASK: c_int = crate::LC_CTYPE_MASK
 
 pub const ENOTSUP: c_int = EOPNOTSUPP;
 
-pub const AF_IB: c_int = 27;
-pub const AF_MPLS: c_int = 28;
-pub const AF_NFC: c_int = 39;
+
+
+
 pub const AF_VSOCK: c_int = 40;
 pub const AF_XDP: c_int = 44;
-pub const PF_IB: c_int = AF_IB;
-pub const PF_MPLS: c_int = AF_MPLS;
-pub const PF_NFC: c_int = AF_NFC;
-pub const PF_VSOCK: c_int = AF_VSOCK;
-pub const PF_XDP: c_int = AF_XDP;
 
-pub const BUFSIZ: c_uint = 8192;
+
+
+
+
+
+
 pub const TMP_MAX: c_uint = 238328;
-pub const FOPEN_MAX: c_uint = 16;
+
 pub const FILENAME_MAX: c_uint = 4096;
 pub const HOST_NAME_MAX: c_int = 64;
-pub const _CS_GNU_LIBC_VERSION: c_int = 2;
-pub const _CS_GNU_LIBPTHREAD_VERSION: c_int = 3;
-pub const _CS_V6_ENV: c_int = 1148;
-pub const _CS_V7_ENV: c_int = 1149;
-pub const _SC_EQUIV_CLASS_MAX: c_int = 41;
-pub const _SC_CHARCLASS_NAME_MAX: c_int = 45;
-pub const _SC_PII: c_int = 53;
-pub const _SC_PII_XTI: c_int = 54;
-pub const _SC_PII_SOCKET: c_int = 55;
-pub const _SC_PII_INTERNET: c_int = 56;
-pub const _SC_PII_OSI: c_int = 57;
-pub const _SC_POLL: c_int = 58;
-pub const _SC_SELECT: c_int = 59;
-pub const _SC_PII_INTERNET_STREAM: c_int = 61;
-pub const _SC_PII_INTERNET_DGRAM: c_int = 62;
-pub const _SC_PII_OSI_COTS: c_int = 63;
-pub const _SC_PII_OSI_CLTS: c_int = 64;
-pub const _SC_PII_OSI_M: c_int = 65;
-pub const _SC_T_IOV_MAX: c_int = 66;
-pub const _SC_2_C_VERSION: c_int = 96;
-pub const _SC_CHAR_BIT: c_int = 101;
-pub const _SC_CHAR_MAX: c_int = 102;
-pub const _SC_CHAR_MIN: c_int = 103;
-pub const _SC_INT_MAX: c_int = 104;
-pub const _SC_INT_MIN: c_int = 105;
-pub const _SC_LONG_BIT: c_int = 106;
-pub const _SC_WORD_BIT: c_int = 107;
-pub const _SC_MB_LEN_MAX: c_int = 108;
-pub const _SC_SSIZE_MAX: c_int = 110;
-pub const _SC_SCHAR_MAX: c_int = 111;
-pub const _SC_SCHAR_MIN: c_int = 112;
-pub const _SC_SHRT_MAX: c_int = 113;
-pub const _SC_SHRT_MIN: c_int = 114;
-pub const _SC_UCHAR_MAX: c_int = 115;
-pub const _SC_UINT_MAX: c_int = 116;
-pub const _SC_ULONG_MAX: c_int = 117;
-pub const _SC_USHRT_MAX: c_int = 118;
-pub const _SC_NL_ARGMAX: c_int = 119;
-pub const _SC_NL_LANGMAX: c_int = 120;
-pub const _SC_NL_MSGMAX: c_int = 121;
-pub const _SC_NL_NMAX: c_int = 122;
-pub const _SC_NL_SETMAX: c_int = 123;
-pub const _SC_NL_TEXTMAX: c_int = 124;
-pub const _SC_BASE: c_int = 134;
-pub const _SC_C_LANG_SUPPORT: c_int = 135;
-pub const _SC_C_LANG_SUPPORT_R: c_int = 136;
-pub const _SC_DEVICE_IO: c_int = 140;
-pub const _SC_DEVICE_SPECIFIC: c_int = 141;
-pub const _SC_DEVICE_SPECIFIC_R: c_int = 142;
-pub const _SC_FD_MGMT: c_int = 143;
-pub const _SC_FIFO: c_int = 144;
-pub const _SC_PIPE: c_int = 145;
-pub const _SC_FILE_ATTRIBUTES: c_int = 146;
-pub const _SC_FILE_LOCKING: c_int = 147;
-pub const _SC_FILE_SYSTEM: c_int = 148;
-pub const _SC_MULTI_PROCESS: c_int = 150;
-pub const _SC_SINGLE_PROCESS: c_int = 151;
-pub const _SC_NETWORKING: c_int = 152;
-pub const _SC_REGEX_VERSION: c_int = 156;
-pub const _SC_SIGNALS: c_int = 158;
-pub const _SC_SYSTEM_DATABASE: c_int = 162;
-pub const _SC_SYSTEM_DATABASE_R: c_int = 163;
-pub const _SC_USER_GROUPS: c_int = 166;
-pub const _SC_USER_GROUPS_R: c_int = 167;
-pub const _SC_LEVEL1_ICACHE_SIZE: c_int = 185;
-pub const _SC_LEVEL1_ICACHE_ASSOC: c_int = 186;
-pub const _SC_LEVEL1_ICACHE_LINESIZE: c_int = 187;
-pub const _SC_LEVEL1_DCACHE_SIZE: c_int = 188;
-pub const _SC_LEVEL1_DCACHE_ASSOC: c_int = 189;
-pub const _SC_LEVEL1_DCACHE_LINESIZE: c_int = 190;
-pub const _SC_LEVEL2_CACHE_SIZE: c_int = 191;
-pub const _SC_LEVEL2_CACHE_ASSOC: c_int = 192;
-pub const _SC_LEVEL2_CACHE_LINESIZE: c_int = 193;
-pub const _SC_LEVEL3_CACHE_SIZE: c_int = 194;
-pub const _SC_LEVEL3_CACHE_ASSOC: c_int = 195;
-pub const _SC_LEVEL3_CACHE_LINESIZE: c_int = 196;
-pub const _SC_LEVEL4_CACHE_SIZE: c_int = 197;
-pub const _SC_LEVEL4_CACHE_ASSOC: c_int = 198;
-pub const _SC_LEVEL4_CACHE_LINESIZE: c_int = 199;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const O_ACCMODE: c_int = 3;
 pub const ST_RELATIME: c_ulong = 4096;
-pub const NI_MAXHOST: crate::socklen_t = 1025;
+
 
 pub const CPU_SETSIZE: c_int = 0x400;
 
-pub const PTRACE_TRACEME: c_uint = 0;
-pub const PTRACE_PEEKTEXT: c_uint = 1;
-pub const PTRACE_PEEKDATA: c_uint = 2;
-pub const PTRACE_PEEKUSER: c_uint = 3;
-pub const PTRACE_POKETEXT: c_uint = 4;
-pub const PTRACE_POKEDATA: c_uint = 5;
-pub const PTRACE_POKEUSER: c_uint = 6;
-pub const PTRACE_CONT: c_uint = 7;
-pub const PTRACE_KILL: c_uint = 8;
-pub const PTRACE_SINGLESTEP: c_uint = 9;
-pub const PTRACE_ATTACH: c_uint = 16;
-pub const PTRACE_SYSCALL: c_uint = 24;
+
+
+
+
+
+
+
+
+
+
+
+
 pub const PTRACE_SETOPTIONS: c_uint = 0x4200;
-pub const PTRACE_GETEVENTMSG: c_uint = 0x4201;
-pub const PTRACE_GETSIGINFO: c_uint = 0x4202;
-pub const PTRACE_SETSIGINFO: c_uint = 0x4203;
-pub const PTRACE_GETREGSET: c_uint = 0x4204;
-pub const PTRACE_SETREGSET: c_uint = 0x4205;
-pub const PTRACE_SEIZE: c_uint = 0x4206;
-pub const PTRACE_INTERRUPT: c_uint = 0x4207;
-pub const PTRACE_LISTEN: c_uint = 0x4208;
-pub const PTRACE_PEEKSIGINFO: c_uint = 0x4209;
-pub const PTRACE_GETSIGMASK: c_uint = 0x420a;
-pub const PTRACE_SETSIGMASK: c_uint = 0x420b;
-pub const PTRACE_GET_SYSCALL_INFO: c_uint = 0x420e;
+
+
+
+
+
+
+
+
+
+
+
+
 pub const PTRACE_SET_SYSCALL_INFO: c_uint = 0x4212;
-pub const PTRACE_SYSCALL_INFO_NONE: crate::__u8 = 0;
-pub const PTRACE_SYSCALL_INFO_ENTRY: crate::__u8 = 1;
-pub const PTRACE_SYSCALL_INFO_EXIT: crate::__u8 = 2;
-pub const PTRACE_SYSCALL_INFO_SECCOMP: crate::__u8 = 3;
-pub const PTRACE_SET_SYSCALL_USER_DISPATCH_CONFIG: c_uint = 0x4210;
-pub const PTRACE_GET_SYSCALL_USER_DISPATCH_CONFIG: c_uint = 0x4211;
+
+
+
+
+
+
 
 // linux/rtnetlink.h
-pub const TCA_PAD: c_ushort = 9;
-pub const TCA_DUMP_INVISIBLE: c_ushort = 10;
-pub const TCA_CHAIN: c_ushort = 11;
-pub const TCA_HW_OFFLOAD: c_ushort = 12;
 
-pub const RTM_DELNETCONF: u16 = 81;
-pub const RTM_NEWSTATS: u16 = 92;
-pub const RTM_GETSTATS: u16 = 94;
-pub const RTM_NEWCACHEREPORT: u16 = 96;
 
-pub const RTM_F_LOOKUP_TABLE: c_uint = 0x1000;
-pub const RTM_F_FIB_MATCH: c_uint = 0x2000;
 
-pub const RTA_VIA: c_ushort = 18;
-pub const RTA_NEWDST: c_ushort = 19;
-pub const RTA_PREF: c_ushort = 20;
-pub const RTA_ENCAP_TYPE: c_ushort = 21;
-pub const RTA_ENCAP: c_ushort = 22;
-pub const RTA_EXPIRES: c_ushort = 23;
-pub const RTA_PAD: c_ushort = 24;
-pub const RTA_UID: c_ushort = 25;
-pub const RTA_TTL_PROPAGATE: c_ushort = 26;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // linux/neighbor.h
-pub const NTF_EXT_LEARNED: u8 = 0x10;
-pub const NTF_OFFLOADED: u8 = 0x20;
 
-pub const NDA_MASTER: c_ushort = 9;
-pub const NDA_LINK_NETNSID: c_ushort = 10;
-pub const NDA_SRC_VNI: c_ushort = 11;
+
+
+
+
+
 
 // linux/personality.h
-pub const UNAME26: c_int = 0x0020000;
-pub const FDPIC_FUNCPTRS: c_int = 0x0080000;
 
-pub const GENL_UNS_ADMIN_PERM: c_int = 0x10;
 
-pub const GENL_ID_VFS_DQUOT: c_int = crate::NLMSG_MIN_TYPE + 1;
-pub const GENL_ID_PMCRAID: c_int = crate::NLMSG_MIN_TYPE + 2;
+
+
+
+
+
 
 pub const ELFOSABI_ARM_AEABI: u8 = 64;
 
@@ -779,89 +779,89 @@ pub const CLONE_CLEAR_SIGHAND: c_int = 0x100000000;
 )]
 pub const CLONE_INTO_CGROUP: c_int = 0x200000000;
 
-pub const M_MXFAST: c_int = 1;
-pub const M_NLBLKS: c_int = 2;
-pub const M_GRAIN: c_int = 3;
-pub const M_KEEP: c_int = 4;
-pub const M_TRIM_THRESHOLD: c_int = -1;
-pub const M_TOP_PAD: c_int = -2;
-pub const M_MMAP_THRESHOLD: c_int = -3;
-pub const M_MMAP_MAX: c_int = -4;
-pub const M_CHECK_ACTION: c_int = -5;
-pub const M_PERTURB: c_int = -6;
-pub const M_ARENA_TEST: c_int = -7;
-pub const M_ARENA_MAX: c_int = -8;
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub const SOMAXCONN: c_int = 4096;
 
 // sys/timex.h
-pub const ADJ_OFFSET: c_uint = 0x0001;
-pub const ADJ_FREQUENCY: c_uint = 0x0002;
-pub const ADJ_MAXERROR: c_uint = 0x0004;
-pub const ADJ_ESTERROR: c_uint = 0x0008;
-pub const ADJ_STATUS: c_uint = 0x0010;
-pub const ADJ_TIMECONST: c_uint = 0x0020;
-pub const ADJ_TAI: c_uint = 0x0080;
-pub const ADJ_SETOFFSET: c_uint = 0x0100;
-pub const ADJ_MICRO: c_uint = 0x1000;
-pub const ADJ_NANO: c_uint = 0x2000;
-pub const ADJ_TICK: c_uint = 0x4000;
-pub const ADJ_OFFSET_SINGLESHOT: c_uint = 0x8001;
-pub const ADJ_OFFSET_SS_READ: c_uint = 0xa001;
-pub const MOD_OFFSET: c_uint = ADJ_OFFSET;
-pub const MOD_FREQUENCY: c_uint = ADJ_FREQUENCY;
-pub const MOD_MAXERROR: c_uint = ADJ_MAXERROR;
-pub const MOD_ESTERROR: c_uint = ADJ_ESTERROR;
-pub const MOD_STATUS: c_uint = ADJ_STATUS;
-pub const MOD_TIMECONST: c_uint = ADJ_TIMECONST;
-pub const MOD_CLKB: c_uint = ADJ_TICK;
-pub const MOD_CLKA: c_uint = ADJ_OFFSET_SINGLESHOT;
-pub const MOD_TAI: c_uint = ADJ_TAI;
-pub const MOD_MICRO: c_uint = ADJ_MICRO;
-pub const MOD_NANO: c_uint = ADJ_NANO;
-pub const STA_PLL: c_int = 0x0001;
-pub const STA_PPSFREQ: c_int = 0x0002;
-pub const STA_PPSTIME: c_int = 0x0004;
-pub const STA_FLL: c_int = 0x0008;
-pub const STA_INS: c_int = 0x0010;
-pub const STA_DEL: c_int = 0x0020;
-pub const STA_UNSYNC: c_int = 0x0040;
-pub const STA_FREQHOLD: c_int = 0x0080;
-pub const STA_PPSSIGNAL: c_int = 0x0100;
-pub const STA_PPSJITTER: c_int = 0x0200;
-pub const STA_PPSWANDER: c_int = 0x0400;
-pub const STA_PPSERROR: c_int = 0x0800;
-pub const STA_CLOCKERR: c_int = 0x1000;
-pub const STA_NANO: c_int = 0x2000;
-pub const STA_MODE: c_int = 0x4000;
-pub const STA_CLK: c_int = 0x8000;
-pub const STA_RONLY: c_int = STA_PPSSIGNAL
-    | STA_PPSJITTER
-    | STA_PPSWANDER
-    | STA_PPSERROR
-    | STA_CLOCKERR
-    | STA_NANO
-    | STA_MODE
-    | STA_CLK;
-pub const NTP_API: c_int = 4;
-pub const TIME_OK: c_int = 0;
-pub const TIME_INS: c_int = 1;
-pub const TIME_DEL: c_int = 2;
-pub const TIME_OOP: c_int = 3;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const TIME_WAIT: c_int = 4;
-pub const TIME_ERROR: c_int = 5;
-pub const TIME_BAD: c_int = TIME_ERROR;
-pub const MAXTC: c_long = 6;
+
+
+
 
 // Portable GLOB_* flags are defined at the `linux_like` level.
 // The following are GNU extensions.
-pub const GLOB_PERIOD: c_int = 1 << 7;
-pub const GLOB_ALTDIRFUNC: c_int = 1 << 9;
-pub const GLOB_BRACE: c_int = 1 << 10;
-pub const GLOB_NOMAGIC: c_int = 1 << 11;
-pub const GLOB_TILDE: c_int = 1 << 12;
-pub const GLOB_ONLYDIR: c_int = 1 << 13;
-pub const GLOB_TILDE_CHECK: c_int = 1 << 14;
+
+
+
+
+
+
+
 
 pub const MADV_COLLAPSE: c_int = 25;
 
@@ -886,11 +886,11 @@ cfg_if! {
     }
 }
 
-pub const REG_STARTEND: c_int = 4;
 
-pub const REG_EEND: c_int = 14;
-pub const REG_ESIZE: c_int = 15;
-pub const REG_ERPAREN: c_int = 16;
+
+
+
+
 
 extern "C" {
     pub fn fgetspent_r(

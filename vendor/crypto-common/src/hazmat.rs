@@ -7,11 +7,11 @@ use core::{convert::TryInto, default::Default, fmt};
 /// Serialized internal state.
 pub type SerializedState<T> = Array<u8, <T as SerializableState>::SerializedStateSize>;
 
-/// Alias for `AddSerializedStateSize<T, S> = Sum<T, S::SerializedStateSize>`
-pub type AddSerializedStateSize<T, S> = Sum<T, <S as SerializableState>::SerializedStateSize>;
 
-/// Alias for `SubSerializedStateSize<T, S> = Diff<T, S::SerializedStateSize>`
-pub type SubSerializedStateSize<T, S> = Diff<T, <S as SerializableState>::SerializedStateSize>;
+
+
+
+
 
 /// The error type returned when an object cannot be deserialized from the state.
 #[derive(Copy, Clone, Eq, PartialEq, Debug)]

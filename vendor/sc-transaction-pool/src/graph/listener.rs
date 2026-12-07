@@ -269,8 +269,8 @@ impl<C: ChainApi, L: EventHandler<C>> EventDispatcher<ExtrinsicHash<C>, C, L> {
 		}
 	}
 
-	/// Provides hashes of all watched transactions.
-	pub fn watched_transactions(&self) -> impl Iterator<Item = &ExtrinsicHash<C>> {
-		self.watchers.keys()
-	}
+	
+
+
+
 }

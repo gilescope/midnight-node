@@ -63,8 +63,8 @@ pub use error::*;
 use node::*;
 use transport::*;
 
-/// Substrate DEBUG log level.
-pub const SUBSTRATE_DEBUG: VerbosityLevel = 9;
+
+
 /// Substrate INFO log level.
 pub const SUBSTRATE_INFO: VerbosityLevel = 0;
 

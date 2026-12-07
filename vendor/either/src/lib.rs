@@ -749,9 +749,9 @@ macro_rules! check_t {
 // This "unused" method is here to ensure that compilation doesn't fail on given types.
 
 // This "unused" method is here to ensure that compilation doesn't fail on given types.
-#[cfg(feature = "std")]
-fn _unsized_std_propagation() { unreachable!() 
 
 
 
-}
+
+
+

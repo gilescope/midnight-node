@@ -14,8 +14,8 @@ use std::vec::Vec;
 use crate::sync::once_lock::OnceLock;
 use crate::CachePadded;
 
-/// The number of shards per sharded lock. Must be a power of two.
-const NUM_SHARDS: usize = 8;
+
+
 
 /// A shard containing a single reader-writer lock.
 struct Shard {

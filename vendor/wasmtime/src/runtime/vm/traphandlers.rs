@@ -1052,21 +1052,21 @@ pub(crate) mod tls {
 
 }
 
-        /// Performs a runtime check that this state is indeed null.
-        pub fn assert_null(&self) { unreachable!() 
-
-}
-
-        /// Asserts that the current CallThreadState pointer, if present, is not
-        /// in the `range` specified.
-        ///
-        /// This is used when exiting a future in Wasmtime to assert that the
-        /// current CallThreadState pointer does not point within the stack
-        /// we're leaving (e.g. allocated for a fiber).
-        pub fn assert_current_state_not_in_range(range: core::ops::Range<usize>) { unreachable!() 
+        
 
 
-}
+
+
+        
+
+
+
+
+
+
+
+
+
     }
 
     /// Opaque state used to help control TLS state across stack switches for

@@ -62,15 +62,15 @@ impl Pid {
         Self(NonZeroI32::new_unchecked(raw))
     }
 
-    /// Creates a `Pid` holding the ID of the given child process.
-    #[cfg(feature = "std")]
-    #[inline]
-    pub fn from_child(child: &std::process::Child) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+
 
     /// Converts a `Pid` into a `NonZeroI32`.
     #[inline]

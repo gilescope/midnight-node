@@ -1299,56 +1299,56 @@ mod tests {
         call_for_all_types!(test_zero, NonNativeEndian);
     }
 
-    #[cfg_attr(test, test)]
-    #[cfg_attr(kani, kani::proof)]
-    fn test_max_value() {
-        fn test_max_value<T: ByteOrderTypeUnsigned>() {
-            assert_eq!(T::MAX_VALUE.get(), T::Native::MAX_VALUE);
-        }
+    
 
-        call_for_unsigned_types!(test_max_value, NativeEndian);
-        call_for_unsigned_types!(test_max_value, NonNativeEndian);
-    }
 
-    #[cfg_attr(test, test)]
-    #[cfg_attr(kani, kani::proof)]
-    fn test_endian() {
-        fn test<T: ByteOrderType>(invert: bool) {
-            let mut r = SmallRng::seed_from_u64(RNG_SEED);
-            for _ in 0..RAND_ITERS {
-                let native = T::Native::rand(&mut r);
-                let mut bytes = T::ByteArray::default();
-                bytes.as_mut_bytes().copy_from_slice(native.as_bytes());
-                if invert {
-                    bytes = bytes.invert();
-                }
-                let mut from_native = T::new(native);
-                let from_bytes = T::from_bytes(bytes);
 
-                from_native.assert_eq_or_nan(from_bytes);
-                from_native.get().assert_eq_or_nan(native);
-                from_bytes.get().assert_eq_or_nan(native);
 
-                assert_eq!(from_native.into_bytes(), bytes);
-                assert_eq!(from_bytes.into_bytes(), bytes);
 
-                let updated = T::Native::rand(&mut r);
-                from_native.set(updated);
-                from_native.get().assert_eq_or_nan(updated);
-            }
-        }
 
-        fn test_native<T: ByteOrderType>() {
-            test::<T>(false);
-        }
 
-        fn test_non_native<T: ByteOrderType>() {
-            test::<T>(true);
-        }
 
-        call_for_all_types!(test_native, NativeEndian);
-        call_for_all_types!(test_non_native, NonNativeEndian);
-    }
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     #[test]
     fn test_ops_impls() {

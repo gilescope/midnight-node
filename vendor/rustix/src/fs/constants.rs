@@ -15,11 +15,11 @@ impl FileType {
         self == Self::Fifo
     }
 
-    /// Returns `true` if this `FileType` is a socket.
-    #[cfg(not(target_os = "wasi"))]
-    pub fn is_socket(self) -> bool {
-        self == Self::Socket
-    }
+    
+
+
+
+
 
 
 }

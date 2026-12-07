@@ -4,7 +4,7 @@ pub type Elf32_Half = u16;
 pub type Elf32_Word = u32;
 pub type Elf32_Off = u32;
 pub type Elf32_Addr = u32;
-pub type Elf32_Xword = u64;
+
 pub type Elf32_Sword = i32;
 
 pub type Elf64_Half = u16;
@@ -13,15 +13,15 @@ pub type Elf64_Off = u64;
 pub type Elf64_Addr = u64;
 pub type Elf64_Xword = u64;
 pub type Elf64_Sxword = i64;
-pub type Elf64_Sword = i32;
+
 
 pub type Elf32_Section = u16;
 pub type Elf64_Section = u16;
 
-pub type Elf32_Relr = Elf32_Word;
-pub type Elf64_Relr = Elf32_Xword;
-pub type Elf32_Rel = __c_anonymous_elf32_rel;
-pub type Elf64_Rel = __c_anonymous_elf64_rel;
+
+
+
+
 
 cfg_if! {
     if #[cfg(not(target_arch = "sparc64"))] {
@@ -371,50 +371,50 @@ cfg_if! {
     }
 }
 
-pub const ABDAY_1: crate::nl_item = DATE_BASE;
-pub const ABDAY_2: crate::nl_item = DATE_BASE + 0x1;
-pub const ABDAY_3: crate::nl_item = DATE_BASE + 0x2;
-pub const ABDAY_4: crate::nl_item = DATE_BASE + 0x3;
-pub const ABDAY_5: crate::nl_item = DATE_BASE + 0x4;
-pub const ABDAY_6: crate::nl_item = DATE_BASE + 0x5;
-pub const ABDAY_7: crate::nl_item = DATE_BASE + 0x6;
 
-pub const DAY_1: crate::nl_item = DATE_BASE + 0x7;
-pub const DAY_2: crate::nl_item = DATE_BASE + 0x8;
-pub const DAY_3: crate::nl_item = DATE_BASE + 0x9;
-pub const DAY_4: crate::nl_item = DATE_BASE + 0xA;
-pub const DAY_5: crate::nl_item = DATE_BASE + 0xB;
-pub const DAY_6: crate::nl_item = DATE_BASE + 0xC;
-pub const DAY_7: crate::nl_item = DATE_BASE + 0xD;
 
-pub const ABMON_1: crate::nl_item = DATE_BASE + 0xE;
-pub const ABMON_2: crate::nl_item = DATE_BASE + 0xF;
-pub const ABMON_3: crate::nl_item = DATE_BASE + 0x10;
-pub const ABMON_4: crate::nl_item = DATE_BASE + 0x11;
-pub const ABMON_5: crate::nl_item = DATE_BASE + 0x12;
-pub const ABMON_6: crate::nl_item = DATE_BASE + 0x13;
-pub const ABMON_7: crate::nl_item = DATE_BASE + 0x14;
-pub const ABMON_8: crate::nl_item = DATE_BASE + 0x15;
-pub const ABMON_9: crate::nl_item = DATE_BASE + 0x16;
-pub const ABMON_10: crate::nl_item = DATE_BASE + 0x17;
-pub const ABMON_11: crate::nl_item = DATE_BASE + 0x18;
-pub const ABMON_12: crate::nl_item = DATE_BASE + 0x19;
 
-pub const MON_1: crate::nl_item = DATE_BASE + 0x1A;
-pub const MON_2: crate::nl_item = DATE_BASE + 0x1B;
-pub const MON_3: crate::nl_item = DATE_BASE + 0x1C;
-pub const MON_4: crate::nl_item = DATE_BASE + 0x1D;
-pub const MON_5: crate::nl_item = DATE_BASE + 0x1E;
-pub const MON_6: crate::nl_item = DATE_BASE + 0x1F;
-pub const MON_7: crate::nl_item = DATE_BASE + 0x20;
-pub const MON_8: crate::nl_item = DATE_BASE + 0x21;
-pub const MON_9: crate::nl_item = DATE_BASE + 0x22;
-pub const MON_10: crate::nl_item = DATE_BASE + 0x23;
-pub const MON_11: crate::nl_item = DATE_BASE + 0x24;
-pub const MON_12: crate::nl_item = DATE_BASE + 0x25;
 
-pub const AM_STR: crate::nl_item = DATE_BASE + 0x26;
-pub const PM_STR: crate::nl_item = DATE_BASE + 0x27;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub const D_T_FMT: crate::nl_item = DATE_BASE + 0x28;
 pub const D_FMT: crate::nl_item = DATE_BASE + 0x29;
@@ -422,10 +422,10 @@ pub const T_FMT: crate::nl_item = DATE_BASE + 0x2A;
 pub const T_FMT_AMPM: crate::nl_item = DATE_BASE + 0x2B;
 
 pub const ERA: crate::nl_item = DATE_BASE + 0x2C;
-pub const ERA_D_FMT: crate::nl_item = DATE_BASE + 0x2E;
-pub const ALT_DIGITS: crate::nl_item = DATE_BASE + 0x2F;
-pub const ERA_D_T_FMT: crate::nl_item = DATE_BASE + 0x30;
-pub const ERA_T_FMT: crate::nl_item = DATE_BASE + 0x31;
+
+
+
+
 
 cfg_if! {
     if #[cfg(any(
@@ -456,221 +456,221 @@ cfg_if! {
 pub const RUSAGE_CHILDREN: c_int = -1;
 
 pub const L_tmpnam: c_uint = 20;
-pub const _PC_LINK_MAX: c_int = 0;
-pub const _PC_MAX_CANON: c_int = 1;
-pub const _PC_MAX_INPUT: c_int = 2;
-pub const _PC_NAME_MAX: c_int = 3;
-pub const _PC_PATH_MAX: c_int = 4;
-pub const _PC_PIPE_BUF: c_int = 5;
-pub const _PC_CHOWN_RESTRICTED: c_int = 6;
-pub const _PC_NO_TRUNC: c_int = 7;
-pub const _PC_VDISABLE: c_int = 8;
-pub const _PC_SYNC_IO: c_int = 9;
-pub const _PC_ASYNC_IO: c_int = 10;
-pub const _PC_PRIO_IO: c_int = 11;
-pub const _PC_SOCK_MAXBUF: c_int = 12;
-pub const _PC_FILESIZEBITS: c_int = 13;
-pub const _PC_REC_INCR_XFER_SIZE: c_int = 14;
-pub const _PC_REC_MAX_XFER_SIZE: c_int = 15;
-pub const _PC_REC_MIN_XFER_SIZE: c_int = 16;
-pub const _PC_REC_XFER_ALIGN: c_int = 17;
-pub const _PC_ALLOC_SIZE_MIN: c_int = 18;
-pub const _PC_SYMLINK_MAX: c_int = 19;
-pub const _PC_2_SYMLINKS: c_int = 20;
 
-pub const _SC_ARG_MAX: c_int = 0;
-pub const _SC_CHILD_MAX: c_int = 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const _SC_CLK_TCK: c_int = 2;
-pub const _SC_NGROUPS_MAX: c_int = 3;
-pub const _SC_OPEN_MAX: c_int = 4;
-pub const _SC_STREAM_MAX: c_int = 5;
-pub const _SC_TZNAME_MAX: c_int = 6;
-pub const _SC_JOB_CONTROL: c_int = 7;
-pub const _SC_SAVED_IDS: c_int = 8;
-pub const _SC_REALTIME_SIGNALS: c_int = 9;
-pub const _SC_PRIORITY_SCHEDULING: c_int = 10;
-pub const _SC_TIMERS: c_int = 11;
-pub const _SC_ASYNCHRONOUS_IO: c_int = 12;
-pub const _SC_PRIORITIZED_IO: c_int = 13;
-pub const _SC_SYNCHRONIZED_IO: c_int = 14;
-pub const _SC_FSYNC: c_int = 15;
-pub const _SC_MAPPED_FILES: c_int = 16;
-pub const _SC_MEMLOCK: c_int = 17;
-pub const _SC_MEMLOCK_RANGE: c_int = 18;
-pub const _SC_MEMORY_PROTECTION: c_int = 19;
-pub const _SC_MESSAGE_PASSING: c_int = 20;
-pub const _SC_SEMAPHORES: c_int = 21;
-pub const _SC_SHARED_MEMORY_OBJECTS: c_int = 22;
-pub const _SC_AIO_LISTIO_MAX: c_int = 23;
-pub const _SC_AIO_MAX: c_int = 24;
-pub const _SC_AIO_PRIO_DELTA_MAX: c_int = 25;
-pub const _SC_DELAYTIMER_MAX: c_int = 26;
-pub const _SC_MQ_OPEN_MAX: c_int = 27;
-pub const _SC_MQ_PRIO_MAX: c_int = 28;
-pub const _SC_VERSION: c_int = 29;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const _SC_PAGESIZE: c_int = 30;
 pub const _SC_PAGE_SIZE: c_int = _SC_PAGESIZE;
-pub const _SC_RTSIG_MAX: c_int = 31;
-pub const _SC_SEM_NSEMS_MAX: c_int = 32;
-pub const _SC_SEM_VALUE_MAX: c_int = 33;
-pub const _SC_SIGQUEUE_MAX: c_int = 34;
-pub const _SC_TIMER_MAX: c_int = 35;
-pub const _SC_BC_BASE_MAX: c_int = 36;
-pub const _SC_BC_DIM_MAX: c_int = 37;
-pub const _SC_BC_SCALE_MAX: c_int = 38;
-pub const _SC_BC_STRING_MAX: c_int = 39;
-pub const _SC_COLL_WEIGHTS_MAX: c_int = 40;
-pub const _SC_EXPR_NEST_MAX: c_int = 42;
-pub const _SC_LINE_MAX: c_int = 43;
-pub const _SC_RE_DUP_MAX: c_int = 44;
-pub const _SC_2_VERSION: c_int = 46;
-pub const _SC_2_C_BIND: c_int = 47;
-pub const _SC_2_C_DEV: c_int = 48;
-pub const _SC_2_FORT_DEV: c_int = 49;
-pub const _SC_2_FORT_RUN: c_int = 50;
-pub const _SC_2_SW_DEV: c_int = 51;
-pub const _SC_2_LOCALEDEF: c_int = 52;
-pub const _SC_UIO_MAXIOV: c_int = 60;
-pub const _SC_IOV_MAX: c_int = 60;
-pub const _SC_THREADS: c_int = 67;
-pub const _SC_THREAD_SAFE_FUNCTIONS: c_int = 68;
-pub const _SC_GETGR_R_SIZE_MAX: c_int = 69;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const _SC_GETPW_R_SIZE_MAX: c_int = 70;
-pub const _SC_LOGIN_NAME_MAX: c_int = 71;
-pub const _SC_TTY_NAME_MAX: c_int = 72;
-pub const _SC_THREAD_DESTRUCTOR_ITERATIONS: c_int = 73;
-pub const _SC_THREAD_KEYS_MAX: c_int = 74;
-pub const _SC_THREAD_STACK_MIN: c_int = 75;
-pub const _SC_THREAD_THREADS_MAX: c_int = 76;
-pub const _SC_THREAD_ATTR_STACKADDR: c_int = 77;
-pub const _SC_THREAD_ATTR_STACKSIZE: c_int = 78;
-pub const _SC_THREAD_PRIORITY_SCHEDULING: c_int = 79;
-pub const _SC_THREAD_PRIO_INHERIT: c_int = 80;
-pub const _SC_THREAD_PRIO_PROTECT: c_int = 81;
-pub const _SC_THREAD_PROCESS_SHARED: c_int = 82;
+
+
+
+
+
+
+
+
+
+
+
+
 pub const _SC_NPROCESSORS_CONF: c_int = 83;
 pub const _SC_NPROCESSORS_ONLN: c_int = 84;
-pub const _SC_PHYS_PAGES: c_int = 85;
-pub const _SC_AVPHYS_PAGES: c_int = 86;
-pub const _SC_ATEXIT_MAX: c_int = 87;
-pub const _SC_PASS_MAX: c_int = 88;
-pub const _SC_XOPEN_VERSION: c_int = 89;
-pub const _SC_XOPEN_XCU_VERSION: c_int = 90;
-pub const _SC_XOPEN_UNIX: c_int = 91;
-pub const _SC_XOPEN_CRYPT: c_int = 92;
-pub const _SC_XOPEN_ENH_I18N: c_int = 93;
-pub const _SC_XOPEN_SHM: c_int = 94;
-pub const _SC_2_CHAR_TERM: c_int = 95;
-pub const _SC_2_UPE: c_int = 97;
-pub const _SC_XOPEN_XPG2: c_int = 98;
-pub const _SC_XOPEN_XPG3: c_int = 99;
-pub const _SC_XOPEN_XPG4: c_int = 100;
-pub const _SC_NZERO: c_int = 109;
-pub const _SC_XBS5_ILP32_OFF32: c_int = 125;
-pub const _SC_XBS5_ILP32_OFFBIG: c_int = 126;
-pub const _SC_XBS5_LP64_OFF64: c_int = 127;
-pub const _SC_XBS5_LPBIG_OFFBIG: c_int = 128;
-pub const _SC_XOPEN_LEGACY: c_int = 129;
-pub const _SC_XOPEN_REALTIME: c_int = 130;
-pub const _SC_XOPEN_REALTIME_THREADS: c_int = 131;
-pub const _SC_ADVISORY_INFO: c_int = 132;
-pub const _SC_BARRIERS: c_int = 133;
-pub const _SC_CLOCK_SELECTION: c_int = 137;
-pub const _SC_CPUTIME: c_int = 138;
-pub const _SC_THREAD_CPUTIME: c_int = 139;
-pub const _SC_MONOTONIC_CLOCK: c_int = 149;
-pub const _SC_READER_WRITER_LOCKS: c_int = 153;
-pub const _SC_SPIN_LOCKS: c_int = 154;
-pub const _SC_REGEXP: c_int = 155;
-pub const _SC_SHELL: c_int = 157;
-pub const _SC_SPAWN: c_int = 159;
-pub const _SC_SPORADIC_SERVER: c_int = 160;
-pub const _SC_THREAD_SPORADIC_SERVER: c_int = 161;
-pub const _SC_TIMEOUTS: c_int = 164;
-pub const _SC_TYPED_MEMORY_OBJECTS: c_int = 165;
-pub const _SC_2_PBS: c_int = 168;
-pub const _SC_2_PBS_ACCOUNTING: c_int = 169;
-pub const _SC_2_PBS_LOCATE: c_int = 170;
-pub const _SC_2_PBS_MESSAGE: c_int = 171;
-pub const _SC_2_PBS_TRACK: c_int = 172;
-pub const _SC_SYMLOOP_MAX: c_int = 173;
-pub const _SC_STREAMS: c_int = 174;
-pub const _SC_2_PBS_CHECKPOINT: c_int = 175;
-pub const _SC_V6_ILP32_OFF32: c_int = 176;
-pub const _SC_V6_ILP32_OFFBIG: c_int = 177;
-pub const _SC_V6_LP64_OFF64: c_int = 178;
-pub const _SC_V6_LPBIG_OFFBIG: c_int = 179;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const _SC_HOST_NAME_MAX: c_int = 180;
-pub const _SC_TRACE: c_int = 181;
-pub const _SC_TRACE_EVENT_FILTER: c_int = 182;
-pub const _SC_TRACE_INHERIT: c_int = 183;
-pub const _SC_TRACE_LOG: c_int = 184;
-pub const _SC_IPV6: c_int = 235;
-pub const _SC_RAW_SOCKETS: c_int = 236;
-pub const _SC_V7_ILP32_OFF32: c_int = 237;
-pub const _SC_V7_ILP32_OFFBIG: c_int = 238;
-pub const _SC_V7_LP64_OFF64: c_int = 239;
-pub const _SC_V7_LPBIG_OFFBIG: c_int = 240;
-pub const _SC_SS_REPL_MAX: c_int = 241;
-pub const _SC_TRACE_EVENT_NAME_MAX: c_int = 242;
-pub const _SC_TRACE_NAME_MAX: c_int = 243;
-pub const _SC_TRACE_SYS_MAX: c_int = 244;
-pub const _SC_TRACE_USER_EVENT_MAX: c_int = 245;
-pub const _SC_XOPEN_STREAMS: c_int = 246;
-pub const _SC_THREAD_ROBUST_PRIO_INHERIT: c_int = 247;
-pub const _SC_THREAD_ROBUST_PRIO_PROTECT: c_int = 248;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub const _CS_PATH: c_int = 0;
-pub const _CS_POSIX_V6_WIDTH_RESTRICTED_ENVS: c_int = 1;
-pub const _CS_POSIX_V5_WIDTH_RESTRICTED_ENVS: c_int = 4;
-pub const _CS_POSIX_V7_WIDTH_RESTRICTED_ENVS: c_int = 5;
-pub const _CS_POSIX_V6_ILP32_OFF32_CFLAGS: c_int = 1116;
-pub const _CS_POSIX_V6_ILP32_OFF32_LDFLAGS: c_int = 1117;
-pub const _CS_POSIX_V6_ILP32_OFF32_LIBS: c_int = 1118;
-pub const _CS_POSIX_V6_ILP32_OFF32_LINTFLAGS: c_int = 1119;
-pub const _CS_POSIX_V6_ILP32_OFFBIG_CFLAGS: c_int = 1120;
-pub const _CS_POSIX_V6_ILP32_OFFBIG_LDFLAGS: c_int = 1121;
-pub const _CS_POSIX_V6_ILP32_OFFBIG_LIBS: c_int = 1122;
-pub const _CS_POSIX_V6_ILP32_OFFBIG_LINTFLAGS: c_int = 1123;
-pub const _CS_POSIX_V6_LP64_OFF64_CFLAGS: c_int = 1124;
-pub const _CS_POSIX_V6_LP64_OFF64_LDFLAGS: c_int = 1125;
-pub const _CS_POSIX_V6_LP64_OFF64_LIBS: c_int = 1126;
-pub const _CS_POSIX_V6_LP64_OFF64_LINTFLAGS: c_int = 1127;
-pub const _CS_POSIX_V6_LPBIG_OFFBIG_CFLAGS: c_int = 1128;
-pub const _CS_POSIX_V6_LPBIG_OFFBIG_LDFLAGS: c_int = 1129;
-pub const _CS_POSIX_V6_LPBIG_OFFBIG_LIBS: c_int = 1130;
-pub const _CS_POSIX_V6_LPBIG_OFFBIG_LINTFLAGS: c_int = 1131;
-pub const _CS_POSIX_V7_ILP32_OFF32_CFLAGS: c_int = 1132;
-pub const _CS_POSIX_V7_ILP32_OFF32_LDFLAGS: c_int = 1133;
-pub const _CS_POSIX_V7_ILP32_OFF32_LIBS: c_int = 1134;
-pub const _CS_POSIX_V7_ILP32_OFF32_LINTFLAGS: c_int = 1135;
-pub const _CS_POSIX_V7_ILP32_OFFBIG_CFLAGS: c_int = 1136;
-pub const _CS_POSIX_V7_ILP32_OFFBIG_LDFLAGS: c_int = 1137;
-pub const _CS_POSIX_V7_ILP32_OFFBIG_LIBS: c_int = 1138;
-pub const _CS_POSIX_V7_ILP32_OFFBIG_LINTFLAGS: c_int = 1139;
-pub const _CS_POSIX_V7_LP64_OFF64_CFLAGS: c_int = 1140;
-pub const _CS_POSIX_V7_LP64_OFF64_LDFLAGS: c_int = 1141;
-pub const _CS_POSIX_V7_LP64_OFF64_LIBS: c_int = 1142;
-pub const _CS_POSIX_V7_LP64_OFF64_LINTFLAGS: c_int = 1143;
-pub const _CS_POSIX_V7_LPBIG_OFFBIG_CFLAGS: c_int = 1144;
-pub const _CS_POSIX_V7_LPBIG_OFFBIG_LDFLAGS: c_int = 1145;
-pub const _CS_POSIX_V7_LPBIG_OFFBIG_LIBS: c_int = 1146;
-pub const _CS_POSIX_V7_LPBIG_OFFBIG_LINTFLAGS: c_int = 1147;
 
-pub const RLIM_SAVED_MAX: crate::rlim_t = crate::RLIM_INFINITY;
-pub const RLIM_SAVED_CUR: crate::rlim_t = crate::RLIM_INFINITY;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // elf.h - Fields in the e_ident array.
 pub const EI_NIDENT: usize = 16;
 
-pub const EI_MAG0: usize = 0;
-pub const ELFMAG0: u8 = 0x7f;
-pub const EI_MAG1: usize = 1;
-pub const ELFMAG1: u8 = b'E';
-pub const EI_MAG2: usize = 2;
-pub const ELFMAG2: u8 = b'L';
-pub const EI_MAG3: usize = 3;
-pub const ELFMAG3: u8 = b'F';
+
+
+
+
+
+
+
+
 pub const SELFMAG: usize = 4;
 
 pub const EI_CLASS: usize = 4;
@@ -678,15 +678,15 @@ pub const ELFCLASSNONE: u8 = 0;
 pub const ELFCLASS32: u8 = 1;
 pub const ELFCLASS64: u8 = 2;
 
-/// Constants may change across releases. See the [usage guidelines](crate#usage-guidelines)
-/// for details.
-pub const ELFCLASSNUM: usize = 3;
+
+
+
 
 pub const EI_DATA: usize = 5;
 pub const ELFDATANONE: u8 = 0;
 pub const ELFDATA2LSB: u8 = 1;
 pub const ELFDATA2MSB: u8 = 2;
-pub const ELFDATANUM: usize = 3;
+
 
 pub const EI_VERSION: usize = 6;
 
@@ -709,7 +709,7 @@ pub const ELFOSABI_STANDALONE: u8 = 255;
 
 pub const EI_ABIVERSION: usize = 8;
 
-pub const EI_PAD: usize = 9;
+
 
 // elf.h - Legal values for e_type (object file type).
 pub const ET_NONE: u16 = 0;
@@ -717,7 +717,7 @@ pub const ET_REL: u16 = 1;
 pub const ET_EXEC: u16 = 2;
 pub const ET_DYN: u16 = 3;
 pub const ET_CORE: u16 = 4;
-pub const ET_NUM: u16 = 5;
+
 pub const ET_LOOS: u16 = 0xfe00;
 pub const ET_HIOS: u16 = 0xfeff;
 pub const ET_LOPROC: u16 = 0xff00;
@@ -797,9 +797,9 @@ pub const EM_MN10200: u16 = 90;
 pub const EM_PJ: u16 = 91;
 #[cfg(not(target_os = "l4re"))]
 pub const EM_OPENRISC: u16 = 92;
-#[cfg(target_env = "uclibc")]
-pub const EM_OR1K: u16 = 92;
-pub const EM_ARC_A5: u16 = 93;
+
+
+
 pub const EM_XTENSA: u16 = 94;
 pub const EM_AARCH64: u16 = 183;
 pub const EM_TILEPRO: u16 = 188;
@@ -811,9 +811,9 @@ pub const EM_ALPHA: u16 = 0x9026;
 pub const EV_NONE: u32 = 0;
 pub const EV_CURRENT: u32 = 1;
 
-/// Constants may change across releases. See the [usage guidelines](crate#usage-guidelines)
-/// for details.
-pub const EV_NUM: u32 = 2;
+
+
+
 
 // elf.h - Legal values for p_type (segment type).
 pub const PT_NULL: u32 = 0;
@@ -824,15 +824,15 @@ pub const PT_NOTE: u32 = 4;
 pub const PT_SHLIB: u32 = 5;
 pub const PT_PHDR: u32 = 6;
 pub const PT_TLS: u32 = 7;
-pub const PT_NUM: u32 = 8;
+
 pub const PT_LOOS: u32 = 0x60000000;
 pub const PT_GNU_EH_FRAME: u32 = 0x6474e550;
 pub const PT_GNU_STACK: u32 = 0x6474e551;
 pub const PT_GNU_RELRO: u32 = 0x6474e552;
-pub const PT_LOSUNW: u32 = 0x6ffffffa;
-pub const PT_SUNWBSS: u32 = 0x6ffffffa;
-pub const PT_SUNWSTACK: u32 = 0x6ffffffb;
-pub const PT_HISUNW: u32 = 0x6fffffff;
+
+
+
+
 pub const PT_HIOS: u32 = 0x6fffffff;
 pub const PT_LOPROC: u32 = 0x70000000;
 pub const PT_HIPROC: u32 = 0x7fffffff;
@@ -879,17 +879,17 @@ pub const AT_SYSINFO_EHDR: c_ulong = 33;
 #[cfg(not(target_os = "l4re"))]
 pub const AT_MINSIGSTKSZ: c_ulong = 51;
 
-pub const GLOB_ERR: c_int = 1 << 0;
-pub const GLOB_MARK: c_int = 1 << 1;
-pub const GLOB_NOSORT: c_int = 1 << 2;
-pub const GLOB_DOOFFS: c_int = 1 << 3;
-pub const GLOB_NOCHECK: c_int = 1 << 4;
-pub const GLOB_APPEND: c_int = 1 << 5;
-pub const GLOB_NOESCAPE: c_int = 1 << 6;
 
-pub const GLOB_NOSPACE: c_int = 1;
-pub const GLOB_ABORTED: c_int = 2;
-pub const GLOB_NOMATCH: c_int = 3;
+
+
+
+
+
+
+
+
+
+
 
 pub const POSIX_MADV_NORMAL: c_int = 0;
 pub const POSIX_MADV_RANDOM: c_int = 1;
@@ -897,14 +897,14 @@ pub const POSIX_MADV_SEQUENTIAL: c_int = 2;
 pub const POSIX_MADV_WILLNEED: c_int = 3;
 pub const POSIX_MADV_DONTNEED: c_int = 4;
 
-pub const S_IEXEC: crate::mode_t = 0o0100;
-pub const S_IWRITE: crate::mode_t = 0o0200;
-pub const S_IREAD: crate::mode_t = 0o0400;
 
-pub const F_LOCK: c_int = 1;
-pub const F_TEST: c_int = 3;
-pub const F_TLOCK: c_int = 2;
-pub const F_ULOCK: c_int = 0;
+
+
+
+
+
+
+
 
 pub const ST_RDONLY: c_ulong = 1;
 pub const ST_NOSUID: c_ulong = 2;
@@ -912,99 +912,99 @@ pub const ST_NODEV: c_ulong = 4;
 pub const ST_NOEXEC: c_ulong = 8;
 pub const ST_SYNCHRONOUS: c_ulong = 16;
 pub const ST_MANDLOCK: c_ulong = 64;
-pub const ST_WRITE: c_ulong = 128;
-pub const ST_APPEND: c_ulong = 256;
-pub const ST_IMMUTABLE: c_ulong = 512;
+
+
+
 pub const ST_NOATIME: c_ulong = 1024;
 pub const ST_NODIRATIME: c_ulong = 2048;
 
 pub const RTLD_NEXT: *mut c_void = -1i64 as *mut c_void;
 pub const RTLD_DEFAULT: *mut c_void = ptr::null_mut();
 pub const RTLD_NODELETE: c_int = 0x1000;
-pub const RTLD_NOW: c_int = 0x2;
+
 
 pub const AT_EACCESS: c_int = 0x200;
 
-pub const PTHREAD_BARRIER_SERIAL_THREAD: c_int = -1;
-pub const PTHREAD_ONCE_INIT: crate::pthread_once_t = 0;
+
+
 pub const PTHREAD_MUTEX_NORMAL: c_int = 0;
-pub const PTHREAD_MUTEX_RECURSIVE: c_int = 1;
-pub const PTHREAD_MUTEX_ERRORCHECK: c_int = 2;
+
+
 pub const PTHREAD_MUTEX_DEFAULT: c_int = PTHREAD_MUTEX_NORMAL;
-#[cfg(not(target_os = "l4re"))]
-pub const PTHREAD_MUTEX_STALLED: c_int = 0;
-#[cfg(not(target_os = "l4re"))]
-pub const PTHREAD_MUTEX_ROBUST: c_int = 1;
-pub const PTHREAD_PRIO_NONE: c_int = 0;
-pub const PTHREAD_PRIO_INHERIT: c_int = 1;
-pub const PTHREAD_PRIO_PROTECT: c_int = 2;
-pub const PTHREAD_PROCESS_PRIVATE: c_int = 0;
-pub const PTHREAD_PROCESS_SHARED: c_int = 1;
-pub const PTHREAD_INHERIT_SCHED: c_int = 0;
-pub const PTHREAD_EXPLICIT_SCHED: c_int = 1;
+
+
+
+
+
+
+
+
+
+
+
 #[cfg(not(target_os = "l4re"))]
 pub const __SIZEOF_PTHREAD_COND_T: usize = 48;
 
 // System V IPC
-pub const IPC_PRIVATE: crate::key_t = 0;
 
-pub const IPC_CREAT: c_int = 0o1000;
-pub const IPC_EXCL: c_int = 0o2000;
-pub const IPC_NOWAIT: c_int = 0o4000;
 
-pub const IPC_RMID: c_int = 0;
-pub const IPC_SET: c_int = 1;
-pub const IPC_STAT: c_int = if cfg!(musl_redir_time64) { 0x102 } else { 2 };
-pub const IPC_INFO: c_int = 3;
 
-pub const SHM_R: c_int = 0o400;
-pub const SHM_W: c_int = 0o200;
 
-pub const SHM_RDONLY: c_int = 0o10000;
-pub const SHM_RND: c_int = 0o20000;
-pub const SHM_REMAP: c_int = 0o40000;
-pub const SHM_LOCK: c_int = 11;
-pub const SHM_UNLOCK: c_int = 12;
-pub const SHM_HUGETLB: c_int = 0o4000;
-#[cfg(not(all(target_env = "uclibc", target_arch = "mips")))]
-pub const SHM_NORESERVE: c_int = 0o10000;
 
-pub const LOG_NFACILITIES: c_int = 24;
 
-pub const SEM_FAILED: *mut crate::sem_t = ptr::null_mut();
 
-pub const AI_PASSIVE: c_int = 0x0001;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const AI_CANONNAME: c_int = 0x0002;
-pub const AI_NUMERICHOST: c_int = 0x0004;
-pub const AI_V4MAPPED: c_int = 0x0008;
-pub const AI_ALL: c_int = 0x0010;
-pub const AI_ADDRCONFIG: c_int = 0x0020;
 
-pub const AI_NUMERICSERV: c_int = 0x0400;
 
-pub const EAI_BADFLAGS: c_int = -1;
-pub const EAI_NONAME: c_int = -2;
-pub const EAI_AGAIN: c_int = -3;
-pub const EAI_FAIL: c_int = -4;
-pub const EAI_NODATA: c_int = -5;
-pub const EAI_FAMILY: c_int = -6;
-pub const EAI_SOCKTYPE: c_int = -7;
-pub const EAI_SERVICE: c_int = -8;
-pub const EAI_MEMORY: c_int = -10;
-pub const EAI_SYSTEM: c_int = -11;
-pub const EAI_OVERFLOW: c_int = -12;
 
-pub const NI_NUMERICHOST: c_int = 1;
-pub const NI_NUMERICSERV: c_int = 2;
-pub const NI_NOFQDN: c_int = 4;
-pub const NI_NAMEREQD: c_int = 8;
-pub const NI_DGRAM: c_int = 16;
-#[cfg(not(target_env = "uclibc"))]
-#[cfg_attr(
-    target_env = "musl",
-    deprecated(since = "0.2.190", note = "not present in musl")
-)]
-pub const NI_IDN: c_int = 32;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 cfg_if! {
     if #[cfg(not(target_env = "uclibc"))] {
@@ -1028,143 +1028,143 @@ cfg_if! {
     }
 }
 
-pub const PR_SET_PDEATHSIG: c_int = 1;
-pub const PR_GET_PDEATHSIG: c_int = 2;
 
-pub const PR_GET_DUMPABLE: c_int = 3;
-pub const PR_SET_DUMPABLE: c_int = 4;
 
-pub const PR_GET_UNALIGN: c_int = 5;
-pub const PR_SET_UNALIGN: c_int = 6;
-pub const PR_UNALIGN_NOPRINT: c_int = 1;
-pub const PR_UNALIGN_SIGBUS: c_int = 2;
 
-pub const PR_GET_KEEPCAPS: c_int = 7;
-pub const PR_SET_KEEPCAPS: c_int = 8;
 
-pub const PR_GET_FPEMU: c_int = 9;
-pub const PR_SET_FPEMU: c_int = 10;
-pub const PR_FPEMU_NOPRINT: c_int = 1;
-pub const PR_FPEMU_SIGFPE: c_int = 2;
 
-pub const PR_GET_FPEXC: c_int = 11;
-pub const PR_SET_FPEXC: c_int = 12;
-pub const PR_FP_EXC_SW_ENABLE: c_int = 0x80;
-pub const PR_FP_EXC_DIV: c_int = 0x010000;
-pub const PR_FP_EXC_OVF: c_int = 0x020000;
-pub const PR_FP_EXC_UND: c_int = 0x040000;
-pub const PR_FP_EXC_RES: c_int = 0x080000;
-pub const PR_FP_EXC_INV: c_int = 0x100000;
-pub const PR_FP_EXC_DISABLED: c_int = 0;
-pub const PR_FP_EXC_NONRECOV: c_int = 1;
-pub const PR_FP_EXC_ASYNC: c_int = 2;
-pub const PR_FP_EXC_PRECISE: c_int = 3;
 
-pub const PR_GET_TIMING: c_int = 13;
-pub const PR_SET_TIMING: c_int = 14;
-pub const PR_TIMING_STATISTICAL: c_int = 0;
-pub const PR_TIMING_TIMESTAMP: c_int = 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub const PR_SET_NAME: c_int = 15;
 pub const PR_GET_NAME: c_int = 16;
 
-pub const PR_GET_ENDIAN: c_int = 19;
-pub const PR_SET_ENDIAN: c_int = 20;
-pub const PR_ENDIAN_BIG: c_int = 0;
-pub const PR_ENDIAN_LITTLE: c_int = 1;
-pub const PR_ENDIAN_PPC_LITTLE: c_int = 2;
 
-pub const PR_GET_SECCOMP: c_int = 21;
-pub const PR_SET_SECCOMP: c_int = 22;
 
-pub const PR_CAPBSET_READ: c_int = 23;
-pub const PR_CAPBSET_DROP: c_int = 24;
 
-pub const PR_GET_TSC: c_int = 25;
-pub const PR_SET_TSC: c_int = 26;
-pub const PR_TSC_ENABLE: c_int = 1;
-pub const PR_TSC_SIGSEGV: c_int = 2;
 
-pub const PR_GET_SECUREBITS: c_int = 27;
-pub const PR_SET_SECUREBITS: c_int = 28;
 
-pub const PR_SET_TIMERSLACK: c_int = 29;
-pub const PR_GET_TIMERSLACK: c_int = 30;
 
-pub const PR_TASK_PERF_EVENTS_DISABLE: c_int = 31;
-pub const PR_TASK_PERF_EVENTS_ENABLE: c_int = 32;
 
-pub const PR_MCE_KILL: c_int = 33;
-pub const PR_MCE_KILL_CLEAR: c_int = 0;
-pub const PR_MCE_KILL_SET: c_int = 1;
 
-pub const PR_MCE_KILL_LATE: c_int = 0;
-pub const PR_MCE_KILL_EARLY: c_int = 1;
-pub const PR_MCE_KILL_DEFAULT: c_int = 2;
 
-pub const PR_MCE_KILL_GET: c_int = 34;
 
-pub const PR_SET_MM: c_int = 35;
-pub const PR_SET_MM_START_CODE: c_int = 1;
-pub const PR_SET_MM_END_CODE: c_int = 2;
-pub const PR_SET_MM_START_DATA: c_int = 3;
-pub const PR_SET_MM_END_DATA: c_int = 4;
-pub const PR_SET_MM_START_STACK: c_int = 5;
-pub const PR_SET_MM_START_BRK: c_int = 6;
-pub const PR_SET_MM_BRK: c_int = 7;
-pub const PR_SET_MM_ARG_START: c_int = 8;
-pub const PR_SET_MM_ARG_END: c_int = 9;
-pub const PR_SET_MM_ENV_START: c_int = 10;
-pub const PR_SET_MM_ENV_END: c_int = 11;
-pub const PR_SET_MM_AUXV: c_int = 12;
-pub const PR_SET_MM_EXE_FILE: c_int = 13;
-pub const PR_SET_MM_MAP: c_int = 14;
-pub const PR_SET_MM_MAP_SIZE: c_int = 15;
 
-pub const PR_SET_PTRACER: c_int = 0x59616d61;
-pub const PR_SET_PTRACER_ANY: c_ulong = (-1 as c_long) as c_ulong;
 
-pub const PR_SET_CHILD_SUBREAPER: c_int = 36;
-pub const PR_GET_CHILD_SUBREAPER: c_int = 37;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub const PR_SET_NO_NEW_PRIVS: c_int = 38;
 pub const PR_GET_NO_NEW_PRIVS: c_int = 39;
 
-pub const PR_GET_TID_ADDRESS: c_int = 40;
 
-pub const PR_SET_THP_DISABLE: c_int = 41;
-pub const PR_GET_THP_DISABLE: c_int = 42;
 
-pub const PR_MPX_ENABLE_MANAGEMENT: c_int = 43;
-pub const PR_MPX_DISABLE_MANAGEMENT: c_int = 44;
 
-pub const PR_SET_FP_MODE: c_int = 45;
-pub const PR_GET_FP_MODE: c_int = 46;
-pub const PR_FP_MODE_FR: c_int = 1 << 0;
-pub const PR_FP_MODE_FRE: c_int = 1 << 1;
 
-pub const PR_CAP_AMBIENT: c_int = 47;
-pub const PR_CAP_AMBIENT_IS_SET: c_int = 1;
-pub const PR_CAP_AMBIENT_RAISE: c_int = 2;
-pub const PR_CAP_AMBIENT_LOWER: c_int = 3;
-pub const PR_CAP_AMBIENT_CLEAR_ALL: c_int = 4;
 
-pub const PR_SET_VMA: c_int = 0x53564d41;
-pub const PR_SET_VMA_ANON_NAME: c_int = 0;
 
-pub const PR_SCHED_CORE: c_int = 62;
-pub const PR_SCHED_CORE_GET: c_int = 0;
-pub const PR_SCHED_CORE_CREATE: c_int = 1;
-pub const PR_SCHED_CORE_SHARE_TO: c_int = 2;
-pub const PR_SCHED_CORE_SHARE_FROM: c_int = 3;
 
-/// Constants may change across releases. See the [usage guidelines](crate#usage-guidelines)
-/// for details.
-pub const PR_SCHED_CORE_MAX: c_int = 4;
 
-pub const PR_SCHED_CORE_SCOPE_THREAD: c_int = 0;
-pub const PR_SCHED_CORE_SCOPE_THREAD_GROUP: c_int = 1;
-pub const PR_SCHED_CORE_SCOPE_PROCESS_GROUP: c_int = 2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub const ITIMER_REAL: c_int = 0;
 pub const ITIMER_VIRTUAL: c_int = 1;
@@ -1172,8 +1172,8 @@ pub const ITIMER_PROF: c_int = 2;
 
 pub const _POSIX_VDISABLE: crate::cc_t = 0;
 
-pub const IPV6_RTHDR_LOOSE: c_int = 0;
-pub const IPV6_RTHDR_STRICT: c_int = 1;
+
+
 
 pub const IUTF8: crate::tcflag_t = 0x00004000;
 #[cfg(not(all(target_env = "uclibc", target_arch = "mips")))]
@@ -1267,96 +1267,96 @@ pub const SIOCSIFMAP: c_ulong = 0x00008971;
 pub const IPTOS_TOS_MASK: u8 = 0x1E;
 pub const IPTOS_PREC_MASK: u8 = 0xE0;
 
-pub const IPTOS_ECN_NOT_ECT: u8 = 0x00;
 
-pub const RTF_UP: c_ushort = 0x0001;
-pub const RTF_GATEWAY: c_ushort = 0x0002;
 
-pub const RTF_HOST: c_ushort = 0x0004;
-pub const RTF_REINSTATE: c_ushort = 0x0008;
-pub const RTF_DYNAMIC: c_ushort = 0x0010;
-pub const RTF_MODIFIED: c_ushort = 0x0020;
-pub const RTF_MTU: c_ushort = 0x0040;
-pub const RTF_MSS: c_ushort = RTF_MTU;
-pub const RTF_WINDOW: c_ushort = 0x0080;
-pub const RTF_IRTT: c_ushort = 0x0100;
-pub const RTF_REJECT: c_ushort = 0x0200;
-pub const RTF_STATIC: c_ushort = 0x0400;
-pub const RTF_XRESOLVE: c_ushort = 0x0800;
-pub const RTF_NOFORWARD: c_ushort = 0x1000;
-pub const RTF_THROW: c_ushort = 0x2000;
-pub const RTF_NOPMTUDISC: c_ushort = 0x4000;
 
-pub const RTF_DEFAULT: u32 = 0x00010000;
-pub const RTF_ALLONLINK: u32 = 0x00020000;
-pub const RTF_ADDRCONF: u32 = 0x00040000;
-pub const RTF_LINKRT: u32 = 0x00100000;
-pub const RTF_NONEXTHOP: u32 = 0x00200000;
-pub const RTF_CACHE: u32 = 0x01000000;
-pub const RTF_FLOW: u32 = 0x02000000;
-pub const RTF_POLICY: u32 = 0x04000000;
 
-pub const RTCF_VALVE: u32 = 0x00200000;
-pub const RTCF_MASQ: u32 = 0x00400000;
-pub const RTCF_NAT: u32 = 0x00800000;
-pub const RTCF_DOREDIRECT: u32 = 0x01000000;
-pub const RTCF_LOG: u32 = 0x02000000;
-pub const RTCF_DIRECTSRC: u32 = 0x04000000;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub const RTF_LOCAL: u32 = 0x80000000;
 pub const RTF_INTERFACE: u32 = 0x40000000;
-pub const RTF_MULTICAST: u32 = 0x20000000;
-pub const RTF_BROADCAST: u32 = 0x10000000;
-pub const RTF_NAT: u32 = 0x08000000;
+
+
+
 pub const RTF_ADDRCLASSMASK: u32 = 0xF8000000;
 
-pub const RT_CLASS_UNSPEC: u8 = 0;
-pub const RT_CLASS_DEFAULT: u8 = 253;
-pub const RT_CLASS_MAIN: u8 = 254;
-pub const RT_CLASS_LOCAL: u8 = 255;
 
-/// Constants may change across releases. See the [usage guidelines](crate#usage-guidelines)
-/// for details.
-pub const RT_CLASS_MAX: u8 = 255;
+
+
+
+
+
+
+
 
 pub const MAX_ADDR_LEN: usize = 7;
-pub const ARPD_UPDATE: c_ushort = 0x01;
-pub const ARPD_LOOKUP: c_ushort = 0x02;
-pub const ARPD_FLUSH: c_ushort = 0x03;
-pub const ATF_MAGIC: c_int = 0x80;
+
+
+
+
 
 // include/uapi/linux/udp.h
-pub const UDP_CORK: c_int = 1;
-pub const UDP_ENCAP: c_int = 100;
-pub const UDP_NO_CHECK6_TX: c_int = 101;
-pub const UDP_NO_CHECK6_RX: c_int = 102;
+
+
+
+
 
 // include/uapi/asm-generic/mman-common.h
 pub const MAP_FIXED_NOREPLACE: c_int = 0x100000;
 pub const MLOCK_ONFAULT: c_uint = 0x01;
 
-pub const REG_EXTENDED: c_int = 1;
-pub const REG_ICASE: c_int = 2;
-pub const REG_NEWLINE: c_int = 4;
-pub const REG_NOSUB: c_int = 8;
 
-pub const REG_NOTBOL: c_int = 1;
-pub const REG_NOTEOL: c_int = 2;
+
+
+
+
+
+
 
 pub const REG_ENOSYS: c_int = -1;
-pub const REG_NOMATCH: c_int = 1;
-pub const REG_BADPAT: c_int = 2;
-pub const REG_ECOLLATE: c_int = 3;
-pub const REG_ECTYPE: c_int = 4;
-pub const REG_EESCAPE: c_int = 5;
-pub const REG_ESUBREG: c_int = 6;
-pub const REG_EBRACK: c_int = 7;
-pub const REG_EPAREN: c_int = 8;
-pub const REG_EBRACE: c_int = 9;
-pub const REG_BADBR: c_int = 10;
-pub const REG_ERANGE: c_int = 11;
-pub const REG_ESPACE: c_int = 12;
-pub const REG_BADRPT: c_int = 13;
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // errno.h
 pub const EPERM: c_int = 1;
@@ -1399,7 +1399,7 @@ pub const CSIGNAL: c_int = 0x000000ff;
 
 #[cfg(not(target_os = "l4re"))]
 pub const SCHED_NORMAL: c_int = 0;
-pub const SCHED_OTHER: c_int = 0;
+
 pub const SCHED_FIFO: c_int = 1;
 pub const SCHED_RR: c_int = 2;
 pub const SCHED_BATCH: c_int = 3;

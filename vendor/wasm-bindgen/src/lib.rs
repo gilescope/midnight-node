@@ -216,14 +216,14 @@ impl JsValue {
         wbg_cast(n)
     }
 
-    /// Creates a new JS value which is a bigint from a string representing a number.
-    ///
-    /// This function creates a JS value representing a bigint (a heap
-    /// allocated large integer) and returns a handle to the JS version of it.
-    #[inline]
-    pub fn bigint_from_str(s: &str) -> JsValue {
-        __wbindgen_bigint_from_str(s)
-    }
+    
+
+
+
+
+
+
+
 
     /// Creates a new JS value which is a boolean.
     ///
@@ -388,11 +388,11 @@ impl JsValue {
         __wbindgen_is_undefined(self)
     }
 
-    /// Tests whether this JS value is `null` or `undefined`
-    #[inline]
-    pub fn is_null_or_undefined(&self) -> bool {
-        __wbindgen_is_null_or_undefined(self)
-    }
+    
+
+
+
+
 
     /// Tests whether the type of this JS value is `symbol`
     #[inline]
@@ -424,29 +424,29 @@ impl JsValue {
         __wbindgen_is_bigint(self)
     }
 
-    /// Applies the unary `typeof` JS operator on a `JsValue`.
-    ///
-    /// [MDN documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof)
-    #[inline]
-    pub fn js_typeof(&self) -> JsValue {
-        __wbindgen_typeof(self)
-    }
+    
 
-    /// Applies the binary `in` JS operator on the two `JsValue`s.
-    ///
-    /// [MDN documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/in)
-    #[inline]
-    pub fn js_in(&self, obj: &JsValue) -> bool {
-        __wbindgen_in(self, obj)
-    }
 
-    /// Tests whether the value is ["truthy"].
-    ///
-    /// ["truthy"]: https://developer.mozilla.org/en-US/docs/Glossary/Truthy
-    #[inline]
-    pub fn is_truthy(&self) -> bool {
-        !self.is_falsy()
-    }
+
+
+
+
+
+    
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
 
     /// Tests whether the value is ["falsy"].
     ///
@@ -533,15 +533,15 @@ impl JsValue {
         __wbindgen_gt(self, other)
     }
 
-    /// Applies the unary `+` JS operator on a `JsValue`. Can throw.
-    ///
-    /// [MDN documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Unary_plus)
-    #[inline]
-    pub fn unchecked_into_f64(&self) -> f64 {
-        // Can't use `wbg_cast` here because it expects that the value already has a correct type
-        // and will fail with an assertion error in debug mode.
-        __wbindgen_as_number(self)
-    }
+    
+
+
+
+
+
+
+
+
 }
 
 impl PartialEq for JsValue {
@@ -1502,10 +1502,10 @@ pub fn externref_heap_live_count() -> u32 {
     __wbindgen_externref_heap_live_count()
 }
 
-#[doc(hidden)]
-pub fn anyref_heap_live_count() -> u32 {
-    externref_heap_live_count()
-}
+
+
+
+
 
 /// An extension trait for `Option<T>` and `Result<T, E>` for unwrapping the `T`
 /// value, or throwing a JS error if it is not available.
@@ -1677,11 +1677,11 @@ pub fn memory() -> JsValue {
     __wbindgen_memory()
 }
 
-/// Returns a handle to this Wasm instance's `WebAssembly.Table` which is the
-/// indirect function table used by Rust
-pub fn function_table() -> JsValue {
-    __wbindgen_function_table()
-}
+
+
+
+
+
 
 /// A wrapper type around slices and vectors for binding the `Uint8ClampedArray`
 /// array in JS.

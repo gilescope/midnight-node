@@ -940,24 +940,24 @@ impl<'a> Record<'a> {
         self.key_values.0
     }
 
-    /// Create a new [`RecordBuilder`](struct.RecordBuilder.html) based on this record.
-    #[cfg(feature = "kv")]
-    #[inline]
-    pub fn to_builder(&self) -> RecordBuilder<'_> {
-        RecordBuilder {
-            record: Record {
-                metadata: Metadata {
-                    level: self.metadata.level,
-                    target: self.metadata.target,
-                },
-                args: self.args,
-                module_path: self.module_path,
-                file: self.file,
-                line: self.line,
-                key_values: self.key_values.clone(),
-            },
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Builder for [`Record`](struct.Record.html).

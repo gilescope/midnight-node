@@ -69,19 +69,19 @@ impl Style {
         self
     }
 
-    /// Set underline color
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// let style = anstyle::Style::new().underline_color(Some(anstyle::AnsiColor::Red.into()));
-    /// ```
-    #[must_use]
-    #[inline]
-    pub const fn underline_color(mut self, underline: Option<crate::Color>) -> Self {
-        self.underline = underline;
-        self
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Set text effects
     ///
@@ -158,18 +158,18 @@ impl Style {
         }
     }
 
-    /// Write the relevant [`Reset`][crate::Reset] code
-    ///
-    /// Unlike [`Reset::render`][crate::Reset::render], this will elide the code if there is nothing to reset.
-    #[inline]
-    #[cfg(feature = "std")]
-    pub fn write_reset_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
+
+
 }
 
 /// # Convenience
@@ -289,30 +289,30 @@ impl Style {
 
 /// # Reflection
 impl Style {
-    /// Get the foreground color
-    #[inline]
-    pub const fn get_fg_color(self) -> Option<crate::Color> {
-        self.fg
-    }
+    
 
-    /// Get the background color
-    #[inline]
-    #[allow(missing_docs)]
-    pub const fn get_bg_color(self) -> Option<crate::Color> {
-        self.bg
-    }
 
-    #[inline]
-    #[allow(missing_docs)]
-    pub const fn get_underline_color(self) -> Option<crate::Color> {
-        self.underline
-    }
 
-    #[inline]
-    #[allow(missing_docs)]
-    pub const fn get_effects(self) -> crate::Effects {
-        self.effects
-    }
+
+
+    
+
+
+
+
+
+
+    
+
+
+
+
+
+    
+
+
+
+
 
     /// Check if no styling is enabled
     #[inline]

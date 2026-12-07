@@ -297,25 +297,25 @@ impl<T: 'static> JoinSet<T> {
         std::future::poll_fn(|cx| self.poll_join_next(cx)).await
     }
 
-    /// Waits until one of the tasks in the set completes and returns its
-    /// output, along with the [task ID] of the completed task.
-    ///
-    /// Returns `None` if the set is empty.
-    ///
-    /// When this method returns an error, then the id of the task that failed can be accessed
-    /// using the [`JoinError::id`] method.
-    ///
-    /// # Cancel safety
-    ///
-    /// This method is cancel safe. If `join_next_with_id` is used as a branch
-    /// in `tokio::select!` and another branch completes first, it is
-    /// guaranteed that no tasks were removed from this `JoinSet`.
-    ///
-    /// [task ID]: crate::task::Id
-    /// [`JoinError::id`]: fn@crate::task::JoinError::id
-    pub async fn join_next_with_id(&mut self) -> Option<Result<(Id, T), JoinError>> {
-        std::future::poll_fn(|cx| self.poll_join_next_with_id(cx)).await
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Tries to join one of the tasks in the set that has completed and return its output.
     ///
@@ -339,34 +339,34 @@ impl<T: 'static> JoinSet<T> {
         }
     }
 
-    /// Tries to join one of the tasks in the set that has completed and return its output,
-    /// along with the [task ID] of the completed task.
-    ///
-    /// Returns `None` if there are no completed tasks, or if the set is empty.
-    ///
-    /// When this method returns an error, then the id of the task that failed can be accessed
-    /// using the [`JoinError::id`] method.
-    ///
-    /// [task ID]: crate::task::Id
-    /// [`JoinError::id`]: fn@crate::task::JoinError::id
-    pub fn try_join_next_with_id(&mut self) -> Option<Result<(Id, T), JoinError>> {
-        // Loop over all notified `JoinHandle`s to find one that's ready, or until none are left.
-        loop {
-            let mut entry = self.inner.try_pop_notified()?;
+    
 
-            let res = entry.with_value_and_context(|jh, ctx| {
-                // Since this function is not async and cannot be forced to yield, we should
-                // disable budgeting when we want to check for the `JoinHandle` readiness.
-                Pin::new(&mut unconstrained(jh)).poll(ctx)
-            });
 
-            if let Poll::Ready(res) = res {
-                let entry = entry.remove();
 
-                return Some(res.map(|output| (entry.id(), output)));
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Aborts all tasks and waits for them to finish shutting down.
     ///
@@ -464,13 +464,13 @@ impl<T: 'static> JoinSet<T> {
         self.inner.for_each(|jh| jh.abort());
     }
 
-    /// Removes all tasks from this `JoinSet` without aborting them.
-    ///
-    /// The tasks removed by this call will continue to run in the background even if the `JoinSet`
-    /// is dropped.
-    pub fn detach_all(&mut self) {
-        self.inner.drain(drop);
-    }
+    
+
+
+
+
+
+
 
     /// Polls for one of the tasks in the set to complete.
     ///
@@ -526,66 +526,66 @@ impl<T: 'static> JoinSet<T> {
         }
     }
 
-    /// Polls for one of the tasks in the set to complete.
-    ///
-    /// If this returns `Poll::Ready(Some(_))`, then the task that completed is removed from the set.
-    ///
-    /// When the method returns `Poll::Pending`, the `Waker` in the provided `Context` is scheduled
-    /// to receive a wakeup when a task in the `JoinSet` completes. Note that on multiple calls to
-    /// `poll_join_next`, only the `Waker` from the `Context` passed to the most recent call is
-    /// scheduled to receive a wakeup.
-    ///
-    /// # Returns
-    ///
-    /// This function returns:
-    ///
-    ///  * `Poll::Pending` if the `JoinSet` is not empty but there is no task whose output is
-    ///    available right now.
-    ///  * `Poll::Ready(Some(Ok((id, value))))` if one of the tasks in this `JoinSet` has completed.
-    ///    The `value` is the return value of one of the tasks that completed, and
-    ///    `id` is the [task ID] of that task.
-    ///  * `Poll::Ready(Some(Err(err)))` if one of the tasks in this `JoinSet` has panicked or been
-    ///    aborted. The `err` is the `JoinError` from the panicked/aborted task.
-    ///  * `Poll::Ready(None)` if the `JoinSet` is empty.
-    ///
-    /// Note that this method may return `Poll::Pending` even if one of the tasks has completed.
-    /// This can happen if the [coop budget] is reached.
-    ///
-    /// [coop budget]: crate::task::coop#cooperative-scheduling
-    /// [task ID]: crate::task::Id
-    pub fn poll_join_next_with_id(
-        &mut self,
-        cx: &mut Context<'_>,
-    ) -> Poll<Option<Result<(Id, T), JoinError>>> {
-        // The call to `pop_notified` moves the entry to the `idle` list. It is moved back to
-        // the `notified` list if the waker is notified in the `poll` call below.
-        let mut entry = match self.inner.pop_notified(cx.waker()) {
-            Some(entry) => entry,
-            None => {
-                if self.is_empty() {
-                    return Poll::Ready(None);
-                } else {
-                    // The waker was set by `pop_notified`.
-                    return Poll::Pending;
-                }
-            }
-        };
+    
 
-        let res = entry.with_value_and_context(|jh, ctx| Pin::new(jh).poll(ctx));
 
-        if let Poll::Ready(res) = res {
-            let entry = entry.remove();
-            // If the task succeeded, add the task ID to the output. Otherwise, the
-            // `JoinError` will already have the task's ID.
-            Poll::Ready(Some(res.map(|output| (entry.id(), output))))
-        } else {
-            // A JoinHandle generally won't emit a wakeup without being ready unless
-            // the coop limit has been reached. We yield to the executor in this
-            // case.
-            cx.waker().wake_by_ref();
-            Poll::Pending
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<T> Drop for JoinSet<T> {

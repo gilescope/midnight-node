@@ -41,12 +41,6 @@ pub struct InternalComponents {
     pub fragment_start: Option<u32>,
 }
 
-/// Internal component / parsed offsets of the URL.
-///
-/// This can be useful for implementing efficient serialization
-/// for the URL.
-#[cfg(feature = "expose_internals")]
-pub fn internal_components(url: &Url) -> InternalComponents { unreachable!() 
 
 
 
@@ -57,7 +51,13 @@ pub fn internal_components(url: &Url) -> InternalComponents { unreachable!()
 
 
 
-}
+
+
+
+
+
+
+
 
 
 

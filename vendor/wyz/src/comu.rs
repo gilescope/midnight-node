@@ -170,22 +170,22 @@ where
 		}
 	}
 
-	/// Force an `Address<Const>` to be `Address<Mut>`.
-	///
-	/// ## Safety
-	///
-	/// You should only call this on addresses you know to have been created
-	/// with `Mut`able permissions and previously removed by [`Address::immut`].
-	///
-	/// You should prefer using [`Address::freeze`] for temporary, trackable,
-	/// immutability constraints instead.
-	#[inline(always)]
-	pub unsafe fn assert_mut(self) -> Address<Mut, T> {
-		Address {
-			inner: self.inner,
-			comu: Mut,
-		}
-	}
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	/// Freezes the `Address` so that it is read-only.
 	#[inline(always)]

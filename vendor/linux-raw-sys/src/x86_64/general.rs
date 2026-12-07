@@ -1714,7 +1714,7 @@ pub const DEVMEM_MAGIC: u32 = 1162691661;
 pub const SECRETMEM_MAGIC: u32 = 1397048141;
 pub const PID_FS_MAGIC: u32 = 1346978886;
 pub const MAP_32BIT: u32 = 64;
-pub const MAP_ABOVE4G: u32 = 128;
+
 pub const PROT_READ: u32 = 1;
 pub const PROT_WRITE: u32 = 2;
 pub const PROT_EXEC: u32 = 4;
@@ -1926,7 +1926,7 @@ pub const SCHED_FLAG_UTIL_CLAMP_MAX: u32 = 64;
 pub const SCHED_FLAG_KEEP_ALL: u32 = 24;
 pub const SCHED_FLAG_UTIL_CLAMP: u32 = 96;
 pub const SCHED_FLAG_ALL: u32 = 127;
-pub const NSIG: u32 = 32;
+
 pub const SIGHUP: u32 = 1;
 pub const SIGINT: u32 = 2;
 pub const SIGQUIT: u32 = 3;
@@ -2315,15 +2315,15 @@ pub const CLOCKS_MONO: u32 = 1;
 pub const TIMER_ABSTIME: u32 = 1;
 pub const UIO_FASTIOV: u32 = 8;
 pub const UIO_MAXIOV: u32 = 1024;
-pub const __X32_SYSCALL_BIT: u32 = 1073741824;
+
 pub const __NR_read: u32 = 0;
 pub const __NR_write: u32 = 1;
 pub const __NR_open: u32 = 2;
 pub const __NR_close: u32 = 3;
-pub const __NR_stat: u32 = 4;
+
 pub const __NR_fstat: u32 = 5;
-pub const __NR_lstat: u32 = 6;
-pub const __NR_poll: u32 = 7;
+
+
 pub const __NR_lseek: u32 = 8;
 pub const __NR_mmap: u32 = 9;
 pub const __NR_mprotect: u32 = 10;
@@ -2337,9 +2337,9 @@ pub const __NR_pread64: u32 = 17;
 pub const __NR_pwrite64: u32 = 18;
 pub const __NR_readv: u32 = 19;
 pub const __NR_writev: u32 = 20;
-pub const __NR_access: u32 = 21;
-pub const __NR_pipe: u32 = 22;
-pub const __NR_select: u32 = 23;
+
+
+
 pub const __NR_sched_yield: u32 = 24;
 pub const __NR_mremap: u32 = 25;
 pub const __NR_msync: u32 = 26;
@@ -2349,11 +2349,11 @@ pub const __NR_shmget: u32 = 29;
 pub const __NR_shmat: u32 = 30;
 pub const __NR_shmctl: u32 = 31;
 pub const __NR_dup: u32 = 32;
-pub const __NR_dup2: u32 = 33;
-pub const __NR_pause: u32 = 34;
+
+
 pub const __NR_nanosleep: u32 = 35;
 pub const __NR_getitimer: u32 = 36;
-pub const __NR_alarm: u32 = 37;
+
 pub const __NR_setitimer: u32 = 38;
 pub const __NR_getpid: u32 = 39;
 pub const __NR_sendfile: u32 = 40;
@@ -2373,8 +2373,8 @@ pub const __NR_socketpair: u32 = 53;
 pub const __NR_setsockopt: u32 = 54;
 pub const __NR_getsockopt: u32 = 55;
 pub const __NR_clone: u32 = 56;
-pub const __NR_fork: u32 = 57;
-pub const __NR_vfork: u32 = 58;
+
+
 pub const __NR_execve: u32 = 59;
 pub const __NR_exit: u32 = 60;
 pub const __NR_wait4: u32 = 61;
@@ -2394,23 +2394,23 @@ pub const __NR_fsync: u32 = 74;
 pub const __NR_fdatasync: u32 = 75;
 pub const __NR_truncate: u32 = 76;
 pub const __NR_ftruncate: u32 = 77;
-pub const __NR_getdents: u32 = 78;
+
 pub const __NR_getcwd: u32 = 79;
 pub const __NR_chdir: u32 = 80;
 pub const __NR_fchdir: u32 = 81;
-pub const __NR_rename: u32 = 82;
-pub const __NR_mkdir: u32 = 83;
-pub const __NR_rmdir: u32 = 84;
-pub const __NR_creat: u32 = 85;
-pub const __NR_link: u32 = 86;
-pub const __NR_unlink: u32 = 87;
-pub const __NR_symlink: u32 = 88;
-pub const __NR_readlink: u32 = 89;
-pub const __NR_chmod: u32 = 90;
+
+
+
+
+
+
+
+
+
 pub const __NR_fchmod: u32 = 91;
-pub const __NR_chown: u32 = 92;
+
 pub const __NR_fchown: u32 = 93;
-pub const __NR_lchown: u32 = 94;
+
 pub const __NR_umask: u32 = 95;
 pub const __NR_gettimeofday: u32 = 96;
 pub const __NR_getrlimit: u32 = 97;
@@ -2427,7 +2427,7 @@ pub const __NR_geteuid: u32 = 107;
 pub const __NR_getegid: u32 = 108;
 pub const __NR_setpgid: u32 = 109;
 pub const __NR_getppid: u32 = 110;
-pub const __NR_getpgrp: u32 = 111;
+
 pub const __NR_setsid: u32 = 112;
 pub const __NR_setreuid: u32 = 113;
 pub const __NR_setregid: u32 = 114;
@@ -2448,14 +2448,14 @@ pub const __NR_rt_sigtimedwait: u32 = 128;
 pub const __NR_rt_sigqueueinfo: u32 = 129;
 pub const __NR_rt_sigsuspend: u32 = 130;
 pub const __NR_sigaltstack: u32 = 131;
-pub const __NR_utime: u32 = 132;
-pub const __NR_mknod: u32 = 133;
-pub const __NR_uselib: u32 = 134;
+
+
+
 pub const __NR_personality: u32 = 135;
-pub const __NR_ustat: u32 = 136;
+
 pub const __NR_statfs: u32 = 137;
 pub const __NR_fstatfs: u32 = 138;
-pub const __NR_sysfs: u32 = 139;
+
 pub const __NR_getpriority: u32 = 140;
 pub const __NR_setpriority: u32 = 141;
 pub const __NR_sched_setparam: u32 = 142;
@@ -2470,11 +2470,11 @@ pub const __NR_munlock: u32 = 150;
 pub const __NR_mlockall: u32 = 151;
 pub const __NR_munlockall: u32 = 152;
 pub const __NR_vhangup: u32 = 153;
-pub const __NR_modify_ldt: u32 = 154;
+
 pub const __NR_pivot_root: u32 = 155;
-pub const __NR__sysctl: u32 = 156;
+
 pub const __NR_prctl: u32 = 157;
-pub const __NR_arch_prctl: u32 = 158;
+
 pub const __NR_adjtimex: u32 = 159;
 pub const __NR_setrlimit: u32 = 160;
 pub const __NR_chroot: u32 = 161;
@@ -2488,20 +2488,20 @@ pub const __NR_swapoff: u32 = 168;
 pub const __NR_reboot: u32 = 169;
 pub const __NR_sethostname: u32 = 170;
 pub const __NR_setdomainname: u32 = 171;
-pub const __NR_iopl: u32 = 172;
-pub const __NR_ioperm: u32 = 173;
-pub const __NR_create_module: u32 = 174;
+
+
+
 pub const __NR_init_module: u32 = 175;
 pub const __NR_delete_module: u32 = 176;
-pub const __NR_get_kernel_syms: u32 = 177;
-pub const __NR_query_module: u32 = 178;
+
+
 pub const __NR_quotactl: u32 = 179;
 pub const __NR_nfsservctl: u32 = 180;
-pub const __NR_getpmsg: u32 = 181;
-pub const __NR_putpmsg: u32 = 182;
-pub const __NR_afs_syscall: u32 = 183;
-pub const __NR_tuxcall: u32 = 184;
-pub const __NR_security: u32 = 185;
+
+
+
+
+
 pub const __NR_gettid: u32 = 186;
 pub const __NR_readahead: u32 = 187;
 pub const __NR_setxattr: u32 = 188;
@@ -2517,21 +2517,21 @@ pub const __NR_removexattr: u32 = 197;
 pub const __NR_lremovexattr: u32 = 198;
 pub const __NR_fremovexattr: u32 = 199;
 pub const __NR_tkill: u32 = 200;
-pub const __NR_time: u32 = 201;
+
 pub const __NR_futex: u32 = 202;
 pub const __NR_sched_setaffinity: u32 = 203;
 pub const __NR_sched_getaffinity: u32 = 204;
-pub const __NR_set_thread_area: u32 = 205;
+
 pub const __NR_io_setup: u32 = 206;
 pub const __NR_io_destroy: u32 = 207;
 pub const __NR_io_getevents: u32 = 208;
 pub const __NR_io_submit: u32 = 209;
 pub const __NR_io_cancel: u32 = 210;
-pub const __NR_get_thread_area: u32 = 211;
+
 pub const __NR_lookup_dcookie: u32 = 212;
-pub const __NR_epoll_create: u32 = 213;
-pub const __NR_epoll_ctl_old: u32 = 214;
-pub const __NR_epoll_wait_old: u32 = 215;
+
+
+
 pub const __NR_remap_file_pages: u32 = 216;
 pub const __NR_getdents64: u32 = 217;
 pub const __NR_set_tid_address: u32 = 218;
@@ -2548,11 +2548,11 @@ pub const __NR_clock_gettime: u32 = 228;
 pub const __NR_clock_getres: u32 = 229;
 pub const __NR_clock_nanosleep: u32 = 230;
 pub const __NR_exit_group: u32 = 231;
-pub const __NR_epoll_wait: u32 = 232;
+
 pub const __NR_epoll_ctl: u32 = 233;
 pub const __NR_tgkill: u32 = 234;
-pub const __NR_utimes: u32 = 235;
-pub const __NR_vserver: u32 = 236;
+
+
 pub const __NR_mbind: u32 = 237;
 pub const __NR_set_mempolicy: u32 = 238;
 pub const __NR_get_mempolicy: u32 = 239;
@@ -2569,7 +2569,7 @@ pub const __NR_request_key: u32 = 249;
 pub const __NR_keyctl: u32 = 250;
 pub const __NR_ioprio_set: u32 = 251;
 pub const __NR_ioprio_get: u32 = 252;
-pub const __NR_inotify_init: u32 = 253;
+
 pub const __NR_inotify_add_watch: u32 = 254;
 pub const __NR_inotify_rm_watch: u32 = 255;
 pub const __NR_migrate_pages: u32 = 256;
@@ -2577,7 +2577,7 @@ pub const __NR_openat: u32 = 257;
 pub const __NR_mkdirat: u32 = 258;
 pub const __NR_mknodat: u32 = 259;
 pub const __NR_fchownat: u32 = 260;
-pub const __NR_futimesat: u32 = 261;
+
 pub const __NR_newfstatat: u32 = 262;
 pub const __NR_unlinkat: u32 = 263;
 pub const __NR_renameat: u32 = 264;
@@ -2598,9 +2598,9 @@ pub const __NR_vmsplice: u32 = 278;
 pub const __NR_move_pages: u32 = 279;
 pub const __NR_utimensat: u32 = 280;
 pub const __NR_epoll_pwait: u32 = 281;
-pub const __NR_signalfd: u32 = 282;
+
 pub const __NR_timerfd_create: u32 = 283;
-pub const __NR_eventfd: u32 = 284;
+
 pub const __NR_fallocate: u32 = 285;
 pub const __NR_timerfd_settime: u32 = 286;
 pub const __NR_timerfd_gettime: u32 = 287;
@@ -2651,7 +2651,7 @@ pub const __NR_pkey_free: u32 = 331;
 pub const __NR_statx: u32 = 332;
 pub const __NR_io_pgetevents: u32 = 333;
 pub const __NR_rseq: u32 = 334;
-pub const __NR_uretprobe: u32 = 335;
+
 pub const __NR_pidfd_send_signal: u32 = 424;
 pub const __NR_io_uring_setup: u32 = 425;
 pub const __NR_io_uring_enter: u32 = 426;

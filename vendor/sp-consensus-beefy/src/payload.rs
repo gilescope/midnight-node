@@ -72,13 +72,13 @@ impl Payload {
 	}
 
 
-	/// Returns all decoded payload values under given `id`.
-	pub fn get_all_decoded<'a, T: Decode>(
-		&'a self,
-		id: &'a BeefyPayloadId,
-	) -> impl Iterator<Item = Option<T>> + 'a {
-		self.get_all_raw(id).map(|raw| T::decode(&mut &raw[..]).ok())
-	}
+	
+
+
+
+
+
+
 
 	/// Push a `Vec<u8>` with a given id into the payload vec.
 	/// This method will internally sort the payload vec after every push.

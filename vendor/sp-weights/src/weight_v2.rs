@@ -263,13 +263,13 @@ impl Weight {
 		Self { ref_time: 0, proof_size: 0 }
 	}
 
-	/// Constant version of Add for `ref_time` component with u64.
-	///
-	/// Is only overflow safe when evaluated at compile-time.
-	#[must_use]
-	pub const fn add_ref_time(self, scalar: u64) -> Self {
-		Self { ref_time: self.ref_time + scalar, proof_size: self.proof_size }
-	}
+	
+
+
+
+
+
+
 
 	/// Constant version of Add for `proof_size` component with u64.
 	///
@@ -279,21 +279,21 @@ impl Weight {
 		Self { ref_time: self.ref_time, proof_size: self.proof_size + scalar }
 	}
 
-	/// Constant version of Sub for `ref_time` component with u64.
-	///
-	/// Is only overflow safe when evaluated at compile-time.
-	#[must_use]
-	pub const fn sub_ref_time(self, scalar: u64) -> Self {
-		Self { ref_time: self.ref_time - scalar, proof_size: self.proof_size }
-	}
+	
 
-	/// Constant version of Sub for `proof_size` component with u64.
-	///
-	/// Is only overflow safe when evaluated at compile-time.
-	#[must_use]
-	pub const fn sub_proof_size(self, scalar: u64) -> Self {
-		Self { ref_time: self.ref_time, proof_size: self.proof_size - scalar }
-	}
+
+
+
+
+
+
+	
+
+
+
+
+
+
 
 	/// Saturating version of Add for `ref_time` component with u64.
 	#[must_use]
@@ -347,11 +347,11 @@ impl Weight {
 		self.ref_time > other.ref_time && self.proof_size > other.proof_size
 	}
 
-	/// Returns true if any of `self`'s constituent weights is strictly less than that of the
-	/// `other`'s, otherwise returns false.
-	pub const fn any_lt(self, other: Self) -> bool {
-		self.ref_time < other.ref_time || self.proof_size < other.proof_size
-	}
+	
+
+
+
+
 
 	/// Returns true if all of `self`'s constituent weights is strictly less than that of the
 	/// `other`'s, otherwise returns false.
@@ -359,11 +359,11 @@ impl Weight {
 		self.ref_time < other.ref_time && self.proof_size < other.proof_size
 	}
 
-	/// Returns true if any of `self`'s constituent weights is greater than or equal to that of the
-	/// `other`'s, otherwise returns false.
-	pub const fn any_gte(self, other: Self) -> bool {
-		self.ref_time >= other.ref_time || self.proof_size >= other.proof_size
-	}
+	
+
+
+
+
 
 	/// Returns true if all of `self`'s constituent weights is greater than or equal to that of the
 	/// `other`'s, otherwise returns false.
@@ -371,11 +371,11 @@ impl Weight {
 		self.ref_time >= other.ref_time && self.proof_size >= other.proof_size
 	}
 
-	/// Returns true if any of `self`'s constituent weights is less than or equal to that of the
-	/// `other`'s, otherwise returns false.
-	pub const fn any_lte(self, other: Self) -> bool {
-		self.ref_time <= other.ref_time || self.proof_size <= other.proof_size
-	}
+	
+
+
+
+
 
 	/// Returns true if all of `self`'s constituent weights is less than or equal to that of the
 	/// `other`'s, otherwise returns false.
@@ -383,11 +383,11 @@ impl Weight {
 		self.ref_time <= other.ref_time && self.proof_size <= other.proof_size
 	}
 
-	/// Returns true if any of `self`'s constituent weights is equal to that of the `other`'s,
-	/// otherwise returns false.
-	pub const fn any_eq(self, other: Self) -> bool {
-		self.ref_time == other.ref_time || self.proof_size == other.proof_size
-	}
+	
+
+
+
+
 
 	// NOTE: `all_eq` does not exist, as it's simply the `eq` method from the `PartialEq` trait.
 }

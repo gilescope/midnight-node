@@ -40,8 +40,8 @@ use crate::{blockchain::Backend as BlockchainBackend, UsageInfo};
 
 pub use sp_state_machine::{Backend as StateBackend, BackendTransaction, KeyValueStates};
 
-/// Extracts the state backend type for the given backend.
-pub type StateBackendFor<B, Block> = <B as Backend<Block>>::State;
+
+
 
 /// Describes which block import notification stream should be notified.
 #[derive(Debug, Clone, Copy)]

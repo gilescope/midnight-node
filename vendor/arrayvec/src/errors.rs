@@ -21,7 +21,7 @@ impl<T> CapacityError<T> {
 
 }
 
-const CAPERROR: &'static str = "insufficient capacity";
+
 
 #[cfg(feature="std")]
 /// Requires `features="std"`.

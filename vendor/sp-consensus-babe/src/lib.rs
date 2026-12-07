@@ -74,10 +74,10 @@ pub const BABE_ENGINE_ID: ConsensusEngineId = *b"BABE";
 /// The length of the public key
 pub const PUBLIC_KEY_LENGTH: usize = 32;
 
-/// How many blocks to wait before running the median algorithm for relative time
-/// This will not vary from chain to chain as it is not dependent on slot duration
-/// or epoch length.
-pub const MEDIAN_ALGORITHM_CARDINALITY: usize = 1200; // arbitrary suggestion by w3f-research.
+
+
+
+ // arbitrary suggestion by w3f-research.
 
 /// The index of an authority.
 pub type AuthorityIndex = u32;

@@ -22,8 +22,8 @@ use crate::{
 use crate::{WasmExnType, prelude::*};
 use core::alloc::Layout;
 
-/// Discriminant to check whether GC reference is an `i31ref` or not.
-pub const I31_DISCRIMINANT: u32 = 1;
+
+
 
 /// The size of the `VMGcHeader` in bytes.
 pub const VM_GC_HEADER_SIZE: u32 = 8;
@@ -38,16 +38,16 @@ pub const VM_GC_HEADER_KIND_OFFSET: u32 = 0;
 pub const VM_GC_HEADER_TYPE_INDEX_OFFSET: u32 = 4;
 
 
-/// Align `offset` up to `bytes`, updating `max_align` if `align` is the
-/// new maximum alignment, and returning the aligned offset.
-#[cfg(any(feature = "gc-drc", feature = "gc-null"))]
-fn align_up(offset: &mut u32, max_align: &mut u32, align: u32) -> u32 { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
 
 /// Define a new field of size and alignment `bytes`, updating the object's
 /// total `size` and `align` as necessary. The offset of the new field is
@@ -59,15 +59,6 @@ fn field(size: &mut u32, align: &mut u32, bytes: u32) -> u32 { unreachable!()
 
 }
 
-/// Common code to define a GC array's layout, given the size and alignment of
-/// the collector's GC header and its expected offset of the array length field.
-#[cfg(any(feature = "gc-drc", feature = "gc-null"))]
-fn common_array_layout(
-    ty: &WasmArrayType,
-    header_size: u32,
-    header_align: u32,
-    expected_array_length_offset: u32,
-) -> GcArrayLayout { unreachable!() 
 
 
 
@@ -99,17 +90,7 @@ fn common_array_layout(
 
 
 
-}
 
-/// Shared layout code for structs and exception objects, which are
-/// identical except for the tag field (present in
-/// exceptions). Returns `(size, align, fields)`.
-#[cfg(any(feature = "gc-null", feature = "gc-drc"))]
-fn common_struct_or_exn_layout(
-    fields: &[crate::WasmFieldType],
-    header_size: u32,
-    header_align: u32,
-) -> (u32, u32, Vec<GcStructLayoutField>) { unreachable!() 
 
 
 
@@ -138,16 +119,7 @@ fn common_struct_or_exn_layout(
 
 
 
-}
 
-/// Common code to define a GC struct's layout, given the size and alignment of
-/// the collector's GC header and its expected offset of the array length field.
-#[cfg(any(feature = "gc-null", feature = "gc-drc"))]
-fn common_struct_layout(
-    ty: &WasmStructType,
-    header_size: u32,
-    header_align: u32,
-) -> GcStructLayout { unreachable!() 
 
 
 
@@ -158,13 +130,7 @@ fn common_struct_layout(
 
 
 
-}
 
-/// Common code to define a GC exception object's layout, given the
-/// size and alignment of the collector's GC header and its expected
-/// offset of the array length field.
-#[cfg(any(feature = "gc-null", feature = "gc-drc"))]
-fn common_exn_layout(ty: &WasmExnType, header_size: u32, header_align: u32) -> GcExceptionLayout { unreachable!() 
 
 
 
@@ -182,7 +148,41 @@ fn common_exn_layout(ty: &WasmExnType, header_size: u32, header_align: u32) -> G
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// A trait for getting the layout of a Wasm GC struct or array inside a
 /// particular collector.

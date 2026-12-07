@@ -125,12 +125,6 @@ fn get_message(expr: &syn::Expr) -> Result<WithWarnings<MessageFormat>, crate::E
     }
 }
 
-#[cfg(feature = "fluent")]
-fn get_fluent_message_from_meta(
-    message_type: &MetaListCustomMessage,
-    path: &syn::Path,
-    fn_define: &CommaSeparatedNestedMetas,
-) -> Result<WithWarnings<MessageFormat>, crate::Errors> { unreachable!() 
 
 
 
@@ -183,7 +177,13 @@ fn get_fluent_message_from_meta(
 
 
 
-}
+
+
+
+
+
+
+
 
 #[cfg(feature = "fluent")]
 fn get_fluent_message_from_call_expr(
@@ -233,10 +233,10 @@ fn get_fluent_message_from_call_expr(
 
 }
 
-#[cfg(feature = "fluent")]
-fn get_fluent_id(nested_meta: &NestedMeta) -> Option<&syn::LitStr> { unreachable!() 
 
 
 
 
-}
+
+
+

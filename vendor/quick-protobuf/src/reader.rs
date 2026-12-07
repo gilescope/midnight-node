@@ -285,11 +285,11 @@ impl BytesReader {
         self.read_varint32(bytes).map(|i| i as i32)
     }
 
-    /// Reads int64 (varint)
-    #[cfg_attr(std, inline)]
-    pub fn read_int64(&mut self, bytes: &[u8]) -> Result<i64> { unreachable!() 
+    
 
-}
+
+
+
 
     /// Reads uint32 (varint)
     #[cfg_attr(std, inline)]
@@ -297,27 +297,27 @@ impl BytesReader {
         self.read_varint32(bytes)
     }
 
-    /// Reads uint64 (varint)
-    #[cfg_attr(std, inline)]
-    pub fn read_uint64(&mut self, bytes: &[u8]) -> Result<u64> { unreachable!() 
-
-}
-
-    /// Reads sint32 (varint)
-    #[cfg_attr(std, inline)]
-    pub fn read_sint32(&mut self, bytes: &[u8]) -> Result<i32> { unreachable!() 
+    
 
 
 
-}
 
-    /// Reads sint64 (varint)
-    #[cfg_attr(std, inline)]
-    pub fn read_sint64(&mut self, bytes: &[u8]) -> Result<i64> { unreachable!() 
+
+    
 
 
 
-}
+
+
+
+
+    
+
+
+
+
+
+
 
     
 
@@ -331,47 +331,47 @@ impl BytesReader {
 
 
 
-    /// Reads fixed64 (little endian u64)
-    #[cfg_attr(std, inline)]
-    pub fn read_fixed64(&mut self, bytes: &[u8]) -> Result<u64> { unreachable!() 
+    
 
-}
 
-    /// Reads fixed32 (little endian u32)
-    #[cfg_attr(std, inline)]
-    pub fn read_fixed32(&mut self, bytes: &[u8]) -> Result<u32> { unreachable!() 
 
-}
 
-    /// Reads sfixed64 (little endian i64)
-    #[cfg_attr(std, inline)]
-    pub fn read_sfixed64(&mut self, bytes: &[u8]) -> Result<i64> { unreachable!() 
 
-}
+    
 
-    /// Reads sfixed32 (little endian i32)
-    #[cfg_attr(std, inline)]
-    pub fn read_sfixed32(&mut self, bytes: &[u8]) -> Result<i32> { unreachable!() 
 
-}
 
-    /// Reads float (little endian f32)
-    #[cfg_attr(std, inline)]
-    pub fn read_float(&mut self, bytes: &[u8]) -> Result<f32> { unreachable!() 
 
-}
 
-    /// Reads double (little endian f64)
-    #[cfg_attr(std, inline)]
-    pub fn read_double(&mut self, bytes: &[u8]) -> Result<f64> { unreachable!() 
+    
 
-}
 
-    /// Reads bool (varint, check if == 0)
-    #[cfg_attr(std, inline)]
-    pub fn read_bool(&mut self, bytes: &[u8]) -> Result<bool> { unreachable!() 
 
-}
+
+
+    
+
+
+
+
+
+    
+
+
+
+
+
+    
+
+
+
+
+
+    
+
+
+
+
 
     /// Reads enum, encoded as i32
     #[cfg_attr(std, inline)]
@@ -422,30 +422,7 @@ impl BytesReader {
         })
     }
 
-    /// Reads packed repeated field (Vec<M>)
-    ///
-    /// Note: packed field are stored as a variable length chunk of data, while regular repeated
-    /// fields behaves like an iterator, yielding their tag everytime
-    #[cfg_attr(std, inline)]
-    pub fn read_packed<'a, M, F>(&mut self, bytes: &'a [u8], mut read: F) -> Result<Vec<M>>
-    where
-        F: FnMut(&mut BytesReader, &'a [u8]) -> Result<M>,
-    { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// Reads packed repeated field where M can directly be transmutted from raw bytes
-    ///
-    /// Note: packed field are stored as a variable length chunk of data, while regular repeated
-    /// fields behaves like an iterator, yielding their tag everytime
-    #[cfg_attr(std, inline)]
-    pub fn read_packed_fixed<'a, M>(&mut self, bytes: &'a [u8]) -> Result<&'a [M]> { unreachable!() 
+    
 
 
 
@@ -459,7 +436,30 @@ impl BytesReader {
 
 
 
-}
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Reads a nested message
     ///
@@ -472,17 +472,17 @@ impl BytesReader {
         self.read_len_varint(bytes, M::from_reader)
     }
 
-    /// Reads a nested message
-    ///
-    /// Reads just the message and does not try to read it's size first.
-    ///  * 'len' - The length of the message to be read.
-    #[cfg_attr(std, inline)]
-    pub fn read_message_by_len<'a, M>(&mut self, bytes: &'a [u8], len: usize) -> Result<M>
-    where
-        M: MessageRead<'a>,
-    { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
+
+
 
     /// Reads a map item: (key, value)
     #[cfg_attr(std, inline)]

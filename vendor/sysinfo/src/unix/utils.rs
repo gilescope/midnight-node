@@ -1,9 +1,9 @@
 // Take a look at the license at the top of the repository in the LICENSE file.
 
-#[cfg(feature = "user")]
-pub(crate) fn cstr_to_rust(c: *const libc::c_char) -> Option<String> { unreachable!() 
 
-}
+
+
+
 
 
 

@@ -14,8 +14,8 @@
 // == Implicit ==
 /// ARABIC LETTER MARK
 pub const ALM: char = '\u{061C}';
-/// LEFT-TO-RIGHT MARK
-pub const LRM: char = '\u{200E}';
+
+
 /// RIGHT-TO-LEFT MARK
 pub const RLM: char = '\u{200F}';
 

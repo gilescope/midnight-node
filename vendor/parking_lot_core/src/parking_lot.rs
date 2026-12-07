@@ -1295,7 +1295,7 @@ mod deadlock_impl {
     // Contrary to the _fast variant this locks the entries table before looking for cycles.
     // Returns all detected thread wait cycles.
     // Note that once a cycle is reported it's never reported again.
-    unsafe fn check_wait_graph_slow() -> Vec<Vec<DeadlockedThread>> { unreachable!() 
+    
 
 
 
@@ -1378,10 +1378,10 @@ mod deadlock_impl {
 
 
 
-}
+
 
     // normalize a cycle to start with the "smallest" node
-    fn normalize_cycle<T: Ord + Copy + Clone>(input: &[T]) -> Vec<T> { unreachable!() 
+    
 
 
 
@@ -1395,10 +1395,10 @@ mod deadlock_impl {
 
 
 
-}
+
 
     // returns all thread cycles in the wait graph
-    fn graph_cycles(g: &DiGraphMap<WaitGraphNode, ()>) -> Vec<Vec<*const ThreadData>> { unreachable!() 
+    
 
 
 
@@ -1423,7 +1423,7 @@ mod deadlock_impl {
 
 
 
-}
+
 }
 
 #[cfg(test)]

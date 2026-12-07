@@ -551,24 +551,7 @@ impl Func {
 
 }
 
-    /// Same as [`Func::wrap`], except the closure asynchronously produces the
-    /// result and the arguments are passed within a tuple. For more information
-    /// see the [`Func`] documentation.
-    ///
-    /// # Panics
-    ///
-    /// This function will panic if called with a non-asynchronous store.
-    #[cfg(feature = "async")]
-    pub fn wrap_async<T, F, P, R>(store: impl AsContextMut<Data = T>, func: F) -> Func
-    where
-        F: for<'a> Fn(Caller<'a, T>, P) -> Box<dyn Future<Output = R> + Send + 'a>
-            + Send
-            + Sync
-            + 'static,
-        P: WasmTyList,
-        R: WasmRet,
-        T: 'static,
-    { unreachable!() 
+    
 
 
 
@@ -579,7 +562,24 @@ impl Func {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     /// Forcibly loads the type of this function from the `Engine`.

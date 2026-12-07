@@ -249,10 +249,10 @@ impl Headers {
         (self.header_block.pseudo, self.header_block.fields)
     }
 
-    #[cfg(feature = "unstable")]
-    pub fn pseudo_mut(&mut self) -> &mut Pseudo { unreachable!() 
+    
 
-}
+
+
 
     pub(crate) fn pseudo(&self) -> &Pseudo {
         &self.header_block.pseudo
@@ -622,10 +622,10 @@ impl Pseudo {
         self.scheme = Some(bytes_str);
     }
 
-    #[cfg(feature = "unstable")]
-    pub fn set_protocol(&mut self, protocol: Protocol) { unreachable!() 
+    
 
-}
+
+
 
     pub fn set_authority(&mut self, authority: BytesStr) {
         self.authority = Some(authority);

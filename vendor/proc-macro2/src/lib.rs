@@ -1228,9 +1228,7 @@ impl Literal {
         self.inner.subspan(range).map(Span::_new)
     }
 
-    /// Returns the unescaped string value if this is a string literal.
-    #[cfg(procmacro2_semver_exempt)]
-    pub fn str_value(&self) -> Result<String, ConversionErrorKind> { unreachable!() 
+    
 
 
 
@@ -1258,15 +1256,11 @@ impl Literal {
 
 
 
-}
 
-    /// Returns the unescaped string value (including nul terminator) if this is
-    /// a c-string literal.
-    #[cfg(procmacro2_semver_exempt)]
-    pub fn cstr_value(&self) -> Result<Vec<u8>, ConversionErrorKind> { unreachable!() 
 
 
 
+    
 
 
 
@@ -1300,11 +1294,7 @@ impl Literal {
 
 
 
-}
 
-    /// Returns the unescaped string value if this is a byte string literal.
-    #[cfg(procmacro2_semver_exempt)]
-    pub fn byte_str_value(&self) -> Result<Vec<u8>, ConversionErrorKind> { unreachable!() 
 
 
 
@@ -1312,6 +1302,7 @@ impl Literal {
 
 
 
+    
 
 
 
@@ -1332,7 +1323,16 @@ impl Literal {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 
     // Intended for the `quote!` macro to use when constructing a proc-macro2
     // token out of a macro_rules $:literal token, which is already known to be

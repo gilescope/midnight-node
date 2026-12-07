@@ -67,10 +67,10 @@ pub use crate::xxh3::{Hash128 as Xxh3Hash128, Hash64 as Xxh3Hash64};
 /// `XxHash64` instead.
 pub type XxHash = XxHash64;
 
-#[cfg(feature = "std")]
-/// A backwards compatibility type alias. Consider directly using
-/// `RandomXxHashBuilder64` instead.
-pub type RandomXxHashBuilder = RandomXxHashBuilder64;
+
+
+
+
 
 /// An unaligned buffer with iteration support for `UnalignedItem`.
 struct UnalignedBuffer<'a, T> {

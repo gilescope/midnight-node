@@ -191,17 +191,17 @@ impl InherentDataProvider {
 		Self { max_drift: std::time::Duration::from_secs(60).into(), timestamp }
 	}
 
-	/// With the given maximum drift.
-	///
-	/// By default the maximum drift is 60 seconds.
-	///
-	/// The maximum drift is used when checking the inherents of a runtime. If the current timestamp
-	/// plus the maximum drift is smaller than the timestamp in the block, the block will be
-	/// rejected as being too far in the future.
-	pub fn with_max_drift(mut self, max_drift: std::time::Duration) -> Self { unreachable!() 
+	
 
 
-}
+
+
+
+
+
+
+
+
 
 	/// Returns the timestamp of this inherent data provider.
 	pub fn timestamp(&self) -> InherentType { unreachable!() 

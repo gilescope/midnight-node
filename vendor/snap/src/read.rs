@@ -28,11 +28,11 @@ use crate::frame::{
 };
 use crate::MAX_BLOCK_SIZE;
 
-/// The maximum size of a compressed block, including the header and stream
-/// identifier, that can be emitted by FrameEncoder.
-const MAX_READ_FRAME_ENCODER_BLOCK_SIZE: usize = STREAM_IDENTIFIER.len()
-    + CHUNK_HEADER_AND_CRC_SIZE
-    + MAX_COMPRESS_BLOCK_SIZE;
+
+
+
+
+
 
 /// A reader for decompressing a Snappy stream.
 ///

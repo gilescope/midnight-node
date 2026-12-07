@@ -70,8 +70,6 @@ fn type_reference(
     Err(concrete_type_mismatch(msg, &expected, &actual))
 }
 
-#[cfg(feature = "component-model")]
-pub fn entity_ty(engine: &Engine, expected: &EntityType, actual: &EntityType) -> Result<()> { unreachable!() 
 
 
 
@@ -98,7 +96,9 @@ pub fn entity_ty(engine: &Engine, expected: &EntityType, actual: &EntityType) ->
 
 
 
-}
+
+
+
 
 fn concrete_type_mismatch(
     msg: &str,
@@ -414,8 +414,6 @@ fn match_limits(
     )
 }
 
-#[cfg(feature = "component-model")]
-fn entity_desc(ty: &EntityType) -> &'static str { unreachable!() 
 
 
 
@@ -423,4 +421,6 @@ fn entity_desc(ty: &EntityType) -> &'static str { unreachable!()
 
 
 
-}
+
+
+

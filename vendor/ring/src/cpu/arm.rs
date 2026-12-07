@@ -185,8 +185,8 @@ pub(super) mod featureflags {
     pub(in super::super) const STATIC_DETECTED: u32 = 0;
 }
 
-#[allow(clippy::assertions_on_constants)]
-const _AARCH64_HAS_NEON: () = assert!(
-    ((CAPS_STATIC & Neon::mask()) == Neon::mask())
-        || !cfg!(all(target_arch = "aarch64", target_endian = "little"))
-);
+
+
+
+
+

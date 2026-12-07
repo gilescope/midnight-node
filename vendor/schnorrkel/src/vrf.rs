@@ -203,9 +203,9 @@ impl PublicKey {
 
 }
 
-/// VRF pre-output, possibly unverified.
-#[deprecated(since = "0.9.2", note = "Please use VRFPreOut instead of VRFOutput")]
-pub type VRFOutput = VRFPreOut;
+
+
+
 
 /// VRF pre-output, possibly unverified.
 ///
@@ -339,53 +339,53 @@ impl VRFInOut {
     }
 
 
-    /// VRF output converted into a `ChaChaRng`.
-    ///
-    /// If you are not the signer then you must verify the VRF before calling this method.
-    ///
-    /// If called with distinct contexts then outputs should be independent.
-    /// Independent output streams are available via `ChaChaRng::set_stream` too.
-    ///
-    /// We incorporate both the input and output to provide the 2Hash-DH
-    /// construction from Theorem 2 on page 32 in appendix C of
-    /// ["Ouroboros Praos: An adaptively-secure, semi-synchronous proof-of-stake blockchain"](https://eprint.iacr.org/2017/573.pdf)
-    /// by Bernardo David, Peter Gazi, Aggelos Kiayias, and Alexander Russell.
-    #[cfg(feature = "rand_chacha")]
-    pub fn make_chacharng(&self, context: &[u8]) -> rand_chacha::ChaChaRng { unreachable!() 
+    
 
-}
 
-    /// VRF output converted into Merlin's Keccek based `Rng`.
-    ///
-    /// If you are not the signer then you must verify the VRF before calling this method.
-    ///
-    /// We think this might be marginally slower than `ChaChaRng`
-    /// when considerable output is required, but it should reduce
-    /// the final linked binary size slightly, and improves domain
-    /// separation.
-    #[inline(always)]
-    pub fn make_merlin_rng(&self, context: &[u8]) -> merlin::TranscriptRng {
-        // Very insecure hack except for our commit_witness_bytes below
-        struct ZeroFakeRng;
-        #[rustfmt::skip]
-        impl rand_core::RngCore for ZeroFakeRng {
-            fn next_u32(&mut self) -> u32 {  panic!()  }
-            fn next_u64(&mut self) -> u64 {  panic!()  }
-            fn fill_bytes(&mut self, dest: &mut [u8]) {
-                for i in dest.iter_mut() {  *i = 0;  }
-            }
-            fn try_fill_bytes(&mut self, dest: &mut [u8]) -> Result<(), rand_core::Error> {
-                self.fill_bytes(dest);
-                Ok(())
-            }
-        }
-        impl rand_core::CryptoRng for ZeroFakeRng {}
 
-        let mut t = Transcript::new(b"VRFResult");
-        t.append_message(b"", context);
-        self.commit(&mut t);
-        t.build_rng().finalize(&mut ZeroFakeRng)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn challenge_scalar_128<T: SigningTranscript>(mut t: T) -> Scalar { unreachable!() 
@@ -647,28 +647,28 @@ impl Keypair {
 
 }
 
-    /// Run VRF on several input transcripts and an extra message transcript,
-    /// producing their outputs and a common short proof.
-    ///
-    /// We merge the VRF outputs using variable time arithmetic, so
-    /// if even the hash of the message being signed is sensitive then
-    /// you might reimplement some constant time variant.
-    #[cfg(feature = "alloc")]
-    pub fn vrfs_sign_extra<T, E, I>(
-        &self,
-        ts: I,
-        extra: E,
-    ) -> (Box<[VRFInOut]>, VRFProof, VRFProofBatchable)
-    where
-        T: VRFSigningTranscript,
-        E: SigningTranscript,
-        I: IntoIterator<Item = T>,
-    { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl PublicKey {
@@ -753,35 +753,35 @@ impl PublicKey {
 
 }
 
-    /// Verify a common VRF short proof for several input transcripts and corresponding outputs.
-    #[cfg(feature = "alloc")]
-    #[rustfmt::skip]
-    pub fn vrfs_verify_extra<T,E,I,O>(
-        &self,
-        transcripts: I,
-        outs: &[O],
-        proof: &VRFProof,
-        extra: E,
-    ) -> SignatureResult<(Box<[VRFInOut]>, VRFProofBatchable)>
-    where
-        T: VRFSigningTranscript,
-        E: SigningTranscript,
-        I: IntoIterator<Item = T>,
-        O: Borrow<VRFPreOut>,
-    {
-        let mut ts = transcripts.into_iter();
-        let ps = ts.by_ref().zip(outs)
-            .map(|(t, out)| out.borrow().attach_input_hash(self,t))
-            .collect::<SignatureResult<Vec<VRFInOut>>>()?;
-        assert!(ts.next().is_none(), "Too few VRF outputs for VRF inputs.");
-        assert!(
-            ps.len() == outs.len(),
-            "Too few VRF inputs for VRF outputs."
-        );
-        let p = self.vrfs_merge(&ps[..],true);
-        let proof_batchable = self.dleq_verify(extra, &p, proof, KUSAMA_VRF)?;
-        Ok((ps.into_boxed_slice(), proof_batchable))
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Batch verify DLEQ proofs where the public keys were held by
@@ -869,20 +869,6 @@ pub fn dleq_verify_batch(
     if b { Ok(()) } else { Err(SignatureError::EquationFalse) }
 }
 
-/// Batch verify VRFs by different signers
-///
-///
-#[cfg(feature = "alloc")]
-pub fn vrf_verify_batch<T, I>(
-    transcripts: I,
-    outs: &[VRFPreOut],
-    proofs: &[VRFProofBatchable],
-    publickeys: &[PublicKey],
-) -> SignatureResult<Box<[VRFInOut]>>
-where
-    T: VRFSigningTranscript,
-    I: IntoIterator<Item = T>,
-{ unreachable!() 
 
 
 
@@ -897,7 +883,21 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod tests {

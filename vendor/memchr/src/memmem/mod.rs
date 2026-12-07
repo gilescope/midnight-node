@@ -443,46 +443,46 @@ impl FinderBuilder {
 }
 
 
-    /// Build an owned forward finder using the given needle from the current
-    /// settings.
-    #[cfg(feature = "alloc")]
-    pub fn build_forward_owned<B: Into<alloc::boxed::Box<[u8]>>>(
-        &self,
-        needle: B,
-    ) -> Finder<'static> { unreachable!() 
-
-}
-
-
-    /// Build an owned forward finder using the given needle and a custom
-    /// heuristic for determining the frequency of a given byte in the dataset.
-    /// See [`HeuristicFrequencyRank`] for more details.
-    #[cfg(feature = "alloc")]
-    pub fn build_forward_with_ranker_owned<
-        R: HeuristicFrequencyRank,
-        B: Into<alloc::boxed::Box<[u8]>>,
-    >(
-        &self,
-        ranker: R,
-        needle: B,
-    ) -> Finder<'static> { unreachable!() 
+    
 
 
 
-}
-
-
-    /// Build an owned reverse finder using the given needle from the current
-    /// settings.
-    #[cfg(feature = "alloc")]
-    pub fn build_reverse_owned<B: Into<alloc::boxed::Box<[u8]>>>(
-        &self,
-        needle: B,
-    ) -> FinderRev<'static> { unreachable!() 
 
 
 
-}
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
 
 }
 

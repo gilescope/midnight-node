@@ -134,14 +134,14 @@ impl Expander {
         self
     }
 
-    #[cfg(any(feature = "syndicate", test))]
-    /// Create a file with `filename` under `env!("OUT_DIR")` if it's not an `Err(_)`.
-    pub fn maybe_write_to_out_dir(
-        self,
-        tokens: impl Into<Result<TokenStream, syn::Error>>,
-    ) -> Result<syn::Result<TokenStream>, std::io::Error> {
-        self.maybe_write_to(tokens, std::path::PathBuf::from(env!("OUT_DIR")).as_path())
-    }
+    
+
+
+
+
+
+
+
 
     /// Create a file with `filename` under `env!("OUT_DIR")`.
     pub fn write_to_out_dir(self, tokens: TokenStream) -> Result<TokenStream, std::io::Error> {
@@ -149,18 +149,18 @@ impl Expander {
         self.write_to(tokens, out.as_path())
     }
 
-    #[cfg(any(feature = "syndicate", test))]
-    /// Create a file with `filename` at `dest` if it's not an `Err(_)`.
-    pub fn maybe_write_to(
-        self,
-        maybe_tokens: impl Into<Result<TokenStream, syn::Error>>,
-        dest_dir: &Path,
-    ) -> Result<syn::Result<TokenStream>, std::io::Error> {
-        match maybe_tokens.into() {
-            Ok(tokens) => Ok(Ok(self.write_to(tokens, dest_dir)?)),
-            err => Ok(err),
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
 
     /// Create a file with `self.filename` in  `dest_dir`.
     pub fn write_to(

@@ -245,10 +245,10 @@ impl ParserConfig {
         self
     }
 
-    /// Whether multiple spaces are allowed as delimiters in request lines.
-    pub fn multiple_spaces_in_request_line_delimiters_are_allowed(&self) -> bool {
-        self.allow_multiple_spaces_in_request_line_delimiters
-    }
+    
+
+
+
 
     /// Sets whether multiple spaces are allowed as delimiters in response status lines.
     ///
@@ -269,10 +269,10 @@ impl ParserConfig {
         self
     }
 
-    /// Whether multiple spaces are allowed as delimiters in response status lines.
-    pub fn multiple_spaces_in_response_status_delimiters_are_allowed(&self) -> bool {
-        self.allow_multiple_spaces_in_response_status_delimiters
-    }
+    
+
+
+
 
     /// Sets whether obsolete multiline headers should be allowed.
     ///
@@ -338,10 +338,10 @@ impl ParserConfig {
         self
     }
 
-    /// Whether white space before first header is allowed or not
-    pub fn space_before_first_header_name_are_allowed(&self) -> bool {
-        self.allow_space_before_first_header_name
-    }
+    
+
+
+
 
     /// Parses a request with the given config.
     pub fn parse_request<'buf>(
@@ -516,17 +516,17 @@ impl<'h, 'b> Request<'h, 'b> {
         Ok(Status::Complete(len + headers_len))
     }
 
-    /// Try to parse a buffer of bytes into the Request,
-    /// except use an uninitialized slice of `Header`s.
-    ///
-    /// For more information, see `parse`
-    pub fn parse_with_uninit_headers(
-        &mut self,
-        buf: &'b [u8],
-        headers: &'h mut [MaybeUninit<Header<'b>>],
-    ) -> Result<usize> {
-        self.parse_with_config_and_uninit_headers(buf, &Default::default(), headers)
-    }
+    
+
+
+
+
+
+
+
+
+
+
 
     fn parse_with_config(&mut self, buf: &'b [u8], config: &ParserConfig) -> Result<usize> {
         let headers = mem::take(&mut self.headers);

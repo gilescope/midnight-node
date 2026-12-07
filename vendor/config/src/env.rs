@@ -98,10 +98,10 @@ impl Environment {
 
 
 
-    #[cfg(feature = "convert-case")]
-    pub fn with_convert_case(tt: Case) -> Self { unreachable!() 
+    
 
-}
+
+
 
     #[cfg(feature = "convert-case")]
     pub fn convert_case(mut self, tt: Case) -> Self { unreachable!() 

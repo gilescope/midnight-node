@@ -488,11 +488,11 @@ pub mod runtime {
 		// circular dependency (self-referential generics).
 		pub type BlockOf<T, Extra = ()> = generic::Block<HeaderInner, ExtrinsicInner<T, Extra>>;
 
-		/// The opaque block type. This is the same [`BlockOf`], but it has
-		/// [`sp_runtime::OpaqueExtrinsic`] as its final extrinsic type.
-		///
-		/// This should be provided to the client side as the extrinsic type.
-		pub type OpaqueBlock = generic::Block<HeaderInner, OpaqueExtrinsic>;
+		
+
+
+
+
 
 		/// Default set of signed extensions exposed from the `frame_system`.
 		///

@@ -20,7 +20,7 @@ use super::{fabsf, scalbnf, sqrtf};
 const BP: [f32; 2] = [1.0, 1.5];
 const DP_H: [f32; 2] = [0.0, 5.84960938e-01]; /* 0x3f15c000 */
 const DP_L: [f32; 2] = [0.0, 1.56322085e-06]; /* 0x35d1cfdc */
-const TWO24: f32 = 16777216.0; /* 0x4b800000 */
+ /* 0x4b800000 */
 const HUGE: f32 = 1.0e30;
 const TINY: f32 = 1.0e-30;
 const L1: f32 = 6.0000002384e-01; /* 0x3f19999a */

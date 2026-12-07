@@ -176,24 +176,24 @@ pub fn encode(source: &[u8], dest: &mut [u8]) -> usize { unreachable!()
 
 
 
-#[cfg(feature = "alloc")]
-/// Encodes the `source` buffer into a vector, using the [encode] function.
-pub fn encode_vec(source: &[u8]) -> alloc::vec::Vec<u8> { unreachable!() 
 
 
 
 
-}
-
-#[cfg(feature = "alloc")]
-/// Encodes the `source` buffer into a vector with an arbitrary sentinel value, using the
-/// [encode_with_sentinel] function.
-pub fn encode_vec_with_sentinel(source: &[u8], sentinel: u8) -> alloc::vec::Vec<u8> { unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod tests {

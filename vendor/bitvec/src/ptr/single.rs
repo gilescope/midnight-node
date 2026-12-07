@@ -307,24 +307,24 @@ where
 
 }
 
-	/// Decomposes a bit-pointer into its address and head-index components.
-	///
-	/// ## Original
-	///
-	/// [`pointer::to_raw_parts`](https://doc.rust-lang.org/std/primitive.pointer.html#method.to_raw_parts)
-	///
-	/// ## API Differences
-	///
-	/// The original method is unstable as of 1.54.0; however, because `BitPtr`
-	/// already has a similar API, the name is optimistically stabilized here.
-	/// Prefer [`.raw_parts()`] until the original inherent stabilizes.
-	///
-	/// [`.raw_parts()`]: Self::raw_parts
-	#[inline]
-	#[cfg(not(tarpaulin_include))]
-	pub fn to_raw_parts(self) -> (Address<M, T>, BitIdx<T::Mem>) { unreachable!() 
+	
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	/// Produces a proxy reference to the referent bit.
 	///

@@ -9,9 +9,9 @@ use core::ops::Range;
 pub type Dylink0SectionReader<'a> = Subsections<'a, Dylink0Subsection<'a>>;
 
 const WASM_DYLINK_MEM_INFO: u8 = 1;
-const WASM_DYLINK_NEEDED: u8 = 2;
-const WASM_DYLINK_EXPORT_INFO: u8 = 3;
-const WASM_DYLINK_IMPORT_INFO: u8 = 4;
+
+
+
 
 /// Represents a `WASM_DYLINK_MEM_INFO` field
 #[derive(Debug, Copy, Clone)]

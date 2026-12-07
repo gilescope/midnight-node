@@ -151,29 +151,29 @@ impl<D: DB> TestState<D> {
         }
     }
 
-    pub fn swizzle_to_db(&mut self) {
-        use std::ops::Deref;
-        let mut lstate = Sp::new(self.ledger.clone());
-        let mut zstate = Sp::new(self.zswap.clone());
-        let mut dstate = Sp::new(self.dust.clone());
-        lstate.persist();
-        zstate.persist();
-        dstate.persist();
-        let new_roots = [lstate.hash(), zstate.hash(), dstate.hash()];
-        self.past_state_window.extend(new_roots);
-        lstate.unload();
-        zstate.unload();
-        dstate.unload();
-        self.ledger = lstate.deref().clone();
-        self.zswap = zstate.deref().clone();
-        self.dust = dstate.deref().clone();
-        default_storage::<D>().with_backend(|b| {
-            while self.past_state_window.len() > self.past_state_window_len {
-                b.unpersist(&self.past_state_window.pop_front().unwrap());
-            }
-            b.flush_all_changes_to_db();
-        });
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     pub fn context(&self) -> TransactionContext<D> {
         let block = BlockContext {
@@ -238,77 +238,77 @@ impl<D: DB> TestState<D> {
         self.assert_apply(&tx, strictness);
     }
 
-    pub async fn rewards_unshielded(
-        &mut self,
-        rng: &mut (impl CryptoRng + SplittableRng),
-        token: UnshieldedTokenType,
-        amount: u128,
-    ) {
-        if token == NIGHT {
-            return self.reward_night(rng, amount).await;
-        }
+    
 
-        let utxo = UtxoOutput {
-            owner: UserAddress::from(self.night_key.verifying_key()),
-            type_: token,
-            value: amount,
-        };
-        let offer: UnshieldedOffer<(), D> = UnshieldedOffer {
-            inputs: vec![].into(),
-            outputs: vec![utxo].into(),
-            signatures: vec![].into(),
-        };
-        let mut intent = Intent::empty(rng, self.time);
-        intent.guaranteed_unshielded_offer = Some(Sp::new(offer));
-        let tx = Transaction::from_intents("local-test", HashMap::new().insert(1u16, intent));
-        let strictness = WellFormedStrictness {
-            enforce_balancing: false,
-            ..WellFormedStrictness::default()
-        };
-        self.assert_apply(&tx, strictness);
-    }
 
-    pub fn rewards_shielded(
-        &mut self,
-        rng: &mut (impl Rng + CryptoRng),
-        token: ShieldedTokenType,
-        amount: u128,
-    ) {
-        let coin = CoinInfo {
-            nonce: rng.r#gen(),
-            value: amount,
-            type_: token,
-        };
-        let output = zswap::Output::<_, D>::new(
-            rng,
-            &coin,
-            Some(0u16),
-            &self.zswap_keys.coin_public_key(),
-            Some(self.zswap_keys.enc_public_key()),
-        )
-        .expect("output creation must succeed");
-        let offer = zswap::Offer {
-            inputs: vec![].into(),
-            outputs: vec![output].into(),
-            transient: vec![].into(),
-            deltas: vec![Delta {
-                token_type: token,
-                value: -(amount as i128),
-            }]
-            .into(),
-        };
-        let tx = Transaction::<(), _, _, D>::new(
-            "local-test",
-            HashMap::new(),
-            Some(offer),
-            HashMap::new(),
-        );
-        let strictness = WellFormedStrictness {
-            enforce_balancing: false,
-            ..WellFormedStrictness::default()
-        };
-        self.assert_apply(&tx, strictness);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     pub fn fast_forward(&mut self, dur: Duration) {
         assert!(dur.as_seconds() > 0);
@@ -476,193 +476,193 @@ impl<D: DB> TestState<D> {
         }
     }
 
-    pub async fn balance_tx<
-        S: SignatureKind<D> + Tagged,
-        P: ProofKindExt<B, D>,
-        B: Serializable + Clone + PedersenDowngradeable<D> + Storable<D>,
-    >(
-        &mut self,
-        mut rng: impl CryptoRng + SplittableRng,
-        mut tx: Transaction<S, P, B, D>,
-        resolver: &Resolver,
-    ) -> Result<Transaction<S, P, B, D>, MalformedTransaction<D>> {
-        let fees = None;
-        let balance = tx.balance(fees)?;
-        let zswap_to_balance = balance
-            .iter()
-            .filter_map(|((tt, seg), val)| match tt {
-                TokenType::Shielded(tt) if *val < 0 => Some(((*tt, *seg), *val)),
-                _ => None,
-            })
-            .map(|((tt, seg), val)| {
-                let mut total_inp = 0;
-                let input_coins = self
-                    .zswap
-                    .coins
-                    .iter()
-                    .filter(|(_, qci)| qci.type_ == tt)
-                    .take_while(|(_, qci)| {
-                        let res = total_inp < (-val) as u128;
-                        if res {
-                            total_inp += qci.value;
-                        }
-                        res
-                    })
-                    .collect::<Vec<_>>();
-                let output_val = total_inp.saturating_sub((-val) as u128);
-                let inputs = input_coins
-                    .into_iter()
-                    .map(|(_, qci)| {
-                        let (next_state, inp) = self
-                            .zswap
-                            .spend(&mut rng, &self.zswap_keys, &qci, Some(seg))
-                            .unwrap(); // TODO: unwrap
-                        self.zswap = next_state;
-                        inp
-                    })
-                    .collect::<Vec<_>>();
-                let output_coin = CoinInfo {
-                    nonce: rng.r#gen(),
-                    type_: tt,
-                    value: output_val,
-                };
-                let output = ZswapOutput::new(
-                    &mut rng,
-                    &output_coin,
-                    Some(seg),
-                    &self.zswap_keys.coin_public_key(),
-                    Some(self.zswap_keys.enc_public_key()),
-                )
-                .unwrap(); // TODO: unwrap
-                let offer = ZswapOffer {
-                    inputs: inputs.into_iter().collect(),
-                    outputs: if output_val > 0 {
-                        vec![output].into()
-                    } else {
-                        vec![].into()
-                    },
-                    transient: vec![].into(),
-                    deltas: vec![Delta {
-                        token_type: tt,
-                        value: (total_inp - output_val) as i128,
-                    }]
-                    .into(),
-                };
-                if seg == 0 {
-                    Transaction::<S, ProofPreimageMarker, PedersenRandomness, D>::new(
-                        "local-test",
-                        HashMap::new(),
-                        Some(offer),
-                        HashMap::new(),
-                    )
-                } else {
-                    let mut fc = HashMap::new();
-                    fc = fc.insert(seg, offer);
-                    Transaction::new("local-test", HashMap::new(), None, fc)
-                }
-            })
-            .collect::<Vec<_>>();
-        for txb in zswap_to_balance.into_iter() {
-            let txb = P::from_unproven(rng.split(), resolver, txb).await;
-            tx = tx.merge(&txb)?;
-        }
-        let mut merged_tx = tx.clone();
-        let mut unproven_bal = None;
-        let old_dust = self.dust.clone();
-        let mut last_dust = 0;
-        while let Some(mut dust) = merged_tx
-            .balance(Some(merged_tx.fees_with_impl(
-                &self.ledger.parameters,
-                |contract, entry_point| {
-                    self.ledger
-                        .index(contract)
-                        .and_then(|cs| cs.operations.get(entry_point).map(|op| (*op).clone()))
-                },
-                false,
-            )?))?
-            .get(&(TokenType::Dust, 0))
-            .and_then(|bal| (*bal < 0).then_some((-*bal) as u128))
-        {
-            dust += last_dust;
-            last_dust = dust;
-            if self.mode != TestProcessingMode::ForceConstantTime && self.debug_print {
-                eprintln!(
-                    "balancing {dust} Dust atomic units / wallet balance: {} Dust atomic units",
-                    self.dust.wallet_balance(self.time)
-                );
-            }
-            let mut spends = storage::storage::Array::new();
-            let mut utxos = old_dust.utxos().collect::<Vec<_>>();
-            utxos.shuffle(&mut rng);
-            for qdo in utxos.into_iter() {
-                if dust == 0 {
-                    break;
-                }
-                let gen_info = old_dust.generation_info(&qdo).unwrap(); // TODO unwrap
-                let value = DustOutput::from(qdo).updated_value(
-                    &gen_info,
-                    self.time,
-                    &self.ledger.parameters.dust,
-                );
-                let v_fee = u128::min(value, dust);
-                if self.debug_print {
-                    eprintln!("adding utxo of {v_fee} Dust atomic units");
-                }
-                dust = dust.saturating_sub(value);
-                let (new_dust, spend) = self
-                    .dust
-                    .spend(&self.dust_key, &qdo, v_fee, self.time)
-                    .unwrap(); // TODO unwrap
-                self.dust = new_dust;
-                spends = spends.push(spend);
-            }
-            if dust > 0 {
-                panic!("failed to balance testing transaction's dust");
-            }
-            let mut intent = Intent::empty(&mut rng, self.time);
-            intent.dust_actions = Some(Sp::new(DustActions {
-                spends,
-                registrations: vec![].into(),
-                ctime: self.time,
-            }));
-            let hm = HashMap::new().insert(0xFEED, intent);
-            let tx2_unproven = Transaction::from_intents("local-test", hm);
-            let tx2_mock = P::mock_from_unproven(tx2_unproven.clone());
-            merged_tx = tx.merge(&tx2_mock)?;
-            unproven_bal = Some(tx2_unproven);
-        }
-        if let Some(unproven) = unproven_bal {
-            let proven = P::from_unproven(rng, resolver, unproven).await;
-            merged_tx = tx.merge(&proven)?;
-        }
-        // TODO: Balance unshielded
-        Ok(merged_tx)
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-/// Resolves the key material for `name` and builds the corresponding
-/// [`ContractOperation`], deserializing the verifier key into the v1 (`v2`) or
-/// v2 (`v3`) field depending on its tag.
-pub async fn contract_operation(resolver: &Resolver, name: &'static str) -> ContractOperation {
-    use transient_crypto::proofs::Resolver;
-    let proof_data = resolver
-        .resolve_key(KeyLocation(std::borrow::Cow::Borrowed(name)))
-        .await
-        .expect("resolving verifier key should not error")
-        .expect("verifier key should be present");
-    let mut op = ContractOperation::new(None, None);
-    if let Ok(vk) = serialize::tagged_deserialize::<transient_crypto::proofs::VerifierKey>(
-        &mut &proof_data.verifier_key[..],
-    ) {
-        op.v3 = Some(vk);
-    } else {
-        op.v2 = Some(
-            serialize::tagged_deserialize(&mut &proof_data.verifier_key[..])
-                .expect("verifier key should deserialize as a v1 or v2 verifier key"),
-        );
-    }
-    op
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub fn test_resolver(test_name: &'static str) -> Resolver {
     use transient_crypto::proofs::ProvingKeyMaterial;
@@ -719,24 +719,24 @@ pub enum ClientProvingError<D: DB> {
     Reqwest(reqwest::Error),
 }
 
-pub async fn tx_prove_bind<
-    S: SignatureKind<D> + Tagged,
-    R: Rng + CryptoRng + SplittableRng,
-    D: DB,
->(
-    #[allow(unused_mut)] mut rng: R,
-    tx: &Transaction<S, ProofPreimageMarker, PedersenRandomness, D>,
-    #[cfg_attr(not(feature = "proving"), allow(unused_variables))] resolver: &Resolver,
-) -> Result<TxBound<S, D>, ClientProvingError<D>> {
-    #[cfg(feature = "proving")]
-    {
-        Ok(tx_prove(rng.split(), tx, resolver).await?.seal(rng))
-    }
-    #[cfg(not(feature = "proving"))]
-    {
-        tx_prove(rng, tx, resolver).await
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(feature = "proving")]
 struct CombinedProofProvider<'a, R: Rng + CryptoRng + SplittableRng> {
@@ -1005,34 +1005,34 @@ impl ProvingProvider for ProofServerProvider<'_> {
     }
 }
 
-#[cfg(feature = "proving")]
-#[deprecated = "/prove-tx is deprecated, consider using the ProofServerProvider instead"]
-pub async fn serialize_request_body<S: SignatureKind<D> + Tagged, D: DB>(
-    tx: &Transaction<S, ProofPreimageMarker, PedersenRandomness, D>,
-    resolver: &Resolver,
-) -> Result<Vec<u8>, ClientProvingError<D>> {
-    use serialize::tagged_serialize;
-    use transient_crypto::proofs::Resolver;
 
-    let circuits_used = tx
-        .calls()
-        .map(|(_, c)| String::from_utf8_lossy(&c.entry_point).into_owned())
-        .collect::<Vec<_>>();
-    let mut keys = std::collections::HashMap::new();
-    for k in circuits_used.into_iter() {
-        let k = KeyLocation(std::borrow::Cow::Owned(k));
-        let data = resolver
-            .resolve_key(k.clone())
-            .await
-            .map_err(ClientProvingError::Io)?;
-        if let Some(data) = data {
-            keys.insert(k, data);
-        }
-    }
-    let mut ser = Vec::new();
-    tagged_serialize(&(tx, keys), &mut ser).map_err(ClientProvingError::Io)?;
-    Ok(ser)
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub trait ProofKindExt<B: Storable<D>, D: DB>: ProofKind<D> {
     // Allowed as this is testing-only API
@@ -1096,140 +1096,140 @@ impl<D: DB> ProofKindExt<PureGeneratorPedersen, D> for ProofMarker {
     }
 }
 
-#[cfg(feature = "proving")]
-#[allow(clippy::type_complexity, clippy::result_large_err)]
-pub fn well_formed_tx_builder<
-    R: Rng + CryptoRng + SplittableRng,
-    S: SignatureKind<D> + Tagged,
-    D: DB,
->(
-    mut rng: R,
-    secret_key: &SecretKeys,
-    resolver: &Resolver,
-) -> Result<Transaction<S, ProofMarker, PedersenRandomness, D>, ClientProvingError<D>> {
-    use coin_structure::coin::ShieldedTokenType;
 
-    const REWARDS_AMOUNT: u128 = 5000000000;
-    let token = ShieldedTokenType(Default::default());
-    let coin = CoinInfo::new(&mut rng, REWARDS_AMOUNT, token);
-    let out = ZswapOutput::new(&mut rng, &coin, None, &secret_key.coin_public_key(), None).unwrap();
-    let offer = ZswapOffer {
-        inputs: vec![].into(),
-        outputs: vec![out].into(),
-        transient: vec![].into(),
-        deltas: vec![Delta {
-            token_type: token,
-            value: -(REWARDS_AMOUNT as i128),
-        }]
-        .into(),
-    };
 
-    let rt = tokio::runtime::Builder::new_current_thread()
-        .enable_all()
-        .build()
-        .unwrap();
 
-    rt.block_on(async {
-        tx_prove(
-            rng,
-            &Transaction::new(
-                "local-test",
-                storage::storage::HashMap::new(),
-                Some(offer),
-                storage::storage::HashMap::new(),
-            ),
-            resolver,
-        )
-        .await
-    })
-}
 
-pub fn test_intents<D: DB, R: Rng + CryptoRng + ?Sized>(
-    rng: &mut R,
-    calls: Vec<ContractCallPrototype<D>>,
-    updates: Vec<MaintenanceUpdate<D>>,
-    deploys: Vec<ContractDeploy<D>>,
-    tblock: Timestamp,
-) -> storage::storage::HashMap<u16, Intent<Signature, ProofPreimageMarker, PedersenRandomness, D>, D>
-{
-    let intents = storage::storage::HashMap::<
-        u16,
-        Intent<Signature, ProofPreimageMarker, PedersenRandomness, D>,
-        D,
-    >::new();
-    intents.insert(
-        1,
-        Intent::new(
-            rng,
-            None,
-            None,
-            calls,
-            updates,
-            deploys,
-            None,
-            tblock + Duration::from_secs(3600),
-        ),
-    )
-}
 
-pub fn test_intents_adv<S: SignatureKind<D>, D: DB, R: Rng + CryptoRng + ?Sized>(
-    orig_intents: storage::storage::HashMap<
-        u16,
-        Intent<S, ProofPreimageMarker, PedersenRandomness, D>,
-        D,
-    >,
-    rng: &mut R,
-    segment: u16,
-    calls: Vec<ContractCallPrototype<D>>,
-    updates: Vec<MaintenanceUpdate<D>>,
-    deploys: Vec<ContractDeploy<D>>,
-    tblock: Timestamp,
-) -> storage::storage::HashMap<u16, Intent<S, ProofPreimageMarker, PedersenRandomness, D>, D> {
-    let mut intents = storage::storage::HashMap::new();
-    intents = intents.insert(
-        segment,
-        Intent::new(
-            rng,
-            None,
-            None,
-            calls,
-            updates,
-            deploys,
-            None,
-            tblock + Duration::from_secs(3600),
-        ),
-    );
 
-    let mut new_intents = orig_intents.clone();
-    for (k, v) in intents.into_iter() {
-        new_intents = new_intents.insert(k, v);
-    }
-    new_intents
-}
 
-/// Helper for computing fees with state lookup. Required because integration
-/// tests sit outside of the crate and cannot access `pub(crate)` methods.
-pub fn dbg_fees_with_state<
-    S: SignatureKind<D>,
-    P: ProofKind<D>,
-    B: Storable<D> + PedersenDowngradeable<D> + Serializable,
-    D: DB,
->(
-    tx: &Transaction<S, P, B, D>,
-    params: &LedgerParameters,
-    ledger: &LedgerState<D>,
-    enforce_time_to_dismiss: bool,
-) -> Result<u128, crate::error::FeeCalculationError>
-where
-    Transaction<S, P, B, D>: Serializable,
-{
-    tx.fees_with_impl(
-        params,
-        |contract, entry_point| {
-            ledger
-                .index(contract)
-                .and_then(|cs| cs.operations.get(entry_point).map(|op| (*op).clone()))
-        },
-        enforce_time_to_dismiss,
-    )
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

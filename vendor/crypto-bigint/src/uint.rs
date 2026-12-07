@@ -226,17 +226,17 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         CtOption::new(nz, self_nz)
     }
 
-    /// Convert to a [`NonZeroUint<LIMBS>`].
-    ///
-    /// Returns Some if the original value is non-zero, and none otherwise.
-    #[must_use]
-    pub const fn to_nz_vartime(&self) -> Option<NonZero<Self>> {
-        if self.is_zero_vartime() {
-            None
-        } else {
-            Some(NonZero::new_unchecked(*self))
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
 
     /// Convert to a [`NonZeroUint<LIMBS>`], defaulting to `Self::ONE`.
     ///

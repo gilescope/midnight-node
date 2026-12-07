@@ -183,18 +183,18 @@ impl NibbleVec {
 		res
 	}
 
-	/// Utility function for `append_optional_slice_and_nibble` after a clone.
-	/// Can be slow.
-	#[cfg(feature = "std")]
-	pub(crate) fn clone_append_optional_slice_and_nibble(
-		&self,
-		o_slice: Option<&NibbleSlice>,
-		o_index: Option<u8>,
-	) -> Self { unreachable!() 
+	
 
 
 
-}
+
+
+
+
+
+
+
+
 
 	/// Get the underlying byte slice.
 	pub fn inner(&self) -> &[u8] {

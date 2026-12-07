@@ -1370,101 +1370,101 @@ impl Url {
     }
 
 
-    /// Convert a file name as `std::path::Path` into an URL in the `file` scheme.
-    ///
-    /// This returns `Err` if the given path is not absolute or,
-    /// on Windows, if the prefix is not a disk prefix (e.g. `C:`) or a UNC prefix (`\\`).
-    ///
-    /// # Examples
-    ///
-    /// On Unix-like platforms:
-    ///
-    /// ```
-    /// # if cfg!(unix) {
-    /// use url::Url;
-    ///
-    /// # fn run() -> Result<(), ()> {
-    /// let url = Url::from_file_path("/tmp/foo.txt")?;
-    /// assert_eq!(url.as_str(), "file:///tmp/foo.txt");
-    ///
-    /// let url = Url::from_file_path("../foo.txt");
-    /// assert!(url.is_err());
-    ///
-    /// let url = Url::from_file_path("https://google.com/");
-    /// assert!(url.is_err());
-    /// # Ok(())
-    /// # }
-    /// # run().unwrap();
-    /// # }
-    /// ```
-    ///
-    /// This method is only available if the `std` Cargo feature is enabled.
-    #[cfg(all(
-        feature = "std",
-        any(
-            unix,
-            windows,
-            target_os = "redox",
-            target_os = "wasi",
-            target_os = "hermit"
-        )
-    ))]
-    #[allow(clippy::result_unit_err)]
-    pub fn from_file_path<P: AsRef<std::path::Path>>(path: P) -> Result<Self, ()> {
-        let mut serialization = "file://".to_owned();
-        let host_start = serialization.len() as u32;
-        let (host_end, host) = path_to_file_url_segments(path.as_ref(), &mut serialization)?;
-        Ok(Self {
-            serialization,
-            scheme_end: "file".len() as u32,
-            username_end: host_start,
-            host_start,
-            host_end,
-            host,
-            port: None,
-            path_start: host_end,
-            query_start: None,
-            fragment_start: None,
-        })
-    }
+    
 
-    /// Convert a directory name as `std::path::Path` into an URL in the `file` scheme.
-    ///
-    /// This returns `Err` if the given path is not absolute or,
-    /// on Windows, if the prefix is not a disk prefix (e.g. `C:`) or a UNC prefix (`\\`).
-    ///
-    /// Compared to `from_file_path`, this ensure that URL’s the path has a trailing slash
-    /// so that the entire path is considered when using this URL as a base URL.
-    ///
-    /// For example:
-    ///
-    /// * `"index.html"` parsed with `Url::from_directory_path(Path::new("/var/www"))`
-    ///   as the base URL is `file:///var/www/index.html`
-    /// * `"index.html"` parsed with `Url::from_file_path(Path::new("/var/www"))`
-    ///   as the base URL is `file:///var/index.html`, which might not be what was intended.
-    ///
-    /// Note that `std::path` does not consider trailing slashes significant
-    /// and usually does not include them (e.g. in `Path::parent()`).
-    ///
-    /// This method is only available if the `std` Cargo feature is enabled.
-    #[cfg(all(
-        feature = "std",
-        any(
-            unix,
-            windows,
-            target_os = "redox",
-            target_os = "wasi",
-            target_os = "hermit"
-        )
-    ))]
-    #[allow(clippy::result_unit_err)]
-    pub fn from_directory_path<P: AsRef<std::path::Path>>(path: P) -> Result<Self, ()> {
-        let mut url = Self::from_file_path(path)?;
-        if !url.serialization.ends_with('/') {
-            url.serialization.push('/')
-        }
-        Ok(url)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Serialize with Serde using the internal representation of the `Url` struct.
     ///

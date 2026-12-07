@@ -155,10 +155,10 @@ impl HandshakeState {
         self.s.pub_len()
     }
 
-    #[cfg(feature = "hfs")]
-    pub(crate) fn set_kem(&mut self, kem: Box<dyn Kem>) { unreachable!() 
+    
 
-}
+
+
 
     fn dh(&self, token: &DhToken) -> Result<[u8; MAXDHLEN], Error> {
         let mut dh_out = [0u8; MAXDHLEN];
@@ -456,16 +456,16 @@ impl HandshakeState {
     }
 
 
-    /// Perform the split calculation and return the resulting keys.
-    ///
-    /// This returns raw key material so it should be used with care. The "risky-raw-split"
-    /// feature has to be enabled to use this function.
-    #[cfg(feature = "risky-raw-split")]
-    pub fn dangerously_get_raw_split(&mut self) -> ([u8; CIPHERKEYLEN], [u8; CIPHERKEYLEN]) { unreachable!() 
+    
 
 
 
-}
+
+
+
+
+
+
 
     /// Convert this `HandshakeState` into a `TransportState` with an internally stored nonce.
     pub fn into_transport_mode(self) -> Result<TransportState, Error> {

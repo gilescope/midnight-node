@@ -87,21 +87,21 @@ impl AnyRef {
         match *self {}
     }
 
-    pub fn is_eqref(&self, _store: impl AsContext) -> Result<bool> {
-        match *self {}
-    }
+    
+
+
 
     pub(crate) fn _is_eqref(&self, _store: &StoreOpaque) -> Result<bool> {
         match *self {}
     }
 
-    pub fn as_eqref(&self, _store: impl AsContext) -> Result<Option<EqRef>> {
-        match *self {}
-    }
+    
 
-    pub fn unwrap_eqref(&self, _store: impl AsContext) -> Result<EqRef> {
-        match *self {}
-    }
+
+
+    
+
+
 
     pub fn is_i31(&self, _store: impl AsContext) -> Result<bool> {
         match *self {}

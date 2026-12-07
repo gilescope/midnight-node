@@ -99,12 +99,12 @@ pub(crate) enum Token {
 
 #[cfg(feature = "hfs")]
 impl Token {
-    fn is_dh(&self) -> bool { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 // See the documentation in the macro above.
@@ -238,11 +238,11 @@ impl HandshakeChoice {
     }
 
 
-    /// Whether the handshake choice includes the hfs modifier.
-    #[cfg(feature = "hfs")]
-    pub fn is_hfs(&self) -> bool { unreachable!() 
+    
 
-}
+
+
+
 
     /// Parse and split a base HandshakePattern from its optional modifiers
     fn parse_pattern_and_modifier(s: &str) -> Result<(HandshakePattern, &str), Error> {

@@ -641,7 +641,7 @@ impl CommonState {
         self.send_plain(payload, Limit::Yes, sendable_plaintext)
     }
 
-    pub(crate) fn send_early_plaintext(&mut self, data: &[u8]) -> usize { unreachable!() 
+    
 
 
 
@@ -651,7 +651,7 @@ impl CommonState {
 
 
 
-}
+
 
     /// Encrypt and send some plaintext `data`.  `limit` controls
     /// whether the per-connection buffer limits apply.

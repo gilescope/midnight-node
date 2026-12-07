@@ -12,42 +12,42 @@ use crate::{backend, io, ioctl};
 use backend::c;
 use backend::fd::AsFd;
 
-/// `ioctl(fd, FIOCLEX, NULL)`—Set the close-on-exec flag.
-///
-/// This is similar to `fcntl(fd, F_SETFD, FD_CLOEXEC)`, except that it avoids
-/// clearing any other flags that might be set.
-///
-/// Linux: Note that `ioctl` can not be used on `OFlags::PATH` file
-/// descriptors.
-#[cfg(any(apple, linux_kernel))]
-#[inline]
-#[doc(alias = "FIOCLEX")]
-#[doc(alias = "FD_CLOEXEC")]
-pub fn ioctl_fioclex<Fd: AsFd>(fd: Fd) -> io::Result<()> { unreachable!() 
 
 
 
 
 
-}
-
-/// `ioctl(fd, FIONCLEX, NULL)`—Remove the close-on-exec flag.
-///
-/// This is similar to `fcntl_setfd(fd, FdFlags::empty())`, except that it avoids
-/// clearing any other flags that might be set.
-///
-/// Linux: Note that `ioctl` can not be used on `OFlags::PATH` file
-/// descriptors.
-#[cfg(any(apple, linux_kernel))]
-#[inline]
-#[doc(alias = "FIONCLEX")]
-pub fn ioctl_fionclex<Fd: AsFd>(fd: Fd) -> io::Result<()> { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// `ioctl(fd, FIONREAD)`—Returns the number of bytes ready to be read.

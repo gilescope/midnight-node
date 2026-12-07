@@ -23,8 +23,6 @@ use crate::d2s;
 pub const FLOAT_POW5_INV_BITCOUNT: i32 = d2s::DOUBLE_POW5_INV_BITCOUNT - 64;
 pub const FLOAT_POW5_BITCOUNT: i32 = d2s::DOUBLE_POW5_BITCOUNT - 64;
 
-#[cfg_attr(feature = "no-panic", inline)]
-fn pow5factor_32(mut value: u32) -> u32 { unreachable!() 
 
 
 
@@ -37,7 +35,9 @@ fn pow5factor_32(mut value: u32) -> u32 { unreachable!()
 
 
 
-}
+
+
+
 
 // Returns true if value is divisible by 5^p.
 #[cfg_attr(feature = "no-panic", inline)]
@@ -54,8 +54,6 @@ pub fn multiple_of_power_of_2_32(value: u32, p: u32) -> bool { unreachable!()
 
 // It seems to be slightly faster to avoid uint128_t here, although the
 // generated code for uint128_t looks slightly nicer.
-#[cfg_attr(feature = "no-panic", inline)]
-fn mul_shift_32(m: u32, factor: u64, shift: i32) -> u32 { unreachable!() 
 
 
 
@@ -69,7 +67,9 @@ fn mul_shift_32(m: u32, factor: u64, shift: i32) -> u32 { unreachable!()
 
 
 
-}
+
+
+
 
 #[cfg_attr(feature = "no-panic", inline)]
 pub fn mul_pow5_inv_div_pow2(m: u32, q: u32, j: i32) -> u32 { unreachable!() 

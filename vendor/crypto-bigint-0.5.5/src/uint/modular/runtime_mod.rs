@@ -79,19 +79,19 @@ impl<const LIMBS: usize> DynResidueParams<LIMBS> {
         &self.modulus
     }
 
-    /// Create `DynResidueParams` corresponding to a `ResidueParams`.
-    pub const fn from_residue_params<P>() -> Self
-    where
-        P: ResidueParams<LIMBS>,
-    {
-        Self {
-            modulus: P::MODULUS,
-            r: P::R,
-            r2: P::R2,
-            r3: P::R3,
-            mod_neg_inv: P::MOD_NEG_INV,
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<const LIMBS: usize> ConditionallySelectable for DynResidueParams<LIMBS> {

@@ -102,43 +102,43 @@ pub static LOCAL: Lazy<ZoneUsage> =
 //  be sent to the mDNS IPv6 link-local multicast address FF02::FB or
 //  the mDNS IPv4 link-local multicast address 224.0.0.251.
 
-/// 254.169.in-addr.arpa. usage link-local, i.e. mDNS
-pub static IN_ADDR_ARPA_169_254: Lazy<ZoneUsage> = Lazy::new(|| {
-    ZoneUsage::local(
-        Name::from_ascii("254.169")
-            .unwrap()
-            .append_domain(&IN_ADDR_ARPA)
-            .unwrap(),
-    )
-});
 
-/// 254.169.in-addr.arpa. usage link-local, i.e. mDNS
-pub static IP6_ARPA_FE_8: Lazy<ZoneUsage> = Lazy::new(|| {
-    ZoneUsage::local(
-        Name::from_ascii("8.e.f")
-            .unwrap()
-            .append_domain(&IP6_ARPA)
-            .unwrap(),
-    )
-});
-/// 254.169.in-addr.arpa. usage link-local, i.e. mDNS
-pub static IP6_ARPA_FE_9: Lazy<ZoneUsage> = Lazy::new(|| {
-    ZoneUsage::local(
-        Name::from_ascii("9.e.f")
-            .unwrap()
-            .append_domain(&IP6_ARPA)
-            .unwrap(),
-    )
-});
-/// 254.169.in-addr.arpa. usage link-local, i.e. mDNS
-pub static IP6_ARPA_FE_B: Lazy<ZoneUsage> = Lazy::new(|| {
-    ZoneUsage::local(
-        Name::from_ascii("b.e.f")
-            .unwrap()
-            .append_domain(&IP6_ARPA)
-            .unwrap(),
-    )
-});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// invalid.
 ///

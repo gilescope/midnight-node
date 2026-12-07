@@ -252,79 +252,79 @@ impl<T: ?Sized> RwLock<T> {
         }
     }
 
-    /// Creates a new instance of an `RwLock<T>` which is unlocked
-    /// and allows a maximum of `max_reads` concurrent readers.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use tokio::sync::RwLock;
-    ///
-    /// let lock = RwLock::with_max_readers(5, 1024);
-    /// ```
-    ///
-    /// # Panics
-    ///
-    /// Panics if `max_reads` is `0` or is bigger than `u32::MAX >> 3`.
-    #[track_caller]
-    pub fn with_max_readers(value: T, max_reads: u32) -> RwLock<T>
-    where
-        T: Sized,
-    {
-        assert_ne!(max_reads, 0, "a RwLock may not be created with 0 readers");
-        assert!(
-            max_reads <= MAX_READS,
-            "a RwLock may not be created with more than {MAX_READS} readers"
-        );
+    
 
-        #[cfg(all(tokio_unstable, feature = "tracing"))]
-        let resource_span = {
-            let location = std::panic::Location::caller();
 
-            let resource_span = tracing::trace_span!(
-                parent: None,
-                "runtime.resource",
-                concrete_type = "RwLock",
-                kind = "Sync",
-                loc.file = location.file(),
-                loc.line = location.line(),
-                loc.col = location.column(),
-            );
 
-            resource_span.in_scope(|| {
-                tracing::trace!(
-                    target: "runtime::resource::state_update",
-                    max_readers = max_reads,
-                );
 
-                tracing::trace!(
-                    target: "runtime::resource::state_update",
-                    write_locked = false,
-                );
 
-                tracing::trace!(
-                    target: "runtime::resource::state_update",
-                    current_readers = 0,
-                );
-            });
 
-            resource_span
-        };
 
-        #[cfg(all(tokio_unstable, feature = "tracing"))]
-        let s = resource_span.in_scope(|| Semaphore::new(max_reads as usize));
 
-        #[cfg(any(not(tokio_unstable), not(feature = "tracing")))]
-        let s = Semaphore::new(max_reads as usize);
 
-        RwLock {
-            mr: max_reads,
-            c: UnsafeCell::new(value),
-            s,
-            #[cfg(all(tokio_unstable, feature = "tracing"))]
-            resource_span,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Creates a new instance of an `RwLock<T>` which is unlocked.
     ///
@@ -357,36 +357,36 @@ impl<T: ?Sized> RwLock<T> {
         }
     }
 
-    /// Creates a new instance of an `RwLock<T>` which is unlocked
-    /// and allows a maximum of `max_reads` concurrent readers.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use tokio::sync::RwLock;
-    ///
-    /// static LOCK: RwLock<i32> = RwLock::const_with_max_readers(5, 1024);
-    /// ```
-    ///
-    /// # Panics
-    ///
-    /// Panics if `max_reads` is `0` or is bigger than `u32::MAX >> 3`.
-    #[cfg(not(all(loom, test)))]
-    pub const fn const_with_max_readers(value: T, max_reads: u32) -> RwLock<T>
-    where
-        T: Sized,
-    {
-        assert!(max_reads != 0, "a RwLock may not be created with 0 readers");
-        assert!(max_reads <= MAX_READS);
+    
 
-        RwLock {
-            mr: max_reads,
-            c: UnsafeCell::new(value),
-            s: Semaphore::const_new(max_reads as usize),
-            #[cfg(all(tokio_unstable, feature = "tracing"))]
-            resource_span: tracing::Span::none(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Locks this `RwLock` with shared read access, causing the current task
     /// to yield until the lock has been acquired.

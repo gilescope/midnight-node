@@ -471,12 +471,12 @@ enum InnerVersion {
 // These could perhaps be From/TryFrom implementations, but those would be
 // part of the public API so let's be careful
 impl Version {
-    /// Version 1.0 of the TLS protocol.
-    pub const TLS_1_0: Version = Version(InnerVersion::Tls1_0);
-    /// Version 1.1 of the TLS protocol.
-    pub const TLS_1_1: Version = Version(InnerVersion::Tls1_1);
-    /// Version 1.2 of the TLS protocol.
-    pub const TLS_1_2: Version = Version(InnerVersion::Tls1_2);
+    
+
+    
+
+    
+
     /// Version 1.3 of the TLS protocol.
     pub const TLS_1_3: Version = Version(InnerVersion::Tls1_3);
 

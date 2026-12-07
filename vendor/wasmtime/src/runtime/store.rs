@@ -1173,23 +1173,23 @@ impl StoreOpaque {
         (self.gc_store.as_mut(), self.instances[id].handle.get_mut())
     }
 
-    /// Get all instances (ignoring dummy instances) within this store.
-    pub fn all_instances<'a>(&'a mut self) -> impl ExactSizeIterator<Item = Instance> + 'a {
-        let instances = self
-            .instances
-            .iter()
-            .filter_map(|(id, inst)| {
-                if let StoreInstanceKind::Dummy = inst.kind {
-                    None
-                } else {
-                    Some(id)
-                }
-            })
-            .collect::<Vec<_>>();
-        instances
-            .into_iter()
-            .map(|i| Instance::from_wasmtime(i, self))
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Get all memories (host- or Wasm-defined) within this store.
     pub fn all_memories<'a>(&'a self) -> impl Iterator<Item = Memory> + 'a {
@@ -1369,44 +1369,44 @@ impl StoreOpaque {
         &self.gc_roots
     }
 
-    #[inline]
-    #[cfg(feature = "gc")]
-    pub(crate) fn gc_roots_mut(&mut self) -> &mut RootSet {
-        &mut self.gc_roots
-    }
+    
+
+
+
+
 
     #[inline]
     pub(crate) fn exit_gc_lifo_scope(&mut self, scope: usize) {
         self.gc_roots.exit_lifo_scope(self.gc_store.as_mut(), scope);
     }
 
-    #[cfg(feature = "gc")]
-    fn do_gc(&mut self) {
-        assert!(
-            !self.async_support(),
-            "must use `store.gc_async()` instead of `store.gc()` for async stores"
-        );
+    
 
-        // If the GC heap hasn't been initialized, there is nothing to collect.
-        if self.gc_store.is_none() {
-            return;
-        }
 
-        log::trace!("============ Begin GC ===========");
 
-        // Take the GC roots out of `self` so we can borrow it mutably but still
-        // call mutable methods on `self`.
-        let mut roots = core::mem::take(&mut self.gc_roots_list);
 
-        self.trace_roots(&mut roots);
-        self.unwrap_gc_store_mut().gc(unsafe { roots.iter() });
 
-        // Restore the GC roots for the next GC.
-        roots.clear();
-        self.gc_roots_list = roots;
 
-        log::trace!("============ End GC ===========");
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     #[cfg(feature = "gc")]
     fn trace_roots(&mut self, gc_roots_list: &mut GcRootsList) {
@@ -1541,26 +1541,26 @@ impl StoreOpaque {
         log::trace!("End trace GC roots :: user");
     }
 
-    /// Insert a host-allocated GC type into this store.
-    ///
-    /// This makes it suitable for the embedder to allocate instances of this
-    /// type in this store, and we don't have to worry about the type being
-    /// reclaimed (since it is possible that none of the Wasm modules in this
-    /// store are holding it alive).
-    ///
-    /// # Panics
-    ///
-    /// Panics if `ty` was not registered with this store's engine. The types
-    /// here are keyed by their `VMSharedTypeIndex`, which only means anything
-    /// within the engine that assigned it.
-    #[cfg(feature = "gc")]
-    pub(crate) fn insert_gc_host_alloc_type(&mut self, ty: crate::type_registry::RegisteredType) {
-        assert!(
-            Engine::same(self.engine(), ty.engine()),
-            "type used with wrong engine"
-        );
-        self.gc_host_alloc_types.insert(ty);
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     fn refuel(&mut self) -> bool {
@@ -1730,46 +1730,7 @@ at https://bytecodealliance.org/security.
         self.pkey
     }
 
-    #[inline]
-    #[cfg(feature = "component-model")]
-    pub(crate) fn component_resource_state(
-        &mut self,
-    ) -> (
-        &mut vm::component::CallContexts,
-        &mut vm::component::ResourceTable,
-        &mut vm::component::HandleCounter,
-        &mut crate::component::HostResourceData,
-    ) { unreachable!() 
-
-
-
-
-
-
-}
-
-    #[cfg(feature = "component-model")]
-    pub(crate) fn push_component_instance(&mut self, instance: crate::component::Instance) { unreachable!() 
-
-
-
-
-
-
-}
-
-    #[inline]
-    #[cfg(feature = "component-model")]
-    pub(crate) fn component_resource_state_with_instance(
-        &mut self,
-        instance: crate::component::Instance,
-    ) -> (
-        &mut vm::component::CallContexts,
-        &mut vm::component::ResourceTable,
-        &mut vm::component::HandleCounter,
-        &mut crate::component::HostResourceData,
-        Pin<&mut vm::component::ComponentInstance>,
-    ) { unreachable!() 
+    
 
 
 
@@ -1781,22 +1742,61 @@ at https://bytecodealliance.org/security.
 
 
 
-}
 
-    #[cfg(feature = "async")]
-    pub(crate) fn fiber_async_state_mut(&mut self) -> &mut fiber::AsyncState { unreachable!() 
 
-}
 
-    #[cfg(feature = "component-model-async")]
-    pub(crate) fn concurrent_async_state_mut(&mut self) -> &mut concurrent::AsyncState { unreachable!() 
 
-}
 
-    #[cfg(feature = "async")]
-    pub(crate) fn has_pkey(&self) -> bool { unreachable!() 
 
-}
+    
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+    
+
+
+
+
+    
+
+
+
 
     pub(crate) fn executor(&mut self) -> ExecutorRef<'_> {
         match &mut self.executor {
@@ -1806,10 +1806,10 @@ at https://bytecodealliance.org/security.
         }
     }
 
-    #[cfg(feature = "async")]
-    pub(crate) fn swap_executor(&mut self, executor: &mut Executor) { unreachable!() 
+    
 
-}
+
+
 
     pub(crate) fn unwinder(&self) -> &'static dyn Unwind {
         match &self.executor {

@@ -60,22 +60,22 @@ const REWINDS: usize = 3;
 
 // === Agagregate public keys for multi-signatures === //
 
-/// Compute a transcript from which we may compute public key weightings.
-///
-/// Incorrect weightings shall occur if the iterator provided does not
-/// run in the same sorted ordering as `BTreeMap::iter`/`keys`/etc.
-/// We avoided a context: &'static [u8] here and in callers because they
-/// seem irrelevant to the security arguments in the MuSig paper.
-#[inline(always)]
-fn commit_public_keys<'a,I>(keys: I) -> Transcript
-where I: Iterator<Item=&'a PublicKey>
-{
-    let mut t = Transcript::new(b"MuSig-aggregate-public_key");
-    for pk in keys {
-        t.commit_point(b"pk-set", pk.as_compressed() );
-    }
-    t
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// Any data structure used for aggregating public keys.
@@ -170,10 +170,10 @@ impl Eq for Reveal { }
 
 impl Reveal {
 
-    #[allow(non_snake_case)]
-    fn iter_points<'a>(&'a self) -> impl Iterator<Item=CompressedRistretto> + 'a {
-        self.0.chunks(32).map( |R| CompressedRistretto( *array_ref![R,0,32] ) )
-    }
+    
+
+
+
 
 
 }
@@ -250,46 +250,46 @@ impl<T: SigningTranscript+Clone,S> MuSig<T,S> {
     pub fn public_key(&self) -> PublicKey
         {  self.compute_public_key(true)  }
 
-    /// Aggregate public key expected if all currently committed nodes fully participate
-    pub fn expected_public_key(&self) -> PublicKey
-        {  self.compute_public_key(false)  }
+    
 
-    /// Iterator over the Rs values we actually use.
-    ///
-    /// Only compatable with `compute_public_key` when calling it with `require_reveal=true`
-    #[allow(non_snake_case)]
-    fn iter_Rs(&self) -> impl Iterator<Item = (&PublicKey,&RevealedPoints)> {
-        self.Rs.iter().filter_map( |(pk,cor)| match cor {
-            CoR::Commit(_) => None,
-            CoR::Reveal(reveal) => Some((pk,reveal)),
-            CoR::Cosigned { .. } => panic!("Internal error, compute_R called during cosigning phase."),
-            CoR::Collect { reveal, .. } => Some((pk,reveal)),
-        } )
-    }
 
-    /// Computes the delinearizing `R` values.
-    ///
-    /// Requires `self.t` be in its final state. 
-    /// Only compatable with `compute_public_key` when calling it with `require_reveal=true`
-    #[allow(non_snake_case)]
-    fn rewinder(&self) -> impl Fn(&PublicKey) -> [Scalar; REWINDS] {
-        let mut t0 = self.t.clone();
-        for (pk,R) in self.iter_Rs() {
-            t0.commit_point(b"pk-set", pk.as_compressed() );
-            for anR in R.0.iter() {
-                t0.commit_point(b"R",& anR.compress());
-            }
-        }
-        move |pk| {
-            let mut t1 = t0.clone();
-            t1.commit_point(b"pk-choice", pk.as_compressed() );
-            let mut a = ArrayVec::<Scalar, REWINDS>::new();
-            while !a.is_full() {
-                a.push( t1.challenge_scalar(b"R") );
-            }
-            a.into_inner().unwrap()
-        }
-    }
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 }
 
@@ -396,27 +396,27 @@ pub struct Cosignature(pub [u8; 32]);
 impl<T: SigningTranscript+Clone> MuSig<T,CosignStage> {
 
 
-    /// Interate over the cosigners who successfully revaled and
-    /// later cosigned.
-    pub fn cosigned(&self) -> impl Iterator<Item=&PublicKey> {
-        self.Rs.iter().filter_map( |(pk,cor)| match cor {
-            CoR::Commit(_) => None,
-            CoR::Reveal(_) => None,
-            CoR::Cosigned { .. } => Some(pk),
-            CoR::Collect { .. } => panic!("Collect found in Cosign phase.")
-        } )
-    }
+    
 
-    /// Interate over the possible cosigners who successfully committed
-    /// and revaled, but actually cosigned.
-    pub fn uncosigned(&self) -> impl Iterator<Item=&PublicKey> {
-        self.Rs.iter().filter_map( |(pk,cor)| match cor {
-            CoR::Commit(_) => None,
-            CoR::Reveal(_) => Some(pk),
-            CoR::Cosigned { .. } => None,
-            CoR::Collect { .. } => panic!("Collect found in Cosign phase."),
-        } )
-    }
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
 
     /// Actually computes the cosignature
     #[allow(non_snake_case)]

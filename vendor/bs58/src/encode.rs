@@ -246,26 +246,26 @@ impl<'a, I: AsRef<[u8]>> EncodeBuilder<'a, I> {
 
 }
 
-    /// Include checksum calculated using the [Base58Check][] algorithm and
-    /// version when encoding.
-    ///
-    /// [Base58Check]: https://en.bitcoin.it/wiki/Base58Check_encoding
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// let input = [0x60, 0x65, 0xe7, 0x9b, 0xba, 0x2f, 0x78];
-    /// assert_eq!(
-    ///     "oP8aA4HEEyFxxYhp",
-    ///     bs58::encode(input)
-    ///         .with_check_version(42)
-    ///         .into_string());
-    /// ```
-    #[cfg(feature = "check")]
-    pub fn with_check_version(self, expected_ver: u8) -> EncodeBuilder<'a, I> { unreachable!() 
+    
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Include checksum calculated using the [CB58][] algorithm and
     /// version (if specified) when encoding.

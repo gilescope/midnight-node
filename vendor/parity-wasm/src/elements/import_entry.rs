@@ -186,13 +186,13 @@ impl MemoryType {
 
 }
 
-	/// Set the `shared` flag that denotes a memory that can be shared between threads.
-	///
-	/// `false` by default. This is only available if the `atomics` feature is enabled.
-	#[cfg(feature = "atomics")]
-	pub fn set_shared(&mut self, shared: bool) { unreachable!() 
+	
 
-}
+
+
+
+
+
 
 	/// Limits of the memory entry.
 	pub fn limits(&self) -> &ResizableLimits { unreachable!() 

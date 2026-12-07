@@ -61,14 +61,14 @@ impl Error {
         self.inner.url.as_ref()
     }
 
-    /// Returns a mutable reference to the URL related to this error
-    ///
-    /// This is useful if you need to remove sensitive information from the URL
-    /// (e.g. an API key in the query), but do not want to remove the URL
-    /// entirely.
-    pub fn url_mut(&mut self) -> Option<&mut Url> {
-        self.inner.url.as_mut()
-    }
+    
+
+
+
+
+
+
+
 
     /// Add a url related to this error (overwriting any existing)
     pub fn with_url(mut self, url: Url) -> Self {
@@ -100,17 +100,17 @@ impl Error {
         matches!(self.inner.kind, Kind::Redirect)
     }
 
-    /// Returns true if the error is from `Response::error_for_status`.
-    pub fn is_status(&self) -> bool {
-        #[cfg(not(target_arch = "wasm32"))]
-        {
-            matches!(self.inner.kind, Kind::Status(_, _))
-        }
-        #[cfg(target_arch = "wasm32")]
-        {
-            matches!(self.inner.kind, Kind::Status(_))
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
 
     /// Returns true if the error is related to a timeout.
     pub fn is_timeout(&self) -> bool {
@@ -160,15 +160,15 @@ impl Error {
         false
     }
 
-    /// Returns true if the error is related to the request or response body
-    pub fn is_body(&self) -> bool {
-        matches!(self.inner.kind, Kind::Body)
-    }
+    
 
-    /// Returns true if the error is related to decoding the response's body
-    pub fn is_decode(&self) -> bool {
-        matches!(self.inner.kind, Kind::Decode)
-    }
+
+
+
+    
+
+
+
 
     /// Returns the status code, if the error was generated from a response.
     pub fn status(&self) -> Option<StatusCode> {

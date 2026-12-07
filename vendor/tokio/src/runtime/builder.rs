@@ -396,40 +396,40 @@ impl Builder {
         self
     }
 
-    /// Enables the alternative timer implementation, which is disabled by default.
-    ///
-    /// The alternative timer implementation is an unstable feature that may
-    /// provide better performance on multi-threaded runtimes with a large number
-    /// of worker threads.
-    ///
-    /// This option only applies to multi-threaded runtimes. Attempting to use
-    /// this option with any other runtime type will have no effect.
-    ///
-    /// [Click here to share your experience with the alternative timer](https://github.com/tokio-rs/tokio/issues/7745)
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # #[cfg(not(target_family = "wasm"))]
-    /// # {
-    /// use tokio::runtime;
-    ///
-    /// let rt = runtime::Builder::new_multi_thread()
-    ///   .enable_alt_timer()
-    ///   .build()
-    ///   .unwrap();
-    /// # }
-    /// ```
-    #[cfg(all(tokio_unstable, feature = "time", feature = "rt-multi-thread"))]
-    #[cfg_attr(
-        docsrs,
-        doc(cfg(all(tokio_unstable, feature = "time", feature = "rt-multi-thread")))
-    )]
-    pub fn enable_alt_timer(&mut self) -> &mut Self {
-        self.enable_time();
-        self.timer_flavor = TimerFlavor::Alternative;
-        self
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Enable eager hand-off of the I/O and time drivers for multi-threaded
     /// runtimes, which is disabled by default.
@@ -820,43 +820,43 @@ impl Builder {
         self
     }
 
-    /// Executes function `f` just after a thread unparks (starts executing tasks).
-    ///
-    /// This is intended for bookkeeping and monitoring use cases; note that work
-    /// in this callback will increase latencies when the application has allowed one or
-    /// more runtime threads to go idle.
-    ///
-    /// Note: There can only be one unpark callback for a runtime; calling this function
-    /// more than once replaces the last callback defined, rather than adding to it.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # #[cfg(not(target_family = "wasm"))]
-    /// # {
-    /// # use tokio::runtime;
-    /// # pub fn main() {
-    /// let runtime = runtime::Builder::new_multi_thread()
-    ///     .on_thread_unpark(|| {
-    ///         println!("thread unparking");
-    ///     })
-    ///     .build();
-    ///
-    /// runtime.unwrap().block_on(async {
-    ///    tokio::task::yield_now().await;
-    ///    println!("Hello from Tokio!");
-    /// })
-    /// # }
-    /// # }
-    /// ```
-    #[cfg(not(loom))]
-    pub fn on_thread_unpark<F>(&mut self, f: F) -> &mut Self
-    where
-        F: Fn() + Send + Sync + 'static,
-    {
-        self.after_unpark = Some(std::sync::Arc::new(f));
-        self
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Executes function `f` just before a task is spawned.
     ///
@@ -908,99 +908,99 @@ impl Builder {
         self
     }
 
-    /// Executes function `f` just before a task is polled
-    ///
-    /// `f` is called within the Tokio context, so functions like
-    /// [`tokio::spawn`](crate::spawn) can be called, and may result in this callback being
-    /// invoked immediately.
-    ///
-    /// **Note**: This is an [unstable API][unstable]. The public API of this type
-    /// may break in 1.x releases. See [the documentation on unstable
-    /// features][unstable] for details.
-    ///
-    /// [unstable]: crate#unstable-features
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # #[cfg(not(target_family = "wasm"))]
-    /// # {
-    /// # use std::sync::{atomic::AtomicUsize, Arc};
-    /// # use tokio::task::yield_now;
-    /// # pub fn main() {
-    /// let poll_start_counter = Arc::new(AtomicUsize::new(0));
-    /// let poll_start = poll_start_counter.clone();
-    /// let rt = tokio::runtime::Builder::new_multi_thread()
-    ///     .enable_all()
-    ///     .on_before_task_poll(move |meta| {
-    ///         println!("task {} is about to be polled", meta.id())
-    ///     })
-    ///     .build()
-    ///     .unwrap();
-    /// let task = rt.spawn(async {
-    ///     yield_now().await;
-    /// });
-    /// let _ = rt.block_on(task);
-    ///
-    /// # }
-    /// # }
-    /// ```
-    #[cfg(tokio_unstable)]
-    #[cfg_attr(docsrs, doc(cfg(tokio_unstable)))]
-    pub fn on_before_task_poll<F>(&mut self, f: F) -> &mut Self
-    where
-        F: Fn(&TaskMeta<'_>) + Send + Sync + 'static,
-    {
-        self.before_poll = Some(std::sync::Arc::new(f));
-        self
-    }
+    
 
-    /// Executes function `f` just after a task is polled
-    ///
-    /// `f` is called within the Tokio context, so functions like
-    /// [`tokio::spawn`](crate::spawn) can be called, and may result in this callback being
-    /// invoked immediately.
-    ///
-    /// **Note**: This is an [unstable API][unstable]. The public API of this type
-    /// may break in 1.x releases. See [the documentation on unstable
-    /// features][unstable] for details.
-    ///
-    /// [unstable]: crate#unstable-features
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # #[cfg(not(target_family = "wasm"))]
-    /// # {
-    /// # use std::sync::{atomic::AtomicUsize, Arc};
-    /// # use tokio::task::yield_now;
-    /// # pub fn main() {
-    /// let poll_stop_counter = Arc::new(AtomicUsize::new(0));
-    /// let poll_stop = poll_stop_counter.clone();
-    /// let rt = tokio::runtime::Builder::new_multi_thread()
-    ///     .enable_all()
-    ///     .on_after_task_poll(move |meta| {
-    ///         println!("task {} completed polling", meta.id());
-    ///     })
-    ///     .build()
-    ///     .unwrap();
-    /// let task = rt.spawn(async {
-    ///     yield_now().await;
-    /// });
-    /// let _ = rt.block_on(task);
-    ///
-    /// # }
-    /// # }
-    /// ```
-    #[cfg(tokio_unstable)]
-    #[cfg_attr(docsrs, doc(cfg(tokio_unstable)))]
-    pub fn on_after_task_poll<F>(&mut self, f: F) -> &mut Self
-    where
-        F: Fn(&TaskMeta<'_>) + Send + Sync + 'static,
-    {
-        self.after_poll = Some(std::sync::Arc::new(f));
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Executes function `f` just after a task is terminated.
     ///

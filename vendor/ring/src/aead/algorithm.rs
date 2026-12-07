@@ -72,11 +72,11 @@ impl Algorithm {
         TAG_LEN
     }
 
-    /// The length of the nonces.
-    #[inline(always)]
-    pub fn nonce_len(&self) -> usize {
-        NONCE_LEN
-    }
+    
+
+
+
+
 
     pub(super) fn new_key(
         &self,

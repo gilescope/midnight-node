@@ -190,10 +190,10 @@ impl PublicKey {
 }
 
 
-    #[cfg(any(feature = "static-context", feature = "lazy-static-context"))]
-    pub fn tweak_mul_assign(&mut self, tweak: &SecretKey) -> Result<(), Error> { unreachable!() 
+    
 
-}
+
+
 
     pub fn combine(keys: &[PublicKey]) -> Result<Self, Error> { unreachable!() 
 
@@ -550,13 +550,6 @@ pub fn recover(
     recover_with_context(message, signature, recovery_id, &ECMULT_CONTEXT)
 }
 
-#[cfg(feature = "hmac")]
-/// Sign a message using the secret key, with the given context.
-pub fn sign_with_context(
-    message: &Message,
-    seckey: &SecretKey,
-    context: &ECMultGenContext,
-) -> (Signature, RecoveryId) { unreachable!() 
 
 
 
@@ -584,7 +577,14 @@ pub fn sign_with_context(
 
 
 
-}
+
+
+
+
+
+
+
+
 
 #[cfg(all(
     feature = "hmac",

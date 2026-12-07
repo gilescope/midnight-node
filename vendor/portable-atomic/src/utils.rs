@@ -507,67 +507,67 @@ pub(crate) struct Pair<T: Copy> {
     pub(crate) lo: T,
 }
 
-#[cfg(any(target_arch = "riscv32", target_arch = "riscv64"))]
-type MinWord = u32;
-#[cfg(any(target_arch = "riscv32", target_arch = "riscv64"))]
-type RetInt = u32;
+
+
+
+
 // Adapted from https://github.com/taiki-e/atomic-maybe-uninit/blob/v0.3.6/src/utils.rs#L255.
 // Helper for implementing sub-word atomic operations using word-sized LL/SC loop or CAS loop.
 //
 // Refs: https://github.com/llvm/llvm-project/blob/llvmorg-22.1.0-rc1/llvm/lib/CodeGen/AtomicExpandPass.cpp#L811
 // (aligned_ptr, shift, mask)
-#[cfg(any(target_arch = "riscv32", target_arch = "riscv64"))]
-#[allow(dead_code)]
-#[inline]
-pub(crate) fn create_sub_word_mask_values<T>(ptr: *mut T) -> (*mut MinWord, RetInt, RetInt) {
-    use core::mem;
 
-    #[cfg(portable_atomic_no_strict_provenance)]
-    use self::ptr::PtrExt as _;
 
-    // RISC-V, MIPS, SPARC, LoongArch, Xtensa, BPF: shift amount of 32-bit shift instructions is 5 bits unsigned (0-31).
-    // PowerPC, C-SKY: shift amount of 32-bit shift instructions is 6 bits unsigned (0-63) and shift amount 32-63 means "clear".
-    // Arm: shift amount of 32-bit shift instructions is 8 bits unsigned (0-255).
-    // Hexagon: shift amount of 32-bit shift instructions is 7 bits signed (-64-63) and negative shift amount means "reverse the direction of the shift".
-    // (On s390x, we don't use the mask returned from this function.)
-    // (See also https://devblogs.microsoft.com/oldnewthing/20230904-00/?p=108704 for others)
-    const SHIFT_MASK: bool = !cfg!(any(
-        target_arch = "bpf",
-        target_arch = "loongarch32",
-        target_arch = "loongarch64",
-        target_arch = "mips",
-        target_arch = "mips32r6",
-        target_arch = "mips64",
-        target_arch = "mips64r6",
-        target_arch = "riscv32",
-        target_arch = "riscv64",
-        target_arch = "s390x",
-        target_arch = "sparc",
-        target_arch = "sparc64",
-        target_arch = "xtensa",
-    ));
-    let ptr_mask = mem::size_of::<MinWord>() - 1;
-    let aligned_ptr = ptr.with_addr(ptr.addr() & !ptr_mask) as *mut MinWord;
-    let ptr_lsb = if SHIFT_MASK {
-        ptr.addr() & ptr_mask
-    } else {
-        // We use 32-bit wrapping shift instructions in asm on these platforms.
-        ptr.addr()
-    };
-    let shift = if cfg!(any(target_endian = "little", target_arch = "s390x")) {
-        ptr_lsb.wrapping_mul(8)
-    } else {
-        (ptr_lsb ^ (mem::size_of::<MinWord>() - mem::size_of::<T>())).wrapping_mul(8)
-    };
-    let mut mask: RetInt = (1 << (mem::size_of::<T>() * 8)) - 1; // !(0 as T) as RetInt
-    if SHIFT_MASK {
-        mask <<= shift;
-    }
-    #[allow(clippy::cast_possible_truncation)]
-    {
-        (aligned_ptr, shift as RetInt, mask)
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // This module provides core::ptr strict_provenance/exposed_provenance polyfill for pre-1.84 rustc.
 #[allow(dead_code)]

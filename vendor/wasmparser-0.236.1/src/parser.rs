@@ -30,8 +30,8 @@ pub(crate) const WASM_MODULE_VERSION: u16 = 0x1;
 //                      allows for `(import (interface "...") ...)` syntax.
 pub(crate) const WASM_COMPONENT_VERSION: u16 = 0xd;
 
-const KIND_MODULE: u16 = 0x00;
-const KIND_COMPONENT: u16 = 0x01;
+
+
 
 /// The supported encoding formats for the parser.
 #[derive(Debug, Clone, Copy, Eq, PartialEq)]
@@ -356,43 +356,43 @@ pub enum Payload<'a> {
     End(usize),
 }
 
-const CUSTOM_SECTION: u8 = 0;
-const TYPE_SECTION: u8 = 1;
-const IMPORT_SECTION: u8 = 2;
-const FUNCTION_SECTION: u8 = 3;
-const TABLE_SECTION: u8 = 4;
-const MEMORY_SECTION: u8 = 5;
-const GLOBAL_SECTION: u8 = 6;
-const EXPORT_SECTION: u8 = 7;
-const START_SECTION: u8 = 8;
-const ELEMENT_SECTION: u8 = 9;
-const CODE_SECTION: u8 = 10;
-const DATA_SECTION: u8 = 11;
-const DATA_COUNT_SECTION: u8 = 12;
-const TAG_SECTION: u8 = 13;
 
-#[cfg(feature = "component-model")]
-const COMPONENT_MODULE_SECTION: u8 = 1;
-#[cfg(feature = "component-model")]
-const COMPONENT_CORE_INSTANCE_SECTION: u8 = 2;
-#[cfg(feature = "component-model")]
-const COMPONENT_CORE_TYPE_SECTION: u8 = 3;
-#[cfg(feature = "component-model")]
-const COMPONENT_SECTION: u8 = 4;
-#[cfg(feature = "component-model")]
-const COMPONENT_INSTANCE_SECTION: u8 = 5;
-#[cfg(feature = "component-model")]
-const COMPONENT_ALIAS_SECTION: u8 = 6;
-#[cfg(feature = "component-model")]
-const COMPONENT_TYPE_SECTION: u8 = 7;
-#[cfg(feature = "component-model")]
-const COMPONENT_CANONICAL_SECTION: u8 = 8;
-#[cfg(feature = "component-model")]
-const COMPONENT_START_SECTION: u8 = 9;
-#[cfg(feature = "component-model")]
-const COMPONENT_IMPORT_SECTION: u8 = 10;
-#[cfg(feature = "component-model")]
-const COMPONENT_EXPORT_SECTION: u8 = 11;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 impl Parser {
     /// Creates a new parser.

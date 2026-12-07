@@ -177,22 +177,22 @@ impl Error {
         matches!(self.inner.kind, Kind::Parse(_))
     }
 
-    /// Returns true if this was an HTTP parse error caused by a message that was too large.
-    #[cfg(all(feature = "http1", feature = "server"))]
-    pub fn is_parse_too_large(&self) -> bool { unreachable!() 
+    
 
 
 
 
-}
 
 
-    /// Returns true if this was an HTTP parse error caused by HTTP2 preface sent over an HTTP1
-    /// connection.
-    #[cfg(all(any(feature = "client", feature = "server"), feature = "http1"))]
-    pub fn is_parse_version_h2(&self) -> bool { unreachable!() 
 
-}
+
+
+    
+
+
+
+
+
 
 
 
@@ -381,10 +381,10 @@ impl Error {
         Error::new(Kind::Shutdown).with(cause)
     }
 
-    #[cfg(feature = "ffi")]
-    pub(super) fn new_user_aborted_by_callback() -> Error { unreachable!() 
+    
 
-}
+
+
 
     #[cfg(all(feature = "client", any(feature = "http1", feature = "http2")))]
     pub(super) fn new_user_dispatch_gone() -> Error {

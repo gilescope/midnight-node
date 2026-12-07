@@ -201,38 +201,7 @@ impl<T> Linker<T> {
     }
 
 
-    /// Creates a [`Func::new_async`]-style function named in this linker.
-    ///
-    /// For more information see [`Linker::func_wrap`].
-    ///
-    /// # Panics
-    ///
-    /// This method panics in the following situations:
-    ///
-    /// * This linker is not associated with an [async
-    ///   config](crate::Config::async_support).
-    ///
-    /// * If the given function type is not associated with the same engine as
-    ///   this linker.
-    #[cfg(all(feature = "async", feature = "cranelift"))]
-    pub fn func_new_async<F>(
-        &mut self,
-        module: &str,
-        name: &str,
-        ty: FuncType,
-        func: F,
-    ) -> Result<&mut Self>
-    where
-        F: for<'a> Fn(
-                Caller<'a, T>,
-                &'a [Val],
-                &'a mut [Val],
-            ) -> Box<dyn Future<Output = Result<()>> + Send + 'a>
-            + Send
-            + Sync
-            + 'static,
-        T: 'static,
-    { unreachable!() 
+    
 
 
 
@@ -245,7 +214,38 @@ impl<T> Linker<T> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Define a host function within this linker.
     ///
@@ -318,21 +318,7 @@ impl<T> Linker<T> {
         Ok(self)
     }
 
-    /// Asynchronous analog of [`Linker::func_wrap`].
-    #[cfg(feature = "async")]
-    pub fn func_wrap_async<F, Params: crate::WasmTyList, Args: crate::WasmRet>(
-        &mut self,
-        module: &str,
-        name: &str,
-        func: F,
-    ) -> Result<&mut Self>
-    where
-        F: for<'a> Fn(Caller<'a, T>, Params) -> Box<dyn Future<Output = Args> + Send + 'a>
-            + Send
-            + Sync
-            + 'static,
-        T: 'static,
-    { unreachable!() 
+    
 
 
 
@@ -352,7 +338,21 @@ impl<T> Linker<T> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     /// Define automatic instantiations of a [`Module`] in this linker.
@@ -537,19 +537,7 @@ impl<T> Linker<T> {
 
 }
 
-    /// Define automatic instantiations of a [`Module`] in this linker.
-    ///
-    /// This is the same as [`Linker::module`], except for async `Store`s.
-    #[cfg(all(feature = "async", feature = "cranelift"))]
-    pub async fn module_async(
-        &mut self,
-        mut store: impl AsContextMut<Data = T>,
-        module_name: &str,
-        module: &Module,
-    ) -> Result<&mut Self>
-    where
-        T: Send + 'static,
-    { unreachable!() 
+    
 
 
 
@@ -602,7 +590,19 @@ impl<T> Linker<T> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

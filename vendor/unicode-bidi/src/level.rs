@@ -40,10 +40,10 @@ pub const LTR_LEVEL: Level = Level(0);
 pub const RTL_LEVEL: Level = Level(1);
 
 const MAX_DEPTH: u8 = 125;
-/// During explicit level resolution, embedding level can go as high as `max_depth`.
-pub const MAX_EXPLICIT_DEPTH: u8 = MAX_DEPTH;
-/// During implicit level resolution, embedding level can go as high as `max_depth + 1`.
-pub const MAX_IMPLICIT_DEPTH: u8 = MAX_DEPTH + 1;
+
+
+
+
 
 /// Errors that can occur on Level creation or mutation
 #[derive(Debug, PartialEq)]

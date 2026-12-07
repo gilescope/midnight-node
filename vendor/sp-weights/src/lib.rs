@@ -44,7 +44,7 @@ pub mod constants {
 	pub const WEIGHT_REF_TIME_PER_MICROS: u64 = 1_000_000;
 	pub const WEIGHT_REF_TIME_PER_NANOS: u64 = 1_000;
 
-	pub const WEIGHT_PROOF_SIZE_PER_MB: u64 = 1024 * 1024;
+	
 	pub const WEIGHT_PROOF_SIZE_PER_KB: u64 = 1024;
 }
 

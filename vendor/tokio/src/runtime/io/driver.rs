@@ -104,11 +104,11 @@ pub(super) enum Tick {
 const TOKEN_WAKEUP: mio::Token = mio::Token(0);
 const TOKEN_SIGNAL: mio::Token = mio::Token(1);
 
-fn _assert_kinds() {
-    fn _assert<T: Send + Sync>() {}
 
-    _assert::<Handle>();
-}
+
+
+
+
 
 // ===== impl Driver =====
 

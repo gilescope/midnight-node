@@ -244,12 +244,12 @@ impl SockAddr {
         &self.storage as *const sockaddr_storage as *const SockAddrStorage
     }
 
-    /// Returns the address as the storage.
-    pub const fn as_storage(self) -> SockAddrStorage {
-        SockAddrStorage {
-            storage: self.storage,
-        }
-    }
+    
+
+
+
+
+
 
     /// Returns true if this address is in the `AF_INET` (IPv4) family, false otherwise.
     pub const fn is_ipv4(&self) -> bool {

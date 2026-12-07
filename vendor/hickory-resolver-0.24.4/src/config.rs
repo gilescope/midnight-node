@@ -215,43 +215,43 @@ impl ResolverConfig {
 
 }
 
-    /// adds the `rustls::ClientConf` for every configured NameServer
-    /// of the Resolver.
-    ///
-    /// ```
-    /// use std::sync::Arc;
-    ///
-    /// use rustls::{ClientConfig, ProtocolVersion, RootCertStore, OwnedTrustAnchor};
-    /// use hickory_resolver::config::ResolverConfig;
-    /// # #[cfg(feature = "webpki-roots")]
-    /// use webpki_roots;
-    ///
-    /// let mut root_store = RootCertStore::empty();
-    /// # #[cfg(feature = "webpki-roots")]
-    /// root_store.add_server_trust_anchors(webpki_roots::TLS_SERVER_ROOTS.iter().map(|ta| {
-    ///     OwnedTrustAnchor::from_subject_spki_name_constraints(
-    ///         ta.subject,
-    ///         ta.spki,
-    ///         ta.name_constraints,
-    ///     )
-    /// }));
-    ///
-    /// let mut client_config = ClientConfig::builder()
-    ///     .with_safe_default_cipher_suites()
-    ///     .with_safe_default_kx_groups()
-    ///     .with_protocol_versions(&[&rustls::version::TLS12])
-    ///     .unwrap()
-    ///     .with_root_certificates(root_store)
-    ///     .with_no_client_auth();
-    ///
-    /// let mut resolver_config = ResolverConfig::quad9_tls();
-    /// resolver_config.set_tls_client_config(Arc::new(client_config));
-    /// ```
-    #[cfg(feature = "dns-over-rustls")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-rustls")))]
-    pub fn set_tls_client_config(&mut self, client_config: Arc<ClientConfig>) { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl Default for ResolverConfig {
@@ -480,14 +480,7 @@ impl NameServerConfigGroup {
 }
 
 
-    #[cfg(any(feature = "dns-over-tls", feature = "dns-over-https"))]
-    fn from_ips_encrypted(
-        ips: &[IpAddr],
-        port: u16,
-        tls_dns_name: String,
-        protocol: Protocol,
-        trust_negative_responses: bool,
-    ) -> Self { unreachable!() 
+    
 
 
 
@@ -507,19 +500,6 @@ impl NameServerConfigGroup {
 
 
 
-}
-
-    /// Configure a NameServer address and port for DNS-over-TLS
-    ///
-    /// This will create a TLS connections.
-    #[cfg(feature = "dns-over-tls")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-tls")))]
-    pub fn from_ips_tls(
-        ips: &[IpAddr],
-        port: u16,
-        tls_dns_name: String,
-        trust_negative_responses: bool,
-    ) -> Self { unreachable!() 
 
 
 
@@ -527,19 +507,9 @@ impl NameServerConfigGroup {
 
 
 
-}
 
-    /// Configure a NameServer address and port for DNS-over-HTTPS
-    ///
-    /// This will create a HTTPS connections.
-    #[cfg(feature = "dns-over-https")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-https")))]
-    pub fn from_ips_https(
-        ips: &[IpAddr],
-        port: u16,
-        tls_dns_name: String,
-        trust_negative_responses: bool,
-    ) -> Self { unreachable!() 
+
+    
 
 
 
@@ -547,19 +517,6 @@ impl NameServerConfigGroup {
 
 
 
-}
-
-    /// Configure a NameServer address and port for DNS-over-QUIC
-    ///
-    /// This will create a QUIC connections.
-    #[cfg(feature = "dns-over-quic")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-quic")))]
-    pub fn from_ips_quic(
-        ips: &[IpAddr],
-        port: u16,
-        tls_dns_name: String,
-        trust_negative_responses: bool,
-    ) -> Self { unreachable!() 
 
 
 
@@ -567,19 +524,12 @@ impl NameServerConfigGroup {
 
 
 
-}
 
-    /// Configure a NameServer address and port for DNS-over-HTTP/3
-    ///
-    /// This will create a HTTP/3 connection.
-    #[cfg(feature = "dns-over-h3")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-h3")))]
-    pub fn from_ips_h3(
-        ips: &[IpAddr],
-        port: u16,
-        tls_dns_name: String,
-        trust_negative_responses: bool,
-    ) -> Self { unreachable!() 
+
+
+
+
+    
 
 
 
@@ -587,7 +537,57 @@ impl NameServerConfigGroup {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     /// Creates a default configuration, using `8.8.8.8`, `8.8.4.4` and `2001:4860:4860::8888`, `2001:4860:4860::8844` (thank you, Google). This limits the registered connections to just TLS lookups
@@ -680,12 +680,12 @@ impl NameServerConfigGroup {
 
 }
 
-    /// add a [`rustls::ClientConfig`]
-    #[cfg(feature = "dns-over-rustls")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-rustls")))]
-    pub fn with_client_config(self, client_config: Arc<ClientConfig>) -> Self { unreachable!() 
+    
 
-}
+
+
+
+
 
 }
 
@@ -875,26 +875,26 @@ impl Default for ResolverOpts {
     }
 }
 
-/// IP addresses for Google Public DNS
-pub const GOOGLE_IPS: &[IpAddr] = &[
-    IpAddr::V4(Ipv4Addr::new(8, 8, 8, 8)),
-    IpAddr::V4(Ipv4Addr::new(8, 8, 4, 4)),
-    IpAddr::V6(Ipv6Addr::new(0x2001, 0x4860, 0x4860, 0, 0, 0, 0, 0x8888)),
-    IpAddr::V6(Ipv6Addr::new(0x2001, 0x4860, 0x4860, 0, 0, 0, 0, 0x8844)),
-];
 
-/// IP addresses for Cloudflare's 1.1.1.1 DNS service
-pub const CLOUDFLARE_IPS: &[IpAddr] = &[
-    IpAddr::V4(Ipv4Addr::new(1, 1, 1, 1)),
-    IpAddr::V4(Ipv4Addr::new(1, 0, 0, 1)),
-    IpAddr::V6(Ipv6Addr::new(0x2606, 0x4700, 0x4700, 0, 0, 0, 0, 0x1111)),
-    IpAddr::V6(Ipv6Addr::new(0x2606, 0x4700, 0x4700, 0, 0, 0, 0, 0x1001)),
-];
 
-/// IP address for the Quad9 DNS service
-pub const QUAD9_IPS: &[IpAddr] = &[
-    IpAddr::V4(Ipv4Addr::new(9, 9, 9, 9)),
-    IpAddr::V4(Ipv4Addr::new(149, 112, 112, 112)),
-    IpAddr::V6(Ipv6Addr::new(0x2620, 0x00fe, 0, 0, 0, 0, 0, 0x00fe)),
-    IpAddr::V6(Ipv6Addr::new(0x2620, 0x00fe, 0, 0, 0, 0, 0x00fe, 0x0009)),
-];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

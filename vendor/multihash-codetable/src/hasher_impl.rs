@@ -104,11 +104,11 @@ pub mod blake3 {
     }
 
     impl<const S: usize> Blake3Hasher<S> {
-        /// using blake3's XOF function, fills the given slice with hash output
-        pub fn finalize_xof_fill(&mut self, digest_out: &mut [u8]) { unreachable!() 
+        
 
 
-}
+
+
     }
 
     impl<const S: usize> Default for Blake3Hasher<S> {

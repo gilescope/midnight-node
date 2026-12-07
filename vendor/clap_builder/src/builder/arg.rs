@@ -819,14 +819,14 @@ impl Arg {
         self
     }
 
-    #[doc(hidden)]
-    #[cfg_attr(
-        feature = "deprecated",
-        deprecated(since = "4.0.0", note = "Replaced with `Arg::num_args`")
-    )]
-    pub fn number_of_values(self, qty: usize) -> Self { unreachable!() 
+    
 
-}
+
+
+
+
+
+
 
     /// Placeholder for the argument's value in the help message / usage.
     ///
@@ -1033,19 +1033,19 @@ impl Arg {
 
 
 
-    #[doc(hidden)]
-    #[cfg_attr(
-        feature = "deprecated",
-        deprecated(since = "4.0.0", note = "Replaced with `Arg::value_delimiter`")
-    )]
-    pub fn use_value_delimiter(mut self, yes: bool) -> Self { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
 
 
 
@@ -1148,16 +1148,16 @@ impl Arg {
         self
     }
 
-    #[inline]
-    #[must_use]
-    #[doc(hidden)]
-    #[cfg_attr(
-        feature = "deprecated",
-        deprecated(since = "4.0.0", note = "Replaced with `Arg::default_values`")
-    )]
-    pub fn default_values_os(self, vals: impl IntoIterator<Item = impl Into<OsStr>>) -> Self { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
+
 
     /// Value for the argument when the flag is present but no value is specified.
     ///
@@ -1718,41 +1718,41 @@ impl Arg {
 
 
 
-    #[must_use]
-    #[doc(hidden)]
-    #[cfg_attr(
-        feature = "deprecated",
-        deprecated(since = "4.0.0", note = "Replaced with `Arg::default_value_if`")
-    )]
-    pub fn default_value_if_os(
-        self,
-        arg_id: impl Into<Id>,
-        predicate: impl Into<ArgPredicate>,
-        default: impl IntoResettable<OsStr>,
-    ) -> Self { unreachable!() 
-
-}
+    
 
 
 
-    #[must_use]
-    #[doc(hidden)]
-    #[cfg_attr(
-        feature = "deprecated",
-        deprecated(since = "4.0.0", note = "Replaced with `Arg::default_value_ifs`")
-    )]
-    pub fn default_value_ifs_os(
-        self,
-        ifs: impl IntoIterator<
-            Item = (
-                impl Into<Id>,
-                impl Into<ArgPredicate>,
-                impl IntoResettable<OsStr>,
-            ),
-        >,
-    ) -> Self { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

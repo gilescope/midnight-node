@@ -173,22 +173,22 @@ impl UintRef {
         self.leading_mut(top).shr_assign_limb_vartime(rem);
     }
 
-    /// Right-shifts by `shift` bits in a panic-free manner, reducing shift modulo the type's width.
-    #[inline(always)]
-    pub const fn wrapping_shr_assign(&mut self, shift: u32) {
-        self.shr_assign(u32_rem(shift, self.bits_precision()));
-    }
+    
 
-    /// Right-shifts by `shift` bits in a panic-free manner, reducing shift modulo the type's width.
-    ///
-    /// NOTE: this operation is variable time with respect to `shift` *ONLY*.
-    ///
-    /// When used with a fixed `shift`, this function is constant-time with respect to `self`.
-    #[inline(always)]
-    #[allow(clippy::integer_division_remainder_used, reason = "vartime")]
-    pub const fn wrapping_shr_assign_vartime(&mut self, shift: u32) {
-        self.unbounded_shr_assign_vartime(shift % self.bits_precision());
-    }
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
 
     /// Right-shifts by a single bit in constant-time, returning `Limb::ONE << Limb::HI_BIT`
     /// if the least significant bit was set, and [`Limb::ZERO`] otherwise.

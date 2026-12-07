@@ -100,48 +100,48 @@ weak!(fn __utimensat64(c::c_int, *const ffi::c_char, *const LibcTimespec, c::c_i
 #[cfg(all(target_env = "gnu", fix_y2038))]
 weak!(fn __futimens64(c::c_int, *const LibcTimespec) -> c::c_int);
 
-/// Use a direct syscall (via libc) for `open`.
-///
-/// This is only currently necessary as a workaround for old glibc; see below.
-#[cfg(all(unix, target_env = "gnu"))]
-fn open_via_syscall(path: &CStr, oflags: OFlags, mode: Mode) -> io::Result<OwnedFd> {
-    // Linux on aarch64, loongarch64 and riscv64 has no `open` syscall so use
-    // `openat`.
-    #[cfg(any(
-        target_arch = "aarch64",
-        target_arch = "riscv32",
-        target_arch = "riscv64",
-        target_arch = "csky",
-        target_arch = "loongarch64"
-    ))]
-    {
-        openat_via_syscall(CWD, path, oflags, mode)
-    }
 
-    // Use the `open` syscall.
-    #[cfg(not(any(
-        target_arch = "aarch64",
-        target_arch = "riscv32",
-        target_arch = "riscv64",
-        target_arch = "csky",
-        target_arch = "loongarch64"
-    )))]
-    unsafe {
-        syscall! {
-            fn open(
-                pathname: *const ffi::c_char,
-                oflags: c::c_int,
-                mode: c::mode_t
-            ) via SYS_open -> c::c_int
-        }
 
-        ret_owned_fd(open(
-            c_str(path),
-            bitflags_bits!(oflags),
-            bitflags_bits!(mode),
-        ))
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// Use a direct syscall (via libc) for `openat`.
@@ -1915,8 +1915,6 @@ pub(crate) unsafe fn fcopyfile(
 
 }
 
-#[cfg(apple)]
-pub(crate) fn copyfile_state_alloc() -> io::Result<copyfile_state_t> { unreachable!() 
 
 
 
@@ -1927,39 +1925,41 @@ pub(crate) fn copyfile_state_alloc() -> io::Result<copyfile_state_t> { unreachab
 
 
 
-}
-
-#[cfg(apple)]
-pub(crate) unsafe fn copyfile_state_free(state: copyfile_state_t) -> io::Result<()> { unreachable!() 
 
 
 
 
 
-}
-
-#[cfg(apple)]
-const COPYFILE_STATE_COPIED: u32 = 8;
-
-#[cfg(apple)]
-pub(crate) unsafe fn copyfile_state_get_copied(state: copyfile_state_t) -> io::Result<u64> { unreachable!() 
-
-
-
-}
-
-#[cfg(apple)]
-pub(crate) unsafe fn copyfile_state_get(
-    state: copyfile_state_t,
-    flag: u32,
-    dst: *mut c::c_void,
-) -> io::Result<()> { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(all(apple, feature = "alloc"))]
 pub(crate) fn getpath(fd: BorrowedFd<'_>) -> io::Result<CString> { unreachable!() 
@@ -1986,8 +1986,6 @@ pub(crate) fn getpath(fd: BorrowedFd<'_>) -> io::Result<CString> { unreachable!(
 
 }
 
-#[cfg(apple)]
-pub(crate) fn fcntl_rdadvise(fd: BorrowedFd<'_>, offset: u64, len: u64) -> io::Result<()> { unreachable!() 
 
 
 
@@ -2021,20 +2019,6 @@ pub(crate) fn fcntl_rdadvise(fd: BorrowedFd<'_>, offset: u64, len: u64) -> io::R
 
 
 
-}
-
-#[cfg(apple)]
-pub(crate) fn fcntl_fullfsync(fd: BorrowedFd<'_>) -> io::Result<()> { unreachable!() 
-
-}
-
-#[cfg(apple)]
-pub(crate) fn fcntl_nocache(fd: BorrowedFd<'_>, value: bool) -> io::Result<()> { unreachable!() 
-
-}
-
-#[cfg(apple)]
-pub(crate) fn fcntl_global_nocache(fd: BorrowedFd<'_>, value: bool) -> io::Result<()> { unreachable!() 
 
 
 
@@ -2042,7 +2026,23 @@ pub(crate) fn fcntl_global_nocache(fd: BorrowedFd<'_>, value: bool) -> io::Resul
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Convert `times` from a `futimens`/`utimensat` argument into `setattrlist`
 /// arguments.

@@ -201,29 +201,29 @@ impl SignalKind {
         Self(libc::SIGTERM)
     }
 
-    /// Represents the `SIGUSR1` signal.
-    ///
-    /// On Unix systems this is a user defined signal.
-    /// By default, the process is terminated by this signal.
-    pub const fn user_defined1() -> Self {
-        Self(libc::SIGUSR1)
-    }
+    
 
-    /// Represents the `SIGUSR2` signal.
-    ///
-    /// On Unix systems this is a user defined signal.
-    /// By default, the process is terminated by this signal.
-    pub const fn user_defined2() -> Self {
-        Self(libc::SIGUSR2)
-    }
 
-    /// Represents the `SIGWINCH` signal.
-    ///
-    /// On Unix systems this signal is sent when the terminal window is resized.
-    /// By default, this signal is ignored.
-    pub const fn window_change() -> Self {
-        Self(libc::SIGWINCH)
-    }
+
+
+
+
+
+    
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
 }
 
 impl From<std::os::raw::c_int> for SignalKind {

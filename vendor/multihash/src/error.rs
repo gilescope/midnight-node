@@ -18,12 +18,12 @@ impl Error {
         }
     }
 
-    #[cfg(not(feature = "std"))]
-    pub(crate) const fn insufficient_varint_bytes() -> Self {
-        Self {
-            kind: Kind::Varint(decode::Error::Insufficient),
-        }
-    }
+    
+
+
+
+
+
 
     #[cfg(not(feature = "std"))]
     pub(crate) const fn varint_overflow() -> Self {
@@ -60,14 +60,14 @@ pub(crate) fn unsigned_varint_to_multihash_error(err: unsigned_varint::io::ReadE
     }
 }
 
-#[cfg(not(feature = "std"))]
-pub(crate) fn unsigned_varint_decode_to_multihash_error(
-    err: unsigned_varint::decode::Error,
-) -> Error { unreachable!() 
 
 
 
-}
+
+
+
+
+
 
 pub(crate) fn io_to_multihash_error(err: io::Error) -> Error {
     Error {

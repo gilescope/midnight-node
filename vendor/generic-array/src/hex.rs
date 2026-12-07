@@ -22,7 +22,7 @@ use typenum::*;
 use crate::{ArrayLength, GenericArray};
 
 static LOWER_CHARS: &'static [u8] = b"0123456789abcdef";
-static UPPER_CHARS: &'static [u8] = b"0123456789ABCDEF";
+
 
 impl<T: ArrayLength<u8>> fmt::LowerHex for GenericArray<u8, T>
 where

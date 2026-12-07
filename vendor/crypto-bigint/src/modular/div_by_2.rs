@@ -24,19 +24,19 @@ pub(crate) const fn div_by_2<const LIMBS: usize>(
         .set_bit(Uint::<LIMBS>::BITS - 1, carry.is_nonzero())
 }
 
-#[cfg(feature = "alloc")]
-pub(crate) fn div_by_2_boxed(a: &BoxedUint, modulus: &Odd<BoxedUint>) -> BoxedUint { unreachable!() 
-
-
-
-}
-
-#[cfg(feature = "alloc")]
-pub(crate) fn div_by_2_boxed_assign(a: &mut BoxedUint, modulus: &Odd<BoxedUint>) { unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+

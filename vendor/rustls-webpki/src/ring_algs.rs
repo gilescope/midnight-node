@@ -241,53 +241,53 @@ mod tests {
         super::ECDSA_P384_SHA256, // Digest is unnecessarily short.
     ];
 
-    const OK_IF_POINT_COMPRESSION_SUPPORTED: Result<(), Error> =
-        Err(Error::InvalidSignatureForPublicKey);
+    
+
 
     #[path = "alg_tests.rs"]
     mod alg_tests;
 
-    fn maybe_rsa() -> Result<(), Error> {
-        #[cfg(feature = "alloc")]
-        {
-            Ok(())
-        }
-        #[cfg(not(feature = "alloc"))]
-        {
-            Err(unsupported(&[]))
-        }
-    }
+    
 
-    fn unsupported_for_rsa(sig_alg_id: &[u8], _public_key_alg_id: &[u8]) -> Error {
-        #[cfg(feature = "alloc")]
-        {
-            Error::UnsupportedSignatureAlgorithmForPublicKeyContext(
-                UnsupportedSignatureAlgorithmForPublicKeyContext {
-                    signature_algorithm_id: sig_alg_id.to_vec(),
-                    public_key_algorithm_id: _public_key_alg_id.to_vec(),
-                },
-            )
-        }
-        #[cfg(not(feature = "alloc"))]
-        {
-            unsupported(sig_alg_id)
-        }
-    }
 
-    fn invalid_rsa_signature() -> Error {
-        #[cfg(feature = "alloc")]
-        {
-            Error::InvalidSignatureForPublicKey
-        }
-        #[cfg(not(feature = "alloc"))]
-        {
-            unsupported(&[])
-        }
-    }
 
-    fn unsupported_for_ecdsa(sig_alg_id: &[u8], _public_key_alg_id: &[u8]) -> Error {
-        unsupported(sig_alg_id)
-    }
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
 
     fn unsupported(_sig_alg_id: &[u8]) -> Error {
         Error::UnsupportedSignatureAlgorithmContext(UnsupportedSignatureAlgorithmContext {

@@ -219,13 +219,13 @@ impl Number {
 
 
 
-    #[cfg(feature = "arbitrary_precision")]
-    /// Not public API. Only tests use this.
-    #[doc(hidden)]
-    #[inline]
-    pub fn from_string_unchecked(n: String) -> Self { unreachable!() 
+    
 
-}
+
+
+
+
+
 }
 
 impl Display for Number {

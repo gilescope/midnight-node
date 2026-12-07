@@ -53,16 +53,16 @@ impl<'inp, 'out, T> IntoIterator for InOutBuf<'inp, 'out, T> {
 }
 
 impl<'inp, 'out, T> InOutBuf<'inp, 'out, T> {
-    /// Create `InOutBuf` from a pair of immutable and mutable references.
-    #[inline(always)]
-    pub fn from_ref_mut(in_val: &'inp T, out_val: &'out mut T) -> Self {
-        Self {
-            in_ptr: in_val as *const T,
-            out_ptr: out_val as *mut T,
-            len: 1,
-            _pd: PhantomData,
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
 
     /// Create `InOutBuf` from immutable and mutable slices.
     ///

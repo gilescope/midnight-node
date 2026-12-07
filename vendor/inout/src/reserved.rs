@@ -82,11 +82,11 @@ impl<'a, T> InOutBufReserved<'a, 'a, T> {
         (self.in_ptr, self.out_ptr)
     }
 
-    /// Get input buffer length.
-    #[inline(always)]
-    pub fn get_in_len(&self) -> usize {
-        self.in_len
-    }
+    
+
+
+
+
 
     /// Get output buffer length.
     #[inline(always)]
@@ -111,58 +111,58 @@ impl<'inp, 'out, T> InOutBufReserved<'inp, 'out, T> {
 }
 
 impl<'inp, 'out> InOutBufReserved<'inp, 'out, u8> {
-    /// Transform buffer into [`PaddedInOutBuf`] using padding algorithm `P`.
-    #[cfg(feature = "block-padding")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "block-padding")))]
-    #[inline(always)]
-    pub fn into_padded_blocks<P, BS>(self) -> Result<PaddedInOutBuf<'inp, 'out, BS>, PadError>
-    where
-        P: Padding<BS>,
-        BS: ArrayLength<u8>,
-    {
-        let bs = BS::USIZE;
-        let blocks_len = self.in_len / bs;
-        let tail_len = self.in_len - bs * blocks_len;
-        let blocks = unsafe {
-            InOutBuf::from_raw(
-                self.in_ptr as *const GenericArray<u8, BS>,
-                self.out_ptr as *mut GenericArray<u8, BS>,
-                blocks_len,
-            )
-        };
-        let mut tail_in = GenericArray::<u8, BS>::default();
-        let tail_out = match P::TYPE {
-            PadType::NoPadding | PadType::Ambiguous if tail_len == 0 => None,
-            PadType::NoPadding => return Err(PadError),
-            PadType::Reversible | PadType::Ambiguous => {
-                let blen = bs * blocks_len;
-                let res_len = blen + bs;
-                if res_len > self.out_len {
-                    return Err(PadError);
-                }
-                // SAFETY: `in_ptr + blen..in_ptr + blen + tail_len`
-                // is valid region for reads and `tail_len` is smaller than `BS`.
-                // we have verified that `blen + bs <= out_len`, in other words,
-                // `out_ptr + blen..out_ptr + blen + bs` is valid region
-                // for writes.
-                let out_block = unsafe {
-                    core::ptr::copy_nonoverlapping(
-                        self.in_ptr.add(blen),
-                        tail_in.as_mut_ptr(),
-                        tail_len,
-                    );
-                    &mut *(self.out_ptr.add(blen) as *mut GenericArray<u8, BS>)
-                };
-                P::pad(&mut tail_in, tail_len);
-                Some(out_block)
-            }
-        };
-        Ok(PaddedInOutBuf {
-            blocks,
-            tail_in,
-            tail_out,
-        })
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Variant of [`InOutBuf`] with optional padded tail block.
@@ -176,22 +176,22 @@ pub struct PaddedInOutBuf<'inp, 'out, BS: ArrayLength<u8>> {
 
 #[cfg(feature = "block-padding")]
 impl<'inp, 'out, BS: ArrayLength<u8>> PaddedInOutBuf<'inp, 'out, BS> {
-    /// Get full blocks.
-    #[inline(always)]
-    pub fn get_blocks<'a>(&'a mut self) -> InOutBuf<'a, 'a, GenericArray<u8, BS>> {
-        self.blocks.reborrow()
-    }
+    
 
-    /// Get padded tail block.
-    ///
-    /// For paddings with `P::TYPE = PadType::Reversible` it always returns `Some`.
-    #[inline(always)]
-    pub fn get_tail_block<'a>(&'a mut self) -> Option<InOut<'a, 'a, GenericArray<u8, BS>>> {
-        match self.tail_out.as_deref_mut() {
-            Some(out_block) => Some((&self.tail_in, out_block).into()),
-            None => None,
-        }
-    }
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
 
     /// Convert buffer into output slice.
     #[inline(always)]

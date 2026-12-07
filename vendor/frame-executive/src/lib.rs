@@ -170,11 +170,11 @@ impl TryRuntimeUpgradeConfig {
 
 }
 
-	/// Set which pallets' try_state hooks to execute.
-	pub fn with_try_state_select(mut self, try_state_select: TryStateSelect) -> Self { unreachable!() 
+	
 
 
-}
+
+
 }
 
 #[derive(PartialEq)]
@@ -436,10 +436,7 @@ where
 
 }
 
-	/// Logs the result of trying to decode the entire state.
-	fn log_decode_result(
-		res: Result<usize, alloc::vec::Vec<TryDecodeEntireStorageError>>,
-	) -> Result<(), TryRuntimeError> { unreachable!() 
+	
 
 
 
@@ -466,7 +463,10 @@ where
 
 
 
-}
+
+
+
+
 }
 
 /// Extension trait for [`OnInitialize`].

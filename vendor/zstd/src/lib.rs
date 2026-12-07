@@ -93,14 +93,14 @@ where
     assert_eq!(data, &end[..]);
 }
 
-#[cfg(test)]
-fn test_cycle_unwrap<F, G>(data: &[u8], f: F, g: G)
-where
-    F: Fn(&[u8]) -> io::Result<Vec<u8>>,
-    G: Fn(&[u8]) -> io::Result<Vec<u8>>,
-{
-    test_cycle(data, |data| f(data).unwrap(), |data| g(data).unwrap())
-}
+
+
+
+
+
+
+
+
 
 #[test]
 fn default_compression_level_in_range() {

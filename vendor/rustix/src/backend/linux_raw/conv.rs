@@ -51,12 +51,12 @@ use linux_raw_sys::general::__kernel_loff_t;
 #[cfg(feature = "net")]
 use linux_raw_sys::net::socklen_t;
 
-/// Convert `SYS_*` constants for socketcall.
-#[cfg(target_arch = "x86")]
-#[inline]
-pub(super) fn x86_sys<'a, Num: ArgNumber>(sys: u32) -> ArgReg<'a, Num> {
-    pass_usize(sys as usize)
-}
+
+
+
+
+
+
 
 /// Pass the "low" half of the endian-specific memory encoding of a `u64`, for
 /// 32-bit architectures.
@@ -665,11 +665,11 @@ impl<'a, Num: ArgNumber> From<Pid> for ArgReg<'a, Num> {
 }
 }
 
-#[cfg(feature = "process")]
-#[inline]
-pub(super) fn negative_pid<'a, Num: ArgNumber>(pid: Pid) -> ArgReg<'a, Num> { unreachable!() 
 
-}
+
+
+
+
 
 #[cfg(any(feature = "process", feature = "runtime"))]
 impl<'a, Num: ArgNumber> From<Signal> for ArgReg<'a, Num> {
@@ -856,17 +856,17 @@ pub(super) unsafe fn ret(raw: RetReg<R0>) -> io::Result<()> { unreachable!()
 
 }
 
-/// Convert a `usize` returned from a syscall that doesn't return on success.
-///
-/// # Safety
-///
-/// The caller must ensure that this is the return value of a syscall which
-/// doesn't return on success.
-#[cfg(any(feature = "event", feature = "runtime", feature = "system"))]
-#[inline]
-pub(super) unsafe fn ret_error(raw: RetReg<R0>) -> io::Errno { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
 
 /// Convert a `usize` returned from a syscall that effectively always returns
 /// `()`.

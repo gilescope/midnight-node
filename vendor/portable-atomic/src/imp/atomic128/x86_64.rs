@@ -357,12 +357,6 @@ unsafe fn atomic_load(src: *mut u128, _order: Ordering) -> u128 { unreachable!()
 
 }
 // See cmpxchg16b() for target_feature(enable).
-#[cfg_attr(
-    not(portable_atomic_no_cmpxchg16b_target_feature),
-    target_feature(enable = "cmpxchg16b")
-)]
-#[inline]
-unsafe fn _atomic_load_cmpxchg16b(src: *mut u128) -> u128 { unreachable!() 
 
 
 
@@ -410,7 +404,13 @@ unsafe fn _atomic_load_cmpxchg16b(src: *mut u128) -> u128 { unreachable!()
 
 
 
-}
+
+
+
+
+
+
+
 
 #[inline]
 unsafe fn atomic_store(dst: *mut u128, val: u128, order: Ordering) { unreachable!() 
@@ -491,18 +491,18 @@ unsafe fn atomic_store(dst: *mut u128, val: u128, order: Ordering) { unreachable
 
 }
 // See cmpxchg16b() for target_feature(enable).
-#[cfg_attr(
-    not(portable_atomic_no_cmpxchg16b_target_feature),
-    target_feature(enable = "cmpxchg16b")
-)]
-#[inline]
-unsafe fn _atomic_store_cmpxchg16b(dst: *mut u128, val: u128) { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
 
 #[inline]
 unsafe fn atomic_compare_exchange(

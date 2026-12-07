@@ -391,81 +391,81 @@ where
         })
     }
 
-    /// Akin to [`Repeat::fold`], but for containers that can reject an element.
-    ///
-    /// This stops before `n` when the parser returns [`ErrMode::Backtrack`][crate::error::ErrMode::Backtrack]. To instead chain an error up, see
-    /// [`cut_err`][crate::combinator::cut_err]. Additionally, if the fold function returns `None`, the parser will
-    /// stop and return an error.
-    ///
-    /// # Arguments
-    /// * `init` A function returning the initial value.
-    /// * `op` The function that combines a result of `f` with
-    ///   the current accumulator.
-    ///
-    /// <div class="warning">
-    ///
-    /// **Warning:** If the parser passed to [`repeat`] accepts empty inputs
-    /// (like `alpha0` or `digit0`), `verify_fold` will return an error,
-    /// to prevent going into an infinite loop.
-    ///
-    /// </div>
-    ///
-    /// # Example
-    ///
-    /// Guaranteeing that the input had unique elements:
-    /// ```rust
-    /// # use winnow::{error::ErrMode, error::Needed};
-    /// # use winnow::prelude::*;
-    /// use winnow::combinator::repeat;
-    /// use std::collections::HashSet;
-    ///
-    /// fn parser<'i>(s: &mut &'i str) -> ModalResult<HashSet<&'i str>> {
-    ///   repeat(
-    ///     0..,
-    ///     "abc"
-    ///   ).verify_fold(
-    ///     HashSet::new,
-    ///     |mut acc: HashSet<_>, item| {
-    ///       if acc.insert(item) {
-    ///          Some(acc)
-    ///       } else {
-    ///          None
-    ///       }
-    ///     }
-    ///   ).parse_next(s)
-    /// }
-    ///
-    /// assert_eq!(parser.parse_peek("abc"), Ok(("", HashSet::from(["abc"]))));
-    /// assert!(parser.parse_peek("abcabc").is_err());
-    /// assert_eq!(parser.parse_peek("abc123"), Ok(("123", HashSet::from(["abc"]))));
-    /// assert_eq!(parser.parse_peek("123123"), Ok(("123123", HashSet::from([]))));
-    /// assert_eq!(parser.parse_peek(""), Ok(("", HashSet::from([]))));
-    /// ```
-    #[inline(always)]
-    pub fn verify_fold<Init, Op, Result>(
-        mut self,
-        mut init: Init,
-        mut op: Op,
-    ) -> impl Parser<Input, Result, Error>
-    where
-        Init: FnMut() -> Result,
-        Op: FnMut(Result, Output) -> Option<Result>,
-    {
-        let Range {
-            start_inclusive,
-            end_inclusive,
-        } = self.occurrences;
-        trace("repeat_verify_fold", move |input: &mut Input| {
-            verify_fold_m_n(
-                start_inclusive,
-                end_inclusive.unwrap_or(usize::MAX),
-                &mut self.parser,
-                &mut init,
-                &mut op,
-                input,
-            )
-        })
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Akin to [`Repeat::fold`], but for containers that can error when an element is accumulated.
     ///
@@ -784,21 +784,6 @@ where
 
 }
 
-fn verify_fold_m_n<I, O, E, P, N, F, R>(
-    min: usize,
-    max: usize,
-    parse: &mut P,
-    init: &mut N,
-    fold: &mut F,
-    input: &mut I,
-) -> Result<R, E>
-where
-    I: Stream,
-    P: Parser<I, O, E>,
-    N: FnMut() -> R,
-    F: FnMut(R, O) -> Option<R>,
-    E: ParserError<I>,
-{ unreachable!() 
 
 
 
@@ -842,7 +827,22 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 fn try_fold_m_n<I, O, E, P, N, F, R, RE>(
     min: usize,

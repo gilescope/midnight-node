@@ -228,17 +228,17 @@ pub fn decode_vec(source: &[u8]) -> Result<alloc::vec::Vec<u8>, DecodeError> { u
 
 }
 
-#[cfg(feature = "alloc")]
-/// Decodes the `source` buffer into a vector with an arbitrary sentinel value.
-pub fn decode_vec_with_sentinel(
-    source: &[u8],
-    sentinel: u8,
-) -> Result<alloc::vec::Vec<u8>, DecodeError> { unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod tests {

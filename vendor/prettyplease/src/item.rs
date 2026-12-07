@@ -1693,7 +1693,7 @@ mod verbatim {
     }
 
     impl Printer {
-        pub fn flexible_item_const(&mut self, item: &FlexibleItemConst) { unreachable!() 
+        
 
 
 
@@ -1717,10 +1717,9 @@ mod verbatim {
 
 
 
-}
 
-        pub fn flexible_item_fn(&mut self, item: &FlexibleItemFn) { unreachable!() 
 
+        
 
 
 
@@ -1743,11 +1742,10 @@ mod verbatim {
 
 
 
-}
 
-        pub fn flexible_item_static(&mut self, item: &FlexibleItemStatic) { unreachable!() 
 
 
+        
 
 
 
@@ -1765,12 +1763,11 @@ mod verbatim {
 
 
 
-}
 
-        pub fn flexible_item_type(&mut self, item: &FlexibleItemType) { unreachable!() 
 
 
 
+        
 
 
 
@@ -1799,7 +1796,10 @@ mod verbatim {
 
 
 
-}
+
+
+
+
 
         pub fn safety(&mut self, safety: &Safety) { unreachable!() 
 

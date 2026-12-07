@@ -712,12 +712,12 @@ impl TryCurrentError {
         matches!(self.kind, TryCurrentErrorKind::NoContext)
     }
 
-    /// Returns true if the call failed because the Tokio context thread-local
-    /// had been destroyed. This can usually only happen if in the destructor of
-    /// other thread-locals.
-    pub fn is_thread_local_destroyed(&self) -> bool {
-        matches!(self.kind, TryCurrentErrorKind::ThreadLocalDestroyed)
-    }
+    
+
+
+
+
+
 }
 
 enum TryCurrentErrorKind {

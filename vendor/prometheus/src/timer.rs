@@ -4,8 +4,8 @@ use std::time::{Duration, Instant};
 
 use lazy_static::lazy_static;
 
-/// Milliseconds since ANCHOR.
-static RECENT: AtomicU64 = AtomicU64::new(0);
+
+
 lazy_static! {
     static ref ANCHOR: Instant = Instant::now();
 }

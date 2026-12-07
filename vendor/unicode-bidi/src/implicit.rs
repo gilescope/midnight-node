@@ -256,18 +256,6 @@ type BracketPairVec = SmallVec<[BracketPair; 8]>;
 #[cfg(not(feature = "smallvec"))]
 type BracketPairVec = Vec<BracketPair>;
 
-/// 3.3.5 Resolving Neutral Types
-///
-/// <http://www.unicode.org/reports/tr9/#Resolving_Neutral_Types>
-#[cfg_attr(feature = "flame_it", flamer::flame)]
-pub fn resolve_neutral<'a, D: BidiDataSource, T: TextSource<'a> + ?Sized>(
-    text: &'a T,
-    data_source: &D,
-    sequence: &IsolatingRunSequence,
-    levels: &[Level],
-    original_classes: &[BidiClass],
-    processing_classes: &mut [BidiClass],
-) { unreachable!() 
 
 
 
@@ -483,7 +471,19 @@ pub fn resolve_neutral<'a, D: BidiDataSource, T: TextSource<'a> + ?Sized>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 struct BracketPair {
     /// The text-relative index of the opening bracket.
@@ -496,13 +496,6 @@ struct BracketPair {
     end_run: usize,
 }
 
-/// 3.3.6 Resolving Implicit Levels
-///
-/// Returns the maximum embedding level in the paragraph.
-///
-/// <http://www.unicode.org/reports/tr9/#Resolving_Implicit_Levels>
-#[cfg_attr(feature = "flame_it", flamer::flame)]
-pub fn resolve_levels(processing_classes: &[BidiClass], levels: &mut [Level]) -> Level { unreachable!() 
 
 
 
@@ -518,5 +511,12 @@ pub fn resolve_levels(processing_classes: &[BidiClass], levels: &mut [Level]) ->
 
 
 
-}
+
+
+
+
+
+
+
+
 

@@ -871,8 +871,7 @@ impl<I: ToOwned, C> TreeError<&I, C> {
 
 #[cfg(feature = "std")]
 impl<I, C> TreeError<I, C> {
-    /// Translate the input type
-    pub fn map_input<I2, O: Clone + Fn(I) -> I2>(self, op: O) -> TreeError<I2, C> { unreachable!() 
+    
 
 
 
@@ -901,12 +900,10 @@ impl<I, C> TreeError<I, C> {
 
 
 
-}
-
-    fn append_frame(self, frame: TreeErrorFrame<I, C>) -> Self { unreachable!() 
 
 
 
+    
 
 
 
@@ -914,7 +911,10 @@ impl<I, C> TreeError<I, C> {
 
 
 
-}
+
+
+
+
 }
 
 #[cfg(feature = "std")]
@@ -1083,8 +1083,6 @@ impl<I: fmt::Debug + fmt::Display + Sync + Send + 'static, C: fmt::Display + fmt
 {
 }
 
-#[cfg(feature = "std")]
-fn abbreviate(input: String) -> String { unreachable!() 
 
 
 
@@ -1104,7 +1102,9 @@ fn abbreviate(input: String) -> String { unreachable!()
 
 
 
-}
+
+
+
 
 #[cfg(feature = "std")]
 impl<I: fmt::Display, C: fmt::Display> fmt::Display for TreeError<I, C> {
@@ -1153,11 +1153,11 @@ impl<I: AsBStr, E> ParseError<I, E> {
 }
 
 
-/// Taken from `core::num`
-const fn is_utf8_char_boundary(b: u8) -> bool {
-    // This is bit magic equivalent to: b < 128 || b >= 192
-    (b as i8) >= -0x40
-}
+
+
+
+
+
 
 impl<I, E> core::fmt::Display for ParseError<I, E>
 where

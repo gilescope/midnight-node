@@ -30,14 +30,14 @@ pub type FlattenUnordered<St> = FlattenUnorderedWithFlowController<St, ()>;
 /// There is nothing to poll and stream isn't being polled/waking/woken at the moment.
 const NONE: u8 = 0;
 
-/// Inner streams need to be polled.
-const NEED_TO_POLL_INNER_STREAMS: u8 = 1;
 
-/// The base stream needs to be polled.
-const NEED_TO_POLL_STREAM: u8 = 0b10;
 
-/// Both base stream and inner streams need to be polled.
-const NEED_TO_POLL_ALL: u8 = NEED_TO_POLL_INNER_STREAMS | NEED_TO_POLL_STREAM;
+
+
+
+
+
+
 
 /// The current stream is being polled at the moment.
 const POLLING: u8 = 0b100;
@@ -60,23 +60,23 @@ impl SharedPollState {
 
 }
 
-    /// Attempts to start polling, returning stored state in case of success.
-    /// Returns `None` if either waker is waking at the moment.
-    fn start_polling(&self) -> Option<(u8, PollStateBomb<'_, impl FnOnce(&Self) -> u8>)> {
-        let value = self
-            .state
-            .fetch_update(Ordering::SeqCst, Ordering::SeqCst, |value| {
-                if value & WAKING == NONE {
-                    Some(POLLING)
-                } else {
-                    None
-                }
-            })
-            .ok()?;
-        let bomb = PollStateBomb::new(self, Self::reset);
+    
 
-        Some((value, bomb))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Attempts to start the waking process and performs bitwise or with the given value.
     ///

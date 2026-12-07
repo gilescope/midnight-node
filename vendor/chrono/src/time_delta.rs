@@ -283,11 +283,11 @@ impl TimeDelta {
         TimeDelta { secs, nanos: nanos as i32 }
     }
 
-    /// Returns the total number of whole weeks in the `TimeDelta`.
-    #[inline]
-    pub const fn num_weeks(&self) -> i64 {
-        self.num_days() / 7
-    }
+    
+
+
+
+
 
     /// Returns the total number of whole days in the `TimeDelta`.
     #[inline]
@@ -295,17 +295,17 @@ impl TimeDelta {
         self.num_seconds() / SECS_PER_DAY
     }
 
-    /// Returns the total number of whole hours in the `TimeDelta`.
-    #[inline]
-    pub const fn num_hours(&self) -> i64 {
-        self.num_seconds() / SECS_PER_HOUR
-    }
+    
 
-    /// Returns the total number of whole minutes in the `TimeDelta`.
-    #[inline]
-    pub const fn num_minutes(&self) -> i64 {
-        self.num_seconds() / SECS_PER_MINUTE
-    }
+
+
+
+
+    
+
+
+
+
 
     /// Returns the total number of whole seconds in the `TimeDelta`.
     pub const fn num_seconds(&self) -> i64 {

@@ -426,29 +426,29 @@ impl Choice {
         core::hint::black_box(self.0)
     }
 
-    /// DEPRECATED: previously a workaround to allow `const fn` boolean support on Rust 1.85.
-    ///
-    /// Use [`Choice::to_bool`] instead.
-    ///
-    /// <div class = "warning">
-    /// <b>Security Warning</b>
-    ///
-    /// See the security warnings for [`Choice::to_bool`].
-    /// </div>
-    #[deprecated(since = "0.4.3", note = "use `Choice::to_bool` instead")]
-    #[must_use]
-    pub const fn to_bool_vartime(self) -> bool {
-        self.to_bool()
-    }
+    
 
-    /// DEPRECATED: previously a workaround to allow `const fn` boolean support on Rust 1.85.
-    ///
-    /// Use [`Choice::to_u8`] instead.
-    #[deprecated(since = "0.4.3", note = "use `Choice::to_u8` instead")]
-    #[must_use]
-    pub const fn to_u8_vartime(self) -> u8 {
-        self.to_u8()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
 
     /// Create a `u8` bitmask.
     ///

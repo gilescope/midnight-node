@@ -850,33 +850,19 @@ pub(crate) mod hazmat {
 
 }
 
-    /// Perform a bitslice operation, loading a single block.
-    fn bitslice_block(block: &Block) -> State { unreachable!() 
-
-
-
-}
-
-    /// Perform an inverse bitslice operation, extracting a single block.
-    fn inv_bitslice_block(block: &mut Block, state: &State) { unreachable!() 
-
-}
-
-    /// AES cipher (encrypt) round function.
-    #[inline]
-    pub(crate) fn cipher_round(block: &mut Block, round_key: &Block) { unreachable!() 
+    
 
 
 
 
 
 
+    
 
-}
 
-    /// AES cipher (encrypt) round function: parallel version.
-    #[inline]
-    pub(crate) fn cipher_round_par(blocks: &mut Block8, round_keys: &Block8) { unreachable!() 
+
+
+    
 
 
 
@@ -888,27 +874,7 @@ pub(crate) mod hazmat {
 
 
 
-
-
-
-}
-
-    /// AES cipher (encrypt) round function.
-    #[inline]
-    pub(crate) fn equiv_inv_cipher_round(block: &mut Block, round_key: &Block) { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// AES cipher (encrypt) round function: parallel version.
-    #[inline]
-    pub(crate) fn equiv_inv_cipher_round_par(blocks: &mut Block8, round_keys: &Block8) { unreachable!() 
+    
 
 
 
@@ -923,21 +889,55 @@ pub(crate) mod hazmat {
 
 
 
-}
-
-    /// AES mix columns function.
-    #[inline]
-    pub(crate) fn mix_columns(block: &mut Block) { unreachable!() 
 
 
 
-}
 
-    /// AES inverse mix columns function.
-    #[inline]
-    pub(crate) fn inv_mix_columns(block: &mut Block) { unreachable!() 
+    
 
 
 
-}
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
 }

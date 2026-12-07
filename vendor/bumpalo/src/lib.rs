@@ -462,7 +462,7 @@ pub(crate) fn round_mut_ptr_down_to(ptr: *mut u8, divisor: usize) -> *mut u8 { u
 // okay if this is smaller than the real page size in practice. It isn't worth
 // the portability concerns and lack of const propagation that dynamically
 // looking up the actual page size implies.
-const TYPICAL_PAGE_SIZE: usize = 0x1000;
+
 
 // We only support alignments of up to 16 bytes for iter_allocated_chunks.
 const SUPPORTED_ITER_ALIGNMENT: usize = 16;
@@ -471,9 +471,9 @@ const FOOTER_SIZE: usize = mem::size_of::<ChunkFooter>();
 
 // Assert that `ChunkFooter` is at most the supported alignment. This will give a
 // compile time error if it is not the case
-const _FOOTER_ALIGN_ASSERTION: () = {
-    assert!(mem::align_of::<ChunkFooter>() <= CHUNK_ALIGN);
-};
+
+
+
 
 // Maximum typical overhead per allocation imposed by allocators.
 const MALLOC_OVERHEAD: usize = 16;
@@ -1217,57 +1217,57 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
         }
     }
 
-    /// Allocates a new slice of size `len` into this `Bump` and returns an
-    /// exclusive reference to the copy, failing if the closure return an Err.
-    ///
-    /// The elements of the slice are initialized using the supplied closure.
-    /// The closure argument is the position in the slice.
-    ///
-    /// ## Panics
-    ///
-    /// Panics if reserving space for the slice fails.
-    ///
-    /// ## Example
-    ///
-    /// ```
-    /// let bump = bumpalo::Bump::new();
-    /// let x: Result<&mut [usize], ()> = bump.alloc_slice_try_fill_with(5, |i| Ok(5 * i));
-    /// assert_eq!(x, Ok(bump.alloc_slice_copy(&[0, 5, 10, 15, 20])));
-    /// ```
-    ///
-    /// ```
-    /// let bump = bumpalo::Bump::new();
-    /// let x: Result<&mut [usize], ()> = bump.alloc_slice_try_fill_with(
-    ///    5,
-    ///    |n| if n == 2 { Err(()) } else { Ok(n) }
-    /// );
-    /// assert_eq!(x, Err(()));
-    /// ```
-    #[inline(always)]
-    pub fn alloc_slice_try_fill_with<T, F, E>(&self, len: usize, mut f: F) -> Result<&mut [T], E>
-    where
-        F: FnMut(usize) -> Result<T, E>,
-    {
-        let layout = Layout::array::<T>(len).unwrap_or_else(|_| oom());
-        let base_ptr = self.alloc_layout(layout);
-        let dst = base_ptr.cast::<T>();
+    
 
-        unsafe {
-            for i in 0..len {
-                match f(i) {
-                    Ok(el) => ptr::write(dst.as_ptr().add(i), el),
-                    Err(e) => {
-                        self.dealloc(base_ptr, layout);
-                        return Err(e);
-                    }
-                }
-            }
 
-            let result = slice::from_raw_parts_mut(dst.as_ptr(), len);
-            debug_assert_eq!(Layout::for_value(result), layout);
-            Ok(result)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Allocates a new slice of size `len` into this `Bump` and returns an
     /// exclusive reference to the copy.
@@ -1405,44 +1405,44 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
         })
     }
 
-    /// Allocates a new slice of size `len` slice into this `Bump` and return an
-    /// exclusive reference to the copy, failing if the iterator returns an Err.
-    ///
-    /// The elements are initialized using the supplied iterator.
-    ///
-    /// ## Panics
-    ///
-    /// Panics if reserving space for the slice fails, or if the supplied
-    /// iterator returns fewer elements than it promised.
-    ///
-    /// ## Examples
-    ///
-    /// ```
-    /// let bump = bumpalo::Bump::new();
-    /// let x: Result<&mut [i32], ()> = bump.alloc_slice_try_fill_iter(
-    ///    [2, 3, 5].iter().cloned().map(|i| Ok(i * i))
-    /// );
-    /// assert_eq!(x, Ok(bump.alloc_slice_copy(&[4, 9, 25])));
-    /// ```
-    ///
-    /// ```
-    /// let bump = bumpalo::Bump::new();
-    /// let x: Result<&mut [i32], ()> = bump.alloc_slice_try_fill_iter(
-    ///    [Ok(2), Err(()), Ok(5)].iter().cloned()
-    /// );
-    /// assert_eq!(x, Err(()));
-    /// ```
-    #[inline(always)]
-    pub fn alloc_slice_try_fill_iter<T, I, E>(&self, iter: I) -> Result<&mut [T], E>
-    where
-        I: IntoIterator<Item = Result<T, E>>,
-        I::IntoIter: ExactSizeIterator,
-    {
-        let mut iter = iter.into_iter();
-        self.alloc_slice_try_fill_with(iter.len(), |_| {
-            iter.next().expect("Iterator supplied too few elements")
-        })
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Allocates a new slice of size `iter.len()` slice into this `Bump` and return an
     /// exclusive reference to the copy. Does not panic on failure.
@@ -1834,16 +1834,16 @@ unsafe impl<'a, const MIN_ALIGN: usize> alloc::Alloc for &'a Bump<MIN_ALIGN> {
 }
 }
 
-/// This function tests that Bump isn't Sync.
-/// ```compile_fail
-/// use bumpalo::Bump;
-/// fn _requires_sync<T: Sync>(_value: T) {}
-/// fn _bump_not_sync(b: Bump) {
-///    _requires_sync(b);
-/// }
-/// ```
-#[cfg(doctest)]
-fn _doctest_only() {}
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(any(feature = "allocator_api", feature = "allocator-api2"))]
 unsafe impl<'a, const MIN_ALIGN: usize> Allocator for &'a Bump<MIN_ALIGN> {

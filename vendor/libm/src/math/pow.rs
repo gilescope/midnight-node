@@ -62,7 +62,7 @@ use super::{fabs, get_high_word, scalbn, sqrt, with_set_high_word, with_set_low_
 const BP: [f64; 2] = [1.0, 1.5];
 const DP_H: [f64; 2] = [0.0, 5.84962487220764160156e-01]; /* 0x3fe2b803_40000000 */
 const DP_L: [f64; 2] = [0.0, 1.35003920212974897128e-08]; /* 0x3E4CFDEB, 0x43CFD006 */
-const TWO53: f64 = 9007199254740992.0; /* 0x43400000_00000000 */
+ /* 0x43400000_00000000 */
 const HUGE: f64 = 1.0e300;
 const TINY: f64 = 1.0e-300;
 

@@ -22,8 +22,8 @@ weights::Weight
 ;
 use sp_io::hashing::twox_128;
 
-/// The old prefix.
-pub const OLD_PREFIX: &[u8] = b"GrandpaFinality";
+
+
 
 /// Migrate the entire storage of this pallet to a new prefix.
 ///

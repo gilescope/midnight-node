@@ -485,48 +485,48 @@ mod len_of {
     where
         T: KnownLayout,
     {
-        /// Returns `None` if `meta` is greater than `t`'s metadata.
-        #[inline(always)]
-        pub(crate) fn new_in_bounds(t: &T, meta: usize) -> Option<Self>
-        where
-            T: KnownLayout<PointerMetadata = usize>,
-        {
-            if meta <= Ptr::from_ref(t).len() {
-                // SAFETY: We have checked that `meta` is not greater than `t`'s
-                // metadata, which, by invariant on `&T`, addresses no more than
-                // `isize::MAX` bytes [1][2].
-                //
-                // [1] Per https://doc.rust-lang.org/1.85.0/std/primitive.reference.html#safety:
-                //
-                //    For all types, `T: ?Sized`, and for all `t: &T` or `t:
-                //    &mut T`, when such values cross an API boundary, the
-                //    following invariants must generally be upheld:
-                //
-                //    * `t` is non-null
-                //    * `t` is aligned to `align_of_val(t)`
-                //    * if `size_of_val(t) > 0`, then `t` is dereferenceable for
-                //      `size_of_val(t)` many bytes
-                //
-                //    If `t` points at address `a`, being "dereferenceable" for
-                //    N bytes means that the memory range `[a, a + N)` is all
-                //    contained within a single allocated object.
-                //
-                // [2] Per https://doc.rust-lang.org/1.85.0/std/ptr/index.html#allocated-object:
-                //
-                //    For any allocated object with `base` address, `size`, and
-                //    a set of `addresses`, the following are guaranteed:
-                //    - For all addresses `a` in `addresses`, `a` is in the
-                //      range `base .. (base + size)` (note that this requires
-                //      `a < base + size`, not `a <= base + size`)
-                //    - `base` is not equal to [`null()`] (i.e., the address
-                //      with the numerical value 0)
-                //    - `base + size <= usize::MAX`
-                //    - `size <= isize::MAX`
-                Some(unsafe { Self::new_unchecked(meta) })
-            } else {
-                None
-            }
-        }
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         /// # Safety
         ///

@@ -97,16 +97,16 @@ pub(in super::super) fn maj<W: Word>(x: W, y: W, z: W) -> W {
 }
 
 // FIPS 180-4 {4.1.2, 4.1.3}
-#[inline(always)]
-fn SIGMA_0<S: Sha2>(x: S) -> S {
-    x.rotr(S::BIG_SIGMA_0.0) ^ x.rotr(S::BIG_SIGMA_0.1) ^ x.rotr(S::BIG_SIGMA_0.2)
-}
+
+
+
+
 
 // FIPS 180-4 {4.1.2, 4.1.3}
-#[inline(always)]
-fn SIGMA_1<S: Sha2>(x: S) -> S {
-    x.rotr(S::BIG_SIGMA_1.0) ^ x.rotr(S::BIG_SIGMA_1.1) ^ x.rotr(S::BIG_SIGMA_1.2)
-}
+
+
+
+
 
 // FIPS 180-4 {4.1.2, 4.1.3}
 #[inline(always)]

@@ -233,17 +233,17 @@ impl<const OPCODE: Opcode> IntegerSetter<OPCODE> {
         Self { value: value as _ }
     }
 
-    /// Create a new integer `Ioctl` helper containing a `*mut c_void`.
-    ///
-    /// # Safety
-    ///
-    ///  - `OPCODE` must provide a valid opcode.
-    ///  - For this opcode, it must expect an integer.
-    ///  - The integer is in the valid range for this opcode.
-    #[inline]
-    pub const unsafe fn new_pointer(value: *mut c::c_void) -> Self {
-        Self { value }
-    }
+    
+
+
+
+
+
+
+
+
+
+
 }
 
 unsafe impl<const OPCODE: Opcode> Ioctl for IntegerSetter<OPCODE> {

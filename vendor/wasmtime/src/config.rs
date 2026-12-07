@@ -183,15 +183,7 @@ impl CompilerConfig {
 
 }
 
-    /// Ensures that the key is not set or equals to the given value.
-    /// If the key is not set, it will be set to the given value.
-    ///
-    /// # Returns
-    ///
-    /// Returns true if successfully set or already had the given setting
-    /// value, or false if the setting was explicitly set to something
-    /// else previously.
-    fn ensure_setting_unset_or_given(&mut self, k: &str, v: &str) -> bool { unreachable!() 
+    
 
 
 
@@ -200,7 +192,15 @@ impl CompilerConfig {
 
 
 
-}
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(any(feature = "cranelift", feature = "winch"))]
@@ -282,16 +282,16 @@ impl Config {
     }
 
 
-    /// Enables the incremental compilation cache in Cranelift, using the provided `CacheStore`
-    /// backend for storage.
-    #[cfg(all(feature = "incremental-cache", feature = "cranelift"))]
-    pub fn enable_incremental_compilation(
-        &mut self,
-        cache_store: Arc<dyn CacheStore>,
-    ) -> Result<&mut Self> { unreachable!() 
+    
 
 
-}
+
+
+
+
+
+
+
 
     /// Whether or not to enable support for asynchronous functions in Wasmtime.
     ///
@@ -777,91 +777,91 @@ impl Config {
     }
 
 
-    /// Configures whether the WebAssembly component-model [proposal] will
-    /// be enabled for compilation.
-    ///
-    /// This flag can be used to blanket disable all components within Wasmtime.
-    /// Otherwise usage of components requires statically using
-    /// [`Component`](crate::component::Component) instead of
-    /// [`Module`](crate::Module) for example anyway.
-    ///
-    /// The default value for this option is whether the `component-model`
-    /// crate feature of Wasmtime is enabled or not. By default this crate
-    /// feature is enabled.
-    ///
-    /// [proposal]: https://github.com/webassembly/component-model
-    #[cfg(feature = "component-model")]
-    pub fn wasm_component_model(&mut self, enable: bool) -> &mut Self { unreachable!() 
+    
 
 
-}
-
-    /// Configures whether components support the async ABI [proposal] for
-    /// lifting and lowering functions, as well as `stream`, `future`, and
-    /// `error-context` types.
-    ///
-    /// Please note that Wasmtime's support for this feature is _very_
-    /// incomplete.
-    ///
-    /// [proposal]:
-    ///     https://github.com/WebAssembly/component-model/blob/main/design/mvp/Async.md
-    #[cfg(feature = "component-model-async")]
-    pub fn wasm_component_model_async(&mut self, enable: bool) -> &mut Self { unreachable!() 
 
 
-}
-
-    /// This corresponds to the 🚝 emoji in the component model specification.
-    ///
-    /// Please note that Wasmtime's support for this feature is _very_
-    /// incomplete.
-    ///
-    /// [proposal]:
-    ///     https://github.com/WebAssembly/component-model/blob/main/design/mvp/Async.md
-    #[cfg(feature = "component-model-async")]
-    pub fn wasm_component_model_async_builtins(&mut self, enable: bool) -> &mut Self { unreachable!() 
 
 
-}
-
-    /// This corresponds to the 🚟 emoji in the component model specification.
-    ///
-    /// Please note that Wasmtime's support for this feature is _very_
-    /// incomplete.
-    ///
-    /// [proposal]: https://github.com/WebAssembly/component-model/blob/main/design/mvp/Async.md
-    #[cfg(feature = "component-model-async")]
-    pub fn wasm_component_model_async_stackful(&mut self, enable: bool) -> &mut Self { unreachable!() 
 
 
-}
-
-    /// This corresponds to the 📝 emoji in the component model specification.
-    ///
-    /// Please note that Wasmtime's support for this feature is _very_
-    /// incomplete.
-    ///
-    /// [proposal]: https://github.com/WebAssembly/component-model/blob/main/design/mvp/Async.md
-    #[cfg(feature = "component-model")]
-    pub fn wasm_component_model_error_context(&mut self, enable: bool) -> &mut Self { unreachable!() 
 
 
-}
-
-    /// Configures whether the [GC extension to the component-model
-    /// proposal][proposal] is enabled or not.
-    ///
-    /// This corresponds to the 🛸 emoji in the component model specification.
-    ///
-    /// Please note that Wasmtime's support for this feature is _very_
-    /// incomplete.
-    ///
-    /// [proposal]: https://github.com/WebAssembly/component-model/issues/525
-    #[cfg(feature = "component-model")]
-    pub fn wasm_component_model_gc(&mut self, enable: bool) -> &mut Self { unreachable!() 
 
 
-}
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -929,17 +929,7 @@ impl Config {
 
 }
 
-    /// Configures the regalloc algorithm used by the Cranelift code generator.
-    ///
-    /// Cranelift can select any of several register allocator algorithms. Each
-    /// of these algorithms generates correct code, but they represent different
-    /// tradeoffs between compile speed (how expensive the compilation process
-    /// is) and run-time speed (how fast the generated code runs).
-    /// For more information see the documentation of [`RegallocAlgorithm`].
-    ///
-    /// The default value for this is `RegallocAlgorithm::Backtracking`.
-    #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub fn cranelift_regalloc_algorithm(&mut self, algo: RegallocAlgorithm) -> &mut Self { unreachable!() 
+    
 
 
 
@@ -947,7 +937,17 @@ impl Config {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
     /// Configures whether Cranelift should perform a NaN-canonicalization pass.
     ///
@@ -971,76 +971,76 @@ impl Config {
 
 }
 
-    /// Controls whether proof-carrying code (PCC) is used to validate
-    /// lowering of Wasm sandbox checks.
-    ///
-    /// Proof-carrying code carries "facts" about program values from
-    /// the IR all the way to machine code, and checks those facts
-    /// against known machine-instruction semantics. This guards
-    /// against bugs in instruction lowering that might create holes
-    /// in the Wasm sandbox.
-    ///
-    /// PCC is designed to be fast: it does not require complex
-    /// solvers or logic engines to verify, but only a linear pass
-    /// over a trail of "breadcrumbs" or facts at each intermediate
-    /// value. Thus, it is appropriate to enable in production.
-    #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub fn cranelift_pcc(&mut self, enable: bool) -> &mut Self { unreachable!() 
+    
 
 
 
 
 
-}
-
-    /// Allows setting a Cranelift boolean flag or preset. This allows
-    /// fine-tuning of Cranelift settings.
-    ///
-    /// Since Cranelift flags may be unstable, this method should not be considered to be stable
-    /// either; other `Config` functions should be preferred for stability.
-    ///
-    /// # Safety
-    ///
-    /// This is marked as unsafe, because setting the wrong flag might break invariants,
-    /// resulting in execution hazards.
-    ///
-    /// # Errors
-    ///
-    /// The validation of the flags are deferred until the engine is being built, and thus may
-    /// cause `Engine::new` fail if the flag's name does not exist, or the value is not appropriate
-    /// for the flag type.
-    #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub unsafe fn cranelift_flag_enable(&mut self, flag: &str) -> &mut Self { unreachable!() 
-
-
-}
-
-    /// Allows settings another Cranelift flag defined by a flag name and value. This allows
-    /// fine-tuning of Cranelift settings.
-    ///
-    /// Since Cranelift flags may be unstable, this method should not be considered to be stable
-    /// either; other `Config` functions should be preferred for stability.
-    ///
-    /// # Safety
-    ///
-    /// This is marked as unsafe, because setting the wrong flag might break invariants,
-    /// resulting in execution hazards.
-    ///
-    /// # Errors
-    ///
-    /// The validation of the flags are deferred until the engine is being built, and thus may
-    /// cause `Engine::new` fail if the flag's name does not exist, or incompatible with other
-    /// settings.
-    ///
-    /// For example, feature `wasm_backtrace` will set `unwind_info` to `true`, but if it's
-    /// manually set to false then it will fail.
-    #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub unsafe fn cranelift_flag_set(&mut self, name: &str, value: &str) -> &mut Self { unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Set a custom [`Cache`].
     ///
@@ -1063,52 +1063,52 @@ impl Config {
 
 }
 
-    /// Sets a custom memory creator.
-    ///
-    /// Custom memory creators are used when creating host `Memory` objects or when
-    /// creating instance linear memories for the on-demand instance allocation strategy.
-    #[cfg(feature = "runtime")]
-    pub fn with_host_memory(&mut self, mem_creator: Arc<dyn MemoryCreator>) -> &mut Self { unreachable!() 
+    
 
 
-}
-
-    /// Sets a custom stack creator.
-    ///
-    /// Custom memory creators are used when creating creating async instance stacks for
-    /// the on-demand instance allocation strategy.
-    #[cfg(feature = "async")]
-    pub fn with_host_stack(&mut self, stack_creator: Arc<dyn StackCreator>) -> &mut Self { unreachable!() 
 
 
-}
-
-    /// Sets a custom executable-memory publisher.
-    ///
-    /// Custom executable-memory publishers are hooks that allow
-    /// Wasmtime to make certain regions of memory executable when
-    /// loading precompiled modules or compiling new modules
-    /// in-process. In most modern operating systems, memory allocated
-    /// for heap usage is readable and writable by default but not
-    /// executable. To jump to machine code stored in that memory, we
-    /// need to make it executable. For security reasons, we usually
-    /// also make it read-only at the same time, so the executing code
-    /// can't be modified later.
-    ///
-    /// By default, Wasmtime will use the appropriate system calls on
-    /// the host platform for this work. However, it also allows
-    /// plugging in a custom implementation via this configuration
-    /// option. This may be useful on custom or `no_std` platforms,
-    /// for example, especially where virtual memory is not otherwise
-    /// used by Wasmtime (no `signals-and-traps` feature).
-    #[cfg(feature = "runtime")]
-    pub fn with_custom_code_memory(
-        &mut self,
-        custom_code_memory: Option<Arc<dyn CustomCodeMemory>>,
-    ) -> &mut Self { unreachable!() 
 
 
-}
+
+
+
+    
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Sets the instance allocation strategy to use.
     ///
@@ -1756,12 +1756,12 @@ impl Config {
 
 }
 
-    /// Enables clif output when compiling a WebAssembly module.
-    #[cfg(any(feature = "cranelift", feature = "winch"))]
-    pub fn emit_clif(&mut self, path: &Path) -> &mut Self { unreachable!() 
+    
 
 
-}
+
+
+
 
 
 
@@ -2607,16 +2607,16 @@ impl PoolingAllocationConfig {
 
 }
 
-    /// Check if memory protection keys (MPK) are available on the current host.
-    ///
-    /// This is a convenience method for determining MPK availability using the
-    /// same method that [`MpkEnabled::Auto`] does. See
-    /// [`PoolingAllocationConfig::memory_protection_keys`] for more
-    /// information.
-    #[cfg(feature = "memory-protection-keys")]
-    pub fn are_memory_protection_keys_available() -> bool { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
+
 
     /// The maximum number of concurrent GC heaps supported (default is `1000`).
     ///

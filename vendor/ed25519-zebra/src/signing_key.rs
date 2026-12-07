@@ -1,10 +1,10 @@
 #[cfg(feature = "pkcs8")]
 const OID: ObjectIdentifier = ObjectIdentifier::new_unwrap("1.3.101.112"); // RFC 8410
-#[cfg(feature = "pkcs8")]
-const ALGORITHM_ID: AlgorithmIdentifierRef = AlgorithmIdentifierRef {
-    oid: OID,
-    parameters: None,
-};
+
+
+
+
+
 
 use crate::Error;
 #[cfg(all(feature = "pem", feature = "pkcs8"))]
@@ -347,10 +347,7 @@ impl SigningKey {
 
 }
 
-    /// Serialize [`SigningKey`] to an ASN.1 DER-encoded secret document. Note that this
-    /// will generate a v1 (RFC 5958) DER encoding without a public key.
-    #[cfg(feature = "pkcs8")]
-    pub fn to_pkcs8_der_v1(&self) -> pkcs8::Result<SecretDocument> { unreachable!() 
+    
 
 
 
@@ -358,16 +355,19 @@ impl SigningKey {
 
 
 
-}
-
-    /// Serialize [`SigningKey`] as a PEM-encoded PKCS#8 string. Note that this
-    /// will generate a v1 (RFC 5958) PEM encoding without a public key.
-    #[cfg(all(feature = "pem", feature = "pkcs8"))]
-    pub fn to_pkcs8_pem_v1(
-        &self,
-        line_ending: LineEnding,
-    ) -> Result<Zeroizing<String>, pkcs8::Error> { unreachable!() 
 
 
-}
+
+
+
+    
+
+
+
+
+
+
+
+
+
 }

@@ -231,14 +231,14 @@ fn parse(section: &[u8]) -> Option<(&[U32Bytes<LittleEndian>], &[u8])> {
     Some((offsets, traps))
 }
 
-/// Returns an iterator over all of the traps encoded in `section`, which should
-/// have been produced by `TrapEncodingBuilder`.
-pub fn iterate_traps(section: &[u8]) -> Option<impl Iterator<Item = (u32, Trap)> + '_> {
-    let (offsets, traps) = parse(section)?;
-    Some(
-        offsets
-            .iter()
-            .zip(traps)
-            .map(|(offset, trap)| (offset.get(LittleEndian), Trap::from_u8(*trap).unwrap())),
-    )
-}
+
+
+
+
+
+
+
+
+
+
+

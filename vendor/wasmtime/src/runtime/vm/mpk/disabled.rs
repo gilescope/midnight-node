@@ -17,10 +17,10 @@ pub fn keys(_: usize) -> &'static [ProtectionKey] {
 #[cfg(any(feature = "async", feature = "pooling-allocator"))]
 pub fn allow(_: ProtectionMask) {}
 
-#[cfg(feature = "async")]
-pub fn current_mask() -> ProtectionMask { unreachable!() 
 
-}
+
+
+
 
 #[derive(Clone, Copy, Debug)]
 pub enum ProtectionKey {}

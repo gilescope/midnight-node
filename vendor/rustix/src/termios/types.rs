@@ -1213,27 +1213,27 @@ impl SpecialCodeIndex {
     /// `VEOL2`
     pub const VEOL2: Self = Self(c::VEOL2 as usize);
 
-    /// `VSWTCH`
-    #[cfg(any(solarish, target_os = "haiku", target_os = "nto"))]
-    pub const VSWTCH: Self = Self(c::VSWTCH as usize);
+    
 
-    /// `VDSUSP`
-    #[cfg(any(
-        bsd,
-        solarish,
-        target_os = "aix",
-        target_os = "hurd",
-        target_os = "nto"
-    ))]
-    pub const VDSUSP: Self = Self(c::VDSUSP as usize);
 
-    /// `VSTATUS`
-    #[cfg(any(bsd, target_os = "hurd", target_os = "illumos"))]
-    pub const VSTATUS: Self = Self(c::VSTATUS as usize);
 
-    /// `VERASE2`
-    #[cfg(any(freebsdlike, target_os = "illumos"))]
-    pub const VERASE2: Self = Self(c::VERASE2 as usize);
+    
+
+
+
+
+
+
+
+
+
+    
+
+
+
+    
+
+
 }
 
 impl core::fmt::Debug for SpecialCodeIndex {

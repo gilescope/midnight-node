@@ -852,25 +852,25 @@ impl U256 {
         unsafe { result.assume_init() }
     }
 
-    /// Wrapping (modular) addition with a signed integer. Computes
-    /// `self + rhs`, wrapping around at the boundary of the type.
-    ///
-    /// # Examples
-    ///
-    /// Basic usage:
-    ///
-    /// ```
-    /// # use ethnum::{I256, U256};
-    /// assert_eq!(U256::new(1).wrapping_add_signed(I256::new(2)), U256::new(3));
-    /// assert_eq!(U256::new(1).wrapping_add_signed(I256::new(-2)), U256::MAX);
-    /// assert_eq!((U256::MAX - 2).wrapping_add_signed(I256::new(4)), U256::new(1));
-    /// ```
-    #[must_use = "this returns the result of the operation, \
-                    without modifying the original"]
-    #[inline]
-    pub fn wrapping_add_signed(self, rhs: I256) -> Self {
-        self.wrapping_add(rhs.as_u256())
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Wrapping (modular) subtraction. Computes `self - rhs`, wrapping around
     /// at the boundary of the type.

@@ -137,16 +137,16 @@ impl DecommitQueue {
         self.tables.push((allocation_index, table));
     }
 
-    /// Push a stack into the queue.
-    ///
-    /// # Safety
-    ///
-    /// This stack should not be in use, and its decommit regions must have
-    /// already been enqueued via `self.enqueue_raw`.
-    #[cfg(feature = "async")]
-    pub unsafe fn push_stack(&mut self, stack: FiberStack) { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
+
 
     fn decommit_all_raw(&mut self) {
         for iovec in self.raw.drain(..) {

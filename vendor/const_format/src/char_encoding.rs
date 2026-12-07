@@ -1,24 +1,24 @@
 use crate::formatting::{hex_as_ascii, HexFormatting};
 
-#[cfg(any(test, feature = "fmt"))]
-pub(crate) const fn char_display_len(c: char) -> usize {
-    match c as u32 {
-        0..=127 => 1,
-        0x80..=0x7FF => 2,
-        0x800..=0xFFFF => 3,
-        0x10000..=u32::MAX => 4,
-    }
-}
 
-#[cfg(any(test, feature = "fmt"))]
-pub(crate) const fn char_debug_len(c: char) -> usize {
-    let inner = match c {
-        '\t' | '\r' | '\n' | '\\' | '\'' | '\"' => 2,
-        '\x00'..='\x1F' => 4,
-        _ => char_display_len(c),
-    };
-    inner + 2
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 const fn char_to_utf8(char: char) -> ([u8; 4], usize) {
     let u32 = char as u32;

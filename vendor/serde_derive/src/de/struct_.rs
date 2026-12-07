@@ -509,12 +509,6 @@ pub(super) fn deserialize_in_place(
 
 }
 
-#[cfg(feature = "deserialize_in_place")]
-fn deserialize_map_in_place(
-    params: &Parameters,
-    fields: &[Field],
-    cattrs: &attr::Container,
-) -> Fragment { unreachable!() 
 
 
 
@@ -666,7 +660,13 @@ fn deserialize_map_in_place(
 
 
 
-}
+
+
+
+
+
+
+
 
 /// Generates enum and its `Deserialize` implementation that represents each
 /// non-skipped field of the struct

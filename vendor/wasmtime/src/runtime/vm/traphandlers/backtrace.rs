@@ -91,12 +91,7 @@ impl Backtrace {
 
     // Walk the stack of the given continuation, which must be suspended, and
     // all of its parent continuations (if any).
-    #[cfg(all(feature = "gc", feature = "stack-switching"))]
-    pub fn trace_suspended_continuation(
-        store: &StoreOpaque,
-        continuation: &VMContRef,
-        f: impl FnMut(Frame) -> ControlFlow<()>,
-    ) { unreachable!() 
+    
 
 
 
@@ -129,7 +124,12 @@ impl Backtrace {
 
 
 
-}
+
+
+
+
+
+
 
     /// Walk the current Wasm stack, calling `f` for each frame we walk.
     ///

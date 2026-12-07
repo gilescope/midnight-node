@@ -66,9 +66,9 @@ impl Errno {
     /// `EALREADY`
     #[cfg(not(target_os = "l4re"))]
     pub const ALREADY: Self = Self(c::EALREADY);
-    /// `EAUTH`
-    #[cfg(bsd)]
-    pub const AUTH: Self = Self(c::EAUTH);
+    
+
+
     /// `EBADE`
     #[cfg(not(any(
         bsd,
@@ -116,9 +116,9 @@ impl Errno {
         target_os = "wasi",
     )))]
     pub const BADR: Self = Self(c::EBADR);
-    /// `EBADRPC`
-    #[cfg(bsd)]
-    pub const BADRPC: Self = Self(c::EBADRPC);
+    
+
+
     /// `EBADRQC`
     #[cfg(not(any(
         bsd,
@@ -167,9 +167,9 @@ impl Errno {
     /// `ECANCELED`
     #[cfg(not(target_os = "l4re"))]
     pub const CANCELED: Self = Self(c::ECANCELED);
-    /// `ECAPMODE`
-    #[cfg(target_os = "freebsd")]
-    pub const CAPMODE: Self = Self(c::ECAPMODE);
+    
+
+
     /// `ECHILD`
     #[cfg(not(windows))]
     pub const CHILD: Self = Self(c::ECHILD);
@@ -226,15 +226,15 @@ impl Errno {
     /// `EDESTADDRREQ`
     #[cfg(not(target_os = "l4re"))]
     pub const DESTADDRREQ: Self = Self(c::EDESTADDRREQ);
-    /// `EDISCON`
-    #[cfg(windows)]
-    pub const DISCON: Self = Self(c::EDISCON);
+    
+
+
     /// `EDOM`
     #[cfg(not(windows))]
     pub const DOM: Self = Self(c::EDOM);
-    /// `EDOOFUS`
-    #[cfg(freebsdlike)]
-    pub const DOOFUS: Self = Self(c::EDOOFUS);
+    
+
+
     /// `EDOTDOT`
     #[cfg(not(any(
         bsd,
@@ -261,9 +261,9 @@ impl Errno {
     /// `EFBIG`
     #[cfg(not(windows))]
     pub const FBIG: Self = Self(c::EFBIG);
-    /// `EFTYPE`
-    #[cfg(any(bsd, target_env = "newlib"))]
-    pub const FTYPE: Self = Self(c::EFTYPE);
+    
+
+
     /// `EHOSTDOWN`
     #[cfg(not(any(target_os = "l4re", target_os = "wasi")))]
     pub const HOSTDOWN: Self = Self(c::EHOSTDOWN);
@@ -306,12 +306,12 @@ impl Errno {
     pub const INTR: Self = Self(c::EINTR);
     /// `EINVAL`
     pub const INVAL: Self = Self(c::EINVAL);
-    /// `EINVALIDPROCTABLE`
-    #[cfg(windows)]
-    pub const INVALIDPROCTABLE: Self = Self(c::EINVALIDPROCTABLE);
-    /// `EINVALIDPROVIDER`
-    #[cfg(windows)]
-    pub const INVALIDPROVIDER: Self = Self(c::EINVALIDPROVIDER);
+    
+
+
+    
+
+
     /// `EIO`
     #[cfg(not(windows))]
     pub const IO: Self = Self(c::EIO);
@@ -572,9 +572,9 @@ impl Errno {
         target_os = "wasi",
     )))]
     pub const NAVAIL: Self = Self(c::ENAVAIL);
-    /// `ENEEDAUTH`
-    #[cfg(bsd)]
-    pub const NEEDAUTH: Self = Self(c::ENEEDAUTH);
+    
+
+
     /// `ENETDOWN`
     pub const NETDOWN: Self = Self(c::ENETDOWN);
     /// `ENETRESET`
@@ -678,9 +678,9 @@ impl Errno {
     /// `ENOMEM`
     #[cfg(not(windows))]
     pub const NOMEM: Self = Self(c::ENOMEM);
-    /// `ENOMORE`
-    #[cfg(windows)]
-    pub const NOMORE: Self = Self(c::ENOMORE);
+    
+
+
     /// `ENOMSG`
     #[cfg(not(any(windows, target_os = "l4re")))]
     pub const NOMSG: Self = Self(c::ENOMSG);
@@ -751,9 +751,9 @@ impl Errno {
         target_os = "wasi"
     )))]
     pub const NOTBLK: Self = Self(c::ENOTBLK);
-    /// `ENOTCAPABLE`
-    #[cfg(any(target_os = "freebsd", target_os = "wasi"))]
-    pub const NOTCAPABLE: Self = Self(c::ENOTCAPABLE);
+    
+
+
     /// `ENOTCONN`
     pub const NOTCONN: Self = Self(c::ENOTCONN);
     /// `ENOTDIR`
@@ -836,18 +836,18 @@ impl Errno {
     /// `EPIPE`
     #[cfg(not(windows))]
     pub const PIPE: Self = Self(c::EPIPE);
-    /// `EPROCLIM`
-    #[cfg(bsd)]
-    pub const PROCLIM: Self = Self(c::EPROCLIM);
-    /// `EPROCUNAVAIL`
-    #[cfg(bsd)]
-    pub const PROCUNAVAIL: Self = Self(c::EPROCUNAVAIL);
-    /// `EPROGMISMATCH`
-    #[cfg(bsd)]
-    pub const PROGMISMATCH: Self = Self(c::EPROGMISMATCH);
-    /// `EPROGUNAVAIL`
-    #[cfg(bsd)]
-    pub const PROGUNAVAIL: Self = Self(c::EPROGUNAVAIL);
+    
+
+
+    
+
+
+    
+
+
+    
+
+
     /// `EPROTO`
     #[cfg(not(any(windows, target_os = "l4re")))]
     pub const PROTO: Self = Self(c::EPROTO);
@@ -857,9 +857,9 @@ impl Errno {
     /// `EPROTOTYPE`
     #[cfg(not(target_os = "l4re"))]
     pub const PROTOTYPE: Self = Self(c::EPROTOTYPE);
-    /// `EPROVIDERFAILEDINIT`
-    #[cfg(windows)]
-    pub const PROVIDERFAILEDINIT: Self = Self(c::EPROVIDERFAILEDINIT);
+    
+
+
     /// `ERANGE`
     #[cfg(not(windows))]
     pub const RANGE: Self = Self(c::ERANGE);
@@ -943,9 +943,9 @@ impl Errno {
     /// `EROFS`
     #[cfg(not(windows))]
     pub const ROFS: Self = Self(c::EROFS);
-    /// `ERPCMISMATCH`
-    #[cfg(bsd)]
-    pub const RPCMISMATCH: Self = Self(c::ERPCMISMATCH);
+    
+
+
     /// `ESHUTDOWN`
     #[cfg(not(any(
         target_os = "espidf",

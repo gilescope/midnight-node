@@ -36,10 +36,10 @@ pub enum DyldSubCacheSlice<'data, E: Endian> {
 }
 
 // This is the offset of the end of the images_count field.
-const MIN_HEADER_SIZE_SUBCACHES_V1: u32 = 0x1c8;
+
 
 // This is the offset of the end of the cache_sub_type field.
-const MIN_HEADER_SIZE_SUBCACHES_V2: u32 = 0x1d0;
+
 
 impl<'data, E, R> DyldCache<'data, E, R>
 where
@@ -219,7 +219,7 @@ pub enum DyldCacheMappingSlice<'data, E: Endian = Endianness> {
 }
 
 // This is the offset of the end of the mapping_with_slide_count field.
-const MIN_HEADER_SIZE_MAPPINGS_V2: u32 = 0x140;
+
 
 /// An iterator over all the mappings for one subcache in a dyld shared cache.
 #[derive(Debug)]

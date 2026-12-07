@@ -120,14 +120,14 @@ use zeroize::Zeroize;
 #[cfg(feature = "aes")]
 use aes::{cipher::consts::U12, Aes128, Aes256};
 
-/// Maximum length of associated data.
-pub const A_MAX: u64 = 1 << 36;
+
+
 
 /// Maximum length of plaintext.
 pub const P_MAX: u64 = 1 << 36;
 
-/// Maximum length of ciphertext.
-pub const C_MAX: u64 = (1 << 36) + 16;
+
+
 
 /// AES-GCM nonces.
 pub type Nonce<NonceSize> = GenericArray<u8, NonceSize>;

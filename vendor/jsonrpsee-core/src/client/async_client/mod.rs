@@ -69,7 +69,7 @@ use super::{generate_batch_id_range, subscription_channel, FrontToBack, IdKind, 
 pub(crate) type Notification<'a> = jsonrpsee_types::Notification<'a, Option<serde_json::Value>>;
 
 const LOG_TARGET: &str = "jsonrpsee-client";
-const NOT_POISONED: &str = "Not poisoned; qed";
+
 
 /// Configuration for WebSocket ping/pong mechanism and it may be used to disconnect
 /// an inactive connection.
@@ -181,18 +181,7 @@ impl ClientBuilder {
 
 
 
-	/// Build the client with given transport.
-	///
-	/// ## Panics
-	///
-	/// Panics if called outside of `tokio` runtime context.
-	#[cfg(feature = "async-client")]
-	#[cfg_attr(docsrs, doc(cfg(feature = "async-client")))]
-	pub fn build_with_tokio<S, R>(self, sender: S, receiver: R) -> Client
-	where
-		S: TransportSenderT + Send,
-		R: TransportReceiverT + Send,
-	{ unreachable!() 
+	
 
 
 
@@ -252,65 +241,76 @@ impl ClientBuilder {
 
 
 
-}
 
-	/// Build the client with given transport.
-	#[cfg(all(feature = "async-wasm-client", target_arch = "wasm32"))]
-	#[cfg_attr(docsrs, doc(cfg(feature = "async-wasm-client")))]
-	pub fn build_with_wasm<S, R>(self, sender: S, receiver: R) -> Client
-	where
-		S: TransportSenderT,
-		R: TransportReceiverT,
-	{
-		use futures_util::stream::Pending;
 
-		type PendingIntervalStream = IntervalStream<Pending<()>>;
 
-		let (to_back, from_front) = mpsc::channel(self.max_concurrent_requests);
-		let disconnect_reason = SharedDisconnectReason::default();
-		let max_buffer_capacity_per_subscription = self.max_buffer_capacity_per_subscription;
-		let (client_dropped_tx, client_dropped_rx) = oneshot::channel();
-		let (send_receive_task_sync_tx, send_receive_task_sync_rx) = mpsc::channel(1);
-		let manager = ThreadSafeRequestManager::new();
 
-		let ping_interval = PendingIntervalStream::pending();
-		let inactivity_stream = PendingIntervalStream::pending();
-		let inactivity_check = InactivityCheck::Disabled;
 
-		wasm_bindgen_futures::spawn_local(send_task(SendTaskParams {
-			sender,
-			from_frontend: from_front,
-			close_tx: send_receive_task_sync_tx.clone(),
-			manager: manager.clone(),
-			max_buffer_capacity_per_subscription,
-			ping_interval,
-		}));
-
-		wasm_bindgen_futures::spawn_local(read_task(ReadTaskParams {
-			receiver,
-			close_tx: send_receive_task_sync_tx,
-			to_send_task: to_back.clone(),
-			manager,
-			max_buffer_capacity_per_subscription: self.max_buffer_capacity_per_subscription,
-			inactivity_check,
-			inactivity_stream,
-		}));
-
-		wasm_bindgen_futures::spawn_local(wait_for_shutdown(
-			send_receive_task_sync_rx,
-			client_dropped_rx,
-			disconnect_reason.clone(),
-		));
-
-		Client {
-			to_back: to_back.clone(),
-			request_timeout: self.request_timeout,
-			error: ErrorFromBack::new(to_back, disconnect_reason),
-			id_manager: RequestIdManager::new(self.id_kind),
-			max_log_length: self.max_log_length,
-			on_exit: Some(client_dropped_tx),
-		}
-	}
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Generic asynchronous client.

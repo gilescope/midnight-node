@@ -1247,19 +1247,19 @@ impl<Block: BlockT> Backend<Block> {
 		Self::new_test_with_tx_storage(BlocksPruning::Some(blocks_pruning), canonicalization_delay)
 	}
 
-	/// Create new memory-backed client backend for tests with custom pruning filters.
-	#[cfg(any(test, feature = "test-helpers"))]
-	pub fn new_test_with_pruning_filters(
-		blocks_pruning: u32,
-		canonicalization_delay: u64,
-		pruning_filters: Vec<Arc<dyn PruningFilter>>,
-	) -> Self {
-		Self::new_test_with_tx_storage_and_filters(
-			BlocksPruning::Some(blocks_pruning),
-			canonicalization_delay,
-			pruning_filters,
-		)
-	}
+	
+
+
+
+
+
+
+
+
+
+
+
+
 
 	/// Create new memory-backed client backend for tests.
 	#[cfg(any(test, feature = "test-helpers"))]
@@ -1333,15 +1333,15 @@ impl<Block: BlockT> Backend<Block> {
 
 }
 
-	/// Expose the shared trie cache that is used by this backend.
-	///
-	/// Should only be needed for benchmarking.
-	#[cfg(feature = "runtime-benchmarks")]
-	pub fn expose_shared_trie_cache(
-		&self,
-	) -> Option<sp_trie::cache::SharedTrieCache<HashingFor<Block>>> { unreachable!() 
+	
 
-}
+
+
+
+
+
+
+
 
 	fn from_database(
 		db: Arc<dyn Database<DbHash>>,

@@ -181,16 +181,7 @@ where
     C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
 {
-    /// Sign the given message prehash, using the given rng for the RFC6979 Section 3.6 "additional
-    /// data", returning a signature and recovery ID.
-    ///
-    /// # Errors
-    ///
-    pub fn sign_prehash_recoverable_with_rng<R: TryCryptoRng + ?Sized>(
-        &self,
-        rng: &mut R,
-        prehash: &[u8],
-    ) -> core::result::Result<(Signature<C>, RecoveryId), R::Error> { unreachable!() 
+    
 
 
 
@@ -198,7 +189,16 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 
     /// Sign the given message prehash, returning a signature and recovery ID.
     pub fn sign_prehash_recoverable(&self, prehash: &[u8]) -> (Signature<C>, RecoveryId) { unreachable!() 

@@ -191,19 +191,19 @@ impl Decor {
     }
 
 
-    #[cfg(feature = "display")]
-    pub(crate) fn prefix_encode(
-        &self,
-        buf: &mut dyn std::fmt::Write,
-        input: Option<&str>,
-        default: &str,
-    ) -> std::fmt::Result { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
+
+
+
 
     /// Set the prefix.
     pub fn set_prefix(&mut self, prefix: impl Into<RawString>) {
@@ -211,19 +211,19 @@ impl Decor {
     }
 
 
-    #[cfg(feature = "display")]
-    pub(crate) fn suffix_encode(
-        &self,
-        buf: &mut dyn std::fmt::Write,
-        input: Option<&str>,
-        default: &str,
-    ) -> std::fmt::Result { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
+
+
+
 
     /// Set the suffix.
     pub fn set_suffix(&mut self, suffix: impl Into<RawString>) {

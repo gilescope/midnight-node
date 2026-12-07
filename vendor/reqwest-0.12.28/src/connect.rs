@@ -520,8 +520,7 @@ enum Inner {
 }
 
 impl Inner {
-    #[cfg(feature = "socks")]
-    fn get_http_connector(&mut self) -> &mut crate::connect::HttpConnector { unreachable!() 
+    
 
 
 
@@ -530,7 +529,8 @@ impl Inner {
 
 
 
-}
+
+
 }
 
 impl ConnectorService {

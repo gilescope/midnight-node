@@ -505,20 +505,20 @@ where
 	Ok(validation_result)
 }
 
-/// Runs the callback with the appropriate `CommitProcessingOutcome` based on
-/// the given `CommitValidationResult`. Outcome is bad if ghost is undefined,
-/// good otherwise.
-#[cfg(feature = "std")]
-pub fn process_commit_validation_result(
-	validation_result: CommitValidationResult,
-	mut callback: voter::Callback<voter::CommitProcessingOutcome>,
-) { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
 /// Historical votes seen in a round.
 #[derive(Default, Clone, PartialEq, Eq)]

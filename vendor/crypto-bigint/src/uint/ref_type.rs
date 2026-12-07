@@ -130,22 +130,22 @@ impl UintRef {
         }
     }
 
-    /// Conditionally assign the value to one.
-    #[inline(always)]
-    pub const fn conditional_set_one(&mut self, choice: Choice) {
-        self.limbs[0] = Limb::select(self.limbs[0], Limb::ONE, choice);
-        self.trailing_mut(1).conditional_set_zero(choice);
-    }
+    
 
-    /// Conditionally assign all of the limbs to the maximum.
-    #[inline]
-    pub const fn conditional_set_max(&mut self, choice: Choice) {
-        let mut i = 0;
-        while i < self.nlimbs() {
-            self.limbs[i] = Limb::select(self.limbs[i], Limb::MAX, choice);
-            i += 1;
-        }
-    }
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
 
     /// Extract up to `LIMBS` limbs into a new `Uint`.
     #[must_use]
@@ -174,15 +174,15 @@ impl UintRef {
         Some(NonZero::new_ref_unchecked(self))
     }
 
-    /// Construct a [`Odd`] reference, returning [`None`] in the event `self` is even.
-    #[inline]
-    #[must_use]
-    pub const fn as_odd_vartime(&self) -> Option<&Odd<Self>> {
-        if !self.is_odd().to_bool() {
-            return None;
-        }
-        Some(Odd::new_ref_unchecked(self))
-    }
+    
+
+
+
+
+
+
+
+
 
     cpubits::cpubits! {
         32 => {
@@ -208,40 +208,40 @@ impl UintRef {
         }
     }
 
-    /// Perform a carry chain-like operation over the limbs of `lhs` and `rhs` inputs, virtually
-    /// padding each with `Limb::ZERO` as needed to match the width of `self` and assigning the
-    /// result to `self`.
-    #[cfg(feature = "alloc")]
-    #[inline(always)]
-    pub(crate) fn fold_limbs<F>(&mut self, lhs: &Self, rhs: &Self, mut carry: Limb, f: F) -> Limb
-    where
-        F: Fn(Limb, Limb, Limb) -> (Limb, Limb),
-    {
-        for i in 0..self.nlimbs() {
-            let &a = lhs.limbs.get(i).unwrap_or(&Limb::ZERO);
-            let &b = rhs.limbs.get(i).unwrap_or(&Limb::ZERO);
-            (self.limbs[i], carry) = f(a, b, carry);
-        }
+    
 
-        carry
-    }
 
-    /// Perform a carry chain-like operation over the limbs of the inputs, virtually padding
-    /// `rhs` with `Limb::ZERO` as needed to match the width of `self` and assigning the result
-    /// to `self`.
-    #[cfg(feature = "alloc")]
-    #[inline(always)]
-    pub(crate) fn fold_limbs_assign<F>(&mut self, rhs: &UintRef, mut carry: Limb, f: F) -> Limb
-    where
-        F: Fn(Limb, Limb, Limb) -> (Limb, Limb),
-    {
-        for i in 0..self.nlimbs() {
-            let &b = rhs.limbs.get(i).unwrap_or(&Limb::ZERO);
-            (self.limbs[i], carry) = f(self.limbs[i], b, carry);
-        }
 
-        carry
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl AsRef<[Limb]> for UintRef {

@@ -302,23 +302,23 @@ where
 
 }
 
-	/// Produces a range of mutable bit-pointers to each bit in the bit-slice.
-	///
-	/// This is a standard-library range, which has no real functionality for
-	/// pointer types. You should prefer [`.as_mut_bitptr_range()`] instead, as
-	/// it produces a custom structure that provides expected ranging
-	/// functionality.
-	///
-	/// ## Original
-	///
-	/// [`slice::as_mut_ptr_range`](https://doc.rust-lang.org/std/primitive.slice.html#method.as_mut_ptr_range)
-	///
-	/// [`.as_mut_bitptr_range()`]: Self::as_mut_bitptr_range
-	#[inline]
-	#[cfg(not(tarpaulin_include))]
-	pub fn as_mut_ptr_range(&mut self) -> Range<BitPtr<Mut, T, O>> { unreachable!() 
+	
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

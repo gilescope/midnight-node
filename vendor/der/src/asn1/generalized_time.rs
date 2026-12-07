@@ -40,11 +40,11 @@ impl GeneralizedTime {
         Self(datetime)
     }
 
-    /// Convert this [`GeneralizedTime`] into a [`DateTime`].
-    #[must_use]
-    pub const fn to_date_time(&self) -> DateTime {
-        self.0
-    }
+    
+
+
+
+
 
 
 

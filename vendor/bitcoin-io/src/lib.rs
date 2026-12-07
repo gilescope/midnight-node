@@ -270,14 +270,14 @@ pub const fn from_std<T>(std_io: T) -> FromStd<T> {
     FromStd::new(std_io)
 }
 
-/// Wraps a mutable reference to `std` IO type to implement the traits from this crate.
-///
-/// All methods are passed through converting the errors.
-#[cfg(feature = "std")]
-#[inline]
-pub fn from_std_mut<T>(std_io: &mut T) -> &mut FromStd<T> { unreachable!() 
 
-}
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod tests {

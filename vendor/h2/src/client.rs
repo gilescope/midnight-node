@@ -1032,16 +1032,16 @@ impl Builder {
         self
     }
 
-    /// Sets the first stream ID to something other than 1.
-    #[cfg(feature = "unstable")]
-    pub fn initial_stream_id(&mut self, stream_id: u32) -> &mut Self { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
 
     /// Creates a new configured HTTP/2 client backed by `io`.
     ///

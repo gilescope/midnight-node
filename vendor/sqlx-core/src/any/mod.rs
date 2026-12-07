@@ -49,7 +49,7 @@ pub use value::AnyValueKind;
 
 pub type AnyPool = crate::pool::Pool<Any>;
 
-pub type AnyPoolOptions = crate::pool::PoolOptions<Any>;
+
 
 /// An alias for [`Executor<'_, Database = Any>`][Executor].
 pub trait AnyExecutor<'c>: Executor<'c, Database = Any> {}

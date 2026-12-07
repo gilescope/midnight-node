@@ -614,11 +614,11 @@ impl<'inp, 'out, BS: ArrayLength<u8>> BlockClosure for BlocksCtx<'inp, 'out, BS>
     }
 }
 
-#[cfg(all(feature = "block-padding", feature = "alloc"))]
-fn allocate_out_vec<BS: BlockSizeUser>(len: usize) -> Vec<u8> { unreachable!() 
 
 
-}
+
+
+
 
 /// Implement simple block backend
 #[macro_export]

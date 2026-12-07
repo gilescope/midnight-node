@@ -146,10 +146,10 @@ impl siginfo_t {
         unsafe { self._sifields._kill.si_uid }
     }
 
-    #[inline]
-    pub const unsafe fn si_timerid(&self) -> c_int {
-        unsafe { self._sifields._timer.si_tid }
-    }
+    
+
+
+
 
     #[inline]
     pub const unsafe fn si_overrun(&self) -> c_int {
@@ -171,47 +171,47 @@ impl siginfo_t {
         unsafe { self._sifields._sigchld.si_stime.0 }
     }
 
-    #[inline]
-    pub const unsafe fn si_value(&self) -> crate::sigval {
-        unsafe { self._sifields._rt.si_sigval }
-    }
+    
 
 
-    #[inline]
-    pub const unsafe fn si_ptr(&self) -> *mut c_void {
-        unsafe { self._sifields._rt.si_sigval.sival_ptr }
-    }
+
+
+
+    
+
+
+
 
     #[inline]
     pub const unsafe fn si_addr(&self) -> *mut c_void {
         unsafe { self._sifields._sigfault.si_addr }
     }
 
-    #[cfg(any(target_arch = "sparc", target_arch = "sparc64"))]
-    #[inline]
-    pub const unsafe fn si_trapno(&self) -> c_int {
-        unsafe { self._sifields._sigfault._si_trapno }
-    }
+    
+
+
+
+
 
     #[inline]
     pub const unsafe fn si_addr_lsb(&self) -> c_short {
         unsafe { self._sifields._sigfault.si_addr_lsb }
     }
 
-    #[inline]
-    pub const unsafe fn si_lower(&self) -> *mut c_void {
-        unsafe { self._sifields._sigfault._bounds._addr_bnd._lower }
-    }
+    
 
-    #[inline]
-    pub const unsafe fn si_upper(&self) -> *mut c_void {
-        unsafe { self._sifields._sigfault._bounds._addr_bnd._upper }
-    }
 
-    #[inline]
-    pub const unsafe fn si_pkey(&self) -> u32 {
-        unsafe { self._sifields._sigfault._bounds._pkey }
-    }
+
+
+    
+
+
+
+
+    
+
+
+
 
     #[inline]
     pub const unsafe fn si_band(&self) -> __SI_BAND_TYPE {
@@ -223,20 +223,20 @@ impl siginfo_t {
         unsafe { self._sifields._sigpoll.si_fd }
     }
 
-    #[inline]
-    pub const unsafe fn si_call_addr(&self) -> *mut c_void {
-        unsafe { self._sifields._sigsys._call_addr }
-    }
+    
 
-    #[inline]
-    pub const unsafe fn si_syscall(&self) -> c_int {
-        unsafe { self._sifields._sigsys._syscall }
-    }
 
-    #[inline]
-    pub const unsafe fn si_arch(&self) -> c_uint {
-        unsafe { self._sifields._sigsys._arch }
-    }
+
+
+    
+
+
+
+
+    
+
+
+
 }
 
 cfg_if! {

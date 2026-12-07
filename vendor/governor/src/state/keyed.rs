@@ -99,33 +99,33 @@ where
         )
     }
 
-    /// Allow *only all* `n` cells through the rate limiter for the given key.
-    ///
-    /// This method can succeed in only one way and fail in two ways:
-    /// * Success: If all `n` cells can be accommodated, it returns `Ok(Ok(()))`.
-    /// * Failure (but ok): Not all cells can make it through at the current time.
-    ///   The result is `Ok(Err(NotUntil))`, which can
-    ///   be interrogated about when the batch might next conform.
-    /// * Failure (the batch can never go through): The rate limit is too low for the given number
-    ///   of cells. The result is `Err(InsufficientCapacity)`
-    ///
-    /// ### Performance
-    /// This method diverges a little from the GCRA algorithm, using
-    /// multiplication to determine the next theoretical arrival time, and so
-    /// is not as fast as checking a single cell.
-    pub fn check_key_n(
-        &self,
-        key: &K,
-        n: NonZeroU32,
-    ) -> Result<Result<MW::PositiveOutcome, MW::NegativeOutcome>, InsufficientCapacity> {
-        self.gcra.test_n_all_and_update::<K, C::Instant, S, MW>(
-            self.start,
-            key,
-            n,
-            &self.state,
-            self.clock.now(),
-        )
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Keyed rate limiters that can be "cleaned up".

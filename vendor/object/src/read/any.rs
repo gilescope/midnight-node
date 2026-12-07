@@ -266,11 +266,7 @@ impl<'data, R: ReadRef<'data>> File<'data, R> {
         })
     }
 
-    /// Parse a Mach-O image from the dyld shared cache.
-    #[cfg(feature = "macho")]
-    pub fn parse_dyld_cache_image<'cache, E: crate::Endian>(
-        image: &macho::DyldCacheImage<'data, 'cache, E, R>,
-    ) -> Result<Self> { unreachable!() 
+    
 
 
 
@@ -280,7 +276,11 @@ impl<'data, R: ReadRef<'data>> File<'data, R> {
 
 
 
-}
+
+
+
+
+
 
     /// Return the file format.
     pub fn format(&self) -> BinaryFormat { unreachable!() 

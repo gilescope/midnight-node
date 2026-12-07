@@ -436,30 +436,30 @@ mod tests {
         }
     }
 
-    /// Tests a spec whose automaton outputs values directly (one per input
-    /// byte). The raw output sequence is compared against the expected
-    /// sequence.
-    pub(super) fn _specs_one_test_with_outputs(
-        spec_library: &FxHashMap<StdLibParser, (Regex, Automaton)>,
-        spec: StdLibParser,
-        accepted: &[super::super::OutputTestVector<'_>],
-        rejected: &[&[u8]],
-    ) {
-        let (_, automaton) = spec_library.get(&spec).unwrap();
-        println!("\n\n** TEST of the spec {:?}", spec);
-        for (index, &(input, expected)) in accepted.iter().enumerate() {
-            let actual = check_accepted(automaton, spec, index, input);
-            assert_eq!(
-                actual, expected,
-                "[spec {:?}, accept #{index}]: output mismatch",
-                spec
-            );
-            println!("... accepted with correct outputs: {actual:?}");
-        }
-        for (index, input) in rejected.iter().enumerate() {
-            check_rejected(automaton, spec, index, input);
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     #[test]
     fn specs_test() {

@@ -378,30 +378,30 @@ impl Socket {
 
 }
 
-    /// Receives out-of-band (OOB) data on the socket from the remote address to
-    /// which it is connected by setting the `MSG_OOB` flag for this call.
-    ///
-    /// For more information, see [`recv`], [`out_of_band_inline`].
-    ///
-    /// [`recv`]: Socket::recv
-    /// [`out_of_band_inline`]: Socket::out_of_band_inline
-    #[cfg_attr(target_os = "redox", allow(rustdoc::broken_intra_doc_links))]
-    #[cfg(not(target_os = "wasi"))]
-    pub fn recv_out_of_band(&self, buf: &mut [MaybeUninit<u8>]) -> io::Result<usize> {
-        self.recv_with_flags(buf, sys::MSG_OOB)
-    }
+    
 
-    /// Identical to [`recv`] but allows for specification of arbitrary flags to
-    /// the underlying `recv` call.
-    ///
-    /// [`recv`]: Socket::recv
-    pub fn recv_with_flags(
-        &self,
-        buf: &mut [MaybeUninit<u8>],
-        flags: sys::c_int,
-    ) -> io::Result<usize> { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
 
     /// Receives data on the socket from the remote address to which it is
     /// connected. Unlike [`recv`] this allows passing multiple buffers.
@@ -596,13 +596,13 @@ impl Socket {
 
 }
 
-    /// Identical to [`send`] but allows for specification of arbitrary flags to the underlying
-    /// `send` call.
-    ///
-    /// [`send`]: Socket::send
-    pub fn send_with_flags(&self, buf: &[u8], flags: c_int) -> io::Result<usize> { unreachable!() 
+    
 
-}
+
+
+
+
+
 
     /// Send data to the connected peer. Returns the amount of bytes written.
     #[cfg(not(any(target_os = "redox", target_os = "wasi")))]
@@ -624,18 +624,18 @@ impl Socket {
         sys::send_vectored(self.as_raw(), bufs, flags)
     }
 
-    /// Sends out-of-band (OOB) data on the socket to connected peer
-    /// by setting the `MSG_OOB` flag for this call.
-    ///
-    /// For more information, see [`send`], [`out_of_band_inline`].
-    ///
-    /// [`send`]: Socket::send
-    /// [`out_of_band_inline`]: Socket::out_of_band_inline
-    #[cfg_attr(target_os = "redox", allow(rustdoc::broken_intra_doc_links))]
-    #[cfg(not(target_os = "wasi"))]
-    pub fn send_out_of_band(&self, buf: &[u8]) -> io::Result<usize> {
-        self.send_with_flags(buf, sys::MSG_OOB)
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
 
     /// Sends data on the socket to the given address. On success, returns the
     /// number of bytes written.
@@ -889,36 +889,36 @@ impl Socket {
 
 }
 
-    /// Get value for the `SO_OOBINLINE` option on this socket.
-    ///
-    /// For more information about this option, see [`set_out_of_band_inline`].
-    ///
-    /// [`set_out_of_band_inline`]: Socket::set_out_of_band_inline
-    #[cfg(not(any(target_os = "redox", target_os = "wasi")))]
-    pub fn out_of_band_inline(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::SOL_SOCKET, sys::SO_OOBINLINE)
-                .map(|oob_inline| oob_inline != 0)
-        }
-    }
+    
 
-    /// Set value for the `SO_OOBINLINE` option on this socket.
-    ///
-    /// If this option is enabled, out-of-band data is directly placed into the
-    /// receive data stream. Otherwise, out-of-band data is passed only when the
-    /// `MSG_OOB` flag is set during receiving. As per RFC6093, TCP sockets
-    /// using the Urgent mechanism are encouraged to set this flag.
-    #[cfg(not(any(target_os = "redox", target_os = "wasi")))]
-    pub fn set_out_of_band_inline(&self, oob_inline: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::SOL_SOCKET,
-                sys::SO_OOBINLINE,
-                oob_inline as c_int,
-            )
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Get value for the `SO_PASSCRED` option on this socket.
     ///
@@ -1098,91 +1098,91 @@ impl Socket {
 /// * Linux: <https://man7.org/linux/man-pages/man7/ip.7.html>
 /// * Windows: <https://docs.microsoft.com/en-us/windows/win32/winsock/ipproto-ip-socket-options>
 impl Socket {
-    /// Get the value of the `IP_HDRINCL` option on this socket.
-    ///
-    /// For more information about this option, see [`set_header_included_v4`].
-    ///
-    /// [`set_header_included_v4`]: Socket::set_header_included_v4
-    #[cfg(all(
-        feature = "all",
-        not(any(target_os = "redox", target_os = "espidf", target_os = "wasi"))
-    ))]
-    pub fn header_included_v4(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::IPPROTO_IP, sys::IP_HDRINCL)
-                .map(|included| included != 0)
-        }
-    }
+    
 
-    /// Set the value of the `IP_HDRINCL` option on this socket.
-    ///
-    /// If enabled, the user supplies an IP header in front of the user data.
-    /// Valid only for [`SOCK_RAW`] sockets; see [raw(7)] for more information.
-    /// When this flag is enabled, the values set by `IP_OPTIONS`, [`IP_TTL`],
-    /// and [`IP_TOS`] are ignored.
-    ///
-    /// [`SOCK_RAW`]: Type::RAW
-    /// [raw(7)]: https://man7.org/linux/man-pages/man7/raw.7.html
-    /// [`IP_TTL`]: Socket::set_ttl_v4
-    /// [`IP_TOS`]: Socket::set_tos_v4
-    #[cfg_attr(
-        any(target_os = "fuchsia", target_os = "illumos", target_os = "solaris"),
-        allow(rustdoc::broken_intra_doc_links)
-    )]
-    #[cfg(all(
-        feature = "all",
-        not(any(target_os = "redox", target_os = "espidf", target_os = "wasi"))
-    ))]
-    pub fn set_header_included_v4(&self, included: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IP,
-                sys::IP_HDRINCL,
-                included as c_int,
-            )
-        }
-    }
 
-    /// Get the value of the `IP_TRANSPARENT` option on this socket.
-    ///
-    /// For more information about this option, see [`set_ip_transparent_v4`].
-    ///
-    /// [`set_ip_transparent_v4`]: Socket::set_ip_transparent_v4
-    #[cfg(all(feature = "all", any(target_os = "linux", target_os = "android")))]
-    pub fn ip_transparent_v4(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::IPPROTO_IP, libc::IP_TRANSPARENT)
-                .map(|transparent| transparent != 0)
-        }
-    }
 
-    /// Set the value of the `IP_TRANSPARENT` option on this socket.
-    ///
-    /// Setting this boolean option enables transparent proxying
-    /// on this socket.  This socket option allows the calling
-    /// application to bind to a nonlocal IP address and operate
-    /// both as a client and a server with the foreign address as
-    /// the local endpoint.  NOTE: this requires that routing be
-    /// set up in a way that packets going to the foreign address
-    /// are routed through the TProxy box (i.e., the system
-    /// hosting the application that employs the IP_TRANSPARENT
-    /// socket option).  Enabling this socket option requires
-    /// superuser privileges (the `CAP_NET_ADMIN` capability).
-    ///
-    /// TProxy redirection with the iptables TPROXY target also
-    /// requires that this option be set on the redirected socket.
-    #[cfg(all(feature = "all", any(target_os = "linux", target_os = "android")))]
-    pub fn set_ip_transparent_v4(&self, transparent: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IP,
-                libc::IP_TRANSPARENT,
-                transparent as c_int,
-            )
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Join a multicast group using `IP_ADD_MEMBERSHIP` option on this socket.
     ///
@@ -1219,219 +1219,219 @@ impl Socket {
 
 }
 
-    /// Join a multicast group using `IP_ADD_MEMBERSHIP` option on this socket.
-    ///
-    /// This function specifies a new multicast group for this socket to join.
-    /// The address must be a valid multicast address, and `interface` specifies
-    /// the local interface with which the system should join the multicast
-    /// group. See [`InterfaceIndexOrAddress`].
-    #[cfg(not(any(
-        target_os = "aix",
-        target_os = "haiku",
-        target_os = "illumos",
-        target_os = "netbsd",
-        target_os = "openbsd",
-        target_os = "redox",
-        target_os = "solaris",
-        target_os = "nto",
-        target_os = "espidf",
-        target_os = "vita",
-        target_os = "cygwin",
-        target_os = "wasi",
-    )))]
-    pub fn join_multicast_v4_n(
-        &self,
-        multiaddr: &Ipv4Addr,
-        interface: &InterfaceIndexOrAddress,
-    ) -> io::Result<()> {
-        let mreqn = sys::to_mreqn(multiaddr, interface);
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IP,
-                sys::IP_ADD_MEMBERSHIP,
-                mreqn,
-            )
-        }
-    }
+    
 
-    /// Leave a multicast group using `IP_DROP_MEMBERSHIP` option on this socket.
-    ///
-    /// For more information about this option, see [`join_multicast_v4_n`].
-    ///
-    /// [`join_multicast_v4_n`]: Socket::join_multicast_v4_n
-    #[cfg(not(any(
-        target_os = "aix",
-        target_os = "haiku",
-        target_os = "illumos",
-        target_os = "netbsd",
-        target_os = "openbsd",
-        target_os = "redox",
-        target_os = "solaris",
-        target_os = "nto",
-        target_os = "espidf",
-        target_os = "vita",
-        target_os = "cygwin",
-        target_os = "wasi",
-    )))]
-    pub fn leave_multicast_v4_n(
-        &self,
-        multiaddr: &Ipv4Addr,
-        interface: &InterfaceIndexOrAddress,
-    ) -> io::Result<()> {
-        let mreqn = sys::to_mreqn(multiaddr, interface);
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IP,
-                sys::IP_DROP_MEMBERSHIP,
-                mreqn,
-            )
-        }
-    }
 
-    /// Join a multicast SSM channel using `IP_ADD_SOURCE_MEMBERSHIP` option on this socket.
-    ///
-    /// This function specifies a new multicast channel for this socket to join.
-    /// The group must be a valid SSM group address, the source must be the address of the sender
-    /// and `interface` is the address of the local interface with which the system should join the
-    /// multicast group. If it's [`Ipv4Addr::UNSPECIFIED`] (`INADDR_ANY`) then
-    /// an appropriate interface is chosen by the system.
-    #[cfg(not(any(
-        target_os = "dragonfly",
-        target_os = "haiku",
-        target_os = "hurd",
-        target_os = "netbsd",
-        target_os = "openbsd",
-        target_os = "redox",
-        target_os = "fuchsia",
-        target_os = "nto",
-        target_os = "espidf",
-        target_os = "vita",
-        target_os = "wasi",
-    )))]
-    pub fn join_ssm_v4(
-        &self,
-        source: &Ipv4Addr,
-        group: &Ipv4Addr,
-        interface: &Ipv4Addr,
-    ) -> io::Result<()> {
-        let mreqs = sys::IpMreqSource {
-            imr_multiaddr: sys::to_in_addr(group),
-            imr_interface: sys::to_in_addr(interface),
-            imr_sourceaddr: sys::to_in_addr(source),
-        };
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IP,
-                sys::IP_ADD_SOURCE_MEMBERSHIP,
-                mreqs,
-            )
-        }
-    }
 
-    /// Leave a multicast group using `IP_DROP_SOURCE_MEMBERSHIP` option on this socket.
-    ///
-    /// For more information about this option, see [`join_ssm_v4`].
-    ///
-    /// [`join_ssm_v4`]: Socket::join_ssm_v4
-    #[cfg(not(any(
-        target_os = "dragonfly",
-        target_os = "haiku",
-        target_os = "hurd",
-        target_os = "netbsd",
-        target_os = "openbsd",
-        target_os = "redox",
-        target_os = "fuchsia",
-        target_os = "nto",
-        target_os = "espidf",
-        target_os = "vita",
-        target_os = "wasi",
-    )))]
-    pub fn leave_ssm_v4(
-        &self,
-        source: &Ipv4Addr,
-        group: &Ipv4Addr,
-        interface: &Ipv4Addr,
-    ) -> io::Result<()> {
-        let mreqs = sys::IpMreqSource {
-            imr_multiaddr: sys::to_in_addr(group),
-            imr_interface: sys::to_in_addr(interface),
-            imr_sourceaddr: sys::to_in_addr(source),
-        };
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IP,
-                sys::IP_DROP_SOURCE_MEMBERSHIP,
-                mreqs,
-            )
-        }
-    }
 
-    /// Get the value of the `IP_MULTICAST_ALL` option for this socket.
-    ///
-    /// For more information about this option, see [`set_multicast_all_v4`].
-    ///
-    /// [`set_multicast_all_v4`]: Socket::set_multicast_all_v4
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn multicast_all_v4(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::IPPROTO_IP, libc::IP_MULTICAST_ALL)
-                .map(|all| all != 0)
-        }
-    }
 
-    /// Set the value of the `IP_MULTICAST_ALL` option for this socket.
-    ///
-    /// This option can be used to modify the delivery policy of
-    /// multicast messages.  The argument is a boolean
-    /// (defaults to true).  If set to true, the socket will receive
-    /// messages from all the groups that have been joined
-    /// globally on the whole system.  Otherwise, it will deliver
-    /// messages only from the groups that have been explicitly
-    /// joined (for example via the `IP_ADD_MEMBERSHIP` option) on
-    /// this particular socket.
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn set_multicast_all_v4(&self, all: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IP,
-                libc::IP_MULTICAST_ALL,
-                all as c_int,
-            )
-        }
-    }
 
-    /// Get the value of the `IP_MULTICAST_IF` option for this socket.
-    ///
-    /// For more information about this option, see [`set_multicast_if_v4`].
-    ///
-    /// [`set_multicast_if_v4`]: Socket::set_multicast_if_v4
-    #[cfg(not(target_os = "wasi"))]
-    pub fn multicast_if_v4(&self) -> io::Result<Ipv4Addr> {
-        unsafe {
-            getsockopt(self.as_raw(), sys::IPPROTO_IP, sys::IP_MULTICAST_IF).map(sys::from_in_addr)
-        }
-    }
 
-    /// Set the value of the `IP_MULTICAST_IF` option for this socket.
-    ///
-    /// Specifies the interface to use for routing multicast packets.
-    #[cfg(not(target_os = "wasi"))]
-    pub fn set_multicast_if_v4(&self, interface: &Ipv4Addr) -> io::Result<()> {
-        let interface = sys::to_in_addr(interface);
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IP,
-                sys::IP_MULTICAST_IF,
-                interface,
-            )
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Get the value of the `IP_MULTICAST_LOOP` option for this socket.
     ///
@@ -1540,67 +1540,67 @@ impl Socket {
         }
     }
 
-    /// Set the value of the `IP_RECVTOS` option for this socket.
-    ///
-    /// If enabled, the `IP_TOS` ancillary message is passed with
-    /// incoming packets. It contains a byte which specifies the
-    /// Type of Service/Precedence field of the packet header.
-    #[cfg(not(any(
-        target_os = "aix",
-        target_os = "dragonfly",
-        target_os = "fuchsia",
-        target_os = "hurd",
-        target_os = "illumos",
-        target_os = "netbsd",
-        target_os = "openbsd",
-        target_os = "redox",
-        target_os = "solaris",
-        target_os = "haiku",
-        target_os = "nto",
-        target_os = "espidf",
-        target_os = "vita",
-        target_os = "cygwin",
-        target_os = "wasi",
-    )))]
-    pub fn set_recv_tos_v4(&self, recv_tos: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IP,
-                sys::IP_RECVTOS,
-                recv_tos as c_int,
-            )
-        }
-    }
+    
 
-    /// Get the value of the `IP_RECVTOS` option for this socket.
-    ///
-    /// For more information about this option, see [`set_recv_tos_v4`].
-    ///
-    /// [`set_recv_tos_v4`]: Socket::set_recv_tos_v4
-    #[cfg(not(any(
-        target_os = "aix",
-        target_os = "dragonfly",
-        target_os = "fuchsia",
-        target_os = "hurd",
-        target_os = "illumos",
-        target_os = "netbsd",
-        target_os = "openbsd",
-        target_os = "redox",
-        target_os = "solaris",
-        target_os = "haiku",
-        target_os = "nto",
-        target_os = "espidf",
-        target_os = "vita",
-        target_os = "cygwin",
-        target_os = "wasi",
-    )))]
-    pub fn recv_tos_v4(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::IPPROTO_IP, sys::IP_RECVTOS)
-                .map(|recv_tos| recv_tos > 0)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Get the value for the `SO_ORIGINAL_DST` option on this socket.
     #[cfg(all(
@@ -1623,107 +1623,107 @@ impl Socket {
 /// * Linux: <https://man7.org/linux/man-pages/man7/ipv6.7.html>
 /// * Windows: <https://docs.microsoft.com/en-us/windows/win32/winsock/ipproto-ipv6-socket-options>
 impl Socket {
-    /// Get the value of the `IP_HDRINCL` option on this socket.
-    ///
-    /// For more information about this option, see [`set_header_included_v6`].
-    ///
-    /// [`set_header_included_v6`]: Socket::set_header_included_v6
-    #[cfg(all(
-        feature = "all",
-        not(any(
-            target_os = "redox",
-            target_os = "espidf",
-            target_os = "openbsd",
-            target_os = "freebsd",
-            target_os = "dragonfly",
-            target_os = "netbsd",
-            target_os = "wasi",
-        ))
-    ))]
-    pub fn header_included_v6(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::IPPROTO_IPV6, sys::IP_HDRINCL)
-                .map(|included| included != 0)
-        }
-    }
+    
 
-    /// Set the value of the `IP_HDRINCL` option on this socket.
-    ///
-    /// If enabled, the user supplies an IP header in front of the user data.
-    /// Valid only for [`SOCK_RAW`] sockets; see [raw(7)] for more information.
-    /// When this flag is enabled, the values set by `IP_OPTIONS` are ignored.
-    ///
-    /// [`SOCK_RAW`]: Type::RAW
-    /// [raw(7)]: https://man7.org/linux/man-pages/man7/raw.7.html
-    #[cfg_attr(
-        any(target_os = "fuchsia", target_os = "illumos", target_os = "solaris"),
-        allow(rustdoc::broken_intra_doc_links)
-    )]
-    #[cfg(all(
-        feature = "all",
-        not(any(
-            target_os = "redox",
-            target_os = "espidf",
-            target_os = "openbsd",
-            target_os = "freebsd",
-            target_os = "dragonfly",
-            target_os = "netbsd",
-            target_os = "wasi",
-        ))
-    ))]
-    pub fn set_header_included_v6(&self, included: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IPV6,
-                #[cfg(target_os = "linux")]
-                sys::IPV6_HDRINCL,
-                #[cfg(not(target_os = "linux"))]
-                sys::IP_HDRINCL,
-                included as c_int,
-            )
-        }
-    }
 
-    /// Get the value of the `IPV6_TRANSPARENT` option on this socket.
-    ///
-    /// For more information about this option, see [`set_ip_transparent_v6`].
-    ///
-    /// [`set_ip_transparent_v6`]: Socket::set_ip_transparent_v6
-    #[cfg(all(feature = "all", any(target_os = "linux", target_os = "android")))]
-    pub fn ip_transparent_v6(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::IPPROTO_IPV6, libc::IPV6_TRANSPARENT)
-                .map(|transparent| transparent != 0)
-        }
-    }
 
-    /// Set the value of the `IPV6_TRANSPARENT` option on this socket.
-    ///
-    /// Setting this boolean option enables transparent proxying
-    /// on this socket.  This socket option allows the calling
-    /// application to bind to a nonlocal IP address and operate
-    /// both as a client and a server with the foreign address as
-    /// the local endpoint.  NOTE: this requires that routing be
-    /// set up in a way that packets going to the foreign address
-    /// are routed through the TProxy box (i.e., the system
-    /// hosting the application that employs the IPV6_TRANSPARENT
-    /// socket option).  Enabling this socket option requires
-    /// superuser privileges (the `CAP_NET_ADMIN` capability).
-    ///
-    /// TProxy redirection with the iptables TPROXY target also
-    /// requires that this option be set on the redirected socket.
-    #[cfg(all(feature = "all", any(target_os = "linux", target_os = "android")))]
-    pub fn set_ip_transparent_v6(&self, transparent: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IPV6,
-                libc::IPV6_TRANSPARENT,
-                transparent as c_int,
-            )
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Join a multicast group using `IPV6_ADD_MEMBERSHIP` option on this socket.
     ///
@@ -1773,100 +1773,100 @@ impl Socket {
         }
     }
 
-    /// Get the value of the `IPV6_MULTICAST_HOPS` option for this socket
-    ///
-    /// For more information about this option, see [`set_multicast_hops_v6`].
-    ///
-    /// [`set_multicast_hops_v6`]: Socket::set_multicast_hops_v6
-    #[cfg(not(target_os = "wasi"))]
-    pub fn multicast_hops_v6(&self) -> io::Result<u32> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::IPPROTO_IPV6, sys::IPV6_MULTICAST_HOPS)
-                .map(|hops| hops as u32)
-        }
-    }
+    
 
-    /// Set the value of the `IPV6_MULTICAST_HOPS` option for this socket
-    ///
-    /// Indicates the number of "routers" multicast packets will transit for
-    /// this socket. The default value is 1 which means that multicast packets
-    /// don't leave the local network unless explicitly requested.
-    #[cfg(not(target_os = "wasi"))]
-    pub fn set_multicast_hops_v6(&self, hops: u32) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IPV6,
-                sys::IPV6_MULTICAST_HOPS,
-                hops as c_int,
-            )
-        }
-    }
 
-    /// Get the value of the `IPV6_MULTICAST_ALL` option for this socket.
-    ///
-    /// For more information about this option, see [`set_multicast_all_v6`].
-    ///
-    /// [`set_multicast_all_v6`]: Socket::set_multicast_all_v6
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn multicast_all_v6(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::IPPROTO_IPV6, libc::IPV6_MULTICAST_ALL)
-                .map(|all| all != 0)
-        }
-    }
 
-    /// Set the value of the `IPV6_MULTICAST_ALL` option for this socket.
-    ///
-    /// This option can be used to modify the delivery policy of
-    /// multicast messages.  The argument is a boolean
-    /// (defaults to true).  If set to true, the socket will receive
-    /// messages from all the groups that have been joined
-    /// globally on the whole system.  Otherwise, it will deliver
-    /// messages only from the groups that have been explicitly
-    /// joined (for example via the `IPV6_ADD_MEMBERSHIP` option) on
-    /// this particular socket.
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn set_multicast_all_v6(&self, all: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IPV6,
-                libc::IPV6_MULTICAST_ALL,
-                all as c_int,
-            )
-        }
-    }
 
-    /// Get the value of the `IPV6_MULTICAST_IF` option for this socket.
-    ///
-    /// For more information about this option, see [`set_multicast_if_v6`].
-    ///
-    /// [`set_multicast_if_v6`]: Socket::set_multicast_if_v6
-    #[cfg(not(target_os = "wasi"))]
-    pub fn multicast_if_v6(&self) -> io::Result<u32> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::IPPROTO_IPV6, sys::IPV6_MULTICAST_IF)
-                .map(|interface| interface as u32)
-        }
-    }
 
-    /// Set the value of the `IPV6_MULTICAST_IF` option for this socket.
-    ///
-    /// Specifies the interface to use for routing multicast packets. Unlike
-    /// ipv4, this is generally required in ipv6 contexts where network routing
-    /// prefixes may overlap.
-    #[cfg(not(target_os = "wasi"))]
-    pub fn set_multicast_if_v6(&self, interface: u32) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IPV6,
-                sys::IPV6_MULTICAST_IF,
-                interface as c_int,
-            )
-        }
-    }
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Get the value of the `IPV6_MULTICAST_LOOP` option for this socket.
     ///
@@ -1917,126 +1917,126 @@ impl Socket {
         }
     }
 
-    /// Get the value of the `IPV6_RECVTCLASS` option for this socket.
-    ///
-    /// For more information about this option, see [`set_recv_tclass_v6`].
-    ///
-    /// [`set_recv_tclass_v6`]: Socket::set_recv_tclass_v6
-    #[cfg(not(any(
-        target_os = "dragonfly",
-        target_os = "fuchsia",
-        target_os = "illumos",
-        target_os = "netbsd",
-        target_os = "openbsd",
-        target_os = "redox",
-        target_os = "solaris",
-        target_os = "haiku",
-        target_os = "hurd",
-        target_os = "espidf",
-        target_os = "vita",
-        target_os = "wasi",
-    )))]
-    pub fn recv_tclass_v6(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::IPPROTO_IPV6, sys::IPV6_RECVTCLASS)
-                .map(|recv_tclass| recv_tclass > 0)
-        }
-    }
+    
 
-    /// Set the value of the `IPV6_RECVTCLASS` option for this socket.
-    ///
-    /// If enabled, the `IPV6_TCLASS` ancillary message is passed with incoming
-    /// packets. It contains a byte which specifies the traffic class field of
-    /// the packet header.
-    #[cfg(not(any(
-        target_os = "dragonfly",
-        target_os = "fuchsia",
-        target_os = "illumos",
-        target_os = "netbsd",
-        target_os = "openbsd",
-        target_os = "redox",
-        target_os = "solaris",
-        target_os = "haiku",
-        target_os = "hurd",
-        target_os = "espidf",
-        target_os = "vita",
-        target_os = "wasi",
-    )))]
-    pub fn set_recv_tclass_v6(&self, recv_tclass: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IPV6,
-                sys::IPV6_RECVTCLASS,
-                recv_tclass as c_int,
-            )
-        }
-    }
 
-    /// Get the value of the `IPV6_RECVHOPLIMIT` option for this socket.
-    ///
-    /// For more information about this option, see [`set_recv_hoplimit_v6`].
-    ///
-    /// [`set_recv_hoplimit_v6`]: Socket::set_recv_hoplimit_v6
-    #[cfg(all(
-        feature = "all",
-        not(any(
-            windows,
-            target_os = "dragonfly",
-            target_os = "fuchsia",
-            target_os = "illumos",
-            target_os = "netbsd",
-            target_os = "openbsd",
-            target_os = "redox",
-            target_os = "solaris",
-            target_os = "haiku",
-            target_os = "hurd",
-            target_os = "espidf",
-            target_os = "vita",
-            target_os = "cygwin",
-            target_os = "wasi",
-        ))
-    ))]
-    pub fn recv_hoplimit_v6(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::IPPROTO_IPV6, sys::IPV6_RECVHOPLIMIT)
-                .map(|recv_hoplimit| recv_hoplimit > 0)
-        }
-    }
-    /// Set the value of the `IPV6_RECVHOPLIMIT` option for this socket.
-    ///
-    /// The received hop limit is returned as ancillary data by recvmsg()
-    /// only if the application has enabled the IPV6_RECVHOPLIMIT socket
-    /// option:
-    #[cfg(all(
-        feature = "all",
-        not(any(
-            windows,
-            target_os = "dragonfly",
-            target_os = "fuchsia",
-            target_os = "illumos",
-            target_os = "netbsd",
-            target_os = "openbsd",
-            target_os = "redox",
-            target_os = "solaris",
-            target_os = "haiku",
-            target_os = "hurd",
-            target_os = "espidf",
-            target_os = "vita",
-            target_os = "cygwin",
-            target_os = "wasi",
-        ))
-    ))]
-    pub fn set_recv_hoplimit_v6(&self, recv_hoplimit: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IPV6,
-                sys::IPV6_RECVHOPLIMIT,
-                recv_hoplimit as c_int,
-            )
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Get the value for the `IP6T_SO_ORIGINAL_DST` option on this socket.
     #[cfg(all(
@@ -2207,13 +2207,13 @@ impl Socket {
         }
     }
 
-    /// On Windows this invokes the `SIO_TCP_SET_ACK_FREQUENCY` IOCTL which
-    /// configures the number of TCP segments that must be received before
-    /// the delayed ACK timer is ignored.
-    #[cfg(all(feature = "all", windows))]
-    pub fn set_tcp_ack_frequency(&self, frequency: u8) -> io::Result<()> {
-        sys::set_tcp_ack_frequency(self.as_raw(), frequency)
-    }
+    
+
+
+
+
+
+
 }
 
 impl Read for Socket {

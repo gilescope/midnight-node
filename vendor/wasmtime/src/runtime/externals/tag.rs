@@ -73,29 +73,29 @@ impl Tag {
 
 }
 
-    /// Get the "index coordinates" for this `Tag`: the raw instance
-    /// ID and defined-tag index within that instance. This can be
-    /// used to "serialize" the tag as safe (tamper-proof,
-    /// bounds-checked) values, e.g. within the GC store for an
-    /// exception object.
-    #[cfg(feature = "gc")]
-    pub(crate) fn to_raw_indices(&self) -> (InstanceId, DefinedTagIndex) { unreachable!() 
-
-}
-
-    /// Create a new `Tag` from known raw indices as produced by
-    /// `to_raw_indices()`.
-    ///
-    /// # Panics
-    ///
-    /// Panics if the indices are out-of-bounds in the given store.
-    #[cfg(feature = "gc")]
-    pub(crate) fn from_raw_indices(
-        store: &StoreOpaque,
-        instance: InstanceId,
-        index: DefinedTagIndex,
-    ) -> Tag { unreachable!() 
+    
 
 
-}
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

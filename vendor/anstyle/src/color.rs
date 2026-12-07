@@ -285,29 +285,29 @@ impl Ansi256Color {
         self.0
     }
 
-    /// Convert to [`AnsiColor`] when there is a 1:1 mapping
-    #[inline]
-    pub const fn into_ansi(self) -> Option<AnsiColor> {
-        match self.index() {
-            0 => Some(AnsiColor::Black),
-            1 => Some(AnsiColor::Red),
-            2 => Some(AnsiColor::Green),
-            3 => Some(AnsiColor::Yellow),
-            4 => Some(AnsiColor::Blue),
-            5 => Some(AnsiColor::Magenta),
-            6 => Some(AnsiColor::Cyan),
-            7 => Some(AnsiColor::White),
-            8 => Some(AnsiColor::BrightBlack),
-            9 => Some(AnsiColor::BrightRed),
-            10 => Some(AnsiColor::BrightGreen),
-            11 => Some(AnsiColor::BrightYellow),
-            12 => Some(AnsiColor::BrightBlue),
-            13 => Some(AnsiColor::BrightMagenta),
-            14 => Some(AnsiColor::BrightCyan),
-            15 => Some(AnsiColor::BrightWhite),
-            _ => None,
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Losslessly convert from [`AnsiColor`]
     #[inline]

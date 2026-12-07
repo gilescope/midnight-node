@@ -1878,7 +1878,7 @@ mod tracing_setup {
 		Event, Metadata,
 	};
 
-	static TRACING_SET: AtomicBool = AtomicBool::new(false);
+	
 
 	/// The PassingTracingSubscriber implements `tracing_core::Subscriber`
 	/// and pushes the information across the runtime interface to the host

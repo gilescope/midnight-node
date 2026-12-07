@@ -169,19 +169,19 @@ where
 }
 
 
-    /// Prefer [`AutoStream::choice`]
-    ///
-    /// This doesn't report what is requested but what is currently active.
-    #[inline]
-    #[cfg(feature = "auto")]
-    pub fn current_choice(&self) -> ColorChoice { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
 }
 
 #[cfg(feature = "auto")]

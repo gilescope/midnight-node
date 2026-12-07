@@ -205,8 +205,8 @@ impl StatementMessage {
 
 }
 
-/// Future resolving to statement import result.
-pub type StatementImportFuture = oneshot::Receiver<SubmitResult>;
+
+
 
 mod rep {
 	
@@ -1033,14 +1033,14 @@ where
 		}
 	}
 
-	/// Get mutable access to pending statements for testing/benchmarking.
-	#[cfg(any(test, feature = "test-helpers"))]
-	pub fn pending_statements_mut(
-		&mut self,
-	) -> &mut FuturesUnordered<Pin<Box<dyn Future<Output = (Hash, Option<SubmitResult>)> + Send>>>
-	{
-		&mut self.pending_statements
-	}
+	
+
+
+
+
+
+
+
 
 	/// Turns the [`StatementHandler`] into a future that should run forever and not be
 	/// interrupted.

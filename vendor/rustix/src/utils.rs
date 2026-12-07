@@ -19,14 +19,14 @@ pub(crate) fn as_mut_ptr<T>(t: &mut T) -> *mut T { unreachable!()
 
 }
 
-/// Convert an `Option<&T>` into a possibly-null `*const T`.
-#[inline]
-pub(crate) const fn option_as_ptr<T>(t: Option<&T>) -> *const T {
-    match t {
-        Some(t) => t,
-        None => null(),
-    }
-}
+
+
+
+
+
+
+
+
 
 
 

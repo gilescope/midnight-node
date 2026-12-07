@@ -108,26 +108,26 @@ mod def {
     }
 
     impl<B: ByteSliceMut, T: ?Sized> Ref<B, T> {
-        /// Access the byte slice as a [`ByteSliceMut`].
-        ///
-        /// # Safety
-        ///
-        /// The caller promises not to call methods on the returned
-        /// [`ByteSliceMut`] other than `ByteSliceMut` methods (for example, via
-        /// `Any::downcast_mut`).
-        ///
-        /// `as_byte_slice` promises to return a `ByteSlice` whose referent is
-        /// validly-aligned for `T` and has a valid size for `T`.
-        pub(crate) unsafe fn as_byte_slice_mut(&mut self) -> &mut impl ByteSliceMut {
-            // INVARIANTS: The caller promises not to call methods other than
-            // those on `ByteSliceMut`. Since `B: ByteSlice`, dereference
-            // stability guarantees that calling `ByteSlice` methods will not
-            // change the address or length of `self.0`'s referent.
-            //
-            // SAFETY: By invariant on `self.0`, the alignment and size
-            // post-conditions are upheld.
-            &mut self.0
-        }
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 
     impl<'a, B: IntoByteSlice<'a>, T: ?Sized> Ref<B, T> {

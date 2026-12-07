@@ -90,11 +90,11 @@ impl FixedOffset {
         self.local_minus_utc
     }
 
-    /// Returns the number of seconds to add to convert from the local time to UTC.
-    #[inline]
-    pub const fn utc_minus_local(&self) -> i32 {
-        -self.local_minus_utc
-    }
+    
+
+
+
+
 }
 
 /// Parsing a `str` into a `FixedOffset` uses the format [`%z`](crate::format::strftime).

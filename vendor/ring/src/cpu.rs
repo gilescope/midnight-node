@@ -214,9 +214,9 @@ cfg_if::cfg_if! {
 
 const CAPS_STATIC: u32 = featureflags::STATIC_DETECTED & !featureflags::FORCE_DYNAMIC_DETECTION;
 
-#[allow(clippy::assertions_on_constants, clippy::bad_bit_mask)]
-const _FORCE_DYNAMIC_DETECTION_HONORED: () =
-    assert!((CAPS_STATIC & featureflags::FORCE_DYNAMIC_DETECTION) == 0);
+
+
+
 
 #[cfg(test)]
 mod tests {

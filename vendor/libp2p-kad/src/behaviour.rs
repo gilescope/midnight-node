@@ -390,27 +390,27 @@ where
         }
     }
 
-    /// Gets an iterator over immutable references to all running queries.
-    pub fn iter_queries(&self) -> impl Iterator<Item = QueryRef<'_>> {
-        self.queries.iter().filter_map(|query| {
-            if !query.is_finished() {
-                Some(QueryRef { query })
-            } else {
-                None
-            }
-        })
-    }
+    
 
-    /// Gets an iterator over mutable references to all running queries.
-    pub fn iter_queries_mut(&mut self) -> impl Iterator<Item = QueryMut<'_>> {
-        self.queries.iter_mut().filter_map(|query| {
-            if !query.is_finished() {
-                Some(QueryMut { query })
-            } else {
-                None
-            }
-        })
-    }
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
 
     /// Gets an immutable reference to a running query, if it exists.
     pub fn query(&self, id: &QueryId) -> Option<QueryRef<'_>> { unreachable!() 

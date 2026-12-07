@@ -2,77 +2,77 @@ use crate::{CheckedMul, Choice, Concat, CtOption, Int, Uint};
 use core::ops::Mul;
 
 impl<const LIMBS: usize> Int<LIMBS> {
-    /// Compute "wide" multiplication between an [`Int`] and [`Uint`] as 3-tuple `(lo, hi, negate)`.
-    /// The `(lo, hi)` components contain the _magnitude of the product_, with sizes
-    /// corresponding to the sizes of the operands; `negate` indicates whether the result should be
-    /// negated when converted from [`Uint`] to [`Int`].
-    ///
-    /// Note: even if `negate` is truthy, the magnitude might be zero!
-    #[deprecated(since = "0.7.0", note = "please use `widening_mul_unsigned` instead")]
-    #[must_use]
-    pub const fn split_mul_unsigned<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &Uint<RHS_LIMBS>,
-    ) -> (Uint<{ LIMBS }>, Uint<{ RHS_LIMBS }>, Choice) {
-        self.widening_mul_unsigned(rhs)
-    }
+    
 
-    /// Compute "wide" multiplication between an [`Int`] and [`Uint`] as 3-tuple `(lo, hi, negate)`.
-    /// The `(lo, hi)` components contain the _magnitude of the product_, with sizes
-    /// corresponding to the sizes of the operands; `negate` indicates whether the result should be
-    /// negated when converted from [`Uint`] to [`Int`].
-    ///
-    /// Note: even if `negate` is truthy, the magnitude might be zero!
-    #[must_use]
-    pub const fn widening_mul_unsigned<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &Uint<RHS_LIMBS>,
-    ) -> (Uint<{ LIMBS }>, Uint<{ RHS_LIMBS }>, Choice) {
-        // Step 1. split self into its sign and magnitude.
-        let (lhs_abs, lhs_sgn) = self.abs_sign();
 
-        // Step 2. Multiply the magnitudes
-        let (lo, hi) = lhs_abs.widening_mul(rhs);
 
-        // Step 3. negate if and only if self has a negative sign.
-        (lo, hi, lhs_sgn)
-    }
 
-    /// Compute "wide" multiplication between an [`Int`] and [`Uint`] as 3-tuple `(lo, hi, negate)`.
-    /// The `(lo, hi)` components contain the _magnitude of the product_, with sizes
-    /// corresponding to the sizes of the operands, in reversed order; `negate` indicates whether
-    /// the result should be negated when converted from [`Uint`] to [`Int`].
-    ///
-    /// Note: even if `negate` is truthy, the magnitude might be zero!
-    #[deprecated(
-        since = "0.7.0",
-        note = "please use `Uint::widening_mul_signed` instead"
-    )]
-    #[must_use]
-    pub const fn split_mul_unsigned_right<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &Uint<RHS_LIMBS>,
-    ) -> (Uint<{ RHS_LIMBS }>, Uint<{ LIMBS }>, Choice) {
-        rhs.widening_mul_signed(self)
-    }
 
-    /// Compute "wide" multiplication between an [`Int`] and [`Uint`] as 3-tuple `(lo, hi, negate)`.
-    /// The `(lo, hi)` components contain the _magnitude of the product_, with sizes
-    /// corresponding to the sizes of the operands, in reversed order; `negate` indicates whether
-    /// the result should be negated when converted from [`Uint`] to [`Int`].
-    ///
-    /// Note: even if `negate` is truthy, the magnitude might be zero!
-    #[deprecated(
-        since = "0.7.0",
-        note = "please use `Uint::widening_mul_signed` instead"
-    )]
-    #[must_use]
-    pub const fn widening_mul_unsigned_right<const RHS_LIMBS: usize>(
-        &self,
-        rhs: &Uint<RHS_LIMBS>,
-    ) -> (Uint<{ RHS_LIMBS }>, Uint<{ LIMBS }>, Choice) {
-        rhs.widening_mul_signed(self)
-    }
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Multiply `self` by [`Uint`] `rhs`, returning a concatenated "wide" result.
     #[must_use]

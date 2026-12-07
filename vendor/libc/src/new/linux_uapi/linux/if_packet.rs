@@ -11,51 +11,51 @@ s! {
     }
 }
 
-pub const PACKET_HOST: c_uchar = 0;
-pub const PACKET_BROADCAST: c_uchar = 1;
-pub const PACKET_MULTICAST: c_uchar = 2;
-pub const PACKET_OTHERHOST: c_uchar = 3;
-pub const PACKET_OUTGOING: c_uchar = 4;
-pub const PACKET_LOOPBACK: c_uchar = 5;
-pub const PACKET_USER: c_uchar = 6;
-pub const PACKET_KERNEL: c_uchar = 7;
 
-pub const PACKET_ADD_MEMBERSHIP: c_int = 1;
-pub const PACKET_DROP_MEMBERSHIP: c_int = 2;
-pub const PACKET_RECV_OUTPUT: c_int = 3;
-pub const PACKET_RX_RING: c_int = 5;
-pub const PACKET_STATISTICS: c_int = 6;
-pub const PACKET_COPY_THRESH: c_int = 7;
-pub const PACKET_AUXDATA: c_int = 8;
-pub const PACKET_ORIGDEV: c_int = 9;
-pub const PACKET_VERSION: c_int = 10;
-pub const PACKET_HDRLEN: c_int = 11;
-pub const PACKET_RESERVE: c_int = 12;
-pub const PACKET_TX_RING: c_int = 13;
-pub const PACKET_LOSS: c_int = 14;
-pub const PACKET_VNET_HDR: c_int = 15;
-pub const PACKET_TX_TIMESTAMP: c_int = 16;
-pub const PACKET_TIMESTAMP: c_int = 17;
-pub const PACKET_FANOUT: c_int = 18;
-pub const PACKET_TX_HAS_OFF: c_int = 19;
-pub const PACKET_QDISC_BYPASS: c_int = 20;
-pub const PACKET_ROLLOVER_STATS: c_int = 21;
-pub const PACKET_FANOUT_DATA: c_int = 22;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const PACKET_IGNORE_OUTGOING: c_int = 23;
-pub const PACKET_VNET_HDR_SZ: c_int = 24;
 
-pub const PACKET_FANOUT_HASH: c_uint = 0;
-pub const PACKET_FANOUT_LB: c_uint = 1;
-pub const PACKET_FANOUT_CPU: c_uint = 2;
-pub const PACKET_FANOUT_ROLLOVER: c_uint = 3;
-pub const PACKET_FANOUT_RND: c_uint = 4;
-pub const PACKET_FANOUT_QM: c_uint = 5;
-pub const PACKET_FANOUT_CBPF: c_uint = 6;
-pub const PACKET_FANOUT_EBPF: c_uint = 7;
-pub const PACKET_FANOUT_FLAG_ROLLOVER: c_uint = 0x1000;
-pub const PACKET_FANOUT_FLAG_UNIQUEID: c_uint = 0x2000;
-pub const PACKET_FANOUT_FLAG_IGNORE_OUTGOING: c_uint = 0x4000;
-pub const PACKET_FANOUT_FLAG_DEFRAG: c_uint = 0x8000;
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 s! {
     pub struct tpacket_stats {
@@ -87,26 +87,26 @@ s! {
     }
 }
 
-pub const TP_STATUS_KERNEL: u32 = 0;
-pub const TP_STATUS_USER: u32 = 1 << 0;
-pub const TP_STATUS_COPY: u32 = 1 << 1;
-pub const TP_STATUS_LOSING: u32 = 1 << 2;
-pub const TP_STATUS_CSUMNOTREADY: u32 = 1 << 3;
-pub const TP_STATUS_VLAN_VALID: u32 = 1 << 4;
-pub const TP_STATUS_BLK_TMO: u32 = 1 << 5;
-pub const TP_STATUS_VLAN_TPID_VALID: u32 = 1 << 6;
-pub const TP_STATUS_CSUM_VALID: u32 = 1 << 7;
 
-pub const TP_STATUS_AVAILABLE: u32 = 0;
-pub const TP_STATUS_SEND_REQUEST: u32 = 1 << 0;
-pub const TP_STATUS_SENDING: u32 = 1 << 1;
-pub const TP_STATUS_WRONG_FORMAT: u32 = 1 << 2;
 
-pub const TP_STATUS_TS_SOFTWARE: u32 = 1 << 29;
-pub const TP_STATUS_TS_SYS_HARDWARE: u32 = 1 << 30;
-pub const TP_STATUS_TS_RAW_HARDWARE: u32 = 1 << 31;
 
-pub const TP_FT_REQ_FILL_RXHASH: u32 = 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 s! {
     pub struct tpacket_hdr {
@@ -126,9 +126,9 @@ f! {
         (x + TPACKET_ALIGNMENT - 1) & !(TPACKET_ALIGNMENT - 1)
     }
 }
-pub const TPACKET_HDRLEN: usize = ((size_of::<tpacket_hdr>() + TPACKET_ALIGNMENT - 1)
-    & !(TPACKET_ALIGNMENT - 1))
-    + size_of::<crate::sockaddr_ll>();
+
+
+
 
 s! {
     pub struct tpacket2_hdr {
@@ -193,12 +193,12 @@ s_no_extra_traits! {
     }
 }
 
-pub const TPACKET2_HDRLEN: usize = ((size_of::<tpacket2_hdr>() + TPACKET_ALIGNMENT - 1)
-    & !(TPACKET_ALIGNMENT - 1))
-    + size_of::<crate::sockaddr_ll>();
-pub const TPACKET3_HDRLEN: usize = ((size_of::<tpacket3_hdr>() + TPACKET_ALIGNMENT - 1)
-    & !(TPACKET_ALIGNMENT - 1))
-    + size_of::<crate::sockaddr_ll>();
+
+
+
+
+
+
 
 e! {
     #[repr(u32)]
@@ -253,6 +253,6 @@ s! {
     }
 }
 
-pub const PACKET_MR_MULTICAST: c_int = 0;
-pub const PACKET_MR_PROMISC: c_int = 1;
-pub const PACKET_MR_ALLMULTI: c_int = 2;
+
+
+

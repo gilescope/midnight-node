@@ -29,26 +29,26 @@ pub type Fq = p256::Scalar;
 /// secp256r1 projective curve point.
 pub type P256 = p256::ProjectivePoint;
 
-/// secp256r1 affine curve point.
-pub type P256Affine = p256::AffinePoint;
-
-/// Returns the affine x-coordinate as an `Fp` element.
-pub fn affine_x(point: &P256Affine) -> Fp { unreachable!() 
-
-}
-
-/// Returns the affine y-coordinate as an `Fp` element.
-pub fn affine_y(point: &P256Affine) -> Fp { unreachable!() 
 
 
 
-}
-
-/// Constructs an affine point from `x` and `y` field elements.
-pub fn affine_from_xy(x: Fp, y: Fp) -> Option<P256Affine> { unreachable!() 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// P-256 curve coefficient `a = -3`.
 pub const CURVE_A: Fp = <p256::NistP256 as PrimeCurveParams>::EQUATION_A;

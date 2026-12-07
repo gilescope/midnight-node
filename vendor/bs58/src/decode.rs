@@ -352,60 +352,60 @@ impl<'a, I: AsRef<[u8]>> DecodeBuilder<'a, I> {
 /// `const` trait implementations and `&mut` are unstable. These methods will eventually be
 /// deprecated once the primary interfaces can be converted into `const fn` directly.
 impl<'a, 'b> DecodeBuilder<'a, &'b [u8]> {
-    /// Decode into a new array.
-    ///
-    /// Returns the decoded array as bytes.
-    ///
-    /// See the documentation for [`bs58::decode`](crate::decode())
-    /// for an explanation of the errors that may occur.
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// const _: () = {
-    ///     let Ok(output) = bs58::decode(b"EUYUqQf".as_slice()).into_array_const::<5>() else {
-    ///         panic!()
-    ///     };
-    ///     assert!(matches!(&output, b"world"));
-    /// };
-    /// ```
-    pub const fn into_array_const<const N: usize>(self) -> Result<[u8; N]> {
-        assert!(
-            matches!(self.check, Check::Disabled),
-            "checksums in const aren't supported (why are you using this API at runtime)",
-        );
-        decode_into_const(self.input, self.alpha)
-    }
+    
 
-    /// [`Self::into_array_const`] but the result will be unwrapped, turning any error into a panic
-    /// message via [`Error::unwrap_const`], as a simple `into_array_const().unwrap()` isn't
-    /// possible yet.
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// const _: () = {
-    ///     let output: [u8; 5] = bs58::decode(b"EUYUqQf".as_slice()).into_array_const_unwrap();
-    ///     assert!(matches!(&output, b"world"));
-    /// };
-    /// ```
-    ///
-    /// ```rust
-    /// const _: () = {
-    ///     assert!(matches!(
-    ///         bs58::decode(b"he11owor1d".as_slice())
-    ///             .with_alphabet(bs58::Alphabet::RIPPLE)
-    ///             .into_array_const_unwrap(),
-    ///         [0x60, 0x65, 0xe7, 0x9b, 0xba, 0x2f, 0x78],
-    ///     ));
-    /// };
-    /// ```
-    pub const fn into_array_const_unwrap<const N: usize>(self) -> [u8; N] {
-        match self.into_array_const() {
-            Ok(result) => result,
-            Err(err) => err.unwrap_const(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn decode_into(input: &[u8], output: &mut [u8], alpha: &Alphabet) -> Result<usize> {
@@ -540,68 +540,68 @@ fn decode_cb58_into(
 
 }
 
-const fn decode_into_const<const N: usize>(input: &[u8], alpha: &Alphabet) -> Result<[u8; N]> {
-    let mut output = [0u8; N];
-    let mut index = 0;
-    let zero = alpha.encode[0];
 
-    let mut i = 0;
-    while i < input.len() {
-        let c = input[i];
-        if c > 127 {
-            return Err(Error::NonAsciiCharacter { index: i });
-        }
 
-        let mut val = alpha.decode[c as usize] as usize;
-        if val == 0xFF {
-            return Err(Error::InvalidCharacter {
-                character: c as char,
-                index: i,
-            });
-        }
 
-        let mut j = 0;
-        while j < index {
-            let byte = output[j];
-            val += (byte as usize) * 58;
-            output[j] = (val & 0xFF) as u8;
-            val >>= 8;
-            j += 1;
-        }
 
-        while val > 0 {
-            if index >= output.len() {
-                return Err(Error::BufferTooSmall);
-            }
-            output[index] = (val & 0xFF) as u8;
-            index += 1;
-            val >>= 8
-        }
-        i += 1;
-    }
 
-    let mut i = 0;
-    while i < input.len() && input[i] == zero {
-        if index >= output.len() {
-            return Err(Error::BufferTooSmall);
-        }
-        output[index] = 0;
-        index += 1;
-        i += 1;
-    }
 
-    // reverse
-    let mut i = 0;
-    let n = index / 2;
-    while i < n {
-        let x = output[i];
-        output[i] = output[index - 1 - i];
-        output[index - 1 - i] = x;
-        i += 1;
-    }
 
-    Ok(output)
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(feature = "std")]
 impl std::error::Error for Error {}

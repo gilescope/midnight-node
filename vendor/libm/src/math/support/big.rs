@@ -7,7 +7,7 @@ use core::ops;
 
 use super::{DInt, HInt, Int, MinInt};
 
-const U128_LO_MASK: u128 = u64::MAX as u128;
+
 
 /// A 256-bit unsigned integer represented as two 128-bit native-endian limbs.
 #[allow(non_camel_case_types)]

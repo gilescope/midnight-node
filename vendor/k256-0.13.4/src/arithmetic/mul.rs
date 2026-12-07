@@ -300,12 +300,6 @@ impl LinearCombination<[(ProjectivePoint, Scalar)]> for ProjectivePoint {
 }
 
 
-/// Lazily computed basepoint table.
-#[cfg(feature = "precomputed-tables")]
-static GEN_LOOKUP_TABLE: Lazy<[LookupTable; 33]> = Lazy::new(precompute_gen_lookup_table);
-
-#[cfg(feature = "precomputed-tables")]
-fn precompute_gen_lookup_table() -> [LookupTable; 33] { unreachable!() 
 
 
 
@@ -318,7 +312,13 @@ fn precompute_gen_lookup_table() -> [LookupTable; 33] { unreachable!()
 
 
 
-}
+
+
+
+
+
+
+
 
 impl MulByGenerator for ProjectivePoint {
     /// Calculates `k * G`, where `G` is the generator.

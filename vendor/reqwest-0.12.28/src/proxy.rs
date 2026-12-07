@@ -342,10 +342,10 @@ impl Intercepted {
         None
     }
 
-    #[cfg(feature = "socks")]
-    pub(crate) fn raw_auth(&self) -> Option<(&str, &str)> { unreachable!() 
+    
 
-}
+
+
 }
 
 impl fmt::Debug for Intercepted {

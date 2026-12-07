@@ -144,26 +144,6 @@ pub fn from_continuous(
 
 }
 
-/// Train a dictionary from multiple samples.
-///
-/// The samples will internally be copied to a single continuous buffer,
-/// so make sure you have enough memory available.
-///
-/// If you need to stretch your system's limits,
-/// [`from_continuous`] directly uses the given slice.
-///
-/// [`from_continuous`]: ./fn.from_continuous.html
-///
-/// * `samples` is a list of individual samples to train on.
-/// * `max_size` is the maximum size of the dictionary to generate.
-///
-/// The result is the dictionary data. You can, for example, feed it to [`CDict::create`].
-#[cfg(feature = "zdict_builder")]
-#[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "zdict_builder")))]
-pub fn from_samples<S: AsRef<[u8]>>(
-    samples: &[S],
-    max_size: usize,
-) -> io::Result<Vec<u8>> { unreachable!() 
 
 
 
@@ -176,54 +156,6 @@ pub fn from_samples<S: AsRef<[u8]>>(
 
 
 
-}
-
-/// Train a dictionary from multiple samples.
-///
-/// Unlike [`from_samples`], this does not require having a list of all samples.
-/// It also allows running into an error when iterating through the samples.
-///
-/// They will still be copied to a continuous array and fed to [`from_continuous`].
-///
-/// * `samples` is an iterator of individual samples to train on.
-/// * `max_size` is the maximum size of the dictionary to generate.
-///
-/// The result is the dictionary data. You can, for example, feed it to [`CDict::create`].
-///
-/// # Examples
-///
-/// ```rust,no_run
-/// // Train from a couple of json files.
-/// let dict_buffer = zstd::dict::from_sample_iterator(
-///     ["file_a.json", "file_b.json"]
-///         .into_iter()
-///         .map(|filename| std::fs::File::open(filename)),
-///     10_000,  // 10kB dictionary
-/// ).unwrap();
-/// ```
-///
-/// ```rust,no_run
-/// use std::io::BufRead as _;
-/// // Treat each line from stdin as a separate sample.
-/// let dict_buffer = zstd::dict::from_sample_iterator(
-///     std::io::stdin().lock().lines().map(|line: std::io::Result<String>| {
-///         // Transform each line into a `Cursor<Vec<u8>>` so they implement Read.
-///         line.map(String::into_bytes)
-///             .map(std::io::Cursor::new)
-///     }),
-///     10_000,  // 10kB dictionary
-/// ).unwrap();
-/// ```
-#[cfg(feature = "zdict_builder")]
-#[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "zdict_builder")))]
-pub fn from_sample_iterator<I, R>(
-    samples: I,
-    max_size: usize,
-) -> io::Result<Vec<u8>>
-where
-    I: IntoIterator<Item = io::Result<R>>,
-    R: Read,
-{ unreachable!() 
 
 
 
@@ -234,7 +166,75 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Train a dict from a list of files.
 ///

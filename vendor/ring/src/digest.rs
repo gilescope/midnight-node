@@ -507,9 +507,9 @@ pub const MAX_BLOCK_LEN: usize = BlockLen::MAX.into();
 /// algorithms in this module.
 pub const MAX_OUTPUT_LEN: usize = OutputLen::MAX.into();
 
-/// The maximum chaining length ([`Algorithm::chaining_len()`]) of all the
-/// algorithms in this module.
-pub const MAX_CHAINING_LEN: usize = MAX_OUTPUT_LEN;
+
+
+
 
 #[inline]
 fn format_output<T, F, const N: usize>(input: [Wrapping<T>; sha2::CHAINING_WORDS], f: F) -> Output
@@ -528,8 +528,8 @@ where
     output
 }
 
-/// The length of the output of SHA-1, in bytes.
-pub const SHA1_OUTPUT_LEN: usize = sha1::OUTPUT_LEN.into();
+
+
 
 /// The length of the output of SHA-256, in bytes.
 pub const SHA256_OUTPUT_LEN: usize = OutputLen::_256.into();
@@ -540,8 +540,8 @@ pub const SHA384_OUTPUT_LEN: usize = OutputLen::_384.into();
 /// The length of the output of SHA-512, in bytes.
 pub const SHA512_OUTPUT_LEN: usize = OutputLen::_512.into();
 
-/// The length of the output of SHA-512/256, in bytes.
-pub const SHA512_256_OUTPUT_LEN: usize = OutputLen::_256.into();
+
+
 
 #[derive(Clone, Copy)]
 enum BlockLen {

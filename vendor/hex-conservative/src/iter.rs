@@ -42,9 +42,9 @@ impl<'a> HexToBytesIter<HexDigitsIter<'a>> {
 }
 
 impl<T: Iterator<Item = [u8; 2]>> HexToBytesIter<T> {
-    /// Constructs a custom hex decoding iterator from another iterator.
-    #[inline]
-    pub fn from_pairs(iter: T) -> Self { Self { iter } }
+    
+
+
 }
 
 impl<T: Iterator<Item = [u8; 2]>> Iterator for HexToBytesIter<T> {

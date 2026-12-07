@@ -88,7 +88,7 @@ pub struct Trailing;
 
 pub type Punctuated<P, T> = PunctuatedInner<P, T, NoTrailing>;
 
-pub type PunctuatedTrailing<P, T> = PunctuatedInner<P, T, Trailing>;
+
 
 
 impl<P: Parse, T: Parse> Parse for PunctuatedInner<P, T, NoTrailing> {

@@ -942,17 +942,17 @@ impl<E> Http2Builder<'_, E> {
 
 }
 
-    /// Set the maximum write buffer size for each HTTP/2 stream.
-    ///
-    /// Default is currently ~400KB, but may change.
-    ///
-    /// # Panics
-    ///
-    /// The value must be no larger than `u32::MAX`.
-    pub fn max_send_buf_size(&mut self, max: usize) -> &mut Self { unreachable!() 
+    
 
 
-}
+
+
+
+
+
+
+
+
 
     /// Enables the [extended CONNECT protocol].
     ///

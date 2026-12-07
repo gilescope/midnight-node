@@ -1014,24 +1014,24 @@ impl I256 {
         unsafe { result.assume_init() }
     }
 
-    /// Wrapping (modular) addition with an unsigned integer. Computes
-    /// `self + rhs`, wrapping around at the boundary of the type.
-    ///
-    /// # Examples
-    ///
-    /// Basic usage:
-    ///
-    /// ```
-    /// # use ethnum::{I256, U256};
-    /// assert_eq!(I256::new(100).wrapping_add_unsigned(U256::new(27)), 127);
-    /// assert_eq!(I256::MAX.wrapping_add_unsigned(U256::new(2)), I256::MIN + 1);
-    /// ```
-    #[must_use = "this returns the result of the operation, \
-                    without modifying the original"]
-    #[inline(always)]
-    pub fn wrapping_add_unsigned(self, rhs: U256) -> Self {
-        self.wrapping_add(rhs.as_i256())
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Wrapping (modular) subtraction. Computes `self - rhs`, wrapping around
     /// at the boundary of the type.
@@ -1054,24 +1054,24 @@ impl I256 {
         unsafe { result.assume_init() }
     }
 
-    /// Wrapping (modular) subtraction with an unsigned integer. Computes
-    /// `self - rhs`, wrapping around at the boundary of the type.
-    ///
-    /// # Examples
-    ///
-    /// Basic usage:
-    ///
-    /// ```
-    /// # use ethnum::{I256, U256};
-    /// assert_eq!(I256::new(0).wrapping_sub_unsigned(U256::new(127)), -127);
-    /// assert_eq!(I256::new(-2).wrapping_sub_unsigned(U256::MAX), -1);
-    /// ```
-    #[must_use = "this returns the result of the operation, \
-                    without modifying the original"]
-    #[inline(always)]
-    pub fn wrapping_sub_unsigned(self, rhs: U256) -> Self {
-        self.wrapping_sub(rhs.as_i256())
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Wrapping (modular) multiplication. Computes `self * rhs`, wrapping
     /// around at the boundary of the type.

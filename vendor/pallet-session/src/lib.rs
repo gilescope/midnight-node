@@ -663,14 +663,14 @@ pub mod pallet {
 
 	#[cfg(feature = "runtime-benchmarks")]
 	impl<T: Config> Pallet<T> {
-		/// Mint the session key setting deposit into `who`, on top of any existing balance.
-		///
-		/// Meant to be used if any pallet's benchmarking code wishes to set session keys, and wants
-		/// to make sure it will succeed without consuming funds `who` holds for other purposes.
-		pub fn ensure_can_pay_key_deposit(who: &T::AccountId) -> Result<(), DispatchError> { unreachable!() 
+		
 
 
-}
+
+
+
+
+
 	}
 }
 

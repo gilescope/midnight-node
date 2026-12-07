@@ -110,11 +110,11 @@ impl<T> CreationError<T> {
 
 }
 
-    /// Returns the validation error.
-    #[must_use]
-    pub fn validation_error(&self) -> Error { unreachable!() 
+    
 
-}
+
+
+
 
     /// Creates a new `CreationError`.
     #[must_use]

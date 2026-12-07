@@ -274,38 +274,38 @@ where
 }
 
 
-    /// Get a reference to an array from a slice, if the slice is exactly the size of the array.
-    ///
-    /// Returns `None` if the slice's length is not exactly equal to the array size.
-    #[inline]
-    #[must_use]
-    pub const fn slice_as_array(slice: &[T]) -> Option<&Self> {
-        if slice.len() == U::USIZE {
-            // SAFETY: `Self` is ensured to be layout-identical to `[T; U::USIZE]`, and immediately
-            // above we validated that `slice` is also layout-identical to `[T; U::USIZE]`,
-            // therefore the cast is valid.
-            unsafe { Some(&*slice.as_ptr().cast()) }
-        } else {
-            None
-        }
-    }
+    
 
-    /// Get a mutable reference to an array from a slice, if the slice is exactly the size of the
-    /// array.
-    ///
-    /// Returns `None` if the slice's length is not exactly equal to the array size.
-    #[inline]
-    #[must_use]
-    pub const fn slice_as_mut_array(slice: &mut [T]) -> Option<&mut Self> {
-        if slice.len() == U::USIZE {
-            // SAFETY: `Self` is ensured to be layout-identical to `[T; U::USIZE]`, and immediately
-            // above we validated that `slice` is also layout-identical to `[T; U::USIZE]`,
-            // therefore the cast is valid.
-            unsafe { Some(&mut *slice.as_mut_ptr().cast()) }
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Splits the shared slice into a slice of `U`-element arrays, starting at the beginning
     /// of the slice, and a remainder slice with length strictly less than `U`.
@@ -487,19 +487,19 @@ where
         unsafe { &mut *array_ref.as_mut_ptr().cast() }
     }
 
-    /// Transform slice to slice of core array type.
-    #[inline]
-    pub const fn cast_slice_from_core(slice: &[[T; N]]) -> &[Self] {
-        // SAFETY: `Self` is a `repr(transparent)` newtype for `[T; N]`
-        unsafe { slice::from_raw_parts(slice.as_ptr().cast(), slice.len()) }
-    }
+    
 
-    /// Transform mutable slice to mutable slice of core array type.
-    #[inline]
-    pub const fn cast_slice_from_core_mut(slice: &mut [[T; N]]) -> &mut [Self] {
-        // SAFETY: `Self` is a `repr(transparent)` newtype for `[T; N]`
-        unsafe { slice::from_raw_parts_mut(slice.as_mut_ptr().cast(), slice.len()) }
-    }
+
+
+
+
+
+    
+
+
+
+
+
 
     /// Transform slice to slice of core array type.
     #[inline]
@@ -508,12 +508,12 @@ where
         unsafe { slice::from_raw_parts(slice.as_ptr().cast(), slice.len()) }
     }
 
-    /// Transform mutable slice to mutable slice of core array type.
-    #[inline]
-    pub const fn cast_slice_to_core_mut(slice: &mut [Self]) -> &mut [[T; N]] {
-        // SAFETY: `Self` is a `repr(transparent)` newtype for `[T; N]`
-        unsafe { slice::from_raw_parts_mut(slice.as_mut_ptr().cast(), slice.len()) }
-    }
+    
+
+
+
+
+
 }
 
 impl<T, U> Array<MaybeUninit<T>, U>

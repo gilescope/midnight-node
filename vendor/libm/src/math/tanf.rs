@@ -19,10 +19,10 @@ use core::f64::consts::FRAC_PI_2;
 use super::{k_tanf, rem_pio2f};
 
 /* Small multiples of pi/2 rounded to double precision. */
-const T1_PIO2: f64 = 1. * FRAC_PI_2; /* 0x3FF921FB, 0x54442D18 */
-const T2_PIO2: f64 = 2. * FRAC_PI_2; /* 0x400921FB, 0x54442D18 */
-const T3_PIO2: f64 = 3. * FRAC_PI_2; /* 0x4012D97C, 0x7F3321D2 */
-const T4_PIO2: f64 = 4. * FRAC_PI_2; /* 0x401921FB, 0x54442D18 */
+ /* 0x3FF921FB, 0x54442D18 */
+ /* 0x400921FB, 0x54442D18 */
+ /* 0x4012D97C, 0x7F3321D2 */
+ /* 0x401921FB, 0x54442D18 */
 
 /// The tangent of `x` (f32).
 ///

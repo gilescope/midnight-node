@@ -365,11 +365,11 @@ impl Tag {
         matches!(self.class(), Class::Private)
     }
 
-    /// Is this a universal tag?
-    #[must_use]
-    pub const fn is_universal(self) -> bool {
-        matches!(self.class(), Class::Universal)
-    }
+    
+
+
+
+
 
     /// Create an [`Error`] for an invalid [`Length`].
     #[must_use]

@@ -177,7 +177,7 @@ mod compat {
     // 0: Unknown
     // 1: Not available
     // 2: Available
-    static STATX_STATE: AtomicU8 = AtomicU8::new(0);
+    
 
     #[inline]
     pub fn statx(
@@ -193,27 +193,7 @@ mod compat {
 
 }
 
-    /// The first `statx` call. We don't know if `statx` is available yet.
-    fn statx_init(
-        dirfd: BorrowedFd<'_>,
-        path: &CStr,
-        flags: AtFlags,
-        mask: StatxFlags,
-    ) -> io::Result<Statx> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    /// The first `statx` call failed. We can get a variety of error codes
-    /// from seccomp configs or faulty FUSE drivers, so we don't trust
-    /// `ENOSYS` or `EPERM` to tell us whether statx is available.
-    #[cold]
-    fn statx_error(err: io::Errno) -> io::Result<Statx> { unreachable!() 
+    
 
 
 
@@ -224,5 +204,25 @@ mod compat {
 
 
 
-}
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

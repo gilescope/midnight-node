@@ -14,7 +14,7 @@
 use super::scalbn;
 
 // initial value for jk
-const INIT_JK: [usize; 4] = [3, 4, 4, 6];
+
 
 // Table of constants for 2/pi, 396 Hex digits (476 decimal) of 2/pi
 //

@@ -1035,30 +1035,30 @@ impl Context {
         wake_queue.wake_all();
     }
 
-    #[cfg(all(tokio_unstable, feature = "time"))]
-    fn with_core<F, R>(&self, f: F) -> R
-    where
-        F: FnOnce(Option<&mut Core>) -> R,
-    {
-        match self.core.borrow_mut().as_mut() {
-            Some(core) => f(Some(core)),
-            None => f(None),
-        }
-    }
+    
 
-    #[cfg(all(tokio_unstable, feature = "time"))]
-    pub(crate) fn with_time_temp_local_context<F, R>(&self, f: F) -> R
-    where
-        F: FnOnce(Option<time_alt::TempLocalContext<'_>>) -> R,
-    {
-        self.with_core(|maybe_core| match maybe_core {
-            Some(core) if core.is_shutdown => f(Some(time_alt::TempLocalContext::new_shutdown())),
-            Some(core) => f(Some(time_alt::TempLocalContext::new_running(
-                &mut core.time_context,
-            ))),
-            None => f(None),
-        })
-    }
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
 
     #[cfg(tokio_unstable)]
     pub(crate) fn worker_index(&self) -> usize {

@@ -65,44 +65,44 @@ use core::fmt;
 pub const MAX_DEGREE: usize = guts::MAX_DEGREE;
 
 
-type JobsVec<'a, 'b> = ArrayVec<Job<'a, 'b>, { guts::MAX_DEGREE }>;
 
-#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-#[inline(always)]
-fn fill_jobs_vec<'a, 'b>(
-    jobs_iter: &mut impl Iterator<Item = Job<'a, 'b>>,
-    vec: &mut JobsVec<'a, 'b>,
-    target_len: usize,
-) {
-    while vec.len() < target_len {
-        if let Some(job) = jobs_iter.next() {
-            vec.push(job);
-        } else {
-            break;
-        }
-    }
-}
 
-#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-#[inline(always)]
-fn evict_finished<'a, 'b>(vec: &mut JobsVec<'a, 'b>, num_jobs: usize) {
-    // Iterate backwards so that removal doesn't cause an out-of-bounds panic.
-    for i in (0..num_jobs).rev() {
-        // Note that is_empty() is only valid because we know all these jobs
-        // have been run at least once. Otherwise we could confuse the empty
-        // input for a finished job, which would be incorrect.
-        //
-        // Avoid a panic branch here in release mode.
-        debug_assert!(vec.len() > i);
-        if vec.len() > i && vec[i].input.is_empty() {
-            // Note that calling pop_at() repeatedly has some overhead, because
-            // later elements need to be shifted up. However, the JobsVec is
-            // small, and this approach guarantees that jobs are encountered in
-            // order.
-            vec.pop_at(i);
-        }
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -702,11 +702,11 @@ impl Utf8Path {
         &*(path as *const Path as *const Utf8Path)
     }
 
-    #[cfg(path_buf_deref_mut)]
-    #[inline]
-    unsafe fn assume_utf8_mut(path: &mut Path) -> &mut Utf8Path { unreachable!() 
+    
 
-}
+
+
+
 }
 
 impl Clone for Box<Utf8Path> {

@@ -834,21 +834,21 @@ impl<T: AsRawFd> AsyncFd<T> {
             .await
     }
 
-    /// Reads or writes from the file descriptor using a user-provided IO operation.
-    ///
-    /// The behavior is the same as [`async_io`], except that the closure can mutate the inner
-    /// value of the [`AsyncFd`].
-    ///
-    /// [`async_io`]: AsyncFd::async_io
-    pub async fn async_io_mut<R>(
-        &mut self,
-        interest: Interest,
-        mut f: impl FnMut(&mut T) -> io::Result<R>,
-    ) -> io::Result<R> {
-        self.registration
-            .async_io(interest, || f(self.inner.as_mut().unwrap()))
-            .await
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Tries to read or write from the file descriptor using a user-provided IO operation.
     ///

@@ -99,9 +99,6 @@ impl_non_endians!(
 	[u8; 64], [u8; 65], [u8; 80], [u8; 96], [u8; 112], [u8; 128], [u8; 144], [u8; 177]
 );
 
-/// Format into ASCII + # + hex, suitable for storage key preimages.
-#[cfg(feature = "std")]
-pub fn ascii_format(asciish: &[u8]) -> String { unreachable!() 
 
 
 
@@ -117,4 +114,7 @@ pub fn ascii_format(asciish: &[u8]) -> String { unreachable!()
 
 
 
-}
+
+
+
+

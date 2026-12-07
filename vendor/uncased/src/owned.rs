@@ -123,33 +123,33 @@ impl<'s> Uncased<'s> {
         }
     }
 
-    /// Converts `self` into a `Box<UncasedStr>`.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use uncased::Uncased;
-    ///
-    /// let boxed = Uncased::new("Content-Type").into_boxed_uncased();
-    /// assert_eq!(&*boxed, "content-type");
-    /// ```
-    #[inline(always)]
-    pub fn into_boxed_uncased(self) -> Box<UncasedStr> {
-        // This is simply a `newtype`-like transformation. The
-        // `repr(transparent)` ensures that this is safe and correct. Note this
-        // exact pattern appears often in the standard library.
-        unsafe {
-            let raw_str = Box::into_raw(self.string.into_owned().into_boxed_str());
-            Box::from_raw(raw_str as *mut UncasedStr)
-        }
-    }
+    
 
-    /// Returns the inner `Cow`.
-    #[doc(hidden)]
-    #[inline(always)]
-    pub fn into_cow(self) -> Cow<'s, str> {
-        self.string
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
 }
 
 impl Deref for Uncased<'_> {

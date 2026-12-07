@@ -164,8 +164,7 @@ enum State {
 impl State {
 
 
-    #[cfg(feature = "component-model")]
-    fn ensure_component(&self, section: &str, offset: usize) -> Result<()> { unreachable!() 
+    
 
 
 
@@ -176,7 +175,8 @@ impl State {
 
 
 
-}
+
+
 }
 
 impl Default for State {
@@ -397,11 +397,7 @@ impl Validator {
 
 
 
-    /// Validates [`Payload::ModuleSection`](crate::Payload).
-    ///
-    /// This method should only be called when parsing a component.
-    #[cfg(feature = "component-model")]
-    pub fn module_section(&mut self, range: &Range<usize>) -> Result<()> { unreachable!() 
+    
 
 
 
@@ -419,18 +415,13 @@ impl Validator {
 
 
 
-}
 
-    /// Validates [`Payload::InstanceSection`](crate::Payload).
-    ///
-    /// This method should only be called when parsing a component.
-    #[cfg(feature = "component-model")]
-    pub fn instance_section(&mut self, section: &crate::InstanceSectionReader) -> Result<()> { unreachable!() 
 
 
 
 
 
+    
 
 
 
@@ -448,13 +439,7 @@ impl Validator {
 
 
 
-}
 
-    /// Validates [`Payload::CoreTypeSection`](crate::Payload).
-    ///
-    /// This method should only be called when parsing a component.
-    #[cfg(feature = "component-model")]
-    pub fn core_type_section(&mut self, section: &crate::CoreTypeSectionReader<'_>) -> Result<()> { unreachable!() 
 
 
 
@@ -465,18 +450,13 @@ impl Validator {
 
 
 
+    
 
 
 
 
 
-}
 
-    /// Validates [`Payload::ComponentSection`](crate::Payload).
-    ///
-    /// This method should only be called when parsing a component.
-    #[cfg(feature = "component-model")]
-    pub fn component_section(&mut self, range: &Range<usize>) -> Result<()> { unreachable!() 
 
 
 
@@ -492,18 +472,10 @@ impl Validator {
 
 
 
+    
 
 
-}
 
-    /// Validates [`Payload::ComponentInstanceSection`](crate::Payload).
-    ///
-    /// This method should only be called when parsing a component.
-    #[cfg(feature = "component-model")]
-    pub fn component_instance_section(
-        &mut self,
-        section: &crate::ComponentInstanceSectionReader,
-    ) -> Result<()> { unreachable!() 
 
 
 
@@ -524,18 +496,10 @@ impl Validator {
 
 
 
+    
 
 
-}
 
-    /// Validates [`Payload::ComponentAliasSection`](crate::Payload).
-    ///
-    /// This method should only be called when parsing a component.
-    #[cfg(feature = "component-model")]
-    pub fn component_alias_section(
-        &mut self,
-        section: &crate::ComponentAliasSectionReader<'_>,
-    ) -> Result<()> { unreachable!() 
 
 
 
@@ -544,16 +508,7 @@ impl Validator {
 
 
 
-}
 
-    /// Validates [`Payload::ComponentTypeSection`](crate::Payload).
-    ///
-    /// This method should only be called when parsing a component.
-    #[cfg(feature = "component-model")]
-    pub fn component_type_section(
-        &mut self,
-        section: &crate::ComponentTypeSectionReader,
-    ) -> Result<()> { unreachable!() 
 
 
 
@@ -569,19 +524,11 @@ impl Validator {
 
 
 
-}
 
-    /// Validates [`Payload::ComponentCanonicalSection`](crate::Payload).
-    ///
-    /// This method should only be called when parsing a component.
-    #[cfg(feature = "component-model")]
-    pub fn component_canonical_section(
-        &mut self,
-        section: &crate::ComponentCanonicalSectionReader,
-    ) -> Result<()> { unreachable!() 
 
 
 
+    
 
 
 
@@ -599,17 +546,8 @@ impl Validator {
 
 
 
-}
+    
 
-    /// Validates [`Payload::ComponentStartSection`](crate::Payload).
-    ///
-    /// This method should only be called when parsing a component.
-    #[cfg(feature = "component-model")]
-    pub fn component_start_section(
-        &mut self,
-        f: &crate::ComponentStartFunction,
-        range: &Range<usize>,
-    ) -> Result<()> { unreachable!() 
 
 
 
@@ -619,16 +557,7 @@ impl Validator {
 
 
 
-}
 
-    /// Validates [`Payload::ComponentImportSection`](crate::Payload).
-    ///
-    /// This method should only be called when parsing a component.
-    #[cfg(feature = "component-model")]
-    pub fn component_import_section(
-        &mut self,
-        section: &crate::ComponentImportSectionReader,
-    ) -> Result<()> { unreachable!() 
 
 
 
@@ -640,17 +569,9 @@ impl Validator {
 
 
 
-}
 
-    /// Validates [`Payload::ComponentExportSection`](crate::Payload).
-    ///
-    /// This method should only be called when parsing a component.
-    #[cfg(feature = "component-model")]
-    pub fn component_export_section(
-        &mut self,
-        section: &crate::ComponentExportSectionReader,
-    ) -> Result<()> { unreachable!() 
 
+    
 
 
 
@@ -677,33 +598,11 @@ impl Validator {
 
 
 
-}
 
 
 
+    
 
-    #[cfg(feature = "component-model")]
-    fn process_component_section<'a, T>(
-        &mut self,
-        section: &SectionLimited<'a, T>,
-        name: &str,
-        validate_section: impl FnOnce(
-            &mut Vec<ComponentState>,
-            &mut TypeAlloc,
-            u32,
-            usize,
-        ) -> Result<()>,
-        mut validate_item: impl FnMut(
-            &mut Vec<ComponentState>,
-            &mut TypeAlloc,
-            &WasmFeatures,
-            T,
-            usize,
-        ) -> Result<()>,
-    ) -> Result<()>
-    where
-        T: FromReader<'a>,
-    { unreachable!() 
 
 
 
@@ -722,11 +621,112 @@ impl Validator {
 
 
 
+    
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

@@ -24,7 +24,7 @@ pub struct BufEncoder<const CAP: usize> {
 }
 
 impl<const CAP: usize> BufEncoder<CAP> {
-    const _CHECK_EVEN_CAPACITY: () = [(); 1][CAP % 2];
+    
 
     /// Creates an empty `BufEncoder`.
     #[inline]

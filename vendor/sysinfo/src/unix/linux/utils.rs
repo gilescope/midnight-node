@@ -82,13 +82,13 @@ pub(crate) fn to_u64(v: &[u8]) -> u64 {
     x
 }
 
-/// Converts a path to a NUL-terminated `Vec<u8>` suitable for use with C functions.
-#[cfg(feature = "disk")]
-pub(crate) fn to_cpath(path: &std::path::Path) -> Vec<u8> { unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+

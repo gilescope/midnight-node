@@ -292,23 +292,7 @@ impl<A: Array> TinyVec<A> {
 
 
 
-  /// Tries to move the content of the TinyVec to the heap, if it's inline.
-  ///
-  /// # Errors
-  ///
-  /// If the allocator reports a failure, then an error is returned and the
-  /// content is kept on the stack.
-  ///
-  /// ```rust
-  /// use tinyvec::*;
-  /// let mut tv = tiny_vec!([i32; 4] => 1, 2, 3);
-  /// assert!(tv.is_inline());
-  /// assert_eq!(Ok(()), tv.try_move_to_the_heap());
-  /// assert!(tv.is_heap());
-  /// ```
-  #[inline]
-  #[cfg(feature = "rustc_1_57")]
-  pub fn try_move_to_the_heap(&mut self) -> Result<(), TryReserveError> { unreachable!() 
+  
 
 
 
@@ -317,29 +301,6 @@ impl<A: Array> TinyVec<A> {
 
 
 
-}
-
-
-  /// If TinyVec is inline, try to move the content of it to the heap.
-  /// Also reserves additional space.
-  ///
-  /// # Errors
-  ///
-  /// If the allocator reports a failure, then an error is returned.
-  ///
-  /// ```rust
-  /// use tinyvec::*;
-  /// let mut tv = tiny_vec!([i32; 4] => 1, 2, 3);
-  /// assert!(tv.is_inline());
-  /// assert_eq!(Ok(()), tv.try_move_to_the_heap_and_reserve(32));
-  /// assert!(tv.is_heap());
-  /// assert!(tv.capacity() >= 35);
-  /// ```
-  #[inline]
-  #[cfg(feature = "rustc_1_57")]
-  pub fn try_move_to_the_heap_and_reserve(
-    &mut self, n: usize,
-  ) -> Result<(), TryReserveError> { unreachable!() 
 
 
 
@@ -348,7 +309,46 @@ impl<A: Array> TinyVec<A> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   /// Reserves additional space.
   /// Moves to the heap if array can't hold `n` more items

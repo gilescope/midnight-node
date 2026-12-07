@@ -154,22 +154,22 @@ where
 
 }
 
-    /// Encrypt this private key using an encryption key derived from the provided password.
-    ///
-    /// This function allows the RNG used to derive the salt/IV to be specified directly.
-    ///
-    /// # Errors
-    /// - Propagates errors from calling [`Encode::to_der`] on `Self`.
-    /// - Returns errors in the event encryption failed.
-    #[cfg(feature = "encryption")]
-    pub fn encrypt_with_rng<R: TryCryptoRng>(
-        &self,
-        rng: &mut R,
-        password: impl AsRef<[u8]>,
-    ) -> Result<SecretDocument> { unreachable!() 
+    
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Encrypt this private key using a symmetric encryption key derived from the provided password
     /// and [`pbes2::Parameters`].

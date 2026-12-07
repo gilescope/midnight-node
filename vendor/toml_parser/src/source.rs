@@ -55,25 +55,25 @@ impl<'i> Source<'i> {
         self.input.get(index)
     }
 
-    /// Return an unchecked subslice of the input
-    ///
-    /// ## Safety
-    ///
-    /// Callers of this function are responsible that these preconditions are satisfied:
-    /// - The starting index must not exceed the ending index;
-    /// - Indexes must be within bounds of the original slice;
-    /// - Indexes must lie on UTF-8 sequence boundaries.
-    ///
-    /// Or one of:
-    /// - `span` came from [`Source::lex`]
-    ///
-    /// Failing any of those, the returned string slice may reference invalid memory or violate the invariants communicated by `str` type.
-    #[cfg(feature = "unsafe")]
-    unsafe fn get_raw_str_unchecked(&self, span: Span) -> &'i str { unreachable!() 
+    
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A slice of [`Source`]

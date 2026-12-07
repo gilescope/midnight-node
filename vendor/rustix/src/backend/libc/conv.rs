@@ -76,19 +76,19 @@ pub(super) fn ret_c_int(raw: c::c_int) -> io::Result<c::c_int> { unreachable!()
 
 }
 
-#[cfg(any(
-    linux_kernel,
-    all(target_os = "illumos", feature = "event"),
-    all(target_os = "redox", feature = "event")
-))]
-#[inline]
-pub(super) fn ret_u32(raw: c::c_int) -> io::Result<u32> {
-    if raw == -1 {
-        Err(io::Errno::last_os_error())
-    } else {
-        Ok(raw as u32)
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[inline]
 pub(super) fn ret_usize(raw: c::ssize_t) -> io::Result<usize> { unreachable!() 
@@ -146,15 +146,15 @@ pub(super) fn ret_discarded_fd(raw: LibcFd) -> io::Result<()> {
     }
 }
 
-#[cfg(all(feature = "alloc", not(any(windows, target_os = "wasi"))))]
-#[inline]
-pub(super) fn ret_discarded_char_ptr(raw: *mut c::c_char) -> io::Result<()> {
-    if raw.is_null() {
-        Err(io::Errno::last_os_error())
-    } else {
-        Ok(())
-    }
-}
+
+
+
+
+
+
+
+
+
 
 /// Convert the buffer-length argument value of a `send` or `recv` call.
 #[cfg(not(any(windows, target_os = "wasi")))]

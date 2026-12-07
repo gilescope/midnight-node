@@ -204,23 +204,7 @@ impl<const S: usize> Cid<S> {
 
 
 
-    /// Convert CID into a multibase encoded string
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use cid::Cid;
-    /// use multibase::Base;
-    /// use multihash_codetable::{Code, MultihashDigest};
-    ///
-    /// const RAW: u64 = 0x55;
-    ///
-    /// let cid = Cid::new_v1(RAW, Code::Sha2_256.digest(b"foo"));
-    /// let encoded = cid.to_string_of_base(Base::Base64).unwrap();
-    /// assert_eq!(encoded, "mAVUSICwmtGto/8aP+ZtFPB0wQTQTQi1wZIO/oPmKXohiZueu");
-    /// ```
-    #[cfg(feature = "alloc")]
-    pub fn to_string_of_base(&self, base: Base) -> Result<String> { unreachable!() 
+    
 
 
 
@@ -231,7 +215,23 @@ impl<const S: usize> Cid<S> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<const S: usize> Default for Cid<S> {

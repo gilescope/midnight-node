@@ -41,6 +41,6 @@ pub type Result<T> = core::result::Result<T, Error>;
 pub use crate::error::Error;
 pub use crate::multihash::Multihash;
 
-/// Deprecated type-alias for the [`Multihash`] type.
-#[deprecated(since = "0.18.0", note = "Use `multihash::Multihash instead.")]
-pub type MultihashGeneric<const N: usize> = Multihash<N>;
+
+
+

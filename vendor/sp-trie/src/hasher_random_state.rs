@@ -44,10 +44,10 @@ struct GlobalExtraRandomnesss {
 }
 
 // Extra randomness to be used besides the one provided by the `FoldHashBuilder`.
-static EXTRA_RANDOMNESS: GlobalExtraRandomnesss = GlobalExtraRandomnesss {
-	initialized: AtomicU8::new(UNINITIALIZED),
-	randomness: UnsafeCell::new([0u8; 16]),
-};
+
+
+
+
 
 /// Adds extra randomness to be used by all new instances of RandomState.
 pub fn add_extra_randomness(extra_randomness: [u8; 16]) { unreachable!() 

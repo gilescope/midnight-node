@@ -331,43 +331,43 @@ impl WasmFeatures {
         .union(WasmFeatures::MULTI_VALUE)
         .union(WasmFeatures::SIMD);
 
-    /// The feature set associated with the 3.0 version of the
-    /// WebAssembly specification.
-    ///
-    /// Note that as of the time of this writing the 3.0 version of the
-    /// specification is not yet published. The precise set of features set
-    /// here may change as that continues to evolve.
-    ///
-    /// (draft)
-    /// <https://webassembly.github.io/spec/versions/core/WebAssembly-3.0-draft.pdf>
-    #[cfg(feature = "features")]
-    pub const WASM3: WasmFeatures = WasmFeatures::WASM2
-        .union(WasmFeatures::GC)
-        .union(WasmFeatures::TAIL_CALL)
-        .union(WasmFeatures::EXTENDED_CONST)
-        .union(WasmFeatures::FUNCTION_REFERENCES)
-        .union(WasmFeatures::MULTI_MEMORY)
-        .union(WasmFeatures::RELAXED_SIMD)
-        .union(WasmFeatures::THREADS)
-        .union(WasmFeatures::EXCEPTIONS)
-        .union(WasmFeatures::MEMORY64);
+    
 
-    /// The feature set associated with the "lime1" set of features.
-    ///
-    /// Here "lime1" stands for "linear memory version 1" and is a stable set of
-    /// features agreed on by both producers and consumers which is more than
-    /// the MVP but does not include some more weighty engine features such as
-    /// reference types, gc, etc.
-    ///
-    /// <https://github.com/WebAssembly/tool-conventions/blob/main/Lime.md>
-    #[cfg(feature = "features")]
-    pub const LIME1: WasmFeatures = WasmFeatures::WASM1
-        .union(WasmFeatures::MULTI_VALUE)
-        .union(WasmFeatures::SIGN_EXTENSION)
-        .union(WasmFeatures::SATURATING_FLOAT_TO_INT)
-        .union(WasmFeatures::BULK_MEMORY_OPT)
-        .union(WasmFeatures::EXTENDED_CONST)
-        .union(WasmFeatures::CALL_INDIRECT_OVERLONG);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "features")]
@@ -387,10 +387,7 @@ impl From<WasmFeatures> for WasmFeaturesInflated {
 }
 
 impl WasmFeatures {
-    /// Returns whether any types considered valid with this set of
-    /// `WasmFeatures` requires any type canonicalization/interning internally.
-    #[cfg(feature = "validate")]
-    pub(crate) fn needs_type_canonicalization(&self) -> bool { unreachable!() 
+    
 
 
 
@@ -421,5 +418,8 @@ impl WasmFeatures {
 
 
 
-}
+
+
+
+
 }

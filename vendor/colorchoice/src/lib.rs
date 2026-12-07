@@ -32,10 +32,10 @@ impl ColorChoice {
         USER.get()
     }
 
-    /// Override the detected [`ColorChoice`]
-    pub fn write_global(self) {
-        USER.set(self);
-    }
+    
+
+
+
 }
 
 static USER: AtomicChoice = AtomicChoice::new();

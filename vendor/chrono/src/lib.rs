@@ -615,14 +615,14 @@ pub mod serde {
 
     pub use super::datetime::serde::*;
 
-    /// Create a custom `de::Error` with `SerdeError::InvalidTimestamp`.
-    pub(crate) fn invalid_ts<E, T>(value: T) -> E
-    where
-        E: de::Error,
-        T: fmt::Display,
-    {
-        E::custom(SerdeError::InvalidTimestamp(value))
-    }
+    
+
+
+
+
+
+
+
 
     enum SerdeError<T: fmt::Display> {
         InvalidTimestamp(T),
@@ -657,8 +657,8 @@ pub mod rkyv {
     pub use crate::time_delta::ArchivedTimeDelta;
     pub use crate::weekday::ArchivedWeekday;
 
-    /// Alias of [`ArchivedTimeDelta`]
-    pub type ArchivedDuration = ArchivedTimeDelta;
+    
+
 }
 
 /// Out of range error type used in various converting APIs

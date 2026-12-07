@@ -90,12 +90,12 @@ where
         }
     }
 
-    /// Consumes the `RateLimiter` and returns the state store.
-    ///
-    /// This is mostly useful for debugging and testing.
-    pub fn into_state_store(self) -> S {
-        self.state
-    }
+    
+
+
+
+
+
 }
 
 impl<K, S, C, MW> RateLimiter<K, S, C, MW>

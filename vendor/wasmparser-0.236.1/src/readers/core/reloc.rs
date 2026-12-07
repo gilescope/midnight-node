@@ -1,8 +1,8 @@
 use crate::{BinaryReader, FromReader, Result, SectionLimited};
 use core::ops::Range;
 
-/// Reader for relocation entries within a `reloc.*` section.
-pub type RelocationEntryReader<'a> = SectionLimited<'a, RelocationEntry>;
+
+
 
 /// Reader for reloc.* sections as defined by
 /// <https://github.com/WebAssembly/tool-conventions/blob/main/Linking.md#relocation-sections>.

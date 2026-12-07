@@ -174,26 +174,26 @@ impl NaiveDateTime {
         Some(try_opt!(DateTime::from_timestamp(secs, nsecs)).naive_utc())
     }
 
-    /// Makes a new `NaiveDateTime` corresponding to a UTC date and time,
-    /// from the number of non-leap seconds
-    /// since the midnight UTC on January 1, 1970 (aka "UNIX timestamp")
-    /// and the number of nanoseconds since the last whole non-leap second.
-    ///
-    /// The nanosecond part can exceed 1,000,000,000 in order to represent a
-    /// [leap second](NaiveTime#leap-second-handling), but only when `secs % 60 == 59`.
-    /// (The true "UNIX timestamp" cannot represent a leap second unambiguously.)
-    ///
-    /// # Errors
-    ///
-    /// Returns `None` if the number of seconds would be out of range for a `NaiveDateTime` (more
-    /// than ca. 262,000 years away from common era), and panics on an invalid nanosecond
-    /// (2 seconds or more).
-    #[deprecated(since = "0.4.35", note = "use `DateTime::from_timestamp` instead")]
-    #[inline]
-    #[must_use]
-    pub const fn from_timestamp_opt(secs: i64, nsecs: u32) -> Option<NaiveDateTime> {
-        Some(try_opt!(DateTime::from_timestamp(secs, nsecs)).naive_utc())
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Parses a string with the specified format string and returns a new `NaiveDateTime`.
     /// See the [`format::strftime` module](crate::format::strftime)
@@ -585,20 +585,20 @@ impl NaiveDateTime {
         Some(NaiveDateTime { date, time })
     }
 
-    /// Subtracts given `FixedOffset` from the current datetime.
-    /// Returns `None` if the result would be outside the valid range for [`NaiveDateTime`].
-    ///
-    /// This method is similar to [`checked_sub_signed`](#method.checked_sub_signed), but preserves
-    /// leap seconds.
-    pub const fn checked_sub_offset(self, rhs: FixedOffset) -> Option<NaiveDateTime> {
-        let (time, days) = self.time.overflowing_sub_offset(rhs);
-        let date = match days {
-            -1 => try_opt!(self.date.pred_opt()),
-            1 => try_opt!(self.date.succ_opt()),
-            _ => self.date,
-        };
-        Some(NaiveDateTime { date, time })
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Adds given `FixedOffset` to the current datetime.
     /// The resulting value may be outside the valid range of [`NaiveDateTime`].

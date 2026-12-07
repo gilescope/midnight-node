@@ -24,7 +24,7 @@ pub use error::LionessError;
 pub mod util;
 pub use util::{xor, xor_assign};
 
-pub const DIGEST_RESULT_SIZE: usize = 32;
+
 pub const DIGEST_KEY_SIZE: usize = 64;
 pub const STREAM_CIPHER_KEY_SIZE: usize = 32;
 pub const RAW_KEY_SIZE: usize = 2*STREAM_CIPHER_KEY_SIZE + 2*DIGEST_KEY_SIZE;

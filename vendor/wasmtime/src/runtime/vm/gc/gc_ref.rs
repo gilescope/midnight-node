@@ -180,21 +180,21 @@ impl VMGcRef {
         Some(Self::from_raw_non_zero_u32(NonZeroU32::new(raw)?))
     }
 
-    /// Create a new `VMGcRef` from the given index into a GC heap.
-    ///
-    /// The given index should point to a valid GC-managed object within this
-    /// reference's associated heap. Failure to uphold this will be memory safe,
-    /// but will lead to general failures such as panics or incorrect results.
-    ///
-    /// Returns `None` when the index is not 2-byte aligned and therefore
-    /// conflicts with the `i31ref` discriminant.
-    pub fn from_heap_index(index: NonZeroU32) -> Option<Self> {
-        if (index.get() & Self::I31_REF_DISCRIMINANT) == 0 {
-            Some(Self::from_raw_non_zero_u32(index))
-        } else {
-            None
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Create a new `VMGcRef` from the given raw value.
     ///
@@ -253,16 +253,16 @@ impl VMGcRef {
 
 
 
-    /// Is this GC reference pointing to a `T`?
-    pub fn is_typed<T>(&self, gc_heap: &impl GcHeap) -> bool
-    where
-        T: GcHeapObject,
-    {
-        if self.is_i31() {
-            return false;
-        }
-        T::is(gc_heap.header(&self))
-    }
+    
+
+
+
+
+
+
+
+
+
 
 
     /// Creates a typed GC reference without actually checking that `self` is a
@@ -317,14 +317,14 @@ impl VMGcRef {
             .map_or(false, |h| h.kind().matches(VMGcKind::ExternRef))
     }
 
-    /// Is this `VMGcRef` an `anyref`?
-    #[inline]
-    pub fn is_any_ref(&self, gc_heap: &(impl GcHeap + ?Sized)) -> bool {
-        self.is_i31()
-            || self
-                .gc_header(gc_heap)
-                .map_or(false, |h| h.kind().matches(VMGcKind::AnyRef))
-    }
+    
+
+
+
+
+
+
+
 }
 
 /// A trait implemented by all objects allocated inside a GC heap.

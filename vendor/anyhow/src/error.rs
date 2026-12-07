@@ -243,12 +243,7 @@ impl Error {
         unsafe { Error::construct(error, vtable, backtrace) }
     }
 
-    #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
-    #[cold]
-    pub(crate) fn construct_from_boxed(
-        error: Box<dyn StdError + Send + Sync>,
-        backtrace: Option<Backtrace>,
-    ) -> Self { unreachable!() 
+    
 
 
 
@@ -267,7 +262,12 @@ impl Error {
 
 
 
-}
+
+
+
+
+
+
 
     // Takes backtrace as argument rather than capturing it here so that the
     // user sees one fewer layer of wrapping noise in the backtrace.
@@ -902,8 +902,7 @@ impl ErrorImpl {
         unsafe { (vtable(this.ptr).object_ref)(this).deref() }
     }
 
-    #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
-    pub(crate) unsafe fn error_mut(this: Mut<Self>) -> &mut (dyn StdError + Send + Sync + 'static) { unreachable!() 
+    
 
 
 
@@ -911,7 +910,8 @@ impl ErrorImpl {
 
 
 
-}
+
+
 
     #[cfg(feature = "std")]
     pub(crate) unsafe fn backtrace(this: Ref<Self>) -> &Backtrace {

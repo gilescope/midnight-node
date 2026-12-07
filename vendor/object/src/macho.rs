@@ -16,50 +16,50 @@ use crate::pod::Pod;
  * Capability bits used in the definition of cpu_type.
  */
 
-/// mask for architecture bits
-pub const CPU_ARCH_MASK: u32 = 0xff00_0000;
-/// 64 bit ABI
-pub const CPU_ARCH_ABI64: u32 = 0x0100_0000;
-/// ABI for 64-bit hardware with 32-bit types; LP32
-pub const CPU_ARCH_ABI64_32: u32 = 0x0200_0000;
+
+
+
+
+
+
 
 /*
  *	Machine types known by all.
  */
 
-pub const CPU_TYPE_ANY: u32 = !0;
 
-pub const CPU_TYPE_VAX: u32 = 1;
-pub const CPU_TYPE_MC680X0: u32 = 6;
-pub const CPU_TYPE_X86: u32 = 7;
-pub const CPU_TYPE_X86_64: u32 = CPU_TYPE_X86 | CPU_ARCH_ABI64;
-pub const CPU_TYPE_MIPS: u32 = 8;
-pub const CPU_TYPE_MC98000: u32 = 10;
-pub const CPU_TYPE_HPPA: u32 = 11;
-pub const CPU_TYPE_ARM: u32 = 12;
-pub const CPU_TYPE_ARM64: u32 = CPU_TYPE_ARM | CPU_ARCH_ABI64;
-pub const CPU_TYPE_ARM64_32: u32 = CPU_TYPE_ARM | CPU_ARCH_ABI64_32;
-pub const CPU_TYPE_MC88000: u32 = 13;
-pub const CPU_TYPE_SPARC: u32 = 14;
-pub const CPU_TYPE_I860: u32 = 15;
-pub const CPU_TYPE_ALPHA: u32 = 16;
-pub const CPU_TYPE_POWERPC: u32 = 18;
-pub const CPU_TYPE_POWERPC64: u32 = CPU_TYPE_POWERPC | CPU_ARCH_ABI64;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*
  * Capability bits used in the definition of cpu_subtype.
  */
-/// mask for feature flags
-pub const CPU_SUBTYPE_MASK: u32 = 0xff00_0000;
-/// 64 bit libraries
-pub const CPU_SUBTYPE_LIB64: u32 = 0x8000_0000;
-/// pointer authentication with versioned ABI
-pub const CPU_SUBTYPE_PTRAUTH_ABI: u32 = 0x8000_0000;
 
-/// When selecting a slice, ANY will pick the slice with the best
-/// grading for the selected cpu_type_t, unlike the "ALL" subtypes,
-/// which are the slices that can run on any hardware for that cpu type.
-pub const CPU_SUBTYPE_ANY: u32 = !0;
+
+
+
+
+
+
+
+
+
+
 
 /*
  *	Object files that are hand-crafted to run on any
@@ -73,27 +73,27 @@ pub const CPU_SUBTYPE_ANY: u32 = !0;
  *	software handles unsupported implementations elegantly.
  */
 pub const CPU_SUBTYPE_MULTIPLE: u32 = !0;
-pub const CPU_SUBTYPE_LITTLE_ENDIAN: u32 = 0;
-pub const CPU_SUBTYPE_BIG_ENDIAN: u32 = 1;
+
+
 
 /*
  *	VAX subtypes (these do *not* necessary conform to the actual cpu
  *	ID assigned by DEC available via the SID register).
  */
 
-pub const CPU_SUBTYPE_VAX_ALL: u32 = 0;
-pub const CPU_SUBTYPE_VAX780: u32 = 1;
-pub const CPU_SUBTYPE_VAX785: u32 = 2;
-pub const CPU_SUBTYPE_VAX750: u32 = 3;
-pub const CPU_SUBTYPE_VAX730: u32 = 4;
-pub const CPU_SUBTYPE_UVAXI: u32 = 5;
-pub const CPU_SUBTYPE_UVAXII: u32 = 6;
-pub const CPU_SUBTYPE_VAX8200: u32 = 7;
-pub const CPU_SUBTYPE_VAX8500: u32 = 8;
-pub const CPU_SUBTYPE_VAX8600: u32 = 9;
-pub const CPU_SUBTYPE_VAX8650: u32 = 10;
-pub const CPU_SUBTYPE_VAX8800: u32 = 11;
-pub const CPU_SUBTYPE_UVAXIII: u32 = 12;
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*
  *      680x0 subtypes
@@ -112,175 +112,175 @@ pub const CPU_SUBTYPE_UVAXIII: u32 = 12;
  *	files to be tagged as containing 68030-specific instructions.
  */
 
-pub const CPU_SUBTYPE_MC680X0_ALL: u32 = 1;
+
 // compat
 pub const CPU_SUBTYPE_MC68030: u32 = 1;
-pub const CPU_SUBTYPE_MC68040: u32 = 2;
+
 pub const CPU_SUBTYPE_MC68030_ONLY: u32 = 3;
 
 /*
  *	I386 subtypes
  */
 
-#[inline]
-pub const fn cpu_subtype_intel(f: u32, m: u32) -> u32 {
-    f + (m << 4)
-}
 
-pub const CPU_SUBTYPE_I386_ALL: u32 = cpu_subtype_intel(3, 0);
-pub const CPU_SUBTYPE_386: u32 = cpu_subtype_intel(3, 0);
-pub const CPU_SUBTYPE_486: u32 = cpu_subtype_intel(4, 0);
-pub const CPU_SUBTYPE_486SX: u32 = cpu_subtype_intel(4, 8);
-pub const CPU_SUBTYPE_586: u32 = cpu_subtype_intel(5, 0);
-pub const CPU_SUBTYPE_PENT: u32 = cpu_subtype_intel(5, 0);
-pub const CPU_SUBTYPE_PENTPRO: u32 = cpu_subtype_intel(6, 1);
-pub const CPU_SUBTYPE_PENTII_M3: u32 = cpu_subtype_intel(6, 3);
-pub const CPU_SUBTYPE_PENTII_M5: u32 = cpu_subtype_intel(6, 5);
-pub const CPU_SUBTYPE_CELERON: u32 = cpu_subtype_intel(7, 6);
-pub const CPU_SUBTYPE_CELERON_MOBILE: u32 = cpu_subtype_intel(7, 7);
-pub const CPU_SUBTYPE_PENTIUM_3: u32 = cpu_subtype_intel(8, 0);
-pub const CPU_SUBTYPE_PENTIUM_3_M: u32 = cpu_subtype_intel(8, 1);
-pub const CPU_SUBTYPE_PENTIUM_3_XEON: u32 = cpu_subtype_intel(8, 2);
-pub const CPU_SUBTYPE_PENTIUM_M: u32 = cpu_subtype_intel(9, 0);
-pub const CPU_SUBTYPE_PENTIUM_4: u32 = cpu_subtype_intel(10, 0);
-pub const CPU_SUBTYPE_PENTIUM_4_M: u32 = cpu_subtype_intel(10, 1);
-pub const CPU_SUBTYPE_ITANIUM: u32 = cpu_subtype_intel(11, 0);
-pub const CPU_SUBTYPE_ITANIUM_2: u32 = cpu_subtype_intel(11, 1);
-pub const CPU_SUBTYPE_XEON: u32 = cpu_subtype_intel(12, 0);
-pub const CPU_SUBTYPE_XEON_MP: u32 = cpu_subtype_intel(12, 1);
 
-#[inline]
-pub const fn cpu_subtype_intel_family(x: u32) -> u32 {
-    x & 15
-}
-pub const CPU_SUBTYPE_INTEL_FAMILY_MAX: u32 = 15;
 
-#[inline]
-pub const fn cpu_subtype_intel_model(x: u32) -> u32 {
-    x >> 4
-}
-pub const CPU_SUBTYPE_INTEL_MODEL_ALL: u32 = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*
  *	X86 subtypes.
  */
 
-pub const CPU_SUBTYPE_X86_ALL: u32 = 3;
-pub const CPU_SUBTYPE_X86_64_ALL: u32 = 3;
-pub const CPU_SUBTYPE_X86_ARCH1: u32 = 4;
-/// Haswell feature subset
-pub const CPU_SUBTYPE_X86_64_H: u32 = 8;
+
+
+
+
+
 
 /*
  *	Mips subtypes.
  */
 
-pub const CPU_SUBTYPE_MIPS_ALL: u32 = 0;
-pub const CPU_SUBTYPE_MIPS_R2300: u32 = 1;
-pub const CPU_SUBTYPE_MIPS_R2600: u32 = 2;
-pub const CPU_SUBTYPE_MIPS_R2800: u32 = 3;
-/// pmax
-pub const CPU_SUBTYPE_MIPS_R2000A: u32 = 4;
-pub const CPU_SUBTYPE_MIPS_R2000: u32 = 5;
-/// 3max
-pub const CPU_SUBTYPE_MIPS_R3000A: u32 = 6;
-pub const CPU_SUBTYPE_MIPS_R3000: u32 = 7;
+
+
+
+
+
+
+
+
+
+
 
 /*
  *	MC98000 (PowerPC) subtypes
  */
-pub const CPU_SUBTYPE_MC98000_ALL: u32 = 0;
-pub const CPU_SUBTYPE_MC98601: u32 = 1;
+
+
 
 /*
  *	HPPA subtypes for Hewlett-Packard HP-PA family of
  *	risc processors. Port by NeXT to 700 series.
  */
 
-pub const CPU_SUBTYPE_HPPA_ALL: u32 = 0;
-pub const CPU_SUBTYPE_HPPA_7100LC: u32 = 1;
+
+
 
 /*
  *	MC88000 subtypes.
  */
-pub const CPU_SUBTYPE_MC88000_ALL: u32 = 0;
-pub const CPU_SUBTYPE_MC88100: u32 = 1;
-pub const CPU_SUBTYPE_MC88110: u32 = 2;
+
+
+
 
 /*
  *	SPARC subtypes
  */
-pub const CPU_SUBTYPE_SPARC_ALL: u32 = 0;
+
 
 /*
  *	I860 subtypes
  */
-pub const CPU_SUBTYPE_I860_ALL: u32 = 0;
-pub const CPU_SUBTYPE_I860_860: u32 = 1;
+
+
 
 /*
  *	PowerPC subtypes
  */
-pub const CPU_SUBTYPE_POWERPC_ALL: u32 = 0;
-pub const CPU_SUBTYPE_POWERPC_601: u32 = 1;
-pub const CPU_SUBTYPE_POWERPC_602: u32 = 2;
-pub const CPU_SUBTYPE_POWERPC_603: u32 = 3;
-pub const CPU_SUBTYPE_POWERPC_603E: u32 = 4;
-pub const CPU_SUBTYPE_POWERPC_603EV: u32 = 5;
-pub const CPU_SUBTYPE_POWERPC_604: u32 = 6;
-pub const CPU_SUBTYPE_POWERPC_604E: u32 = 7;
-pub const CPU_SUBTYPE_POWERPC_620: u32 = 8;
-pub const CPU_SUBTYPE_POWERPC_750: u32 = 9;
-pub const CPU_SUBTYPE_POWERPC_7400: u32 = 10;
-pub const CPU_SUBTYPE_POWERPC_7450: u32 = 11;
-pub const CPU_SUBTYPE_POWERPC_970: u32 = 100;
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*
  *	ARM subtypes
  */
-pub const CPU_SUBTYPE_ARM_ALL: u32 = 0;
-pub const CPU_SUBTYPE_ARM_V4T: u32 = 5;
-pub const CPU_SUBTYPE_ARM_V6: u32 = 6;
-pub const CPU_SUBTYPE_ARM_V5TEJ: u32 = 7;
-pub const CPU_SUBTYPE_ARM_XSCALE: u32 = 8;
-/// ARMv7-A and ARMv7-R
-pub const CPU_SUBTYPE_ARM_V7: u32 = 9;
-/// Cortex A9
-pub const CPU_SUBTYPE_ARM_V7F: u32 = 10;
-/// Swift
-pub const CPU_SUBTYPE_ARM_V7S: u32 = 11;
-pub const CPU_SUBTYPE_ARM_V7K: u32 = 12;
-pub const CPU_SUBTYPE_ARM_V8: u32 = 13;
-/// Not meant to be run under xnu
-pub const CPU_SUBTYPE_ARM_V6M: u32 = 14;
-/// Not meant to be run under xnu
-pub const CPU_SUBTYPE_ARM_V7M: u32 = 15;
-/// Not meant to be run under xnu
-pub const CPU_SUBTYPE_ARM_V7EM: u32 = 16;
-/// Not meant to be run under xnu
-pub const CPU_SUBTYPE_ARM_V8M: u32 = 17;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*
  *  ARM64 subtypes
  */
-pub const CPU_SUBTYPE_ARM64_ALL: u32 = 0;
-pub const CPU_SUBTYPE_ARM64_V8: u32 = 1;
-pub const CPU_SUBTYPE_ARM64E: u32 = 2;
+
+
+
 
 /*
  *  ARM64_32 subtypes
  */
-pub const CPU_SUBTYPE_ARM64_32_ALL: u32 = 0;
-pub const CPU_SUBTYPE_ARM64_32_V8: u32 = 1;
+
+
 
 // Definitions from "/usr/include/mach/vm_prot.h".
 
-/// read permission
-pub const VM_PROT_READ: u32 = 0x01;
-/// write permission
-pub const VM_PROT_WRITE: u32 = 0x02;
-/// execute permission
-pub const VM_PROT_EXECUTE: u32 = 0x04;
+
+
+
+
+
+
 
 // Definitions from ptrauth.h
 
@@ -465,11 +465,11 @@ pub struct DyldCacheMappingInfo<E: Endian> {
 }
 
 // Contains the flags for the dyld_cache_mapping_and_slide_info flags field
-pub const DYLD_CACHE_MAPPING_AUTH_DATA: u64 = 1 << 0;
-pub const DYLD_CACHE_MAPPING_DIRTY_DATA: u64 = 1 << 1;
-pub const DYLD_CACHE_MAPPING_CONST_DATA: u64 = 1 << 2;
-pub const DYLD_CACHE_MAPPING_TEXT_STUBS: u64 = 1 << 3;
-pub const DYLD_CACHE_DYNAMIC_CONFIG_DATA: u64 = 1 << 4;
+
+
+
+
+
 
 /// Corresponds to struct dyld_cache_mapping_and_slide_info from dyld_cache_format.h.
 #[derive(Debug, Clone, Copy)]
@@ -510,13 +510,13 @@ pub struct DyldCacheSlideInfo2<E: Endian> {
     pub value_add: U64<E>,
 }
 
-pub const DYLD_CACHE_SLIDE_PAGE_ATTRS: u16 = 0xC000;
+
 // Index is into extras array (not starts array).
-pub const DYLD_CACHE_SLIDE_PAGE_ATTR_EXTRA: u16 = 0x8000;
+
 // Page has no rebasing.
-pub const DYLD_CACHE_SLIDE_PAGE_ATTR_NO_REBASE: u16 = 0x4000;
+
 // Last chain entry for page.
-pub const DYLD_CACHE_SLIDE_PAGE_ATTR_END: u16 = 0x8000;
+
 
 /// Corresponds to struct dyld_cache_slide_info3 from dyld_cache_format.h.
 #[derive(Debug, Clone, Copy)]
@@ -529,8 +529,8 @@ pub struct DyldCacheSlideInfo3<E: Endian> {
     pub auth_value_add: U64<E>,
 }
 
-/// Page has no rebasing.
-pub const DYLD_CACHE_SLIDE_V3_PAGE_ATTR_NO_REBASE: u16 = 0xFFFF;
+
+
 
 /// Corresponds to union dyld_cache_slide_pointer3 from dyld_cache_format.h.
 #[derive(Debug, Clone, Copy)]
@@ -569,8 +569,8 @@ pub struct DyldCacheSlideInfo5<E: Endian> {
     pub value_add: U64<E>,
 }
 
-/// Page has no rebasing.
-pub const DYLD_CACHE_SLIDE_V5_PAGE_ATTR_NO_REBASE: u16 = 0xFFFF;
+
+
 
 /// Corresponds to struct dyld_cache_slide_pointer5 from dyld_cache_format.h.
 #[derive(Debug, Clone, Copy)]
@@ -634,8 +634,8 @@ pub struct DyldSubCacheEntryV2<E: Endian> {
  */
 
 pub const FAT_MAGIC: u32 = 0xcafe_babe;
-/// NXSwapLong(FAT_MAGIC)
-pub const FAT_CIGAM: u32 = 0xbeba_feca;
+
+
 
 #[derive(Debug, Clone, Copy)]
 #[repr(C)]
@@ -669,8 +669,8 @@ pub struct FatArch32 {
  * then the 64-bit fat file format is used.
  */
 pub const FAT_MAGIC_64: u32 = 0xcafe_babf;
-/// NXSwapLong(FAT_MAGIC_64)
-pub const FAT_CIGAM_64: u32 = 0xbfba_feca;
+
+
 
 #[derive(Debug, Clone, Copy)]
 #[repr(C)]
@@ -714,10 +714,10 @@ pub struct MachHeader32<E: Endian> {
 }
 
 // Values for `MachHeader32::magic`.
-/// the mach magic number
-pub const MH_MAGIC: u32 = 0xfeed_face;
-/// NXSwapInt(MH_MAGIC)
-pub const MH_CIGAM: u32 = 0xcefa_edfe;
+
+
+
+
 
 /// The 64-bit mach header.
 ///
@@ -744,10 +744,10 @@ pub struct MachHeader64<E: Endian> {
 }
 
 // Values for `MachHeader64::magic`.
-/// the 64-bit mach magic number
-pub const MH_MAGIC_64: u32 = 0xfeed_facf;
-/// NXSwapInt(MH_MAGIC_64)
-pub const MH_CIGAM_64: u32 = 0xcffa_edfe;
+
+
+
+
 
 /*
  * The layout of the file depends on the filetype.  For all but the MH_OBJECT
@@ -788,76 +788,76 @@ pub const MH_DYLIB: u32 = 0x6;
 pub const MH_DYLINKER: u32 = 0x7;
 /// dynamically bound bundle file
 pub const MH_BUNDLE: u32 = 0x8;
-/// shared library stub for static linking only, no section contents
-pub const MH_DYLIB_STUB: u32 = 0x9;
-/// companion file with only debug sections
-pub const MH_DSYM: u32 = 0xa;
-/// x86_64 kexts
-pub const MH_KEXT_BUNDLE: u32 = 0xb;
-/// set of mach-o's
-pub const MH_FILESET: u32 = 0xc;
+
+
+
+
+
+
+
+
 
 // Values for `MachHeader*::flags`.
-/// the object file has no undefined references
-pub const MH_NOUNDEFS: u32 = 0x1;
-/// the object file is the output of an incremental link against a base file and can't be link edited again
-pub const MH_INCRLINK: u32 = 0x2;
-/// the object file is input for the dynamic linker and can't be statically link edited again
-pub const MH_DYLDLINK: u32 = 0x4;
+
+
+
+
+
+
 /// the object file's undefined references are bound by the dynamic linker when loaded.
 pub const MH_BINDATLOAD: u32 = 0x8;
-/// the file has its dynamic undefined references prebound.
-pub const MH_PREBOUND: u32 = 0x10;
+
+
 /// the file has its read-only and read-write segments split
 pub const MH_SPLIT_SEGS: u32 = 0x20;
-/// the shared library init routine is to be run lazily via catching memory faults to its writeable segments (obsolete)
-pub const MH_LAZY_INIT: u32 = 0x40;
+
+
 /// the image is using two-level name space bindings
 pub const MH_TWOLEVEL: u32 = 0x80;
-/// the executable is forcing all images to use flat name space bindings
-pub const MH_FORCE_FLAT: u32 = 0x100;
-/// this umbrella guarantees no multiple definitions of symbols in its sub-images so the two-level namespace hints can always be used.
-pub const MH_NOMULTIDEFS: u32 = 0x200;
-/// do not have dyld notify the prebinding agent about this executable
-pub const MH_NOFIXPREBINDING: u32 = 0x400;
-/// the binary is not prebound but can have its prebinding redone. only used when MH_PREBOUND is not set.
-pub const MH_PREBINDABLE: u32 = 0x800;
-/// indicates that this binary binds to all two-level namespace modules of its dependent libraries. only used when MH_PREBINDABLE and MH_TWOLEVEL are both set.
-pub const MH_ALLMODSBOUND: u32 = 0x1000;
-/// safe to divide up the sections into sub-sections via symbols for dead code stripping
-pub const MH_SUBSECTIONS_VIA_SYMBOLS: u32 = 0x2000;
-/// the binary has been canonicalized via the unprebind operation
-pub const MH_CANONICAL: u32 = 0x4000;
-/// the final linked image contains external weak symbols
-pub const MH_WEAK_DEFINES: u32 = 0x8000;
-/// the final linked image uses weak symbols
-pub const MH_BINDS_TO_WEAK: u32 = 0x10000;
-/// When this bit is set, all stacks in the task will be given stack execution privilege.  Only used in MH_EXECUTE filetypes.
-pub const MH_ALLOW_STACK_EXECUTION: u32 = 0x20000;
-/// When this bit is set, the binary declares it is safe for use in processes with uid zero
-pub const MH_ROOT_SAFE: u32 = 0x40000;
-/// When this bit is set, the binary declares it is safe for use in processes when issetugid() is true
-pub const MH_SETUID_SAFE: u32 = 0x80000;
-/// When this bit is set on a dylib, the static linker does not need to examine dependent dylibs to see if any are re-exported
-pub const MH_NO_REEXPORTED_DYLIBS: u32 = 0x10_0000;
-/// When this bit is set, the OS will load the main executable at a random address.  Only used in MH_EXECUTE filetypes.
-pub const MH_PIE: u32 = 0x20_0000;
-/// Only for use on dylibs.  When linking against a dylib that has this bit set, the static linker will automatically not create a LC_LOAD_DYLIB load command to the dylib if no symbols are being referenced from the dylib.
-pub const MH_DEAD_STRIPPABLE_DYLIB: u32 = 0x40_0000;
-/// Contains a section of type S_THREAD_LOCAL_VARIABLES
-pub const MH_HAS_TLV_DESCRIPTORS: u32 = 0x80_0000;
-/// When this bit is set, the OS will run the main executable with a non-executable heap even on platforms (e.g. i386) that don't require it. Only used in MH_EXECUTE filetypes.
-pub const MH_NO_HEAP_EXECUTION: u32 = 0x100_0000;
-/// The code was linked for use in an application extension.
-pub const MH_APP_EXTENSION_SAFE: u32 = 0x0200_0000;
-/// The external symbols listed in the nlist symbol table do not include all the symbols listed in the dyld info.
-pub const MH_NLIST_OUTOFSYNC_WITH_DYLDINFO: u32 = 0x0400_0000;
-/// Allow LC_MIN_VERSION_MACOS and LC_BUILD_VERSION load commands with
-/// the platforms macOS, iOSMac, iOSSimulator, tvOSSimulator and watchOSSimulator.
-pub const MH_SIM_SUPPORT: u32 = 0x0800_0000;
-/// Only for use on dylibs. When this bit is set, the dylib is part of the dyld
-/// shared cache, rather than loose in the filesystem.
-pub const MH_DYLIB_IN_CACHE: u32 = 0x8000_0000;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Common fields at the start of every load command.
 ///
@@ -1096,16 +1096,16 @@ pub struct SegmentCommand64<E: Endian> {
 }
 
 // Values for `SegmentCommand*::flags`.
-/// the file contents for this segment is for the high part of the VM space, the low part is zero filled (for stacks in core files)
-pub const SG_HIGHVM: u32 = 0x1;
-/// this segment is the VM that is allocated by a fixed VM library, for overlap checking in the link editor
-pub const SG_FVMLIB: u32 = 0x2;
-/// this segment has nothing that was relocated in it and nothing relocated to it, that is it maybe safely replaced without relocation
-pub const SG_NORELOC: u32 = 0x4;
-/// This segment is protected.  If the segment starts at file offset 0, the first page of the segment is not protected.  All other pages of the segment are protected.
-pub const SG_PROTECTED_VERSION_1: u32 = 0x8;
-/// This segment is made read-only after fixups
-pub const SG_READ_ONLY: u32 = 0x10;
+
+
+
+
+
+
+
+
+
+
 
 /*
  * A segment is made up of zero or more sections.  Non-MH_OBJECT files have
@@ -1198,24 +1198,24 @@ pub struct Section64<E: Endian> {
  * can only have one type) but the section attributes are not (it may have more
  * than one attribute).
  */
-/// 256 section types
-pub const SECTION_TYPE: u32 = 0x0000_00ff;
-/// 24 section attributes
-pub const SECTION_ATTRIBUTES: u32 = 0xffff_ff00;
+
+
+
+
 
 /* Constants for the type of a section */
 /// regular section
 pub const S_REGULAR: u32 = 0x0;
-/// zero fill on demand section
-pub const S_ZEROFILL: u32 = 0x1;
-/// section with only literal C strings
-pub const S_CSTRING_LITERALS: u32 = 0x2;
-/// section with only 4 byte literals
-pub const S_4BYTE_LITERALS: u32 = 0x3;
-/// section with only 8 byte literals
-pub const S_8BYTE_LITERALS: u32 = 0x4;
-/// section with only pointers to literals
-pub const S_LITERAL_POINTERS: u32 = 0x5;
+
+
+
+
+
+
+
+
+
+
 /*
  * For the two types of symbol pointers sections and the symbol stubs section
  * they have indirect symbol table entries.  For each of the entries in the
@@ -1228,62 +1228,62 @@ pub const S_LITERAL_POINTERS: u32 = 0x5;
  * in the section is 4 bytes and for symbol stubs sections the byte size of the
  * stubs is stored in the reserved2 field of the section structure.
  */
-/// section with only non-lazy symbol pointers
-pub const S_NON_LAZY_SYMBOL_POINTERS: u32 = 0x6;
-/// section with only lazy symbol pointers
-pub const S_LAZY_SYMBOL_POINTERS: u32 = 0x7;
-/// section with only symbol stubs, byte size of stub in the reserved2 field
-pub const S_SYMBOL_STUBS: u32 = 0x8;
-/// section with only function pointers for initialization
-pub const S_MOD_INIT_FUNC_POINTERS: u32 = 0x9;
-/// section with only function pointers for termination
-pub const S_MOD_TERM_FUNC_POINTERS: u32 = 0xa;
-/// section contains symbols that are to be coalesced
-pub const S_COALESCED: u32 = 0xb;
+
+
+
+
+
+
+
+
+
+
+
+
 /// zero fill on demand section (that can be larger than 4 gigabytes)
 pub const S_GB_ZEROFILL: u32 = 0xc;
-/// section with only pairs of function pointers for interposing
-pub const S_INTERPOSING: u32 = 0xd;
-/// section with only 16 byte literals
-pub const S_16BYTE_LITERALS: u32 = 0xe;
-/// section contains DTrace Object Format
-pub const S_DTRACE_DOF: u32 = 0xf;
-/// section with only lazy symbol pointers to lazy loaded dylibs
-pub const S_LAZY_DYLIB_SYMBOL_POINTERS: u32 = 0x10;
+
+
+
+
+
+
+
+
 /*
  * Section types to support thread local variables
  */
-/// template of initial values for TLVs
-pub const S_THREAD_LOCAL_REGULAR: u32 = 0x11;
-/// template of initial values for TLVs
-pub const S_THREAD_LOCAL_ZEROFILL: u32 = 0x12;
+
+
+
+
 /// TLV descriptors
 pub const S_THREAD_LOCAL_VARIABLES: u32 = 0x13;
-/// pointers to TLV descriptors
-pub const S_THREAD_LOCAL_VARIABLE_POINTERS: u32 = 0x14;
-/// functions to call to initialize TLV values
-pub const S_THREAD_LOCAL_INIT_FUNCTION_POINTERS: u32 = 0x15;
-/// 32-bit offsets to initializers
-pub const S_INIT_FUNC_OFFSETS: u32 = 0x16;
+
+
+
+
+
+
 
 /*
  * Constants for the section attributes part of the flags field of a section
  * structure.
  */
-/// User setable attributes
-pub const SECTION_ATTRIBUTES_USR: u32 = 0xff00_0000;
-/// section contains only true machine instructions
-pub const S_ATTR_PURE_INSTRUCTIONS: u32 = 0x8000_0000;
-/// section contains coalesced symbols that are not to be in a ranlib table of contents
-pub const S_ATTR_NO_TOC: u32 = 0x4000_0000;
-/// ok to strip static symbols in this section in files with the MH_DYLDLINK flag
-pub const S_ATTR_STRIP_STATIC_SYMS: u32 = 0x2000_0000;
-/// no dead stripping
-pub const S_ATTR_NO_DEAD_STRIP: u32 = 0x1000_0000;
-/// blocks are live if they reference live blocks
-pub const S_ATTR_LIVE_SUPPORT: u32 = 0x0800_0000;
-/// Used with i386 code stubs written on by dyld
-pub const S_ATTR_SELF_MODIFYING_CODE: u32 = 0x0400_0000;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /*
  * If a segment contains any sections marked with S_ATTR_DEBUG then all
  * sections in that segment must have this attribute.  No section other than
@@ -1295,14 +1295,14 @@ pub const S_ATTR_SELF_MODIFYING_CODE: u32 = 0x0400_0000;
  */
 /// a debug section
 pub const S_ATTR_DEBUG: u32 = 0x0200_0000;
-/// system setable attributes
-pub const SECTION_ATTRIBUTES_SYS: u32 = 0x00ff_ff00;
-/// section contains some machine instructions
-pub const S_ATTR_SOME_INSTRUCTIONS: u32 = 0x0000_0400;
-/// section has external relocation entries
-pub const S_ATTR_EXT_RELOC: u32 = 0x0000_0200;
-/// section has local relocation entries
-pub const S_ATTR_LOC_RELOC: u32 = 0x0000_0100;
+
+
+
+
+
+
+
+
 
 /*
  * The names of segments and sections in them are mostly meaningless to the
@@ -1320,56 +1320,56 @@ pub const S_ATTR_LOC_RELOC: u32 = 0x0000_0100;
 
 /* The currently known segment names and the section names in those segments */
 
-/// the pagezero segment which has no protections and catches NULL references for MH_EXECUTE files
-pub const SEG_PAGEZERO: &str = "__PAGEZERO";
 
-/// the tradition UNIX text segment
-pub const SEG_TEXT: &str = "__TEXT";
-/// the real text part of the text section no headers, and no padding
-pub const SECT_TEXT: &str = "__text";
-/// the fvmlib initialization section
-pub const SECT_FVMLIB_INIT0: &str = "__fvmlib_init0";
-/// the section following the fvmlib initialization section
-pub const SECT_FVMLIB_INIT1: &str = "__fvmlib_init1";
 
-/// the tradition UNIX data segment
-pub const SEG_DATA: &str = "__DATA";
-/// the real initialized data section no padding, no bss overlap
-pub const SECT_DATA: &str = "__data";
-/// the real uninitialized data section no padding
-pub const SECT_BSS: &str = "__bss";
-/// the section common symbols are allocated in by the link editor
-pub const SECT_COMMON: &str = "__common";
 
-/// objective-C runtime segment
-pub const SEG_OBJC: &str = "__OBJC";
-/// symbol table
-pub const SECT_OBJC_SYMBOLS: &str = "__symbol_table";
-/// module information
-pub const SECT_OBJC_MODULES: &str = "__module_info";
-/// string table
-pub const SECT_OBJC_STRINGS: &str = "__selector_strs";
-/// string table
-pub const SECT_OBJC_REFS: &str = "__selector_refs";
 
-/// the icon segment
-pub const SEG_ICON: &str = "__ICON";
-/// the icon headers
-pub const SECT_ICON_HEADER: &str = "__header";
-/// the icons in tiff format
-pub const SECT_ICON_TIFF: &str = "__tiff";
 
-/// the segment containing all structs created and maintained by the link editor.  Created with -seglinkedit option to ld(1) for MH_EXECUTE and FVMLIB file types only
-pub const SEG_LINKEDIT: &str = "__LINKEDIT";
 
-/// the segment overlapping with linkedit containing linking information
-pub const SEG_LINKINFO: &str = "__LINKINFO";
 
-/// the unix stack segment
-pub const SEG_UNIXSTACK: &str = "__UNIXSTACK";
 
-/// the segment for the self (dyld) modifying code stubs that has read, write and execute permissions
-pub const SEG_IMPORT: &str = "__IMPORT";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*
  * Fixed virtual memory shared libraries are identified by two things.  The
@@ -2194,23 +2194,23 @@ pub struct BuildToolVersion<E: Endian> {
 }
 
 /* Known values for the platform field above. */
-pub const PLATFORM_MACOS: u32 = 1;
-pub const PLATFORM_IOS: u32 = 2;
-pub const PLATFORM_TVOS: u32 = 3;
-pub const PLATFORM_WATCHOS: u32 = 4;
-pub const PLATFORM_BRIDGEOS: u32 = 5;
-pub const PLATFORM_MACCATALYST: u32 = 6;
-pub const PLATFORM_IOSSIMULATOR: u32 = 7;
-pub const PLATFORM_TVOSSIMULATOR: u32 = 8;
-pub const PLATFORM_WATCHOSSIMULATOR: u32 = 9;
-pub const PLATFORM_DRIVERKIT: u32 = 10;
+
+
+
+
+
+
+
+
+
+
 pub const PLATFORM_XROS: u32 = 11;
 pub const PLATFORM_XROSSIMULATOR: u32 = 12;
 
 /* Known values for the tool field above. */
-pub const TOOL_CLANG: u32 = 1;
-pub const TOOL_SWIFT: u32 = 2;
-pub const TOOL_LD: u32 = 3;
+
+
+
 
 /*
  * The DyldInfoCommand contains the file offsets and sizes of
@@ -2340,65 +2340,65 @@ pub struct DyldInfoCommand<E: Endian> {
 /*
  * The following are used to encode rebasing information
  */
-pub const REBASE_TYPE_POINTER: u8 = 1;
-pub const REBASE_TYPE_TEXT_ABSOLUTE32: u8 = 2;
-pub const REBASE_TYPE_TEXT_PCREL32: u8 = 3;
 
-pub const REBASE_OPCODE_MASK: u8 = 0xF0;
-pub const REBASE_IMMEDIATE_MASK: u8 = 0x0F;
-pub const REBASE_OPCODE_DONE: u8 = 0x00;
-pub const REBASE_OPCODE_SET_TYPE_IMM: u8 = 0x10;
-pub const REBASE_OPCODE_SET_SEGMENT_AND_OFFSET_ULEB: u8 = 0x20;
-pub const REBASE_OPCODE_ADD_ADDR_ULEB: u8 = 0x30;
-pub const REBASE_OPCODE_ADD_ADDR_IMM_SCALED: u8 = 0x40;
-pub const REBASE_OPCODE_DO_REBASE_IMM_TIMES: u8 = 0x50;
-pub const REBASE_OPCODE_DO_REBASE_ULEB_TIMES: u8 = 0x60;
-pub const REBASE_OPCODE_DO_REBASE_ADD_ADDR_ULEB: u8 = 0x70;
-pub const REBASE_OPCODE_DO_REBASE_ULEB_TIMES_SKIPPING_ULEB: u8 = 0x80;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*
  * The following are used to encode binding information
  */
-pub const BIND_TYPE_POINTER: u8 = 1;
-pub const BIND_TYPE_TEXT_ABSOLUTE32: u8 = 2;
-pub const BIND_TYPE_TEXT_PCREL32: u8 = 3;
 
-pub const BIND_SPECIAL_DYLIB_SELF: i8 = 0;
-pub const BIND_SPECIAL_DYLIB_MAIN_EXECUTABLE: i8 = -1;
-pub const BIND_SPECIAL_DYLIB_FLAT_LOOKUP: i8 = -2;
-pub const BIND_SPECIAL_DYLIB_WEAK_LOOKUP: i8 = -3;
 
-pub const BIND_SYMBOL_FLAGS_WEAK_IMPORT: u8 = 0x1;
-pub const BIND_SYMBOL_FLAGS_NON_WEAK_DEFINITION: u8 = 0x8;
 
-pub const BIND_OPCODE_MASK: u8 = 0xF0;
-pub const BIND_IMMEDIATE_MASK: u8 = 0x0F;
-pub const BIND_OPCODE_DONE: u8 = 0x00;
-pub const BIND_OPCODE_SET_DYLIB_ORDINAL_IMM: u8 = 0x10;
-pub const BIND_OPCODE_SET_DYLIB_ORDINAL_ULEB: u8 = 0x20;
-pub const BIND_OPCODE_SET_DYLIB_SPECIAL_IMM: u8 = 0x30;
-pub const BIND_OPCODE_SET_SYMBOL_TRAILING_FLAGS_IMM: u8 = 0x40;
-pub const BIND_OPCODE_SET_TYPE_IMM: u8 = 0x50;
-pub const BIND_OPCODE_SET_ADDEND_SLEB: u8 = 0x60;
-pub const BIND_OPCODE_SET_SEGMENT_AND_OFFSET_ULEB: u8 = 0x70;
-pub const BIND_OPCODE_ADD_ADDR_ULEB: u8 = 0x80;
-pub const BIND_OPCODE_DO_BIND: u8 = 0x90;
-pub const BIND_OPCODE_DO_BIND_ADD_ADDR_ULEB: u8 = 0xA0;
-pub const BIND_OPCODE_DO_BIND_ADD_ADDR_IMM_SCALED: u8 = 0xB0;
-pub const BIND_OPCODE_DO_BIND_ULEB_TIMES_SKIPPING_ULEB: u8 = 0xC0;
-pub const BIND_OPCODE_THREADED: u8 = 0xD0;
-pub const BIND_SUBOPCODE_THREADED_SET_BIND_ORDINAL_TABLE_SIZE_ULEB: u8 = 0x00;
-pub const BIND_SUBOPCODE_THREADED_APPLY: u8 = 0x01;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*
  * The following are used on the flags byte of a terminal node
  * in the export information.
  */
-pub const EXPORT_SYMBOL_FLAGS_KIND_MASK: u32 = 0x03;
-pub const EXPORT_SYMBOL_FLAGS_KIND_REGULAR: u32 = 0x00;
-pub const EXPORT_SYMBOL_FLAGS_KIND_THREAD_LOCAL: u32 = 0x01;
-pub const EXPORT_SYMBOL_FLAGS_KIND_ABSOLUTE: u32 = 0x02;
-pub const EXPORT_SYMBOL_FLAGS_WEAK_DEFINITION: u32 = 0x04;
+
+
+
+
+
 pub const EXPORT_SYMBOL_FLAGS_REEXPORT: u32 = 0x08;
 pub const EXPORT_SYMBOL_FLAGS_STUB_AND_RESOLVER: u32 = 0x10;
 
@@ -2522,11 +2522,11 @@ pub struct DataInCodeEntry<E: Endian> {
     /// a DICE_KIND_* value
     pub kind: U16<E>,
 }
-pub const DICE_KIND_DATA: u32 = 0x0001;
-pub const DICE_KIND_JUMP_TABLE8: u32 = 0x0002;
-pub const DICE_KIND_JUMP_TABLE16: u32 = 0x0003;
-pub const DICE_KIND_JUMP_TABLE32: u32 = 0x0004;
-pub const DICE_KIND_ABS_JUMP_TABLE32: u32 = 0x0005;
+
+
+
+
+
 
 /*
  * Sections of type S_THREAD_LOCAL_VARIABLES contain an array
@@ -2638,8 +2638,8 @@ pub const N_UNDF: u8 = 0x0;
 pub const N_ABS: u8 = 0x2;
 /// defined in section number n_sect
 pub const N_SECT: u8 = 0xe;
-/// prebound undefined (defined in a dylib)
-pub const N_PBUD: u8 = 0xc;
+
+
 /// indirect
 pub const N_INDR: u8 = 0xa;
 
@@ -2664,8 +2664,8 @@ pub const N_INDR: u8 = 0xa;
  */
 /// symbol is not in any section
 pub const NO_SECT: u8 = 0;
-/// 1 thru 255 inclusive
-pub const MAX_SECT: u8 = 255;
+
+
 
 /*
  * Common symbols are represented by undefined (N_UNDF) external (N_EXT) types
@@ -2704,12 +2704,12 @@ pub const MAX_SECT: u8 = 255;
 /* Reference type bits of the n_desc field of undefined symbols */
 pub const REFERENCE_TYPE: u16 = 0x7;
 /* types of references */
-pub const REFERENCE_FLAG_UNDEFINED_NON_LAZY: u16 = 0;
-pub const REFERENCE_FLAG_UNDEFINED_LAZY: u16 = 1;
+
+
 pub const REFERENCE_FLAG_DEFINED: u16 = 2;
-pub const REFERENCE_FLAG_PRIVATE_DEFINED: u16 = 3;
-pub const REFERENCE_FLAG_PRIVATE_UNDEFINED_NON_LAZY: u16 = 4;
-pub const REFERENCE_FLAG_PRIVATE_UNDEFINED_LAZY: u16 = 5;
+
+
+
 
 /*
  * To simplify stripping of objects that use are used with the dynamic link
@@ -2717,7 +2717,7 @@ pub const REFERENCE_FLAG_PRIVATE_UNDEFINED_LAZY: u16 = 5;
  * referenced by a dynamically bound object (dynamic shared libraries, bundles).
  * With this marking strip knows not to strip these symbols.
  */
-pub const REFERENCED_DYNAMICALLY: u16 = 0x0010;
+
 
 /*
  * For images created by the static link editor with the -twolevel_namespace
@@ -2849,72 +2849,72 @@ pub const N_ALT_ENTRY: u16 = 0x0200;
  * fields not listed are zero. n_sect is the section ordinal the entry is
  * referring to.
  */
-/// global symbol: name,,NO_SECT,type,0
-pub const N_GSYM: u8 = 0x20;
-/// procedure name (f77 kludge): name,,NO_SECT,0,0
-pub const N_FNAME: u8 = 0x22;
-/// procedure: name,,n_sect,linenumber,address
-pub const N_FUN: u8 = 0x24;
-/// static symbol: name,,n_sect,type,address
-pub const N_STSYM: u8 = 0x26;
-/// .lcomm symbol: name,,n_sect,type,address
-pub const N_LCSYM: u8 = 0x28;
-/// begin nsect sym: 0,,n_sect,0,address
-pub const N_BNSYM: u8 = 0x2e;
-/// AST file path: name,,NO_SECT,0,0
-pub const N_AST: u8 = 0x32;
-/// emitted with gcc2_compiled and in gcc source
-pub const N_OPT: u8 = 0x3c;
-/// register sym: name,,NO_SECT,type,register
-pub const N_RSYM: u8 = 0x40;
-/// src line: 0,,n_sect,linenumber,address
-pub const N_SLINE: u8 = 0x44;
-/// end nsect sym: 0,,n_sect,0,address
-pub const N_ENSYM: u8 = 0x4e;
-/// structure elt: name,,NO_SECT,type,struct_offset
-pub const N_SSYM: u8 = 0x60;
-/// source file name: name,,n_sect,0,address
-pub const N_SO: u8 = 0x64;
-/// object file name: name,,0,0,st_mtime
-pub const N_OSO: u8 = 0x66;
-/// local sym: name,,NO_SECT,type,offset
-pub const N_LSYM: u8 = 0x80;
-/// include file beginning: name,,NO_SECT,0,sum
-pub const N_BINCL: u8 = 0x82;
-/// #included file name: name,,n_sect,0,address
-pub const N_SOL: u8 = 0x84;
-/// compiler parameters: name,,NO_SECT,0,0
-pub const N_PARAMS: u8 = 0x86;
-/// compiler version: name,,NO_SECT,0,0
-pub const N_VERSION: u8 = 0x88;
-/// compiler -O level: name,,NO_SECT,0,0
-pub const N_OLEVEL: u8 = 0x8A;
-/// parameter: name,,NO_SECT,type,offset
-pub const N_PSYM: u8 = 0xa0;
-/// include file end: name,,NO_SECT,0,0
-pub const N_EINCL: u8 = 0xa2;
-/// alternate entry: name,,n_sect,linenumber,address
-pub const N_ENTRY: u8 = 0xa4;
-/// left bracket: 0,,NO_SECT,nesting level,address
-pub const N_LBRAC: u8 = 0xc0;
-/// deleted include file: name,,NO_SECT,0,sum
-pub const N_EXCL: u8 = 0xc2;
-/// right bracket: 0,,NO_SECT,nesting level,address
-pub const N_RBRAC: u8 = 0xe0;
-/// begin common: name,,NO_SECT,0,0
-pub const N_BCOMM: u8 = 0xe2;
-/// end common: name,,n_sect,0,0
-pub const N_ECOMM: u8 = 0xe4;
-/// end common (local name): 0,,n_sect,0,address
-pub const N_ECOML: u8 = 0xe8;
-/// second stab entry with length information
-pub const N_LENG: u8 = 0xfe;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*
  * for the berkeley pascal compiler, pc(1):
  */
-/// global pascal symbol: name,,NO_SECT,subtype,line
-pub const N_PC: u8 = 0x30;
+
+
 
 // Definitions from "/usr/include/mach-o/reloc.h".
 
@@ -3031,8 +3031,8 @@ pub const R_ABS: u8 = 0;
  * this.
  */
 
-/// Bit set in `Relocation::r_word0` for scattered relocations.
-pub const R_SCATTERED: u32 = 0x8000_0000;
+
+
 
 #[derive(Debug, Clone, Copy)]
 pub struct ScatteredRelocationInfo {
@@ -3071,14 +3071,14 @@ impl ScatteredRelocationInfo {
  */
 /// generic relocation as described above
 pub const GENERIC_RELOC_VANILLA: u8 = 0;
-/// Only follows a GENERIC_RELOC_SECTDIFF
-pub const GENERIC_RELOC_PAIR: u8 = 1;
+
+
 pub const GENERIC_RELOC_SECTDIFF: u8 = 2;
 /// prebound lazy pointer
 pub const GENERIC_RELOC_PB_LA_PTR: u8 = 3;
-pub const GENERIC_RELOC_LOCAL_SECTDIFF: u8 = 4;
-/// thread local variables
-pub const GENERIC_RELOC_TLV: u8 = 5;
+
+
+
 
 // Definitions from "/usr/include/mach-o/arm/reloc.h".
 
@@ -3092,20 +3092,20 @@ pub const GENERIC_RELOC_TLV: u8 = 5;
  */
 /// generic relocation as described above
 pub const ARM_RELOC_VANILLA: u8 = 0;
-/// the second relocation entry of a pair
-pub const ARM_RELOC_PAIR: u8 = 1;
-/// a PAIR follows with subtract symbol value
-pub const ARM_RELOC_SECTDIFF: u8 = 2;
-/// like ARM_RELOC_SECTDIFF, but the symbol referenced was local.
-pub const ARM_RELOC_LOCAL_SECTDIFF: u8 = 3;
-/// prebound lazy pointer
-pub const ARM_RELOC_PB_LA_PTR: u8 = 4;
-/// 24 bit branch displacement (to a word address)
-pub const ARM_RELOC_BR24: u8 = 5;
-/// 22 bit branch displacement (to a half-word address)
-pub const ARM_THUMB_RELOC_BR22: u8 = 6;
-/// obsolete - a thumb 32-bit branch instruction possibly needing page-spanning branch workaround
-pub const ARM_THUMB_32BIT_BRANCH: u8 = 7;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*
  * For these two r_type relocations they always have a pair following them
@@ -3120,8 +3120,8 @@ pub const ARM_THUMB_32BIT_BRANCH: u8 = 7;
  * the other half of the relocated expression is in the following pair
  * relocation entry in the the low 16 bits of r_address field.
  */
-pub const ARM_RELOC_HALF: u8 = 8;
-pub const ARM_RELOC_HALF_SECTDIFF: u8 = 9;
+
+
 
 // Definitions from "/usr/include/mach-o/arm64/reloc.h".
 
@@ -3130,26 +3130,26 @@ pub const ARM_RELOC_HALF_SECTDIFF: u8 = 9;
  */
 /// for pointers
 pub const ARM64_RELOC_UNSIGNED: u8 = 0;
-/// must be followed by a ARM64_RELOC_UNSIGNED
-pub const ARM64_RELOC_SUBTRACTOR: u8 = 1;
-/// a B/BL instruction with 26-bit displacement
-pub const ARM64_RELOC_BRANCH26: u8 = 2;
-/// pc-rel distance to page of target
-pub const ARM64_RELOC_PAGE21: u8 = 3;
-/// offset within page, scaled by r_length
-pub const ARM64_RELOC_PAGEOFF12: u8 = 4;
-/// pc-rel distance to page of GOT slot
-pub const ARM64_RELOC_GOT_LOAD_PAGE21: u8 = 5;
-/// offset within page of GOT slot, scaled by r_length
-pub const ARM64_RELOC_GOT_LOAD_PAGEOFF12: u8 = 6;
-/// for pointers to GOT slots
-pub const ARM64_RELOC_POINTER_TO_GOT: u8 = 7;
-/// pc-rel distance to page of TLVP slot
-pub const ARM64_RELOC_TLVP_LOAD_PAGE21: u8 = 8;
-/// offset within page of TLVP slot, scaled by r_length
-pub const ARM64_RELOC_TLVP_LOAD_PAGEOFF12: u8 = 9;
-/// must be followed by PAGE21 or PAGEOFF12
-pub const ARM64_RELOC_ADDEND: u8 = 10;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // An arm64e authenticated pointer.
 //
@@ -3170,7 +3170,7 @@ pub const ARM64_RELOC_ADDEND: u8 = 10;
 // The addr field indicates whether the target address should be blended
 // into the discriminator.
 //
-pub const ARM64_RELOC_AUTHENTICATED_POINTER: u8 = 11;
+
 
 // Definitions from "/usr/include/mach-o/ppc/reloc.h".
 
@@ -3189,38 +3189,38 @@ pub const ARM64_RELOC_AUTHENTICATED_POINTER: u8 = 11;
  * the value of the Y-bit if the sign of the displacement changes for non-branch
  * always conditions.
  */
-/// generic relocation as described above
-pub const PPC_RELOC_VANILLA: u8 = 0;
-/// the second relocation entry of a pair
-pub const PPC_RELOC_PAIR: u8 = 1;
+
+
+
+
 /// 14 bit branch displacement (to a word address)
 pub const PPC_RELOC_BR14: u8 = 2;
-/// 24 bit branch displacement (to a word address)
-pub const PPC_RELOC_BR24: u8 = 3;
-/// a PAIR follows with the low half
-pub const PPC_RELOC_HI16: u8 = 4;
-/// a PAIR follows with the high half
-pub const PPC_RELOC_LO16: u8 = 5;
-/// Same as the RELOC_HI16 except the low 16 bits and the high 16 bits are added together
-/// with the low 16 bits sign extended first.  This means if bit 15 of the low 16 bits is
-/// set the high 16 bits stored in the instruction will be adjusted.
-pub const PPC_RELOC_HA16: u8 = 6;
-/// Same as the LO16 except that the low 2 bits are not stored in the instruction and are
-/// always zero.  This is used in double word load/store instructions.
-pub const PPC_RELOC_LO14: u8 = 7;
-/// a PAIR follows with subtract symbol value
-pub const PPC_RELOC_SECTDIFF: u8 = 8;
-/// prebound lazy pointer
-pub const PPC_RELOC_PB_LA_PTR: u8 = 9;
-/// section difference forms of above.  a PAIR
-pub const PPC_RELOC_HI16_SECTDIFF: u8 = 10;
-/// follows these with subtract symbol value
-pub const PPC_RELOC_LO16_SECTDIFF: u8 = 11;
-pub const PPC_RELOC_HA16_SECTDIFF: u8 = 12;
-pub const PPC_RELOC_JBSR: u8 = 13;
-pub const PPC_RELOC_LO14_SECTDIFF: u8 = 14;
-/// like PPC_RELOC_SECTDIFF, but the symbol referenced was local.
-pub const PPC_RELOC_LOCAL_SECTDIFF: u8 = 15;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Definitions from "/usr/include/mach-o/x86_64/reloc.h".
 
@@ -3388,12 +3388,12 @@ pub const X86_64_RELOC_GOT: u8 = 4;
 pub const X86_64_RELOC_SUBTRACTOR: u8 = 5;
 /// for signed 32-bit displacement with a -1 addend
 pub const X86_64_RELOC_SIGNED_1: u8 = 6;
-/// for signed 32-bit displacement with a -2 addend
-pub const X86_64_RELOC_SIGNED_2: u8 = 7;
-/// for signed 32-bit displacement with a -4 addend
-pub const X86_64_RELOC_SIGNED_4: u8 = 8;
-/// for thread local variables
-pub const X86_64_RELOC_TLV: u8 = 9;
+
+
+
+
+
+
 
 unsafe_impl_pod!(FatHeader, FatArch32, FatArch64,);
 unsafe_impl_endian_pod!(

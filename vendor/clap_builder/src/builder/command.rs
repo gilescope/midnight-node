@@ -233,80 +233,7 @@ impl Command {
 
 }
 
-    /// Allows one to mutate all [`Arg`]s after they've been added to a [`Command`].
-    ///
-    /// This does not affect the built-in `--help` or `--version` arguments.
-    ///
-    /// # Examples
-    ///
-    #[cfg_attr(feature = "string", doc = "```")]
-    #[cfg_attr(not(feature = "string"), doc = "```ignore")]
-    /// # use clap_builder as clap;
-    /// # use clap::{Command, Arg, ArgAction};
-    ///
-    /// let mut cmd = Command::new("foo")
-    ///     .arg(Arg::new("bar")
-    ///         .long("bar")
-    ///         .action(ArgAction::SetTrue))
-    ///     .arg(Arg::new("baz")
-    ///         .long("baz")
-    ///         .action(ArgAction::SetTrue))
-    ///     .mut_args(|a| {
-    ///         if let Some(l) = a.get_long().map(|l| format!("prefix-{l}")) {
-    ///             a.long(l)
-    ///         } else {
-    ///             a
-    ///         }
-    ///     });
-    ///
-    /// let res = cmd.try_get_matches_from_mut(vec!["foo", "--bar"]);
-    ///
-    /// // Since we changed `bar`'s long to "prefix-bar" this should err as there
-    /// // is no `--bar` anymore, only `--prefix-bar`.
-    ///
-    /// assert!(res.is_err());
-    ///
-    /// let res = cmd.try_get_matches_from_mut(vec!["foo", "--prefix-bar"]);
-    /// assert!(res.is_ok());
-    /// ```
-    #[must_use]
-    #[cfg_attr(debug_assertions, track_caller)]
-    pub fn mut_args<F>(mut self, f: F) -> Self
-    where
-        F: FnMut(Arg) -> Arg,
-    { unreachable!() 
-
-
-}
-
-    /// Allows one to mutate an [`ArgGroup`] after it's been added to a [`Command`].
-    ///
-    /// # Panics
-    ///
-    /// If the argument is undefined
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// # use clap_builder as clap;
-    /// # use clap::{Command, arg, ArgGroup};
-    ///
-    /// Command::new("foo")
-    ///     .arg(arg!(--"set-ver" <ver> "set the version manually").required(false))
-    ///     .arg(arg!(--major "auto increase major"))
-    ///     .arg(arg!(--minor "auto increase minor"))
-    ///     .arg(arg!(--patch "auto increase patch"))
-    ///     .group(ArgGroup::new("vers")
-    ///          .args(["set-ver", "major", "minor","patch"])
-    ///          .required(true))
-    ///     .mut_group("vers", |a| a.required(false));
-    /// ```
-    #[must_use]
-    #[cfg_attr(debug_assertions, track_caller)]
-    pub fn mut_group<F>(mut self, arg_id: impl AsRef<str>, f: F) -> Self
-    where
-        F: FnOnce(ArgGroup) -> ArgGroup,
-    { unreachable!() 
+    
 
 
 
@@ -317,52 +244,125 @@ impl Command {
 
 
 
-}
-
-    /// Allows one to mutate all [`Command`]s after they've been added as subcommands.
-    ///
-    /// This does not affect the built-in `--help` or `--version` arguments.
-    ///
-    /// # Examples
-    ///
-    #[cfg_attr(feature = "string", doc = "```")]
-    #[cfg_attr(not(feature = "string"), doc = "```ignore")]
-    /// # use clap_builder as clap;
-    /// # use clap::{Command, Arg, ArgAction};
-    ///
-    /// let mut cmd = Command::new("foo")
-    ///     .subcommands([
-    ///         Command::new("fetch"),
-    ///         Command::new("push"),
-    ///     ])
-    ///     // Allow title-case subcommands
-    ///     .mut_subcommands(|sub| {
-    ///         let name = sub.get_name();
-    ///         let alias = name.chars().enumerate().map(|(i, c)| {
-    ///             if i == 0 {
-    ///                 c.to_ascii_uppercase()
-    ///             } else {
-    ///                 c
-    ///             }
-    ///         }).collect::<String>();
-    ///         sub.alias(alias)
-    ///     });
-    ///
-    /// let res = cmd.try_get_matches_from_mut(vec!["foo", "fetch"]);
-    /// assert!(res.is_ok());
-    ///
-    /// let res = cmd.try_get_matches_from_mut(vec!["foo", "Fetch"]);
-    /// assert!(res.is_ok());
-    /// ```
-    #[must_use]
-    #[cfg_attr(debug_assertions, track_caller)]
-    pub fn mut_subcommands<F>(mut self, f: F) -> Self
-    where
-        F: FnMut(Command) -> Command,
-    { unreachable!() 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Adds an [`ArgGroup`] to the application.
     ///
@@ -732,12 +732,7 @@ impl Command {
 
 }
 
-    #[doc(hidden)]
-    #[cfg_attr(
-        feature = "deprecated",
-        deprecated(since = "4.0.0", note = "Replaced with `Command::render_long_help`")
-    )]
-    pub fn write_long_help<W: io::Write>(&mut self, w: &mut W) -> io::Result<()> { unreachable!() 
+    
 
 
 
@@ -745,7 +740,12 @@ impl Command {
 
 
 
-}
+
+
+
+
+
+
 
 
 
@@ -937,14 +937,14 @@ impl Command {
 
 
 
-    #[doc(hidden)]
-    #[cfg_attr(
-        feature = "deprecated",
-        deprecated(since = "4.0.0", note = "This is now the default")
-    )]
-    pub fn dont_collapse_args_in_usage(self, _yes: bool) -> Self { unreachable!() 
+    
 
-}
+
+
+
+
+
+
 
 
 
@@ -1520,14 +1520,14 @@ impl Command {
         self.long_flag_aliases.iter().map(|a| a.0.as_str())
     }
 
-    /// Iterate through the *hidden* aliases for this subcommand.
-    #[inline]
-    pub fn get_aliases(&self) -> impl Iterator<Item = &str> + '_ {
-        self.aliases
-            .iter()
-            .filter(|(_, vis)| !*vis)
-            .map(|a| a.0.as_str())
-    }
+    
+
+
+
+
+
+
+
 
     #[inline]
     pub(crate) fn is_set(&self, s: AppSettings) -> bool {
@@ -1642,11 +1642,11 @@ impl Command {
         self.get_arguments().filter(|a| a.is_positional())
     }
 
-    /// Iterate through the *options*.
-    pub fn get_opts(&self) -> impl Iterator<Item = &Arg> {
-        self.get_arguments()
-            .filter(|a| a.is_takes_value_set() && !a.is_positional())
-    }
+    
+
+
+
+
 
 
 
@@ -1703,14 +1703,14 @@ impl Command {
         self.is_set(AppSettings::HelpExpected)
     }
 
-    #[doc(hidden)]
-    #[cfg_attr(
-        feature = "deprecated",
-        deprecated(since = "4.0.0", note = "This is now the default")
-    )]
-    pub fn is_dont_collapse_args_in_usage_set(&self) -> bool { unreachable!() 
+    
 
-}
+
+
+
+
+
+
 
     /// Report whether [`Command::infer_long_args`] is set
     pub(crate) fn is_infer_long_args_set(&self) -> bool {

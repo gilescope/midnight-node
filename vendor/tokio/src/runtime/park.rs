@@ -356,7 +356,7 @@ unsafe fn wake_by_ref(raw: *const ()) {
     }
 }
 
-#[cfg(loom)]
-pub(crate) fn current_thread_park_count() -> usize {
-    CURRENT_THREAD_PARK_COUNT.with(|count| count.load(SeqCst))
-}
+
+
+
+

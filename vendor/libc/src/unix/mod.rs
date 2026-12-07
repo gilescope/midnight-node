@@ -319,32 +319,32 @@ cfg_if! {
     }
 }
 
-pub const LOG_EMERG: c_int = 0;
-pub const LOG_ALERT: c_int = 1;
-pub const LOG_CRIT: c_int = 2;
-pub const LOG_ERR: c_int = 3;
-pub const LOG_WARNING: c_int = 4;
-pub const LOG_NOTICE: c_int = 5;
-pub const LOG_INFO: c_int = 6;
-pub const LOG_DEBUG: c_int = 7;
 
-pub const LOG_KERN: c_int = 0;
-pub const LOG_USER: c_int = 1 << 3;
-pub const LOG_MAIL: c_int = 2 << 3;
-pub const LOG_DAEMON: c_int = 3 << 3;
-pub const LOG_AUTH: c_int = 4 << 3;
-pub const LOG_SYSLOG: c_int = 5 << 3;
-pub const LOG_LPR: c_int = 6 << 3;
-pub const LOG_NEWS: c_int = 7 << 3;
-pub const LOG_UUCP: c_int = 8 << 3;
-pub const LOG_LOCAL0: c_int = 16 << 3;
-pub const LOG_LOCAL1: c_int = 17 << 3;
-pub const LOG_LOCAL2: c_int = 18 << 3;
-pub const LOG_LOCAL3: c_int = 19 << 3;
-pub const LOG_LOCAL4: c_int = 20 << 3;
-pub const LOG_LOCAL5: c_int = 21 << 3;
-pub const LOG_LOCAL6: c_int = 22 << 3;
-pub const LOG_LOCAL7: c_int = 23 << 3;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 cfg_if! {
     if #[cfg(not(target_os = "haiku"))] {
@@ -355,8 +355,8 @@ cfg_if! {
         pub const LOG_NOWAIT: c_int = 0x10;
     }
 }
-pub const LOG_PRIMASK: c_int = 7;
-pub const LOG_FACMASK: c_int = 0x3f8;
+
+
 
 cfg_if! {
     if #[cfg(not(any(target_os = "nto", target_os = "qnx")))] {
@@ -371,10 +371,10 @@ pub const IPPROTO_UDP: c_int = 17;
 pub const IPPROTO_IP: c_int = 0;
 pub const IPPROTO_IPV6: c_int = 41;
 
-pub const INADDR_LOOPBACK: in_addr_t = 2130706433;
+
 pub const INADDR_ANY: in_addr_t = 0;
-pub const INADDR_BROADCAST: in_addr_t = 4294967295;
-pub const INADDR_NONE: in_addr_t = 4294967295;
+
+
 
 pub const IN6ADDR_LOOPBACK_INIT: in6_addr = in6_addr {
     s6_addr: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
@@ -409,7 +409,7 @@ cfg_if! {
         pub const FNM_PERIOD: c_int = 1 << 2;
     }
 }
-pub const FNM_NOMATCH: c_int = 1;
+
 
 cfg_if! {
     if #[cfg(any(

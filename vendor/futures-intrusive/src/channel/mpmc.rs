@@ -740,24 +740,24 @@ mod if_alloc {
 
 
 }
-            /// A [`GenericSender`] implementation backed by [`parking_lot`].
-            pub type UnbufferedSender<T> =
-                GenericSender<parking_lot::RawMutex, T, GrowingHeapBuf<T>>;
-            /// A [`GenericReceiver`] implementation backed by [`parking_lot`].
-            pub type UnbufferedReceiver<T> =
-                GenericReceiver<parking_lot::RawMutex, T, GrowingHeapBuf<T>>;
+            
 
-            /// Creates a new unbuffered channel.
-            ///
-            /// Refer to [`generic_channel`] for details.
-            pub fn unbuffered_channel<T>() -> (Sender<T>, Receiver<T>)
-            where
-                T: Send,
-            { unreachable!() 
+
+            
 
 
 
-}
+            
+
+
+
+
+
+
+
+
+
+
         }
 
         #[cfg(feature = "std")]

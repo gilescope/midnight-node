@@ -114,10 +114,7 @@ impl<'a> Fields<'a> {
 		})
 	}
 
-	/// Returns a [Pattern](Pat) to use in a match arm to destructure `self` as
-	/// mutable.
-	#[cfg(feature = "zeroize")]
-	pub fn self_pattern_mut(&self) -> Pat { unreachable!() 
+	
 
 
 
@@ -143,7 +140,10 @@ impl<'a> Fields<'a> {
 
 
 
-}
+
+
+
+
 
 	/// Returns `true` if any field is skipped with that [`Trait`].
 	pub fn any_skip_trait(&self, trait_: Trait) -> bool {

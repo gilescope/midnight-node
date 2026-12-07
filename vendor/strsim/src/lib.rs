@@ -46,7 +46,7 @@ impl Display for StrSimError {
 
 impl Error for StrSimError {}
 
-pub type HammingResult = Result<usize, StrSimError>;
+
 
 
 

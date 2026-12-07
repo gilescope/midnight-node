@@ -47,7 +47,7 @@ pub trait TrimTrailingZeros {
 
     fn trim_trailing_zeros(self) -> Self::Output;
 }
-pub type TrimTrailingZerosOut<A> = <A as TrimTrailingZeros>::Output;
+
 
 /// Converts between standard numbers and inverted ones that have the most significant
 /// digit on the outside.
@@ -56,7 +56,7 @@ pub trait Invert {
 
     fn invert(self) -> Self::Output;
 }
-pub type InvertOut<A> = <A as Invert>::Output;
+
 
 /// Doubly private! Called by invert to make the magic happen once its done the first step.
 /// The Rhs is what we've got so far.
@@ -108,7 +108,7 @@ pub trait PrivateIntegerAdd<C, N> {
 
     fn private_integer_add(self, _: C, _: N) -> Self::Output;
 }
-pub type PrivateIntegerAddOut<P, C, N> = <P as PrivateIntegerAdd<C, N>>::Output;
+
 
 pub trait PrivatePow<Y, N> {
     type Output;
@@ -122,7 +122,7 @@ pub type PrivatePowOut<A, Y, N> = <A as PrivatePow<Y, N>>::Output;
 pub trait ShiftDiff<Rhs> {
     type Output;
 }
-pub type ShiftDiffOut<A, Rhs> = <A as ShiftDiff<Rhs>>::Output;
+
 
 /// Gives `SizeOf(Lhs) - SizeOf(Rhs)`
 pub trait BitDiff<Rhs> {
@@ -365,14 +365,14 @@ pub trait PrivateDivInt<C, Divisor> {
 
     fn private_div_int(self, _: C, _: Divisor) -> Self::Output;
 }
-pub type PrivateDivIntOut<A, C, Divisor> = <A as PrivateDivInt<C, Divisor>>::Output;
+
 
 pub trait PrivateRem<URem, Divisor> {
     type Output;
 
     fn private_rem(self, _: URem, _: Divisor) -> Self::Output;
 }
-pub type PrivateRemOut<A, URem, Divisor> = <A as PrivateRem<URem, Divisor>>::Output;
+
 
 // min max
 pub trait PrivateMin<Rhs, CmpResult> {

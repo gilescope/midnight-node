@@ -6,12 +6,12 @@ use core::ops::{Div, DivAssign, Rem, RemAssign};
 use subtle::CtOption;
 
 impl<const LIMBS: usize> Uint<LIMBS> {
-    /// Computes `self` / `rhs` using a pre-made reciprocal,
-    /// returns the quotient (q) and remainder (r).
-    #[inline(always)]
-    pub const fn ct_div_rem_limb_with_reciprocal(&self, reciprocal: &Reciprocal) -> (Self, Limb) {
-        div_rem_limb_with_reciprocal(self, reciprocal)
-    }
+    
+
+
+
+
+
 
     /// Computes `self` / `rhs` using a pre-made reciprocal,
     /// returns the quotient (q) and remainder (r).

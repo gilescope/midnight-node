@@ -327,30 +327,18 @@ mod standard_library {
 
 }
 
-        fn parse_expr_comma(input: ParseStream) -> Result<Self> { unreachable!() 
-
-
-
-}
-
-        fn parse_exprs(input: ParseStream) -> Result<Self> { unreachable!() 
-
-
-}
-
-        fn parse_assert(input: ParseStream) -> Result<Self> { unreachable!() 
+        
 
 
 
 
 
+        
 
 
 
 
-}
-
-        fn parse_assert_cmp(input: ParseStream) -> Result<Self> { unreachable!() 
+        
 
 
 
@@ -362,8 +350,20 @@ mod standard_library {
 
 
 
+        
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
         fn parse_cfg(input: ParseStream) -> Result<Self> { unreachable!() 
 
@@ -418,15 +418,14 @@ mod standard_library {
 
 }
 
-        fn parse_format_args(input: ParseStream) -> Result<Self> { unreachable!() 
+        
 
 
 
 
-}
 
-        fn parse_matches(input: ParseStream) -> Result<Self> { unreachable!() 
 
+        
 
 
 
@@ -440,11 +439,10 @@ mod standard_library {
 
 
 
-}
 
-        fn parse_thread_local(input: ParseStream) -> Result<Self> { unreachable!() 
 
 
+        
 
 
 
@@ -466,12 +464,11 @@ mod standard_library {
 
 
 
-}
 
-        fn parse_vec(input: ParseStream) -> Result<Self> { unreachable!() 
 
 
 
+        
 
 
 
@@ -493,30 +490,33 @@ mod standard_library {
 
 
 
-}
 
-        fn parse_write(input: ParseStream) -> Result<Self> { unreachable!() 
 
 
 
 
+        
 
 
 
 
-}
 
-        fn parse_writeln(input: ParseStream) -> Result<Self> { unreachable!() 
 
 
 
 
 
+        
 
 
 
 
-}
+
+
+
+
+
+
     }
 
     impl Printer {

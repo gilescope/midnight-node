@@ -411,16 +411,16 @@ type IovLen = c_int;
 
 /// Unix only API.
 impl Domain {
-    /// Domain for low-level packet interface, corresponding to `AF_PACKET`.
-    #[cfg(all(
-        feature = "all",
-        any(target_os = "android", target_os = "fuchsia", target_os = "linux")
-    ))]
-    pub const PACKET: Domain = Domain(libc::AF_PACKET);
+    
 
-    /// Domain for low-level VSOCK interface, corresponding to `AF_VSOCK`.
-    #[cfg(all(feature = "all", any(target_os = "android", target_os = "linux")))]
-    pub const VSOCK: Domain = Domain(libc::AF_VSOCK);
+
+
+
+
+
+    
+
+
 }
 
 impl_debug!(
@@ -749,55 +749,55 @@ pub(crate) fn set_msghdr_control(msg: &mut msghdr, ptr: *mut libc::c_void, len: 
     msg.msg_controllen = len as _;
 }
 
-#[cfg(not(any(target_os = "redox", target_os = "wasi")))]
-pub(crate) fn set_msghdr_flags(msg: &mut msghdr, flags: c_int) {
-    msg.msg_flags = flags;
-}
+
+
+
+
 
 #[cfg(not(any(target_os = "redox", target_os = "wasi")))]
 pub(crate) fn msghdr_flags(msg: &msghdr) -> RecvFlags {
     RecvFlags(msg.msg_flags)
 }
 
-#[cfg(not(any(target_os = "redox", target_os = "wasi")))]
-pub(crate) fn msghdr_control_len(msg: &msghdr) -> usize {
-    msg.msg_controllen as _
-}
+
+
+
+
 
 /// Unix only API.
 impl SockAddr {
-    /// Constructs a `SockAddr` with the family `AF_VSOCK` and the provided CID/port.
-    ///
-    /// # Errors
-    ///
-    /// This function can never fail. In a future version of this library it will be made
-    /// infallible.
-    #[allow(unsafe_op_in_unsafe_fn)]
-    #[cfg(all(feature = "all", any(target_os = "android", target_os = "linux")))]
-    pub fn vsock(cid: u32, port: u32) -> SockAddr {
-        let mut storage = SockAddrStorage::zeroed();
-        {
-            // SAFETY: sockaddr_vm is one of the sockaddr_* types defined by this platform.
-            let storage = unsafe { storage.view_as::<libc::sockaddr_vm>() };
-            storage.svm_family = libc::AF_VSOCK as sa_family_t;
-            storage.svm_cid = cid;
-            storage.svm_port = port;
-        }
-        unsafe { SockAddr::new(storage, mem::size_of::<libc::sockaddr_vm>() as socklen_t) }
-    }
+    
 
-    /// Returns this address VSOCK CID/port if it is in the `AF_VSOCK` family,
-    /// otherwise return `None`.
-    #[cfg(all(feature = "all", any(target_os = "android", target_os = "linux")))]
-    pub fn as_vsock_address(&self) -> Option<(u32, u32)> {
-        if self.family() == libc::AF_VSOCK as sa_family_t {
-            // Safety: if the ss_family field is AF_VSOCK then storage must be a sockaddr_vm.
-            let addr = unsafe { &*(self.as_ptr() as *const libc::sockaddr_vm) };
-            Some((addr.svm_cid, addr.svm_port))
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Unix only API (not available on WASI).
@@ -858,14 +858,14 @@ impl SockAddr {
         }
     }
 
-    /// Returns this address as Unix `SocketAddr` if it is an `AF_UNIX` pathname
-    /// address, otherwise returns `None`.
-    pub fn as_unix(&self) -> Option<std::os::unix::net::SocketAddr> {
-        let path = self.as_pathname()?;
-        // SAFETY: we can represent this as a valid pathname, then so can the
-        // standard library.
-        Some(std::os::unix::net::SocketAddr::from_pathname(path).unwrap())
-    }
+    
+
+
+
+
+
+
+
 
     /// Returns this address as a `Path` reference if it is an `AF_UNIX`
     /// pathname address, otherwise returns `None`.
@@ -1358,37 +1358,37 @@ pub(crate) const fn to_in6_addr(addr: &Ipv6Addr) -> in6_addr {
 }
 
 
-#[cfg(not(any(
-    target_os = "aix",
-    target_os = "haiku",
-    target_os = "illumos",
-    target_os = "netbsd",
-    target_os = "openbsd",
-    target_os = "redox",
-    target_os = "solaris",
-    target_os = "nto",
-    target_os = "espidf",
-    target_os = "vita",
-    target_os = "cygwin",
-    target_os = "wasi",
-)))]
-pub(crate) const fn to_mreqn(
-    multiaddr: &Ipv4Addr,
-    interface: &crate::socket::InterfaceIndexOrAddress,
-) -> libc::ip_mreqn {
-    match interface {
-        crate::socket::InterfaceIndexOrAddress::Index(interface) => libc::ip_mreqn {
-            imr_multiaddr: to_in_addr(multiaddr),
-            imr_address: to_in_addr(&Ipv4Addr::UNSPECIFIED),
-            imr_ifindex: *interface as _,
-        },
-        crate::socket::InterfaceIndexOrAddress::Address(interface) => libc::ip_mreqn {
-            imr_multiaddr: to_in_addr(multiaddr),
-            imr_address: to_in_addr(interface),
-            imr_ifindex: 0,
-        },
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(all(
     feature = "all",
@@ -1545,20 +1545,20 @@ impl crate::Socket {
         .map(|_| ())
     }
 
-    /// Sets `SO_NOSIGPIPE` on the socket.
-    #[cfg(all(
-        feature = "all",
-        any(
-            target_os = "ios",
-            target_os = "visionos",
-            target_os = "macos",
-            target_os = "tvos",
-            target_os = "watchos",
-        )
-    ))]
-    pub fn set_nosigpipe(&self, nosigpipe: bool) -> io::Result<()> {
-        self._set_nosigpipe(nosigpipe)
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     #[cfg(any(
         target_os = "ios",
@@ -1578,54 +1578,54 @@ impl crate::Socket {
         }
     }
 
-    /// Gets the value of the `TCP_MAXSEG` option on this socket.
-    ///
-    /// For more information about this option, see [`set_tcp_mss`].
-    ///
-    /// [`set_tcp_mss`]: crate::Socket::set_tcp_mss
-    #[cfg(all(feature = "all", not(any(target_os = "redox", target_os = "wasi"))))]
-    pub fn tcp_mss(&self) -> io::Result<u32> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), libc::IPPROTO_TCP, libc::TCP_MAXSEG)
-                .map(|mss| mss as u32)
-        }
-    }
+    
 
-    /// Sets the value of the `TCP_MAXSEG` option on this socket.
-    ///
-    /// The `TCP_MAXSEG` option denotes the TCP Maximum Segment Size and is only
-    /// available on TCP sockets.
-    #[cfg(all(feature = "all", not(any(target_os = "redox", target_os = "wasi"))))]
-    pub fn set_tcp_mss(&self, mss: u32) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                libc::IPPROTO_TCP,
-                libc::TCP_MAXSEG,
-                mss as c_int,
-            )
-        }
-    }
 
-    /// Returns `true` if `listen(2)` was called on this socket by checking the
-    /// `SO_ACCEPTCONN` option on this socket.
-    #[cfg(all(
-        feature = "all",
-        any(
-            target_os = "aix",
-            target_os = "android",
-            target_os = "freebsd",
-            target_os = "fuchsia",
-            target_os = "linux",
-            target_os = "cygwin",
-        )
-    ))]
-    pub fn is_listener(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), libc::SOL_SOCKET, libc::SO_ACCEPTCONN)
-                .map(|v| v != 0)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Returns the [`Domain`] of this socket by checking the `SO_DOMAIN` option
     /// on this socket.
@@ -1681,64 +1681,64 @@ impl crate::Socket {
         }
     }
 
-    /// Sets the value for the `SO_MARK` option on this socket.
-    ///
-    /// This value sets the socket mark field for each packet sent through
-    /// this socket. Changing the mark can be used for mark-based routing
-    /// without netfilter or for packet filtering.
-    ///
-    /// On Linux this function requires the `CAP_NET_ADMIN` capability.
-    #[cfg(all(
-        feature = "all",
-        any(target_os = "android", target_os = "fuchsia", target_os = "linux")
-    ))]
-    pub fn set_mark(&self, mark: u32) -> io::Result<()> {
-        unsafe {
-            setsockopt::<c_int>(
-                self.as_raw(),
-                libc::SOL_SOCKET,
-                libc::SO_MARK,
-                mark as c_int,
-            )
-        }
-    }
+    
 
-    /// Get the value of the `TCP_CORK` option on this socket.
-    ///
-    /// For more information about this option, see [`set_tcp_cork`].
-    ///
-    /// [`set_tcp_cork`]: crate::Socket::set_tcp_cork
-    #[cfg(all(
-        feature = "all",
-        any(target_os = "android", target_os = "fuchsia", target_os = "linux")
-    ))]
-    pub fn tcp_cork(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<Bool>(self.as_raw(), libc::IPPROTO_TCP, libc::TCP_CORK)
-                .map(|cork| cork != 0)
-        }
-    }
 
-    /// Set the value of the `TCP_CORK` option on this socket.
-    ///
-    /// If set, don't send out partial frames. All queued partial frames are
-    /// sent when the option is cleared again. There is a 200 millisecond ceiling on
-    /// the time for which output is corked by `TCP_CORK`. If this ceiling is reached,
-    /// then queued data is automatically transmitted.
-    #[cfg(all(
-        feature = "all",
-        any(target_os = "android", target_os = "fuchsia", target_os = "linux")
-    ))]
-    pub fn set_tcp_cork(&self, cork: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                libc::IPPROTO_TCP,
-                libc::TCP_CORK,
-                cork as c_int,
-            )
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Get the value of the `TCP_QUICKACK` option on this socket.
     ///
@@ -1787,74 +1787,74 @@ impl crate::Socket {
         }
     }
 
-    /// Get the value of the `TCP_THIN_LINEAR_TIMEOUTS` option on this socket.
-    ///
-    /// For more information about this option, see [`set_tcp_thin_linear_timeouts`].
-    ///
-    /// [`set_tcp_thin_linear_timeouts`]: crate::Socket::set_tcp_thin_linear_timeouts
-    #[cfg(all(
-        feature = "all",
-        any(target_os = "android", target_os = "fuchsia", target_os = "linux")
-    ))]
-    pub fn tcp_thin_linear_timeouts(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<Bool>(
-                self.as_raw(),
-                libc::IPPROTO_TCP,
-                libc::TCP_THIN_LINEAR_TIMEOUTS,
-            )
-            .map(|timeouts| timeouts != 0)
-        }
-    }
+    
 
-    /// Set the value of the `TCP_THIN_LINEAR_TIMEOUTS` option on this socket.
-    ///
-    /// If set, the kernel will dynamically detect a thin-stream connection if there are less than four packets in flight.
-    /// With less than four packets in flight the normal TCP fast retransmission will not be effective.
-    /// The kernel will modify the retransmission to avoid the very high latencies that thin stream suffer because of exponential backoff.
-    #[cfg(all(
-        feature = "all",
-        any(target_os = "android", target_os = "fuchsia", target_os = "linux")
-    ))]
-    pub fn set_tcp_thin_linear_timeouts(&self, timeouts: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                libc::IPPROTO_TCP,
-                libc::TCP_THIN_LINEAR_TIMEOUTS,
-                timeouts as c_int,
-            )
-        }
-    }
 
-    /// Get the value of the `TCP_NOTSENT_LOWAT` option on this socket.
-    ///
-    /// For more information about this option, see [`set_tcp_notsent_lowat`].
-    ///
-    /// [`set_tcp_notsent_lowat`]: crate::Socket::set_tcp_notsent_lowat
-    #[cfg(all(feature = "all", any(target_os = "android", target_os = "linux")))]
-    pub fn tcp_notsent_lowat(&self) -> io::Result<u32> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), libc::IPPROTO_TCP, libc::TCP_NOTSENT_LOWAT)
-                .map(|lowat| lowat as u32)
-        }
-    }
 
-    /// Set the value of the `TCP_NOTSENT_LOWAT` option on this socket.
-    ///
-    /// If set the kernel will limit the amount of _unsent_ data in the sendbuffer.
-    /// This differs from `set_send_buffer_size` which limits the sum of unsent and unacknowledged data.
-    #[cfg(all(feature = "all", any(target_os = "android", target_os = "linux")))]
-    pub fn set_tcp_notsent_lowat(&self, lowat: u32) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                libc::IPPROTO_TCP,
-                libc::TCP_NOTSENT_LOWAT,
-                lowat as c_int,
-            )
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Gets the value for the `SO_BINDTODEVICE` option on this socket.
     ///
@@ -1911,20 +1911,20 @@ impl crate::Socket {
         .map(|_| ())
     }
 
-    /// Sets the value for the `SO_SETFIB` option on this socket.
-    ///
-    /// Bind socket to the specified forwarding table (VRF) on a FreeBSD.
-    #[cfg(all(feature = "all", target_os = "freebsd"))]
-    pub fn set_fib(&self, fib: u32) -> io::Result<()> {
-        syscall!(setsockopt(
-            self.as_raw(),
-            libc::SOL_SOCKET,
-            libc::SO_SETFIB,
-            (&fib as *const u32).cast(),
-            mem::size_of::<u32>() as libc::socklen_t,
-        ))
-        .map(|_| ())
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Sets the value for `IP_BOUND_IF` or `SO_BINDTOIFINDEX` option on this socket.
     ///
@@ -2028,86 +2028,86 @@ impl crate::Socket {
         }
     }
 
-    /// Gets the value for `IP_BOUND_IF` or `SO_BINDTOIFINDEX` option on this
-    /// socket, i.e. the index for the interface to which the socket is bound.
-    ///
-    /// Returns `None` if the socket is not bound to any interface, otherwise
-    /// returns an interface index.
-    #[cfg(all(
-        feature = "all",
-        any(
-            target_os = "ios",
-            target_os = "visionos",
-            target_os = "macos",
-            target_os = "tvos",
-            target_os = "watchos",
-            target_os = "illumos",
-            target_os = "solaris",
-            target_os = "linux",
-            target_os = "android",
-        )
-    ))]
-    pub fn device_index_v4(&self) -> io::Result<Option<NonZeroU32>> {
-        #[cfg(any(
-            target_os = "ios",
-            target_os = "visionos",
-            target_os = "macos",
-            target_os = "tvos",
-            target_os = "watchos",
-            target_os = "illumos",
-            target_os = "solaris",
-        ))]
-        let index =
-            unsafe { getsockopt::<libc::c_uint>(self.as_raw(), IPPROTO_IP, libc::IP_BOUND_IF)? };
+    
 
-        #[cfg(any(target_os = "linux", target_os = "android",))]
-        let index = unsafe {
-            getsockopt::<libc::c_uint>(self.as_raw(), libc::SOL_SOCKET, libc::SO_BINDTOIFINDEX)?
-        };
 
-        Ok(NonZeroU32::new(index))
-    }
 
-    /// Gets the value for `IPV6_BOUND_IF` or `SO_BINDTOIFINDEX` option on this
-    /// socket, i.e. the index for the interface to which the socket is bound.
-    ///
-    /// Returns `None` if the socket is not bound to any interface, otherwise
-    /// returns an interface index.
-    #[cfg(all(
-        feature = "all",
-        any(
-            target_os = "ios",
-            target_os = "visionos",
-            target_os = "macos",
-            target_os = "tvos",
-            target_os = "watchos",
-            target_os = "illumos",
-            target_os = "solaris",
-            target_os = "linux",
-            target_os = "android",
-        )
-    ))]
-    pub fn device_index_v6(&self) -> io::Result<Option<NonZeroU32>> {
-        #[cfg(any(
-            target_os = "ios",
-            target_os = "visionos",
-            target_os = "macos",
-            target_os = "tvos",
-            target_os = "watchos",
-            target_os = "illumos",
-            target_os = "solaris",
-        ))]
-        let index = unsafe {
-            getsockopt::<libc::c_uint>(self.as_raw(), IPPROTO_IPV6, libc::IPV6_BOUND_IF)?
-        };
 
-        #[cfg(any(target_os = "linux", target_os = "android",))]
-        let index = unsafe {
-            getsockopt::<libc::c_uint>(self.as_raw(), libc::SOL_SOCKET, libc::SO_BINDTOIFINDEX)?
-        };
 
-        Ok(NonZeroU32::new(index))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Get the value of the `SO_INCOMING_CPU` option on this socket.
     ///
@@ -2183,129 +2183,129 @@ impl crate::Socket {
         }
     }
 
-    /// Get the value of the `SO_REUSEPORT_LB` option on this socket.
-    ///
-    /// For more information about this option, see [`set_reuse_port_lb`].
-    ///
-    /// [`set_reuse_port_lb`]: crate::Socket::set_reuse_port_lb
-    #[cfg(all(feature = "all", target_os = "freebsd"))]
-    pub fn reuse_port_lb(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), libc::SOL_SOCKET, libc::SO_REUSEPORT_LB)
-                .map(|reuse| reuse != 0)
-        }
-    }
+    
 
-    /// Set value for the `SO_REUSEPORT_LB` option on this socket.
-    ///
-    /// This allows multiple programs or threads to bind to the same port and
-    /// incoming connections will be load balanced using a hash function.
-    #[cfg(all(feature = "all", target_os = "freebsd"))]
-    pub fn set_reuse_port_lb(&self, reuse: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                libc::SOL_SOCKET,
-                libc::SO_REUSEPORT_LB,
-                reuse as c_int,
-            )
-        }
-    }
 
-    /// Get the value of the `IP_FREEBIND` option on this socket.
-    ///
-    /// For more information about this option, see [`set_freebind_v4`].
-    ///
-    /// [`set_freebind_v4`]: crate::Socket::set_freebind_v4
-    #[cfg(all(
-        feature = "all",
-        any(target_os = "android", target_os = "fuchsia", target_os = "linux")
-    ))]
-    pub fn freebind_v4(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), libc::SOL_IP, libc::IP_FREEBIND)
-                .map(|freebind| freebind != 0)
-        }
-    }
 
-    /// Set value for the `IP_FREEBIND` option on this socket.
-    ///
-    /// If enabled, this boolean option allows binding to an IP address that is
-    /// nonlocal or does not (yet) exist.  This permits listening on a socket,
-    /// without requiring the underlying network interface or the specified
-    /// dynamic IP address to be up at the time that the application is trying
-    /// to bind to it.
-    #[cfg(all(
-        feature = "all",
-        any(target_os = "android", target_os = "fuchsia", target_os = "linux")
-    ))]
-    pub fn set_freebind_v4(&self, freebind: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                libc::SOL_IP,
-                libc::IP_FREEBIND,
-                freebind as c_int,
-            )
-        }
-    }
 
-    /// Get the value of the `IPV6_FREEBIND` option on this socket.
-    ///
-    /// This is an IPv6 counterpart of `IP_FREEBIND` socket option on
-    /// Android/Linux. For more information about this option, see
-    /// [`set_freebind_v4`].
-    ///
-    /// [`set_freebind_v4`]: crate::Socket::set_freebind_v4
-    #[cfg(all(feature = "all", any(target_os = "android", target_os = "linux")))]
-    pub fn freebind_v6(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), libc::SOL_IPV6, libc::IPV6_FREEBIND)
-                .map(|freebind| freebind != 0)
-        }
-    }
 
-    /// Set value for the `IPV6_FREEBIND` option on this socket.
-    ///
-    /// This is an IPv6 counterpart of `IP_FREEBIND` socket option on
-    /// Android/Linux. For more information about this option, see
-    /// [`set_freebind_v4`].
-    ///
-    /// [`set_freebind_v4`]: crate::Socket::set_freebind_v4
-    ///
-    /// # Examples
-    ///
-    /// On Linux:
-    ///
-    /// ```
-    /// use socket2::{Domain, Socket, Type};
-    /// use std::io::{self, Error, ErrorKind};
-    ///
-    /// fn enable_freebind(socket: &Socket) -> io::Result<()> {
-    ///     match socket.domain()? {
-    ///         Domain::IPV4 => socket.set_freebind_v4(true)?,
-    ///         Domain::IPV6 => socket.set_freebind_v6(true)?,
-    ///         _ => return Err(Error::new(ErrorKind::Other, "unsupported domain")),
-    ///     };
-    ///     Ok(())
-    /// }
-    ///
-    /// # fn main() -> io::Result<()> {
-    /// #     let socket = Socket::new(Domain::IPV6, Type::STREAM, None)?;
-    /// #     enable_freebind(&socket)
-    /// # }
-    /// ```
-    #[cfg(all(feature = "all", any(target_os = "android", target_os = "linux")))]
-    pub fn set_freebind_v6(&self, freebind: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                libc::SOL_IPV6,
-                libc::IPV6_FREEBIND,
-                freebind as c_int,
-            )
-        }
-    }
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Copies data between a `file` and this socket using the `sendfile(2)`
     /// system call. Because this copying is done within the kernel,
@@ -2542,15 +2542,15 @@ impl crate::Socket {
         }
     }
 
-    /// Detach Berkeley Packet Filter(BPF) from this socket.
-    ///
-    /// For more information about this option, see [`attach_filter`]
-    ///
-    /// [`attach_filter`]: crate::Socket::attach_filter
-    #[cfg(all(feature = "all", any(target_os = "linux", target_os = "android")))]
-    pub fn detach_filter(&self) -> io::Result<()> {
-        unsafe { setsockopt(self.as_raw(), libc::SOL_SOCKET, libc::SO_DETACH_FILTER, 0) }
-    }
+    
+
+
+
+
+
+
+
+
 
     /// Gets the value for the `SO_COOKIE` option on this socket.
     ///
@@ -2618,222 +2618,222 @@ impl crate::Socket {
         }
     }
 
-    /// Get the value of the `TCP_CONGESTION` option for this socket.
-    ///
-    /// For more information about this option, see [`set_tcp_congestion`].
-    ///
-    /// [`set_tcp_congestion`]: crate::Socket::set_tcp_congestion
-    #[cfg(all(feature = "all", any(target_os = "freebsd", target_os = "linux")))]
-    pub fn tcp_congestion(&self) -> io::Result<Vec<u8>> {
-        let mut payload: [u8; TCP_CA_NAME_MAX] = [0; TCP_CA_NAME_MAX];
-        let mut len = payload.len() as libc::socklen_t;
-        syscall!(getsockopt(
-            self.as_raw(),
-            IPPROTO_TCP,
-            libc::TCP_CONGESTION,
-            payload.as_mut_ptr().cast(),
-            &mut len,
-        ))
-        .map(|_| payload[..len as usize].to_vec())
-    }
+    
 
-    /// Set the value of the `TCP_CONGESTION` option for this socket.
-    ///
-    /// Specifies the TCP congestion control algorithm to use for this socket.
-    ///
-    /// The value must be a valid TCP congestion control algorithm name of the
-    /// platform. For example, Linux may supports "reno", "cubic".
-    #[cfg(all(feature = "all", any(target_os = "freebsd", target_os = "linux")))]
-    pub fn set_tcp_congestion(&self, tcp_ca_name: &[u8]) -> io::Result<()> {
-        syscall!(setsockopt(
-            self.as_raw(),
-            IPPROTO_TCP,
-            libc::TCP_CONGESTION,
-            tcp_ca_name.as_ptr() as *const _,
-            tcp_ca_name.len() as libc::socklen_t,
-        ))
-        .map(|_| ())
-    }
 
-    /// Set value for the `DCCP_SOCKOPT_SERVICE` option on this socket.
-    ///
-    /// Sets the DCCP service. The specification mandates use of service codes.
-    /// If this socket option is not set, the socket will fall back to 0 (which
-    /// means that no meaningful service code is present). On active sockets
-    /// this is set before [`connect`]. On passive sockets up to 32 service
-    /// codes can be set before calling [`bind`]
-    ///
-    /// [`connect`]: crate::Socket::connect
-    /// [`bind`]: crate::Socket::bind
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn set_dccp_service(&self, code: u32) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                libc::SOL_DCCP,
-                libc::DCCP_SOCKOPT_SERVICE,
-                code,
-            )
-        }
-    }
 
-    /// Get the value of the `DCCP_SOCKOPT_SERVICE` option on this socket.
-    ///
-    /// For more information about this option see [`set_dccp_service`]
-    ///
-    /// [`set_dccp_service`]: crate::Socket::set_dccp_service
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn dccp_service(&self) -> io::Result<u32> {
-        unsafe { getsockopt(self.as_raw(), libc::SOL_DCCP, libc::DCCP_SOCKOPT_SERVICE) }
-    }
 
-    /// Set value for the `DCCP_SOCKOPT_CCID` option on this socket.
-    ///
-    /// This option sets both the TX and RX CCIDs at the same time.
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn set_dccp_ccid(&self, ccid: u8) -> io::Result<()> {
-        unsafe { setsockopt(self.as_raw(), libc::SOL_DCCP, libc::DCCP_SOCKOPT_CCID, ccid) }
-    }
 
-    /// Get the value of the `DCCP_SOCKOPT_TX_CCID` option on this socket.
-    ///
-    /// For more information about this option see [`set_dccp_ccid`].
-    ///
-    /// [`set_dccp_ccid`]: crate::Socket::set_dccp_ccid
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn dccp_tx_ccid(&self) -> io::Result<u32> {
-        unsafe { getsockopt(self.as_raw(), libc::SOL_DCCP, libc::DCCP_SOCKOPT_TX_CCID) }
-    }
 
-    /// Get the value of the `DCCP_SOCKOPT_RX_CCID` option on this socket.
-    ///
-    /// For more information about this option see [`set_dccp_ccid`].
-    ///
-    /// [`set_dccp_ccid`]: crate::Socket::set_dccp_ccid
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn dccp_xx_ccid(&self) -> io::Result<u32> {
-        unsafe { getsockopt(self.as_raw(), libc::SOL_DCCP, libc::DCCP_SOCKOPT_RX_CCID) }
-    }
 
-    /// Set value for the `DCCP_SOCKOPT_SERVER_TIMEWAIT` option on this socket.
-    ///
-    /// Enables a listening socket to hold timewait state when closing the
-    /// connection. This option must be set after `accept` returns.
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn set_dccp_server_timewait(&self, hold_timewait: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                libc::SOL_DCCP,
-                libc::DCCP_SOCKOPT_SERVER_TIMEWAIT,
-                hold_timewait as c_int,
-            )
-        }
-    }
 
-    /// Get the value of the `DCCP_SOCKOPT_SERVER_TIMEWAIT` option on this socket.
-    ///
-    /// For more information see [`set_dccp_server_timewait`]
-    ///
-    /// [`set_dccp_server_timewait`]: crate::Socket::set_dccp_server_timewait
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn dccp_server_timewait(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt(
-                self.as_raw(),
-                libc::SOL_DCCP,
-                libc::DCCP_SOCKOPT_SERVER_TIMEWAIT,
-            )
-        }
-    }
 
-    /// Set value for the `DCCP_SOCKOPT_SEND_CSCOV` option on this socket.
-    ///
-    /// Both this option and `DCCP_SOCKOPT_RECV_CSCOV` are used for setting the
-    /// partial checksum coverage. The default is that checksums always cover
-    /// the entire packet and that only fully covered application data is
-    /// accepted by the receiver. Hence, when using this feature on the sender,
-    /// it must be enabled at the receiver too, with suitable choice of CsCov.
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn set_dccp_send_cscov(&self, level: u32) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                libc::SOL_DCCP,
-                libc::DCCP_SOCKOPT_SEND_CSCOV,
-                level,
-            )
-        }
-    }
 
-    /// Get the value of the `DCCP_SOCKOPT_SEND_CSCOV` option on this socket.
-    ///
-    /// For more information on this option see [`set_dccp_send_cscov`].
-    ///
-    /// [`set_dccp_send_cscov`]: crate::Socket::set_dccp_send_cscov
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn dccp_send_cscov(&self) -> io::Result<u32> {
-        unsafe { getsockopt(self.as_raw(), libc::SOL_DCCP, libc::DCCP_SOCKOPT_SEND_CSCOV) }
-    }
 
-    /// Set the value of the `DCCP_SOCKOPT_RECV_CSCOV` option on this socket.
-    ///
-    /// This option is only useful when combined with [`set_dccp_send_cscov`].
-    ///
-    /// [`set_dccp_send_cscov`]: crate::Socket::set_dccp_send_cscov
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn set_dccp_recv_cscov(&self, level: u32) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                libc::SOL_DCCP,
-                libc::DCCP_SOCKOPT_RECV_CSCOV,
-                level,
-            )
-        }
-    }
 
-    /// Get the value of the `DCCP_SOCKOPT_RECV_CSCOV` option on this socket.
-    ///
-    /// For more information on this option see [`set_dccp_recv_cscov`].
-    ///
-    /// [`set_dccp_recv_cscov`]: crate::Socket::set_dccp_recv_cscov
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn dccp_recv_cscov(&self) -> io::Result<u32> {
-        unsafe { getsockopt(self.as_raw(), libc::SOL_DCCP, libc::DCCP_SOCKOPT_RECV_CSCOV) }
-    }
 
-    /// Set value for the `DCCP_SOCKOPT_QPOLICY_TXQLEN` option on this socket.
-    ///
-    /// This option sets the maximum length of the output queue. A zero value is
-    /// interpreted as unbounded queue length.
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn set_dccp_qpolicy_txqlen(&self, length: u32) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                libc::SOL_DCCP,
-                libc::DCCP_SOCKOPT_QPOLICY_TXQLEN,
-                length,
-            )
-        }
-    }
 
-    /// Get the value of the `DCCP_SOCKOPT_QPOLICY_TXQLEN` on this socket.
-    ///
-    /// For more information on this option see [`set_dccp_qpolicy_txqlen`].
-    ///
-    /// [`set_dccp_qpolicy_txqlen`]: crate::Socket::set_dccp_qpolicy_txqlen
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn dccp_qpolicy_txqlen(&self) -> io::Result<u32> {
-        unsafe {
-            getsockopt(
-                self.as_raw(),
-                libc::SOL_DCCP,
-                libc::DCCP_SOCKOPT_QPOLICY_TXQLEN,
-            )
-        }
-    }
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Get the value of the `DCCP_SOCKOPT_AVAILABLE_CCIDS` option on this socket.
     ///
@@ -2858,43 +2858,43 @@ impl crate::Socket {
         Ok(CcidEndpoints { endpoints, length })
     }
 
-    /// Get the value of the `DCCP_SOCKOPT_GET_CUR_MPS` option on this socket.
-    ///
-    /// This option retrieves the current maximum packet size (application
-    /// payload size) in bytes.
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn dccp_cur_mps(&self) -> io::Result<u32> {
-        unsafe {
-            getsockopt(
-                self.as_raw(),
-                libc::SOL_DCCP,
-                libc::DCCP_SOCKOPT_GET_CUR_MPS,
-            )
-        }
-    }
+    
 
-    /// Get the value for the `SO_BUSY_POLL` option on this socket.
-    ///
-    /// On Linux this function requires the `CAP_NET_ADMIN` capability.
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn busy_poll(&self) -> io::Result<u32> {
-        unsafe { getsockopt(self.as_raw(), libc::SOL_SOCKET, libc::SO_BUSY_POLL) }
-    }
 
-    /// Set the value for the `SO_BUSY_POLL` option on this socket.
-    ///
-    /// On Linux this function requires the `CAP_NET_ADMIN` capability.
-    #[cfg(all(feature = "all", target_os = "linux"))]
-    pub fn set_busy_poll(&self, busy_poll: u32) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                libc::SOL_SOCKET,
-                libc::SO_BUSY_POLL,
-                busy_poll as c_int,
-            )
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Berkeley Packet Filter (BPF).

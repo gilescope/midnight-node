@@ -996,12 +996,12 @@ impl<'a, M> FlatMapSerializer<'a, M>
 where
     M: SerializeMap + 'a,
 {
-    fn bad_type(what: Unsupported) -> M::Error { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]

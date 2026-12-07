@@ -422,11 +422,7 @@ impl PoolingInstanceAllocator {
         bail!("{}", message)
     }
 
-    #[cfg(feature = "component-model")]
-    fn validate_component_instance_size(
-        &self,
-        offsets: &VMComponentOffsets<HostPtr>,
-    ) -> Result<()> { unreachable!() 
+    
 
 
 
@@ -440,7 +436,11 @@ impl PoolingInstanceAllocator {
 
 
 
-}
+
+
+
+
+
 
     fn flush_decommit_queue(&self, mut locked_queue: MutexGuard<'_, DecommitQueue>) -> bool {
         // Take the queue out of the mutex and drop the lock, to minimize

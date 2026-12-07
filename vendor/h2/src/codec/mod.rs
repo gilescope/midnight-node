@@ -70,15 +70,15 @@ impl<T, B> Codec<T, B> {
         self.inner.set_max_frame_size(val)
     }
 
-    /// Returns the current max received frame size setting.
-    ///
-    /// This is the largest size this codec will accept from the wire. Larger
-    /// frames will be rejected.
-    #[cfg(feature = "unstable")]
-    #[inline]
-    pub fn max_recv_frame_size(&self) -> usize { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
 
     /// Returns the max frame size that can be sent to the peer.
     pub fn max_send_frame_size(&self) -> usize {

@@ -140,8 +140,8 @@ impl SchemaGenerator {
         &self.settings
     }
 
-    #[deprecated = "This method no longer has any effect."]
-    pub fn make_extensible(&self, _schema: &mut SchemaObject) {}
+    
+
 
 
 
@@ -208,10 +208,10 @@ impl SchemaGenerator {
 
 
 
-    /// Returns an iterator over the [visitors](SchemaSettings::visitors) being used by this `SchemaGenerator`.
-    pub fn visitors_mut(&mut self) -> impl Iterator<Item = &mut dyn GenVisitor> {
-        self.settings.visitors.iter_mut().map(|v| v.as_mut())
-    }
+    
+
+
+
 
 
     /// Consumes `self` and generates a root JSON Schema for the type `T`.

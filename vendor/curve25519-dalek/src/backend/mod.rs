@@ -165,15 +165,6 @@ impl VartimePrecomputedStraus {
 }
 }
 
-#[allow(missing_docs)]
-#[cfg(feature = "alloc")]
-pub fn straus_multiscalar_mul<I, J>(scalars: I, points: J) -> EdwardsPoint
-where
-    I: IntoIterator,
-    I::Item: core::borrow::Borrow<Scalar>,
-    J: IntoIterator,
-    J::Item: core::borrow::Borrow<EdwardsPoint>,
-{ unreachable!() 
 
 
 
@@ -191,7 +182,16 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 
 #[allow(missing_docs)]
 #[cfg(feature = "alloc")]

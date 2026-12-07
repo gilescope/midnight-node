@@ -138,8 +138,8 @@ pub trait AssetDefinition {
 	type Id;
 }
 
-/// Get the `Id` type of the asset definition.
-pub type AssetIdOf<T> = <T as AssetDefinition>::Id;
+
+
 
 /// A strategy for use in the [`Inspect`] implementations.
 ///
