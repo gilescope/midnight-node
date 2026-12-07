@@ -137,9 +137,9 @@ impl<T> AtomicCell<T> {
     /// let ptr = a.as_ptr();
     /// ```
     #[inline]
-    pub fn as_ptr(&self) -> *mut T {
-        self.value.get().cast::<T>()
-    }
+    pub fn as_ptr(&self) -> *mut T { unreachable!() 
+
+}
 }
 
 impl<T: Default> AtomicCell<T> {
@@ -157,9 +157,9 @@ impl<T: Copy> AtomicCell<T> {
     ///
     /// assert_eq!(a.load(), 7);
     /// ```
-    pub fn load(&self) -> T {
-        unsafe { atomic_load(self.as_ptr()) }
-    }
+    pub fn load(&self) -> T { unreachable!() 
+
+}
 }
 
 impl<T: Copy + Eq> AtomicCell<T> {
@@ -170,17 +170,17 @@ impl<T: Copy + Eq> AtomicCell<T> {
 // `MaybeUninit` prevents `T` from being dropped, so we need to implement `Drop`
 // for `AtomicCell` to avoid leaks of non-`Copy` types.
 impl<T> Drop for AtomicCell<T> {
-    fn drop(&mut self) {
-        if mem::needs_drop::<T>() {
-            // SAFETY:
-            // - the mutable reference guarantees that no other threads are concurrently accessing the atomic data
-            // - the raw pointer passed in is valid because we got it from a reference
-            // - `MaybeUninit` prevents double dropping `T`
-            unsafe {
-                self.as_ptr().drop_in_place();
-            }
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! atomic {
@@ -711,36 +711,36 @@ const fn can_transmute<A, B>() -> bool {
 /// scalability.
 #[inline]
 #[must_use]
-fn lock(addr: usize) -> &'static SeqLock {
-    // The number of locks is a prime number because we want to make sure `addr % LEN` gets
-    // dispersed across all locks.
-    //
-    // Note that addresses are always aligned to some power of 2, depending on type `T` in
-    // `AtomicCell<T>`. If `LEN` was an even number, then `addr % LEN` would be an even number,
-    // too, which means only half of the locks would get utilized!
-    //
-    // It is also possible for addresses to accidentally get aligned to a number that is not a
-    // power of 2. Consider this example:
-    //
-    // ```
-    // #[repr(C)]
-    // struct Foo {
-    //     a: AtomicCell<u8>,
-    //     b: u8,
-    //     c: u8,
-    // }
-    // ```
-    //
-    // Now, if we have a slice of type `&[Foo]`, it is possible that field `a` in all items gets
-    // stored at addresses that are multiples of 3. It'd be too bad if `LEN` was divisible by 3.
-    // In order to protect from such cases, we simply choose a large prime number for `LEN`.
-    const LEN: usize = 67;
-    const L: CachePadded<SeqLock> = CachePadded::new(SeqLock::new());
-    static LOCKS: [CachePadded<SeqLock>; LEN] = [L; LEN];
+fn lock(addr: usize) -> &'static SeqLock { unreachable!() 
 
-    // If the modulus is a constant number, the compiler will use crazy math to transform this into
-    // a sequence of cheap arithmetic operations rather than using the slow modulo instruction.
-    &LOCKS[addr % LEN]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// An atomic `()`.
@@ -772,39 +772,39 @@ const fn atomic_is_lock_free<T>() -> bool {
 unsafe fn atomic_load<T>(src: *mut T) -> T
 where
     T: Copy,
-{
-    atomic! {
-        T, a,
-        {
-            a = &*(src as *const _ as *const _);
-            mem::transmute_copy(&a.load(Ordering::Acquire))
-        },
-        {
-            let lock = lock(src as usize);
+{ unreachable!() 
 
-            // Try doing an optimistic read first.
-            if let Some(stamp) = lock.optimistic_read() {
-                // We need a volatile read here because other threads might concurrently modify the
-                // value. In theory, data races are *always* UB, even if we use volatile reads and
-                // discard the data when a data race is detected. The proper solution would be to
-                // do atomic reads and atomic writes, but we can't atomically read and write all
-                // kinds of data since `AtomicU8` is not available on stable Rust yet.
-                // Load as `MaybeUninit` because we may load a value that is not valid as `T`.
-                let val = ptr::read_volatile(src.cast::<MaybeUninit<T>>());
 
-                if lock.validate_read(stamp) {
-                    return val.assume_init();
-                }
-            }
 
-            // Grab a regular write lock so that writers don't starve this load.
-            let guard = lock.write();
-            let val = ptr::read(src);
-            // The value hasn't been changed. Drop the guard without incrementing the stamp.
-            guard.abort();
-            val
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Atomically writes `val` to `dst`.

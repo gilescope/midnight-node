@@ -70,11 +70,11 @@ impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> XcoffSection<'data, 'fi
 
 
 
-    fn bytes(&self) -> Result<&'data [u8]> {
-        self.section
-            .data(self.file.data)
-            .read_error("Invalid XCOFF section offset or size")
-    }
+    fn bytes(&self) -> Result<&'data [u8]> { unreachable!() 
+
+
+
+}
 }
 
 impl<'data, 'file, Xcoff, R> read::private::Sealed for XcoffSection<'data, 'file, Xcoff, R>
@@ -160,31 +160,31 @@ where
 
 }
 
-    fn kind(&self) -> SectionKind {
-        let section_type = self.section.s_flags() as u16;
-        if section_type & xcoff::STYP_TEXT != 0 {
-            SectionKind::Text
-        } else if section_type & xcoff::STYP_DATA != 0 {
-            SectionKind::Data
-        } else if section_type & xcoff::STYP_TDATA != 0 {
-            SectionKind::Tls
-        } else if section_type & xcoff::STYP_BSS != 0 {
-            SectionKind::UninitializedData
-        } else if section_type & xcoff::STYP_TBSS != 0 {
-            SectionKind::UninitializedTls
-        } else if section_type & (xcoff::STYP_DEBUG | xcoff::STYP_DWARF) != 0 {
-            SectionKind::Debug
-        } else if section_type & (xcoff::STYP_LOADER | xcoff::STYP_OVRFLO) != 0 {
-            SectionKind::Metadata
-        } else if section_type
-            & (xcoff::STYP_INFO | xcoff::STYP_EXCEPT | xcoff::STYP_PAD | xcoff::STYP_TYPCHK)
-            != 0
-        {
-            SectionKind::Other
-        } else {
-            SectionKind::Unknown
-        }
-    }
+    fn kind(&self) -> SectionKind { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn relocations(&self) -> Self::RelocationIterator { unreachable!() 
 
@@ -234,22 +234,22 @@ where
     ///
     /// `data` must be the entire file data.
     /// `offset` must be after the optional file header.
-    pub fn parse<R: ReadRef<'data>>(header: &Xcoff, data: R, offset: &mut u64) -> Result<Self> {
-        let section_num = header.f_nscns();
-        if section_num == 0 {
-            return Ok(SectionTable::default());
-        }
-        let sections = data
-            .read_slice(offset, section_num as usize)
-            .read_error("Invalid XCOFF section headers")?;
-        Ok(SectionTable { sections })
-    }
+    pub fn parse<R: ReadRef<'data>>(header: &Xcoff, data: R, offset: &mut u64) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Iterate over the section headers.
     #[inline]
-    pub fn iter(&self) -> slice::Iter<'data, Xcoff::SectionHeader> {
-        self.sections.iter()
-    }
+    pub fn iter(&self) -> slice::Iter<'data, Xcoff::SectionHeader> { unreachable!() 
+
+}
 
     /// Return true if the section table is empty.
     #[inline]
@@ -302,13 +302,13 @@ pub trait SectionHeader: Debug + Pod {
     ///
     /// Returns `Ok(&[])` if the section has no data.
     /// Returns `Err` for invalid values.
-    fn data<'data, R: ReadRef<'data>>(&self, data: R) -> result::Result<&'data [u8], ()> {
-        if let Some((offset, size)) = self.file_range() {
-            data.read_bytes_at(offset, size)
-        } else {
-            Ok(&[])
-        }
-    }
+    fn data<'data, R: ReadRef<'data>>(&self, data: R) -> result::Result<&'data [u8], ()> { unreachable!() 
+
+
+
+
+
+}
 
     /// Read the relocations.
     fn relocations<'data, R: ReadRef<'data>>(&self, data: R) -> read::Result<&'data [Self::Rel]>;

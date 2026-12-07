@@ -25,40 +25,40 @@ impl<'data, E: Endian> LoadCommandIterator<'data, E> {
 }
 
     /// Return the next load command.
-    pub fn next(&mut self) -> Result<Option<LoadCommandData<'data, E>>> {
-        if self.ncmds == 0 {
-            return Ok(None);
-        }
+    pub fn next(&mut self) -> Result<Option<LoadCommandData<'data, E>>> { unreachable!() 
 
-        let result = self.parse().map(Some);
-        if result.is_err() {
-            self.ncmds = 0;
-        } else {
-            self.ncmds -= 1;
-        }
-        result
-    }
 
-    fn parse(&mut self) -> Result<LoadCommandData<'data, E>> {
-        let header = self
-            .data
-            .read_at::<macho::LoadCommand<E>>(0)
-            .read_error("Invalid Mach-O load command header")?;
-        let cmd = header.cmd.get(self.endian);
-        let cmdsize = header.cmdsize.get(self.endian) as usize;
-        if cmdsize < mem::size_of::<macho::LoadCommand<E>>() {
-            return Err(Error("Invalid Mach-O load command size"));
-        }
-        let data = self
-            .data
-            .read_bytes(cmdsize)
-            .read_error("Invalid Mach-O load command size")?;
-        Ok(LoadCommandData {
-            cmd,
-            data,
-            marker: Default::default(),
-        })
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn parse(&mut self) -> Result<LoadCommandData<'data, E>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'data, E: Endian> Iterator for LoadCommandIterator<'data, E> {
@@ -97,30 +97,30 @@ impl<'data, E: Endian> LoadCommandData<'data, E> {
     /// Try to parse this command as a [`macho::SegmentCommand32`].
     ///
     /// Returns the segment command and the data containing the sections.
-    pub fn segment_32(self) -> Result<Option<(&'data macho::SegmentCommand32<E>, &'data [u8])>> {
-        if self.cmd == macho::LC_SEGMENT {
-            let mut data = self.data;
-            let segment = data.read().read_error("Invalid Mach-O command size")?;
-            Ok(Some((segment, data.0)))
-        } else {
-            Ok(None)
-        }
-    }
+    pub fn segment_32(self) -> Result<Option<(&'data macho::SegmentCommand32<E>, &'data [u8])>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 
 
 
 
     /// Try to parse this command as a [`macho::SegmentCommand64`].
-    pub fn segment_64(self) -> Result<Option<(&'data macho::SegmentCommand64<E>, &'data [u8])>> {
-        if self.cmd == macho::LC_SEGMENT_64 {
-            let mut data = self.data;
-            let command = data.read().read_error("Invalid Mach-O command size")?;
-            Ok(Some((command, data.0)))
-        } else {
-            Ok(None)
-        }
-    }
+    pub fn segment_64(self) -> Result<Option<(&'data macho::SegmentCommand64<E>, &'data [u8])>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 
 
@@ -217,20 +217,20 @@ impl<E: Endian> macho::SymtabCommand<E> {
         &self,
         endian: E,
         data: R,
-    ) -> Result<SymbolTable<'data, Mach, R>> {
-        let symbols = data
-            .read_slice_at(
-                self.symoff.get(endian).into(),
-                self.nsyms.get(endian) as usize,
-            )
-            .read_error("Invalid Mach-O symbol table offset or size")?;
-        let str_start: u64 = self.stroff.get(endian).into();
-        let str_end = str_start
-            .checked_add(self.strsize.get(endian).into())
-            .read_error("Invalid Mach-O string table length")?;
-        let strings = StringTable::new(data, str_start, str_end);
-        Ok(SymbolTable::new(symbols, strings))
-    }
+    ) -> Result<SymbolTable<'data, Mach, R>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -3639,17 +3639,17 @@ pub trait Itertools: Iterator {
         F: FnMut(Self::Item) -> Either<L, R>,
         A: Default + Extend<L>,
         B: Default + Extend<R>,
-    {
-        let mut left = A::default();
-        let mut right = B::default();
+    { unreachable!() 
 
-        self.for_each(|val| match predicate(val) {
-            Either::Left(v) => left.extend(Some(v)),
-            Either::Right(v) => right.extend(Some(v)),
-        });
 
-        (left, right)
-    }
+
+
+
+
+
+
+
+}
 
     /// Partition a sequence of `Result`s into one list of all the `Ok` elements
     /// and another list of all the `Err` elements.

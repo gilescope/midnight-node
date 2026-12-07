@@ -24,12 +24,12 @@ impl<'data> DataDirectories<'data> {
     /// [optional header](pe::ImageOptionalHeader64).  `number` must be from the
     /// [`number_of_rva_and_sizes`](pe::ImageOptionalHeader64::number_of_rva_and_sizes)
     /// field of the optional header.
-    pub fn parse(data: &'data [u8], number: u32) -> Result<Self> {
-        let entries = data
-            .read_slice_at(0, number as usize)
-            .read_error("Invalid PE number of RVA and sizes")?;
-        Ok(DataDirectories { entries })
-    }
+    pub fn parse(data: &'data [u8], number: u32) -> Result<Self> { unreachable!() 
+
+
+
+
+}
 
     /// The number of data directories.
     #[allow(clippy::len_without_is_empty)]

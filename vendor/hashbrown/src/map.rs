@@ -3111,12 +3111,12 @@ impl<'a, K, V, S, A: Allocator> Entry<'a, K, V, S, A> {
     where
         K: Hash,
         S: BuildHasher,
-    {
-        match self {
-            Entry::Occupied(entry) => entry.into_mut(),
-            Entry::Vacant(entry) => entry.insert(default()),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting, if empty, the result of the default function.
     /// This method allows for generating key-derived values for insertion by providing the default
@@ -3532,9 +3532,9 @@ impl<'a, K, V, S, A: Allocator> OccupiedEntry<'a, K, V, S, A> {
     /// assert_eq!(map["poneyland"], 22);
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
-    pub fn into_mut(self) -> &'a mut V {
-        unsafe { &mut self.elem.as_mut().1 }
-    }
+    pub fn into_mut(self) -> &'a mut V { unreachable!() 
+
+}
 
     /// Converts the `OccupiedEntry` into a reference to the key and a
     /// mutable reference to the value in the entry with a lifetime bound to the

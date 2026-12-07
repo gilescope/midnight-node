@@ -375,9 +375,9 @@ pub enum Initializer {
 
 impl Module {
     /// Allocates the module data structures.
-    pub fn new() -> Self {
-        Module::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Convert a `DefinedFuncIndex` into a `FuncIndex`.
     #[inline]
@@ -528,9 +528,9 @@ impl Module {
 
     /// Returns the number of globals defined by this module itself: all
     /// globals minus imported globals.
-    pub fn num_defined_globals(&self) -> usize {
-        self.globals.len() - self.num_imported_globals
-    }
+    pub fn num_defined_globals(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the number of tags defined by this module itself: all tags
     /// minus imported tags.

@@ -50,21 +50,21 @@ where
     R: ReadRef<'data>,
 {
     /// Parse the raw XCOFF file data.
-    pub fn parse(data: R) -> Result<Self> {
-        let mut offset = 0;
-        let header = Xcoff::parse(data, &mut offset)?;
-        let aux_header = header.aux_header(data, &mut offset)?;
-        let sections = header.sections(data, &mut offset)?;
-        let symbols = header.symbols(data)?;
+    pub fn parse(data: R) -> Result<Self> { unreachable!() 
 
-        Ok(XcoffFile {
-            data,
-            header,
-            aux_header,
-            sections,
-            symbols,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 
 
@@ -303,46 +303,46 @@ pub trait FileHeader: Debug + Pod {
     /// Read the file header.
     ///
     /// Also checks that the magic field in the file header is a supported format.
-    fn parse<'data, R: ReadRef<'data>>(data: R, offset: &mut u64) -> Result<&'data Self> {
-        let header = data
-            .read::<Self>(offset)
-            .read_error("Invalid XCOFF header size or alignment")?;
-        if !header.is_supported() {
-            return Err(Error("Unsupported XCOFF header"));
-        }
-        Ok(header)
-    }
+    fn parse<'data, R: ReadRef<'data>>(data: R, offset: &mut u64) -> Result<&'data Self> { unreachable!() 
 
-    fn is_supported(&self) -> bool {
-        (self.is_type_64() && self.f_magic() == xcoff::MAGIC_64)
-            || (!self.is_type_64() && self.f_magic() == xcoff::MAGIC_32)
-    }
+
+
+
+
+
+
+}
+
+    fn is_supported(&self) -> bool { unreachable!() 
+
+
+}
 
     /// Read the auxiliary file header.
     fn aux_header<'data, R: ReadRef<'data>>(
         &self,
         data: R,
         offset: &mut u64,
-    ) -> Result<Option<&'data Self::AuxHeader>> {
-        let aux_header_size = self.f_opthdr();
-        if self.f_flags() & xcoff::F_EXEC == 0 {
-            // No auxiliary header is required for an object file that is not an executable.
-            // TODO: Some AIX programs generate auxiliary headers for 32-bit object files
-            // that end after the data_start field.
-            *offset += u64::from(aux_header_size);
-            return Ok(None);
-        }
-        // Executables, however, must have auxiliary headers that include the
-        // full structure definitions.
-        if aux_header_size != mem::size_of::<Self::AuxHeader>() as u16 {
-            *offset += u64::from(aux_header_size);
-            return Ok(None);
-        }
-        let aux_header = data
-            .read::<Self::AuxHeader>(offset)
-            .read_error("Invalid XCOFF auxiliary header size")?;
-        Ok(Some(aux_header))
-    }
+    ) -> Result<Option<&'data Self::AuxHeader>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Read the section table.
     #[inline]
@@ -356,9 +356,9 @@ pub trait FileHeader: Debug + Pod {
 
     /// Return the symbol table.
     #[inline]
-    fn symbols<'data, R: ReadRef<'data>>(&self, data: R) -> Result<SymbolTable<'data, Self, R>> {
-        SymbolTable::parse(*self, data)
-    }
+    fn symbols<'data, R: ReadRef<'data>>(&self, data: R) -> Result<SymbolTable<'data, Self, R>> { unreachable!() 
+
+}
 }
 
 

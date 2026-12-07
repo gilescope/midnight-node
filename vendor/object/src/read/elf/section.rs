@@ -650,16 +650,16 @@ pub trait SectionHeader: Debug + Pod {
         &self,
         endian: Self::Endian,
         data: R,
-    ) -> read::Result<Option<NoteIterator<'data, Self::Elf>>> {
-        if self.sh_type(endian) != elf::SHT_NOTE {
-            return Ok(None);
-        }
-        let data = self
-            .data(endian, data)
-            .read_error("Invalid ELF note section offset or size")?;
-        let notes = NoteIterator::new(endian, self.sh_addralign(endian), data)?;
-        Ok(Some(notes))
-    }
+    ) -> read::Result<Option<NoteIterator<'data, Self::Elf>>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return the contents of a group section.
     ///

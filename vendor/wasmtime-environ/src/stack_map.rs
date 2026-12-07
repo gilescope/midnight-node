@@ -8,32 +8,32 @@ struct StackMapSection<'a> {
 }
 
 impl<'a> StackMapSection<'a> {
-    fn parse(section: &'a [u8]) -> Option<StackMapSection<'a>> {
-        let mut section = Bytes(section);
-        // NB: this matches the encoding written by `append_to` in the
-        // `compile::stack_map` module.
-        let pc_count = section.read::<U32Bytes<LittleEndian>>().ok()?;
-        let pc_count = usize::try_from(pc_count.get(LittleEndian)).ok()?;
-        let (pcs, section) =
-            object::slice_from_bytes::<U32Bytes<LittleEndian>>(section.0, pc_count).ok()?;
-        let (pointers_to_stack_map, section) =
-            object::slice_from_bytes::<U32Bytes<LittleEndian>>(section, pc_count).ok()?;
-        let stack_map_data =
-            object::slice_from_all_bytes::<U32Bytes<LittleEndian>>(section).ok()?;
-        Some(StackMapSection {
-            pcs,
-            pointers_to_stack_map,
-            stack_map_data,
-        })
-    }
+    fn parse(section: &'a [u8]) -> Option<StackMapSection<'a>> { unreachable!() 
 
-    fn lookup(&self, pc: u32) -> Option<StackMap<'a>> {
-        let pc_index = self
-            .pcs
-            .binary_search_by_key(&pc, |v| v.get(LittleEndian))
-            .ok()?;
-        self.get(pc_index)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn lookup(&self, pc: u32) -> Option<StackMap<'a>> { unreachable!() 
+
+
+
+
+
+}
 
     fn into_iter(self) -> impl Iterator<Item = (u32, StackMap<'a>)> + 'a {
         self.pcs
@@ -43,19 +43,19 @@ impl<'a> StackMapSection<'a> {
     }
 
     /// Returns the stack map corresponding to the `i`th pc.
-    fn get(&self, i: usize) -> Option<StackMap<'a>> {
-        let pointer_to_stack_map = self.pointers_to_stack_map[i].get(LittleEndian) as usize;
-        let data = self.stack_map_data.get(pointer_to_stack_map..)?;
+    fn get(&self, i: usize) -> Option<StackMap<'a>> { unreachable!() 
 
-        let (frame_size, data) = data.split_first()?;
-        let (count, data) = data.split_first()?;
-        let data = data.get(..count.get(LittleEndian) as usize)?;
 
-        Some(StackMap {
-            frame_size: frame_size.get(LittleEndian),
-            data,
-        })
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A map for determining where live GC references live in a stack frame.
@@ -74,9 +74,9 @@ impl<'a> StackMap<'a> {
     /// The `section` should be produced by `StackMapSection` in the
     /// `compile::stack_map` module. The `pc` should be relative to the start
     /// of the `.text` section in the final executable.
-    pub fn lookup(pc: u32, section: &'a [u8]) -> Option<StackMap<'a>> {
-        StackMapSection::parse(section)?.lookup(pc)
-    }
+    pub fn lookup(pc: u32, section: &'a [u8]) -> Option<StackMap<'a>> { unreachable!() 
+
+}
 
     /// Iterate over the stack maps contained in the given stack map section.
     ///
@@ -91,9 +91,9 @@ impl<'a> StackMap<'a> {
     }
 
     /// Returns the byte size of this stack map's frame.
-    pub fn frame_size(&self) -> u32 {
-        self.frame_size
-    }
+    pub fn frame_size(&self) -> u32 { unreachable!() 
+
+}
 
     /// Given a frame pointer, get the stack pointer.
     ///
@@ -101,10 +101,10 @@ impl<'a> StackMap<'a> {
     ///
     /// The `fp` must be the frame pointer at the code offset that this stack
     /// map is associated with.
-    pub unsafe fn sp(&self, fp: *mut usize) -> *mut usize {
-        let frame_size = usize::try_from(self.frame_size).unwrap();
-        unsafe { fp.byte_sub(frame_size) }
-    }
+    pub unsafe fn sp(&self, fp: *mut usize) -> *mut usize { unreachable!() 
+
+
+}
 
     /// Given the stack pointer, get a reference to each live GC reference in
     /// the stack frame.

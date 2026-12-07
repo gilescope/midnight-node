@@ -54,38 +54,38 @@ where
     R: ReadRef<'data>,
 {
     /// Parse the raw Mach-O file data.
-    pub fn parse(data: R) -> Result<Self> {
-        let header = Mach::parse(data, 0)?;
-        let endian = header.endian()?;
+    pub fn parse(data: R) -> Result<Self> { unreachable!() 
 
-        // Build a list of segments and sections to make some operations more efficient.
-        let mut segments = Vec::new();
-        let mut sections = Vec::new();
-        let mut symbols = SymbolTable::default();
-        if let Ok(mut commands) = header.load_commands(endian, data, 0) {
-            while let Ok(Some(command)) = commands.next() {
-                if let Some((segment, section_data)) = Mach::Segment::from_command(command)? {
-                    segments.push(MachOSegmentInternal { segment, data });
-                    for section in segment.sections(endian, section_data)? {
-                        let index = SectionIndex(sections.len() + 1);
-                        sections.push(MachOSectionInternal::parse(index, section, data));
-                    }
-                } else if let Some(symtab) = command.symtab()? {
-                    symbols = symtab.symbols(endian, data)?;
-                }
-            }
-        }
 
-        Ok(MachOFile {
-            endian,
-            data,
-            header_offset: 0,
-            header,
-            segments,
-            sections,
-            symbols,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 
 
@@ -528,15 +528,15 @@ pub trait MachHeader: Debug + Pod {
     /// Read the file header.
     ///
     /// Also checks that the magic field in the file header is a supported format.
-    fn parse<'data, R: ReadRef<'data>>(data: R, offset: u64) -> read::Result<&'data Self> {
-        let header = data
-            .read_at::<Self>(offset)
-            .read_error("Invalid Mach-O header size or alignment")?;
-        if !header.is_supported() {
-            return Err(Error("Unsupported Mach-O header"));
-        }
-        Ok(header)
-    }
+    fn parse<'data, R: ReadRef<'data>>(data: R, offset: u64) -> read::Result<&'data Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn is_supported(&self) -> bool { unreachable!() 
 
@@ -551,15 +551,15 @@ pub trait MachHeader: Debug + Pod {
         endian: Self::Endian,
         data: R,
         header_offset: u64,
-    ) -> Result<LoadCommandIterator<'data, Self::Endian>> {
-        let data = data
-            .read_bytes_at(
-                header_offset + mem::size_of::<Self>() as u64,
-                self.sizeofcmds(endian).into(),
-            )
-            .read_error("Invalid Mach-O load command table size")?;
-        Ok(LoadCommandIterator::new(endian, data, self.ncmds(endian)))
-    }
+    ) -> Result<LoadCommandIterator<'data, Self::Endian>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return the UUID from the `LC_UUID` load command, if one is present.
     fn uuid<'data, R: ReadRef<'data>>(
@@ -589,9 +589,9 @@ impl<Endian: endian::Endian> MachHeader for macho::MachHeader32<Endian> {
 
 }
 
-    fn is_big_endian(&self) -> bool {
-        self.magic() == macho::MH_MAGIC
-    }
+    fn is_big_endian(&self) -> bool { unreachable!() 
+
+}
 
     fn is_little_endian(&self) -> bool { unreachable!() 
 
@@ -637,9 +637,9 @@ impl<Endian: endian::Endian> MachHeader for macho::MachHeader64<Endian> {
 
 }
 
-    fn is_big_endian(&self) -> bool {
-        self.magic() == macho::MH_MAGIC_64
-    }
+    fn is_big_endian(&self) -> bool { unreachable!() 
+
+}
 
     fn is_little_endian(&self) -> bool { unreachable!() 
 

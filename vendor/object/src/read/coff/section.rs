@@ -29,12 +29,12 @@ impl<'data> SectionTable<'data> {
         header: &Coff,
         data: R,
         offset: u64,
-    ) -> Result<Self> {
-        let sections = data
-            .read_slice_at(offset, header.number_of_sections() as usize)
-            .read_error("Invalid COFF/PE section headers")?;
-        Ok(SectionTable { sections })
-    }
+    ) -> Result<Self> { unreachable!() 
+
+
+
+
+}
 
     /// Iterate over the section headers.
     ///
@@ -242,11 +242,11 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> CoffSection<'data, 'file
 
 
 
-    fn bytes(&self) -> Result<&'data [u8]> {
-        self.section
-            .coff_data(self.file.data)
-            .read_error("Invalid COFF section offset or size")
-    }
+    fn bytes(&self) -> Result<&'data [u8]> { unreachable!() 
+
+
+
+}
 }
 
 impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> read::private::Sealed
@@ -384,42 +384,42 @@ impl pe::ImageSectionHeader {
     ///
     /// Returns `Ok(None)` if the name doesn't use the string table
     /// and can be obtained with `raw_name` instead.
-    pub fn name_offset(&self) -> Result<Option<u32>> {
-        let bytes = &self.name;
-        if bytes[0] != b'/' {
-            return Ok(None);
-        }
+    pub fn name_offset(&self) -> Result<Option<u32>> { unreachable!() 
 
-        if bytes[1] == b'/' {
-            let mut offset = 0;
-            for byte in bytes[2..].iter() {
-                let digit = match byte {
-                    b'A'..=b'Z' => byte - b'A',
-                    b'a'..=b'z' => byte - b'a' + 26,
-                    b'0'..=b'9' => byte - b'0' + 52,
-                    b'+' => 62,
-                    b'/' => 63,
-                    _ => return Err(Error("Invalid COFF section name base-64 offset")),
-                };
-                offset = offset * 64 + digit as u64;
-            }
-            u32::try_from(offset)
-                .ok()
-                .read_error("Invalid COFF section name base-64 offset")
-                .map(Some)
-        } else {
-            let mut offset = 0;
-            for byte in bytes[1..].iter() {
-                let digit = match byte {
-                    b'0'..=b'9' => byte - b'0',
-                    0 => break,
-                    _ => return Err(Error("Invalid COFF section name base-10 offset")),
-                };
-                offset = offset * 10 + digit as u32;
-            }
-            Ok(Some(offset))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the section name.
     ///
@@ -427,38 +427,38 @@ impl pe::ImageSectionHeader {
     pub fn name<'data, R: ReadRef<'data>>(
         &'data self,
         strings: StringTable<'data, R>,
-    ) -> Result<&'data [u8]> {
-        if let Some(offset) = self.name_offset()? {
-            strings
-                .get(offset)
-                .read_error("Invalid COFF section name offset")
-        } else {
-            Ok(self.raw_name())
-        }
-    }
+    ) -> Result<&'data [u8]> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return the raw section name.
-    pub fn raw_name(&self) -> &[u8] {
-        let bytes = &self.name;
-        match memchr::memchr(b'\0', bytes) {
-            Some(end) => &bytes[..end],
-            None => &bytes[..],
-        }
-    }
+    pub fn raw_name(&self) -> &[u8] { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the offset and size of the section in a COFF file.
     ///
     /// Returns `None` for sections that have no data in the file.
-    pub fn coff_file_range(&self) -> Option<(u32, u32)> {
-        if self.characteristics.get(LE) & pe::IMAGE_SCN_CNT_UNINITIALIZED_DATA != 0 {
-            None
-        } else {
-            let offset = self.pointer_to_raw_data.get(LE);
-            // Note: virtual size is not used for COFF.
-            let size = self.size_of_raw_data.get(LE);
-            Some((offset, size))
-        }
-    }
+    pub fn coff_file_range(&self) -> Option<(u32, u32)> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 
 

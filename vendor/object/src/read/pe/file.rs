@@ -52,28 +52,28 @@ where
     R: ReadRef<'data>,
 {
     /// Parse the raw PE file data.
-    pub fn parse(data: R) -> Result<Self> {
-        let dos_header = pe::ImageDosHeader::parse(data)?;
-        let mut offset = dos_header.nt_headers_offset().into();
-        let (nt_headers, data_directories) = Pe::parse(data, &mut offset)?;
-        let sections = nt_headers.sections(data, offset)?;
-        let coff_symbols = nt_headers.symbols(data);
-        let image_base = nt_headers.optional_header().image_base();
+    pub fn parse(data: R) -> Result<Self> { unreachable!() 
 
-        Ok(PeFile {
-            dos_header,
-            nt_headers,
-            data_directories,
-            common: CoffCommon {
-                sections,
-                // The PE file format deprecates the COFF symbol table (https://docs.microsoft.com/en-us/windows/win32/debug/pe-format#coff-file-header-object-and-image)
-                // We do not want to prevent parsing the rest of the PE file for a corrupt COFF header, but rather return an empty symbol table
-                symbols: coff_symbols.unwrap_or_default(),
-                image_base,
-            },
-            data,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 
 
@@ -470,41 +470,41 @@ impl pe::ImageDosHeader {
     /// Read the DOS header.
     ///
     /// Also checks that the `e_magic` field in the header is valid.
-    pub fn parse<'data, R: ReadRef<'data>>(data: R) -> read::Result<&'data Self> {
-        // DOS header comes first.
-        let dos_header = data
-            .read_at::<pe::ImageDosHeader>(0)
-            .read_error("Invalid DOS header size or alignment")?;
-        if dos_header.e_magic.get(LE) != pe::IMAGE_DOS_SIGNATURE {
-            return Err(Error("Invalid DOS magic"));
-        }
-        Ok(dos_header)
-    }
+    pub fn parse<'data, R: ReadRef<'data>>(data: R) -> read::Result<&'data Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return the file offset of the nt_headers.
     #[inline]
-    pub fn nt_headers_offset(&self) -> u32 {
-        self.e_lfanew.get(LE)
-    }
+    pub fn nt_headers_offset(&self) -> u32 { unreachable!() 
+
+}
 }
 
 /// Find the optional header and read its `magic` field.
 ///
 /// It can be useful to know this magic value before trying to
 /// fully parse the NT headers.
-pub fn optional_header_magic<'data, R: ReadRef<'data>>(data: R) -> Result<u16> {
-    let dos_header = pe::ImageDosHeader::parse(data)?;
-    // NT headers are at an offset specified in the DOS header.
-    let offset = dos_header.nt_headers_offset().into();
-    // It doesn't matter which NT header type is used for the purpose
-    // of reading the optional header magic.
-    let nt_headers = data
-        .read_at::<pe::ImageNtHeaders32>(offset)
-        .read_error("Invalid NT headers offset, size, or alignment")?;
-    if nt_headers.signature() != pe::IMAGE_NT_SIGNATURE {
-        return Err(Error("Invalid PE magic"));
-    }
-    Ok(nt_headers.optional_header().magic())
+pub fn optional_header_magic<'data, R: ReadRef<'data>>(data: R) -> Result<u16> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A trait for generic access to [`pe::ImageNtHeaders32`] and [`pe::ImageNtHeaders64`].
@@ -543,33 +543,33 @@ pub trait ImageNtHeaders: Debug + Pod {
     fn parse<'data, R: ReadRef<'data>>(
         data: R,
         offset: &mut u64,
-    ) -> read::Result<(&'data Self, DataDirectories<'data>)> {
-        // Note that this does not include the data directories in the optional header.
-        let nt_headers = data
-            .read::<Self>(offset)
-            .read_error("Invalid PE headers offset or size")?;
-        if nt_headers.signature() != pe::IMAGE_NT_SIGNATURE {
-            return Err(Error("Invalid PE magic"));
-        }
-        if !nt_headers.is_valid_optional_magic() {
-            return Err(Error("Invalid PE optional header magic"));
-        }
+    ) -> read::Result<(&'data Self, DataDirectories<'data>)> { unreachable!() 
 
-        // Read the rest of the optional header, and then read the data directories from that.
-        let optional_data_size =
-            u64::from(nt_headers.file_header().size_of_optional_header.get(LE))
-                .checked_sub(mem::size_of::<Self::ImageOptionalHeader>() as u64)
-                .read_error("PE optional header size is too small")?;
-        let optional_data = data
-            .read_bytes(offset, optional_data_size)
-            .read_error("Invalid PE optional header size")?;
-        let data_directories = DataDirectories::parse(
-            optional_data,
-            nt_headers.optional_header().number_of_rva_and_sizes(),
-        )?;
 
-        Ok((nt_headers, data_directories))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Read the section table.
     ///
@@ -641,9 +641,9 @@ impl ImageNtHeaders for pe::ImageNtHeaders32 {
 }
 
     #[inline]
-    fn is_valid_optional_magic(&self) -> bool {
-        self.optional_header.magic.get(LE) == pe::IMAGE_NT_OPTIONAL_HDR32_MAGIC
-    }
+    fn is_valid_optional_magic(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn signature(&self) -> u32 { unreachable!() 
@@ -663,9 +663,9 @@ impl ImageNtHeaders for pe::ImageNtHeaders32 {
 
 impl ImageOptionalHeader for pe::ImageOptionalHeader32 {
     #[inline]
-    fn magic(&self) -> u16 {
-        self.magic.get(LE)
-    }
+    fn magic(&self) -> u16 { unreachable!() 
+
+}
 
     #[inline]
     fn major_linker_version(&self) -> u8 { unreachable!() 
@@ -823,9 +823,9 @@ impl ImageNtHeaders for pe::ImageNtHeaders64 {
 }
 
     #[inline]
-    fn is_valid_optional_magic(&self) -> bool {
-        self.optional_header.magic.get(LE) == pe::IMAGE_NT_OPTIONAL_HDR64_MAGIC
-    }
+    fn is_valid_optional_magic(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn signature(&self) -> u32 { unreachable!() 

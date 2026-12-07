@@ -472,30 +472,30 @@ impl Error {
     pub fn downcast<E>(mut self) -> Result<E, Self>
     where
         E: Display + Debug + Send + Sync + 'static,
-    {
-        let target = TypeId::of::<E>();
-        let inner = self.inner.by_mut();
-        unsafe {
-            // Use vtable to find NonNull<()> which points to a value of type E
-            // somewhere inside the data structure.
-            let addr = match (vtable(inner.ptr).object_downcast)(inner.by_ref(), target) {
-                Some(addr) => addr.by_mut().extend(),
-                None => return Err(self),
-            };
+    { unreachable!() 
 
-            // Prepare to read E out of the data structure. We'll drop the rest
-            // of the data structure separately so that E is not dropped.
-            let outer = ManuallyDrop::new(self);
 
-            // Read E from where the vtable found it.
-            let error = addr.cast::<E>().read();
 
-            // Drop rest of the data structure outside of E.
-            (vtable(outer.inner.ptr).object_drop_rest)(outer.inner, target);
 
-            Ok(error)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Downcast this error object by reference.
     ///

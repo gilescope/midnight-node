@@ -82,12 +82,12 @@ where
 
 
 
-    fn bytes(&self) -> Result<&'data [u8]> {
-        self.internal
-            .section
-            .data(self.file.endian, self.internal.data)
-            .read_error("Invalid Mach-O section size or offset")
-    }
+    fn bytes(&self) -> Result<&'data [u8]> { unreachable!() 
+
+
+
+
+}
 
     // Try GNU-style "ZLIB" header decompression.
 }
@@ -223,34 +223,34 @@ pub(super) struct MachOSectionInternal<'data, Mach: MachHeader, R: ReadRef<'data
 }
 
 impl<'data, Mach: MachHeader, R: ReadRef<'data>> MachOSectionInternal<'data, Mach, R> {
-    pub(super) fn parse(index: SectionIndex, section: &'data Mach::Section, data: R) -> Self {
-        // TODO: we don't validate flags, should we?
-        let kind = match (section.segment_name(), section.name()) {
-            (b"__TEXT", b"__text") => SectionKind::Text,
-            (b"__TEXT", b"__const") => SectionKind::ReadOnlyData,
-            (b"__TEXT", b"__cstring") => SectionKind::ReadOnlyString,
-            (b"__TEXT", b"__literal4") => SectionKind::ReadOnlyData,
-            (b"__TEXT", b"__literal8") => SectionKind::ReadOnlyData,
-            (b"__TEXT", b"__literal16") => SectionKind::ReadOnlyData,
-            (b"__TEXT", b"__eh_frame") => SectionKind::ReadOnlyData,
-            (b"__TEXT", b"__gcc_except_tab") => SectionKind::ReadOnlyData,
-            (b"__DATA", b"__data") => SectionKind::Data,
-            (b"__DATA", b"__const") => SectionKind::ReadOnlyData,
-            (b"__DATA", b"__bss") => SectionKind::UninitializedData,
-            (b"__DATA", b"__common") => SectionKind::Common,
-            (b"__DATA", b"__thread_data") => SectionKind::Tls,
-            (b"__DATA", b"__thread_bss") => SectionKind::UninitializedTls,
-            (b"__DATA", b"__thread_vars") => SectionKind::TlsVariables,
-            (b"__DWARF", _) => SectionKind::Debug,
-            _ => SectionKind::Unknown,
-        };
-        MachOSectionInternal {
-            index,
-            kind,
-            section,
-            data,
-        }
-    }
+    pub(super) fn parse(index: SectionIndex, section: &'data Mach::Section, data: R) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A trait for generic access to [`macho::Section32`] and [`macho::Section64`].
@@ -290,12 +290,12 @@ pub trait Section: Debug + Pod {
     /// Return the offset and size of the section in the file.
     ///
     /// Returns `None` for sections that have no data in the file.
-    fn file_range(&self, endian: Self::Endian) -> Option<(u64, u64)> {
-        match self.flags(endian) & macho::SECTION_TYPE {
-            macho::S_ZEROFILL | macho::S_GB_ZEROFILL | macho::S_THREAD_LOCAL_ZEROFILL => None,
-            _ => Some((self.offset(endian).into(), self.size(endian).into())),
-        }
-    }
+    fn file_range(&self, endian: Self::Endian) -> Option<(u64, u64)> { unreachable!() 
+
+
+
+
+}
 
     /// Return the section data.
     ///
@@ -333,9 +333,9 @@ impl<Endian: endian::Endian> Section for macho::Section32<Endian> {
     fn sectname(&self) -> &[u8; 16] { unreachable!() 
 
 }
-    fn segname(&self) -> &[u8; 16] {
-        &self.segname
-    }
+    fn segname(&self) -> &[u8; 16] { unreachable!() 
+
+}
     fn addr(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
 
 }
@@ -366,9 +366,9 @@ impl<Endian: endian::Endian> Section for macho::Section64<Endian> {
     fn sectname(&self) -> &[u8; 16] { unreachable!() 
 
 }
-    fn segname(&self) -> &[u8; 16] {
-        &self.segname
-    }
+    fn segname(&self) -> &[u8; 16] { unreachable!() 
+
+}
     fn addr(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
 
 }

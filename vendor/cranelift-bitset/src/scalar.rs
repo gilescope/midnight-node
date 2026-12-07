@@ -270,11 +270,11 @@ where
     /// bitset.remove(20);
     /// ```
     #[inline]
-    pub fn remove(&mut self, i: u8) -> bool {
-        let was_present = self.contains(i);
-        self.0 = self.0 & !(T::from(1) << i);
-        was_present
-    }
+    pub fn remove(&mut self, i: u8) -> bool { unreachable!() 
+
+
+
+}
 
     /// Remove all entries from this bitset.
     ///
@@ -319,11 +319,11 @@ where
     /// assert_eq!(bitset.pop_min(), None);
     /// ```
     #[inline]
-    pub fn pop_min(&mut self) -> Option<u8> {
-        let min = self.min()?;
-        self.remove(min);
-        Some(min)
-    }
+    pub fn pop_min(&mut self) -> Option<u8> { unreachable!() 
+
+
+
+}
 
 
     /// Return the smallest number contained in this bitset or `None` if this
@@ -347,13 +347,13 @@ where
     /// assert_eq!(bitset.min(), Some(1));
     /// ```
     #[inline]
-    pub fn min(&self) -> Option<u8> {
-        if self.0 == T::from(0) {
-            None
-        } else {
-            Some(self.0.trailing_zeros())
-        }
-    }
+    pub fn min(&self) -> Option<u8> { unreachable!() 
+
+
+
+
+
+}
 
 
     /// Iterate over the items in this set.
@@ -378,9 +378,9 @@ where
     /// );
     /// ```
     #[inline]
-    pub fn iter(self) -> Iter<T> {
-        Iter { bitset: self }
-    }
+    pub fn iter(self) -> Iter<T> { unreachable!() 
+
+}
 }
 
 impl<T> IntoIterator for ScalarBitSet<T>
@@ -486,9 +486,9 @@ where
     type Item = u8;
 
     #[inline]
-    fn next(&mut self) -> Option<u8> {
-        self.bitset.pop_min()
-    }
+    fn next(&mut self) -> Option<u8> { unreachable!() 
+
+}
 }
 
 impl<T> DoubleEndedIterator for Iter<T>

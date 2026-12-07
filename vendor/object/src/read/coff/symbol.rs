@@ -41,31 +41,31 @@ impl<'data, R: ReadRef<'data>, Coff: CoffHeader> Default for SymbolTable<'data, 
 
 impl<'data, R: ReadRef<'data>, Coff: CoffHeader> SymbolTable<'data, R, Coff> {
     /// Read the symbol table.
-    pub fn parse(header: &Coff, data: R) -> Result<Self> {
-        // The symbol table may not be present.
-        let mut offset = header.pointer_to_symbol_table().into();
-        let (symbols, strings) = if offset != 0 {
-            let symbols = data
-                .read_slice(&mut offset, header.number_of_symbols() as usize)
-                .read_error("Invalid COFF symbol table offset or size")?;
+    pub fn parse(header: &Coff, data: R) -> Result<Self> { unreachable!() 
 
-            // Note: don't update data when reading length; the length includes itself.
-            let length = data
-                .read_at::<U32Bytes<_>>(offset)
-                .read_error("Missing COFF string table")?
-                .get(LE);
-            let str_end = offset
-                .checked_add(length as u64)
-                .read_error("Invalid COFF string table length")?;
-            let strings = StringTable::new(data, offset, str_end);
 
-            (symbols, strings)
-        } else {
-            (&[][..], StringTable::default())
-        };
 
-        Ok(SymbolTable { symbols, strings })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 
     /// Return true if the symbol table is empty.
@@ -93,25 +93,25 @@ impl<'data, R: ReadRef<'data>, Coff: CoffHeader> SymbolTable<'data, R, Coff> {
 
     /// Return the symbol table entry at the given index.
     #[inline]
-    pub fn symbol(&self, index: SymbolIndex) -> Result<&'data Coff::ImageSymbol> {
-        self.get::<Coff::ImageSymbol>(index, 0)
-    }
+    pub fn symbol(&self, index: SymbolIndex) -> Result<&'data Coff::ImageSymbol> { unreachable!() 
+
+}
 
     /// Return the auxiliary function symbol for the symbol table entry at the given index.
     ///
     /// Note that the index is of the symbol, not the first auxiliary record.
     #[inline]
-    pub fn aux_function(&self, index: SymbolIndex) -> Result<&'data pe::ImageAuxSymbolFunction> {
-        self.get::<pe::ImageAuxSymbolFunction>(index, 1)
-    }
+    pub fn aux_function(&self, index: SymbolIndex) -> Result<&'data pe::ImageAuxSymbolFunction> { unreachable!() 
+
+}
 
     /// Return the auxiliary section symbol for the symbol table entry at the given index.
     ///
     /// Note that the index is of the symbol, not the first auxiliary record.
     #[inline]
-    pub fn aux_section(&self, index: SymbolIndex) -> Result<&'data pe::ImageAuxSymbolSection> {
-        self.get::<pe::ImageAuxSymbolSection>(index, 1)
-    }
+    pub fn aux_section(&self, index: SymbolIndex) -> Result<&'data pe::ImageAuxSymbolSection> { unreachable!() 
+
+}
 
 
 
@@ -240,16 +240,16 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> Iterator
 {
     type Item = CoffSymbol<'data, 'file, R, Coff>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let index = self.index;
-        let symbol = self.file.symbols.symbol(index).ok()?;
-        self.index.0 += 1 + symbol.number_of_aux_symbols() as usize;
-        Some(CoffSymbol {
-            file: self.file,
-            index,
-            symbol,
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A symbol in a [`CoffBigFile`](super::CoffBigFile).
@@ -289,86 +289,86 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> ObjectSymbol<'data>
 
 }
 
-    fn name_bytes(&self) -> read::Result<&'data [u8]> {
-        if self.symbol.has_aux_file_name() {
-            self.file
-                .symbols
-                .aux_file_name(self.index, self.symbol.number_of_aux_symbols())
-        } else {
-            self.symbol.name(self.file.symbols.strings())
-        }
-    }
+    fn name_bytes(&self) -> read::Result<&'data [u8]> { unreachable!() 
 
-    fn name(&self) -> read::Result<&'data str> {
-        let name = self.name_bytes()?;
-        str::from_utf8(name)
-            .ok()
-            .read_error("Non UTF-8 COFF symbol name")
-    }
 
-    fn address(&self) -> u64 {
-        self.symbol
-            .address(self.file.image_base, &self.file.sections)
-            .unwrap_or(None)
-            .unwrap_or(0)
-    }
 
-    fn size(&self) -> u64 {
-        match self.symbol.storage_class() {
-            pe::IMAGE_SYM_CLASS_STATIC => {
-                // Section symbols may duplicate the size from the section table.
-                if self.symbol.has_aux_section() {
-                    if let Ok(aux) = self.file.symbols.aux_section(self.index) {
-                        u64::from(aux.length.get(LE))
-                    } else {
-                        0
-                    }
-                } else {
-                    0
-                }
-            }
-            pe::IMAGE_SYM_CLASS_EXTERNAL => {
-                if self.symbol.section_number() == pe::IMAGE_SYM_UNDEFINED {
-                    // For undefined symbols, symbol.value is 0 and the size is 0.
-                    // For common data, symbol.value is the size.
-                    u64::from(self.symbol.value())
-                } else if self.symbol.has_aux_function() {
-                    // Function symbols may have a size.
-                    if let Ok(aux) = self.file.symbols.aux_function(self.index) {
-                        u64::from(aux.total_size.get(LE))
-                    } else {
-                        0
-                    }
-                } else {
-                    0
-                }
-            }
-            // Most symbols don't have sizes.
-            _ => 0,
-        }
-    }
 
-    fn kind(&self) -> SymbolKind {
-        let derived_kind = if self.symbol.derived_type() == pe::IMAGE_SYM_DTYPE_FUNCTION {
-            SymbolKind::Text
-        } else {
-            SymbolKind::Data
-        };
-        match self.symbol.storage_class() {
-            pe::IMAGE_SYM_CLASS_STATIC => {
-                if self.symbol.has_aux_section() {
-                    SymbolKind::Section
-                } else {
-                    derived_kind
-                }
-            }
-            pe::IMAGE_SYM_CLASS_EXTERNAL | pe::IMAGE_SYM_CLASS_WEAK_EXTERNAL => derived_kind,
-            pe::IMAGE_SYM_CLASS_SECTION => SymbolKind::Section,
-            pe::IMAGE_SYM_CLASS_FILE => SymbolKind::File,
-            pe::IMAGE_SYM_CLASS_LABEL => SymbolKind::Label,
-            _ => SymbolKind::Unknown,
-        }
-    }
+
+
+
+}
+
+    fn name(&self) -> read::Result<&'data str> { unreachable!() 
+
+
+
+
+}
+
+    fn address(&self) -> u64 { unreachable!() 
+
+
+
+
+}
+
+    fn size(&self) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn kind(&self) -> SymbolKind { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn section(&self) -> SymbolSection { unreachable!() 
 
@@ -406,9 +406,9 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> ObjectSymbol<'data>
 }
 
     #[inline]
-    fn is_definition(&self) -> bool {
-        self.symbol.is_definition()
-    }
+    fn is_definition(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn is_common(&self) -> bool { unreachable!() 
@@ -484,86 +484,86 @@ pub trait ImageSymbol: Debug + Pod {
     fn name<'data, R: ReadRef<'data>>(
         &'data self,
         strings: StringTable<'data, R>,
-    ) -> Result<&'data [u8]> {
-        let name = self.raw_name();
-        if name[0] == 0 {
-            // If the name starts with 0 then the last 4 bytes are a string table offset.
-            let offset = u32::from_le_bytes(name[4..8].try_into().unwrap());
-            strings
-                .get(offset)
-                .read_error("Invalid COFF symbol name offset")
-        } else {
-            // The name is inline and padded with nulls.
-            Ok(match memchr::memchr(b'\0', name) {
-                Some(end) => &name[..end],
-                None => &name[..],
-            })
-        }
-    }
+    ) -> Result<&'data [u8]> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the symbol address.
     ///
     /// This takes into account the image base and the section address,
     /// and only returns an address for symbols that have an address.
-    fn address(&self, image_base: u64, sections: &SectionTable<'_>) -> Result<Option<u64>> {
-        // Only return an address for storage classes that we know use an address.
-        match self.storage_class() {
-            pe::IMAGE_SYM_CLASS_STATIC
-            | pe::IMAGE_SYM_CLASS_WEAK_EXTERNAL
-            | pe::IMAGE_SYM_CLASS_LABEL
-            | pe::IMAGE_SYM_CLASS_EXTERNAL => {}
-            _ => return Ok(None),
-        }
-        let Some(section_index) = self.section() else {
-            return Ok(None);
-        };
-        let section = sections.section(section_index)?;
-        let virtual_address = u64::from(section.virtual_address.get(LE));
-        let value = u64::from(self.value());
-        Ok(Some(image_base + virtual_address + value))
-    }
+    fn address(&self, image_base: u64, sections: &SectionTable<'_>) -> Result<Option<u64>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the section index for the symbol.
-    fn section(&self) -> Option<SectionIndex> {
-        let section_number = self.section_number();
-        if section_number > 0 {
-            Some(SectionIndex(section_number as usize))
-        } else {
-            None
-        }
-    }
+    fn section(&self) -> Option<SectionIndex> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return true if the symbol is a definition of a function or data object.
-    fn is_definition(&self) -> bool {
-        if self.section_number() <= 0 {
-            return false;
-        }
-        match self.storage_class() {
-            pe::IMAGE_SYM_CLASS_STATIC => !self.has_aux_section(),
-            pe::IMAGE_SYM_CLASS_EXTERNAL | pe::IMAGE_SYM_CLASS_WEAK_EXTERNAL => true,
-            _ => false,
-        }
-    }
+    fn is_definition(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return true if the symbol has an auxiliary file name.
-    fn has_aux_file_name(&self) -> bool {
-        self.number_of_aux_symbols() > 0 && self.storage_class() == pe::IMAGE_SYM_CLASS_FILE
-    }
+    fn has_aux_file_name(&self) -> bool { unreachable!() 
+
+}
 
     /// Return true if the symbol has an auxiliary function symbol.
-    fn has_aux_function(&self) -> bool {
-        self.number_of_aux_symbols() > 0
-            && self.derived_type() == pe::IMAGE_SYM_DTYPE_FUNCTION
-            && (self.storage_class() == pe::IMAGE_SYM_CLASS_EXTERNAL
-                || self.storage_class() == pe::IMAGE_SYM_CLASS_STATIC)
-    }
+    fn has_aux_function(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Return true if the symbol has an auxiliary section symbol.
-    fn has_aux_section(&self) -> bool {
-        self.number_of_aux_symbols() > 0
-            && self.storage_class() == pe::IMAGE_SYM_CLASS_STATIC
-            && self.typ() == 0
-    }
+    fn has_aux_section(&self) -> bool { unreachable!() 
+
+
+
+}
 
     /// Return true if the symbol has an auxiliary weak external symbol.
     fn has_aux_weak_external(&self) -> bool { unreachable!() 
@@ -577,9 +577,9 @@ pub trait ImageSymbol: Debug + Pod {
 
 }
 
-    fn derived_type(&self) -> u16 {
-        (self.typ() & pe::N_TMASK) >> pe::N_BTSHFT
-    }
+    fn derived_type(&self) -> u16 { unreachable!() 
+
+}
 }
 
 impl ImageSymbol for pe::ImageSymbol {
@@ -589,14 +589,14 @@ impl ImageSymbol for pe::ImageSymbol {
     fn value(&self) -> u32 { unreachable!() 
 
 }
-    fn section_number(&self) -> i32 {
-        let section_number = self.section_number.get(LE);
-        if section_number >= pe::IMAGE_SYM_SECTION_MAX {
-            (section_number as i16) as i32
-        } else {
-            section_number as i32
-        }
-    }
+    fn section_number(&self) -> i32 { unreachable!() 
+
+
+
+
+
+
+}
     fn typ(&self) -> u16 { unreachable!() 
 
 }

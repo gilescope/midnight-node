@@ -39,42 +39,42 @@ pub const VM_GC_HEADER_TYPE_INDEX_OFFSET: u32 = 4;
 
 /// Get the byte size of the given Wasm type when it is stored inside the GC
 /// heap.
-pub fn byte_size_of_wasm_ty_in_gc_heap(ty: &WasmStorageType) -> u32 {
-    use crate::{WasmHeapType::*, WasmRefType};
-    match ty {
-        WasmStorageType::I8 => 1,
-        WasmStorageType::I16 => 2,
-        WasmStorageType::Val(ty) => match ty {
-            WasmValType::Ref(WasmRefType {
-                nullable: _,
-                heap_type: ConcreteCont(_) | Cont,
-            }) => unimplemented!("Stack switching feature not compatbile with GC, yet"),
-            WasmValType::I32 | WasmValType::F32 | WasmValType::Ref(_) => 4,
-            WasmValType::I64 | WasmValType::F64 => 8,
-            WasmValType::V128 => 16,
-        },
-    }
+pub fn byte_size_of_wasm_ty_in_gc_heap(ty: &WasmStorageType) -> u32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Align `offset` up to `bytes`, updating `max_align` if `align` is the
 /// new maximum alignment, and returning the aligned offset.
 #[cfg(any(feature = "gc-drc", feature = "gc-null"))]
-fn align_up(offset: &mut u32, max_align: &mut u32, align: u32) -> u32 {
-    debug_assert!(max_align.is_power_of_two());
-    debug_assert!(align.is_power_of_two());
-    *offset = offset.checked_add(align - 1).unwrap() & !(align - 1);
-    *max_align = core::cmp::max(*max_align, align);
-    *offset
+fn align_up(offset: &mut u32, max_align: &mut u32, align: u32) -> u32 { unreachable!() 
+
+
+
+
+
 }
 
 /// Define a new field of size and alignment `bytes`, updating the object's
 /// total `size` and `align` as necessary. The offset of the new field is
 /// returned.
 #[cfg(any(feature = "gc-drc", feature = "gc-null"))]
-fn field(size: &mut u32, align: &mut u32, bytes: u32) -> u32 {
-    let offset = align_up(size, align, bytes);
-    *size += bytes;
-    offset
+fn field(size: &mut u32, align: &mut u32, bytes: u32) -> u32 { unreachable!() 
+
+
+
 }
 
 /// Common code to define a GC array's layout, given the size and alignment of
@@ -85,38 +85,38 @@ fn common_array_layout(
     header_size: u32,
     header_align: u32,
     expected_array_length_offset: u32,
-) -> GcArrayLayout {
-    use core::mem;
+) -> GcArrayLayout { unreachable!() 
 
-    assert!(header_size >= crate::VM_GC_HEADER_SIZE);
-    assert!(header_align >= crate::VM_GC_HEADER_ALIGN);
 
-    let mut size = header_size;
-    let mut align = header_align;
 
-    let length_field_size = u32::try_from(mem::size_of::<u32>()).unwrap();
-    let length_field_offset = field(&mut size, &mut align, length_field_size);
-    assert_eq!(length_field_offset, expected_array_length_offset);
 
-    let elem_size = byte_size_of_wasm_ty_in_gc_heap(&ty.0.element_type);
-    let elems_offset = align_up(&mut size, &mut align, elem_size);
-    assert_eq!(elems_offset, size);
 
-    let elems_are_gc_refs = ty.0.element_type.is_vmgcref_type_and_not_i31();
-    if elems_are_gc_refs {
-        debug_assert_eq!(
-            length_field_offset + length_field_size,
-            elems_offset,
-            "DRC collector relies on GC ref elements appearing directly after the length field, without any padding",
-        );
-    }
 
-    GcArrayLayout {
-        base_size: size,
-        align,
-        elem_size,
-        elems_are_gc_refs,
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Shared layout code for structs and exception objects, which are
@@ -127,35 +127,35 @@ fn common_struct_or_exn_layout(
     fields: &[crate::WasmFieldType],
     header_size: u32,
     header_align: u32,
-) -> (u32, u32, Vec<GcStructLayoutField>) {
-    // Process each field, aligning it to its natural alignment.
-    //
-    // We don't try and do any fancy field reordering to minimize padding (yet?)
-    // because (a) the toolchain probably already did that and (b) we're just
-    // doing the simple thing first, and (c) this is tricky in the presence of
-    // subtyping where we need a subtype's fields to be assigned the same
-    // offsets as its supertype's fields. We can come back and improve things
-    // here if we find that (a) isn't actually holding true in practice.
+) -> (u32, u32, Vec<GcStructLayoutField>) { unreachable!() 
 
-    let mut size = header_size;
-    let mut align = header_align;
 
-    let fields = fields
-        .iter()
-        .map(|f| {
-            let field_size = byte_size_of_wasm_ty_in_gc_heap(&f.element_type);
-            let offset = field(&mut size, &mut align, field_size);
-            let is_gc_ref = f.element_type.is_vmgcref_type_and_not_i31();
-            GcStructLayoutField { offset, is_gc_ref }
-        })
-        .collect();
 
-    // Ensure that the final size is a multiple of the alignment, for
-    // simplicity.
-    let align_size_to = align;
-    align_up(&mut size, &mut align, align_size_to);
 
-    (size, align, fields)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Common code to define a GC struct's layout, given the size and alignment of
@@ -165,41 +165,41 @@ fn common_struct_layout(
     ty: &WasmStructType,
     header_size: u32,
     header_align: u32,
-) -> GcStructLayout {
-    assert!(header_size >= crate::VM_GC_HEADER_SIZE);
-    assert!(header_align >= crate::VM_GC_HEADER_ALIGN);
+) -> GcStructLayout { unreachable!() 
 
-    let (size, align, fields) = common_struct_or_exn_layout(&ty.fields, header_size, header_align);
 
-    GcStructLayout {
-        size,
-        align,
-        fields,
-    }
+
+
+
+
+
+
+
+
 }
 
 /// Common code to define a GC exception object's layout, given the
 /// size and alignment of the collector's GC header and its expected
 /// offset of the array length field.
 #[cfg(any(feature = "gc-null", feature = "gc-drc"))]
-fn common_exn_layout(ty: &WasmExnType, header_size: u32, header_align: u32) -> GcExceptionLayout {
-    assert!(header_size >= crate::VM_GC_HEADER_SIZE);
-    assert!(header_align >= crate::VM_GC_HEADER_ALIGN);
+fn common_exn_layout(ty: &WasmExnType, header_size: u32, header_align: u32) -> GcExceptionLayout { unreachable!() 
 
-    // Compute a struct layout, with extra header size for the
-    // `(instance_idx, tag_idx)` fields.
-    let tag_offset = header_size;
-    assert!(header_align >= 8);
-    let header_size = header_size + 2 * u32::try_from(core::mem::size_of::<u32>()).unwrap();
 
-    let (size, align, fields) = common_struct_or_exn_layout(&ty.fields, header_size, header_align);
 
-    GcExceptionLayout {
-        size,
-        align,
-        tag_offset,
-        fields,
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A trait for getting the layout of a Wasm GC struct or array inside a
@@ -215,18 +215,18 @@ pub trait GcTypeLayouts {
     ///
     /// Returns `None` if the type is a function type, as functions are not
     /// managed by the GC.
-    fn gc_layout(&self, ty: &WasmCompositeType) -> Option<GcLayout> {
-        assert!(!ty.shared);
-        match &ty.inner {
-            WasmCompositeInnerType::Array(ty) => Some(self.array_layout(ty).into()),
-            WasmCompositeInnerType::Struct(ty) => Some(self.struct_layout(ty).into()),
-            WasmCompositeInnerType::Func(_) => None,
-            WasmCompositeInnerType::Cont(_) => {
-                unimplemented!("Stack switching feature not compatbile with GC, yet")
-            }
-            WasmCompositeInnerType::Exn(ty) => Some(self.exn_layout(ty).into()),
-        }
-    }
+    fn gc_layout(&self, ty: &WasmCompositeType) -> Option<GcLayout> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get this collector's layout for the given array type.
     fn array_layout(&self, ty: &WasmArrayType) -> GcArrayLayout;
@@ -272,21 +272,21 @@ impl From<GcExceptionLayout> for GcLayout {
 impl GcLayout {
     /// Get the underlying `GcStructLayout`, or panic.
     #[track_caller]
-    pub fn unwrap_struct(&self) -> &GcStructLayout {
-        match self {
-            Self::Struct(s) => s,
-            _ => panic!("GcLayout::unwrap_struct on non-struct GC layout"),
-        }
-    }
+    pub fn unwrap_struct(&self) -> &GcStructLayout { unreachable!() 
+
+
+
+
+}
 
     /// Get the underlying `GcArrayLayout`, or panic.
     #[track_caller]
-    pub fn unwrap_array(&self) -> &GcArrayLayout {
-        match self {
-            Self::Array(a) => a,
-            _ => panic!("GcLayout::unwrap_array on non-array GC layout"),
-        }
-    }
+    pub fn unwrap_array(&self) -> &GcArrayLayout { unreachable!() 
+
+
+
+
+}
 
 }
 
@@ -324,24 +324,24 @@ pub struct GcArrayLayout {
 impl GcArrayLayout {
     /// Get the total size of this array for a given length of elements.
     #[inline]
-    pub fn size_for_len(&self, len: u32) -> u32 {
-        self.elem_offset(len)
-    }
+    pub fn size_for_len(&self, len: u32) -> u32 { unreachable!() 
+
+}
 
     /// Get the offset of the `i`th element in an array with this layout.
     #[inline]
-    pub fn elem_offset(&self, i: u32) -> u32 {
-        self.base_size + i * self.elem_size
-    }
+    pub fn elem_offset(&self, i: u32) -> u32 { unreachable!() 
+
+}
 
     /// Get a `core::alloc::Layout` for an array of this type with the given
     /// length.
-    pub fn layout(&self, len: u32) -> Layout {
-        let size = self.size_for_len(len);
-        let size = usize::try_from(size).unwrap();
-        let align = usize::try_from(self.align).unwrap();
-        Layout::from_size_align(size, align).unwrap()
-    }
+    pub fn layout(&self, len: u32) -> Layout { unreachable!() 
+
+
+
+
+}
 }
 
 /// The layout for a GC-managed struct type.
@@ -368,11 +368,11 @@ pub struct GcStructLayout {
 
 impl GcStructLayout {
     /// Get a `core::alloc::Layout` for a struct of this type.
-    pub fn layout(&self) -> Layout {
-        let size = usize::try_from(self.size).unwrap();
-        let align = usize::try_from(self.align).unwrap();
-        Layout::from_size_align(size, align).unwrap()
-    }
+    pub fn layout(&self) -> Layout { unreachable!() 
+
+
+
+}
 }
 
 /// A field in a `GcStructLayout`.
@@ -417,11 +417,11 @@ pub struct GcExceptionLayout {
 
 impl GcExceptionLayout {
     /// Get a `core::alloc::Layout` for an exception object of this type.
-    pub fn layout(&self) -> Layout {
-        let size = usize::try_from(self.size).unwrap();
-        let align = usize::try_from(self.align).unwrap();
-        Layout::from_size_align(size, align).unwrap()
-    }
+    pub fn layout(&self) -> Layout { unreachable!() 
+
+
+
+}
 }
 
 /// The kind of an object in a GC heap.
@@ -477,39 +477,39 @@ impl VMGcKind {
 
     /// Does the given value fit in the unused bits of a `VMGcKind`?
     #[inline]
-    pub fn value_fits_in_unused_bits(value: u32) -> bool {
-        (value & Self::UNUSED_MASK) == value
-    }
+    pub fn value_fits_in_unused_bits(value: u32) -> bool { unreachable!() 
+
+}
 
     /// Convert the given value into a `VMGcKind` by masking off the unused
     /// bottom bits.
     #[inline]
-    pub fn from_high_bits_of_u32(val: u32) -> VMGcKind {
-        let masked = val & Self::MASK;
-        match masked {
-            x if x == Self::ExternRef.as_u32() => Self::ExternRef,
-            x if x == Self::AnyRef.as_u32() => Self::AnyRef,
-            x if x == Self::EqRef.as_u32() => Self::EqRef,
-            x if x == Self::ArrayRef.as_u32() => Self::ArrayRef,
-            x if x == Self::StructRef.as_u32() => Self::StructRef,
-            x if x == Self::ExnRef.as_u32() => Self::ExnRef,
-            _ => panic!("invalid `VMGcKind`: {masked:#032b}"),
-        }
-    }
+    pub fn from_high_bits_of_u32(val: u32) -> VMGcKind { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Does this kind match the other kind?
     ///
     /// That is, is this kind a subtype of the other kind?
     #[inline]
-    pub fn matches(self, other: Self) -> bool {
-        (self.as_u32() & other.as_u32()) == other.as_u32()
-    }
+    pub fn matches(self, other: Self) -> bool { unreachable!() 
+
+}
 
     /// Get this `VMGcKind` as a raw `u32`.
     #[inline]
-    pub fn as_u32(self) -> u32 {
-        self as u32
-    }
+    pub fn as_u32(self) -> u32 { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

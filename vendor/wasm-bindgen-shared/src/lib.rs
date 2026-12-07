@@ -199,80 +199,80 @@ macro_rules! shared_api {
 /// This is used to disambiguate internal wasm symbols when the same js_name
 /// appears in different namespaces. `__` is used as the separator because
 /// double underscores are unlikely to appear in user-defined names.
-pub fn qualified_name(js_namespace: Option<&[impl AsRef<str>]>, js_name: &str) -> String {
-    match js_namespace {
-        Some(ns) if !ns.is_empty() => {
-            let mut name = ns
-                .iter()
-                .map(|s| s.as_ref())
-                .collect::<alloc::vec::Vec<_>>()
-                .join("__");
-            name.push_str("__");
-            name.push_str(js_name);
-            name
-        }
-        _ => js_name.to_string(),
-    }
+pub fn qualified_name(js_namespace: Option<&[impl AsRef<str>]>, js_name: &str) -> String { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-pub fn new_function(struct_name: &str) -> String {
-    let mut name = "__wbg_".to_string();
-    name.extend(struct_name.chars().flat_map(|s| s.to_lowercase()));
-    name.push_str("_new");
-    name
+pub fn new_function(struct_name: &str) -> String { unreachable!() 
+
+
+
+
 }
 
-pub fn free_function(struct_name: &str) -> String {
-    let mut name = "__wbg_".to_string();
-    name.extend(struct_name.chars().flat_map(|s| s.to_lowercase()));
-    name.push_str("_free");
-    name
+pub fn free_function(struct_name: &str) -> String { unreachable!() 
+
+
+
+
 }
 
-pub fn unwrap_function(struct_name: &str) -> String {
-    let mut name = "__wbg_".to_string();
-    name.extend(struct_name.chars().flat_map(|s| s.to_lowercase()));
-    name.push_str("_unwrap");
-    name
+pub fn unwrap_function(struct_name: &str) -> String { unreachable!() 
+
+
+
+
 }
 
-pub fn free_function_export_name(function_name: &str) -> String {
-    function_name.to_string()
+pub fn free_function_export_name(function_name: &str) -> String { unreachable!() 
+
 }
 
-pub fn struct_function_export_name(struct_: &str, f: &str) -> String {
-    let mut name = struct_
-        .chars()
-        .flat_map(|s| s.to_lowercase())
-        .collect::<String>();
-    name.push('_');
-    name.push_str(f);
-    name
+pub fn struct_function_export_name(struct_: &str, f: &str) -> String { unreachable!() 
+
+
+
+
+
+
+
 }
 
-pub fn struct_field_get(struct_: &str, f: &str) -> String {
-    let mut name = String::from("__wbg_get_");
-    name.extend(struct_.chars().flat_map(|s| s.to_lowercase()));
-    name.push('_');
-    name.push_str(f);
-    name
+pub fn struct_field_get(struct_: &str, f: &str) -> String { unreachable!() 
+
+
+
+
+
 }
 
-pub fn struct_field_set(struct_: &str, f: &str) -> String {
-    let mut name = String::from("__wbg_set_");
-    name.extend(struct_.chars().flat_map(|s| s.to_lowercase()));
-    name.push('_');
-    name.push_str(f);
-    name
+pub fn struct_field_set(struct_: &str, f: &str) -> String { unreachable!() 
+
+
+
+
+
 }
 
-pub fn version() -> String {
-    let mut v = env!("CARGO_PKG_VERSION").to_string();
-    if let Some(s) = option_env!("WBG_VERSION") {
-        v.push_str(" (");
-        v.push_str(s);
-        v.push(')');
-    }
-    v
+pub fn version() -> String { unreachable!() 
+
+
+
+
+
+
+
 }
 

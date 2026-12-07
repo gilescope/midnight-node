@@ -23,44 +23,44 @@ impl SeqLock {
     ///
     /// This method should be called before optimistic reads.
     #[inline]
-    pub(crate) fn optimistic_read(&self) -> Option<usize> {
-        let state = self.state.load(Ordering::Acquire);
-        if state == 1 {
-            None
-        } else {
-            Some(state)
-        }
-    }
+    pub(crate) fn optimistic_read(&self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns `true` if the current stamp is equal to `stamp`.
     ///
     /// This method should be called after optimistic reads to check whether they are valid. The
     /// argument `stamp` should correspond to the one returned by method `optimistic_read`.
     #[inline]
-    pub(crate) fn validate_read(&self, stamp: usize) -> bool {
-        atomic::fence(Ordering::Acquire);
-        self.state.load(Ordering::Relaxed) == stamp
-    }
+    pub(crate) fn validate_read(&self, stamp: usize) -> bool { unreachable!() 
+
+
+}
 
     /// Grabs the lock for writing.
     #[inline]
-    pub(crate) fn write(&'static self) -> SeqLockWriteGuard {
-        let backoff = Backoff::new();
-        loop {
-            let previous = self.state.swap(1, Ordering::Acquire);
+    pub(crate) fn write(&'static self) -> SeqLockWriteGuard { unreachable!() 
 
-            if previous != 1 {
-                atomic::fence(Ordering::Release);
 
-                return SeqLockWriteGuard {
-                    lock: self,
-                    state: previous,
-                };
-            }
 
-            backoff.snooze();
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An RAII guard that releases the lock and increments the stamp when dropped.
@@ -75,23 +75,23 @@ pub(crate) struct SeqLockWriteGuard {
 impl SeqLockWriteGuard {
     /// Releases the lock without incrementing the stamp.
     #[inline]
-    pub(crate) fn abort(self) {
-        self.lock.state.store(self.state, Ordering::Release);
+    pub(crate) fn abort(self) { unreachable!() 
 
-        // We specifically don't want to call drop(), since that's
-        // what increments the stamp.
-        mem::forget(self);
-    }
+
+
+
+
+}
 }
 
 impl Drop for SeqLockWriteGuard {
     #[inline]
-    fn drop(&mut self) {
-        // Release the lock and increment the stamp.
-        self.lock
-            .state
-            .store(self.state.wrapping_add(2), Ordering::Release);
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

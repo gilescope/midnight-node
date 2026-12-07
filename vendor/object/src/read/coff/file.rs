@@ -344,19 +344,19 @@ impl CoffHeader for pe::ImageFileHeader {
 
 }
 
-    fn parse<'data, R: ReadRef<'data>>(data: R, offset: &mut u64) -> read::Result<&'data Self> {
-        let header = data
-            .read::<pe::ImageFileHeader>(offset)
-            .read_error("Invalid COFF file header size or alignment")?;
+    fn parse<'data, R: ReadRef<'data>>(data: R, offset: &mut u64) -> read::Result<&'data Self> { unreachable!() 
 
-        // Skip over the optional header.
-        *offset = offset
-            .checked_add(header.size_of_optional_header.get(LE).into())
-            .read_error("Invalid COFF optional header size")?;
 
-        // TODO: maybe validate that the machine is known?
-        Ok(header)
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl CoffHeader for pe::AnonObjectHeaderBigobj {
@@ -387,20 +387,20 @@ impl CoffHeader for pe::AnonObjectHeaderBigobj {
 
 }
 
-    fn parse<'data, R: ReadRef<'data>>(data: R, offset: &mut u64) -> read::Result<&'data Self> {
-        let header = data
-            .read::<pe::AnonObjectHeaderBigobj>(offset)
-            .read_error("Invalid COFF bigobj file header size or alignment")?;
+    fn parse<'data, R: ReadRef<'data>>(data: R, offset: &mut u64) -> read::Result<&'data Self> { unreachable!() 
 
-        if header.sig1.get(LE) != pe::IMAGE_FILE_MACHINE_UNKNOWN
-            || header.sig2.get(LE) != 0xffff
-            || header.version.get(LE) < 2
-            || header.class_id != pe::ANON_OBJECT_HEADER_BIGOBJ_CLASS_ID
-        {
-            return Err(read::Error("Invalid COFF bigobj header values"));
-        }
 
-        // TODO: maybe validate that the machine is known?
-        Ok(header)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -45,9 +45,9 @@ impl<Endian: endian::Endian> CompressionHeader for elf::CompressionHeader64<Endi
 }
 
     #[inline]
-    fn ch_size(&self, endian: Self::Endian) -> Self::Word {
-        self.ch_size.get(endian)
-    }
+    fn ch_size(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 
     #[inline]
     fn ch_addralign(&self, endian: Self::Endian) -> Self::Word { unreachable!() 

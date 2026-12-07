@@ -853,12 +853,12 @@ impl WasmStorageType {
     ///
     /// That is, is this a type that actually refers to an object allocated in a
     /// GC heap?
-    pub fn is_vmgcref_type_and_not_i31(&self) -> bool {
-        match self {
-            WasmStorageType::I8 | WasmStorageType::I16 => false,
-            WasmStorageType::Val(v) => v.is_vmgcref_type_and_not_i31(),
-        }
-    }
+    pub fn is_vmgcref_type_and_not_i31(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 /// The type of a struct field or array element.
@@ -1016,17 +1016,17 @@ impl WasmCompositeInnerType {
     }
 
     #[inline]
-    pub fn as_array(&self) -> Option<&WasmArrayType> {
-        match self {
-            Self::Array(f) => Some(f),
-            _ => None,
-        }
-    }
+    pub fn as_array(&self) -> Option<&WasmArrayType> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    pub fn unwrap_array(&self) -> &WasmArrayType {
-        self.as_array().unwrap()
-    }
+    pub fn unwrap_array(&self) -> &WasmArrayType { unreachable!() 
+
+}
 
     #[inline]
     pub fn is_func(&self) -> bool {
@@ -1052,17 +1052,17 @@ impl WasmCompositeInnerType {
     }
 
     #[inline]
-    pub fn as_struct(&self) -> Option<&WasmStructType> {
-        match self {
-            Self::Struct(f) => Some(f),
-            _ => None,
-        }
-    }
+    pub fn as_struct(&self) -> Option<&WasmStructType> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    pub fn unwrap_struct(&self) -> &WasmStructType {
-        self.as_struct().unwrap()
-    }
+    pub fn unwrap_struct(&self) -> &WasmStructType { unreachable!() 
+
+}
 
     #[inline]
     pub fn is_cont(&self) -> bool {
@@ -1181,10 +1181,10 @@ impl WasmSubType {
 
 
     #[inline]
-    pub fn unwrap_array(&self) -> &WasmArrayType {
-        assert!(!self.composite_type.shared);
-        self.composite_type.inner.unwrap_array()
-    }
+    pub fn unwrap_array(&self) -> &WasmArrayType { unreachable!() 
+
+
+}
 
     #[inline]
     pub fn is_struct(&self) -> bool {
@@ -1193,10 +1193,10 @@ impl WasmSubType {
 
 
     #[inline]
-    pub fn unwrap_struct(&self) -> &WasmStructType {
-        assert!(!self.composite_type.shared);
-        self.composite_type.inner.unwrap_struct()
-    }
+    pub fn unwrap_struct(&self) -> &WasmStructType { unreachable!() 
+
+
+}
 
     #[inline]
     pub fn is_cont(&self) -> bool {

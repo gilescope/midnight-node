@@ -72,14 +72,14 @@ pub struct IterNames<B: 'static> {
 }
 
 impl<B: Flags> IterNames<B> {
-    pub(crate) fn new(flags: &B) -> Self {
-        IterNames {
-            flags: B::FLAGS,
-            idx: 0,
-            remaining: B::from_bits_retain(flags.bits()),
-            source: B::from_bits_retain(flags.bits()),
-        }
-    }
+    pub(crate) fn new(flags: &B) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<B: 'static> IterNames<B> {

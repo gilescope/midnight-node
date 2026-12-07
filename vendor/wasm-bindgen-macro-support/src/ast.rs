@@ -36,31 +36,31 @@ pub struct Program {
 }
 
 impl Default for Program {
-    fn default() -> Self {
-        Self {
-            exports: Default::default(),
-            imports: Default::default(),
-            linked_modules: Default::default(),
-            enums: Default::default(),
-            structs: Default::default(),
-            typescript_custom_sections: Default::default(),
-            inline_js: Default::default(),
-            wasm_bindgen: syn::parse_quote! { wasm_bindgen },
-            js_sys: syn::parse_quote! { js_sys },
-            wasm_bindgen_futures: syn::parse_quote! { wasm_bindgen_futures },
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Program {
     /// Name of the link function for a specific linked module
-    pub fn link_function_name(&self, idx: usize) -> String {
-        let hash = match &self.linked_modules[idx] {
-            ImportModule::Inline(idx) => ShortHash((1, &self.inline_js[*idx])).to_string(),
-            other => ShortHash((0, other)).to_string(),
-        };
-        format!("__wbindgen_link_{hash}")
-    }
+    pub fn link_function_name(&self, idx: usize) -> String { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// An abstract syntax tree representing a link to a module in Rust.
@@ -140,13 +140,13 @@ pub enum ImportModule {
 }
 
 impl Hash for ImportModule {
-    fn hash<H: Hasher>(&self, h: &mut H) {
-        match self {
-            ImportModule::Named(name, _) => (1u8, name).hash(h),
-            ImportModule::Inline(idx) => (2u8, idx).hash(h),
-            ImportModule::RawNamed(name, _) => (3u8, name).hash(h),
-        }
-    }
+    fn hash<H: Hasher>(&self, h: &mut H) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The type of item being imported
@@ -539,68 +539,68 @@ pub enum LitOrExpr {
 impl Export {
     /// Mangles a rust -> javascript export, so that the created Ident will be unique over function
     /// name and class name, if the function belongs to a javascript class.
-    pub(crate) fn rust_symbol(&self) -> Ident {
-        let mut generated_name = String::from("__wasm_bindgen_generated");
-        if let Some(class) = &self.js_class {
-            generated_name.push('_');
-            generated_name.push_str(class);
-        }
-        generated_name.push('_');
-        generated_name.push_str(&self.function.name.to_string());
-        Ident::new(&generated_name, Span::call_site())
-    }
+    pub(crate) fn rust_symbol(&self) -> Ident { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// This is the name of the shim function that gets exported and takes the raw
     /// ABI form of its arguments and converts them back into their normal,
     /// "high level" form before calling the actual function.
-    pub(crate) fn export_name(&self) -> String {
-        let fn_name = self.function.name.to_string();
-        let base_name = match &self.js_class {
-            Some(class) => shared::struct_function_export_name(class, &fn_name),
-            None => shared::free_function_export_name(&fn_name),
-        };
+    pub(crate) fn export_name(&self) -> String { unreachable!() 
 
-        if let Some(ns) = &self.js_namespace {
-            format!("{}__{base_name}", ns.join("__"))
-        } else {
-            base_name
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ImportKind {
     /// Whether this type can be inside an `impl` block.
-    pub fn fits_on_impl(&self) -> bool {
-        match *self {
-            ImportKind::Function(_) => true,
-            ImportKind::Static(_) => false,
-            ImportKind::String(_) => false,
-            ImportKind::Type(_) => false,
-            ImportKind::Enum(_) => false,
-        }
-    }
+    pub fn fits_on_impl(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Function {
     /// If the rust object has a `fn xxx(&self) -> MyType` method, get the name for a getter in
     /// javascript (in this case `xxx`, so you can write `val = obj.xxx`)
-    pub fn infer_getter_property(&self) -> &str {
-        &self.name
-    }
+    pub fn infer_getter_property(&self) -> &str { unreachable!() 
+
+}
 
     /// If the rust object has a `fn set_xxx(&mut self, MyType)` style method, get the name
     /// for a setter in javascript (in this case `xxx`, so you can write `obj.xxx = val`)
-    pub fn infer_setter_property(&self) -> Result<String, Diagnostic> {
-        let name = self.name.to_string();
+    pub fn infer_setter_property(&self) -> Result<String, Diagnostic> { unreachable!() 
 
-        // Otherwise we infer names based on the Rust function name.
-        if !name.starts_with("set_") {
-            bail_span!(
-                syn::token::Pub(self.name_span),
-                "setters must start with `set_`, found: {}",
-                name,
-            );
-        }
-        Ok(name[4..].to_string())
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -74,9 +74,9 @@ impl Frame {
     }
 
     /// Get this frame's frame pointer.
-    pub fn fp(&self) -> usize {
-        self.fp
-    }
+    pub fn fp(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// Walk through a contiguous sequence of Wasm frames starting with

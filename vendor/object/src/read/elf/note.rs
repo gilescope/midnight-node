@@ -35,65 +35,65 @@ where
     /// This matches the behaviour of binutils.
     ///
     /// Returns `Err` if `align` is invalid.
-    pub fn new(endian: Elf::Endian, align: Elf::Word, data: &'data [u8]) -> read::Result<Self> {
-        let align = match align.into() {
-            0u64..=4 => 4,
-            8 => 8,
-            _ => return Err(Error("Invalid ELF note alignment")),
-        };
-        // TODO: check data alignment?
-        Ok(NoteIterator {
-            endian,
-            align,
-            data: Bytes(data),
-        })
-    }
+    pub fn new(endian: Elf::Endian, align: Elf::Word, data: &'data [u8]) -> read::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the next note.
-    pub fn next(&mut self) -> read::Result<Option<Note<'data, Elf>>> {
-        if self.data.is_empty() {
-            return Ok(None);
-        }
+    pub fn next(&mut self) -> read::Result<Option<Note<'data, Elf>>> { unreachable!() 
 
-        let result = self.parse().map(Some);
-        if result.is_err() {
-            self.data = Bytes(&[]);
-        }
-        result
-    }
 
-    fn parse(&mut self) -> read::Result<Note<'data, Elf>> {
-        let header = self
-            .data
-            .read_at::<Elf::NoteHeader>(0)
-            .read_error("ELF note is too short")?;
 
-        // The name has no alignment requirement.
-        let offset = mem::size_of::<Elf::NoteHeader>();
-        let namesz = header.n_namesz(self.endian) as usize;
-        let name = self
-            .data
-            .read_bytes_at(offset, namesz)
-            .read_error("Invalid ELF note namesz")?
-            .0;
 
-        // The descriptor must be aligned.
-        let offset = util::align(offset + namesz, self.align);
-        let descsz = header.n_descsz(self.endian) as usize;
-        let desc = self
-            .data
-            .read_bytes_at(offset, descsz)
-            .read_error("Invalid ELF note descsz")?
-            .0;
 
-        // The next note (if any) must be aligned.
-        let offset = util::align(offset + descsz, self.align);
-        if self.data.skip(offset).is_err() {
-            self.data = Bytes(&[]);
-        }
 
-        Ok(Note { header, name, desc })
-    }
+
+
+
+}
+
+    fn parse(&mut self) -> read::Result<Note<'data, Elf>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'data, Elf: FileHeader> Iterator for NoteIterator<'data, Elf> {
@@ -122,13 +122,13 @@ impl<'data, Elf: FileHeader> Note<'data, Elf> {
 
     /// Return the bytes for the name field following the `NoteHeader`,
     /// excluding all trailing null bytes.
-    pub fn name(&self) -> &'data [u8] {
-        let mut name = self.name;
-        while let [rest @ .., 0] = name {
-            name = rest;
-        }
-        name
-    }
+    pub fn name(&self) -> &'data [u8] { unreachable!() 
+
+
+
+
+
+}
 
 
 }

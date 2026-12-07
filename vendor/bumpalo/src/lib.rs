@@ -428,23 +428,23 @@ pub(crate) const fn round_up_to(n: usize, divisor: usize) -> Option<usize> {
 /// Like `round_up_to` but turns overflow into undefined behavior rather than
 /// returning `None`.
 #[inline]
-pub(crate) unsafe fn round_up_to_unchecked(n: usize, divisor: usize) -> usize {
-    match round_up_to(n, divisor) {
-        Some(x) => x,
-        None => {
-            debug_assert!(false, "round_up_to_unchecked failed");
-            core::hint::unreachable_unchecked()
-        }
-    }
+pub(crate) unsafe fn round_up_to_unchecked(n: usize, divisor: usize) -> usize { unreachable!() 
+
+
+
+
+
+
+
 }
 
 
 /// Same as `round_down_to` but preserves pointer provenance.
 #[inline]
-pub(crate) fn round_mut_ptr_down_to(ptr: *mut u8, divisor: usize) -> *mut u8 {
-    debug_assert!(divisor > 0);
-    debug_assert!(divisor.is_power_of_two());
-    ptr.wrapping_sub(ptr as usize & (divisor - 1))
+pub(crate) fn round_mut_ptr_down_to(ptr: *mut u8, divisor: usize) -> *mut u8 { unreachable!() 
+
+
+
 }
 
 
@@ -510,14 +510,14 @@ struct NewChunkMemoryDetails {
 
 /// Wrapper around `Layout::from_size_align` that adds debug assertions.
 #[inline]
-fn layout_from_size_align(size: usize, align: usize) -> Result<Layout, AllocErr> {
-    Layout::from_size_align(size, align).map_err(|_| AllocErr)
+fn layout_from_size_align(size: usize, align: usize) -> Result<Layout, AllocErr> { unreachable!() 
+
 }
 
 #[cold]
 #[inline(never)]
-fn allocation_size_overflow<T>() -> T {
-    panic!("requested allocation size overflowed")
+fn allocation_size_overflow<T>() -> T { unreachable!() 
+
 }
 
 // NB: We don't have constructors as methods on `impl<N> Bump<N>` that return
@@ -534,9 +534,9 @@ impl Bump<1> {
     /// let bump = bumpalo::Bump::new();
     /// # let _ = bump;
     /// ```
-    pub fn new() -> Self {
-        Self::with_capacity(0)
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
 
     /// Construct a new arena with the specified byte capacity to bump allocate
@@ -552,9 +552,9 @@ impl Bump<1> {
     /// ## Panics
     ///
     /// Panics if allocating the initial capacity fails.
-    pub fn with_capacity(capacity: usize) -> Self {
-        Self::try_with_capacity(capacity).unwrap_or_else(|_| oom())
-    }
+    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
+
+}
 
     /// Attempt to construct a new arena with the specified byte capacity to
     /// bump allocate into.
@@ -570,9 +570,9 @@ impl Bump<1> {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn try_with_capacity(capacity: usize) -> Result<Self, AllocErr> {
-        Self::try_with_min_align_and_capacity(capacity)
-    }
+    pub fn try_with_capacity(capacity: usize) -> Result<Self, AllocErr> { unreachable!() 
+
+}
 }
 
 impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
@@ -655,39 +655,39 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
     /// Panics on invalid minimum alignments.
     ///
     /// Panics if allocating the initial capacity fails.
-    pub fn try_with_min_align_and_capacity(capacity: usize) -> Result<Self, AllocErr> {
-        assert!(
-            MIN_ALIGN.is_power_of_two(),
-            "MIN_ALIGN must be a power of two; found {MIN_ALIGN}"
-        );
-        assert!(
-            MIN_ALIGN <= CHUNK_ALIGN,
-            "MIN_ALIGN may not be larger than {CHUNK_ALIGN}; found {MIN_ALIGN}"
-        );
+    pub fn try_with_min_align_and_capacity(capacity: usize) -> Result<Self, AllocErr> { unreachable!() 
 
-        if capacity == 0 {
-            return Ok(Bump {
-                current_chunk_footer: Cell::new(EMPTY_CHUNK.get()),
-                allocation_limit: Cell::new(None),
-            });
-        }
 
-        let layout = layout_from_size_align(capacity, MIN_ALIGN)?;
 
-        let chunk_footer = unsafe {
-            Self::new_chunk(
-                Self::new_chunk_memory_details(None, layout).ok_or(AllocErr)?,
-                layout,
-                EMPTY_CHUNK.get(),
-            )
-            .ok_or(AllocErr)?
-        };
 
-        Ok(Bump {
-            current_chunk_footer: Cell::new(chunk_footer),
-            allocation_limit: Cell::new(None),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 
     /// The allocation limit for this arena in bytes.
@@ -707,36 +707,36 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
     ///
     /// assert_eq!(bump.allocation_limit(), None);
     /// ```
-    pub fn allocation_limit(&self) -> Option<usize> {
-        self.allocation_limit.get()
-    }
+    pub fn allocation_limit(&self) -> Option<usize> { unreachable!() 
+
+}
 
 
     /// How much headroom an arena has before it hits its allocation
     /// limit.
-    fn allocation_limit_remaining(&self) -> Option<usize> {
-        self.allocation_limit.get().and_then(|allocation_limit| {
-            let allocated_bytes = self.allocated_bytes();
-            if allocated_bytes > allocation_limit {
-                None
-            } else {
-                Some(usize::abs_diff(allocation_limit, allocated_bytes))
-            }
-        })
-    }
+    fn allocation_limit_remaining(&self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Whether a request to allocate a new chunk with a given size for a given
     /// requested layout will fit under the allocation limit set on a `Bump`.
     fn chunk_fits_under_limit(
         allocation_limit_remaining: Option<usize>,
         new_chunk_memory_details: NewChunkMemoryDetails,
-    ) -> bool {
-        allocation_limit_remaining
-            .map(|allocation_limit_left| {
-                allocation_limit_left >= new_chunk_memory_details.new_size_without_footer
-            })
-            .unwrap_or(true)
-    }
+    ) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Determine the memory details including final size, alignment and final
     /// size without footer for a new chunk that would be allocated to fulfill
@@ -744,47 +744,47 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
     fn new_chunk_memory_details(
         new_size_without_footer: Option<usize>,
         requested_layout: Layout,
-    ) -> Option<NewChunkMemoryDetails> {
-        // We must have `CHUNK_ALIGN` or better alignment...
-        let align = CHUNK_ALIGN
-            // and we have to have at least our configured minimum alignment...
-            .max(MIN_ALIGN)
-            // and make sure we satisfy the requested allocation's alignment.
-            .max(requested_layout.align());
+    ) -> Option<NewChunkMemoryDetails> { unreachable!() 
 
-        let mut new_size_without_footer =
-            new_size_without_footer.unwrap_or(DEFAULT_CHUNK_SIZE_WITHOUT_FOOTER);
 
-        let requested_size =
-            round_up_to(requested_layout.size(), align).unwrap_or_else(allocation_size_overflow);
-        new_size_without_footer = new_size_without_footer.max(requested_size);
 
-        // We want our allocations to play nice with the memory allocator, and
-        // waste as little memory as possible. For small allocations, this means
-        // that the entire allocation including the chunk footer and mallocs
-        // internal overhead is as close to a power of two as we can go without
-        // going over. For larger allocations, we only need to get close to a
-        // page boundary without going over.
-        if new_size_without_footer < TYPICAL_PAGE_SIZE {
-            new_size_without_footer =
-                (new_size_without_footer + OVERHEAD).next_power_of_two() - OVERHEAD;
-        } else {
-            new_size_without_footer =
-                round_up_to(new_size_without_footer + OVERHEAD, TYPICAL_PAGE_SIZE)? - OVERHEAD;
-        }
 
-        debug_assert_eq!(align % CHUNK_ALIGN, 0);
-        debug_assert_eq!(new_size_without_footer % CHUNK_ALIGN, 0);
-        let size = new_size_without_footer
-            .checked_add(FOOTER_SIZE)
-            .unwrap_or_else(allocation_size_overflow);
 
-        Some(NewChunkMemoryDetails {
-            new_size_without_footer,
-            size,
-            align,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Allocate a new chunk and return its initialized footer.
     ///
@@ -795,62 +795,62 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
         new_chunk_memory_details: NewChunkMemoryDetails,
         requested_layout: Layout,
         prev: NonNull<ChunkFooter>,
-    ) -> Option<NonNull<ChunkFooter>> {
-        let NewChunkMemoryDetails {
-            new_size_without_footer,
-            align,
-            size,
-        } = new_chunk_memory_details;
+    ) -> Option<NonNull<ChunkFooter>> { unreachable!() 
 
-        let layout = layout_from_size_align(size, align).ok()?;
 
-        debug_assert!(size >= requested_layout.size());
 
-        let data = alloc(layout);
-        let data = NonNull::new(data)?;
 
-        // The `ChunkFooter` is at the end of the chunk.
-        let footer_ptr = data.as_ptr().add(new_size_without_footer);
-        debug_assert_eq!((data.as_ptr() as usize) % align, 0);
-        debug_assert_eq!(footer_ptr as usize % CHUNK_ALIGN, 0);
-        let footer_ptr = footer_ptr as *mut ChunkFooter;
 
-        // The bump pointer is initialized to the end of the range we will bump
-        // out of, rounded down to the minimum alignment. It is the
-        // `NewChunkMemoryDetails` constructor's responsibility to ensure that
-        // even after this rounding we have enough non-zero capacity in the
-        // chunk.
-        let ptr = round_mut_ptr_down_to(footer_ptr.cast::<u8>(), MIN_ALIGN);
-        debug_assert_eq!(ptr as usize % MIN_ALIGN, 0);
-        debug_assert!(
-            data.as_ptr() < ptr,
-            "bump pointer {ptr:#p} should still be greater than or equal to the \
-             start of the bump chunk {data:#p}"
-        );
-        debug_assert_eq!(
-            (ptr as usize) - (data.as_ptr() as usize),
-            new_size_without_footer
-        );
 
-        let ptr = Cell::new(NonNull::new_unchecked(ptr));
 
-        // The `allocated_bytes` of a new chunk counts the total size
-        // of the chunks, not how much of the chunks are used.
-        let allocated_bytes = prev.as_ref().allocated_bytes + new_size_without_footer;
 
-        ptr::write(
-            footer_ptr,
-            ChunkFooter {
-                data,
-                layout,
-                prev: Cell::new(prev),
-                ptr,
-                allocated_bytes,
-            },
-        );
 
-        Some(NonNull::new_unchecked(footer_ptr))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reset this bump allocator.
     ///
@@ -1900,65 +1900,65 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
     /// parent bump set because there isn't enough room in our current chunk.
     #[inline(never)]
     #[cold]
-    fn alloc_layout_slow(&self, layout: Layout) -> Option<NonNull<u8>> {
-        unsafe {
-            let allocation_limit_remaining = self.allocation_limit_remaining();
+    fn alloc_layout_slow(&self, layout: Layout) -> Option<NonNull<u8>> { unreachable!() 
 
-            // Get a new chunk from the global allocator.
-            let current_footer = self.current_chunk_footer.get();
-            let current_layout = current_footer.as_ref().layout;
 
-            // By default, we want our new chunk to be about twice as big
-            // as the previous chunk. If the global allocator refuses it,
-            // we try to divide it by half until it works or the requested
-            // size is smaller than the default footer size.
-            let min_new_chunk_size = layout.size().max(DEFAULT_CHUNK_SIZE_WITHOUT_FOOTER);
-            let mut base_size = (current_layout.size() - FOOTER_SIZE)
-                .checked_mul(2)?
-                .max(min_new_chunk_size);
-            let chunk_memory_details = iter::from_fn(|| {
-                let bypass_min_chunk_size_for_small_limits = matches!(self.allocation_limit(), Some(limit) if layout.size() < limit
-                            && base_size >= layout.size()
-                            && limit < DEFAULT_CHUNK_SIZE_WITHOUT_FOOTER
-                            && self.allocated_bytes() == 0);
 
-                if base_size >= min_new_chunk_size || bypass_min_chunk_size_for_small_limits {
-                    let size = base_size;
-                    base_size /= 2;
-                    Self::new_chunk_memory_details(Some(size), layout)
-                } else {
-                    None
-                }
-            });
 
-            let new_footer = chunk_memory_details
-                .filter_map(|chunk_memory_details| {
-                    if Self::chunk_fits_under_limit(
-                        allocation_limit_remaining,
-                        chunk_memory_details,
-                    ) {
-                        Self::new_chunk(chunk_memory_details, layout, current_footer)
-                    } else {
-                        None
-                    }
-                })
-                .next()?;
 
-            debug_assert_eq!(
-                new_footer.as_ref().data.as_ptr() as usize % layout.align(),
-                0
-            );
 
-            // Set the new chunk as our new current chunk.
-            self.current_chunk_footer.set(new_footer);
 
-            // And then we can rely on `tray_alloc_layout_fast` to allocate
-            // space within this chunk.
-            let ptr = self.try_alloc_layout_fast(layout);
-            debug_assert!(ptr.is_some());
-            ptr
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 
 
@@ -1984,11 +1984,11 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
     /// let bytes = bump.allocated_bytes();
     /// assert!(bytes >= core::mem::size_of::<u32>() * 5);
     /// ```
-    pub fn allocated_bytes(&self) -> usize {
-        let footer = self.current_chunk_footer.get();
+    pub fn allocated_bytes(&self) -> usize { unreachable!() 
 
-        unsafe { footer.as_ref().allocated_bytes }
-    }
+
+
+}
 
 
     #[inline]
@@ -2089,8 +2089,8 @@ impl<const MIN_ALIGN: usize> iter::FusedIterator for ChunkRawIter<'_, MIN_ALIGN>
 
 #[inline(never)]
 #[cold]
-fn oom() -> ! {
-    panic!("out of memory")
+fn oom() -> ! { unreachable!() 
+
 }
 
 unsafe impl<'a, const MIN_ALIGN: usize> alloc::Alloc for &'a Bump<MIN_ALIGN> {

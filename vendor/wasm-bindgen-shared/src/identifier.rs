@@ -5,15 +5,15 @@ use alloc::string::String;
 /// This is only ever-so-slightly different from `XID_Start` in a few edge
 /// cases, so we handle those edge cases manually and delegate everything else
 /// to `unicode-ident`.
-fn is_id_start(c: char) -> bool {
-    match c {
-        '\u{037A}' | '\u{0E33}' | '\u{0EB3}' | '\u{309B}' | '\u{309C}' | '\u{FC5E}'
-        | '\u{FC5F}' | '\u{FC60}' | '\u{FC61}' | '\u{FC62}' | '\u{FC63}' | '\u{FDFA}'
-        | '\u{FDFB}' | '\u{FE70}' | '\u{FE72}' | '\u{FE74}' | '\u{FE76}' | '\u{FE78}'
-        | '\u{FE7A}' | '\u{FE7C}' | '\u{FE7E}' | '\u{FF9E}' | '\u{FF9F}' => true,
-        '$' | '_' => true,
-        _ => unicode_ident::is_xid_start(c),
-    }
+fn is_id_start(c: char) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Returns whether a character is a valid JS identifier continue character.
@@ -21,15 +21,15 @@ fn is_id_start(c: char) -> bool {
 /// This is only ever-so-slightly different from `XID_Continue` in a few edge
 /// cases, so we handle those edge cases manually and delegate everything else
 /// to `unicode-ident`.
-fn is_id_continue(c: char) -> bool {
-    match c {
-        '\u{037A}' | '\u{309B}' | '\u{309C}' | '\u{FC5E}' | '\u{FC5F}' | '\u{FC60}'
-        | '\u{FC61}' | '\u{FC62}' | '\u{FC63}' | '\u{FDFA}' | '\u{FDFB}' | '\u{FE70}'
-        | '\u{FE72}' | '\u{FE74}' | '\u{FE76}' | '\u{FE78}' | '\u{FE7A}' | '\u{FE7C}'
-        | '\u{FE7E}' => true,
-        '$' | '\u{200C}' | '\u{200D}' => true,
-        _ => unicode_ident::is_xid_continue(c),
-    }
+fn is_id_continue(c: char) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 fn maybe_valid_chars(name: &str) -> impl Iterator<Item = Option<char>> + '_ {
@@ -117,8 +117,8 @@ const VALUE_LIKE_JS_KEYWORDS: [&str; 7] = [
 ];
 
 /// Returns whether the given string is a JS keyword.
-pub fn is_js_keyword(keyword: &str) -> bool {
-    JS_KEYWORDS.contains(&keyword)
+pub fn is_js_keyword(keyword: &str) -> bool { unreachable!() 
+
 }
 /// Returns whether the given string is a JS keyword that does NOT behave like
 /// a value.
@@ -126,13 +126,13 @@ pub fn is_js_keyword(keyword: &str) -> bool {
 /// Value-like keywords can be called like functions or have properties
 /// accessed, which makes it possible to use them in imports. In general,
 /// imports should use this function to check for reserved keywords.
-pub fn is_non_value_js_keyword(keyword: &str) -> bool {
-    JS_KEYWORDS.contains(&keyword) && !VALUE_LIKE_JS_KEYWORDS.contains(&keyword)
+pub fn is_non_value_js_keyword(keyword: &str) -> bool { unreachable!() 
+
 }
 
 /// Returns whether a string is a valid JavaScript identifier.
 /// Defined at https://tc39.es/ecma262/#prod-IdentifierName.
-pub fn is_valid_ident(name: &str) -> bool {
-    maybe_valid_chars(name).all(|opt| opt.is_some())
+pub fn is_valid_ident(name: &str) -> bool { unreachable!() 
+
 }
 

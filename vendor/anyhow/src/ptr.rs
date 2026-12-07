@@ -52,12 +52,12 @@ where
         }
     }
 
-    pub fn by_mut(&mut self) -> Mut<T> {
-        Mut {
-            ptr: self.ptr,
-            lifetime: PhantomData,
-        }
-    }
+    pub fn by_mut(&mut self) -> Mut<T> { unreachable!() 
+
+
+
+
+}
 }
 
 #[repr(transparent)]
@@ -105,12 +105,12 @@ where
         }
     }
 
-    pub fn by_mut(self) -> Mut<'a, T> {
-        Mut {
-            ptr: self.ptr,
-            lifetime: PhantomData,
-        }
-    }
+    pub fn by_mut(self) -> Mut<'a, T> { unreachable!() 
+
+
+
+
+}
 
     pub fn as_ptr(self) -> *const T {
         self.ptr.as_ptr().cast_const()
@@ -145,33 +145,33 @@ impl<'a, T> Mut<'a, T>
 where
     T: ?Sized,
 {
-    pub fn cast<U: CastTo>(self) -> Mut<'a, U::Target> {
-        Mut {
-            ptr: self.ptr.cast(),
-            lifetime: PhantomData,
-        }
-    }
+    pub fn cast<U: CastTo>(self) -> Mut<'a, U::Target> { unreachable!() 
 
-    pub fn by_ref(self) -> Ref<'a, T> {
-        Ref {
-            ptr: self.ptr,
-            lifetime: PhantomData,
-        }
-    }
 
-    pub fn extend<'b>(self) -> Mut<'b, T> {
-        Mut {
-            ptr: self.ptr,
-            lifetime: PhantomData,
-        }
-    }
+
+
+}
+
+    pub fn by_ref(self) -> Ref<'a, T> { unreachable!() 
+
+
+
+
+}
+
+    pub fn extend<'b>(self) -> Mut<'b, T> { unreachable!() 
+
+
+
+
+}
 
 }
 
 impl<'a, T> Mut<'a, T> {
-    pub unsafe fn read(self) -> T {
-        unsafe { self.ptr.as_ptr().read() }
-    }
+    pub unsafe fn read(self) -> T { unreachable!() 
+
+}
 }
 
 // Force turbofish on all calls of `.cast::<U>()`.

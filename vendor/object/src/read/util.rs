@@ -172,8 +172,8 @@ impl<'data> fmt::Debug for ByteString<'data> {
 
 #[allow(dead_code)]
 #[inline]
-pub(crate) fn align(offset: usize, size: usize) -> usize {
-    (offset + (size - 1)) & !(size - 1)
+pub(crate) fn align(offset: usize, size: usize) -> usize { unreachable!() 
+
 }
 
 

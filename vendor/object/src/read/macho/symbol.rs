@@ -161,16 +161,16 @@ where
 {
     type Item = MachOSymbol<'data, 'file, Mach, R>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        loop {
-            let index = self.index;
-            let nlist = self.file.symbols.symbols.get(index.0)?;
-            self.index.0 += 1;
-            if let Some(symbol) = MachOSymbol::new(self.file, index, nlist) {
-                return Some(symbol);
-            }
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A symbol in a [`MachOFile32`](super::MachOFile32).
@@ -203,12 +203,12 @@ where
         file: &'file MachOFile<'data, Mach, R>,
         index: SymbolIndex,
         nlist: &'data Mach::Nlist,
-    ) -> Option<Self> {
-        if nlist.n_type() & macho::N_STAB != 0 {
-            return None;
-        }
-        Some(MachOSymbol { file, index, nlist })
-    }
+    ) -> Option<Self> { unreachable!() 
+
+
+
+
+}
 
 
 }
@@ -242,9 +242,9 @@ where
 }
 
     #[inline]
-    fn address(&self) -> u64 {
-        self.nlist.n_value(self.file.endian).into()
-    }
+    fn address(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
     fn size(&self) -> u64 { unreachable!() 
@@ -404,9 +404,9 @@ impl<Endian: endian::Endian> Nlist for macho::Nlist32<Endian> {
     fn n_desc(&self, endian: Self::Endian) -> u16 { unreachable!() 
 
 }
-    fn n_value(&self, endian: Self::Endian) -> Self::Word {
-        self.n_value.get(endian)
-    }
+    fn n_value(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 }
 
 impl<Endian: endian::Endian> Nlist for macho::Nlist64<Endian> {
@@ -425,7 +425,7 @@ impl<Endian: endian::Endian> Nlist for macho::Nlist64<Endian> {
     fn n_desc(&self, endian: Self::Endian) -> u16 { unreachable!() 
 
 }
-    fn n_value(&self, endian: Self::Endian) -> Self::Word {
-        self.n_value.get(endian)
-    }
+    fn n_value(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
+
+}
 }

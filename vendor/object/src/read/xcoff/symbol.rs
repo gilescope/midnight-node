@@ -50,35 +50,35 @@ where
     R: ReadRef<'data>,
 {
     /// Parse the symbol table.
-    pub fn parse(header: Xcoff, data: R) -> Result<Self> {
-        let mut offset = header.f_symptr().into();
-        let (symbols, strings) = if offset != 0 {
-            let symbols = data
-                .read_slice(&mut offset, header.f_nsyms() as usize)
-                .read_error("Invalid XCOFF symbol table offset or size")?;
+    pub fn parse(header: Xcoff, data: R) -> Result<Self> { unreachable!() 
 
-            // Parse the string table.
-            // Note: don't update data when reading length; the length includes itself.
-            let length = data
-                .read_at::<U32Bytes<_>>(offset)
-                .read_error("Missing XCOFF string table")?
-                .get(BE);
-            let str_end = offset
-                .checked_add(length as u64)
-                .read_error("Invalid XCOFF string table length")?;
-            let strings = StringTable::new(data, offset, str_end);
 
-            (symbols, strings)
-        } else {
-            (&[][..], StringTable::default())
-        };
 
-        Ok(SymbolTable {
-            symbols,
-            strings,
-            header: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 
     /// Iterate over the symbols.
@@ -107,34 +107,34 @@ where
     /// Get the symbol at the given index.
     ///
     /// This does not check if the symbol is null, but does check if the index is in bounds.
-    fn symbol_unchecked(&self, index: SymbolIndex) -> Result<&'data Xcoff::Symbol> {
-        self.get::<Xcoff::Symbol>(index, 0)
-    }
+    fn symbol_unchecked(&self, index: SymbolIndex) -> Result<&'data Xcoff::Symbol> { unreachable!() 
+
+}
 
 
     /// Return a file auxiliary symbol.
-    pub fn aux_file(&self, index: SymbolIndex, offset: usize) -> Result<&'data Xcoff::FileAux> {
-        debug_assert!(self.symbol(index)?.has_aux_file());
-        let aux_file = self.get::<Xcoff::FileAux>(index, offset)?;
-        if let Some(aux_type) = aux_file.x_auxtype() {
-            if aux_type != xcoff::AUX_FILE {
-                return Err(Error("Invalid index for file auxiliary symbol."));
-            }
-        }
-        Ok(aux_file)
-    }
+    pub fn aux_file(&self, index: SymbolIndex, offset: usize) -> Result<&'data Xcoff::FileAux> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return the csect auxiliary symbol.
-    pub fn aux_csect(&self, index: SymbolIndex, offset: usize) -> Result<&'data Xcoff::CsectAux> {
-        debug_assert!(self.symbol(index)?.has_aux_csect());
-        let aux_csect = self.get::<Xcoff::CsectAux>(index, offset)?;
-        if let Some(aux_type) = aux_csect.x_auxtype() {
-            if aux_type != xcoff::AUX_CSECT {
-                return Err(Error("Invalid index/offset for csect auxiliary symbol."));
-            }
-        }
-        Ok(aux_csect)
-    }
+    pub fn aux_csect(&self, index: SymbolIndex, offset: usize) -> Result<&'data Xcoff::CsectAux> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return true if the symbol table is empty.
     #[inline]
@@ -169,16 +169,16 @@ impl<'data, 'table, Xcoff: FileHeader, R: ReadRef<'data>> Iterator
 {
     type Item = (SymbolIndex, &'data Xcoff::Symbol);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        loop {
-            let index = SymbolIndex(self.index);
-            let symbol = self.symbols.symbol_unchecked(index).ok()?;
-            self.index += 1 + symbol.n_numaux() as usize;
-            if !symbol.is_null() {
-                return Some((index, symbol));
-            }
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A symbol table in an [`XcoffFile32`](super::XcoffFile32).
@@ -289,92 +289,92 @@ impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> ObjectSymbol<'data>
 
 }
 
-    fn name_bytes(&self) -> Result<&'data [u8]> {
-        if self.symbol.has_aux_file() {
-            // By convention the file name is in the first auxiliary entry.
-            self.symbols
-                .aux_file(self.index, 1)?
-                .fname(self.symbols.strings)
-        } else {
-            self.symbol.name(self.symbols.strings)
-        }
-    }
+    fn name_bytes(&self) -> Result<&'data [u8]> { unreachable!() 
 
-    fn name(&self) -> Result<&'data str> {
-        let name = self.name_bytes()?;
-        str::from_utf8(name)
-            .ok()
-            .read_error("Non UTF-8 XCOFF symbol name")
-    }
 
-    #[inline]
-    fn address(&self) -> u64 {
-        match self.symbol.n_sclass() {
-            // Relocatable address.
-            xcoff::C_EXT
-            | xcoff::C_WEAKEXT
-            | xcoff::C_HIDEXT
-            | xcoff::C_FCN
-            | xcoff::C_BLOCK
-            | xcoff::C_STAT
-            | xcoff::C_INFO => self.symbol.n_value().into(),
-            _ => 0,
-        }
-    }
+
+
+
+
+
+
+}
+
+    fn name(&self) -> Result<&'data str> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn size(&self) -> u64 {
-        if self.symbol.has_aux_csect() {
-            // XCOFF32 must have the csect auxiliary entry as the last auxiliary entry.
-            // XCOFF64 doesn't require this, but conventionally does.
-            if let Ok(aux_csect) = self
-                .file
-                .symbols
-                .aux_csect(self.index, self.symbol.n_numaux() as usize)
-            {
-                let sym_type = aux_csect.sym_type();
-                if sym_type == xcoff::XTY_SD || sym_type == xcoff::XTY_CM {
-                    return aux_csect.x_scnlen();
-                }
-            }
-        }
-        0
-    }
+    fn address(&self) -> u64 { unreachable!() 
 
-    fn kind(&self) -> SymbolKind {
-        if self.symbol.has_aux_csect() {
-            if let Ok(aux_csect) = self
-                .file
-                .symbols
-                .aux_csect(self.index, self.symbol.n_numaux() as usize)
-            {
-                let sym_type = aux_csect.sym_type();
-                if sym_type == xcoff::XTY_SD || sym_type == xcoff::XTY_CM {
-                    return match aux_csect.x_smclas() {
-                        xcoff::XMC_PR | xcoff::XMC_GL => SymbolKind::Text,
-                        xcoff::XMC_RO | xcoff::XMC_RW | xcoff::XMC_TD | xcoff::XMC_BS => {
-                            SymbolKind::Data
-                        }
-                        xcoff::XMC_TL | xcoff::XMC_UL => SymbolKind::Tls,
-                        xcoff::XMC_DS | xcoff::XMC_TC0 | xcoff::XMC_TC => {
-                            // `Metadata` might be a better kind for these if we had it.
-                            SymbolKind::Data
-                        }
-                        _ => SymbolKind::Unknown,
-                    };
-                } else if sym_type == xcoff::XTY_LD {
-                    // A function entry point. Neither `Text` nor `Label` are a good fit for this.
-                    return SymbolKind::Text;
-                } else if sym_type == xcoff::XTY_ER {
-                    return SymbolKind::Unknown;
-                }
-            }
-        }
-        match self.symbol.n_sclass() {
-            xcoff::C_FILE => SymbolKind::File,
-            _ => SymbolKind::Unknown,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    #[inline]
+    fn size(&self) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn kind(&self) -> SymbolKind { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn section(&self) -> SymbolSection { unreachable!() 
 
@@ -393,24 +393,24 @@ impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> ObjectSymbol<'data>
 
     /// Return true if the symbol is a definition of a function or data object.
     #[inline]
-    fn is_definition(&self) -> bool {
-        if self.symbol.n_scnum() <= 0 {
-            return false;
-        }
-        if self.symbol.has_aux_csect() {
-            if let Ok(aux_csect) = self
-                .symbols
-                .aux_csect(self.index, self.symbol.n_numaux() as usize)
-            {
-                let sym_type = aux_csect.sym_type();
-                sym_type == xcoff::XTY_SD || sym_type == xcoff::XTY_LD || sym_type == xcoff::XTY_CM
-            } else {
-                false
-            }
-        } else {
-            false
-        }
-    }
+    fn is_definition(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn is_common(&self) -> bool { unreachable!() 
@@ -509,9 +509,9 @@ pub trait Symbol: Debug + Pod {
 
     /// Return true if the symbol is a null placeholder.
     #[inline]
-    fn is_null(&self) -> bool {
-        self.n_sclass() == xcoff::C_NULL
-    }
+    fn is_null(&self) -> bool { unreachable!() 
+
+}
 
     /// Return true if the symbol is undefined.
     #[inline]
@@ -522,19 +522,19 @@ pub trait Symbol: Debug + Pod {
 }
 
     /// Return true if the symbol has file auxiliary entry.
-    fn has_aux_file(&self) -> bool {
-        self.n_numaux() > 0 && self.n_sclass() == xcoff::C_FILE
-    }
+    fn has_aux_file(&self) -> bool { unreachable!() 
+
+}
 
     /// Return true if the symbol has csect auxiliary entry.
     ///
     /// A csect auxiliary entry is required for each symbol table entry that has
     /// a storage class value of C_EXT, C_WEAKEXT, or C_HIDEXT.
-    fn has_aux_csect(&self) -> bool {
-        let sclass = self.n_sclass();
-        self.n_numaux() > 0
-            && (sclass == xcoff::C_EXT || sclass == xcoff::C_WEAKEXT || sclass == xcoff::C_HIDEXT)
-    }
+    fn has_aux_csect(&self) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl Symbol for xcoff::Symbol64 {
@@ -568,11 +568,11 @@ impl Symbol for xcoff::Symbol64 {
     fn name<'data, R: ReadRef<'data>>(
         &'data self,
         strings: StringTable<'data, R>,
-    ) -> Result<&'data [u8]> {
-        strings
-            .get(self.n_offset.get(BE))
-            .read_error("Invalid XCOFF symbol name offset")
-    }
+    ) -> Result<&'data [u8]> { unreachable!() 
+
+
+
+}
 }
 
 impl Symbol for xcoff::Symbol32 {
@@ -598,33 +598,33 @@ impl Symbol for xcoff::Symbol32 {
 
 }
 
-    fn name_offset(&self) -> Option<u32> {
-        if self.n_name[0] == 0 {
-            let offset = u32::from_be_bytes(self.n_name[4..8].try_into().unwrap());
-            Some(offset)
-        } else {
-            None
-        }
-    }
+    fn name_offset(&self) -> Option<u32> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Parse the symbol name for XCOFF32.
     fn name<'data, R: ReadRef<'data>>(
         &'data self,
         strings: StringTable<'data, R>,
-    ) -> Result<&'data [u8]> {
-        if let Some(offset) = self.name_offset() {
-            // If the name starts with 0 then the last 4 bytes are a string table offset.
-            strings
-                .get(offset)
-                .read_error("Invalid XCOFF symbol name offset")
-        } else {
-            // The name is inline and padded with nulls.
-            Ok(match memchr::memchr(b'\0', &self.n_name) {
-                Some(end) => &self.n_name[..end],
-                None => &self.n_name,
-            })
-        }
-    }
+    ) -> Result<&'data [u8]> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A trait for generic access to [`xcoff::FileAux32`] and [`xcoff::FileAux64`].
@@ -634,34 +634,34 @@ pub trait FileAux: Debug + Pod {
     fn x_ftype(&self) -> u8;
     fn x_auxtype(&self) -> Option<u8>;
 
-    fn name_offset(&self) -> Option<u32> {
-        let x_fname = self.x_fname();
-        if x_fname[0] == 0 {
-            Some(u32::from_be_bytes(x_fname[4..8].try_into().unwrap()))
-        } else {
-            None
-        }
-    }
+    fn name_offset(&self) -> Option<u32> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Parse the x_fname field, which may be an inline string or a string table offset.
     fn fname<'data, R: ReadRef<'data>>(
         &'data self,
         strings: StringTable<'data, R>,
-    ) -> Result<&'data [u8]> {
-        if let Some(offset) = self.name_offset() {
-            // If the name starts with 0 then the last 4 bytes are a string table offset.
-            strings
-                .get(offset)
-                .read_error("Invalid XCOFF symbol name offset")
-        } else {
-            // The name is inline and padded with nulls.
-            let x_fname = self.x_fname();
-            Ok(match memchr::memchr(b'\0', x_fname) {
-                Some(end) => &x_fname[..end],
-                None => x_fname,
-            })
-        }
-    }
+    ) -> Result<&'data [u8]> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 
@@ -681,15 +681,15 @@ pub trait CsectAux: Debug + Pod {
     fn alignment(&self) -> u8 { unreachable!() 
 
 }
-    fn sym_type(&self) -> u8 {
-        self.x_smtyp() & 0x07
-    }
+    fn sym_type(&self) -> u8 { unreachable!() 
+
+}
 }
 
 impl CsectAux for xcoff::CsectAux64 {
-    fn x_scnlen(&self) -> u64 {
-        self.x_scnlen_lo.get(BE) as u64 | ((self.x_scnlen_hi.get(BE) as u64) << 32)
-    }
+    fn x_scnlen(&self) -> u64 { unreachable!() 
+
+}
 
     fn x_parmhash(&self) -> u32 { unreachable!() 
 

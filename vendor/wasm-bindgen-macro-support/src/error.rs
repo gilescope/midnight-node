@@ -46,78 +46,78 @@ impl Diagnostic {
 }
 
     /// Generate a `Diagnostic` from a Span and an informational message
-    pub fn span_error<T: Into<String>>(span: Span, text: T) -> Diagnostic {
-        Diagnostic {
-            inner: Repr::Single {
-                text: text.into(),
-                span: Some((span, span)),
-            },
-        }
-    }
+    pub fn span_error<T: Into<String>>(span: Span, text: T) -> Diagnostic { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Generate a `Diagnostic` from the span of any tokenizable object and a message
-    pub fn spanned_error<T: Into<String>>(node: &dyn ToTokens, text: T) -> Diagnostic {
-        Diagnostic {
-            inner: Repr::Single {
-                text: text.into(),
-                span: extract_spans(node),
-            },
-        }
-    }
+    pub fn spanned_error<T: Into<String>>(node: &dyn ToTokens, text: T) -> Diagnostic { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempt to generate a `Diagnostic` from a vector of other `Diagnostic` instances.
     /// If the `Vec` is empty, returns `Ok(())`, otherwise returns the new `Diagnostic`
-    pub fn from_vec(diagnostics: Vec<Diagnostic>) -> Result<(), Diagnostic> {
-        if diagnostics.is_empty() {
-            Ok(())
-        } else {
-            Err(Diagnostic {
-                inner: Repr::Multi { diagnostics },
-            })
-        }
-    }
+    pub fn from_vec(diagnostics: Vec<Diagnostic>) -> Result<(), Diagnostic> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 }
 
 impl From<Error> for Diagnostic {
-    fn from(err: Error) -> Diagnostic {
-        Diagnostic {
-            inner: Repr::SynError(err),
-        }
-    }
+    fn from(err: Error) -> Diagnostic { unreachable!() 
+
+
+
+}
 }
 
-fn extract_spans(node: &dyn ToTokens) -> Option<(Span, Span)> {
-    let mut t = TokenStream::new();
-    node.to_tokens(&mut t);
-    let mut tokens = t.into_iter();
-    let start = tokens.next().map(|t| t.span());
-    let end = tokens.last().map(|t| t.span());
-    start.map(|start| (start, end.unwrap_or(start)))
+fn extract_spans(node: &dyn ToTokens) -> Option<(Span, Span)> { unreachable!() 
+
+
+
+
+
+
 }
 
 impl ToTokens for Diagnostic {
-    fn to_tokens(&self, dst: &mut TokenStream) {
-        match &self.inner {
-            Repr::Single { text, span } => {
-                let cs2 = (Span::call_site(), Span::call_site());
-                let (start, end) = span.unwrap_or(cs2);
-                dst.append(Ident::new("compile_error", start));
-                dst.append(Punct::new('!', Spacing::Alone));
-                let mut message = TokenStream::new();
-                message.append(Literal::string(text));
-                let mut group = Group::new(Delimiter::Brace, message);
-                group.set_span(end);
-                dst.append(group);
-            }
-            Repr::Multi { diagnostics } => {
-                for diagnostic in diagnostics {
-                    diagnostic.to_tokens(dst);
-                }
-            }
-            Repr::SynError(err) => {
-                err.to_compile_error().to_tokens(dst);
-            }
-        }
-    }
+    fn to_tokens(&self, dst: &mut TokenStream) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
