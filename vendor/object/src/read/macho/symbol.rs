@@ -388,44 +388,4 @@ pub trait Nlist: Debug + Pod {
 }
 }
 
-impl<Endian: endian::Endian> Nlist for macho::Nlist32<Endian> {
-    type Word = u32;
-    type Endian = Endian;
 
-    fn n_strx(&self, endian: Self::Endian) -> u32 { unreachable!() 
-
-}
-    fn n_type(&self) -> u8 { unreachable!() 
-
-}
-    fn n_sect(&self) -> u8 { unreachable!() 
-
-}
-    fn n_desc(&self, endian: Self::Endian) -> u16 { unreachable!() 
-
-}
-    fn n_value(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
-
-}
-}
-
-impl<Endian: endian::Endian> Nlist for macho::Nlist64<Endian> {
-    type Word = u64;
-    type Endian = Endian;
-
-    fn n_strx(&self, endian: Self::Endian) -> u32 { unreachable!() 
-
-}
-    fn n_type(&self) -> u8 { unreachable!() 
-
-}
-    fn n_sect(&self) -> u8 { unreachable!() 
-
-}
-    fn n_desc(&self, endian: Self::Endian) -> u16 { unreachable!() 
-
-}
-    fn n_value(&self, endian: Self::Endian) -> Self::Word { unreachable!() 
-
-}
-}

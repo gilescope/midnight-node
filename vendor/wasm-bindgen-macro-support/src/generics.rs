@@ -13,52 +13,6 @@ struct GenericRenameVisitor<'a> {
     err: Option<Diagnostic>,
 }
 
-impl<'a> VisitMut for GenericRenameVisitor<'a> {
-    fn visit_type_mut(&mut self, ty: &mut Type) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 /// Helper visitor for generic parameter usage
 #[derive(Debug)]
@@ -80,83 +34,6 @@ impl<'a, 'b> GenericNameVisitor<'a, 'b> {
 }
 }
 
-impl<'a, 'b> Visit<'a> for GenericNameVisitor<'a, 'b> {
-    fn visit_type_reference(&mut self, type_ref: &'a syn::TypeReference) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    fn visit_path(&mut self, path: &'a syn::Path) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
 
 
 
@@ -180,13 +57,6 @@ impl<'a> LifetimeVisitor<'a> {
 
 }
 
-impl<'ast> syn::visit::Visit<'ast> for LifetimeVisitor<'_> {
-    fn visit_lifetime(&mut self, lifetime: &'ast syn::Lifetime) { unreachable!() 
-
-
-
-}
-}
 
 
 

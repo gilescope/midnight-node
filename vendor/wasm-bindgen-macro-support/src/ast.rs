@@ -131,15 +131,6 @@ pub enum ImportModule {
     Inline(usize),
 }
 
-impl Hash for ImportModule {
-    fn hash<H: Hasher>(&self, h: &mut H) { unreachable!() 
-
-
-
-
-
-}
-}
 
 /// The type of item being imported
 #[cfg_attr(feature = "extra-traits", derive(Debug))]

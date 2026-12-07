@@ -59,28 +59,3 @@ impl From<Error> for Diagnostic {
 }
 
 
-impl ToTokens for Diagnostic {
-    fn to_tokens(&self, dst: &mut TokenStream) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
