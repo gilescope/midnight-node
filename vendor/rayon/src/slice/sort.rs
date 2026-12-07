@@ -19,7 +19,7 @@ use core::mem::{self, MaybeUninit};
 use core::ptr;
 use core::slice;
 
-use crate::iter::{IndexedParallelIterator, ParallelIterator};
+use crate::iter::IndexedParallelIterator;
 use crate::slice::ParallelSliceMut;
 use crate::SendPtr;
 

@@ -10,8 +10,8 @@ use core::{
 	iter::{
 		FromIterator,
 		FusedIterator,
-	},
-	mem,
+	}
+,
 	ops::Range,
 };
 
@@ -30,8 +30,8 @@ use wyz::{
 
 use super::BitVec;
 use crate::{
-	boxed::BitBox,
-	mem::bits_of,
+	boxed::BitBox
+,
 	order::BitOrder,
 	ptr::{
 		BitPtrRange,

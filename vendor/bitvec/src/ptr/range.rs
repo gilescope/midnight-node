@@ -23,13 +23,13 @@ use wyz::comu::{
 	Mutability,
 };
 
-use super::{
-	BitPtr,
-	BitSpan,
-};
+use super::
+BitPtr
+
+;
 use crate::{
-	devel as dvl,
-	order::{
+	
+order::{
 		BitOrder,
 		Lsb0,
 	},

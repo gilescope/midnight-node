@@ -327,14 +327,14 @@ impl Fp {
     const R2: Self = Self([0x5a4, 0, 0, 0]);
     const R3: Self = Self([0xd658, 0, 0, 0]);
 
-    /// Precomputed value: 2^((p-5)/8) mod p.
-    /// Used in sqrt() algorithm for p ≡ 5 (mod 8).
-    const T_SQRT: Self = Self::from_raw([
-        0x62770d93a507504f,
-        0x97a18c035697f23c,
-        0x95a6804c9efdebd3,
-        0x55c1924027e0ef85,
-    ]);
+    
+
+
+
+
+
+
+
 
     /// Returns zero, the additive identity.
     #[inline(always)]
@@ -378,13 +378,13 @@ impl Fp {
         jacobi::<5>(&self.0, &Self::MODULUS_LIMBS)
     }
 
-    #[inline(always)]
-    pub(crate) fn is_less_than_modulus(limbs: &[u64; Self::NUM_LIMBS]) -> bool {
-        let borrow = limbs.iter().enumerate().fold(0, |borrow, (i, limb)| {
-            sbb(*limb, Self::MODULUS_LIMBS[i], borrow).1
-        });
-        (borrow as u8) & 1 == 1
-    }
+    
+
+
+
+
+
+
 
 }
 

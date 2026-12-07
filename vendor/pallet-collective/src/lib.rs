@@ -59,7 +59,7 @@ use frame_support::{
 	},
 	ensure,
 	traits::{
-		Backing, ChangeMembers, Consideration, EnsureOrigin, EnsureOriginWithArg, Get, GetBacking,
+		ChangeMembers, Consideration, EnsureOrigin, EnsureOriginWithArg, Get, GetBacking,
 		InitializeMembers, MaybeConsideration, OriginTrait, StorageVersion,
 	},
 	weights::Weight,

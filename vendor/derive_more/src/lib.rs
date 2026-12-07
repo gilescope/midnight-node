@@ -440,8 +440,8 @@ pub mod with_trait {
 
     // Re-export the derive macros again to show docs for our derives (but not for traits). This is
     // done using a glob import to not hit E0252.
-    #[allow(unused_imports)]
-    pub use derive_more_impl::*;
+    
+
 }
 
 // Check if any feature is enabled

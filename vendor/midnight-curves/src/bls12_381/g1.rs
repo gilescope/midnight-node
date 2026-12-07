@@ -7,7 +7,7 @@ use core::{
     iter::Sum,
     ops::{Add, AddAssign, Mul, MulAssign, Neg, Sub, SubAssign},
 };
-use std::{convert::TryInto, io::Read};
+use std::io::Read;
 
 use blst::*;
 use ff::Field;
@@ -15,13 +15,13 @@ use group::{
     prime::{PrimeCurve, PrimeCurveAffine, PrimeGroup},
     Curve, Group, GroupEncoding, UncompressedEncoding, WnafGroup,
 };
-use pairing::{Engine, PairingCurveAffine};
+use pairing::PairingCurveAffine;
 use rand_core::RngCore;
 use subtle::{Choice, ConditionallySelectable, ConstantTimeEq, CtOption};
 
 use super::{
-    fp::{Fp, ZETA_BASE},
-    Bls12, Fq, G2Affine, Gt,
+    fp::Fp
+, Fq, G2Affine, Gt,
 };
 use crate::{
     curve::{Coordinates, CurveAffine, CurveExt},

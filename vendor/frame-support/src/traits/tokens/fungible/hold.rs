@@ -32,10 +32,10 @@ use crate::{
 	},
 };
 use scale_info::TypeInfo;
-use sp_arithmetic::{
-	traits::{CheckedAdd, CheckedSub, Zero},
-	ArithmeticError,
-};
+use sp_arithmetic::
+traits::{CheckedAdd, CheckedSub, Zero}
+
+;
 use sp_runtime::{DispatchError, DispatchResult, Saturating, TokenError};
 
 use super::*;

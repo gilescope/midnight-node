@@ -308,12 +308,12 @@ impl Mdf {
         Some(Mdf((mdf & !0b1_1111_0000) | (day << 4)))
     }
 
-    /// Replaces the flags of this `Mdf`, keeping the month and day.
-    #[inline]
-    pub(super) const fn with_flags(&self, YearFlags(flags): YearFlags) -> Mdf {
-        let Mdf(mdf) = *self;
-        Mdf((mdf & !0b1111) | flags as u32)
-    }
+    
+
+
+
+
+
 
     /// Returns the ordinal that corresponds to this `Mdf`.
     ///

@@ -6,13 +6,13 @@ use midnight_proofs::{
     plonk::Error,
 };
 
-use crate::{
-    constants::KECCAK_BYTES_PER_LANE,
-    packed_chip::{
-        utils::{AssignedDenseBits, AssignedSpreadBits, DenseBits, SpreadBits},
-        PackedChip,
-    },
-};
+use crate::
+
+packed_chip::
+
+PackedChip
+
+;
 
 impl<F: PrimeField> PackedChip<F> {
 

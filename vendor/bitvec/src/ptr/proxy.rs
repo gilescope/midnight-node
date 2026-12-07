@@ -14,8 +14,8 @@ use core::{
 		Hash,
 		Hasher,
 	},
-	marker::PhantomData,
-	mem,
+	marker::PhantomData
+,
 	ops::{
 		Deref,
 		DerefMut,

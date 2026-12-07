@@ -2,8 +2,8 @@
 // This file is dual-licensed as Apache-2.0 or MIT.
 
 use crate::{
-	column::ColId,
-	error::{try_io, Error, Result},
+	
+error::{try_io, Error, Result},
 	file::MappedBytesGuard,
 	index::{Chunk as IndexChunk, TableId as IndexTableId, ENTRY_BYTES},
 	options::Options,

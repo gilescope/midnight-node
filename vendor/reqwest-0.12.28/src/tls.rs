@@ -56,7 +56,7 @@ use rustls_pki_types::pem::PemObject;
 use rustls_pki_types::{ServerName, UnixTime};
 use std::{
     fmt,
-    io::{BufRead, BufReader},
+    io::BufRead,
 };
 
 /// Represents a X509 certificate revocation list.

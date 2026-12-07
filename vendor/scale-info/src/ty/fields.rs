@@ -13,8 +13,8 @@
 // limitations under the License.
 
 use crate::{
-    build::FieldBuilder,
-    form::{Form, MetaForm, PortableForm},
+    
+form::{Form, MetaForm, PortableForm},
     prelude::vec::Vec,
     IntoPortable, Registry,
 };

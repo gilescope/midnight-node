@@ -1,16 +1,16 @@
 #![doc = include_str!("../../doc/slice/api.md")]
 
-use core::{
-	cmp,
-	ops::{
+use core::
+
+ops::{
 		Range,
 		RangeFrom,
 		RangeFull,
 		RangeInclusive,
 		RangeTo,
 		RangeToInclusive,
-	},
-};
+	}
+;
 
 use wyz::{
 	comu::{
@@ -21,38 +21,38 @@ use wyz::{
 };
 
 use super::{
-	BitSlice,
-	Chunks,
-	ChunksExact,
-	ChunksExactMut,
-	ChunksMut,
-	Iter,
-	IterMut,
-	RChunks,
-	RChunksExact,
-	RChunksExactMut,
-	RChunksMut,
-	RSplit,
-	RSplitMut,
-	RSplitN,
-	RSplitNMut,
-	Split,
-	SplitInclusive,
-	SplitInclusiveMut,
-	SplitMut,
-	SplitN,
-	SplitNMut,
-	Windows,
+	BitSlice
+
+
+
+,
+	Iter
+,
+	RChunks
+
+
+
+
+
+
+,
+	Split
+
+
+
+
+
+,
 };
 #[cfg(feature = "alloc")]
 use crate::vec::BitVec;
 use crate::{
-	array::BitArray,
-	domain::Domain,
-	mem::{
-		self,
-		BitRegister,
-	},
+	
+
+mem::
+
+BitRegister
+,
 	order::BitOrder,
 	ptr::{
 		BitPtr,

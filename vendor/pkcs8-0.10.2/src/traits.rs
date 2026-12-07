@@ -1,6 +1,6 @@
 //! Traits for parsing objects from PKCS#8 encoded documents
 
-use crate::{Error, PrivateKeyInfo, Result};
+use crate::Result;
 
 #[cfg(feature = "alloc")]
 use der::SecretDocument;

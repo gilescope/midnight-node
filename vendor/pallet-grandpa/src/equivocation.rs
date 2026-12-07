@@ -40,21 +40,21 @@ use codec::{self as codec, Decode, Encode};
 use frame_support::traits::{Get, KeyOwnerProofSystem};
 use frame_system::pallet_prelude::BlockNumberFor;
 use log::{error, info};
-use sp_consensus_grandpa::{AuthorityId, EquivocationProof, RoundNumber, SetId, KEY_TYPE};
-use sp_runtime::{
-	transaction_validity::{
+use sp_consensus_grandpa::{RoundNumber, SetId};
+use sp_runtime::
+transaction_validity::{
 		InvalidTransaction, TransactionPriority, TransactionSource, TransactionValidity,
 		TransactionValidityError, ValidTransaction,
-	},
-	DispatchError, KeyTypeId, Perbill,
-};
+	}
+
+;
 use sp_session::{GetSessionNumber, GetValidatorCount};
 use sp_staking::{
 	offence::{Kind, Offence, OffenceReportSystem, ReportOffence},
 	SessionIndex,
 };
 
-use super::{Call, Config, Error, Pallet, LOG_TARGET};
+use super::{Call, Config, Pallet, LOG_TARGET};
 
 /// A round number and set id which point on the time of an offence.
 #[derive(Copy, Clone, PartialOrd, Ord, Eq, PartialEq, Encode, Decode)]

@@ -1,7 +1,7 @@
 //! [`Uint`] division operations.
 
 use super::div_limb::{div_rem_limb_with_reciprocal, Reciprocal};
-use crate::{CtChoice, Limb, NonZero, Uint, Word, Wrapping};
+use crate::{CtChoice, Limb, NonZero, Uint, Word};
 use core::ops::{Div, DivAssign, Rem, RemAssign};
 use subtle::CtOption;
 

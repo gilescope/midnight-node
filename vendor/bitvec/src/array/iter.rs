@@ -15,9 +15,9 @@ use wyz::comu::Const;
 
 use super::BitArray;
 use crate::{
-	mem,
-	order::BitOrder,
-	ptr::BitPtr,
+	
+order::BitOrder
+,
 	slice::BitSlice,
 	view::BitViewSized,
 };

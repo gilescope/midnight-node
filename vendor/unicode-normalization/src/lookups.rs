@@ -66,7 +66,6 @@ pub(crate) fn compatibility_fully_decomposed(c: char) -> Option<&'static [char]>
     .map(|(start, len)| &COMPATIBILITY_DECOMPOSED_CHARS[start as usize..][..len as usize])
 }
 
-pub(crate) fn cjk_compat_variants_fully_decomposed(c: char) -> Option<&'static [char]> { unreachable!() 
 
 
 
@@ -76,7 +75,8 @@ pub(crate) fn cjk_compat_variants_fully_decomposed(c: char) -> Option<&'static [
 
 
 
-}
+
+
 
 /// Return whether the given character is a combining mark (`General_Category=Mark`)
 pub fn is_combining_mark(c: char) -> bool {

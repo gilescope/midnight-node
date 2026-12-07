@@ -26,7 +26,7 @@ use midnight_onchain_runtime::ops::{Key, Op};
 use midnight_onchain_runtime::program_fragments::*;
 use midnight_onchain_runtime::result_mode::ResultModeGather;
 use midnight_onchain_runtime::result_mode::ResultModeVerify;
-use midnight_onchain_runtime::state::{ContractOperation, StateValue};
+use midnight_onchain_runtime::state::StateValue;
 use rand::{CryptoRng, Rng};
 use serialize::Deserializable;
 use serialize::Serializable;

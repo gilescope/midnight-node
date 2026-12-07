@@ -1,4 +1,4 @@
-use crate::error::{Error, Result};
+use crate::error::Result;
 use crate::ser::flavors::{Cobs, Flavor, Slice};
 use serde::Serialize;
 

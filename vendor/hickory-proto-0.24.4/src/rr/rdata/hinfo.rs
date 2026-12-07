@@ -13,8 +13,8 @@ use std::fmt;
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    error::*,
-    rr::{RData, RecordData, RecordType},
+    error::*
+,
     serialize::binary::*,
 };
 

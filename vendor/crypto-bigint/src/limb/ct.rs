@@ -1,7 +1,7 @@
 //! Constant-time support: impls of `Ct*` traits and constant-time `const fn` operations.
 
-use crate::{Choice, CtAssign, CtEq, CtGt, CtLt, CtSelect, Limb, word};
-use ctutils::{CtAssignSlice, CtEqSlice};
+use crate::{Choice, CtEq, CtLt, Limb, word};
+use ctutils::CtEqSlice;
 
 impl Limb {
     /// Return `b` if `c` is truthy, otherwise return `a`.

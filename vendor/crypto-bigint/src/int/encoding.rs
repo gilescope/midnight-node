@@ -1,6 +1,6 @@
 //! Const-friendly decoding/encoding operations for [`Int`].
 
-use crate::{EncodedUint, Encoding, Int, Uint};
+use crate::{Encoding, Int, Uint};
 
 impl<const LIMBS: usize> Int<LIMBS> {
     /// Create a new [`Int`] from the provided big endian hex string.

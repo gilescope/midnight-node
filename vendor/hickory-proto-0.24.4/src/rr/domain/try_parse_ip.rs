@@ -7,7 +7,7 @@
 
 use std::net::IpAddr;
 
-use crate::rr::{Name, RData};
+use crate::rr::RData;
 
 /// Types of this trait will can be attempted for conversion to an IP address
 pub trait TryParseIp {

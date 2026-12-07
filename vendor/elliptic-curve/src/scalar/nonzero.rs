@@ -2,15 +2,15 @@
 
 use crate::{
     CurveArithmetic, Error, FieldBytes, PrimeCurve, Scalar, ScalarValue, SecretKey,
-    ops::{Invert, Reduce, ReduceNonZero},
-    point::NonIdentity,
+    ops::Invert
+,
     scalar::IsHigh,
 };
 use base16ct::HexDisplay;
 use common::Generate;
 use core::{
     fmt,
-    ops::{Deref, Mul, MulAssign, Neg},
+    ops::{Deref, MulAssign, Neg},
     str,
 };
 use ff::{Field, PrimeField};

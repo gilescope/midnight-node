@@ -2,7 +2,7 @@
 
 use super::{ConstMontyForm, ConstMontyParams};
 use crate::modular::sub::sub_montgomery_form;
-use core::ops::{Sub, SubAssign};
+use core::ops::SubAssign;
 
 impl<MOD: ConstMontyParams<LIMBS>, const LIMBS: usize> ConstMontyForm<MOD, LIMBS> {
     /// Subtracts `rhs`.

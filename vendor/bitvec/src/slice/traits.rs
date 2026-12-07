@@ -31,11 +31,11 @@ use crate::vec::BitVec;
 use crate::{
 	domain::Domain,
 	mem,
-	order::{
-		BitOrder,
-		Lsb0,
-		Msb0,
-	},
+	order::
+BitOrder
+
+
+,
 	store::BitStore,
 	view::BitView,
 };

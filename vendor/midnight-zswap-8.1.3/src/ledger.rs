@@ -19,7 +19,7 @@ use coin_structure::coin::{Commitment, Nullifier};
 use coin_structure::contract::ContractAddress;
 use derive_where::derive_where;
 use serde::Serialize;
-use serialize::{Deserializable, Serializable, Tagged, tag_enforcement_test};
+use serialize::{Deserializable, Tagged, tag_enforcement_test};
 use std::fmt::Debug;
 use std::ops::Deref;
 use storage::arena::Sp;
@@ -29,7 +29,7 @@ use storage::storage::{HashMap, Map};
 use storage::storage::{Identity, TimeFilterMap};
 use storage::{
     Storable,
-    arena::{ArenaHash, ArenaKey},
+    arena::ArenaKey,
     storable::Loader,
 };
 use transient_crypto::merkle_tree::{MerkleTree, MerkleTreeDigest};

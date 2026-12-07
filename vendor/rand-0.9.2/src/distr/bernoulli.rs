@@ -69,11 +69,11 @@ pub struct Bernoulli {
 // the RNG, and pay the performance price for all uses that *are* reasonable.
 // Luckily, if `new()` and `sample` are close, the compiler can optimize out the
 // extra check.
-const ALWAYS_TRUE: u64 = u64::MAX;
+
 
 // This is just `2.0.powi(64)`, but written this way because it is not available
 // in `no_std` mode.
-const SCALE: f64 = 2.0 * (1u64 << 63) as f64;
+
 
 /// Error type returned from [`Bernoulli::new`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

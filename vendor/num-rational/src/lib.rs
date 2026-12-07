@@ -39,8 +39,8 @@ use num_bigint::{BigInt, BigUint, Sign, ToBigInt};
 use num_integer::Integer;
 use num_traits::float::FloatCore;
 use num_traits::{
-    Bounded, CheckedAdd, CheckedDiv, CheckedMul, CheckedSub, ConstOne, ConstZero, FromPrimitive,
-    Inv, Num, NumCast, One, Pow, Signed, ToPrimitive, Unsigned, Zero,
+    Bounded, CheckedAdd, CheckedMul, CheckedSub, ConstOne, ConstZero, FromPrimitive
+, Num, NumCast, One, Pow, Signed, ToPrimitive, Unsigned, Zero,
 };
 
 mod pow;
@@ -372,7 +372,7 @@ impl<T: Clone + Integer> Eq for Ratio<T> {}
 
 mod iter_sum_product {
     use crate::Ratio;
-    use core::iter::{Product, Sum};
+    use core::iter::Sum;
     use num_integer::Integer;
     
 

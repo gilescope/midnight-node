@@ -1,6 +1,6 @@
 #![cfg(feature = "use_alloc")]
-use Option::{self as State, None as ProductEnded, Some as ProductInProgress};
-use Option::{self as CurrentItems, None as NotYetPopulated, Some as Populated};
+use Option::{self as State};
+use Option::{self as CurrentItems};
 
 use alloc::vec::Vec;
 

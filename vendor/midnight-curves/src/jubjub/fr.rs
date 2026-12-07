@@ -5,7 +5,7 @@
 use core::{
     convert::TryInto,
     fmt,
-    ops::{Add, Mul, MulAssign, Neg, Sub},
+    ops::{Add, Mul, Neg, Sub},
 };
 
 use ff::{Field, PrimeField, PrimeFieldBits};

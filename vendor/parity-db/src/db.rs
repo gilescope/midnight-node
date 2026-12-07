@@ -41,8 +41,8 @@ use bytes::Bytes;
 use fs2::FileExt;
 use std::{
 	borrow::Borrow,
-	collections::{BTreeMap, HashMap, HashSet, VecDeque},
-	ops::Bound,
+	collections::{BTreeMap, HashMap, HashSet, VecDeque}
+,
 	sync::{
 		atomic::{AtomicBool, AtomicU64, Ordering},
 		Arc, Weak,

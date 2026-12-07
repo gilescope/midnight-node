@@ -5,7 +5,7 @@
 use crate::iter::plumbing::*;
 use crate::math::simplify_range;
 use crate::prelude::*;
-use std::ops::{Range, RangeBounds};
+use std::ops::Range;
 
 
 /// Draining parallel iterator that moves a range of characters out of a string,

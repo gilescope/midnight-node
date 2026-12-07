@@ -18,7 +18,7 @@
 //! Contains the [`Task`] trait, which defines a general-purpose way for defining and executing
 //! service work, and supporting types.
 
-use alloc::{vec, vec::IntoIter};
+use alloc::vec::IntoIter;
 use codec::FullCodec;
 use core::{fmt::Debug, iter::Iterator};
 use scale_info::TypeInfo;

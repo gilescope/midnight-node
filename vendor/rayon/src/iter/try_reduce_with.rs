@@ -2,8 +2,8 @@ use super::plumbing::*;
 use super::ParallelIterator;
 use super::Try;
 
-use std::ops::ControlFlow::{self, Break, Continue};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::ops::ControlFlow::{self};
+use std::sync::atomic::AtomicBool;
 
 
 struct TryReduceWithConsumer<'r, R> {

@@ -1,6 +1,6 @@
 //! Filter combinators
 use crate::layer::{Context, Filter};
-use std::{cmp, fmt, marker::PhantomData};
+use std::{fmt, marker::PhantomData};
 use tracing_core::{
     span::{Attributes, Id, Record},
     subscriber::Interest,

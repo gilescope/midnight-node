@@ -16,14 +16,14 @@ use crate::offset::Offset;
 #[cfg(any(feature = "alloc", feature = "serde"))]
 use crate::{Datelike, FixedOffset, NaiveDateTime, Timelike};
 #[cfg(feature = "alloc")]
-use crate::{NaiveDate, NaiveTime, Weekday};
+use crate::{NaiveDate, NaiveTime};
 
 #[cfg(feature = "alloc")]
 use super::locales;
 #[cfg(any(feature = "alloc", feature = "serde"))]
 use super::{Colons, OffsetFormat, OffsetPrecision, Pad};
 #[cfg(feature = "alloc")]
-use super::{Fixed, InternalFixed, InternalInternal, Item, Numeric};
+use super::{Fixed, Item, Numeric};
 #[cfg(feature = "alloc")]
 use locales::*;
 
@@ -123,13 +123,7 @@ impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
 
 }
 
-    #[cfg(feature = "alloc")]
-    fn format_numeric(
-        &self,
-        w: &mut (impl Write + ?Sized),
-        spec: &Numeric,
-        pad: Pad,
-    ) -> fmt::Result { unreachable!() 
+    
 
 
 
@@ -216,10 +210,7 @@ impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
 
 
 
-}
 
-    #[cfg(feature = "alloc")]
-    fn format_fixed(&self, w: &mut (impl Write + ?Sized), spec: &Fixed) -> fmt::Result { unreachable!() 
 
 
 
@@ -227,6 +218,7 @@ impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
 
 
 
+    
 
 
 
@@ -332,7 +324,15 @@ impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "alloc")]

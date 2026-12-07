@@ -26,7 +26,7 @@
 
 use std::error::Error as StdError;
 use std::future::Future;
-use std::net::{SocketAddr, TcpListener as StdTcpListener};
+use std::net::SocketAddr;
 use std::pin::Pin;
 use std::sync::atomic::AtomicU32;
 use std::sync::Arc;
@@ -63,7 +63,7 @@ use tokio::sync::{mpsc, OwnedSemaphorePermit};
 use tokio_util::compat::TokioAsyncReadCompatExt;
 use tower::layer::util::Identity;
 use tower::{Layer, Service};
-use tracing::{instrument, Instrument};
+use tracing::Instrument;
 
 type Notif<'a> = Notification<'a, Option<&'a JsonRawValue>>;
 

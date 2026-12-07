@@ -11,8 +11,8 @@ use crate::{
 /// Database migration.
 use std::path::Path;
 
-const COMMIT_SIZE: usize = 10240;
-const OVERWRITE_TMP_PATH: &str = "to_revert_overwrite";
+
+
 
 /// Attempt to migrate a database to a new configuration with different column settings.
 /// `from` Source database path

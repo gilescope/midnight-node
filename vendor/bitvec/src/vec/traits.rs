@@ -1,10 +1,10 @@
 //! General trait implementations for bit-vectors.
 
 use alloc::{
-	borrow::{
-		Cow,
-		ToOwned,
-	},
+	borrow::
+Cow
+
+,
 	vec::Vec,
 };
 use core::{

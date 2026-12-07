@@ -1,4 +1,4 @@
-use core::ops::{Sub, SubAssign};
+use core::ops::SubAssign;
 
 use crate::modular::sub::sub_montgomery_form;
 

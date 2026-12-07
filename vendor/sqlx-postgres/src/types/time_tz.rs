@@ -2,7 +2,7 @@ use crate::decode::Decode;
 use crate::encode::{Encode, IsNull};
 use crate::error::BoxDynError;
 use crate::types::Type;
-use crate::{PgArgumentBuffer, PgHasArrayType, PgTypeInfo, PgValueFormat, PgValueRef, Postgres};
+use crate::{PgArgumentBuffer, PgTypeInfo, PgValueRef, Postgres};
 use byteorder::{BigEndian, ReadBytesExt};
 use std::io::Cursor;
 use std::mem;
@@ -37,7 +37,7 @@ pub struct PgTimeTz<Time = DefaultTime, Offset = DefaultOffset> {
 #[cfg(feature = "chrono")]
 mod chrono {
     use super::*;
-    use ::chrono::{DateTime, Duration, FixedOffset, NaiveTime};
+    use ::chrono::{FixedOffset, NaiveTime};
 
     impl Type<Postgres> for PgTimeTz<NaiveTime, FixedOffset> {
         fn type_info() -> PgTypeInfo {
@@ -88,7 +88,7 @@ mod chrono {
 }
     }
 
-    fn try_parse_timetz(s: &str) -> Result<PgTimeTz<NaiveTime, FixedOffset>, BoxDynError> { unreachable!() 
+    
 
 
 
@@ -113,7 +113,7 @@ mod chrono {
 
 
 
-}
+
 }
 
 #[cfg(feature = "time")]

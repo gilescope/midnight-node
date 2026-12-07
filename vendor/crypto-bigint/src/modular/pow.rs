@@ -1,6 +1,6 @@
 use super::FixedMontyParams;
-use super::mul::{almost_montgomery_reduce, mul_montgomery_form, square_repeat_montgomery_form};
-use crate::{AmmMultiplier, CtEq, Limb, MontyForm, Uint, UnsignedWithMontyForm, Word, word};
+use super::mul::{mul_montgomery_form, square_repeat_montgomery_form};
+use crate::{AmmMultiplier, Limb, MontyForm, Uint, UnsignedWithMontyForm, Word, word};
 use core::{array, mem};
 
 #[cfg(feature = "alloc")]

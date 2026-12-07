@@ -23,13 +23,13 @@
 //! See the [`crate::traits::fungible`] doc for more information about fungible traits.
 
 use super::*;
-use crate::traits::{
-	fungible::imbalance,
-	tokens::{
+use crate::traits::
+
+tokens::{
 		fungibles, DepositConsequence, Fortitude, Precision, Preservation, Provenance, Restriction,
 		WithdrawConsequence,
-	},
-};
+	}
+;
 use alloc::vec::Vec;
 use frame_support::traits::fungible::hold::DoneSlash;
 use sp_core::Get;

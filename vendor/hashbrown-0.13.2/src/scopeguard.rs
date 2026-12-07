@@ -1,9 +1,9 @@
 // Extracted from the scopeguard crate
-use core::{
-    mem::ManuallyDrop,
-    ops::{Deref, DerefMut},
-    ptr,
-};
+use core::
+
+ops::{Deref, DerefMut}
+
+;
 
 pub struct ScopeGuard<T, F>
 where
@@ -25,8 +25,7 @@ impl<T, F> ScopeGuard<T, F>
 where
     F: FnMut(&mut T),
 {
-    #[inline]
-    pub fn into_inner(guard: Self) -> T { unreachable!() 
+    
 
 
 
@@ -37,7 +36,8 @@ where
 
 
 
-}
+
+
 }
 
 impl<T, F> Deref for ScopeGuard<T, F>

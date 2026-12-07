@@ -10,7 +10,7 @@
 
 //! Functions for computing canonical and compatible decompositions for Unicode characters.
 use crate::lookups::{
-    canonical_fully_decomposed, cjk_compat_variants_fully_decomposed,
+    canonical_fully_decomposed,
     compatibility_fully_decomposed, composition_table,
 };
 

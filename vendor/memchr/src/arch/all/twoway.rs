@@ -138,31 +138,31 @@ impl Finder {
 
 }
 
-    /// This is like [`Finder::find`], but it accepts a prefilter for
-    /// accelerating searches.
-    ///
-    /// Currently this is not exposed in the public API because, at the time
-    /// of writing, I didn't want to spend time thinking about how to expose
-    /// the prefilter infrastructure (if at all). If you have a compelling use
-    /// case for exposing this routine, please create an issue. Do *not* open
-    /// a PR that just exposes `Pre` and friends. Exporting this routine will
-    /// require API design.
-    #[inline(always)]
-    pub(crate) fn find_with_prefilter(
-        &self,
-        pre: Option<Pre<'_>>,
-        haystack: &[u8],
-        needle: &[u8],
-    ) -> Option<usize> {
-        match self.0.shift {
-            Shift::Small { period } => {
-                self.find_small_imp(pre, haystack, needle, period)
-            }
-            Shift::Large { shift } => {
-                self.find_large_imp(pre, haystack, needle, shift)
-            }
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     // Each of the two search implementations below can be accelerated by a
     // prefilter, but it is not always enabled. To avoid its overhead when
@@ -170,103 +170,103 @@ impl Finder {
     // whether a prefilter will be used or not. The decision on which to use
     // is made in the parent meta searcher.
 
-    #[inline(always)]
-    fn find_small_imp(
-        &self,
-        mut pre: Option<Pre<'_>>,
-        haystack: &[u8],
-        needle: &[u8],
-        period: usize,
-    ) -> Option<usize> {
-        let mut pos = 0;
-        let mut shift = 0;
-        let last_byte_pos = match needle.len().checked_sub(1) {
-            None => return Some(pos),
-            Some(last_byte) => last_byte,
-        };
-        while pos + needle.len() <= haystack.len() {
-            let mut i = cmp::max(self.0.critical_pos, shift);
-            if let Some(pre) = pre.as_mut() {
-                if pre.is_effective() {
-                    pos += pre.find(&haystack[pos..])?;
-                    shift = 0;
-                    i = self.0.critical_pos;
-                    if pos + needle.len() > haystack.len() {
-                        return None;
-                    }
-                }
-            }
-            if !self.0.byteset.contains(haystack[pos + last_byte_pos]) {
-                pos += needle.len();
-                shift = 0;
-                continue;
-            }
-            while i < needle.len() && needle[i] == haystack[pos + i] {
-                i += 1;
-            }
-            if i < needle.len() {
-                pos += i - self.0.critical_pos + 1;
-                shift = 0;
-            } else {
-                let mut j = self.0.critical_pos;
-                while j > shift && needle[j] == haystack[pos + j] {
-                    j -= 1;
-                }
-                if j <= shift && needle[shift] == haystack[pos + shift] {
-                    return Some(pos);
-                }
-                pos += period;
-                shift = needle.len() - period;
-            }
-        }
-        None
-    }
+    
 
-    #[inline(always)]
-    fn find_large_imp(
-        &self,
-        mut pre: Option<Pre<'_>>,
-        haystack: &[u8],
-        needle: &[u8],
-        shift: usize,
-    ) -> Option<usize> {
-        let mut pos = 0;
-        let last_byte_pos = match needle.len().checked_sub(1) {
-            None => return Some(pos),
-            Some(last_byte) => last_byte,
-        };
-        'outer: while pos + needle.len() <= haystack.len() {
-            if let Some(pre) = pre.as_mut() {
-                if pre.is_effective() {
-                    pos += pre.find(&haystack[pos..])?;
-                    if pos + needle.len() > haystack.len() {
-                        return None;
-                    }
-                }
-            }
 
-            if !self.0.byteset.contains(haystack[pos + last_byte_pos]) {
-                pos += needle.len();
-                continue;
-            }
-            let mut i = self.0.critical_pos;
-            while i < needle.len() && needle[i] == haystack[pos + i] {
-                i += 1;
-            }
-            if i < needle.len() {
-                pos += i - self.0.critical_pos + 1;
-            } else {
-                for j in (0..self.0.critical_pos).rev() {
-                    if needle[j] != haystack[pos + j] {
-                        pos += shift;
-                        continue 'outer;
-                    }
-                }
-                return Some(pos);
-            }
-        }
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl FinderRev {
@@ -290,85 +290,85 @@ impl FinderRev {
 }
 
 
-    #[inline(always)]
-    fn rfind_small_imp(
-        &self,
-        haystack: &[u8],
-        needle: &[u8],
-        period: usize,
-    ) -> Option<usize> {
-        let nlen = needle.len();
-        let mut pos = haystack.len();
-        let mut shift = nlen;
-        let first_byte = match needle.get(0) {
-            None => return Some(pos),
-            Some(&first_byte) => first_byte,
-        };
-        while pos >= nlen {
-            if !self.0.byteset.contains(haystack[pos - nlen]) {
-                pos -= nlen;
-                shift = nlen;
-                continue;
-            }
-            let mut i = cmp::min(self.0.critical_pos, shift);
-            while i > 0 && needle[i - 1] == haystack[pos - nlen + i - 1] {
-                i -= 1;
-            }
-            if i > 0 || first_byte != haystack[pos - nlen] {
-                pos -= self.0.critical_pos - i + 1;
-                shift = nlen;
-            } else {
-                let mut j = self.0.critical_pos;
-                while j < shift && needle[j] == haystack[pos - nlen + j] {
-                    j += 1;
-                }
-                if j >= shift {
-                    return Some(pos - nlen);
-                }
-                pos -= period;
-                shift = period;
-            }
-        }
-        None
-    }
+    
 
-    #[inline(always)]
-    fn rfind_large_imp(
-        &self,
-        haystack: &[u8],
-        needle: &[u8],
-        shift: usize,
-    ) -> Option<usize> {
-        let nlen = needle.len();
-        let mut pos = haystack.len();
-        let first_byte = match needle.get(0) {
-            None => return Some(pos),
-            Some(&first_byte) => first_byte,
-        };
-        while pos >= nlen {
-            if !self.0.byteset.contains(haystack[pos - nlen]) {
-                pos -= nlen;
-                continue;
-            }
-            let mut i = self.0.critical_pos;
-            while i > 0 && needle[i - 1] == haystack[pos - nlen + i - 1] {
-                i -= 1;
-            }
-            if i > 0 || first_byte != haystack[pos - nlen] {
-                pos -= self.0.critical_pos - i + 1;
-            } else {
-                let mut j = self.0.critical_pos;
-                while j < nlen && needle[j] == haystack[pos - nlen + j] {
-                    j += 1;
-                }
-                if j == nlen {
-                    return Some(pos - nlen);
-                }
-                pos -= shift;
-            }
-        }
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A representation of the amount we're allowed to shift by during Two-Way

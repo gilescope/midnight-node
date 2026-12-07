@@ -142,19 +142,19 @@ where
 
 }
 
-    /// Take the next element from the iterator, and set the done
-    /// flag if exhausted. Must not be called after done.
-    #[inline(always)]
-    fn next_element(&mut self) -> Option<I::Item> {
-        debug_assert!(!self.done);
-        match self.iter.next() {
-            None => {
-                self.done = true;
-                None
-            }
-            otherwise => otherwise,
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
 
     #[inline(never)]
     fn step_buffering(&mut self, client: usize) -> Option<I::Item> { unreachable!() 

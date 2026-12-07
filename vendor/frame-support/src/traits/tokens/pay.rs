@@ -23,7 +23,7 @@ use scale_info::TypeInfo;
 use sp_core::TypedGet;
 use sp_runtime::DispatchError;
 
-use super::{fungible, fungibles, Balance, Preservation::Expendable};
+use super::{fungible, fungibles, Balance};
 
 /// Can be implemented by `PayFromAccount` using a `fungible` impl, but can also be implemented with
 /// XCM/Asset and made generic over assets.

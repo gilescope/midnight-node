@@ -23,8 +23,8 @@ use std::io::{BufReader, Read};
 use std::sync::Arc;
 use storage::db::DB;
 use transient_crypto::proofs::{
-    KeyLocation, ParamsProverProvider, Proof, ProofPreimage, ProverKey, ProvingError, Resolver,
-    VerifierKey,
+    KeyLocation, ParamsProverProvider, Proof, ProofPreimage, ProvingError, Resolver
+,
 };
 use transient_crypto::proofs::{ParamsProver, ProvingKeyMaterial, ProvingProvider};
 

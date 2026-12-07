@@ -3,7 +3,7 @@
 #![cfg(feature = "arithmetic")]
 
 use common::Generate;
-use core::ops::{Deref, Mul};
+use core::ops::Deref;
 use group::{Group, GroupEncoding, prime::PrimeCurveAffine};
 use rand_core::{CryptoRng, TryCryptoRng};
 use subtle::{Choice, ConditionallySelectable, ConstantTimeEq, CtOption};

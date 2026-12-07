@@ -42,13 +42,13 @@ use frame_system::{
 	pallet_prelude::{BlockNumberFor, HeaderFor, OriginFor},
 };
 use sp_consensus_beefy::{
-	AncestryHelper, AncestryHelperWeightInfo, AuthorityIndex, BeefyAuthorityId, ConsensusLog,
+	AncestryHelper, AncestryHelperWeightInfo, BeefyAuthorityId, ConsensusLog,
 	DoubleVotingProof, ForkVotingProof, FutureBlockVotingProof, OnNewValidatorSet, ValidatorSet,
 	BEEFY_ENGINE_ID, GENESIS_AUTHORITY_SET_ID,
 };
 use sp_runtime::{
 	generic::DigestItem,
-	traits::{IsMember, Member, One},
+	traits::{Member, One},
 	RuntimeAppPublic,
 };
 use sp_session::{GetSessionNumber, GetValidatorCount};

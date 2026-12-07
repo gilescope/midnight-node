@@ -8,8 +8,8 @@ use core::hash::{
 use wyz::bidi::BidiIterator;
 
 use crate::{
-	devel as dvl,
-	order::BitOrder,
+	
+order::BitOrder,
 	slice::BitSlice,
 	store::BitStore,
 };

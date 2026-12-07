@@ -812,12 +812,12 @@ impl TryAcquireError {
         matches!(self, TryAcquireError::Closed)
     }
 
-    /// Returns `true` if the error was caused by calling `try_acquire` on a
-    /// semaphore with no available permits.
-    #[allow(dead_code)] // may be used later!
-    pub(crate) fn is_no_permits(&self) -> bool {
-        matches!(self, TryAcquireError::NoPermits)
-    }
+    
+
+
+
+
+
 }
 
 impl fmt::Display for TryAcquireError {

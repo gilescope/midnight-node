@@ -17,9 +17,9 @@
 
 //! Traits for encoding data related to pallet's storage items.
 
-use alloc::{collections::btree_set::BTreeSet, vec, vec::Vec};
+use alloc::vec::Vec;
 use codec::{Decode, DecodeWithMemTracking, Encode, FullCodec, MaxEncodedLen};
-use core::{marker::PhantomData, mem, ops::Drop};
+use core::{marker::PhantomData, ops::Drop};
 use frame_support::CloneNoBound;
 use impl_trait_for_tuples::impl_for_tuples;
 use scale_info::TypeInfo;

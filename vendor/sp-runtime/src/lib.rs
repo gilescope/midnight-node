@@ -73,9 +73,9 @@ pub use sp_core::storage::StateVersion;
 pub use sp_core::storage::{Storage, StorageChild};
 
 use sp_core::{
-	crypto::{self, ByteArray, FromEntropy},
+	crypto::{ByteArray, FromEntropy},
 	ecdsa, ed25519,
-	hash::{H256, H512},
+	hash::H512,
 	sr25519,
 };
 

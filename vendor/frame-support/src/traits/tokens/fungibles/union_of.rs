@@ -21,7 +21,7 @@
 
 use frame_support::traits::{
 	tokens::{
-		fungibles, fungibles::imbalance, AssetId, DepositConsequence, Fortitude, Precision,
+		fungibles, AssetId, DepositConsequence, Fortitude, Precision,
 		Preservation, Provenance, Restriction, WithdrawConsequence,
 	},
 	AccountTouch,

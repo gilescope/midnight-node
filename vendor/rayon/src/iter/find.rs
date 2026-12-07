@@ -1,6 +1,6 @@
 use super::plumbing::*;
 use super::*;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::AtomicBool;
 
 pub(super) fn find<I, P>(pi: I, find_op: P) -> Option<I::Item>
 where

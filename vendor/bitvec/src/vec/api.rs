@@ -1,10 +1,10 @@
 //! Port of the `Vec<bool>` inherent API.
 
 use alloc::vec::Vec;
-use core::{
-	mem::ManuallyDrop,
-	ops::RangeBounds,
-};
+use core::
+
+ops::RangeBounds
+;
 
 use tap::Pipe;
 use wyz::{
@@ -17,18 +17,18 @@ use wyz::{
 
 use super::{
 	BitVec,
-	Drain,
-	Splice,
+	Drain
+,
 };
 use crate::{
-	boxed::BitBox,
-	index::BitEnd,
-	mem,
+	boxed::BitBox
+
+,
 	order::BitOrder,
 	ptr::{
 		AddressExt,
-		BitPtr,
-		BitSpan,
+		BitPtr
+,
 	},
 	slice::BitSlice,
 	store::BitStore,

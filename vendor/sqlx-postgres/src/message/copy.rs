@@ -3,7 +3,7 @@ use crate::io::BufMutExt;
 use crate::message::{
     BackendMessage, BackendMessageFormat, FrontendMessage, FrontendMessageFormat,
 };
-use sqlx_core::bytes::{Buf, Bytes};
+use sqlx_core::bytes::Bytes;
 use sqlx_core::Error;
 use std::num::Saturating;
 use std::ops::Deref;

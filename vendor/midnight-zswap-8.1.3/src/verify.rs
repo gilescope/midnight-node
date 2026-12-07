@@ -34,7 +34,7 @@ use transient_crypto::curve::{EmbeddedFr, EmbeddedGroupAffine};
 use transient_crypto::hash::transient_commit;
 use transient_crypto::proofs::PARAMS_VERIFIER;
 #[cfg(feature = "proof-verifying")]
-use transient_crypto::proofs::{ParamsVerifier, VerifierKey};
+use transient_crypto::proofs::VerifierKey;
 use transient_crypto::proofs::{Proof, ProofPreimage};
 #[cfg(any(feature = "proof-verifying", test))]
 use transient_crypto::repr::FieldRepr;

@@ -1,6 +1,6 @@
 //! Non-identity point type.
 
-use core::ops::{Deref, Mul};
+use core::ops::Deref;
 
 use group::{prime::PrimeCurveAffine, Curve, GroupEncoding};
 use rand_core::{CryptoRng, RngCore};

@@ -9,8 +9,8 @@ use crate::{EcParameters, Error, Result};
 use core::fmt;
 use der::{
     
-DecodeValue, EncodeValue, Header, Length, Reader, Sequence,
-    TagNumber, Writer,
+DecodeValue, EncodeValue, Header, Length, Reader, Sequence
+, Writer,
 };
 
 #[cfg(all(feature = "alloc", feature = "zeroize"))]

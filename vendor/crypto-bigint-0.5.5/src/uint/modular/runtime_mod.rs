@@ -7,7 +7,7 @@ use super::{
     Retrieve,
 };
 
-use subtle::{Choice, ConditionallySelectable, ConstantTimeEq, CtOption};
+use subtle::{Choice, ConditionallySelectable, ConstantTimeEq};
 
 /// Additions between residues with a modulus set at runtime
 mod runtime_add;

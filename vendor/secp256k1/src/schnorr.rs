@@ -3,7 +3,7 @@
 //! Support for schnorr signatures.
 //!
 
-use core::{fmt, ptr, str};
+use core::{fmt, str};
 
 #[cfg(feature = "rand")]
 use rand::{CryptoRng, Rng};

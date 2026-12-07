@@ -1,4 +1,4 @@
-use super::{ClassifiedResponse, ClassifyEos, ClassifyResponse};
+use super::{ClassifyEos, ClassifyResponse};
 use http::{HeaderMap, Response};
 use std::fmt;
 

@@ -12,7 +12,7 @@ use crate::{Curve, Error, FieldBytes, Result, ScalarPrimitive};
 use core::fmt::{self, Debug};
 use generic_array::typenum::Unsigned;
 use subtle::{Choice, ConstantTimeEq};
-use zeroize::{Zeroize, ZeroizeOnDrop, Zeroizing};
+use zeroize::{ZeroizeOnDrop, Zeroizing};
 
 #[cfg(feature = "arithmetic")]
 use crate::{rand_core::CryptoRngCore, CurveArithmetic, NonZeroScalar, PublicKey};
@@ -26,7 +26,7 @@ use pem_rfc7468::{self as pem, PemLabel};
 #[cfg(feature = "sec1")]
 use {
     crate::{
-        sec1::{EncodedPoint, ModulusSize, ValidatePublicKey},
+        sec1::{ModulusSize, ValidatePublicKey},
         FieldBytesSize,
     },
     sec1::der,
@@ -38,8 +38,8 @@ use {
         sec1::{FromEncodedPoint, ToEncodedPoint},
         AffinePoint,
     },
-    alloc::vec::Vec,
-    sec1::der::Encode,
+    alloc::vec::Vec
+,
 };
 
 #[cfg(all(feature = "arithmetic", any(feature = "jwk", feature = "pem")))]

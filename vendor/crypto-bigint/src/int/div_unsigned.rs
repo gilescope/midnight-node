@@ -1,7 +1,7 @@
 //! Operations related to dividing an [`Int`] by a [`Uint`].
 use core::ops::{Div, DivAssign, Rem, RemAssign};
 
-use crate::{Choice, Int, NonZero, Uint, Wrapping};
+use crate::{Choice, Int, NonZero, Uint};
 
 /// Checked division operations.
 impl<const LIMBS: usize> Int<LIMBS> {

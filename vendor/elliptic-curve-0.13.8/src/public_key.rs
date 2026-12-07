@@ -1,7 +1,7 @@
 //! Elliptic curve public keys.
 
 use crate::{
-    point::NonIdentity, AffinePoint, CurveArithmetic, Error, NonZeroScalar, ProjectivePoint, Result,
+    point::NonIdentity, AffinePoint, CurveArithmetic, Error, Result,
 };
 use core::fmt::Debug;
 use group::{Curve, Group};
@@ -23,7 +23,7 @@ use {
         FieldBytesSize,
     },
     core::cmp::Ordering,
-    subtle::{Choice, CtOption},
+    subtle::CtOption,
 };
 
 #[cfg(all(feature = "alloc", feature = "pkcs8"))]

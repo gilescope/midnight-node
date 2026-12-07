@@ -126,16 +126,16 @@ mod table {
             b'E', b'F',
         ]);
 
-        /// Encodes single byte as two ASCII chars using the given table.
-        ///
-        /// The function guarantees only returning values from the provided table.
-        #[inline]
-        pub(crate) fn byte_to_hex(&self, byte: u8) -> ArrayString<2> {
-            let left = self.0[usize::from(byte.wrapping_shr(4))];
-            let right = self.0[usize::from(byte & 0x0F)];
+        
 
-            ArrayString::from_byte_string(&[left, right]).expect("Table only contains valid ASCII")
-        }
+
+
+
+
+
+
+
+
     }
 }
 

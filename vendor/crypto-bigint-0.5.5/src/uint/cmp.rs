@@ -79,26 +79,26 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         CtChoice::from_mask(borrow.0)
     }
 
-    /// Returns the ordering between `self` and `rhs` as an i8.
-    /// Values correspond to the Ordering enum:
-    ///   -1 is Less
-    ///   0 is Equal
-    ///   1 is Greater
-    #[inline]
-    pub(crate) const fn ct_cmp(lhs: &Self, rhs: &Self) -> i8 {
-        let mut i = 0;
-        let mut borrow = Limb::ZERO;
-        let mut diff = Limb::ZERO;
+    
 
-        while i < LIMBS {
-            let (w, b) = rhs.limbs[i].sbb(lhs.limbs[i], borrow);
-            diff = diff.bitor(w);
-            borrow = b;
-            i += 1;
-        }
-        let sgn = ((borrow.0 & 2) as i8) - 1;
-        (diff.ct_is_nonzero().to_u8() as i8) * sgn
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Returns the Ordering between `self` and `rhs` in variable time.
     pub const fn cmp_vartime(&self, rhs: &Self) -> Ordering {

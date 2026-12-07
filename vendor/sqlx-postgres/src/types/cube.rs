@@ -2,18 +2,18 @@ use crate::decode::Decode;
 use crate::encode::{Encode, IsNull};
 use crate::error::BoxDynError;
 use crate::types::Type;
-use crate::{PgArgumentBuffer, PgHasArrayType, PgTypeInfo, PgValueFormat, PgValueRef, Postgres};
+use crate::{PgArgumentBuffer, PgTypeInfo, PgValueRef, Postgres};
 use sqlx_core::bytes::Buf;
 use sqlx_core::Error;
 use std::mem;
 use std::str::FromStr;
 
-const BYTE_WIDTH: usize = 8;
 
-/// <https://github.com/postgres/postgres/blob/e3ec9dc1bf4983fcedb6f43c71ea12ee26aefc7a/contrib/cube/cubedata.h#L7>
-const MAX_DIMENSIONS: usize = 100;
 
-const IS_POINT_FLAG: u32 = 1 << 31;
+
+
+
+
 
 // FIXME(breaking): these variants are confusingly named and structured
 // consider changing them or making this an opaque wrapper around `Vec<f64>`
@@ -209,15 +209,11 @@ impl PgCube {
 
 
 impl Header {
-    const PACKED_WIDTH: usize = mem::size_of::<u32>();
+    
 
 
 
-    fn try_write(&self, buff: &mut PgArgumentBuffer) -> Result<(), String> { unreachable!() 
-
-
-
-
+    
 
 
 
@@ -233,7 +229,11 @@ impl Header {
 
 
 
-}
+
+
+
+
+
 
 }
 

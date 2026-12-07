@@ -1,7 +1,7 @@
 //! Limb multiplication
 
 use crate::{
-    Checked, CheckedMul, CtOption, Limb, Mul, MulAssign, MulMod, NonZero, SquareMod, UintRef,
+    Checked, Limb, Mul, MulAssign, NonZero, UintRef,
     Wrapping, WrappingMul,
     primitives::{carrying_mul_add, widening_mul},
 };

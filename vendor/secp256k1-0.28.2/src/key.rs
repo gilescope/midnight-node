@@ -5,7 +5,7 @@
 
 use core::convert::TryFrom;
 use core::ops::{self, BitXor};
-use core::{fmt, ptr, str};
+use core::{fmt, str};
 
 #[cfg(feature = "serde")]
 use serde::ser::SerializeTuple;

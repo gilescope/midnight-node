@@ -83,7 +83,7 @@
 
 use alloc::{
 	boxed::Box,
-	collections::btree_map::{BTreeMap, Entry},
+	collections::btree_map::BTreeMap,
 };
 use core::any::{Any, TypeId};
 

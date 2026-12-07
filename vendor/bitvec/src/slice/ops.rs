@@ -1,11 +1,11 @@
 #![doc = include_str!("../../doc/slice/ops.md")]
 
 use core::ops::{
-	BitAnd,
-	BitAndAssign,
-	BitOr,
-	BitOrAssign,
-	BitXor,
+	
+BitAndAssign
+,
+	BitOrAssign
+,
 	BitXorAssign,
 	Index,
 	IndexMut,

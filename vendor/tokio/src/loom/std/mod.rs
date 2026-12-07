@@ -45,7 +45,7 @@ pub(crate) mod rand {
 }
 
 pub(crate) mod sync {
-    pub(crate) use std::sync::{Arc, Weak};
+    pub(crate) use std::sync::Arc;
 
     // Below, make sure all the feature-influenced types are exported for
     // internal use. Note however that some are not _currently_ named by
@@ -69,15 +69,15 @@ pub(crate) mod sync {
     pub(crate) use crate::loom::std::rwlock::RwLock;
 
     pub(crate) mod atomic {
-        pub(crate) use crate::loom::std::atomic_u16::AtomicU16;
+        
         pub(crate) use crate::loom::std::atomic_u32::AtomicU32;
         pub(crate) use crate::loom::std::atomic_u64::AtomicU64;
         pub(crate) use crate::loom::std::atomic_usize::AtomicUsize;
 
-        pub(crate) use std::sync::atomic::{fence, AtomicBool, AtomicPtr, AtomicU8, Ordering};
+        pub(crate) use std::sync::atomic::{AtomicBool, AtomicPtr, Ordering};
     }
 
-    pub(crate) use super::barrier::Barrier;
+    
 }
 
 pub(crate) mod sys {
@@ -118,7 +118,7 @@ pub(crate) mod thread {
 
     #[allow(unused_imports)]
     pub(crate) use std::thread::{
-        current, panicking, park, park_timeout, sleep, spawn, AccessError, Builder, JoinHandle,
-        LocalKey, Result, Thread, ThreadId,
+        AccessError, Builder, JoinHandle
+,
     };
 }

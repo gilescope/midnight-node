@@ -25,11 +25,11 @@ use super::{
 	BitSliceIndex,
 };
 use crate::{
-	order::{
-		BitOrder,
-		Lsb0,
-		Msb0,
-	},
+	order::
+BitOrder
+
+
+,
 	ptr::{
 		BitPtrRange,
 		BitRef,

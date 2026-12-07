@@ -2,7 +2,7 @@
 
 use super::Uint;
 use crate::{Checked, CheckedSub, CtChoice, Limb, Wrapping, Zero};
-use core::ops::{Sub, SubAssign};
+use core::ops::SubAssign;
 use subtle::CtOption;
 
 impl<const LIMBS: usize> Uint<LIMBS> {

@@ -4,7 +4,7 @@ use super::FixedMontyForm;
 use crate::modular::mul::almost_montgomery_mul;
 use crate::prelude::AmmMultiplier;
 use crate::{
-    MontyMultiplier, Square, SquareAssign, Uint,
+    MontyMultiplier, Square, SquareAssign,
     modular::{
         FixedMontyParams,
         mul::{mul_montgomery_form, square_montgomery_form, square_repeat_montgomery_form},

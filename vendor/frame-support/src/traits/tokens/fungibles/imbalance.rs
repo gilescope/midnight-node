@@ -22,11 +22,11 @@
 
 use super::*;
 use crate::traits::{
-	fungible,
-	misc::{SameOrOther, TryDrop},
+	
+misc::TryDrop,
 	tokens::{
 		imbalance::{
-			Imbalance as ImbalanceT, ImbalanceAccounting, TryMerge, UnsafeConstructorDestructor,
+			ImbalanceAccounting, TryMerge, UnsafeConstructorDestructor,
 			UnsafeManualAccounting,
 		},
 		AssetId, Balance,

@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
     error::{ProtoError, ProtoErrorKind, ProtoResult},
-    rr::{dns_class::DNSClass, Name, RData, RecordData, RecordSet, RecordType},
+    rr::{dns_class::DNSClass, Name, RData, RecordData, RecordType},
     serialize::binary::{BinDecodable, BinDecoder, BinEncodable, BinEncoder, Restrict},
 };
 

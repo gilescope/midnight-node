@@ -7,7 +7,7 @@ use futures_core::stream::BoxStream;
 use sqlx_core::bytes::{BufMut, Bytes};
 
 use crate::connection::PgConnection;
-use crate::error::{Error, Result};
+use crate::error::Result;
 use crate::ext::async_stream::TryAsyncStream;
 use crate::io::AsyncRead;
 use crate::message::{

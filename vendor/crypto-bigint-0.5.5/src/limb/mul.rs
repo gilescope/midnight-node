@@ -1,6 +1,6 @@
 //! Limb multiplication
 
-use crate::{Checked, CheckedMul, Limb, WideWord, Word, Wrapping, Zero};
+use crate::{Checked, Limb, WideWord, Word, Wrapping};
 use core::ops::{Mul, MulAssign};
 use subtle::CtOption;
 

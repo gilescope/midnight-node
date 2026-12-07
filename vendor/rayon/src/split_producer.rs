@@ -2,7 +2,7 @@
 //!
 //! This module is private, so these items are effectively `pub(super)`
 
-use crate::iter::plumbing::{Folder, UnindexedProducer};
+use crate::iter::plumbing::Folder;
 
 /// Common producer for splitting on a predicate.
 pub(super) struct SplitProducer<'p, P, V, const INCL: bool = false> {

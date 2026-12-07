@@ -40,15 +40,15 @@ use frame_support::traits::{Get, KeyOwnerProofSystem};
 use frame_system::pallet_prelude::{BlockNumberFor, HeaderFor};
 use log::{error, info};
 use sp_consensus_beefy::{
-	check_commitment_signature, AncestryHelper, DoubleVotingProof, ForkVotingProof,
-	FutureBlockVotingProof, ValidatorSetId, KEY_TYPE as BEEFY_KEY_TYPE,
+	AncestryHelper, DoubleVotingProof, ForkVotingProof,
+	FutureBlockVotingProof, ValidatorSetId,
 };
 use sp_runtime::{
 	transaction_validity::{
 		InvalidTransaction, TransactionPriority, TransactionSource, TransactionValidity,
 		TransactionValidityError, ValidTransaction,
-	},
-	DispatchError, KeyTypeId, Perbill, RuntimeAppPublic,
+	}
+, Perbill, RuntimeAppPublic,
 };
 use sp_session::{GetSessionNumber, GetValidatorCount};
 use sp_staking::{
@@ -56,7 +56,7 @@ use sp_staking::{
 	SessionIndex,
 };
 
-use super::{Call, Config, Error, Pallet, LOG_TARGET};
+use super::{Call, Config, Pallet, LOG_TARGET};
 
 /// A set of fields which point to the time and type of an offence.
 #[derive(Copy, Clone, PartialOrd, Ord, Eq, PartialEq, Encode, Decode)]

@@ -19,13 +19,13 @@
 //!
 //! See the [`crate::traits::fungibles`] doc for more information about fungibles traits.
 
-use crate::{ensure, traits::tokens::Fortitude};
+use crate::traits::tokens::Fortitude;
 use scale_info::TypeInfo;
-use sp_arithmetic::{
-	traits::{CheckedAdd, CheckedSub},
-	ArithmeticError,
-};
-use sp_runtime::{DispatchResult, TokenError};
+use sp_arithmetic::
+traits::{CheckedAdd, CheckedSub}
+
+;
+use sp_runtime::DispatchResult;
 
 /// Trait for inspecting a fungible asset which can be frozen. Freezing is essentially setting a
 /// minimum balance below which the total balance (inclusive of any funds placed on hold) may not

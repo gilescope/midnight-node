@@ -1,5 +1,5 @@
 use crate::attr::Attribute;
-use crate::expr::{Expr, Index, Member};
+use crate::expr::{Expr, Member};
 use crate::ident::Ident;
 use crate::punctuated::{self, Punctuated};
 use crate::restriction::{FieldMutability, Visibility};

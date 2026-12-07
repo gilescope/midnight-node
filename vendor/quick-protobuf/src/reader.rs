@@ -319,9 +319,7 @@ impl BytesReader {
 
 }
 
-    /// Reads fixed64 (little endian u64)
-    #[cfg_attr(std, inline)]
-    fn read_fixed<M, F: Fn(&[u8]) -> M>(&mut self, bytes: &[u8], len: usize, read: F) -> Result<M> { unreachable!() 
+    
 
 
 
@@ -329,7 +327,9 @@ impl BytesReader {
 
 
 
-}
+
+
+
 
     /// Reads fixed64 (little endian u64)
     #[cfg_attr(std, inline)]

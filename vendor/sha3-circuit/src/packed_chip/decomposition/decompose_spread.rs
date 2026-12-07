@@ -10,10 +10,10 @@ use super::{
     rotation::{get_spread_limb_coefficients, limb_size_tags},
     types::{AssignedDecomposedSpread, DecomposedSpread},
 };
-use crate::packed_chip::{
-    utils::{AssignedSpreadBits, SpreadBits},
-    PackedChip, NUM_FULL_LIMBS, NUM_LIMBS,
-};
+use crate::packed_chip::
+
+PackedChip
+;
 
 impl<F: PrimeField> PackedChip<F> {
 

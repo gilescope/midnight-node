@@ -12,8 +12,8 @@ pub use num_traits::{
 
 use crate::{
     Choice, CtOption, Limb, NonZero, Odd, Reciprocal, UintRef,
-    modular::{MontyParams, Retrieve},
-    primitives::u32_bits,
+    modular::{MontyParams, Retrieve}
+,
 };
 use core::fmt::{self, Debug};
 

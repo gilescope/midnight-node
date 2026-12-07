@@ -19,7 +19,7 @@ pub(crate) use self::parking_lot_impl::*;
 #[cfg(feature = "parking_lot")]
 mod parking_lot_impl {
     pub(crate) use parking_lot::{RwLockReadGuard, RwLockWriteGuard};
-    use std::sync::{LockResult, TryLockError, TryLockResult};
+    use std::sync::{LockResult, TryLockResult};
 
     #[derive(Debug)]
     pub(crate) struct RwLock<T> {
@@ -43,11 +43,11 @@ mod parking_lot_impl {
             Ok(self.inner.read())
         }
 
-        #[inline]
-        #[allow(dead_code)] // may be used later;
-        pub(crate) fn try_read(&self) -> TryLockResult<RwLockReadGuard<'_, T>> { unreachable!() 
+        
 
-}
+
+
+
 
         #[inline]
         pub(crate) fn write(&self) -> LockResult<RwLockWriteGuard<'_, T>> {

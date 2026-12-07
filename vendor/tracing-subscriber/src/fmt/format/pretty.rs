@@ -8,13 +8,13 @@ use crate::{
 use std::fmt;
 use tracing_core::{
     field::{self, Field},
-    Event, Level, Subscriber,
+    Event, Subscriber,
 };
 
 #[cfg(feature = "tracing-log")]
 use tracing_log::NormalizeEvent;
 
-use nu_ansi_term::{Color, Style};
+use nu_ansi_term::Style;
 
 /// An excessively pretty, human-readable event formatter.
 ///

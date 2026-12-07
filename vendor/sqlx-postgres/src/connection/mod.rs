@@ -11,7 +11,7 @@ use crate::error::Error;
 use crate::ext::ustr::UStr;
 use crate::io::StatementId;
 use crate::message::{
-    BackendMessageFormat, Close, Query, ReadyForQuery, ReceivedMessage, Terminate,
+    BackendMessageFormat, Query, ReadyForQuery, ReceivedMessage, Terminate,
     TransactionStatus,
 };
 use crate::statement::PgStatementMetadata;
@@ -116,16 +116,16 @@ impl PgConnection {
         Ok(())
     }
 
-    /// Queue a simple query (not prepared) to execute the next time this connection is used.
-    ///
-    /// Used for rolling back transactions and releasing advisory locks.
-    #[inline(always)]
-    pub(crate) fn queue_simple_query(&mut self, query: &str) -> Result<(), Error> {
-        self.inner.stream.write_msg(Query(query))?;
-        self.inner.pending_ready_for_query_count += 1;
+    
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
 
 }
 

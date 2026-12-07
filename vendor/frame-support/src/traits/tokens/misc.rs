@@ -18,14 +18,14 @@
 //! Miscellaneous types.
 
 use crate::{traits::Contains, TypeInfo};
-use alloc::{vec, vec::Vec};
+use alloc::vec::Vec;
 use codec::{Decode, DecodeWithMemTracking, Encode, FullCodec, HasCompact, MaxEncodedLen};
 use core::fmt::Debug;
 use sp_arithmetic::traits::{AtLeast32BitUnsigned, Zero};
-use sp_runtime::{
-	traits::{Convert, MaybeSerializeDeserialize},
-	ArithmeticError, DispatchError, TokenError,
-};
+use sp_runtime::
+traits::{Convert, MaybeSerializeDeserialize}
+
+;
 
 /// The origin of funds to be used for a deposit operation.
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]

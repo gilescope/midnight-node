@@ -3,9 +3,9 @@
 use super::FixedMontyForm;
 use crate::{
     MultiExponentiateBoundedExp, PowBoundedExp, Uint,
-    modular::pow::{
-        multi_exponentiate_montgomery_form_array, pow_montgomery_form, pow_montgomery_form_amm,
-    },
+    modular::pow::
+pow_montgomery_form
+,
 };
 
 #[cfg(feature = "alloc")]

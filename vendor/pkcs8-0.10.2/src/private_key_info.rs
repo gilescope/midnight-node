@@ -3,8 +3,8 @@
 use crate::{AlgorithmIdentifierRef, Error, Result, Version};
 use core::fmt;
 use der::{
-    asn1::{AnyRef, BitStringRef, ContextSpecific, OctetStringRef},
-    Decode, DecodeValue, Encode, EncodeValue, Header, Length, Reader, Sequence, TagMode, TagNumber,
+    
+Decode, DecodeValue, Encode, EncodeValue, Header, Length, Reader, Sequence, TagNumber,
     Writer,
 };
 
@@ -25,8 +25,8 @@ use der::pem::PemLabel;
 #[cfg(feature = "subtle")]
 use subtle::{Choice, ConstantTimeEq};
 
-/// Context-specific tag number for the public key.
-const PUBLIC_KEY_TAG: TagNumber = TagNumber::N1;
+
+
 
 /// PKCS#8 `PrivateKeyInfo`.
 ///

@@ -29,7 +29,7 @@ use crate::{
 	Never,
 };
 use alloc::{vec, vec::Vec};
-use codec::{Decode, Encode, EncodeLike, FullCodec, MaxEncodedLen, Ref};
+use codec::{Decode, Encode, EncodeLike, FullCodec, MaxEncodedLen};
 use sp_metadata_ir::StorageEntryMetadataIR;
 use sp_runtime::traits::Saturating;
 
@@ -116,8 +116,8 @@ impl<P: CountedStorageNMapInstance, K, V, Q, O, M> MapWrapper
 
 type Counter = super::counted_map::Counter;
 
-type CounterFor<P> =
-	StorageValue<<P as CountedStorageNMapInstance>::CounterPrefix, Counter, ValueQuery>;
+
+
 
 /// On removal logic for updating counter while draining upon some prefix with
 /// [`crate::storage::PrefixIterator`].

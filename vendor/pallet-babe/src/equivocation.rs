@@ -38,21 +38,21 @@ use frame_support::traits::{Get, KeyOwnerProofSystem};
 use frame_system::pallet_prelude::HeaderFor;
 use log::{error, info};
 
-use sp_consensus_babe::{AuthorityId, EquivocationProof, Slot, KEY_TYPE};
-use sp_runtime::{
-	transaction_validity::{
+use sp_consensus_babe::Slot;
+use sp_runtime::
+transaction_validity::{
 		InvalidTransaction, TransactionPriority, TransactionSource, TransactionValidity,
 		TransactionValidityError, ValidTransaction,
-	},
-	DispatchError, KeyTypeId, Perbill,
-};
+	}
+
+;
 use sp_session::{GetSessionNumber, GetValidatorCount};
 use sp_staking::{
 	offence::{Kind, Offence, OffenceReportSystem, ReportOffence},
 	SessionIndex,
 };
 
-use crate::{Call, Config, Error, Pallet, LOG_TARGET};
+use crate::{Call, Config, Pallet, LOG_TARGET};
 
 /// BABE equivocation offence report.
 ///

@@ -18,7 +18,7 @@ use once_cell::sync::Lazy;
 
 use crate::{
     error::{ProtoError, ProtoResult},
-    rr::{RData, RecordData, RecordDataDecodable, RecordType},
+    rr::RecordDataDecodable,
     serialize::binary::{BinDecoder, BinEncodable, BinEncoder, Restrict, RestrictedMath},
 };
 

@@ -19,34 +19,34 @@ use core::{
 };
 
 use tap::Pipe;
-use wyz::{
-	comu::{
+use wyz::
+comu::{
 		Address,
 		Const,
 		Mut,
 		Mutability,
-		NullPtrError,
-		Reference,
-		Referential,
-	},
-	fmt::FmtForward,
-};
+		NullPtrError
+
+,
+	}
+
+;
 
 use super::{
 	BitPtr,
-	BitPtrError,
-	BitPtrRange,
+	BitPtrError
+,
 	MisalignError,
 };
 use crate::{
-	index::{
-		BitEnd,
-		BitIdx,
-	},
-	mem::{
-		bits_of,
-		BitRegister,
-	},
+	index::
+
+BitIdx
+,
+	mem::
+
+BitRegister
+,
 	order::{
 		BitOrder,
 		Lsb0,
@@ -93,16 +93,16 @@ where
 	/// This is always 3 until Rust adds a target architecture whose bytes are
 	/// not 8 bits.
 	pub(crate) const LEN_HEAD_BITS: usize = 3;
-	/// Marks the bits of `.len` that store some of the `.head()` logical field.
-	pub(crate) const LEN_HEAD_MASK: usize = 0b111;
-	/// Marks the bits of `.ptr` that store the `.addr()` logical field.
-	pub(crate) const PTR_ADDR_MASK: usize = !0 << Self::PTR_HEAD_BITS;
-	/// The number of least-significant bits in `.ptr` needed to hold the high
-	/// bits of the head `BitIdx` cursor.
-	pub(crate) const PTR_HEAD_BITS: usize =
-		<T::Mem as BitRegister>::INDX as usize - Self::LEN_HEAD_BITS;
-	/// Marks the bits of `.ptr` that store some of the `.head()` logical field.
-	pub(crate) const PTR_HEAD_MASK: usize = !Self::PTR_ADDR_MASK;
+	
+
+	
+
+	
+
+
+
+	
+
 	/// The inclusive-maximum number of bits that a `BitSpan` can cover. This
 	/// value is therefore one higher than the maximum *index* that can be used
 	/// to select a bit within a span.
@@ -128,26 +128,26 @@ where
 	T: BitStore,
 	O: BitOrder,
 {
-	/// Constructs an empty `BitSpan` at an allocated address.
-	///
-	/// This is used when the region has no contents, but the pointer
-	/// information must be retained and cannot be canonicalized.
-	///
-	/// ## Parameters
-	///
-	/// - `addr`: Some address of a `T` allocation. It must be valid in the
-	///   caller’s memory regime.
-	///
-	/// ## Returns
-	///
-	/// A zero-length `BitSpan` based at `addr`.
-	#[cfg(feature = "alloc")]
-	pub(crate) fn uninhabited(addr: Address<M, T>) -> Self { unreachable!() 
+	
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	/// Creates a new bit-span from its logical components.
 	///
@@ -238,41 +238,7 @@ where
 	O: BitOrder,
 {
 
-	/// Overwrites the data pointer with a new address. This method does not
-	/// perform safety checks on the new pointer.
-	///
-	/// # Parameters
-	///
-	/// - `&mut self`
-	/// - `ptr`: The new address of the `BitSpan`’s domain.
-	///
-	/// # Safety
-	///
-	/// None. The invariants of [`::new`] must be checked at the caller.
-	///
-	/// [`::new`]: Self::new
-	#[cfg(feature = "alloc")]
-	pub(crate) unsafe fn set_address(&mut self, addr: Address<M, T>) { unreachable!() 
-
-
-
-
-}
-
-
-	/// Writes a new `head` value into the pointer, with no other effects.
-	///
-	/// # Parameters
-	///
-	/// - `&mut self`
-	/// - `head`: A new starting index.
-	///
-	/// # Effects
-	///
-	/// `head` is written into the `.head` logical field, without affecting
-	/// `.addr` or `.bits`.
-	#[cfg(feature = "alloc")]
-	pub(crate) unsafe fn set_head(&mut self, head: BitIdx<T::Mem>) { unreachable!() 
+	
 
 
 
@@ -282,7 +248,41 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	/// Gets the number of live bits in the described region.
 	///
@@ -416,13 +416,13 @@ where
 	T: BitStore,
 	O: BitOrder,
 {
-	/// Checks if a requested length can be encoded into the `BitSpan`.
-	///
-	/// This is `len <= Self::REGION_MAX_BITS`.
-	#[cfg(feature = "alloc")]
-	pub(crate) fn len_encodable(len: usize) -> bool { unreachable!() 
+	
 
-}
+
+
+
+
+
 
 }
 

@@ -1,6 +1,6 @@
 use crate::error::Error;
-use crate::{PgConnectOptions, PgSslMode};
-use sqlx_core::percent_encoding::{percent_decode_str, utf8_percent_encode, NON_ALPHANUMERIC};
+use crate::PgConnectOptions;
+use sqlx_core::percent_encoding::percent_decode_str;
 use sqlx_core::Url;
 use std::net::IpAddr;
 use std::str::FromStr;

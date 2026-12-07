@@ -1,15 +1,15 @@
 use crate::{
     decode::Decode,
-    encode::{Encode, IsNull},
+    encode::Encode,
     error::BoxDynError,
     types::Type,
-    {PgArgumentBuffer, PgHasArrayType, PgTypeInfo, PgValueFormat, PgValueRef, Postgres},
+    {PgHasArrayType, PgTypeInfo, PgValueRef, Postgres},
 };
-use byteorder::{BigEndian, ByteOrder};
-use std::{
-    io,
-    ops::{Add, AddAssign, Sub, SubAssign},
-};
+use byteorder::ByteOrder;
+use std::
+
+ops::{Add, AddAssign, Sub, SubAssign}
+;
 
 /// The PostgreSQL [`MONEY`] type stores a currency amount with a fixed fractional
 /// precision. The fractional precision is determined by the database's

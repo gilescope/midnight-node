@@ -15,11 +15,11 @@
 
 use curve25519_dalek::{edwards::CompressedEdwardsY, EdwardsPoint};
 use ff::Field;
-use group::{Group, GroupEncoding};
+use group::GroupEncoding;
 use subtle::{Choice, ConditionallySelectable, ConstantTimeEq, CtOption};
 
 use super::{
-    curve::{Curve25519, CURVE_A, CURVE_D},
+    curve::Curve25519,
     Fp,
 };
 

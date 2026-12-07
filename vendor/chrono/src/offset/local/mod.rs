@@ -13,7 +13,7 @@ use super::fixed::FixedOffset;
 use super::{MappedLocalTime, TimeZone};
 #[allow(deprecated)]
 use crate::Date;
-use crate::naive::{NaiveDate, NaiveDateTime, NaiveTime};
+use crate::naive::{NaiveDate, NaiveDateTime};
 use crate::{DateTime, Utc};
 
 #[cfg(unix)]

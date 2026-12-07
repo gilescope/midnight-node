@@ -24,8 +24,8 @@ use crate::ParseKeyringError;
 use sp_core::sr25519::Signature;
 use sp_core::{
 	hex2array,
-	sr25519::{Pair, Public},
-	ByteArray, Pair as PairT, H256,
+	sr25519::{Pair, Public}
+, H256,
 };
 use sp_runtime::AccountId32;
 

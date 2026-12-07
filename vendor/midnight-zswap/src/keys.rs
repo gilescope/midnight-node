@@ -17,7 +17,7 @@ use core::fmt::Formatter;
 use base_crypto::hash::{PERSISTENT_HASH_BYTES, PersistentHashWriter};
 use base_crypto::repr::MemWrite;
 use coin_structure::coin::{
-    self, Commitment, Info as CoinInfo, Nullifier, QualifiedInfo as QualifiedCoinInfo,
+    self, Info as CoinInfo,
 };
 use coin_structure::transfer::{Recipient, SenderEvidence};
 use rand::{CryptoRng, Rng};

@@ -13,18 +13,18 @@ use wyz::comu::{
 };
 
 use crate::{
-	array::BitArray,
-	devel as dvl,
-	domain::{
-		Domain,
-		PartialElement,
-	},
+	array::BitArray
+,
+	domain::
+
+PartialElement
+,
 	mem::bits_of,
-	order::{
-		BitOrder,
-		Lsb0,
-		Msb0,
-	},
+	order::
+BitOrder
+
+
+,
 	slice::BitSlice,
 	store::BitStore,
 	view::BitViewSized,

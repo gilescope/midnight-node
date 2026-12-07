@@ -24,8 +24,8 @@ use sp_core::{
 	offchain::storage::InMemOffchainStorage as OffchainStorage, H256,
 };
 use sp_runtime::{
-	generic::BlockId,
-	traits::{Block as BlockT, HashingFor, Header as HeaderT, NumberFor},
+	
+traits::{Block as BlockT, HashingFor, Header as HeaderT, NumberFor},
 	Justification, Justifications, StateVersion, Storage,
 };
 use sp_state_machine::{

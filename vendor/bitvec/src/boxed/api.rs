@@ -6,8 +6,8 @@ use tap::Tap;
 
 use super::BitBox;
 use crate::{
-	order::BitOrder,
-	ptr::BitSpan,
+	order::BitOrder
+,
 	slice::BitSlice,
 	store::BitStore,
 	vec::BitVec,

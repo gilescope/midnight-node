@@ -13,7 +13,7 @@
 #[cfg(all(not(feature = "std"), feature = "core-error"))]
 use core::error::Error;
 use core::fmt;
-use core::ops::{Add, AddAssign, Div, Mul, Neg, Sub, SubAssign};
+use core::ops::{Add, AddAssign, Neg, SubAssign};
 use core::time::Duration;
 #[cfg(feature = "std")]
 use std::error::Error;

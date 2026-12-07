@@ -3,7 +3,7 @@ use std::fs::File;
 use std::future::Future;
 #[cfg(feature = "multipart")]
 use std::io::Cursor;
-use std::io::{self, Read};
+use std::io::Read;
 use std::mem::{self, MaybeUninit};
 use std::ptr;
 
@@ -90,22 +90,22 @@ impl Body {
 
 }
 
-    pub(crate) fn into_async(self) -> (Option<Sender>, async_impl::Body, Option<u64>) {
-        match self.kind {
-            Kind::Reader(read, len) => {
-                let (tx, rx) = mpsc::channel(0);
-                let tx = Sender {
-                    body: (read, len),
-                    tx,
-                };
-                (Some(tx), async_impl::Body::stream(rx), len)
-            }
-            Kind::Bytes(chunk) => {
-                let len = chunk.len() as u64;
-                (None, async_impl::Body::reusable(chunk), Some(len))
-            }
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 }
 

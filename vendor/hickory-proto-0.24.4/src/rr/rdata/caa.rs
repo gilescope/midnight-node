@@ -29,7 +29,7 @@ use url::Url;
 
 use crate::{
     error::{ProtoError, ProtoResult},
-    rr::{domain::Name, RData, RecordData, RecordDataDecodable, RecordType},
+    rr::{domain::Name, RecordDataDecodable},
     serialize::binary::*,
 };
 

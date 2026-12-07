@@ -27,15 +27,15 @@ use midnight_proofs::{
 };
 
 use super::types::AssignedKeccakState;
-use crate::{
-    constants::KECCAK_ABSORB_LANES,
-    packed_chip::{
-        
+use crate::
 
-utils::AssignedSpreadBits,
-        PackedChip,
-    },
-};
+packed_chip::
+
+
+
+PackedChip
+
+;
 
 impl<F: PrimeField> PackedChip<F> {
 }

@@ -3,7 +3,7 @@
 //! unless you have need to name one of the iterator types.
 
 use std::collections::VecDeque;
-use std::ops::{Range, RangeBounds};
+use std::ops::Range;
 
 use crate::iter::plumbing::*;
 use crate::iter::*;

@@ -2,7 +2,7 @@ use crate::decode::Decode;
 use crate::encode::{Encode, IsNull};
 use crate::error::BoxDynError;
 use crate::types::Type;
-use crate::{PgArgumentBuffer, PgHasArrayType, PgTypeInfo, PgValueFormat, PgValueRef, Postgres};
+use crate::{PgHasArrayType, PgTypeInfo, PgValueFormat, PgValueRef, Postgres};
 
 impl Type<Postgres> for bool {
     fn type_info() -> PgTypeInfo {

@@ -145,13 +145,13 @@ impl DirectiveSet<StaticDirective> {
     }
 
 
-    pub(crate) fn directives_for_target<'a>(
-        &'a self,
-        target: &'a str,
-    ) -> impl Iterator<Item = &'a StaticDirective> + 'a {
-        self.directives()
-            .filter(move |d| d.cares_about_target(target))
-    }
+    
+
+
+
+
+
+
 }
 
 // === impl StaticDirective ===
@@ -169,7 +169,7 @@ impl StaticDirective {
         }
     }
 
-    pub(in crate::filter) fn cares_about_target(&self, to_check: &str) -> bool { unreachable!() 
+    
 
 
 
@@ -183,7 +183,7 @@ impl StaticDirective {
 
 
 
-}
+
 }
 
 impl Ord for StaticDirective {

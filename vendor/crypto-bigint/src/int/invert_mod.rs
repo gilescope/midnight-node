@@ -1,6 +1,6 @@
 //! Operations related to computing the inverse of an [`Int`] modulo a [`Uint`].
 
-use crate::{CtOption, Int, InvertMod, NonZero, Odd, Uint};
+use crate::{CtOption, Int, InvertMod, NonZero, Uint};
 
 impl<const LIMBS: usize> Int<LIMBS> {
 

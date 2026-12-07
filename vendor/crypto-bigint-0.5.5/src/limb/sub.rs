@@ -1,7 +1,7 @@
 //! Limb subtraction
 
-use crate::{Checked, CheckedSub, Limb, WideWord, Word, Wrapping, Zero};
-use core::ops::{Sub, SubAssign};
+use crate::{Checked, CheckedSub, Limb, WideWord, Word, Wrapping};
+use core::ops::SubAssign;
 use subtle::CtOption;
 
 impl Limb {

@@ -2,7 +2,7 @@ use crate::{
     field::RecordFields,
     fmt::{format, FormatEvent, FormatFields, MakeWriter, TestWriter},
     layer::{self, Context},
-    registry::{self, LookupSpan, SpanRef},
+    registry::{LookupSpan, SpanRef},
 };
 use format::{FmtSpan, TimingDisplay};
 use std::{

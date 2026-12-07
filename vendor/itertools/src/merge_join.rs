@@ -5,9 +5,9 @@ use std::marker::PhantomData;
 
 use either::Either;
 
-use super::adaptors::{put_back, PutBack};
+use super::adaptors::PutBack;
 use crate::either_or_both::EitherOrBoth;
-use crate::size_hint::{self, SizeHint};
+use crate::size_hint::SizeHint;
 #[cfg(doc)]
 use crate::Itertools;
 

@@ -1,6 +1,6 @@
 //! Limb comparisons
 
-use crate::{Choice, CtAssign, CtEq, CtGt, CtLt, Limb, word};
+use crate::{Choice, Limb, word};
 use core::cmp::Ordering;
 
 impl Limb {

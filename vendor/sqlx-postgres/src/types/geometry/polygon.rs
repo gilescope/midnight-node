@@ -2,13 +2,13 @@ use crate::decode::Decode;
 use crate::encode::{Encode, IsNull};
 use crate::error::BoxDynError;
 use crate::types::{PgPoint, Type};
-use crate::{PgArgumentBuffer, PgHasArrayType, PgTypeInfo, PgValueFormat, PgValueRef, Postgres};
+use crate::{PgArgumentBuffer, PgTypeInfo, PgValueRef, Postgres};
 use sqlx_core::bytes::Buf;
 use sqlx_core::Error;
 use std::mem;
 use std::str::FromStr;
 
-const BYTE_WIDTH: usize = mem::size_of::<f64>();
+
 
 /// ## Postgres Geometric Polygon type
 ///
@@ -153,15 +153,11 @@ impl PgPolygon {
 }
 
 impl Header {
-    const HEADER_WIDTH: usize = mem::size_of::<i8>() + mem::size_of::<i32>();
+    
 
 
 
-    fn try_write(&self, buff: &mut PgArgumentBuffer) -> Result<(), String> { unreachable!() 
-
-
-
-
+    
 
 
 
@@ -169,7 +165,11 @@ impl Header {
 
 
 
-}
+
+
+
+
+
 }
 
 

@@ -2,8 +2,8 @@ use ff::PrimeField;
 use midnight_proofs::{circuit::Region, plonk::Error};
 
 use self::types::AssignedKeccakState;
-use super::{utils::AssignedSpreadBits, PackedChip};
-use crate::constants::{KECCAK_ABSORB_LANES, KECCAK_NUM_LANES, KECCAK_NUM_ROUNDS, KECCAK_WIDTH};
+use super::PackedChip;
+use crate::constants::{KECCAK_NUM_LANES, KECCAK_NUM_ROUNDS, KECCAK_WIDTH};
 
 // mod compute_chi_iota;
 mod compute_chi;

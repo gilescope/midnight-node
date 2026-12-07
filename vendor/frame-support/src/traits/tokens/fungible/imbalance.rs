@@ -24,13 +24,13 @@ use super::{super::Imbalance as ImbalanceT, Balanced, *};
 use crate::{
 	pallet_prelude::{Decode, DecodeWithMemTracking, Encode, MaxEncodedLen, TypeInfo},
 	traits::{
-		fungibles,
-		misc::{SameOrOther, TryDrop},
+		
+misc::{SameOrOther, TryDrop},
 		tokens::{
 			imbalance::{
 				ImbalanceAccounting, TryMerge, UnsafeConstructorDestructor, UnsafeManualAccounting,
-			},
-			AssetId, Balance,
+			}
+, Balance,
 		},
 	},
 };

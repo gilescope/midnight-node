@@ -76,13 +76,13 @@ impl PgNumericSign {
 }
 
 impl PgNumeric {
-    /// Equivalent value of `0::numeric`.
-    pub const ZERO: Self = PgNumeric::Number {
-        sign: PgNumericSign::Positive,
-        digits: vec![],
-        weight: 0,
-        scale: 0,
-    };
+    
+
+
+
+
+
+
 
     pub(crate) fn is_valid_digit(digit: i16) -> bool {
         (0..10_000).contains(&digit)

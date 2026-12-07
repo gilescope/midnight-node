@@ -1,4 +1,4 @@
-use core::mem::{self, MaybeUninit};
+use core::mem::MaybeUninit;
 
 /// An array of at most `N` elements.
 struct ArrayBuilder<T, const N: usize> {

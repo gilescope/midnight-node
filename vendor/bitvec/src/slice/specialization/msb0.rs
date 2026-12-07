@@ -14,10 +14,10 @@ use super::{
 	WORD_BITS,
 };
 use crate::{
-	domain::Domain,
-	field::BitField,
-	mem::bits_of,
-	order::Msb0,
+	
+
+
+order::Msb0,
 	slice::BitSlice,
 	store::BitStore,
 };

@@ -3,7 +3,7 @@ use std::task::{self, Poll};
 use std::{fmt, io};
 
 use hyper_util::rt::TokioIo;
-use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
+use tokio::io::AsyncWrite;
 
 /// An upgraded HTTP connection.
 pub struct Upgraded {

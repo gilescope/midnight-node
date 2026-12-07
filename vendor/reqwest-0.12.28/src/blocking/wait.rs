@@ -1,7 +1,7 @@
 use std::future::Future;
 use std::sync::Arc;
 use std::task::{Context, Poll, Wake, Waker};
-use std::thread::{self, Thread};
+use std::thread::Thread;
 use std::time::Duration;
 
 use tokio::time::Instant;

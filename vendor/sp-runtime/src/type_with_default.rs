@@ -18,17 +18,17 @@
 //! Provides a type that wraps another type and provides a default value.
 
 use crate::traits::{Bounded, One, Zero};
-use codec::{Compact, CompactAs, Decode, DecodeWithMemTracking, Encode, HasCompact, MaxEncodedLen};
+use codec::{Compact, Decode, DecodeWithMemTracking, Encode, MaxEncodedLen};
 use core::{
 	fmt::Display,
 	marker::PhantomData,
 	ops::{
-		Add, AddAssign, BitAnd, BitOr, BitXor, Deref, Div, DivAssign, Mul, MulAssign, Not, Rem,
-		RemAssign, Shl, Shr, Sub, SubAssign,
+		Add, AddAssign, BitAnd, BitOr, BitXor, Deref, Div, Mul, MulAssign, Not, Rem
+, Shl, Shr, Sub, SubAssign,
 	},
 };
 use num_traits::{
-	CheckedAdd, CheckedDiv, CheckedMul, CheckedNeg, CheckedRem, CheckedShl, CheckedShr, CheckedSub,
+	CheckedAdd, CheckedDiv, CheckedMul, CheckedSub,
 	Num, NumCast, PrimInt, Saturating, ToPrimitive,
 };
 use scale_info::{StaticTypeInfo, TypeInfo};

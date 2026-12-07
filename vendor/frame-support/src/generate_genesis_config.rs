@@ -19,7 +19,7 @@
 
 use serde_json::Value;
 extern crate alloc;
-use alloc::{borrow::Cow, format, string::String};
+use alloc::{borrow::Cow, string::String};
 
 /// Represents the initialization method of a field within a struct.
 ///

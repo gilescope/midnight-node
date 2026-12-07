@@ -1,6 +1,6 @@
 //! Limb negation
 
-use crate::{Limb, NegMod, NonZero, WrappingNeg};
+use crate::{Limb, WrappingNeg};
 
 impl Limb {
     /// Perform wrapping negation.

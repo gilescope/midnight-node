@@ -1,5 +1,5 @@
 use crate::arch::all::{
-    packedpair::{HeuristicFrequencyRank, Pair},
+    packedpair::HeuristicFrequencyRank,
     rabinkarp, twoway,
 };
 

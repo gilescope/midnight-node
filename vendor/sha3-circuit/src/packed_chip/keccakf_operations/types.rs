@@ -5,7 +5,7 @@ use ff::PrimeField;
 use midnight_proofs::circuit::Value;
 
 use crate::{
-    constants::{KECCAK_ABSORB_LANES, KECCAK_NUM_LANES, KECCAK_WIDTH},
+    constants::KECCAK_WIDTH,
     packed_chip::utils::{AssignedSpreadBits, SpreadBits},
 };
 

@@ -26,11 +26,11 @@ use crate::{
 		},
 		StorageAppend, StorageDecodeLength, StorageTryAppend,
 	},
-	traits::{Get, GetDefault, StorageInfo, StorageInfoTrait, StorageInstance},
-	Never,
+	traits::{Get, GetDefault, StorageInfo, StorageInfoTrait, StorageInstance}
+,
 };
 use alloc::{vec, vec::Vec};
-use codec::{Decode, Encode, EncodeLike, FullCodec, MaxEncodedLen, Ref};
+use codec::{Decode, Encode, EncodeLike, FullCodec, MaxEncodedLen};
 use sp_io::MultiRemovalResults;
 use sp_metadata_ir::StorageEntryMetadataIR;
 use sp_runtime::traits::Saturating;
@@ -122,8 +122,8 @@ impl<P: CountedStorageMapInstance, H, K, V, Q, O, M> MapWrapper
 /// The numeric counter type.
 pub type Counter = u32;
 
-type CounterFor<P> =
-	StorageValue<<P as CountedStorageMapInstance>::CounterPrefix, Counter, ValueQuery>;
+
+
 
 /// On removal logic for updating counter while draining upon some prefix with
 /// [`crate::storage::PrefixIterator`].

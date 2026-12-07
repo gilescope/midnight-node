@@ -39,9 +39,9 @@ use crate::{
 	},
 };
 use sp_arithmetic::traits::{CheckedAdd, CheckedSub, One};
-use sp_runtime::{traits::Saturating, ArithmeticError, DispatchError, TokenError};
+use sp_runtime::{traits::Saturating, DispatchError};
 
-use super::{Credit, Debt, HandleImbalanceDrop, Imbalance};
+use super::{Credit, Debt, HandleImbalanceDrop};
 
 /// Trait for providing balance-inspection access to a set of named fungible assets.
 pub trait Inspect<AccountId>: Sized {

@@ -17,7 +17,7 @@
 
 //! Migrations for the AURA pallet.
 
-use frame_support::{pallet_prelude::*, traits::Get};
+use frame_support::traits::Get;
 
 struct __LastTimestamp<T>(core::marker::PhantomData<T>);
 

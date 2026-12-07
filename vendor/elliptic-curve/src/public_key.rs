@@ -1,7 +1,7 @@
 //! Elliptic curve public keys.
 
 use crate::{
-    AffinePoint, CurveArithmetic, CurveGroup, Error, NonZeroScalar, ProjectivePoint, Result,
+    AffinePoint, CurveArithmetic, CurveGroup, Error, ProjectivePoint, Result,
     SecretKey, point::NonIdentity,
 };
 use core::fmt::Debug;

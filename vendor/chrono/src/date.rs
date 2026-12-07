@@ -8,7 +8,7 @@
 use core::borrow::Borrow;
 use core::cmp::Ordering;
 use core::ops::{Add, AddAssign, Sub, SubAssign};
-use core::{fmt, hash};
+use core::fmt;
 
 #[cfg(feature = "rkyv")]
 use rkyv::{Archive, Deserialize, Serialize};
@@ -17,7 +17,7 @@ use rkyv::{Archive, Deserialize, Serialize};
 use crate::format::Locale;
 #[cfg(feature = "alloc")]
 use crate::format::{DelayedFormat, Item, StrftimeItems};
-use crate::naive::{IsoWeek, NaiveDate, NaiveTime};
+use crate::naive::NaiveDate;
 use crate::offset::{TimeZone, Utc};
 use crate::{DateTime, Datelike, TimeDelta, Weekday};
 

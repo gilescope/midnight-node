@@ -11,7 +11,7 @@ pub struct BuildPhase<T, B> {
     pub(crate) swarm_config: libp2p_swarm::Config,
 }
 
-const CONNECTION_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
+
 
 impl<Provider, T: AuthenticatedMultiplexedTransport, B: libp2p_swarm::NetworkBehaviour>
     SwarmBuilder<Provider, BuildPhase<T, B>>

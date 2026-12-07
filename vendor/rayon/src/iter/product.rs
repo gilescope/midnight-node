@@ -1,13 +1,13 @@
 use super::plumbing::*;
 use super::ParallelIterator;
 
-use std::iter::{self, Product};
+use std::iter::Product;
 use std::marker::PhantomData;
 
 
-fn mul<T: Product>(left: T, right: T) -> T { unreachable!() 
 
-}
+
+
 
 struct ProductConsumer<P: Send> {
     _marker: PhantomData<*const P>,

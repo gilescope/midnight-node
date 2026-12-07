@@ -14,10 +14,10 @@ use core::{
 };
 
 use tap::Pipe;
-use wyz::comu::{
-	Const,
-	Mut,
-};
+use wyz::comu::
+
+Mut
+;
 
 pub use self::iter::{
 	Drain,
@@ -25,18 +25,18 @@ pub use self::iter::{
 };
 pub use crate::boxed::IntoIter;
 use crate::{
-	boxed::BitBox,
-	index::BitIdx,
-	mem::bits_of,
-	order::{
+	
+
+
+order::{
 		BitOrder,
 		Lsb0,
 	},
 	ptr::{
-		AddressExt,
-		BitPtr,
-		BitSpan,
-		BitSpanError,
+		AddressExt
+,
+		BitSpan
+,
 	},
 	slice::BitSlice,
 	store::BitStore,

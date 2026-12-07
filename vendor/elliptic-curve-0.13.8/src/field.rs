@@ -1,10 +1,10 @@
 //! Field elements.
 
 use crate::{
-    bigint::{ArrayEncoding, ByteArray, Integer},
+    bigint::{ArrayEncoding, Integer},
     Curve,
 };
-use generic_array::{typenum::Unsigned, GenericArray};
+use generic_array::GenericArray;
 
 /// Size of serialized field elements of this elliptic curve.
 pub type FieldBytesSize<C> = <C as Curve>::FieldBytesSize;

@@ -9,7 +9,7 @@ use libp2p_core::Transport;
     all(not(target_arch = "wasm32"), feature = "websocket"),
     feature = "relay"
 ))]
-use libp2p_core::{InboundUpgrade, Negotiated, OutboundUpgrade, UpgradeInfo};
+use libp2p_core::{Negotiated, UpgradeInfo};
 #[cfg(any(
     all(not(target_arch = "wasm32"), feature = "websocket"),
     feature = "relay"

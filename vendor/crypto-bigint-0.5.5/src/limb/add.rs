@@ -1,6 +1,6 @@
 //! Limb addition
 
-use crate::{Checked, CheckedAdd, Limb, WideWord, Word, Wrapping, Zero};
+use crate::{Checked, CheckedAdd, Limb, WideWord, Word, Wrapping};
 use core::ops::{Add, AddAssign};
 use subtle::CtOption;
 

@@ -10,8 +10,8 @@ use std::io::{
 
 use super::BitField;
 use crate::{
-	mem::bits_of,
-	order::BitOrder,
+	
+order::BitOrder,
 	slice::BitSlice,
 	store::BitStore,
 	vec::BitVec,

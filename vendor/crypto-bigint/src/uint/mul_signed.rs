@@ -1,4 +1,4 @@
-use crate::{Choice, Concat, CtOption, Int, Uint};
+use crate::{Choice, Concat, Int, Uint};
 
 impl<const LIMBS: usize> Uint<LIMBS> {
     /// Compute "wide" multiplication between an [`Uint`] and [`Int`] as 3-tuple `(lo, hi, negate)`.

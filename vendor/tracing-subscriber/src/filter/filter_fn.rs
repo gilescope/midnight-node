@@ -2,7 +2,7 @@ use crate::{
     filter::LevelFilter,
     layer::{Context, Layer},
 };
-use core::{any::type_name, fmt, marker::PhantomData};
+use core::{fmt, marker::PhantomData};
 use tracing_core::{Interest, Metadata, Subscriber};
 
 /// A filter implemented by a closure or function pointer that

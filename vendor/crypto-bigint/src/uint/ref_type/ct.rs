@@ -1,7 +1,7 @@
 //! Constant-time support: impls of `Ct*` traits and constant-time `const fn` operations.
 
 use super::UintRef;
-use crate::{Choice, CtAssign, CtEq, CtLt};
+use crate::{Choice, CtEq, CtLt};
 
 
 impl<Rhs: AsRef<UintRef> + ?Sized> CtEq<Rhs> for UintRef {

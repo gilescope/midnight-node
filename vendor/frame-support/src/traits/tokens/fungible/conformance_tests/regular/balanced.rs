@@ -17,12 +17,12 @@
 
 use crate::traits::{
 	fungible::{Balanced, Inspect},
-	tokens::{imbalance::Imbalance as ImbalanceT, Fortitude, Precision, Preservation},
+	tokens::imbalance::Imbalance as ImbalanceT,
 };
 use core::fmt::Debug;
 use frame_support::traits::tokens::fungible::imbalance::{Credit, Debt};
-use sp_arithmetic::{traits::AtLeast8BitUnsigned, ArithmeticError};
-use sp_runtime::{traits::Bounded, TokenError};
+use sp_arithmetic::traits::AtLeast8BitUnsigned;
+use sp_runtime::traits::Bounded;
 
 
 

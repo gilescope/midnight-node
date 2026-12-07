@@ -19,7 +19,7 @@
 
 use super::unhashed;
 use alloc::vec::Vec;
-use codec::{Decode, Encode};
+use codec::Decode;
 
 /// Return the value of the item in storage under `key`, or `None` if there is no explicit entry.
 pub fn get<T, HashFn, R>(hash: &HashFn, key: &[u8]) -> Option<T>

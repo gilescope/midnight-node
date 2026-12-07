@@ -1,14 +1,14 @@
 //! Non-zero scalar type.
 
 use crate::{
-    ops::{Invert, Reduce, ReduceNonZero},
-    scalar::IsHigh,
-    CurveArithmetic, Error, FieldBytes, PrimeCurve, Scalar, ScalarPrimitive, SecretKey,
+    ops::Invert
+,
+    CurveArithmetic, Error, FieldBytes, Scalar, ScalarPrimitive, SecretKey,
 };
 use base16ct::HexDisplay;
 use core::{
     fmt,
-    ops::{Deref, Mul, Neg},
+    ops::{Deref, Neg},
     str,
 };
 use crypto_bigint::{ArrayEncoding, Integer};

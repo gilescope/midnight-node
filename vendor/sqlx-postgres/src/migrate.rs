@@ -6,7 +6,7 @@ use futures_core::future::BoxFuture;
 
 pub(crate) use sqlx_core::migrate::MigrateError;
 pub(crate) use sqlx_core::migrate::{AppliedMigration, Migration};
-pub(crate) use sqlx_core::migrate::{Migrate, MigrateDatabase};
+pub(crate) use sqlx_core::migrate::Migrate;
 
 use crate::connection::{ConnectOptions, Connection};
 use crate::error::Error;
@@ -14,7 +14,7 @@ use crate::executor::Executor;
 use crate::query::query;
 use crate::query_as::query_as;
 use crate::query_scalar::query_scalar;
-use crate::{PgConnectOptions, PgConnection, Postgres};
+use crate::PgConnection;
 
 
 

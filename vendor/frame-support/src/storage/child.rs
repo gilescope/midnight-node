@@ -22,7 +22,7 @@
 // of null length parent storage key).
 
 use alloc::vec::Vec;
-use codec::{Codec, Decode, Encode};
+use codec::Decode;
 pub use sp_core::storage::{ChildInfo, ChildType, StateVersion};
 pub use sp_io::{KillStorageResult, MultiRemovalResults};
 

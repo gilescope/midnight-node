@@ -14,8 +14,8 @@
 use crate::ZSWAP_TREE_HEIGHT;
 use crate::error::MalformedOffer;
 use coin_structure::coin::{
-    Commitment, Info as CoinInfo, Nullifier, PublicKey as CoinPublicKey, ShieldedTokenType,
-    TokenType, UnshieldedTokenType,
+    Commitment, Info as CoinInfo, Nullifier, PublicKey as CoinPublicKey, ShieldedTokenType
+,
 };
 use coin_structure::contract::ContractAddress;
 use derive_where::derive_where;
@@ -29,7 +29,7 @@ use std::ops::{Add, Sub};
 use std::sync::Arc;
 use storage::Storable;
 use storage::arena::Sp;
-use storage::arena::{ArenaHash, ArenaKey};
+use storage::arena::ArenaKey;
 use storage::db::DB;
 #[cfg(test)]
 use storage::db::InMemoryDB;
@@ -40,7 +40,7 @@ use transient_crypto::curve::{EmbeddedGroupAffine, Fr};
 use transient_crypto::encryption;
 use transient_crypto::merkle_tree::{MerkleTree, MerkleTreeDigest};
 use transient_crypto::proofs::ProofPreimage;
-use transient_crypto::repr::{FieldRepr, FromFieldRepr};
+use transient_crypto::repr::FromFieldRepr;
 
 macro_rules! exptfile {
     ($name:literal, $desc:literal) => {

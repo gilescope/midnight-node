@@ -21,7 +21,7 @@ use crate::dispatch::{DispatchResult, Parameter};
 use alloc::{vec, vec::Vec};
 use codec::{CompactLen, Decode, DecodeLimit, Encode, EncodeLike, Input, MaxEncodedLen};
 use impl_trait_for_tuples::impl_for_tuples;
-use scale_info::{build::Fields, meta_type, Path, Type, TypeInfo, TypeParameter};
+use scale_info::{Type, TypeInfo};
 use sp_arithmetic::traits::{CheckedAdd, CheckedMul, CheckedSub, One, Saturating};
 use sp_core::bounded::bounded_vec::TruncateFrom;
 

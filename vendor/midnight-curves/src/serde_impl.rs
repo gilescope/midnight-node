@@ -11,7 +11,7 @@ use crate::bls12_381::{
     Fp, Fp12, Fp2, Fp6, Fq, G1Affine, G1Projective, G2Affine, G2Projective, Gt, MillerLoopResult,
 };
 
-const ERR_CODE: &str = "deserialized bytes don't encode a group element";
+
 
 impl Serialize for G1Projective {
     fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 

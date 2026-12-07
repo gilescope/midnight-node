@@ -2,7 +2,7 @@
 
 use super::{ConstMontyForm, ConstMontyParams};
 use crate::{Choice, CtAssign, CtEq};
-use ctutils::{CtAssignSlice, CtEqSlice, CtGt, CtLt, CtSelectUsingCtAssign};
+use ctutils::{CtAssignSlice, CtEqSlice, CtLt, CtSelectUsingCtAssign};
 
 #[cfg(feature = "subtle")]
 use crate::CtSelect;

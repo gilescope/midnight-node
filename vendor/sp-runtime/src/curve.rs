@@ -17,10 +17,10 @@
 
 //! Provides some utilities to define a piecewise linear function.
 
-use crate::{
-	traits::{AtLeast32BitUnsigned, SaturatedConversion},
-	Perbill,
-};
+use crate::
+
+Perbill
+;
 use core::ops::Sub;
 use scale_info::TypeInfo;
 

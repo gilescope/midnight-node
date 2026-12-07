@@ -2,7 +2,7 @@ use std::convert::TryFrom;
 use std::fmt;
 use std::time::Duration;
 
-use http::{request::Parts, Request as HttpRequest, Version};
+use http::{Request as HttpRequest, Version};
 use serde::Serialize;
 #[cfg(feature = "json")]
 use serde_json;
@@ -69,20 +69,20 @@ impl Request {
 
 
 
-    pub(crate) fn into_async(self) -> (async_impl::Request, Option<body::Sender>) {
-        use crate::header::CONTENT_LENGTH;
+    
 
-        let mut req_async = self.inner;
-        let body = self.body.and_then(|body| {
-            let (tx, body, len) = body.into_async();
-            if let Some(len) = len {
-                req_async.headers_mut().insert(CONTENT_LENGTH, len.into());
-            }
-            *req_async.body_mut() = Some(body);
-            tx
-        });
-        (req_async, body)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl RequestBuilder {

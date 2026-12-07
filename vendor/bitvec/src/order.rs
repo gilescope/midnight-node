@@ -8,10 +8,10 @@ use crate::{
 		BitPos,
 		BitSel,
 	},
-	mem::{
-		bits_of,
-		BitRegister,
-	},
+	mem::
+
+BitRegister
+,
 };
 
 #[doc = include_str!("../doc/order/BitOrder.md")]

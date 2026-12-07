@@ -180,7 +180,7 @@ impl PgAdvisoryLock {
 impl PgAdvisoryLockKey {
 }
 
-const NONE_ERR: &str = "BUG: PgAdvisoryLockGuard.conn taken";
+
 
 impl<'lock, C: AsMut<PgConnection>> PgAdvisoryLockGuard<'lock, C> {
     fn new(lock: &'lock PgAdvisoryLock, conn: C) -> Self { unreachable!() 

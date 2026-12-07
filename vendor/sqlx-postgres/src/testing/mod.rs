@@ -11,14 +11,14 @@ use sqlx_core::query_scalar::query_scalar;
 
 use crate::error::Error;
 use crate::executor::Executor;
-use crate::pool::{Pool, PoolOptions};
+use crate::pool::Pool;
 use crate::query::query;
-use crate::{PgConnectOptions, PgConnection, Postgres};
+use crate::Postgres;
 
 pub(crate) use sqlx_core::testing::*;
 
 // Using a blocking `OnceCell` here because the critical sections are short.
-static MASTER_POOL: OnceCell<Pool<Postgres>> = OnceCell::new();
+
 // Automatically delete any databases created before the start of the test binary.
 
 

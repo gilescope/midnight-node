@@ -1,4 +1,4 @@
-use tracing_core::{metadata::Metadata, span, subscriber::Subscriber, Event};
+use tracing_core::{span, subscriber::Subscriber};
 
 use crate::registry::{self, LookupSpan, SpanRef};
 
@@ -193,25 +193,25 @@ where
 
 }
 
-    #[cfg(all(feature = "registry", feature = "std"))]
-    pub(crate) fn if_enabled_for(self, span: &span::Id, filter: FilterId) -> Option<Self>
-    where
-        S: for<'lookup> LookupSpan<'lookup>,
-    { unreachable!() 
+    
 
 
 
 
 
-}
 
-    #[cfg(all(feature = "registry", feature = "std"))]
-    fn is_enabled_inner(&self, span: &span::Id, filter: FilterId) -> Option<bool>
-    where
-        S: for<'lookup> LookupSpan<'lookup>,
-    { unreachable!() 
 
-}
+
+
+
+
+    
+
+
+
+
+
+
 }
 
 impl<S> Context<'_, S> {

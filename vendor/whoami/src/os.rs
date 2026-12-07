@@ -47,8 +47,8 @@
 mod target;
 
 use std::{
-    env::{self, VarError},
-    ffi::OsString,
+    
+ffi::OsString,
     io::{Error, ErrorKind},
 };
 

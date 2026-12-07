@@ -24,8 +24,8 @@ use proc_macro2::{TokenStream, TokenTree};
 use quote::ToTokens;
 use std::iter::once;
 use syn::{
-	parse::{Parse, ParseStream, Result},
-	visit::{self, Visit},
+	parse::{Parse, ParseStream, Result}
+,
 	Ident,
 };
 

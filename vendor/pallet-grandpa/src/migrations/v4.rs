@@ -16,10 +16,10 @@
 // limitations under the License.
 
 use crate::LOG_TARGET;
-use frame_support::{
-	traits::{Get, StorageVersion},
-	weights::Weight,
-};
+use frame_support::
+
+weights::Weight
+;
 use sp_io::hashing::twox_128;
 
 /// The old prefix.

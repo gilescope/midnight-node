@@ -217,15 +217,15 @@ where
     move |val| make_hash::<Q, S>(hash_builder, &val.0)
 }
 
-/// Ensures that a single closure type across uses of this which, in turn prevents multiple
-/// instances of any functions like RawTable::reserve from being generated
-#[cfg_attr(feature = "inline-more", inline)]
-fn equivalent_key<Q, K, V>(k: &Q) -> impl Fn(&(K, V)) -> bool + '_
-where
-    Q: ?Sized + Equivalent<K>,
-{
-    move |x| k.equivalent(&x.0)
-}
+
+
+
+
+
+
+
+
+
 
 /// Ensures that a single closure type across uses of this which, in turn prevents multiple
 /// instances of any functions like RawTable::reserve from being generated

@@ -19,7 +19,7 @@ use tracing::warn;
 
 use crate::{
     error::{ProtoError, ProtoErrorKind, ProtoResult},
-    rr::{RData, RecordData, RecordDataDecodable, RecordType},
+    rr::RecordDataDecodable,
     serialize::binary::{BinDecodable, BinDecoder, BinEncodable, BinEncoder, Restrict},
 };
 

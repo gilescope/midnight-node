@@ -696,8 +696,8 @@ impl UtcDateTime {
     }
 }
 
-/// Number of nanoseconds in one second
-const NANOSECONDS_PER_SECOND: u32 = 1_000_000_000;
+
+
 /// Number of seconds in one minute
 const SECONDS_PER_MINUTE: i64 = 60;
 /// Number of seconds in one hour

@@ -23,7 +23,7 @@ use crate::{
     error::{ProtoError, ProtoResult},
     rr::{
         rdata::{A, AAAA},
-        Name, RData, RecordData, RecordDataDecodable, RecordType,
+        Name, RecordDataDecodable,
     },
     serialize::binary::{
         BinDecodable, BinDecoder, BinEncodable, BinEncoder, Restrict, RestrictedMath,

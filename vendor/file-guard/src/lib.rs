@@ -115,11 +115,11 @@
 
 use std::fs::File;
 use std::io::ErrorKind;
-use std::ops::{Deref, DerefMut, Range};
+use std::ops::{Deref, DerefMut};
 use std::{fmt, io};
 
 pub mod os;
-use self::os::{raw_file_downgrade, raw_file_lock};
+use self::os::raw_file_lock;
 
 /// The type of a lock operation.
 ///

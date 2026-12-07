@@ -12,7 +12,7 @@ use universal_hash::{
     KeyInit, Reset,
 };
 
-use crate::{Block, Key};
+use crate::Key;
 
 /// **POLYVAL**: GHASH-like universal hash over GF(2^128).
 #[derive(Clone)]

@@ -11,10 +11,10 @@ use midnight_proofs::{
 };
 
 use super::{types::AssignedKeccakState, LAST_IOTA_OFFSET};
-use crate::{
-    constants::{KECCAK_LANE_SIZE, KECCAK_NUM_ROUNDS, ROUND_CST},
-    packed_chip::{bootstrap::assign_bootstrap::BPart, utils::SpreadBits, PackedChip},
-};
+use crate::
+
+packed_chip::PackedChip
+;
 
 impl<F: PrimeField> PackedChip<F> {
 }

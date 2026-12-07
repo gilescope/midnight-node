@@ -1,10 +1,10 @@
 use std::marker::PhantomData;
 
 use ff::PrimeField;
-use midnight_proofs::{
-    circuit::{Chip, Layouter, Value},
-    plonk::Error,
-};
+use midnight_proofs::
+circuit::Chip
+
+;
 
 use crate::{
     instructions::Keccackf1600Instructions, packed_chip::PackedChip,

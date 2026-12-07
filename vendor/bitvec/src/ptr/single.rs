@@ -45,10 +45,10 @@ use super::{
 	MisalignError,
 };
 use crate::{
-	access::BitAccess,
-	devel as dvl,
-	index::BitIdx,
-	mem,
+	access::BitAccess
+,
+	index::BitIdx
+,
 	order::{
 		BitOrder,
 		Lsb0,

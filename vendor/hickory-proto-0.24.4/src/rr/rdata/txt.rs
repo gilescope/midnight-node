@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
     error::ProtoResult,
-    rr::{RData, RecordData, RecordDataDecodable, RecordType},
+    rr::RecordDataDecodable,
     serialize::binary::*,
 };
 

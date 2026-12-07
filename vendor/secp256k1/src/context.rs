@@ -8,7 +8,7 @@ use core::ptr::NonNull;
 pub use self::alloc_only::{All, SignOnly, VerifyOnly};
 use crate::ffi::types::{c_uint, c_void, AlignedType};
 use crate::ffi::{self, CPtr};
-use crate::{Error, Secp256k1};
+use crate::Secp256k1;
 
 #[cfg(all(feature = "global-context", feature = "std"))]
 /// Module implementing a singleton pattern for a global `Secp256k1` context.

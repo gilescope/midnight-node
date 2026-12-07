@@ -4,7 +4,7 @@ pub use core::ops::{Add, AddAssign, Mul, Neg, Shr, ShrAssign, Sub, SubAssign};
 
 use crypto_bigint::Integer;
 use group::Group;
-use subtle::{Choice, ConditionallySelectable, CtOption};
+use subtle::{ConditionallySelectable, CtOption};
 
 #[cfg(feature = "alloc")]
 use alloc::vec::Vec;

@@ -53,7 +53,7 @@ pub use rational::{MultiplyRational, Rational128, RationalInfinite};
 
 use alloc::vec::Vec;
 use core::{cmp::Ordering, fmt::Debug};
-use traits::{BaseArithmetic, One, SaturatedConversion, Unsigned, Zero};
+use traits::{BaseArithmetic, Unsigned};
 
 use codec::{Decode, DecodeWithMemTracking, Encode, MaxEncodedLen};
 use scale_info::TypeInfo;

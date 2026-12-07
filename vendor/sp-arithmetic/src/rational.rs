@@ -15,9 +15,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use crate::{biguint::BigUint, helpers_128bit, Rounding};
+use crate::{biguint::BigUint, Rounding};
 use core::cmp::Ordering;
-use num_traits::{Bounded, One, Zero};
+use num_traits::{Bounded, Zero};
 
 /// A wrapper for any rational number with infinitely large numerator and denominator.
 ///

@@ -58,7 +58,7 @@
 //! [`Subscriber`]: tracing_core::Subscriber
 //! [ctx]: crate::layer::Context
 //! [lookup]: crate::layer::Context::span()
-use tracing_core::{field::FieldSet, span::Id, Metadata};
+use tracing_core::{span::Id, Metadata};
 
 feature! {
     #![feature = "std"]

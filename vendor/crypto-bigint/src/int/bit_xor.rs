@@ -2,7 +2,7 @@
 
 use core::ops::{BitXor, BitXorAssign};
 
-use crate::{CtOption, Uint};
+use crate::Uint;
 
 use super::Int;
 

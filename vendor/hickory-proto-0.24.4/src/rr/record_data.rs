@@ -10,7 +10,7 @@
 
 #[cfg(test)]
 use std::convert::From;
-use std::{cmp::Ordering, fmt, net::IpAddr};
+use std::{cmp::Ordering, fmt};
 
 #[cfg(feature = "serde-config")]
 use serde::{Deserialize, Serialize};

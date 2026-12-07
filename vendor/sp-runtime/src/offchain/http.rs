@@ -50,7 +50,7 @@
 
 use alloc::{str, vec, vec::Vec};
 use sp_core::offchain::{
-	HttpError, HttpRequestId as RequestId, HttpRequestStatus as RequestStatus, Timestamp,
+	HttpError, HttpRequestId as RequestId, Timestamp,
 };
 
 /// Request method (HTTP verb)

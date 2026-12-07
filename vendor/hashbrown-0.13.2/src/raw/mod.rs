@@ -944,10 +944,7 @@ impl<T, A: Allocator + Clone> RawTable<T, A> {
 }
 
 
-    /// Converts the table into a raw allocation. The contents of the table
-    /// should be dropped using a `RawIter` before freeing the allocation.
-    #[cfg_attr(feature = "inline-more", inline)]
-    pub(crate) fn into_allocation(self) -> Option<(NonNull<u8>, Layout)> { unreachable!() 
+    
 
 
 
@@ -964,7 +961,10 @@ impl<T, A: Allocator + Clone> RawTable<T, A> {
 
 
 
-}
+
+
+
+
 }
 
 unsafe impl<T, A: Allocator + Clone> Send for RawTable<T, A>
@@ -2001,9 +2001,7 @@ impl<T> RawIter<T> {
 
 }
 
-    /// Refresh the iterator so that it reflects a change to the state of the given bucket.
-    #[cfg(feature = "raw")]
-    fn reflect_toggle_full(&mut self, b: &Bucket<T>, is_insert: bool) { unreachable!() 
+    
 
 
 
@@ -2089,7 +2087,9 @@ impl<T> RawIter<T> {
 
 
 
-}
+
+
+
 
 }
 

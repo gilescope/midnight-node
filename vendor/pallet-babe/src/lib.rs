@@ -42,8 +42,8 @@ use sp_consensus_babe::{
 use sp_core::crypto::Wraps;
 use sp_runtime::{
 	generic::DigestItem,
-	traits::{IsMember, One, SaturatedConversion, Saturating, Zero},
-	ConsensusEngineId, Permill,
+	traits::{SaturatedConversion, Saturating, Zero},
+	ConsensusEngineId,
 };
 use sp_session::{GetSessionNumber, GetValidatorCount};
 use sp_staking::{offence::OffenceReportSystem, SessionIndex};
@@ -960,7 +960,7 @@ pub mod migrations {
 
 	struct __OldNextEpochConfig<T>(core::marker::PhantomData<T>);
 
-	type OldNextEpochConfig<T> =
-		StorageValue<__OldNextEpochConfig<T>, Option<NextConfigDescriptor>, ValueQuery>;
+	
+
 
 }

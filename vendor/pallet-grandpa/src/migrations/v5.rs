@@ -15,7 +15,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use crate::{BoundedAuthorityList, Pallet};
+use crate::Pallet;
 use alloc::vec::Vec;
 use codec::Decode;
 use core::marker::PhantomData;

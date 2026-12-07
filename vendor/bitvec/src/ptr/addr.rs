@@ -1,31 +1,31 @@
 #![doc = include_str!("../../doc/ptr/addr.md")]
 
 use core::{
-	any,
-	fmt::{
+	
+fmt::{
 		self,
 		Debug,
 		Display,
-		Formatter,
-		Pointer,
+		Formatter
+,
 	},
-	mem,
-	ptr::NonNull,
+	mem
+,
 };
 
 use tap::{
 	Pipe,
 	TryConv,
 };
-use wyz::{
-	comu::{
+use wyz::
+comu::{
 		Address,
 		Const,
 		Mut,
 		Mutability,
-	},
-	fmt::FmtForward,
-};
+	}
+
+;
 
 /// Ensures that an address is well-aligned to its referent type width.
 #[inline]
@@ -129,11 +129,11 @@ pub struct MisalignError<T> {
 }
 
 impl<T> MisalignError<T> {
-	/// The minimum address alignment of `T` values.
-	const ALIGN: usize = mem::align_of::<T>();
-	/// The number of least-significant-bits of an address that must be `0` in
-	/// order for it to be validly aligned for `T`.
-	const CTTZ: usize = Self::ALIGN.trailing_zeros() as usize;
+	
+
+	
+
+
 }
 
 #[cfg(not(tarpaulin_include))]

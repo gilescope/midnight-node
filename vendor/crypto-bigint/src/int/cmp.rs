@@ -2,7 +2,7 @@
 //!
 //! By default, these are all constant-time.
 
-use crate::{Choice, CtEq, Int, Uint};
+use crate::{Choice, Int, Uint};
 use core::cmp::Ordering;
 
 impl<const LIMBS: usize> Int<LIMBS> {

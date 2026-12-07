@@ -3,8 +3,8 @@
 use core::marker::PhantomData;
 
 use crate::{
-	mem,
-	order::{
+	
+order::{
 		BitOrder,
 		Lsb0,
 	},

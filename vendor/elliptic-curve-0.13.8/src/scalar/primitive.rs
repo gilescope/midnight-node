@@ -1,7 +1,7 @@
 //! Generic scalar type with primitive functionality.
 
 use crate::{
-    bigint::{prelude::*, Limb, NonZero},
+    bigint::{prelude::*, Limb},
     scalar::FromUintUnchecked,
     scalar::IsHigh,
     Curve, Error, FieldBytes, FieldBytesEncoding, Result,
@@ -13,7 +13,7 @@ use core::{
     ops::{Add, AddAssign, Neg, ShrAssign, Sub, SubAssign},
     str,
 };
-use generic_array::{typenum::Unsigned, GenericArray};
+use generic_array::typenum::Unsigned;
 use rand_core::CryptoRngCore;
 use subtle::{
     Choice, ConditionallySelectable, ConstantTimeEq, ConstantTimeGreater, ConstantTimeLess,

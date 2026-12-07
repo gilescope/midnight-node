@@ -2,7 +2,7 @@
 
 use super::Uint;
 use crate::{Limb, Word};
-use subtle::{ConstantTimeEq, CtOption};
+use subtle::ConstantTimeEq;
 
 impl<const LIMBS: usize> Uint<LIMBS> {
     /// See [`Self::sqrt_vartime`].

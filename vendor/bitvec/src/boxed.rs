@@ -14,19 +14,19 @@ use tap::{
 use wyz::comu::Mut;
 
 use crate::{
-	index::BitIdx,
-	mem,
-	order::{
+	
+
+order::{
 		BitOrder,
 		Lsb0,
 	},
-	ptr::{
-		BitPtr,
-		BitSpan,
-	},
+	ptr::
+
+BitSpan
+,
 	slice::BitSlice,
-	store::BitStore,
-	vec::BitVec,
+	store::BitStore
+,
 	view::BitView,
 };
 

@@ -193,10 +193,10 @@ use sp_core::Get;
 use sp_runtime::{traits::Convert, DispatchError};
 pub use union_of::{NativeFromLeft, NativeOrWithId, UnionOf};
 
-use crate::{
-	ensure,
-	traits::{Consideration, Footprint, MaybeConsideration},
-};
+use crate::
+
+traits::{Consideration, Footprint, MaybeConsideration}
+;
 
 /// Consideration method using a `fungible` balance frozen as the cost exacted for the footprint.
 ///

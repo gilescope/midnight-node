@@ -1,8 +1,8 @@
 //! Operator trait implementations for bit-vectors.
 
-use core::{
-	mem::ManuallyDrop,
-	ops::{
+use core::
+
+ops::{
 		BitAnd,
 		BitAndAssign,
 		BitOr,
@@ -14,15 +14,15 @@ use core::{
 		Index,
 		IndexMut,
 		Not,
-	},
-};
+	}
+;
 
 use wyz::comu::Mut;
 
 use super::BitVec;
 use crate::{
-	order::BitOrder,
-	ptr::BitSpan,
+	order::BitOrder
+,
 	slice::BitSlice,
 	store::BitStore,
 };

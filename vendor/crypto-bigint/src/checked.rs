@@ -1,7 +1,7 @@
 //! Checked arithmetic.
 
-use crate::{CheckedAdd, CheckedDiv, CheckedMul, CheckedSub, Choice, CtEq, CtOption, CtSelect};
-use core::ops::{Add, Div, Mul, Sub};
+use crate::{CheckedAdd, Choice, CtEq, CtOption, CtSelect};
+use core::ops::Add;
 
 #[cfg(feature = "serde")]
 use serdect::serde::{Deserialize, Deserializer, Serialize, Serializer};

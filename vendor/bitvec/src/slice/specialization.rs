@@ -4,8 +4,8 @@ use funty::Integral;
 
 use super::BitSlice;
 use crate::{
-	devel as dvl,
-	mem,
+	
+mem,
 	order::BitOrder,
 	store::BitStore,
 };

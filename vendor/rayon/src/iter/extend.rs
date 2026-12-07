@@ -5,7 +5,7 @@ use super::{IntoParallelIterator, ParallelExtend, ParallelIterator};
 use either::Either;
 use std::borrow::Cow;
 use std::collections::LinkedList;
-use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::collections::{BinaryHeap, VecDeque};
 use std::ffi::{OsStr, OsString};
 use std::hash::{BuildHasher, Hash};

@@ -17,7 +17,7 @@ use crate::spec::Spec;
 use crate::template::components::{VarListIter, VarName};
 use crate::template::context::{Context, DynamicContext};
 use crate::template::error::Error;
-use crate::template::expand::{Chunks, Expanded};
+use crate::template::expand::Chunks;
 use crate::template::parser::validate_template_str;
 
 #[cfg(feature = "alloc")]

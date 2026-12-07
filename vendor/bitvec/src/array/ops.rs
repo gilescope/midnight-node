@@ -17,8 +17,8 @@ use core::ops::{
 use super::BitArray;
 use crate::{
 	order::BitOrder,
-	slice::BitSlice,
-	store::BitStore,
+	slice::BitSlice
+,
 	view::BitViewSized,
 };
 

@@ -21,7 +21,7 @@
 use core::fmt;
 
 use crate::Weekday;
-use crate::format::{ParseResult, Parsed, StrftimeItems, parse};
+use crate::format::ParseResult;
 use crate::naive::{NaiveDate, NaiveDateTime, NaiveTime};
 #[allow(deprecated)]
 use crate::{Date, DateTime};

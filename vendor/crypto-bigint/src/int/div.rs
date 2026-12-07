@@ -1,6 +1,6 @@
 //! [`Int`] division operations.
 
-use crate::{CheckedDiv, Choice, CtOption, DivVartime, Int, NonZero, Uint, Wrapping};
+use crate::{CheckedDiv, Choice, CtOption, DivVartime, Int, NonZero, Uint};
 use core::ops::{Div, DivAssign, Rem, RemAssign};
 
 /// Checked division operations.

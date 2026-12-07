@@ -20,7 +20,7 @@
 use crate::{
 	traits::{
 		AsTransactionAuthorizedOrigin, DecodeWithVersion, DecodeWithVersionWithMemTracking,
-		DispatchInfoOf, DispatchOriginOf, DispatchTransaction, Dispatchable, Pipeline,
+		DispatchInfoOf, DispatchOriginOf, Dispatchable, Pipeline,
 		PipelineMetadataBuilder, PipelineVersion, PostDispatchInfoOf, TransactionExtension,
 	},
 	transaction_validity::{TransactionSource, TransactionValidityError, ValidTransaction},

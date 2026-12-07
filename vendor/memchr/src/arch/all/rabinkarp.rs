@@ -242,16 +242,16 @@ impl Hash {
         hash
     }
 
-    /// Add 'new' and remove 'old' from this hash. The given needle hash should
-    /// correspond to the hash computed for the needle being searched for.
-    ///
-    /// This is meant to be used when the rolling window of the haystack is
-    /// advanced.
-    #[inline(always)]
-    fn roll(&mut self, finder: &Finder, old: u8, new: u8) {
-        self.del(finder, old);
-        self.add(new);
-    }
+    
+
+
+
+
+
+
+
+
+
 
     /// Add a byte to this hash.
     #[inline(always)]
@@ -259,13 +259,13 @@ impl Hash {
         self.0 = self.0.wrapping_shl(1).wrapping_add(u32::from(byte));
     }
 
-    /// Remove a byte from this hash. The given needle hash should correspond
-    /// to the hash computed for the needle being searched for.
-    #[inline(always)]
-    fn del(&mut self, finder: &Finder, byte: u8) {
-        let factor = finder.hash_2pow;
-        self.0 = self.0.wrapping_sub(u32::from(byte).wrapping_mul(factor));
-    }
+    
+
+
+
+
+
+
 }
 
 

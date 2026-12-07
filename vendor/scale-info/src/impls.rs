@@ -15,14 +15,14 @@
 use crate::prelude::{
     borrow::{Cow, ToOwned},
     boxed::Box,
-    collections::{BTreeMap, BTreeSet, BinaryHeap, VecDeque},
-    fmt,
-    marker::PhantomData,
-    ops::{Range, RangeInclusive},
-    rc::Rc,
-    string::String,
-    sync::Arc,
-    time::Duration,
+    collections::{BTreeMap, BTreeSet}
+,
+    marker::PhantomData
+
+,
+    string::String
+
+,
     vec::Vec,
 };
 

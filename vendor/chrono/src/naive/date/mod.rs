@@ -899,19 +899,19 @@ impl NaiveDate {
         Mdf::from_ol((self.yof() & OL_MASK) >> 3, self.year_flags())
     }
 
-    /// Makes a new `NaiveDate` with the packed month-day-flags changed.
-    ///
-    /// Returns `None` when the resulting `NaiveDate` would be invalid.
-    #[inline]
-    const fn with_mdf(&self, mdf: Mdf) -> Option<NaiveDate> {
-        debug_assert!(self.year_flags().0 == mdf.year_flags().0);
-        match mdf.ordinal() {
-            Some(ordinal) => {
-                Some(NaiveDate::from_yof((self.yof() & !ORDINAL_MASK) | (ordinal << 4) as i32))
-            }
-            None => None, // Non-existing date
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Makes a new `NaiveDate` for the next calendar date.
     ///

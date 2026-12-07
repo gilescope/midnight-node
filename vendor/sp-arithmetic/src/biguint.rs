@@ -19,7 +19,7 @@
 
 use alloc::{vec, vec::Vec};
 use codec::{Decode, Encode};
-use core::{cell::RefCell, cmp::Ordering, ops};
+use core::{cmp::Ordering, ops};
 use num_traits::{One, Zero};
 
 // A sensible value for this would be half of the dword size of the host machine. Since the

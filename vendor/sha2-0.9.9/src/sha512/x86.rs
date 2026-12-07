@@ -336,22 +336,22 @@ fn_sha512_update_x!(sha512_update_x_avx2, __m256i, {
         XOR = _mm256_xor_si256,
 });
 
-#[inline(always)]
-fn cast_ms(ms: &MsgSchedule) -> &[u64; SHA512_BLOCK_WORDS_NUM] {
-    unsafe { &*(ms as *const MsgSchedule as *const _) }
-}
 
-#[inline(always)]
-fn cast_rs(rs: &RoundStates) -> &[u64; SHA512_ROUNDS_NUM] {
-    unsafe { &*(rs as *const RoundStates as *const _) }
-}
 
-type State = [u64; SHA512_HASH_WORDS_NUM];
-type MsgSchedule = [__m128i; SHA512_BLOCK_WORDS_NUM / 2];
-type RoundStates = [__m128i; SHA512_ROUNDS_NUM / 2];
 
-const SHA512_BLOCK_BYTE_LEN: usize = 128;
-const SHA512_ROUNDS_NUM: usize = 80;
-const SHA512_HASH_BYTE_LEN: usize = 64;
-const SHA512_HASH_WORDS_NUM: usize = SHA512_HASH_BYTE_LEN / size_of::<u64>();
-const SHA512_BLOCK_WORDS_NUM: usize = SHA512_BLOCK_BYTE_LEN / size_of::<u64>();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

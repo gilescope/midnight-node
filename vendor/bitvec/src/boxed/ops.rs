@@ -1,8 +1,8 @@
 //! Operator trait implementations for boxed bit-slices.
 
-use core::{
-	mem::ManuallyDrop,
-	ops::{
+use core::
+
+ops::{
 		BitAnd,
 		BitAndAssign,
 		BitOr,
@@ -14,8 +14,8 @@ use core::{
 		Index,
 		IndexMut,
 		Not,
-	},
-};
+	}
+;
 
 use super::BitBox;
 use crate::{

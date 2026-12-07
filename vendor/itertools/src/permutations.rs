@@ -5,7 +5,7 @@ use std::iter::once;
 use std::iter::FusedIterator;
 
 use super::lazy_buffer::LazyBuffer;
-use crate::size_hint::{self, SizeHint};
+use crate::size_hint::SizeHint;
 
 /// An iterator adaptor that iterates through all the `k`-permutations of the
 /// elements from an iterator.

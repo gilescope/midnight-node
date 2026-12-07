@@ -1,4 +1,4 @@
-use crate::{IsoWeek, Month, Weekday};
+use crate::{IsoWeek, Weekday};
 
 /// The common set of methods for date component.
 ///

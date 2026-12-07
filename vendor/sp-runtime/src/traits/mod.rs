@@ -21,8 +21,8 @@ use crate::{
 	generic::Digest,
 	scale_info::{StaticTypeInfo, TypeInfo},
 	transaction_validity::{
-		TransactionSource, TransactionValidity, TransactionValidityError, UnknownTransaction,
-		ValidTransaction,
+		TransactionSource, TransactionValidity, TransactionValidityError, UnknownTransaction
+,
 	},
 	DispatchResult, KeyTypeId, OpaqueExtrinsic,
 };
