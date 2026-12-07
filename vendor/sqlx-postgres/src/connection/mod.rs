@@ -11,7 +11,7 @@ use crate::error::Error;
 use crate::ext::ustr::UStr;
 use crate::io::StatementId;
 use crate::message::{
-    BackendMessageFormat, Query, ReadyForQuery, ReceivedMessage, Terminate,
+    BackendMessageFormat, ReadyForQuery, ReceivedMessage, Terminate,
     TransactionStatus,
 };
 use crate::statement::PgStatementMetadata;

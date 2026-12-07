@@ -2,7 +2,7 @@
 
 use crate::{
     asn1::AnyRef, ord::OrdIsValueOrd, DecodeValue, EncodeValue, Error, FixedTag, Header, Length,
-    Reader, Result, Tag, Tagged, Writer,
+    Reader, Result, Tag, Writer,
 };
 use const_oid::ObjectIdentifier;
 

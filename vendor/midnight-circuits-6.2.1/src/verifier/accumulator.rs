@@ -33,8 +33,8 @@ use ff::Field;
 use group::prime::PrimeCurveAffine;
 use midnight_curves::pairing::Engine;
 use midnight_proofs::{
-    circuit::{Layouter, Value},
-    plonk::Error,
+    circuit::Value
+,
     poly::kzg::msm::DualMSM,
 };
 use num_bigint::BigUint;
@@ -45,8 +45,8 @@ use crate::verifier::utils::powers;
 #[cfg(feature = "truncated-challenges")]
 use crate::verifier::utils::{truncate_off_circuit, truncated_powers};
 use crate::{
-    instructions::PublicInputInstructions,
-    types::{AssignedBit, InnerValue, Instantiable},
+    
+types::{InnerValue, Instantiable},
     verifier::{
         msm::{AssignedMsm, Msm}
 ,

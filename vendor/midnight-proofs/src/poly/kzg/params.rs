@@ -1,14 +1,14 @@
 use std::{fmt::Debug, io};
 
 use ff::{Field, PrimeField};
-use group::{prime::PrimeCurveAffine, Curve, Group};
+use group::Curve;
 use midnight_curves::pairing::{Engine, MultiMillerLoop};
 use rand_core::RngCore;
 
 use crate::{
     poly::commitment::Params,
     utils::{
-        arithmetic::{g_to_lagrange, parallelize},
+        arithmetic::parallelize,
         helpers::ProcessedSerdeObject,
         SerdeFormat,
     },

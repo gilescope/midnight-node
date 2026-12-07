@@ -184,8 +184,8 @@ use crate::{
     CircuitField,
 };
 
-/// Structure of assigned cells for verifying substring checks.
-type SubstringCheckLayout<F> = Vec<[Sequence<F>; NB_SUBSTRING_COLS * SUBSTRING_PARALLELISM]>;
+
+
 
 impl<F> ScannerChip<F>
 where

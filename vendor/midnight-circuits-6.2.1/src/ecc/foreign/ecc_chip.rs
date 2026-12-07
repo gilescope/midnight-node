@@ -22,12 +22,12 @@ use std::{
     cell::RefCell,
     cmp::max
 ,
-    fmt::Debug,
-    hash::{Hash, Hasher},
+    fmt::Debug
+,
     rc::Rc,
 };
 
-use ff::{Field, PrimeField};
+use ff::PrimeField;
 use group::Group;
 use midnight_proofs::{
     circuit::{Chip, Layouter, Value},
@@ -59,7 +59,7 @@ use crate::{
         params::FieldEmulationParams,
     },
     instructions::{
-        AssertionInstructions, AssignmentInstructions, ControlFlowInstructions,
+        AssertionInstructions, AssignmentInstructions,
         DecompositionInstructions, EccInstructions, EqualityInstructions, NativeInstructions,
         PublicInputInstructions, ScalarFieldInstructions, ZeroInstructions,
     },
@@ -1048,27 +1048,7 @@ where
 
 
 
-    /// Assigns a region with only 1 row with the limbs of point.x, point.y the
-    /// given assigned index and the given table_tag.
-    ///
-    /// Returns a pair of vectors corresponding to the assigned limbs of the
-    /// x coordinate and the y coordinate respectively.
-    /// (The assigned index and table_tag are not returned.)
-    ///
-    /// If `enable_lookup` is set, the selector `q_multi_select` is enabled at
-    /// this row and the values of the coordinate limbs ARE NOT copied, but
-    /// witnessed freely. It is the responsibility of the caller (with
-    /// `enable_lookup = true`) to further restrict these cells, which are an
-    /// output of this function.
-    #[allow(clippy::type_complexity)]
-    fn fill_dynamic_lookup_row(
-        &self,
-        layouter: &mut impl Layouter<F>,
-        point: &AssignedForeignPoint<F, C, B>,
-        index: &AssignedNative<F>,
-        table_tag: F,
-        enable_lookup: bool,
-    ) -> Result<(Vec<AssignedNative<F>>, Vec<AssignedNative<F>>), Error> { unreachable!() 
+    
 
 
 
@@ -1111,7 +1091,27 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

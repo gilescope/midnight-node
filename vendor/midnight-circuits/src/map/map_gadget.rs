@@ -28,7 +28,7 @@ use crate::{
         map::{MapCPU, MapInstructions},
         HashInstructions, NativeInstructions,
     },
-    map::cpu::{MapMt, TREE_HEIGHT},
+    map::cpu::MapMt,
     types::AssignedNative,
     CircuitField,
 };

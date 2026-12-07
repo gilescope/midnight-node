@@ -123,8 +123,8 @@ mod allocation {
 
     use crate::{
         asn1::AnyRef,
-        referenced::{OwnedToRef, RefToOwned},
-        BytesRef, Error, FixedTag, Result, StrOwned, Tag,
+        referenced::{OwnedToRef, RefToOwned}
+, Error, FixedTag, Result, StrOwned, Tag,
     };
     use alloc::string::String;
     use core::{fmt, ops::Deref};

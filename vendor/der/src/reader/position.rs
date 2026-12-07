@@ -1,7 +1,7 @@
 //! Position tracking for processing nested input messages using only the stack.
 
 use super::MAX_NESTING_DEPTH;
-use crate::{Error, ErrorKind, Length, Result};
+use crate::{Error, ErrorKind, Length};
 
 /// State tracker for the current position in the input.
 #[derive(Clone, Debug)]

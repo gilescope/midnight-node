@@ -15,8 +15,8 @@ use std::{marker::PhantomData, ops::Rem};
 
 use ff::PrimeField;
 use midnight_proofs::{
-    circuit::Layouter,
-    plonk::{Advice, Column, ConstraintSystem, Constraints, Error, Expression, Selector},
+    
+plonk::{Advice, Column, ConstraintSystem, Constraints, Expression, Selector},
     poly::Rotation,
 };
 use num_bigint::{BigInt as BI, ToBigInt};
@@ -29,11 +29,11 @@ use crate::{
         util::{
             get_advice_vec, get_identity_auxiliary_bounds, pair_wise_prod,
             sum_bigints, sum_exprs, urem,
-        },
-        FieldChip, FieldChipConfig,
-    },
-    instructions::NativeInstructions,
-    types::{AssignedBit, AssignedField},
+        }
+, FieldChipConfig,
+    }
+
+,
     utils::util::{bigint_to_fe, modulus},
 };
 

@@ -80,8 +80,8 @@ use elliptic_curve::subtle::ConstantTimeEq;
 use sha2::{Digest, Sha256};
 use signature::Result;
 
-const AUX_TAG: &[u8] = b"BIP0340/aux";
-const NONCE_TAG: &[u8] = b"BIP0340/nonce";
+
+
 const CHALLENGE_TAG: &[u8] = b"BIP0340/challenge";
 
 /// Taproot Schnorr signature serialized as bytes.

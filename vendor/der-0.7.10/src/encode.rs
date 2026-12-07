@@ -1,6 +1,6 @@
 //! Trait definition for [`Encode`].
 
-use crate::{Header, Length, Result, SliceWriter, Tagged, Writer};
+use crate::{Header, Length, Result, Tagged, Writer};
 use core::marker::PhantomData;
 
 #[cfg(feature = "alloc")]

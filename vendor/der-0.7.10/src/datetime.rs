@@ -5,7 +5,7 @@
 // Copyright (c) 2016 The humantime Developers
 // Released under the MIT OR Apache 2.0 licenses
 
-use crate::{Error, ErrorKind, Result, Tag, Writer};
+use crate::{Error, Result};
 use core::{fmt, str::FromStr, time::Duration};
 
 #[cfg(feature = "std")]
@@ -14,8 +14,8 @@ use std::time::{SystemTime, UNIX_EPOCH};
 #[cfg(feature = "time")]
 use time::PrimitiveDateTime;
 
-/// Minimum year allowed in [`DateTime`] values.
-const MIN_YEAR: u16 = 1970;
+
+
 
 /// Maximum duration since `UNIX_EPOCH` which can be represented as a
 /// [`DateTime`] (non-inclusive).

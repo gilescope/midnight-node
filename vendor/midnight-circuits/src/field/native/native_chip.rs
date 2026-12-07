@@ -47,8 +47,8 @@
 // for all i = 0..NB_PARALLEL_ADD_COLS.
 
 use std::{
-    cell::RefCell,
-    cmp::min,
+    cell::RefCell
+,
     collections::HashMap,
     hash::{Hash, Hasher},
     ops::Neg,
@@ -56,7 +56,7 @@ use std::{
 };
 
 use midnight_proofs::{
-    circuit::{Chip, Layouter, Region, Value},
+    circuit::{Chip, Layouter, Value},
     plonk::{Advice, Column, ConstraintSystem, Constraints, Error, Fixed, Instance, Selector},
     poly::Rotation,
 };

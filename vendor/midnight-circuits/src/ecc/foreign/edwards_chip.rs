@@ -22,12 +22,12 @@
 use std::{
     cell::RefCell,
     collections::HashMap,
-    fmt::Debug,
-    hash::{Hash, Hasher},
+    fmt::Debug
+,
     rc::Rc,
 };
 
-use ff::{Field, PrimeField};
+use ff::Field;
 use group::Group;
 use midnight_curves::{
     curve25519::{Curve25519, Curve25519Subgroup},

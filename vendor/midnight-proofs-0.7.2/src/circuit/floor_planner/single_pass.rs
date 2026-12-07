@@ -1,4 +1,4 @@
-use std::{cmp, collections::HashMap, fmt, marker::PhantomData};
+use std::{collections::HashMap, fmt, marker::PhantomData};
 
 use ff::Field;
 

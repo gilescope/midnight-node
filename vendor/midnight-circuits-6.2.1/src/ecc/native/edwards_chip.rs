@@ -16,10 +16,10 @@
 //! curve, i.e. with a = -1, which is the case of Jubjub.
 
 use ecc::EccInstructions;
-use ff::{Field, PrimeField};
+use ff::Field;
 use group::Group;
 use midnight_proofs::{
-    circuit::{Chip, Layouter, Region, Value},
+    circuit::{Chip, Layouter, Value},
     plonk::{Advice, Column, ConstraintSystem, Constraints, Error, Expression, Selector},
     poly::Rotation,
 };
@@ -35,11 +35,11 @@ use crate::{
     ecc::curves::{CircuitCurve, EdwardsCurve},
     field::{decomposition::chip::P2RDecompositionChip, NativeChip, NativeGadget},
     instructions::*,
-    types::{AssignedBit, AssignedByte, AssignedNative, InnerConstants, InnerValue, Instantiable},
-    utils::{
-        util::fe_to_le_bits,
-        ComposableChip,
-    },
+    types::{AssignedBit, AssignedNative, InnerConstants, InnerValue, Instantiable},
+    utils::
+
+ComposableChip
+,
 };
 
 /// The number of advice columns used by the EccChip.

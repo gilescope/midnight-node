@@ -7,21 +7,21 @@ use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
 
 use super::{
     circuit::{
-        Advice, Any, Assignment, Circuit, Column, ConstraintSystem, Fixed, FloorPlanner, Instance,
+        Advice, Any, Assignment, Circuit, Column, Fixed, Instance,
         Selector,
-    },
-    evaluation::Evaluator,
+    }
+,
     permutation, Challenge, Error, LagrangeCoeff, Polynomial, ProvingKey, VerifyingKey,
 };
 use crate::{
-    circuit::Value,
-    dev::cost_model::cost_model_options,
-    poly::{
-        batch_invert_rational,
-        commitment::{Params, PolynomialCommitmentScheme},
-        EvaluationDomain, ExtendedLagrangeCoeff,
-    },
-    utils::{arithmetic::parallelize, rational::Rational},
+    circuit::Value
+,
+    poly::
+
+commitment::PolynomialCommitmentScheme
+
+,
+    utils::rational::Rational,
 };
 
 

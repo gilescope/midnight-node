@@ -16,7 +16,7 @@
 //!  for a description of the techniques that we use in this implementation.
 
 use std::{
-    cmp::{max, min},
+    cmp::max,
     fmt::Debug,
     hash::{Hash, Hasher},
     marker::PhantomData,
@@ -26,7 +26,7 @@ use midnight_proofs::{
     circuit::{Chip, Layouter, Value},
     plonk::{Advice, Column, ConstraintSystem, Error},
 };
-use num_bigint::{BigInt as BI, BigUint, ToBigInt};
+use num_bigint::{BigInt as BI, BigUint};
 use num_integer::Integer;
 use num_traits::{One, Signed, Zero};
 #[cfg(any(test, feature = "testing"))]
@@ -41,18 +41,18 @@ use super::gates::{
     norm::{self, NormConfig},
 };
 use crate::{
-    field::foreign::{
-        params::{check_params, FieldEmulationParams},
-        util::{bi_from_limbs, bi_to_limbs},
-    },
+    field::foreign::
+params::{check_params, FieldEmulationParams}
+
+,
     instructions::{
         ArithInstructions, AssertionInstructions, AssignmentInstructions, CanonicityInstructions,
         ControlFlowInstructions, ConversionInstructions, DecompositionInstructions,
         EqualityInstructions, FieldInstructions, NativeInstructions, PublicInputInstructions,
         ScalarFieldInstructions, ZeroInstructions,
     },
-    types::{AssignedBit, AssignedByte, AssignedNative, InnerConstants, InnerValue, Instantiable},
-    utils::util::bigint_to_fe,
+    types::{AssignedBit, AssignedByte, AssignedNative, InnerConstants, InnerValue, Instantiable}
+,
     CircuitField,
 };
 

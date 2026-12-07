@@ -24,7 +24,7 @@ use std::iter::once;
 
 use rustc_hash::FxHashSet;
 
-use super::automaton::{Automaton, Letter, RawAutomaton};
+use super::automaton::Letter;
 use crate::parsing::scanner::ALPHABET_MAX_SIZE;
 
 /// A type for formal languages described as regular expressions.

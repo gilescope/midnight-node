@@ -31,17 +31,17 @@ use std::collections::BTreeMap;
 
 use ff::Field;
 use group::Group;
-use midnight_proofs::{
-    circuit::{Layouter, Value},
-    plonk::Error,
-    poly::
-kzg::{
-            msm::DualMSM,
-            params::ParamsVerifierKZG,
-        }
+use midnight_proofs::
+circuit::Value
 
-,
-};
+
+
+
+
+
+
+
+;
 use num_bigint::BigUint;
 use num_traits::One;
 
@@ -50,8 +50,8 @@ use crate::verifier::utils::powers;
 #[cfg(feature = "truncated-challenges")]
 use crate::verifier::utils::{truncate_off_circuit, truncated_powers};
 use crate::{
-    instructions::{hash::HashCPU, HashInstructions, PublicInputInstructions},
-    types::{AssignedBit, InnerValue, Instantiable},
+    
+types::{InnerValue, Instantiable},
     verifier::{
         
 msm::{AssignedMsm, Msm}

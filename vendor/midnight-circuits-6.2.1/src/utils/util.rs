@@ -30,11 +30,11 @@ pub fn modulus<F: PrimeField>() -> BigUint {
     BigUint::from_str_radix(&F::MODULUS[2..], 16).unwrap()
 }
 
-/// Returns a quadratic non-residue of the given field.
-pub fn qnr<F: PrimeField>() -> F { unreachable!() 
 
 
-}
+
+
+
 
 pub fn big_to_fe<F: PrimeField>(e: BigUint) -> F { unreachable!() 
 
@@ -46,19 +46,6 @@ pub fn fe_to_big<F: PrimeField>(fe: F) -> BigUint { unreachable!()
 
 }
 
-/// Panics if the conversion is not possible.
-pub fn fe_to_u32<F: PrimeField>(fe: F) -> u32 { unreachable!() 
-
-
-
-}
-
-/// Panics if the conversion is not possible.
-pub fn fe_to_u64<F: PrimeField>(fe: F) -> u64 { unreachable!() 
-
-
-
-}
 
 
 
@@ -68,13 +55,26 @@ pub fn fe_to_u64<F: PrimeField>(fe: F) -> u64 { unreachable!()
 
 
 
-pub fn u32_to_fe<F: PrimeField>(x: u32) -> F { unreachable!() 
 
-}
 
-pub fn u64_to_fe<F: PrimeField>(x: u64) -> F { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub fn u128_to_fe<F: PrimeField>(x: u128) -> F {
     F::from_u128(x)
@@ -111,17 +111,6 @@ pub fn fe_to_bigint<F: PrimeField>(value: &F) -> BI {
     BI::from_bytes_le(Sign::Plus, F::to_repr(value).as_ref())
 }
 
-/// Decompose the given field element into little-endian bits.
-///
-/// - If `nb_bits = None`, the output will have as many bits as necessary to
-///   represent the given element, but no more.
-/// - If `nb_bits` is provided, the output will have the specified length,
-///   possibly with trailing zeros.
-///
-/// # Panics
-///
-/// If `value` does not fit in `nb_bits` bits when such argument is provided.
-pub fn fe_to_le_bits<F: PrimeField>(value: &F, nb_bits: Option<usize>) -> Vec<bool> { unreachable!() 
 
 
 
@@ -129,7 +118,18 @@ pub fn fe_to_le_bits<F: PrimeField>(value: &F, nb_bits: Option<usize>) -> Vec<bo
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

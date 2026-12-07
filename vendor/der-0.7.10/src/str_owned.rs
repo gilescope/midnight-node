@@ -2,7 +2,7 @@
 //! library-level length limitation i.e. `Length::max()`.
 
 use crate::{
-    referenced::OwnedToRef, BytesRef, DecodeValue, EncodeValue, Header, Length, Reader, Result,
+    referenced::OwnedToRef, DecodeValue, EncodeValue, Header, Length, Reader, Result,
     StrRef, Writer,
 };
 use alloc::string::String;

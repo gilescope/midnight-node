@@ -1,7 +1,7 @@
 use ff::PrimeField;
 
 pub(crate) use crate::hash::utils::{
-    assert_in_valid_spreaded_form, expr_pow2_ip, expr_pow4_ip, get_even_and_odd_bits,
+    expr_pow2_ip, expr_pow4_ip, get_even_and_odd_bits,
     negate_spreaded, spread, spread_table_from_lengths, u32_in_be_limbs, MASK_EVN_64,
 };
 

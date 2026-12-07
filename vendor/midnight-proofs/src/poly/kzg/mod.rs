@@ -28,9 +28,9 @@ use rand_core::OsRng;
 use crate::utils::arithmetic::{truncate, truncated_powers};
 use crate::{
     poly::{
-        commitment::{Params, PolynomialCommitmentScheme},
+        commitment::PolynomialCommitmentScheme,
         kzg::{
-            msm::{msm_specific, DualMSM, MSMKZG},
+            msm::{DualMSM, MSMKZG},
             params::{ParamsKZG, ParamsVerifierKZG},
             utils::construct_intermediate_sets,
         },
@@ -40,7 +40,7 @@ use crate::{
     transcript::{Hashable, Sampleable, Transcript},
     utils::{
         arithmetic::{
-            eval_polynomial, evals_inner_product, inner_product, kate_division,
+            eval_polynomial, evals_inner_product, inner_product,
             lagrange_interpolate, msm_inner_product, powers, CurveAffine, CurveExt, MSM,
         },
         helpers::ProcessedSerdeObject,

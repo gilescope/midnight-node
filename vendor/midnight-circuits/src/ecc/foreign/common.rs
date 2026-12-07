@@ -13,12 +13,12 @@
 
 //! Shared utilities for foreign EC chips.
 
-use std::{cmp::max, collections::HashMap, hash::Hash};
+use std::hash::Hash;
 
 use ff::Field;
 use group::Group;
 use midnight_proofs::{
-    circuit::{Layouter, Value},
+    circuit::Layouter,
     plonk::{Advice, Column, ConstraintSystem, Error, Expression, Fixed, Selector},
     poly::Rotation,
 };

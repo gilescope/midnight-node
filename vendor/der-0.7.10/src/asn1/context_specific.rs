@@ -1,8 +1,8 @@
 //! Context-specific field.
 
 use crate::{
-    asn1::AnyRef, Choice, Decode, DecodeValue, DerOrd, Encode, EncodeValue, EncodeValueRef, Error,
-    Header, Length, Reader, Result, Tag, TagMode, TagNumber, Tagged, ValueOrd, Writer,
+    asn1::AnyRef, Decode, EncodeValue, Error
+, Length, Reader, Result, Tag, TagMode, TagNumber, Tagged, Writer,
 };
 use core::cmp::Ordering;
 
@@ -26,16 +26,7 @@ pub struct ContextSpecific<T> {
 impl<T> ContextSpecific<T> {
 
 
-    /// Attempt to decode a context-specific field with the given
-    /// helper callback.
-    fn decode_with<'a, F, R: Reader<'a>>(
-        reader: &mut R,
-        tag_number: TagNumber,
-        f: F,
-    ) -> Result<Option<Self>>
-    where
-        F: FnOnce(&mut R) -> Result<Self>,
-    { unreachable!() 
+    
 
 
 
@@ -49,7 +40,16 @@ impl<T> ContextSpecific<T> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 }
 
 

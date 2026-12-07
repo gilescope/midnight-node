@@ -1,12 +1,12 @@
 use ff::PrimeField;
 use midnight_proofs::{circuit::Layouter, plonk::Error};
 
-use crate::{
-    field::AssignedNative
-,
-    instructions::FieldInstructions
-,
-};
+use crate::
+field::AssignedNative
+
+
+
+;
 
 /// An assigned value in plain (non-spreaded) form, guaranteed to be in the
 /// range [0, 2^L).

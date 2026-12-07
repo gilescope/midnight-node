@@ -12,11 +12,11 @@ pub fn get_even_and_odd_bits(value: u64) -> (u32, u32) { unreachable!()
 }
 
 
-/// Asserts x is in correct spreaded form, i.e. its little-endian binary
-/// representation has zeros in odd positions.
-fn assert_in_valid_spreaded_form(x: u64) { unreachable!() 
 
-}
+
+
+
+
 
 /// Spreads the input value, which is by definition inserting a zero between all
 /// its bits: [bn, ..., b1, b0] ->  [0, bn,..., 0, b1, 0, b0].

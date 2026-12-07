@@ -1,16 +1,16 @@
 use ff::WithSmallOrderMulGroup;
 use rayon::iter::{
-    IndexedParallelIterator, IntoParallelRefIterator, IntoParallelRefMutIterator, ParallelIterator,
+    IndexedParallelIterator, IntoParallelRefIterator, ParallelIterator,
 };
 
-use super::{Argument, ProvingKey, VerifyingKey};
+use super::Argument;
 use crate::{
-    plonk::{Any, Column, Error},
+    plonk::{Any, Column},
     poly::{
-        commitment::PolynomialCommitmentScheme, Coeff, EvaluationDomain, ExtendedLagrangeCoeff,
+        Coeff, EvaluationDomain, ExtendedLagrangeCoeff,
         LagrangeCoeff, Polynomial,
-    },
-    utils::arithmetic::parallelize,
+    }
+,
 };
 
 /// Struct that accumulates all the necessary data in order to construct the
@@ -62,15 +62,6 @@ impl Assembly {
 
 
 
-#[allow(clippy::type_complexity)]
-pub(crate) fn compute_polys_and_cosets<F: WithSmallOrderMulGroup<3>>(
-    domain: &EvaluationDomain<F>,
-    p: &Argument,
-    permutations: &[Polynomial<F, LagrangeCoeff>],
-) -> (
-    Vec<Polynomial<F, Coeff>>,
-    Vec<Polynomial<F, ExtendedLagrangeCoeff>>,
-) { unreachable!() 
 
 
 
@@ -92,4 +83,13 @@ pub(crate) fn compute_polys_and_cosets<F: WithSmallOrderMulGroup<3>>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+

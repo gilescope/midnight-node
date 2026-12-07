@@ -27,11 +27,11 @@ use {
 
 use crate::CircuitField;
 
-/// Returns a quadratic non-residue of the given field.
-pub fn qnr<F: CircuitField>() -> F { unreachable!() 
 
 
-}
+
+
+
 
 pub fn big_to_fe<F: CircuitField>(e: BigUint) -> F { unreachable!() 
 
@@ -39,35 +39,35 @@ pub fn big_to_fe<F: CircuitField>(e: BigUint) -> F { unreachable!()
 
 }
 
-/// Panics if the conversion is not possible.
-pub fn fe_to_u32<F: CircuitField>(fe: F) -> u32 { unreachable!() 
-
-
-
-}
-
-/// Panics if the conversion is not possible.
-pub fn fe_to_u64<F: CircuitField>(fe: F) -> u64 { unreachable!() 
-
-
-
-}
-
-/// Panics if the conversion is not possible.
-pub fn fe_to_u128<F: CircuitField>(fe: F) -> u128 { unreachable!() 
 
 
 
 
-}
 
-pub fn u32_to_fe<F: CircuitField>(x: u32) -> F { unreachable!() 
 
-}
 
-pub fn u64_to_fe<F: CircuitField>(x: u64) -> F { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub fn u128_to_fe<F: CircuitField>(x: u128) -> F {
     F::from_u128(x)

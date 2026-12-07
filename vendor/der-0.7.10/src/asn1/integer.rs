@@ -3,9 +3,9 @@
 pub(super) mod int;
 pub(super) mod uint;
 
-use core::{cmp::Ordering, mem};
+use core::cmp::Ordering;
 
-use crate::{EncodeValue, Result, SliceWriter};
+use crate::{EncodeValue, Result};
 
 /// Is the highest bit of the first byte in the slice set to `1`? (if present)
 #[inline]

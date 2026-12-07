@@ -5,7 +5,7 @@ use group::ff::Field;
 use super::{metadata, CellValue, InstanceValue, Value};
 use crate::{
     plonk::{
-        Advice, AdviceQuery, Any, Column, ColumnType, Expression, FixedQuery, Gate, InstanceQuery,
+        AdviceQuery, Any, Column, ColumnType, FixedQuery, InstanceQuery,
         VirtualCell,
     },
     poly::Rotation,
@@ -55,7 +55,6 @@ impl From<InstanceQuery> for AnyQuery {
 }
 }
 
-pub(super) fn format_value<F: Field>(v: F) -> String { unreachable!() 
 
 
 
@@ -70,7 +69,8 @@ pub(super) fn format_value<F: Field>(v: F) -> String { unreachable!()
 
 
 
-}
+
+
 
 pub(super) fn load<'a, F: Field, T: ColumnType, Q: Into<AnyQuery> + Copy>(
     n: i32,
@@ -85,50 +85,50 @@ pub(super) fn load<'a, F: Field, T: ColumnType, Q: Into<AnyQuery> + Copy>(
     }
 }
 
-pub(super) fn load_instance<'a, F: Field, T: ColumnType, Q: Into<AnyQuery> + Copy>(
-    n: i32,
-    row: i32,
-    queries: &'a [(Column<T>, Rotation)],
-    cells: &'a [Vec<InstanceValue<F>>],
-) -> impl Fn(Q) -> Value<F> + 'a {
-    move |query| {
-        let (column, at) = &queries[query.into().index.unwrap()];
-        let resolved_row = (row + at.0) % n;
-        let cell = &cells[column.index()][resolved_row as usize];
-        Value::Real(cell.value())
-    }
-}
 
-fn cell_value<'a, F: Field, Q: Into<AnyQuery> + Copy>(
-    virtual_cells: &'a [VirtualCell],
-    load: impl Fn(Q) -> Value<F> + 'a,
-) -> impl Fn(Q) -> BTreeMap<metadata::VirtualCell, String> + 'a {
-    move |query| {
-        let AnyQuery {
-            column_type,
-            column_index,
-            rotation,
-            ..
-        } = query.into();
-        virtual_cells
-            .iter()
-            .find(|c| {
-                c.column.column_type() == &column_type
-                    && c.column.index() == column_index
-                    && c.rotation == rotation
-            })
-            // None indicates a selector, which we don't bother showing.
-            .map(|cell| {
-                (
-                    cell.clone().into(),
-                    match load(query) {
-                        Value::Real(v) => format_value(v),
-                        Value::Poison => unreachable!(),
-                    },
-                )
-            })
-            .into_iter()
-            .collect()
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

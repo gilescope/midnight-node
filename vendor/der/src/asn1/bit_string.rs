@@ -3,7 +3,7 @@
 pub mod allowed_len_bit_string;
 
 use crate::{
-    BytesRef, DecodeValue, DerOrd, EncodeValue, Error, ErrorKind, FixedTag, Header, Length, Reader,
+    BytesRef, DecodeValue, DerOrd, EncodeValue, Error, FixedTag, Header, Length, Reader,
     Result, Tag, ValueOrd, Writer,
 };
 use core::{cmp::Ordering, iter::FusedIterator};
@@ -324,11 +324,11 @@ mod allocating {
 
 }
 
-        /// Returns inner [`BytesRef`] slice.
-        pub(crate) fn bytes_ref(&self) -> &BytesRef { unreachable!() 
+        
 
 
-}
+
+
 
         /// Get the length of this `BIT STRING` in bits, or `None` if the value overflows.
         ///

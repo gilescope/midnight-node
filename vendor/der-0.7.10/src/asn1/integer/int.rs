@@ -2,7 +2,7 @@
 
 use super::{is_highest_bit_set, uint, value_cmp};
 use crate::{
-    ord::OrdIsValueOrd, AnyRef, BytesRef, DecodeValue, EncodeValue, Error, ErrorKind, FixedTag,
+    ord::OrdIsValueOrd, AnyRef, BytesRef, DecodeValue, EncodeValue, Error, FixedTag,
     Header, Length, Reader, Result, Tag, ValueOrd, Writer,
 };
 use core::cmp::Ordering;
@@ -167,10 +167,10 @@ mod allocating {
         asn1::Uint,
         ord::OrdIsValueOrd,
         referenced::{OwnedToRef, RefToOwned},
-        BytesOwned, DecodeValue, EncodeValue, ErrorKind, FixedTag, Header, Length, Reader, Result,
+        BytesOwned, DecodeValue, EncodeValue, FixedTag, Header, Length, Reader, Result,
         Tag, Writer,
     };
-    use alloc::vec::Vec;
+    
 
     /// Signed arbitrary precision ASN.1 `INTEGER` type.
     ///

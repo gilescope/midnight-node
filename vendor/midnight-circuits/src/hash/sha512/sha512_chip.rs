@@ -38,7 +38,7 @@
 //! twice per row; on columns named (T0, A0, A1) and (T1, A2, A3).
 
 use midnight_proofs::{
-    circuit::{Chip, Layouter, Region, Value},
+    circuit::{Chip, Layouter},
     plonk::{
         Advice, Column, ConstraintSystem, Constraints, Error, Expression, Fixed, Selector,
         TableColumn,
@@ -50,20 +50,20 @@ use num_integer::Integer;
 use crate::{
     field::{decomposition::chip::P2RDecompositionChip, NativeChip, NativeGadget},
     hash::sha512::{
-        types::{
-            AssignedMessageWord, AssignedPlain, AssignedPlainSpreaded, AssignedSpreaded,
-            CompressionState, LimbsOfA, LimbsOfE,
-        },
+        types::
+
+CompressionState
+,
         utils::{
-            expr_pow2_ip, expr_pow4_ip, gen_spread_table, get_even_and_odd_bits, negate_spreaded,
-            spread, spreaded_Sigma_0, spreaded_Sigma_1, spreaded_maj, spreaded_sigma_0,
-            spreaded_sigma_1, u64_in_be_limbs, MASK_EVN_128,
+            expr_pow2_ip, expr_pow4_ip
+
+,
         },
-    },
-    instructions::{assignments::AssignmentInstructions, DecompositionInstructions},
-    types::{AssignedByte, AssignedNative},
+    }
+
+,
     utils::{
-        util::{fe_to_u128, fe_to_u64, u128_to_fe, u64_to_fe},
+        util::u128_to_fe,
         ComposableChip,
     },
     CircuitField,
@@ -99,11 +99,11 @@ const ROUND_CONSTANTS: [u64; 80] = [
     0x4cc5d4becb3e42b6, 0x597f299cfc657e2a, 0x5fcb6fab3ad6faec, 0x6c44198c4a475817,
 ];
 
-#[rustfmt::skip]
-const IV: [u64; 8] = [
-    0x6a09e667f3bcc908, 0xbb67ae8584caa73b, 0x3c6ef372fe94f82b, 0xa54ff53a5f1d36f1,
-    0x510e527fade682d1, 0x9b05688c2b3e6c1f, 0x1f83d9abfb41bd6b, 0x5be0cd19137e2179,
-];
+
+
+
+
+
 
 /// Tag for the even and odd 13x4-12 decompositions.
 enum Parity {

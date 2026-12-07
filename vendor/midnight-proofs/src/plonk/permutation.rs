@@ -3,10 +3,10 @@
 use super::circuit::{Any, Column};
 use crate::{
     poly::{Coeff, ExtendedLagrangeCoeff, LagrangeCoeff, Polynomial, Rotation},
-    utils::{
-        helpers::{polynomial_slice_byte_length, read_polynomial_vec, write_polynomial_slice},
-        SerdeFormat,
-    },
+    utils::
+
+SerdeFormat
+,
 };
 
 pub(crate) mod keygen;
@@ -22,10 +22,10 @@ use midnight_curves::serde::SerdeObject;
 use crate::{
     plonk::{
         self,
-        permutation::{keygen::compute_polys_and_cosets, verifier::CommonEvaluated},
+        permutation::verifier::CommonEvaluated,
     },
-    poly::{commitment::PolynomialCommitmentScheme, EvaluationDomain},
-    utils::helpers::{byte_length, ProcessedSerdeObject},
+    poly::commitment::PolynomialCommitmentScheme,
+    utils::helpers::ProcessedSerdeObject,
 };
 
 /// A permutation argument.

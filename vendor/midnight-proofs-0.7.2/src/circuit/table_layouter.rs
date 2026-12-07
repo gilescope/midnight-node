@@ -9,7 +9,7 @@ use ff::Field;
 
 use super::Value;
 use crate::{
-    plonk::{Assignment, Error, TableColumn, TableError},
+    plonk::{Assignment, Error, TableColumn},
     utils::rational::Rational,
 };
 

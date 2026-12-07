@@ -23,8 +23,8 @@ use midnight_proofs::{
 };
 
 use crate::{
-    field::native::NB_ARITH_COLS, instructions::decomposition::Pow2RangeInstructions,
-    types::AssignedNative, CircuitField,
+    field::native::NB_ARITH_COLS
+, CircuitField,
 };
 
 /// Pow2Range gate configuration.

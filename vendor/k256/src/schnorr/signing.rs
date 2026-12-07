@@ -25,8 +25,8 @@ use serdect::serde::{Deserialize, Serialize, de, ser};
 #[cfg(debug_assertions)]
 use signature::hazmat::PrehashVerifier;
 
-/// Number of bytes of auxiliary randomness.
-const AUX_RAND_BYTES: usize = 32;
+
+
 
 /// Taproot Schnorr signing key.
 #[derive(Clone)]

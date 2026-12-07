@@ -1,7 +1,7 @@
 //! Wrapper object for encoding reference types.
 // TODO(tarcieri): replace with blanket impls of `Encode(Value)` for reference types?
 
-use crate::{Encode, EncodeValue, Length, Result, Tag, Tagged, ValueOrd, Writer};
+use crate::{Encode, EncodeValue, Length, Result, Tag, Tagged, Writer};
 use core::cmp::Ordering;
 
 /// Reference encoder: wrapper type which impls `Encode` for any reference to a

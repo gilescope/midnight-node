@@ -1,12 +1,12 @@
 use std::{fmt, marker::PhantomData};
 
 use ff::Field;
-use tracing::{debug, debug_span, span::EnteredSpan};
+use tracing::span::EnteredSpan;
 
 use crate::{
     circuit::{
-        layouter::{RegionLayouter, SyncDeps},
-        AssignedCell, Cell, Layouter, Region, Table, Value,
+        layouter::RegionLayouter
+, Cell, Layouter, Region, Value,
     },
     plonk::{
         Advice, Any, Assignment, Challenge, Circuit, Column, ConstraintSystem, Error, Fixed,

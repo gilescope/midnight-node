@@ -24,7 +24,7 @@ use std::iter::once;
 
 use rustc_hash::FxHashSet;
 
-use super::automaton::{Automaton, Letter, RawAutomaton, ALPHABET_MAX_SIZE};
+use super::automaton::{Letter, ALPHABET_MAX_SIZE};
 
 /// A type for formal languages described as regular expressions.
 #[derive(Clone, Debug)]

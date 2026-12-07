@@ -1,4 +1,4 @@
-use ff::{FromUniformBytes, PrimeField, WithSmallOrderMulGroup};
+use ff::{PrimeField, WithSmallOrderMulGroup};
 
 use super::{super::Error, Argument};
 use crate::{

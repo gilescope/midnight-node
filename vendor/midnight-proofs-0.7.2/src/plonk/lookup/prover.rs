@@ -1,11 +1,11 @@
-use std::{collections::HashMap, hash::Hash, iter};
+use std::{hash::Hash, iter};
 
-use ff::{FromUniformBytes, PrimeField, WithSmallOrderMulGroup};
+use ff::{PrimeField, WithSmallOrderMulGroup};
 use group::ff::BatchInvert;
 use rand_core::{CryptoRng, RngCore};
 
 use super::{
-    super::{circuit::Expression, Error, ProvingKey},
+    super::{Error, ProvingKey},
     Argument,
 };
 use crate::{
@@ -120,5 +120,5 @@ impl<F: WithSmallOrderMulGroup<3>> Evaluated<F> {
     }
 }
 
-type ExpressionPair<F> = (Polynomial<F, LagrangeCoeff>, Polynomial<F, LagrangeCoeff>);
+
 

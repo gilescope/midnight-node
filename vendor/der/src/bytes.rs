@@ -10,8 +10,8 @@ use core::cmp::Ordering;
 pub(crate) struct BytesRef([u8]);
 
 impl BytesRef {
-    /// Constant value representing an empty byte slice.
-    pub const EMPTY: &'static Self = Self::new_unchecked(&[]);
+    
+
 
     /// Create a new [`BytesRef`], ensuring that the provided `slice` value
     /// is shorter than `Length::MAX`.
@@ -31,10 +31,10 @@ impl BytesRef {
         }
     }
 
-    /// Get a pointer to this [`BytesRef`].
-    pub(crate) const fn as_ptr(&self) -> *const BytesRef {
-        core::ptr::from_ref::<BytesRef>(self)
-    }
+    
+
+
+
 
     /// Borrow the inner byte slice
     pub const fn as_slice(&self) -> &[u8] {
@@ -144,12 +144,7 @@ pub(crate) mod allocating {
 
 
 }
-        /// Decodes [`BytesOwned`] as DER, or from parts, when using a BER reader.
-        pub fn decode_value_parts<'a, R: Reader<'a>>(
-            reader: &mut R,
-            header: Header,
-            inner_tag: Tag,
-        ) -> Result<Self> { unreachable!() 
+        
 
 
 
@@ -174,7 +169,12 @@ pub(crate) mod allocating {
 
 
 
-}
+
+
+
+
+
+
     }
 
     impl AsRef<[u8]> for BytesOwned {

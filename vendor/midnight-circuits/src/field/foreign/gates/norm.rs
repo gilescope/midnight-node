@@ -14,8 +14,8 @@
 use std::ops::Rem;
 
 use midnight_proofs::{
-    circuit::{Layouter, Value},
-    plonk::{Advice, Column, ConstraintSystem, Constraints, Error, Expression, Selector},
+    
+plonk::{Advice, Column, ConstraintSystem, Constraints, Expression, Selector},
     poly::Rotation,
 };
 use num_bigint::{BigInt as BI, ToBigInt};
@@ -25,13 +25,13 @@ use crate::{
     field::foreign::{
         params::FieldEmulationParams,
         util::{
-            bi_to_limbs, compute_u, compute_vj, get_advice_vec, get_identity_auxiliary_bounds,
+            get_advice_vec, get_identity_auxiliary_bounds,
             sum_bigints, sum_exprs, urem,
-        },
-        well_formed_log2_bounds,
-    },
-    instructions::RangeCheckInstructions,
-    types::{AssignedField, AssignedNative},
+        }
+,
+    }
+
+,
     utils::util::bigint_to_fe,
     CircuitField,
 };

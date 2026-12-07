@@ -22,7 +22,7 @@ use midnight_proofs::{
 };
 use num_bigint::{BigInt as BI, BigUint, ToBigInt};
 use num_integer::Integer;
-use num_traits::{One, Signed, Zero};
+use num_traits::{One, Signed};
 
 use crate::{
     field::decomposition::cpu_utils::compute_optimal_limb_sizes, utils::util::bigint_to_fe,
@@ -94,10 +94,6 @@ fn next_cheapest_power_of_two(nb_parallel_range_checks: usize, max_bit_len: u32,
     BI::pow(&BI::from(2), best_log)
 }
 
-/// Breaks the given `value` into `nb_limbs` limbs representing the value in the
-/// given `base` (in little-endian).
-/// Panics if the given value is negative or if the conversion is not possible.
-pub fn bi_to_limbs(nb_limbs: u32, base: &BI, value: &BI) -> Vec<BI> { unreachable!() 
 
 
 
@@ -116,13 +112,17 @@ pub fn bi_to_limbs(nb_limbs: u32, base: &BI, value: &BI) -> Vec<BI> { unreachabl
 
 
 
-}
 
-/// Returns the (positive) BigInt represented by the given `limbs`, parsing them
-/// in the given `base`, in little-endian.
-pub fn bi_from_limbs(base: &BI, limbs: &[BI]) -> BI { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
 
 /// Breaks the given `value` into `nb_limbs` limbs representing the value in the
 /// given `base` (in little-endian).
@@ -144,11 +144,11 @@ pub fn big_to_limbs(nb_limbs: u32, base: &BigUint, value: &BigUint) -> Vec<BigUi
 
 }
 
-/// Returns the BigUint represented by the given `limbs`, parsing them
-/// in the given `base`, in little-endian.
-pub fn big_from_limbs(base: &BigUint, limbs: &[BigUint]) -> BigUint { unreachable!() 
 
-}
+
+
+
+
 
 /// Sum the given `coeffs` pair-wise multiplied by the given `values`.
 pub fn sum_bigints(coeffs: &[BI], values: &[BI]) -> BI {
@@ -314,7 +314,6 @@ where
     ((k_min, u_max), v_bounds)
 }
 
-pub fn compute_u(m: &BI, expr: &BI, u_bounds: (&BI, &BI), _assertions: Value<bool>) -> BI { unreachable!() 
 
 
 
@@ -330,17 +329,6 @@ pub fn compute_u(m: &BI, expr: &BI, u_bounds: (&BI, &BI), _assertions: Value<boo
 
 
 
-}
-
-pub fn compute_vj(
-    m: &BI,
-    mj: &BI,
-    expr_mj: &BI,
-    u: &BI,
-    k_min: &BI,
-    vj_bounds: (&BI, &BI),
-    _assertions: Value<bool>,
-) -> BI { unreachable!() 
 
 
 
@@ -354,4 +342,16 @@ pub fn compute_vj(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -4,7 +4,7 @@ use std::{fmt, marker::PhantomData};
 
 use ff::Field;
 
-use crate::plonk::{Advice, Any, Challenge, Column, Error, Fixed, Instance, Selector, TableColumn};
+use crate::plonk::{Any, Challenge, Column, Error, Instance};
 
 mod value;
 pub use value::Value;

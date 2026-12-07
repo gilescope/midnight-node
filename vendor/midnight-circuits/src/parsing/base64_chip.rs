@@ -60,7 +60,7 @@ pub struct Base64Config {
 type NG<F> = NativeGadget<F, P2RDecompositionChip<F>, NativeChip<F>>;
 
 // Contains 4 Base64 characters as bytes.
-type B64Chunk<F> = [AssignedByte<F>; 4];
+
 
 // Contains 4 ASCII characters as bytes.
 

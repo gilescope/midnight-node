@@ -51,8 +51,8 @@ use alloc::vec::Vec;
 #[cfg(feature = "precomputed-tables")]
 use {super::tables::BASEPOINT_TABLE, elliptic_curve::array::sizes::U65};
 
-/// Lookup table for multiples of a given point.
-type LookupTable = primeorder::LookupTable<ProjectivePoint>;
+
+
 
 /// w-NAF window size to use by default.
 type WnafWindowSize = U5;

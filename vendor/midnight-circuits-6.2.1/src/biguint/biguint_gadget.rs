@@ -42,10 +42,10 @@ use crate::{
     
 
 instructions::{
-        AssertionInstructions, ControlFlowInstructions, EqualityInstructions, NativeInstructions,
+        AssertionInstructions, EqualityInstructions, NativeInstructions,
         ZeroInstructions,
     },
-    types::{AssignedBit, AssignedByte, AssignedNative}
+    types::AssignedBit
 
 
 

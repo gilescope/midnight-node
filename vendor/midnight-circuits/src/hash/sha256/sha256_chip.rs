@@ -39,7 +39,7 @@
 //! twice per row; on columns named (T0, A0, A1) and (T1, A2, A3).
 
 use midnight_proofs::{
-    circuit::{Chip, Layouter, Region, Value},
+    circuit::{Chip, Layouter},
     plonk::{
         Advice, Column, ConstraintSystem, Constraints, Error, Expression, Fixed, Selector,
         TableColumn,
@@ -51,22 +51,22 @@ use num_integer::Integer;
 use crate::{
     field::{decomposition::chip::P2RDecompositionChip, NativeChip, NativeGadget},
     hash::sha256::{
-        types::{
-            AssignedMessageWord, AssignedPlain, AssignedPlainSpreaded, AssignedSpreaded,
-            CompressionState, LimbsOfA, LimbsOfE,
-        },
+        types::
+
+CompressionState
+,
         utils::{
-            expr_pow2_ip, expr_pow4_ip, gen_spread_table, get_even_and_odd_bits, negate_spreaded,
-            spread, spreaded_Sigma_0, spreaded_Sigma_1, spreaded_maj, spreaded_sigma_0,
-            spreaded_sigma_1, u32_in_be_limbs, MASK_EVN_64,
+            expr_pow2_ip, expr_pow4_ip
+
+,
         },
-    },
-    instructions::{assignments::AssignmentInstructions, DecompositionInstructions},
-    types::{AssignedByte, AssignedNative},
-    utils::{
-        util::{fe_to_u32, fe_to_u64, u32_to_fe, u64_to_fe},
-        ComposableChip,
-    },
+    }
+
+,
+    utils::
+
+ComposableChip
+,
     CircuitField,
 };
 
@@ -87,9 +87,9 @@ pub(super) const ROUND_CONSTANTS: [u32; 64] = [
     0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
 ];
 
-pub(super) const IV: [u32; 8] = [
-    0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
-];
+
+
+
 
 /// Tag for the even and odd 11-11-10 decompositions.
 enum Parity {

@@ -1,17 +1,17 @@
 #![doc = include_str!("../../doc/ptr/addr.md")]
 
-use core::{
-	
+use core::
+
 fmt::{
 		self,
 		Debug,
 		Display,
 		Formatter
 ,
-	},
-	mem
-,
-};
+	}
+
+
+;
 
 use tap::{
 	Pipe,

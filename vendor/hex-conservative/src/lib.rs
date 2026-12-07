@@ -109,7 +109,7 @@ impl Case {
 
 /// Correctness boundary for `Table`.
 mod table {
-    use arrayvec::ArrayString;
+    
 
     /// Table of hex chars.
     //

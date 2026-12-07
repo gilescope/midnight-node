@@ -1,4 +1,4 @@
-use std::iter::{self, ExactSizeIterator};
+use std::iter::{self};
 
 use ff::{PrimeField, WithSmallOrderMulGroup};
 use group::ff::BatchInvert;
@@ -8,11 +8,11 @@ use super::{super::circuit::Any, Argument, ProvingKey};
 use crate::{
     plonk::{self, Error},
     poly::{
-        commitment::PolynomialCommitmentScheme, Coeff, LagrangeCoeff, Polynomial, ProverQuery,
+        commitment::PolynomialCommitmentScheme, Coeff, Polynomial, ProverQuery,
         Rotation,
     },
-    transcript::{Hashable, Transcript},
-    utils::arithmetic::{eval_polynomial, parallelize},
+    transcript::{Hashable, Transcript}
+,
 };
 
 #[cfg_attr(feature = "bench-internal", derive(Clone))]

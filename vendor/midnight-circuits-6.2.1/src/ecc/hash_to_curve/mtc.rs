@@ -13,23 +13,23 @@
 
 //! Map to curve in-circuit implementations.
 
-use ff::{Field, PrimeField};
+use ff::PrimeField;
 use midnight_proofs::{circuit::Layouter, plonk::Error};
 
 use super::{
     mtc_cpu::MapToCurveCPU,
-    mtc_params::{MapToEdwardsParams, MapToWeierstrassParams},
+    mtc_params::MapToEdwardsParams,
 };
 use crate::{
     ecc::{
         curves::{CircuitCurve, EdwardsCurve},
         native::{AssignedNativePoint, EccChip},
     },
-    instructions::{
-        BinaryInstructions, DecompositionInstructions, EccInstructions, EqualityInstructions,
-        FieldInstructions,
-    },
-    types::{AssignedBit, InnerConstants, InnerValue, Instantiable},
+    instructions::
+EccInstructions
+
+
+,
 };
 
 /// The set of in-circuit instructions for map-to-curve.

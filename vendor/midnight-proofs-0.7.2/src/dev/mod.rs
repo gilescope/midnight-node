@@ -1,8 +1,8 @@
 //! Tools for developing circuits.
 
 use std::{
-    collections::{HashMap, HashSet},
-    iter,
+    collections::{HashMap, HashSet}
+,
     ops::{Add, Mul, Neg, Range},
 };
 

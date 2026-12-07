@@ -9,7 +9,7 @@
 //! crate::hash::sha256::sha256_chip.
 
 use midnight_proofs::{
-    circuit::{Chip, Layouter, Region, Value},
+    circuit::{Chip, Layouter},
     plonk::{
         Advice, Column, ConstraintSystem, Error, Fixed, Selector,
         TableColumn,
@@ -19,9 +19,10 @@ use midnight_proofs::{
 use num_integer::Integer;
 
 use crate::{
-    field::{decomposition::chip::P2RDecompositionChip, NativeChip, NativeGadget},
-    hash::ripemd160::
-types::{AssignedSpreaded, AssignedWord, State}
+    field::{decomposition::chip::P2RDecompositionChip, NativeChip, NativeGadget}
+
+
+
 
 
 
@@ -30,7 +31,6 @@ types::{AssignedSpreaded, AssignedWord, State}
 
 
 ,
-    types::AssignedByte,
     utils::
 
 ComposableChip
@@ -48,8 +48,8 @@ pub const NB_RIPEMD160_FIXED_COLS: usize = 6;
 pub const K: [u32; 5] = [0x00000000, 0x5A827999, 0x6ED9EBA1, 0x8F1BBCDC, 0xA953FD4E];
 
 
-/// Initial values H0, H1, H2, H3, H4
-pub const IV: [u32; 5] = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0];
+
+
 
 /// Message word selection order R (left) and R_PRIME (right)
 pub const R: [[u8; 16]; 5] = [

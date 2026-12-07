@@ -7,7 +7,7 @@ use ff::WithSmallOrderMulGroup;
 use group::ff::{BatchInvert, Field};
 use midnight_curves::fft::best_fft;
 
-use super::{Coeff, ExtendedLagrangeCoeff, LagrangeCoeff, Polynomial, Rotation};
+use super::Rotation;
 use crate::utils::{arithmetic::parallelize, rational::Rational};
 
 /// This structure contains precomputed constants and other details needed for

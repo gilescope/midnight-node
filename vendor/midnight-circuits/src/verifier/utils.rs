@@ -26,7 +26,7 @@ use crate::instructions::FieldInstructions;
 use crate::instructions::NativeInstructions;
 use crate::{
     field::AssignedNative,
-    instructions::{ArithInstructions, AssignmentInstructions},
+    instructions::ArithInstructions,
     CircuitField,
 };
 

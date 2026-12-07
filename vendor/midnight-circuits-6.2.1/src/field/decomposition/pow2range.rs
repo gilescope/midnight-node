@@ -23,10 +23,10 @@ use midnight_proofs::{
     poly::Rotation,
 };
 
-use crate::{
-    field::native::NB_ARITH_COLS, instructions::decomposition::Pow2RangeInstructions,
-    types::AssignedNative,
-};
+use crate::
+field::native::NB_ARITH_COLS
+
+;
 
 /// Pow2Range gate configuration.
 #[derive(Clone, Debug, Eq, PartialEq)]

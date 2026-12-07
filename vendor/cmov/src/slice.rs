@@ -16,7 +16,7 @@ use core::{
 type Word = u32;
 #[cfg(target_pointer_width = "64")]
 type Word = u64;
-const WORD_SIZE: usize = size_of::<Word>();
+
 
 /// Assert the lengths of the two slices are equal.
 macro_rules! assert_lengths_eq {

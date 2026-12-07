@@ -1,7 +1,7 @@
 //! ASN.1 `SEQUENCE OF` support.
 
 use crate::{
-    arrayvec, ord::iter_cmp, ArrayVec, Decode, DecodeValue, DerOrd, Encode, EncodeValue, FixedTag,
+    arrayvec, ArrayVec, Decode, DecodeValue, DerOrd, Encode, EncodeValue, FixedTag,
     Header, Length, Reader, Result, Tag, ValueOrd, Writer,
 };
 use core::cmp::Ordering;

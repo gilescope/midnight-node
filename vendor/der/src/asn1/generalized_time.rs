@@ -2,9 +2,9 @@
 #![cfg_attr(feature = "arbitrary", allow(clippy::arithmetic_side_effects))]
 
 use crate::{
-    DecodeValue, EncodeValue, Error, ErrorKind, FixedTag, Header, Length, Reader, Result, Tag,
+    DecodeValue, EncodeValue, Error, FixedTag, Header, Length, Reader, Result, Tag,
     Writer,
-    datetime::{self, DateTime},
+    datetime::DateTime,
     ord::OrdIsValueOrd,
 };
 use core::time::Duration;

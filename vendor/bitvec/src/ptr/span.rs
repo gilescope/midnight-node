@@ -42,10 +42,10 @@ use crate::{
 	index::
 
 BitIdx
-,
-	mem::
 
-BitRegister
+
+
+
 ,
 	order::{
 		BitOrder,

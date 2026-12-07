@@ -13,8 +13,8 @@ use core::{cmp::Ordering, fmt};
 #[cfg(feature = "alloc")]
 use alloc::borrow::{Cow, ToOwned};
 
-/// Indicator bit for constructed form encoding (i.e. vs primitive form)
-const CONSTRUCTED_FLAG: u8 = 0b100000;
+
+
 
 /// Types which have a constant ASN.1 [`Tag`].
 ///

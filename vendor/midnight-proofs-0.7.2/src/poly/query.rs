@@ -2,10 +2,10 @@ use std::fmt::Debug;
 
 use ff::PrimeField;
 
-use crate::{
-    poly::{commitment::PolynomialCommitmentScheme, Coeff, Polynomial},
-    utils::arithmetic::eval_polynomial,
-};
+use crate::
+poly::{commitment::PolynomialCommitmentScheme, Coeff, Polynomial}
+
+;
 
 pub trait Query<F>: Debug + Sized + Clone + Send + Sync {
     type Commitment: Debug + PartialEq + Clone + Send + Sync;

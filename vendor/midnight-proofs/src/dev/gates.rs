@@ -1,6 +1,6 @@
 use std::{
     collections::BTreeSet,
-    fmt::{self, Write},
+    fmt::{self},
 };
 
 use ff::PrimeField;

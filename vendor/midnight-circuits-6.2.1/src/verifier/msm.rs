@@ -20,10 +20,10 @@ use std::collections::BTreeMap;
 
 use ff::Field;
 use midnight_curves::msm::msm_best;
-use midnight_proofs::{
-    circuit::{Layouter, Value},
-    plonk::Error,
-};
+use midnight_proofs::
+circuit::Value
+
+;
 
 use crate::{
     

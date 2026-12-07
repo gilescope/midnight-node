@@ -3,15 +3,15 @@
 //! the committed polynomials at arbitrary points.
 
 use std::{
-    fmt::Debug,
-    io,
+    fmt::Debug
+,
     marker::PhantomData,
     ops::{
-        Add, AddAssign, Deref, DerefMut, Index, IndexMut, Mul, MulAssign, RangeFrom, RangeFull, Sub,
+        Add, AddAssign, Deref, DerefMut, Index, IndexMut, MulAssign, RangeFrom, RangeFull,
     },
 };
 
-use ff::{BatchInvert, PrimeField, WithSmallOrderMulGroup};
+use ff::{PrimeField, WithSmallOrderMulGroup};
 use group::ff::Field;
 use midnight_curves::serde::SerdeObject;
 
@@ -28,7 +28,7 @@ pub mod commitment;
 pub use domain::*;
 pub use query::{CommitmentLabel, ProverQuery, VerifierQuery};
 
-use crate::utils::{helpers::read_f, rational::Rational};
+use crate::utils::rational::Rational;
 
 /// This is an error that could occur during proving or circuit synthesis.
 // TODO: these errors need to be cleaned up

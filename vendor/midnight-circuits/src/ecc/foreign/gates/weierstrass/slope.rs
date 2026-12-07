@@ -14,8 +14,8 @@
 use std::{marker::PhantomData, ops::Rem};
 
 use midnight_proofs::{
-    circuit::{Chip, Layouter},
-    plonk::{Advice, Column, ConstraintSystem, Constraints, Error, Expression, Selector},
+    
+plonk::{Advice, Column, ConstraintSystem, Constraints, Expression, Selector},
     poly::Rotation,
 };
 use num_bigint::{BigInt as BI, ToBigInt};
@@ -27,13 +27,13 @@ use crate::{
         field_chip::FieldChipConfig,
         params::FieldEmulationParams,
         util::{
-            compute_u, compute_vj, get_advice_vec, get_identity_auxiliary_bounds, pair_wise_prod,
+            get_advice_vec, get_identity_auxiliary_bounds, pair_wise_prod,
             sum_bigints, sum_exprs, urem,
-        },
-        FieldChip,
-    },
-    instructions::NativeInstructions,
-    types::{AssignedBit, AssignedField, InnerValue},
+        }
+,
+    }
+
+,
     utils::util::bigint_to_fe,
     CircuitField,
 };

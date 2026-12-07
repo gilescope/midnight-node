@@ -5,7 +5,7 @@ use std::{
 
 use group::ff::Field;
 
-use crate::{plonk::Error, utils::rational::Rational};
+use crate::utils::rational::Rational;
 
 /// A value that might exist within a circuit.
 ///

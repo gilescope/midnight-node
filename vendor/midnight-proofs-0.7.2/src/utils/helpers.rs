@@ -51,18 +51,18 @@ pub fn byte_length<T: ProcessedSerdeObject>(format: SerdeFormat) -> usize { unre
 
 }
 
-/// Helper function to read a field element with a serde format. There is no way
-/// to compress field elements, so `Processed` and `RawBytes` act equivalently.
-pub(crate) fn read_f<F: PrimeField + SerdeObject, R: io::Read>(
-    reader: &mut R,
-    format: SerdeFormat,
-) -> io::Result<F> { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
 
 /// Trait for serialising SerdeObjects
 impl<C> ProcessedSerdeObject for C
@@ -111,11 +111,6 @@ where
 
 
 
-/// Reads a vector of polynomials from buffer
-pub(crate) fn read_polynomial_vec<R: io::Read, F: PrimeField + SerdeObject, B>(
-    reader: &mut R,
-    format: SerdeFormat,
-) -> io::Result<Vec<Polynomial<F, B>>> { unreachable!() 
 
 
 
@@ -123,23 +118,28 @@ pub(crate) fn read_polynomial_vec<R: io::Read, F: PrimeField + SerdeObject, B>(
 
 
 
-}
-
-/// Writes a slice of polynomials to buffer
-pub(crate) fn write_polynomial_slice<W: io::Write, F: PrimeField + SerdeObject, B>(
-    slice: &[Polynomial<F, B>],
-    writer: &mut W,
-) -> io::Result<()> { unreachable!() 
 
 
 
 
 
-}
-
-/// Gets the total number of bytes of a slice of polynomials, assuming all
-/// polynomials are the same length
-pub(crate) fn polynomial_slice_byte_length<F: PrimeField, B>(slice: &[Polynomial<F, B>]) -> usize { unreachable!() 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

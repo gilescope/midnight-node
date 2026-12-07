@@ -32,7 +32,7 @@ use {
     midnight_proofs::plonk::{Advice, Column, ConstraintSystem, Fixed, Instance},
 };
 
-use super::{bound_of_addition, AssignedBigUint};
+use super::AssignedBigUint;
 #[cfg(test)]
 use crate::biguint::types::TEST_NB_BITS;
 #[cfg(test)]

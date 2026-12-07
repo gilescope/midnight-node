@@ -4,7 +4,7 @@ use crate::{AlgorithmIdentifierRef, Error, Result, Version};
 use core::fmt;
 use der::{
     
-Decode, DecodeValue, Encode, EncodeValue, Header, Length, Reader, Sequence, TagNumber,
+Decode, DecodeValue, Encode, EncodeValue, Header, Length, Reader, Sequence,
     Writer,
 };
 

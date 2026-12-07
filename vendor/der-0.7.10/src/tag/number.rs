@@ -1,7 +1,7 @@
 //! ASN.1 tag numbers
 
 use super::Tag;
-use crate::{Error, ErrorKind, Result};
+use crate::{Error, Result};
 use core::fmt;
 
 /// ASN.1 tag numbers (i.e. lower 5 bits of a [`Tag`]).
@@ -115,8 +115,8 @@ impl TagNumber {
     /// Tag number `30`
     pub const N30: Self = Self(30);
 
-    /// Mask value used to obtain the tag number from a tag octet.
-    pub(super) const MASK: u8 = 0b11111;
+    
+
 
     /// Maximum tag number supported (inclusive).
     const MAX: u8 = 30;

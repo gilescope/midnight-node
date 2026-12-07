@@ -24,8 +24,8 @@ use midnight_proofs::{
 use {crate::testing_utils::FromScratch, midnight_proofs::plonk::Instance};
 
 use super::{
-    constants::{PoseidonField, NB_FULL_ROUNDS, NB_PARTIAL_ROUNDS, RATE, WIDTH},
-    full_round_cpu, partial_round_cpu_for_circuits,
+    constants::{PoseidonField, NB_FULL_ROUNDS, NB_PARTIAL_ROUNDS, RATE, WIDTH}
+,
     round_skips::PreComputedRoundCircuit,
     NB_POSEIDON_ADVICE_COLS, NB_POSEIDON_FIXED_COLS,
 };
@@ -36,7 +36,7 @@ use crate::field::{
 };
 use crate::{
     field::NativeChip,
-    instructions::{ArithInstructions, AssignmentInstructions, SpongeInstructions},
+    instructions::{ArithInstructions, SpongeInstructions},
     types::AssignedNative,
     utils::ComposableChip,
     CircuitField,

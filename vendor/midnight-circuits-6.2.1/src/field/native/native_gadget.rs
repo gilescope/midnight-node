@@ -14,7 +14,7 @@
 //! A gadget that implement all basic basic operations in the native field, i.e.
 //! basic field operations, decompositions and comparisons
 
-use std::{cell::RefCell, cmp::min, collections::HashMap, marker::PhantomData, rc::Rc};
+use std::{cell::RefCell, collections::HashMap, marker::PhantomData, rc::Rc};
 
 use ff::PrimeField;
 use midnight_proofs::{
@@ -42,15 +42,15 @@ use crate::{
         NativeChip,
     },
     instructions::{
-        public_input::CommittedInstanceInstructions, ArithInstructions, AssertionInstructions,
+        ArithInstructions, AssertionInstructions,
         AssignmentInstructions, BinaryInstructions, BitwiseInstructions, CanonicityInstructions,
         ComparisonInstructions, ControlFlowInstructions, ConversionInstructions,
         DecompositionInstructions, DivisionInstructions, EqualityInstructions, FieldInstructions,
         NativeInstructions, PublicInputInstructions, RangeCheckInstructions,
         ScalarFieldInstructions, UnsafeConversionInstructions, ZeroInstructions,
     },
-    types::{AssignedBit, AssignedNative, InnerValue, Instantiable},
-    utils::util::{big_to_fe, fe_to_big, modulus},
+    types::{AssignedBit, AssignedNative, InnerValue, Instantiable}
+,
 };
 
 #[derive(Debug, Clone)]

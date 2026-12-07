@@ -39,7 +39,7 @@
 
 use ff::PrimeField;
 use midnight_proofs::{
-    circuit::{Chip, Layouter, Region, Value},
+    circuit::{Chip, Layouter},
     plonk::{
         Advice, Column, ConstraintSystem, Constraints, Error, Expression, Fixed, Selector,
         TableColumn,
@@ -51,18 +51,18 @@ use num_integer::Integer;
 use crate::{
     field::{decomposition::chip::P2RDecompositionChip, NativeChip, NativeGadget},
     hash::sha512::{
-        types::{
-            AssignedMessageWord, AssignedPlain, AssignedPlainSpreaded, AssignedSpreaded,
-            CompressionState, LimbsOfA, LimbsOfE,
-        },
+        types::
+
+CompressionState
+,
         utils::{
-            expr_pow2_ip, expr_pow4_ip, gen_spread_table
+            expr_pow2_ip, expr_pow4_ip
 
 ,
         },
     }
+
 ,
-    types::AssignedByte,
     utils::{
         util::u128_to_fe,
         ComposableChip,
@@ -99,11 +99,11 @@ const ROUND_CONSTANTS: [u64; 80] = [
     0x4cc5d4becb3e42b6, 0x597f299cfc657e2a, 0x5fcb6fab3ad6faec, 0x6c44198c4a475817,
 ];
 
-#[rustfmt::skip]
-const IV: [u64; 8] = [
-    0x6a09e667f3bcc908, 0xbb67ae8584caa73b, 0x3c6ef372fe94f82b, 0xa54ff53a5f1d36f1,
-    0x510e527fade682d1, 0x9b05688c2b3e6c1f, 0x1f83d9abfb41bd6b, 0x5be0cd19137e2179,
-];
+
+
+
+
+
 
 /// Tag for the even and odd 13x4-12 decompositions.
 enum Parity {

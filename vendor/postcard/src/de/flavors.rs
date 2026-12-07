@@ -243,8 +243,7 @@ pub mod io {
 
 }
 
-        #[inline]
-        fn take_n(&mut self, ct: usize) -> Result<&'de mut [u8]> { unreachable!() 
+        
 
 
 
@@ -259,12 +258,10 @@ pub mod io {
 
 
 
-}
-
-        #[inline]
-        fn take_n_temp(&mut self, ct: usize) -> Result<&mut [u8]> { unreachable!() 
 
 
+
+        
 
 
 
@@ -274,7 +271,10 @@ pub mod io {
 
 
 
-}
+
+
+
+
 
         fn complete(self) -> Result<&'de mut [u8]> { unreachable!() 
 

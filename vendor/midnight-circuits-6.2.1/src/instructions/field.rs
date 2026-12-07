@@ -23,8 +23,8 @@ use crate::{
         ArithInstructions, AssertionInstructions, AssignmentInstructions, ControlFlowInstructions,
         EqualityInstructions, ZeroInstructions,
     },
-    types::{AssignedBit, InnerConstants, Instantiable},
-    utils::util::qnr,
+    types::{AssignedBit, InnerConstants, Instantiable}
+,
 };
 
 /// The set of circuit instructions for field operations.

@@ -79,18 +79,18 @@ fn partial_round_cpu<F: PoseidonField>(
         .eval::<NB_SKIPS_CPU>(&pre_computed.round_constants[round_batch_index], state);
 }
 
-/// A cpu version of Poseidon with `1 + NB_SKIPS_CIRCUIT` partial rounds. Also
-/// returns the values of the last column of the skipped rows
-/// (`NB_SKIPS_CIRCUIT` elements) as needed to fill the circuit's rows.
-pub(crate) fn partial_round_cpu_for_circuits<F: PoseidonField>(
-    pre_computed: &PreComputedRoundCircuit<F>,
-    round_batch_index: usize,
-    state: &mut [F], // Length `WIDTH`.
-) -> [F; NB_SKIPS_CIRCUIT] { unreachable!() 
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
 // Alternative partial round version, without any skips.
 fn partial_round_cpu_raw<F: PoseidonField>(round: usize, state: &mut [F]) {

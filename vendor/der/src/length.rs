@@ -3,14 +3,14 @@
 #[cfg(feature = "ber")]
 pub(crate) mod indefinite;
 
-/// Octet identifying an indefinite length as described in X.690 Section
-/// 8.1.3.6.1:
-///
-/// > The single octet shall have bit 8 set to one, and bits 7 to
-/// > 1 set to zero.
-pub(super) const INDEFINITE_LENGTH_OCTET: u8 = 0b10000000; // 0x80
 
-use crate::{Decode, DerOrd, Encode, EncodingRules, Error, ErrorKind, Reader, Result, Tag, Writer};
+
+
+
+
+ // 0x80
+
+use crate::{Decode, DerOrd, Encode, Error, ErrorKind, Reader, Result, Writer};
 use core::{
     cmp::Ordering,
     fmt,

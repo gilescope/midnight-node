@@ -49,8 +49,8 @@ type ArrayNode<T> = [CacheNode<TrieHash<T>>; 16];
 /// Three field are used, a cache over the children, an optional associated value and the depth.
 struct CacheAccum<T: TrieLayout, V>(Vec<(ArrayNode<T>, Option<V>, usize)>);
 
-/// Initially allocated cache depth.
-const INITIAL_DEPTH: usize = 10;
+
+
 
 impl<T, V> CacheAccum<T, V>
 where

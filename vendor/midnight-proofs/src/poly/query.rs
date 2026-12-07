@@ -2,10 +2,10 @@ use std::fmt::{self, Debug};
 
 use ff::PrimeField;
 
-use crate::{
-    poly::{commitment::PolynomialCommitmentScheme, Coeff, Polynomial},
-    utils::arithmetic::eval_polynomial,
-};
+use crate::
+poly::{commitment::PolynomialCommitmentScheme, Coeff, Polynomial}
+
+;
 
 /// A structured label for polynomial commitments in verifier queries.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]

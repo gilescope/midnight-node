@@ -1,6 +1,6 @@
 //! Trait definition for [`Decode`].
 
-use crate::{FixedTag, Header, Reader, Result, SliceReader};
+use crate::{FixedTag, Header, Reader, Result};
 use core::marker::PhantomData;
 
 #[cfg(feature = "pem")]

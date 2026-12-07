@@ -1,7 +1,7 @@
 use std::{
     cmp,
-    collections::{BTreeSet, HashMap},
-    ops::Range,
+    collections::{BTreeSet, HashMap}
+,
 };
 
 use super::{RegionColumn, RegionShape};
@@ -48,49 +48,49 @@ pub struct Allocations(BTreeSet<AllocatedRegion>);
 
 impl Allocations {
 
-    /// Return all the *unallocated* nonempty intervals intersecting [start,
-    /// end).
-    ///
-    /// `end = None` represents an unbounded end.
-    pub(crate) fn free_intervals(
-        &self,
-        start: usize,
-        end: Option<usize>,
-    ) -> impl Iterator<Item = EmptySpace> + '_ {
-        self.0
-            .iter()
-            .map(Some)
-            .chain(Some(None))
-            .scan(start, move |row, region| {
-                Some(if let Some(region) = region {
-                    if end.map(|end| region.start >= end).unwrap_or(false) {
-                        None
-                    } else {
-                        let ret = if *row < region.start {
-                            Some(EmptySpace {
-                                start: *row,
-                                end: Some(region.start),
-                            })
-                        } else {
-                            None
-                        };
+    
 
-                        *row = cmp::max(*row, region.start + region.length);
 
-                        ret
-                    }
-                } else if end.map(|end| *row < end).unwrap_or(true) {
-                    Some(EmptySpace { start: *row, end })
-                } else {
-                    None
-                })
-            })
-            .flatten()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-/// Allocated rows within a circuit.
-pub type CircuitAllocations = HashMap<RegionColumn, Allocations>;
+
+
 
 
 

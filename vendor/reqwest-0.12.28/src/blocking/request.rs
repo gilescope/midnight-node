@@ -8,7 +8,7 @@ use serde::Serialize;
 use serde_json;
 use serde_urlencoded;
 
-use super::body::{self, Body};
+use super::body::Body;
 #[cfg(feature = "multipart")]
 use super::multipart;
 use super::Client;

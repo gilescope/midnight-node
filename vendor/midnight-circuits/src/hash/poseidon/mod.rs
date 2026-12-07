@@ -114,8 +114,8 @@ use crate::{
         hash::{HashCPU, HashInstructions, VarHashInstructions},
         SpongeCPU, SpongeInstructions,
     },
-    types::AssignedNative,
-    vec::AssignedVector,
+    types::AssignedNative
+,
 };
 
 /// Number of advice columns used by the Poseidon chip.

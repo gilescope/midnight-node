@@ -8,7 +8,7 @@ pub(crate) mod slice;
 pub(crate) use nested::NestedReader;
 
 use crate::{
-    asn1::ContextSpecific, Decode, DecodeValue, Encode, Error, ErrorKind, FixedTag, Header, Length,
+    Decode, DecodeValue, Error, ErrorKind, FixedTag, Header, Length,
     Result, Tag, TagMode, TagNumber,
 };
 

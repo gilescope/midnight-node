@@ -1,4 +1,4 @@
-use std::{collections::HashMap, iter};
+use std::iter;
 
 use ff::{PrimeField, WithSmallOrderMulGroup};
 use rand_chacha::ChaCha20Rng;
@@ -9,11 +9,11 @@ use super::Argument;
 use crate::{
     plonk::Error,
     poly::{
-        commitment::PolynomialCommitmentScheme, Coeff, EvaluationDomain, ExtendedLagrangeCoeff,
+        commitment::PolynomialCommitmentScheme, Coeff, EvaluationDomain,
         Polynomial, ProverQuery,
     },
-    transcript::{Hashable, Transcript},
-    utils::arithmetic::{eval_polynomial, parallelize},
+    transcript::{Hashable, Transcript}
+,
 };
 
 #[cfg_attr(feature = "bench-internal", derive(Clone))]

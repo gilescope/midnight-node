@@ -20,9 +20,9 @@ use num_traits::{One, Zero};
 #[cfg(any(test, feature = "testing"))]
 use crate::testing_utils::Sampleable;
 use crate::{
-    field::foreign::util::{big_from_limbs, big_to_limbs},
-    types::{AssignedNative, InnerConstants, InnerValue},
-    utils::util::big_to_fe,
+    
+types::{AssignedNative, InnerConstants, InnerValue}
+,
     CircuitField,
 };
 
@@ -109,11 +109,6 @@ impl<F: CircuitField> AssignedBigUint<F> {
 
 }
 
-/// Given bounds which limit the size of two integers, returns a bound on the
-/// size of their sum. Concretely, it returns the smallest integer `bound` such
-/// that the sum of an integer in the range `[0, 2^bound1)` with an integer in
-/// the range `[0, 2^bound2)` is guaranteed to be in the range `[0, 2^bound)`.
-pub(crate) fn bound_of_addition(bound1: u32, bound2: u32) -> u32 { unreachable!() 
 
 
 
@@ -123,7 +118,12 @@ pub(crate) fn bound_of_addition(bound1: u32, bound2: u32) -> u32 { unreachable!(
 
 
 
-}
+
+
+
+
+
+
 
 /// Breaks the given BigUint into `nb_limbs` limbs (over the underlying prime
 /// field) representing the value in base 2^LOG2_BASE (in little-endian).

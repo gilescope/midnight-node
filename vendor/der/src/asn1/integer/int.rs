@@ -185,7 +185,7 @@ impl OrdIsValueOrd for IntRef<'_> {}
 mod allocating {
     use super::{IntRef, strip_leading_ones, validate_canonical};
     use crate::{
-        BytesOwned, DecodeValue, EncodeValue, Error, ErrorKind, FixedTag, Header, Length, Reader,
+        BytesOwned, DecodeValue, EncodeValue, Error, FixedTag, Header, Length, Reader,
         Result, Tag, Writer,
         asn1::{Uint, integer::AsIntRef},
         ord::OrdIsValueOrd,

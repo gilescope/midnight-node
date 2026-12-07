@@ -47,8 +47,8 @@
 // for all i = 0..NB_PARALLEL_ADD_COLS.
 
 use std::{
-    cell::RefCell,
-    cmp::min,
+    cell::RefCell
+,
     collections::HashMap,
     hash::{Hash, Hasher},
     ops::Neg,
@@ -57,7 +57,7 @@ use std::{
 
 use ff::PrimeField;
 use midnight_proofs::{
-    circuit::{Chip, Layouter, Region, Value},
+    circuit::{Chip, Layouter, Value},
     plonk::{Advice, Column, ConstraintSystem, Constraints, Error, Fixed, Instance, Selector},
     poly::Rotation,
 };
@@ -74,10 +74,10 @@ use crate::{
         PublicInputInstructions, UnsafeConversionInstructions, ZeroInstructions,
     },
     types::{AssignedNative, InnerValue, Instantiable},
-    utils::{
-        util::fe_to_big,
-        ComposableChip,
-    },
+    utils::
+
+ComposableChip
+,
 };
 
 /// Number of columns used by the identity of the native chip.

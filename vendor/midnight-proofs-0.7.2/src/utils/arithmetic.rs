@@ -12,7 +12,7 @@ use group::{
     prime::{PrimeCurve, PrimeCurveAffine},
     GroupOpsOwned, ScalarMulOwned,
 };
-use midnight_curves::{fft::best_fft, pairing::MultiMillerLoop};
+use midnight_curves::pairing::MultiMillerLoop;
 pub use midnight_curves::{CurveAffine, CurveExt};
 
 /// This represents an element of a group with basic operations that can be
