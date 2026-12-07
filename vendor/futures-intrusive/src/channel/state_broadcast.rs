@@ -1,6 +1,6 @@
 //! An asynchronously awaitable state broadcasting channel
 
-use super::{ChannelSendError, CloseStatus};
+use super::ChannelSendError;
 use crate::{
     intrusive_double_linked_list::{LinkedList, ListNode}
 ,

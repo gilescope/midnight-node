@@ -24,21 +24,21 @@ use midnight_circuits::instructions::{
     ControlFlowInstructions, ConversionInstructions, DecompositionInstructions, EccInstructions,
     EqualityInstructions, PublicInputInstructions, RangeCheckInstructions, ZeroInstructions,
 };
-use midnight_circuits::types::{
-    AssignedByte, AssignedNative, AssignedNativePoint, InnerValue,
-};
-use midnight_proofs::{
-    circuit::{Layouter, Value},
-    plonk::Error,
-};
-use midnight_zk_stdlib::{Relation, ZkStdLib, ZkStdLibArch};
+use midnight_circuits::types::
+InnerValue
+;
+use midnight_proofs::
+circuit::Layouter
+
+;
+use midnight_zk_stdlib::Relation;
 use num_bigint::BigUint;
 use serialize::{Deserializable, Serializable, VecExt};
 use std::cmp::Ordering;
 use std::io::Read;
 use transient_crypto::curve::EmbeddedGroupAffine;
 use transient_crypto::curve::{FR_BITS, FR_BYTES_STORED, Fr};
-use transient_crypto::curve::{embedded, outer};
+use transient_crypto::curve::outer;
 use transient_crypto::fab::AlignmentExt;
 use transient_crypto::hash::{hash_to_curve, transient_commit, transient_hash};
 use transient_crypto::proofs::{ProofPreimage, ProvingError};

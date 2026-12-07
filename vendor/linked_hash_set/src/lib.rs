@@ -23,7 +23,7 @@ use std::{
     fmt,
     hash::{BuildHasher, Hash, Hasher},
     iter::{Chain, FromIterator},
-    ops::{BitAnd, BitOr, BitXor, Sub},
+    ops::{BitAnd, BitOr, BitXor},
 };
 
 // Note: This implementation is adapted from std `HashSet` implementation ~2017-10

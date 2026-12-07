@@ -1,5 +1,5 @@
 use core::cmp::PartialEq;
-use std::ops::{Add, Mul, Neg, Sub};
+use std::ops::{Add, Mul, Neg};
 
 /// Big signed (B * L)-bit integer type, whose variables store
 /// numbers in the two's complement code as arrays of B-bit chunks.
@@ -142,8 +142,8 @@ pub struct BYInverter<const L: usize> {
     inverse: i64,
 }
 
-/// Type of the Bernstein-Yang transition matrix multiplied by 2^62
-type Matrix = [[i64; 2]; 2];
+
+
 
 impl<const L: usize> BYInverter<L> {
     

@@ -73,20 +73,20 @@ use midnight_circuits::{
         AssignedBit, AssignedByte, AssignedNative, AssignedNativePoint, ComposableChip, InnerValue,
         Instantiable,
     },
-    vec::{vector_gadget::VectorGadget, AssignedVector, Vectorizable},
+    vec::{vector_gadget::VectorGadget, Vectorizable},
 };
 use midnight_curves::{
     secp256k1::{self, Secp256k1},
     Fq, G1Affine, G1Projective,
 };
 use midnight_proofs::{
-    circuit::{Layouter, SimpleFloorPlanner, Value},
-    dev::cost_model::CircuitModel,
+    circuit::{Layouter, SimpleFloorPlanner, Value}
+,
     plonk::{Circuit, ConstraintSystem, Error, ProvingKey, VerifyingKey},
     poly::{
         commitment::{Guard, Params},
         kzg::{
-            params::{ParamsKZG, ParamsVerifierKZG},
+            params::ParamsVerifierKZG,
             KZGCommitmentScheme,
         },
     },

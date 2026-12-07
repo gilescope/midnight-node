@@ -1,8 +1,8 @@
-use super::{generate_item::FnParent, FnBuilder, GenConst, Generator, Parent, StreamBuilder};
-use crate::{
-    parse::{GenericConstraints, Generics},
-    prelude::Result,
-};
+use super::{Generator, Parent, StreamBuilder};
+use crate::
+parse::GenericConstraints
+
+;
 
 #[must_use]
 /// A helper struct for implementing functions for a given struct or enum.

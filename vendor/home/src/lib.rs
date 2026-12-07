@@ -30,7 +30,7 @@ pub mod env;
 mod windows;
 
 use std::io;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 /// Returns the path of the current user's home directory using environment
 /// variables or OS-specific APIs.

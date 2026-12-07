@@ -1,4 +1,4 @@
-use super::{generate_item::FnParent, FnBuilder, GenConst, Parent, StreamBuilder, StringOrIdent};
+use super::{generate_item::FnParent, FnBuilder, Parent, StreamBuilder, StringOrIdent};
 use crate::{
     parse::{GenericConstraints, Generics},
     prelude::{Delimiter, Result},

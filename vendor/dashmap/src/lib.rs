@@ -33,7 +33,7 @@ use core::borrow::Borrow;
 use core::fmt;
 use core::hash::{BuildHasher, Hash, Hasher};
 use core::iter::FromIterator;
-use core::ops::{BitAnd, BitOr, Shl, Shr, Sub};
+use core::ops::{BitAnd, BitOr};
 use iter::{Iter, IterMut, OwningIter};
 use mapref::entry::Entry;
 use mapref::multiple::RefMulti;

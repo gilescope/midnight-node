@@ -13,7 +13,7 @@
 
 //! Extension traits for specific [`Rng`]s.
 
-use rand::rngs::{OsRng, StdRng};
+use rand::rngs::StdRng;
 use rand::{Rng, RngCore, SeedableRng};
 
 /// A [`Rng`] that can be split. This is *not* the same as [Clone], as the

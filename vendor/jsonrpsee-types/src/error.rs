@@ -30,7 +30,7 @@ use serde::de::Deserializer;
 use serde::ser::Serializer;
 use serde::{Deserialize, Serialize};
 use serde_json::value::RawValue;
-use std::borrow::{Borrow, Cow as StdCow};
+use std::borrow::Cow as StdCow;
 use thiserror::Error;
 
 /// Owned variant of [`ErrorObject`].

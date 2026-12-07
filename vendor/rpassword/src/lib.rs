@@ -35,7 +35,7 @@ use rtoolbox::print_tty::print_writer;
 use rtoolbox::safe_string::SafeString;
 use std::fs::OpenOptions;
 use std::io;
-use std::io::{BufRead, Cursor, Write};
+use std::io::{Cursor, Write};
 
 mod config;
 mod feedback;

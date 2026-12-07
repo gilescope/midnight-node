@@ -1,7 +1,7 @@
 //! ECDSA signing: producing signatures using a [`SigningKey`].
 
 use crate::{
-    DigestAlgorithm, EcdsaCurve, Error, Result, Signature, SignatureWithOid
+    DigestAlgorithm, EcdsaCurve, Error, Result, Signature
 ,
 };
 use core::fmt::{self, Debug};

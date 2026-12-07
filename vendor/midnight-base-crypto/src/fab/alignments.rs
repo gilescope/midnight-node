@@ -14,7 +14,7 @@
 //! This module defines traits for rust types that are *aligned* in the sense of
 //! field-aligned binary values.
 
-use crate::fab::{AlignedValue, AlignedValueSlice, Alignment, AlignmentAtom};
+use crate::fab::{Alignment, AlignmentAtom};
 use crate::hash::{HashOutput, PERSISTENT_HASH_BYTES as PHB};
 
 /// A type that has a static alignment, that is, one which is shared by all

@@ -3,7 +3,7 @@ use futures_util::Stream;
 use std::task::{Context, Poll};
 use std::time::Duration;
 
-use crate::{StreamMap, Timeout};
+use crate::StreamMap;
 
 /// Represents a set of [Stream]s.
 ///

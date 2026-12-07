@@ -1,12 +1,12 @@
 use core::{
     borrow::Borrow,
     fmt,
-    hash::{BuildHasher, Hash, Hasher},
+    hash::{BuildHasher, Hash},
     iter::{Chain, FromIterator},
-    ops::{BitAnd, BitOr, BitXor, Sub},
+    ops::{BitAnd, BitOr, BitXor},
 };
 
-use crate::linked_hash_map::{self, LinkedHashMap, TryReserveError};
+use crate::linked_hash_map::{self, LinkedHashMap};
 use crate::DefaultHashBuilder;
 
 pub struct LinkedHashSet<T, S = DefaultHashBuilder> {

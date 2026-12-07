@@ -1,4 +1,4 @@
-use super::{GenEnum, GenStruct, GenerateMod, Impl, ImplFor, StreamBuilder, StringOrIdent};
+use super::{ImplFor, StreamBuilder, StringOrIdent};
 use crate::parse::{GenericConstraints, Generics};
 use crate::prelude::{Ident, TokenStream};
 

@@ -23,7 +23,7 @@ extern crate alloc;
 #[cfg(not(feature = "alloc"))]
 compile_error!("the `alloc` feature must currently be enabled");
 
-use alloc::borrow::{Borrow, Cow, ToOwned};
+use alloc::borrow::{Cow, ToOwned};
 use alloc::string::String;
 use core::str;
 use percent_encoding::percent_decode;

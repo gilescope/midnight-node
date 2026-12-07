@@ -2,7 +2,7 @@
 
 use crate::errors::InvalidValue;
 use crate::{
-    value::{Decimal, Value}
+    value::Value
 , Error, Ident, Result,
 };
 use core::{

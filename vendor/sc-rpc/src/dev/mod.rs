@@ -32,7 +32,7 @@ use sp_runtime::
 traits::Block as BlockT
 ;
 use std::{
-	marker::{PhantomData, Send, Sync},
+	marker::PhantomData,
 	sync::Arc,
 };
 

@@ -1,7 +1,7 @@
 // Take a look at the license at the top of the repository in the LICENSE file.
 
-use std::collections::{HashMap, HashSet};
-use std::ffi::{OsStr, OsString};
+use std::collections::HashMap;
+use std::ffi::OsStr;
 use std::fmt;
 use std::path::Path;
 use std::process::ExitStatus;
@@ -9,7 +9,7 @@ use std::str::FromStr;
 
 use crate::common::DiskUsage;
 use crate::common::impl_get_set::impl_get_set;
-use crate::{CpuInner, Gid, MotherboardInner, ProcessInner, SystemInner, Uid};
+use crate::{CpuInner, MotherboardInner, ProcessInner, SystemInner};
 
 /// Type containing system's information such as processes, memory and CPU.
 ///

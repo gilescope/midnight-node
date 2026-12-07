@@ -19,7 +19,7 @@
 //! Sender-side request logic. Some things from this module are also used on the receiver side, eg
 //! [`extrinsic_delay`], but most of the receiver-side request logic lives elsewhere.
 
-use super::{config::SubstrateConfig, error::Error};
+use super::error::Error;
 use blake2::{
 	digest::{consts::U16, Mac},
 	Blake2bMac,

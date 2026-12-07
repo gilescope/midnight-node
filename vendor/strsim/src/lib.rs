@@ -244,17 +244,13 @@ impl<ValueType> GrowingHashmapChar<ValueType>
 where
     ValueType: Default + Clone + Eq + Copy,
 {
-    fn get(&self, key: u32) -> ValueType { unreachable!() 
-
-
-
-}
-
-    fn get_mut(&mut self, key: u32) -> &mut ValueType { unreachable!() 
+    
 
 
 
 
+
+    
 
 
 
@@ -279,7 +275,11 @@ where
 
 
 
-}
+
+
+
+
+
 
 
 
@@ -294,7 +294,7 @@ impl<ValueType> HybridGrowingHashmapChar<ValueType>
 where
     ValueType: Default + Clone + Copy + Eq,
 {
-    fn get(&self, key: char) -> ValueType { unreachable!() 
+    
 
 
 
@@ -302,17 +302,17 @@ where
 
 
 
-}
-
-    fn get_mut(&mut self, key: char) -> &mut ValueType { unreachable!() 
 
 
+    
 
 
 
 
 
-}
+
+
+
 }
 
 impl<ValueType> Default for HybridGrowingHashmapChar<ValueType>

@@ -1,4 +1,4 @@
-use std::{hash::Hash, str::FromStr};
+use std::str::FromStr;
 
 use proc_macro2::Span;
 use proc_macro2::TokenStream;

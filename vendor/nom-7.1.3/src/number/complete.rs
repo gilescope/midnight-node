@@ -7,10 +7,10 @@ use crate::combinator::{cut, map, opt, recognize};
 use crate::error::ParseError;
 use crate::error::{make_error, ErrorKind};
 use crate::internal::*;
-use crate::lib::std::ops::{Range, RangeFrom, RangeTo};
+use crate::lib::std::ops::{RangeFrom, RangeTo};
 use crate::sequence::{pair, tuple};
 use crate::traits::{
-  AsBytes, AsChar, Compare, InputIter, InputLength, InputTake, InputTakeAtPosition, Offset, Slice,
+  AsChar, InputIter, InputLength, InputTakeAtPosition, Offset, Slice,
 };
 
 

@@ -10,7 +10,7 @@ use base16ct::HexDisplay;
 use core::{
     cmp::Ordering,
     fmt::{self, Debug},
-    hash::{Hash, Hasher},
+    hash::Hasher,
     ops::{Add, Sub},
     str,
 };

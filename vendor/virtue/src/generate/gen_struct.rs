@@ -1,9 +1,9 @@
 use super::{
-    AttributeContainer, Field, FieldBuilder, Impl, ImplFor, Parent, Path, StreamBuilder,
-    StringOrIdent,
+    Field, Parent, Path, StreamBuilder
+,
 };
-use crate::parse::{Generic, Generics, Visibility};
-use crate::prelude::{Ident, TokenStream};
+use crate::parse::{Generics, Visibility};
+use crate::prelude::Ident;
 use crate::Result;
 
 /// Builder to generate a struct.

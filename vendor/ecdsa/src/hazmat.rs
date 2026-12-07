@@ -12,9 +12,9 @@
 //! FULL PRIVATE KEY RECOVERY!
 //! </div>
 
-use crate::{EcdsaCurve, Error, RecoveryId, Result, Signature};
+use crate::{EcdsaCurve, Error, Result, Signature};
 use elliptic_curve::{
-    CurveArithmetic, NonZeroScalar, ProjectivePoint, Scalar,
+    CurveArithmetic, ProjectivePoint, Scalar,
     bigint::{BitOps, Encoding}
 ,
     group::Curve as _,
@@ -24,7 +24,7 @@ use elliptic_curve::{
 };
 
 #[cfg(feature = "digest")]
-use digest::{Digest, block_api::BlockSizeUser};
+use digest::Digest;
 
 
 

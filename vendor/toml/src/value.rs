@@ -667,8 +667,8 @@ pub(crate) struct ValueSerializeMap {
 
 
 
-type ValueSerializeTupleVariant = ValueSerializeVariant<ValueSerializeVec>;
-type ValueSerializeStructVariant = ValueSerializeVariant<ValueSerializeMap>;
+
+
 
 pub(crate) struct ValueSerializeVariant<T> {
     variant: &'static str,

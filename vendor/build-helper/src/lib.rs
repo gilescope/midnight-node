@@ -464,7 +464,7 @@ pub mod rustc {
 Target platform information.
 */
 pub mod target {
-    use super::*;
+    
 
 
     /**

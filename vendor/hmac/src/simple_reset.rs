@@ -1,10 +1,10 @@
 use crate::utils::{IPAD, OPAD, get_der_key};
 use core::fmt;
 use digest::{
-    Digest, FixedOutput, KeyInit, MacMarker, Output, OutputSizeUser, Update,
+    Digest, KeyInit, MacMarker, OutputSizeUser, Update,
     common::{Block, BlockSizeUser, InvalidLength, Key, KeySizeUser},
 };
-use digest::{FixedOutputReset, Reset};
+use digest::Reset;
 
 /// Simplified HMAC instance with reset support able to operate
 /// over hash functions which do not expose block-level API and

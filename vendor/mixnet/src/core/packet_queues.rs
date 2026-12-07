@@ -92,9 +92,9 @@ impl ForwardPacketQueue {
 
 }
 
-	pub fn pop(&mut self) -> Option<AddressedPacket> { unreachable!() 
+	
 
-}
+
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -135,12 +135,12 @@ impl AuthoredPacketQueue {
 
 
 
-	/// Pop the packet at the head of the queue and return it, or, if the queue is empty, return
-	/// `None`. Also returns `true` if [`check_space`](Self::check_space) might now succeed where
-	/// it wouldn't before.
-	pub fn pop(&mut self) -> (Option<AddressedPacket>, bool) { unreachable!() 
+	
 
 
 
-}
+
+
+
+
 }

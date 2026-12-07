@@ -21,10 +21,10 @@
 //! Sphinx packet building.
 
 use super::{
-	crypto::*,
-	delay::Delay,
-	packet::*,
-	target::{MixnodeIndex, Target},
+	crypto::*
+,
+	packet::*
+,
 };
 use arrayref::{array_mut_ref, array_refs, mut_array_refs};
 use arrayvec::ArrayVec;

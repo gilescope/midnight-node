@@ -23,8 +23,8 @@
 use super::{
 	
 sphinx::{
-		Delay, MixnodeIndex,
-		Surb, SurbId, SurbPayloadEncryptionKeys,
+		Delay, MixnodeIndex
+,
 	},
 	topology::{NetworkStatus, RouteGenerator, Topology, TopologyErr}
 ,

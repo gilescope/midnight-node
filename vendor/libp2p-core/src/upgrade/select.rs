@@ -20,7 +20,7 @@
 
 use crate::either::EitherFuture;
 use crate::upgrade::{
-    InboundConnectionUpgrade, InboundUpgrade, OutboundConnectionUpgrade, OutboundUpgrade,
+    InboundConnectionUpgrade, InboundUpgrade,
     UpgradeInfo,
 };
 use either::Either;

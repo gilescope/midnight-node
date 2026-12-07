@@ -18,7 +18,7 @@ use crate::sys::system::SystemInfo;
 use crate::sys::utils::{PathHandler, PathPush, get_all_data_from_file, get_all_utf8_data};
 use crate::unix::utils::realpath;
 use crate::{
-    DiskUsage, Gid, Pid, Process, ProcessRefreshKind, ProcessStatus, ProcessesToUpdate, Signal,
+    Gid, Pid, Process, ProcessRefreshKind, ProcessStatus, ProcessesToUpdate,
     ThreadKind, Uid,
 };
 

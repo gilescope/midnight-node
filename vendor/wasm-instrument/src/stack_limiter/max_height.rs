@@ -50,10 +50,10 @@ impl Stack {
 
 
 
-	/// Truncate the height of value stack to the specified height.
-	fn trunc(&mut self, new_height: u32) { unreachable!() 
+	
 
-}
+
+
 
 
 }

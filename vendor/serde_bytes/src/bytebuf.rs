@@ -1,7 +1,7 @@
 use core::borrow::{Borrow, BorrowMut};
 use core::cmp::{self, Ordering};
 use core::fmt::{self, Debug};
-use core::hash::{Hash, Hasher};
+use core::hash::Hasher;
 use core::ops::{Deref, DerefMut};
 
 #[cfg(feature = "alloc")]

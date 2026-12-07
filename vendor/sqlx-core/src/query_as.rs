@@ -7,7 +7,7 @@ use futures_util::{StreamExt, TryStreamExt};
 use crate::arguments::IntoArguments;
 use crate::database::{Database, HasStatementCache};
 use crate::encode::Encode;
-use crate::error::{BoxDynError, Error};
+use crate::error::Error;
 use crate::executor::{Execute, Executor};
 use crate::from_row::FromRow;
 use crate::query::{query, Query};

@@ -1,5 +1,5 @@
 use std::env;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 #[cfg(doc)]
 use crate::{tempdir_in, tempfile_in, Builder};

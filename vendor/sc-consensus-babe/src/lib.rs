@@ -79,7 +79,7 @@ use std::{
 use codec::{Decode, Encode};
 use futures::{
 	channel::{
-		mpsc::{Receiver, Sender},
+		mpsc::Sender,
 		oneshot,
 	},
 	prelude::*,

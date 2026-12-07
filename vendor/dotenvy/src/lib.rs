@@ -12,7 +12,7 @@ use std::env::Vars;
 use std::ffi::OsStr;
 use std::fs::File;
 use std::io;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::sync::Once;
 
 pub use crate::errors::*;

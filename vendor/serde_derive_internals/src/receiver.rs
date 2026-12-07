@@ -4,8 +4,8 @@ use quote::ToTokens;
 use std::mem;
 use syn::punctuated::Punctuated;
 use syn::{
-    Data, DeriveInput, Expr, ExprPath, Generics, Macro,
-    Path, PathArguments, ReturnType, Type, TypeParamBound, TypePath,
+    DeriveInput, Macro
+, TypePath,
 };
 
 pub fn replace_receiver(input: &mut DeriveInput) { unreachable!() 
@@ -89,5 +89,5 @@ impl ReplaceReceiver<'_> {
 
 
 
-    fn visit_macro_mut(&mut self, _mac: &mut Macro) {}
+    
 }

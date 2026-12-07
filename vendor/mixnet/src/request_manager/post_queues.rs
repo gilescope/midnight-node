@@ -44,9 +44,9 @@ impl<T> PostQueues<T> {
 		[&self.current, &self.prev, &self.default].into_iter()
 	}
 
-	pub fn iter_mut(&mut self) -> impl Iterator<Item = &mut VecDeque<T>> {
-		[&mut self.current, &mut self.prev, &mut self.default].into_iter()
-	}
+	
+
+
 }
 
 impl<T> std::ops::Index<Option<RelSessionIndex>> for PostQueues<T> {

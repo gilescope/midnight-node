@@ -1,8 +1,8 @@
-use super::{GenEnum, GenStruct, Impl, Parent, StreamBuilder};
+use super::{Parent, StreamBuilder};
 use crate::{
     parse::Visibility,
-    prelude::Ident,
-    Result,
+    prelude::Ident
+,
 };
 
 /// Builder for generating a module with its contents.

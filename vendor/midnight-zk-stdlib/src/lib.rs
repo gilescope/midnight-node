@@ -66,7 +66,7 @@ use midnight_circuits::{
     },
     hash::{
         poseidon::{
-            constants::RATE, PoseidonChip, PoseidonConfig, VarLenPoseidonGadget,
+            PoseidonChip, PoseidonConfig, VarLenPoseidonGadget,
             NB_POSEIDON_ADVICE_COLS, NB_POSEIDON_FIXED_COLS,
         },
         sha256::{
@@ -76,8 +76,8 @@ use midnight_circuits::{
         sha512::{Sha512Chip, Sha512Config, NB_SHA512_ADVICE_COLS, NB_SHA512_FIXED_COLS},
     },
     instructions::{
-        hash::VarHashInstructions, public_input::CommittedInstanceInstructions,
-        vector::VectorBounds, *,
+        hash::VarHashInstructions, public_input::CommittedInstanceInstructions
+, *,
     },
     map::map_gadget::MapGadget,
     parsing::{
@@ -89,7 +89,7 @@ use midnight_circuits::{
         AssignedBit, AssignedByte, AssignedNative, AssignedNativePoint, ComposableChip, InnerValue,
         Instantiable,
     },
-    vec::{vector_gadget::VectorGadget, AssignedVector, Vectorizable},
+    vec::{vector_gadget::VectorGadget, Vectorizable},
     verifier::{BlstrsEmulation, VerifierGadget},
 };
 use midnight_curves::{
@@ -99,15 +99,15 @@ use midnight_curves::{
     Fq, G1Affine, G1Projective,
 };
 use midnight_proofs::{
-    circuit::{Layouter, SimpleFloorPlanner, Value},
-    dev::cost_model::CircuitModel,
+    circuit::{Layouter, SimpleFloorPlanner, Value}
+,
     plonk::{
         self, Circuit, ConstraintSystem, Error, ProvingKey, VerifyingKey,
     },
     poly::{
         commitment::{Guard, Params},
         kzg::{
-            params::{ParamsKZG, ParamsVerifierKZG},
+            params::ParamsVerifierKZG,
             KZGCommitmentScheme,
         },
     },

@@ -1,10 +1,10 @@
 use base16ct::HexDisplay;
 use core::fmt;
 use core::marker::PhantomData;
-use serde::{
-    Serializer,
-    de::{Error, Visitor},
-};
+use serde::
+
+de::{Error, Visitor}
+;
 
 #[cfg(feature = "alloc")]
 use alloc::vec::Vec;

@@ -142,7 +142,7 @@
 
 #![no_std]
 
-use core::{fmt, marker::PhantomData};
+use core::marker::PhantomData;
 use serde::{
     de::{Deserialize, Deserializer, SeqAccess, Visitor},
     ser::{Serialize, Serializer},

@@ -3,7 +3,7 @@
 use std::{
     ffi::OsString,
     io,
-    path::{Path, PathBuf},
+    path::PathBuf,
 };
 
 /// Permits parameterizing the home functions via the _from variants - used for

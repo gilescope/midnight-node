@@ -166,7 +166,7 @@ pub struct Array<T, U: ArraySize>(pub U::ArrayType<T>);
 
 type SplitResult<T, U, N> = (Array<T, N>, Array<T, Diff<U, N>>);
 type SplitRefResult<'a, T, U, N> = (&'a Array<T, N>, &'a Array<T, Diff<U, N>>);
-type SplitRefMutResult<'a, T, U, N> = (&'a mut Array<T, N>, &'a mut Array<T, Diff<U, N>>);
+
 
 impl<T, U> Array<T, U>
 where

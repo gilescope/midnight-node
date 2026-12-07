@@ -17,11 +17,11 @@ use elliptic_curve::{
         prime::{PrimeCurve, PrimeGroup},
         Group, GroupEncoding,
     },
-    ops::{BatchInvert, Invert, LinearCombination, MulByGenerator},
+    ops::{Invert, LinearCombination, MulByGenerator},
     point::Double,
     rand_core::RngCore,
     sec1::{
-        CompressedPoint, EncodedPoint, FromEncodedPoint, ModulusSize, ToEncodedPoint,
+        CompressedPoint, ModulusSize,
         UncompressedPointSize,
     },
     subtle::{Choice, ConditionallySelectable, ConstantTimeEq, CtOption},

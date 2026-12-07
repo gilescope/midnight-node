@@ -2,7 +2,7 @@ use std::error;
 use std::ffi::OsStr;
 use std::fmt;
 use std::fs::{File, OpenOptions};
-use std::io::{self, Read, Seek, SeekFrom, Write};
+use std::io::{self, Read, Seek, Write};
 use std::mem;
 use std::ops::Deref;
 #[cfg(target_os = "wasi")]

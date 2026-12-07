@@ -35,7 +35,7 @@
 
 use crate::{
     DefinedGlobalIndex, DefinedMemoryIndex, DefinedTableIndex, DefinedTagIndex, FuncIndex,
-    FuncRefIndex, GlobalIndex, MemoryIndex, Module, OwnedMemoryIndex, TableIndex, TagIndex,
+    FuncRefIndex, GlobalIndex, MemoryIndex, Module, TableIndex, TagIndex,
 };
 use cranelift_entity::packed_option::ReservedValue;
 

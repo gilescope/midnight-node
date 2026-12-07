@@ -5,7 +5,7 @@ use core::cmp;
 use core::convert::TryInto;
 pub use cipher::stream as stream_cipher;
 use cipher::stream::{
-    LoopError, NewStreamCipher, OverflowError, SeekNum, SyncStreamCipher, SyncStreamCipherSeek,
+    LoopError, NewStreamCipher, OverflowError, SeekNum, SyncStreamCipherSeek,
 };
 
 const BIG_LEN: u64 = 0;

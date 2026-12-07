@@ -1,4 +1,4 @@
-use crate::{traits::Size, MinPropertiesError};
+use crate::MinPropertiesError;
 
 /// Min size validation of the object properties.
 ///

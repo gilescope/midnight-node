@@ -6,8 +6,8 @@ use common::hazmat::SerializableState;
 use common::{BlockSizeUser, KeyInit, KeySizeUser, OutputSizeUser, Reset};
 
 use crate::{
-    CollisionResistance, CustomizedInit, ExtendableOutput, ExtendableOutputReset, FixedOutput,
-    FixedOutputReset, HashMarker, Update,
+    CollisionResistance, ExtendableOutput
+, HashMarker, Update,
 };
 
 /// Wrapper around [`ExtendableOutput`] types adding [`OutputSizeUser`] with the given size of `S`.

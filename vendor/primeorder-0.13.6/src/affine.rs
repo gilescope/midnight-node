@@ -11,9 +11,9 @@ use elliptic_curve::{
     ff::Field,
     generic_array::ArrayLength,
     group::{prime::PrimeCurveAffine, GroupEncoding},
-    point::{AffineCoordinates, DecompactPoint, DecompressPoint, Double},
+    point::{AffineCoordinates, Double},
     sec1::{
-        CompressedPoint, EncodedPoint, FromEncodedPoint, ModulusSize, ToCompactEncodedPoint,
+        CompressedPoint, EncodedPoint, FromEncodedPoint, ModulusSize,
         ToEncodedPoint, UncompressedPointSize,
     },
     subtle::{Choice, ConditionallySelectable, ConstantTimeEq, CtOption},

@@ -2,7 +2,7 @@ use crate::strings::{
     DecString, DecimalStr, InfString, InfinityStr, MinString, MinusSignStr, NanStr, NanString,
     PlusSignStr, PlusString, SepString, SeparatorStr,
 };
-use crate::{CustomFormatBuilder, Format, Grouping, Locale};
+use crate::{Format, Grouping, Locale};
 
 /// Type for representing your own custom formats. Implements [`Format`].
 ///

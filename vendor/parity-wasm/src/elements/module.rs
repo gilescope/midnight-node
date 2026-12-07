@@ -1,13 +1,13 @@
 use crate::io;
-use alloc::{string::String, vec::Vec};
+use alloc::vec::Vec;
 
 use super::{
 	
-name_section::NameSection
-,
-	section::{
-		CodeSection, CustomSection, DataSection, ElementSection, ExportSection, FunctionSection,
-		GlobalSection, ImportSection, MemorySection, Section, TableSection, TypeSection,
+
+
+section::{
+		CodeSection, CustomSection, ExportSection, FunctionSection
+, ImportSection, MemorySection, Section, TableSection, TypeSection,
 	}
 , Deserialize, Error, Serialize, Uint32,
 };

@@ -32,7 +32,7 @@ use sp_runtime::
 traits::{Block, Header, NumberFor}
 ;
 
-use crate::{AuthorityId, CompatibilityMode};
+use crate::AuthorityId;
 
 
 

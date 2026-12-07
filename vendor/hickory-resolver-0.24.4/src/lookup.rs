@@ -26,8 +26,8 @@ use futures_util::{
 use crate::{
     caching_client::CachingClient,
     dns_lru::MAX_TTL,
-    error::*,
-    lookup_ip::LookupIpIter,
+    error::*
+,
     name_server::{ConnectionProvider, NameServerPool},
     proto::{
         error::ProtoError,

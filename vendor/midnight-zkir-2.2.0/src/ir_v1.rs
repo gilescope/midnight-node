@@ -31,13 +31,13 @@ use midnight_circuits_v1::instructions::{
     EqualityInstructions, PublicInputInstructions, ZeroInstructions,
 };
 use midnight_circuits_v1::types::{AssignedByte, AssignedNative, AssignedNativePoint};
-use midnight_proofs_v1::{
-    circuit::{Layouter, Value},
-    plonk::Error,
-};
-use midnight_zk_stdlib_v1::{Relation, ZkStdLib, ZkStdLibArch};
+use midnight_proofs_v1::
+circuit::Layouter
+
+;
+use midnight_zk_stdlib_v1::Relation;
 use serialize::{Deserializable, Serializable, Tagged, VecExt};
-use std::io::{self, Read, Seek};
+use std::io::{Read, Seek};
 use transient_crypto::curve::{FR_BITS, FR_BYTES_STORED};
 use transient_crypto::fab::AlignmentExt;
 
@@ -218,7 +218,7 @@ impl V1Preprocessed {
 // --- v1 Relation impl ---
 
 
-type OldProvingError = transient_crypto_old::proofs::ProvingError;
+
 
 
 

@@ -1,9 +1,9 @@
 use super::{
-	code::{self, FunctionBuilder, SignaturesBuilder},
+	code::FunctionBuilder,
 	data, export, global, import,
 	invoke::{Identity, Invoke},
 	memory::{self, MemoryBuilder},
-	table::{self, TableBuilder},
+	table::TableBuilder,
 };
 use crate::elements;
 use alloc::vec::Vec;

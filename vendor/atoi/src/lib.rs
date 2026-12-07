@@ -23,7 +23,7 @@
 
 use num_traits::{
     ops::checked::{CheckedAdd, CheckedMul},
-    Bounded, CheckedSub, One, Signed, Zero,
+    Bounded, CheckedSub, One, Zero,
 };
 use core::{
     cmp::{max, min},

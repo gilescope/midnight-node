@@ -178,19 +178,19 @@ impl Fp {
     }
 }
 impl Fp {
-    #[inline(always)]
-    pub(crate) const fn sub_const(&self, rhs: &Self) -> Self {
-        use crate::arithmetic::{adc, sbb};
-        let (d_0, borrow) = sbb(self.0[0usize], rhs.0[0usize], 0);
-        let (d_1, borrow) = sbb(self.0[1usize], rhs.0[1usize], borrow);
-        let (d_2, borrow) = sbb(self.0[2usize], rhs.0[2usize], borrow);
-        let (d_3, borrow) = sbb(self.0[3usize], rhs.0[3usize], borrow);
-        let (d_0, carry) = adc(d_0, Self::MODULUS_LIMBS[0usize] & borrow, 0);
-        let (d_1, carry) = adc(d_1, Self::MODULUS_LIMBS[1usize] & borrow, carry);
-        let (d_2, carry) = adc(d_2, Self::MODULUS_LIMBS[2usize] & borrow, carry);
-        let (d_3, _) = adc(d_3, Self::MODULUS_LIMBS[3usize] & borrow, carry);
-        Fp([d_0, d_1, d_2, d_3])
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
     #[inline(always)]
     pub(crate) const fn mul_const(&self, rhs: &Self) -> Self {
         use crate::arithmetic::{adc, sbb, mac};
@@ -393,13 +393,13 @@ impl Fp {
             ],
         )
     }
-    #[inline(always)]
-    pub(crate) fn is_less_than_modulus(limbs: &[u64; Self::NUM_LIMBS]) -> bool {
-        let borrow = limbs.iter().enumerate().fold(0, |borrow, (i, limb)| {
-            crate::arithmetic::sbb(*limb, Self::MODULUS_LIMBS[i], borrow).1
-        });
-        (borrow as u8) & 1 == 1
-    }
+    
+
+
+
+
+
+
 }
 impl ff::Field for Fp {
     const ZERO: Self = Self::zero();

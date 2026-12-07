@@ -1,4 +1,4 @@
-use digest::{Digest, FixedOutputReset, Output, Reset};
+use digest::{Digest, FixedOutputReset, Reset};
 use std::io;
 
 /// Abstraction over a reader which hashes the data being read

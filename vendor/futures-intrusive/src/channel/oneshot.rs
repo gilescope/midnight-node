@@ -1,7 +1,7 @@
 //! An asynchronously awaitable oneshot channel
 
 use super::{
-    ChannelReceiveAccess, ChannelReceiveFuture, ChannelSendError, CloseStatus
+    ChannelReceiveAccess, ChannelReceiveFuture, ChannelSendError
 , RecvWaitQueueEntry,
 };
 use crate::{

@@ -1,10 +1,10 @@
 use super::{
     AlgorithmName, Buffer, BufferKindUser, FixedOutputCore, Reset, TruncSide, UpdateCore,
-    VariableOutputCore, VariableOutputCoreCustomized,
+    VariableOutputCore,
 };
 #[cfg(feature = "mac")]
 use crate::MacMarker;
-use crate::{CollisionResistance, CustomizedInit, HashMarker};
+use crate::{CollisionResistance, HashMarker};
 use common::{
     Block, BlockSizeUser, OutputSizeUser,
     array::{Array, ArraySize},

@@ -1,6 +1,6 @@
 //! Helper methods for implementing the `ff` traits.
 
-use subtle::{Choice, ConditionallySelectable, ConstantTimeEq, CtOption};
+use subtle::{Choice, ConditionallySelectable, ConstantTimeEq};
 
 use crate::PrimeField;
 

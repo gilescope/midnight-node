@@ -1,4 +1,4 @@
-use crate::{traits::Size, MaxPropertiesError};
+use crate::MaxPropertiesError;
 
 /// Max size validation of the object properties.
 ///

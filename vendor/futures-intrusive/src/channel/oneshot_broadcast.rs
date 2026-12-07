@@ -2,7 +2,7 @@
 //! multiple consumers.
 
 use super::{
-    ChannelReceiveAccess, ChannelReceiveFuture, ChannelSendError, CloseStatus
+    ChannelReceiveAccess, ChannelReceiveFuture, ChannelSendError
 , RecvWaitQueueEntry,
 };
 use crate::{

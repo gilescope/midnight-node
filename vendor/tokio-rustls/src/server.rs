@@ -10,7 +10,7 @@ use std::task::{Context, Poll};
 
 use rustls::server::AcceptedAlert;
 use rustls::{ServerConfig, ServerConnection};
-use tokio::io::{AsyncBufRead, AsyncRead, AsyncWrite, ReadBuf};
+use tokio::io::{AsyncBufRead, AsyncRead, AsyncWrite};
 
 use crate::common::{IoSession, MidHandshake, TlsState};
 

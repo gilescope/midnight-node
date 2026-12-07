@@ -20,10 +20,10 @@
 
 //! Key exchange, secret derivation, MAC computation, and encryption.
 
-use super::{
-	delay::{DelaySeed, DELAY_SEED_SIZE},
-	packet::KxPublic,
-};
+use super::
+delay::{DelaySeed, DELAY_SEED_SIZE}
+
+;
 use arrayref::array_refs;
 use arrayvec::ArrayVec;
 use blake2::{

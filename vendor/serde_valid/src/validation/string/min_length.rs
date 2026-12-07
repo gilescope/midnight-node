@@ -1,4 +1,4 @@
-use crate::{traits::Length, MinLengthError};
+use crate::MinLengthError;
 
 /// Min length validation of the string.
 ///

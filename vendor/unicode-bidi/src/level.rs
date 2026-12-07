@@ -13,10 +13,10 @@
 //!
 //! <http://www.unicode.org/reports/tr9/#BD2>
 
-use alloc::{
-    string::String,
-    vec::Vec,
-};
+use alloc::
+string::String
+
+;
 use core::slice;
 
 use super::char_data::BidiClass;

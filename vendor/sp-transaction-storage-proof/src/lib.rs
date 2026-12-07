@@ -29,7 +29,7 @@ use core::result::Result;
 use alloc::vec::Vec;
 use codec::{Decode, DecodeWithMemTracking, Encode};
 use scale_info::TypeInfo;
-use sp_inherents::{InherentData, InherentIdentifier, IsFatalError};
+use sp_inherents::{InherentData, InherentIdentifier};
 use sp_runtime::traits::{Block as BlockT, NumberFor};
 
 pub use sp_inherents::Error;

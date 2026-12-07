@@ -56,7 +56,7 @@ pub mod subxt_client;
 #[cfg(feature = "test-helpers")]
 pub mod test_utils;
 
-use crate::subscription::{SubscriptionStatementsStream, SubscriptionsHandle};
+use crate::subscription::SubscriptionsHandle;
 use futures::FutureExt;
 use metrics::MetricsLink as PrometheusMetrics;
 use parking_lot::RwLock;
@@ -68,7 +68,7 @@ use sp_blockchain::HeaderBackend;
 use sp_core::{crypto::UncheckedFrom, traits::SpawnNamed, Decode, Encode};
 use sp_runtime::traits::Block as BlockT;
 use sp_statement_store::{
-	runtime_api::{StatementSource, StatementStoreExt},
+	runtime_api::StatementSource,
 	AccountId, AdmittedBatch, BlockHash, Channel, DecryptionKey, FilterDecision, Hash
 , OptimizedTopicFilter, RejectionReason, Result,
 	Statement, StatementAllowance, StatementEvent, SubmitResult, Topic,
@@ -78,7 +78,7 @@ use std::{
 	collections::{BTreeMap, HashMap, HashSet},
 	sync::{
 		atomic::AtomicUsize,
-		Arc, Weak,
+		Arc,
 	},
 	time::Duration,
 };
@@ -87,10 +87,10 @@ pub use subscription::{
 	MultiFilterSubscriptionEvent, StatementStoreSubscriptionApi, SubscriptionHandle,
 	MAX_FILTERS_PER_SUBSCRIPTION,
 };
-use subscription::{ReplayBatch, ReplaySnapshotProvider};
+use subscription::ReplaySnapshotProvider;
 
 const KEY_VERSION: &[u8] = b"version".as_slice();
-const CURRENT_VERSION: u32 = 2;
+
 
 /// Meta column key of the persisted global counters, SCALE-encoded as
 /// `(statement_count: u64, total_size: u64, next_seq: u64)`. The row is rewritten as part of
@@ -189,7 +189,7 @@ const MAX_EXPIRY_TIME_PER_ITERATION: Duration = Duration::from_millis(100);
 
 
 
-const MAINTENANCE_PERIOD: std::time::Duration = std::time::Duration::from_secs(29);
+
 
 /// Specifies which block hash to use when reading statement allowances.
 enum AllowanceBlock {
@@ -202,7 +202,7 @@ enum AllowanceBlock {
 // Period between enforcing limits (checking for expired statements and making sure statements stay
 // within allowances). Different from maintenance period to avoid keeping the lock for too long for
 // maintenance tasks.
-const ENFORCE_LIMITS_PERIOD: std::time::Duration = std::time::Duration::from_secs(31);
+
 
 mod col {
 	pub const META: u8 = 0;

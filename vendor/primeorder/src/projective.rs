@@ -3,8 +3,8 @@
 #![allow(clippy::needless_range_loop, clippy::op_ref)]
 
 use crate::{
-    AffinePoint, ArraySize, Field, LookupTable, MulBackend, PrimeCurveParams, Radix16Decomposition,
-    Radix16Digits, point_arithmetic::PointArithmetic,
+    AffinePoint, ArraySize, Field, MulBackend, PrimeCurveParams
+, point_arithmetic::PointArithmetic,
 };
 use core::{borrow::Borrow, iter::Sum};
 use elliptic_curve::{
@@ -22,7 +22,7 @@ use elliptic_curve::{
     },
     point::NonIdentity,
     rand_core::{TryCryptoRng, TryRng},
-    sec1::{CompressedPoint, FromSec1Point, Sec1Point, ToSec1Point},
+    sec1::{CompressedPoint, FromSec1Point, ToSec1Point},
     subtle::{Choice, ConditionallySelectable, ConstantTimeEq, CtOption},
     zeroize::DefaultIsZeroes,
 };

@@ -35,7 +35,7 @@ use polyval::Polyval;
 use universal_hash::{
     consts::U16,
     crypto_common::{BlockSizeUser, KeySizeUser, ParBlocksSizeUser},
-    KeyInit, UhfBackend, UhfClosure, UniversalHash,
+    KeyInit, UhfBackend,
 };
 
 #[cfg(feature = "zeroize")]

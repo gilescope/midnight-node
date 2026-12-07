@@ -1,4 +1,4 @@
-use core::fmt::{self, Display};
+use core::fmt::Display;
 
 /// Describes how a TOML integer should be formatted.
 ///

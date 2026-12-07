@@ -10,7 +10,7 @@ use core::pin::Pin;
 use futures_core::{
     
 stream::{FusedStream, Stream},
-    task::{Context, Poll, Waker},
+    task::{Context, Poll},
 };
 use lock_api::{Mutex, RawMutex};
 
@@ -92,11 +92,11 @@ where
 
 }
 
-    fn clear(&mut self) { unreachable!() 
+    
 
 
 
-}
+
 
 
 

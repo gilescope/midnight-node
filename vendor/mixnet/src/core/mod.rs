@@ -73,7 +73,7 @@ use log::{debug, info, trace};
 use rand::Rng;
 use std::
 
-time::{Duration, Instant}
+time::Duration
 ;
 
 /// Error querying the mixnodes for a session.

@@ -170,16 +170,7 @@ impl<F: PrimeField> Blake2bChip<F> {
 
 }
 
-    /// Addition operation. It's performed over two assigned blake2b words. Is one of the most
-    /// used operations in the Blake2b function and implemented through a [AdditionMod64Config]
-    /// which creates all the necessary lookups.
-    fn add(
-        &self,
-        lhs: &AssignedBlake2bWord<F>,
-        rhs: &AssignedBlake2bWord<F>,
-        region: &mut Region<'_, F>,
-        offset: &mut usize,
-    ) -> Result<AssignedRow<F>, Error> { unreachable!() 
+    
 
 
 
@@ -194,7 +185,16 @@ impl<F: PrimeField> Blake2bChip<F> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 
 
 

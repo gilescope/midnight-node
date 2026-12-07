@@ -20,7 +20,7 @@ use k256::elliptic_curve::Generate;
 use proptest::arbitrary::Arbitrary;
 use rand::distributions::{Distribution, Standard};
 use rand::rngs::OsRng;
-use rand::{CryptoRng, Rng};
+use rand::Rng;
 use serde::{Deserialize, Serialize};
 use serialize::{Deserializable, Serializable, Tagged, tag_enforcement_test};
 #[cfg(feature = "proptest")]

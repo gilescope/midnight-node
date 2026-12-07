@@ -19,7 +19,7 @@ use crate::{
     reorder_visual, visual_runs_for_line,
 };
 use crate::{
-    BidiClass, BidiDataSource, Direction, Level, LevelRun, ParagraphInfo, ParagraphInfoFlags,
+    BidiClass, BidiDataSource, Level, LevelRun, ParagraphInfo, ParagraphInfoFlags,
 };
 
 #[cfg(feature = "hardcoded-data")]

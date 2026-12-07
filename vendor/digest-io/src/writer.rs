@@ -1,4 +1,4 @@
-use digest::{Digest, FixedOutputReset, Output, Reset};
+use digest::{Digest, FixedOutputReset, Reset};
 use std::io;
 
 /// Abstraction over a writer which hashes the data being written.

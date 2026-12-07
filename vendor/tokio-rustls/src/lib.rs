@@ -49,7 +49,7 @@ use std::task::{Context, Poll};
 pub use rustls;
 
 use rustls::CommonState;
-use tokio::io::{AsyncBufRead, AsyncRead, AsyncWrite, ReadBuf};
+use tokio::io::{AsyncRead, AsyncWrite};
 
 macro_rules! ready {
     ( $e:expr ) => {

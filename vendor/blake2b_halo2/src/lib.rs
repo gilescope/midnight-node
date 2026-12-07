@@ -3,11 +3,11 @@
 #![deny(missing_debug_implementations)]
 #![deny(rust_2018_idioms)]
 
-use midnight_proofs::{circuit::Layouter, plonk::ConstraintSystem};
+use midnight_proofs::plonk::ConstraintSystem;
 
 use ff::PrimeField;
 use midnight_proofs::circuit::Value;
-use midnight_proofs::plonk::{Advice, Column, Error, Expression, Selector, TableColumn};
+use midnight_proofs::plonk::{Advice, Column, Expression, Selector, TableColumn};
 use midnight_proofs::poly::Rotation;
 
 pub(crate) mod base_operations;

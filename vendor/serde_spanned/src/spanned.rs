@@ -15,10 +15,10 @@ use core::hash::{Hash, Hasher};
 
 
 
-#[cfg(feature = "serde")]
-pub(crate) fn is_spanned(name: &'static str) -> bool { unreachable!() 
 
-}
+
+
+
 
 /// A spanned value, indicating the range at which it is defined in the source.
 #[derive(Clone, Debug)]

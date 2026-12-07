@@ -4,7 +4,7 @@
 use midnight_proofs::dev::MockProver;
 use midnight_curves::bls12_381::{Bls12, Fq};
 use midnight_proofs::{
-    plonk::{ProvingKey, VerifyingKey},
+    plonk::ProvingKey,
     poly::
 
 kzg::{params::ParamsKZG, KZGCommitmentScheme}

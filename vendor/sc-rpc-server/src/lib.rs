@@ -23,7 +23,7 @@
 pub mod middleware;
 pub mod utils;
 
-use std::{error::Error as StdError, net::SocketAddr, sync::Arc, time::Duration};
+use std::{error::Error as StdError, net::SocketAddr, time::Duration};
 
 use futures::future::BoxFuture;
 use jsonrpsee::{

@@ -20,7 +20,7 @@
 
 //! Sphinx packet peeling.
 
-use super::{build::SurbPayloadEncryptionKeys, crypto::*, delay::Delay, packet::*, target::Target};
+use super::{delay::Delay, packet::*, target::Target};
 use arrayref::{array_mut_ref, array_ref, array_refs};
 use subtle::ConstantTimeEq;
 
