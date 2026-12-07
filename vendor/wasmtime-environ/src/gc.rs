@@ -16,8 +16,8 @@ pub mod drc;
 pub mod null;
 
 use crate::{
-    WasmArrayType, WasmCompositeInnerType, WasmCompositeType, WasmStorageType, WasmStructType,
-    WasmValType,
+    WasmArrayType, WasmCompositeType, WasmStructType
+,
 };
 use crate::{WasmExnType, prelude::*};
 use core::alloc::Layout;

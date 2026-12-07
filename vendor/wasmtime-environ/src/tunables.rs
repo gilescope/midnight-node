@@ -1,4 +1,4 @@
-use crate::{IndexType, Limits, Memory, TripleExt};
+use crate::TripleExt;
 use anyhow::{Error, Result, anyhow, bail};
 use core::{fmt, str::FromStr};
 use serde_derive::{Deserialize, Serialize};

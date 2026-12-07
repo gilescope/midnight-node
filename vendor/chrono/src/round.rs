@@ -51,21 +51,21 @@ pub trait SubsecRound {
 
 
 // Return the maximum span in nanoseconds for the target number of digits.
-const fn span_for_digits(digits: u16) -> u32 {
-    // fast lookup form of: 10^(9-min(9,digits))
-    match digits {
-        0 => 1_000_000_000,
-        1 => 100_000_000,
-        2 => 10_000_000,
-        3 => 1_000_000,
-        4 => 100_000,
-        5 => 10_000,
-        6 => 1_000,
-        7 => 100,
-        8 => 10,
-        _ => 1,
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Extension trait for rounding or truncating a DateTime by a TimeDelta.
 ///

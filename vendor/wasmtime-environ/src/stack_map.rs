@@ -1,5 +1,5 @@
 use cranelift_bitset::ScalarBitSet;
-use object::{Bytes, LittleEndian, U32Bytes};
+use object::{LittleEndian, U32Bytes};
 
 struct StackMapSection<'a> {
     pcs: &'a [U32Bytes<LittleEndian>],
