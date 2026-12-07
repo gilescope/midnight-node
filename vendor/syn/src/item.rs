@@ -1440,20 +1440,20 @@ pub(crate) mod parsing {
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for ItemStatic {
-        fn parse(input: ParseStream) -> Result<Self> {
-            Ok(ItemStatic {
-                attrs: input.call(Attribute::parse_outer)?,
-                vis: input.parse()?,
-                static_token: input.parse()?,
-                mutability: input.parse()?,
-                ident: input.parse()?,
-                colon_token: input.parse()?,
-                ty: input.parse()?,
-                eq_token: input.parse()?,
-                expr: input.parse()?,
-                semi_token: input.parse()?,
-            })
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]

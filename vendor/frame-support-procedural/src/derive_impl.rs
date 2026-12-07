@@ -33,9 +33,9 @@ mod keyword {
 
 impl PartialEq for PalletAttrType {
 	/// Variants hold only keywords, so the variant alone decides (as syn's `extra-traits` did).
-	fn eq(&self, other: &Self) -> bool {
-		core::mem::discriminant(self) == core::mem::discriminant(other)
-	}
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for PalletAttrType {}

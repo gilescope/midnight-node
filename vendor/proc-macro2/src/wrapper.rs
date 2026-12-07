@@ -257,12 +257,12 @@ impl Extend<TokenStream> for TokenStream {
 }
 
 impl Debug for TokenStream {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            TokenStream::Compiler(tts) => Debug::fmt(&tts.clone().into_token_stream(), f),
-            TokenStream::Fallback(tts) => Debug::fmt(tts, f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl LexError {
@@ -520,9 +520,9 @@ impl Span {
 }
 
 impl From<proc_macro::Span> for crate::Span {
-    fn from(proc_span: proc_macro::Span) -> Self {
-        crate::Span::_new(Span::Compiler(proc_span))
-    }
+    fn from(proc_span: proc_macro::Span) -> Self { unreachable!() 
+
+}
 }
 
 impl From<fallback::Span> for Span {

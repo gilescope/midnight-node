@@ -8,9 +8,9 @@ pub trait Spanned: private::Sealed {
 }
 
 impl Spanned for Span {
-    fn __span(&self) -> Span {
-        *self
-    }
+    fn __span(&self) -> Span { unreachable!() 
+
+}
 }
 
 

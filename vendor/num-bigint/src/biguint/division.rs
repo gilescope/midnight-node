@@ -522,20 +522,20 @@ impl Rem<&BigUint> for &BigUint {
     type Output = BigUint;
 
     #[inline]
-    fn rem(self, other: &BigUint) -> BigUint {
-        if let Some(other) = other.to_u32() {
-            self % other
-        } else {
-            let (_, r) = self.div_rem(other);
-            r
-        }
-    }
+    fn rem(self, other: &BigUint) -> BigUint { unreachable!() 
+
+
+
+
+
+
+}
 }
 impl RemAssign<&BigUint> for BigUint {
     #[inline]
-    fn rem_assign(&mut self, other: &BigUint) {
-        *self = &*self % other;
-    }
+    fn rem_assign(&mut self, other: &BigUint) { unreachable!() 
+
+}
 }
 
 promote_unsigned_scalars!(impl Rem for BigUint, rem);
@@ -603,10 +603,10 @@ impl Rem<u64> for BigUint {
     type Output = BigUint;
 
     #[inline]
-    fn rem(self, other: u64) -> BigUint {
-        let (_, r) = div_rem(self, From::from(other));
-        r
-    }
+    fn rem(self, other: u64) -> BigUint { unreachable!() 
+
+
+}
 }
 impl RemAssign<u64> for BigUint {
     #[inline]

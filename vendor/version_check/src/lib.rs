@@ -218,11 +218,11 @@ pub fn is_min_version(min_version: &str) -> Option<bool> {
 /// If the version cannot be retrieved or parsed, or if `max_version` could not
 /// be parsed, returns `None`. Otherwise returns `true` if the installed `rustc`
 /// is at most `max_version` and `false` otherwise.
-pub fn is_max_version(max_version: &str) -> Option<bool> {
-    match (Version::read(), Version::parse(max_version)) {
-        (Some(rustc_ver), Some(max_ver)) => Some(rustc_ver <= max_ver),
-        _ => None
-    }
+pub fn is_max_version(max_version: &str) -> Option<bool> { unreachable!() 
+
+
+
+
 }
 
 

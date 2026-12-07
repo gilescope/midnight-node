@@ -1186,13 +1186,13 @@ impl<T> Stream for UnboundedReceiver<T> {
         }
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        if let Some(inner) = &self.inner {
-            decode_state(inner.state.load(SeqCst)).size_hint()
-        } else {
-            (0, Some(0))
-        }
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Drop for UnboundedReceiver<T> {

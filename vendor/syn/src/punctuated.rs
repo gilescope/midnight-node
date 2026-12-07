@@ -404,10 +404,10 @@ where
     T: PartialEq,
     P: PartialEq,
 {
-    fn eq(&self, other: &Self) -> bool {
-        let Punctuated { inner, last } = self;
-        *inner == other.inner && *last == other.last
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "extra-traits")]
@@ -417,27 +417,27 @@ where
     T: Hash,
     P: Hash,
 {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        let Punctuated { inner, last } = self;
-        inner.hash(state);
-        last.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "extra-traits")]
 #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]
 impl<T: Debug, P: Debug> Debug for Punctuated<T, P> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let mut list = f.debug_list();
-        for (t, p) in &self.inner {
-            list.entry(t);
-            list.entry(p);
-        }
-        if let Some(last) = &self.last {
-            list.entry(last);
-        }
-        list.finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, P> FromIterator<T> for Punctuated<T, P>

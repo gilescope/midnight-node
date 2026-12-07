@@ -564,16 +564,16 @@ mod keyword {
 /// The possible values for the `#[pallet::config]` attribute.
 impl PartialEq for ConfigValue {
 	/// Variants hold only keywords, so the variant alone decides (as syn's `extra-traits` did).
-	fn eq(&self, other: &Self) -> bool {
-		core::mem::discriminant(self) == core::mem::discriminant(other)
-	}
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 impl Eq for ConfigValue {}
 
 impl core::hash::Hash for ConfigValue {
-	fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-		core::mem::discriminant(self).hash(state)
-	}
+	fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 #[derive(Clone)]

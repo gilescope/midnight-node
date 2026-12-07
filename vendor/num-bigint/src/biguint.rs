@@ -102,15 +102,15 @@ impl Default for BigUint {
 }
 
 impl fmt::Debug for BigUint {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for BigUint {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad_integral(true, "", &self.to_str_radix(10))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::LowerHex for BigUint {
@@ -292,19 +292,19 @@ impl Integer for BigUint {
 
     /// Returns `true` if the number is divisible by `2`.
     #[inline]
-    fn is_even(&self) -> bool {
-        // Considering only the last digit.
-        match self.data.first() {
-            Some(x) => x.is_even(),
-            None => true,
-        }
-    }
+    fn is_even(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns `true` if the number is not divisible by `2`.
     #[inline]
-    fn is_odd(&self) -> bool {
-        !self.is_even()
-    }
+    fn is_odd(&self) -> bool { unreachable!() 
+
+}
 
     /// Rounds up to nearest multiple of argument.
     #[inline]
@@ -821,9 +821,9 @@ impl BigUint {
     /// Returns `(self ^ exponent) % modulus`.
     ///
     /// Panics if the modulus is zero.
-    pub fn modpow(&self, exponent: &Self, modulus: &Self) -> Self {
-        power::modpow(self, exponent, modulus)
-    }
+    pub fn modpow(&self, exponent: &Self, modulus: &Self) -> Self { unreachable!() 
+
+}
 
 
     /// Returns the truncated principal square root of `self` --

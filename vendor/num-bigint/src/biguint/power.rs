@@ -131,90 +131,90 @@ pow_impl!(u64);
 pow_impl!(usize);
 pow_impl!(u128);
 
-pub(super) fn modpow(x: &BigUint, exponent: &BigUint, modulus: &BigUint) -> BigUint {
-    assert!(
-        !modulus.is_zero(),
-        "attempt to calculate with zero modulus!"
-    );
+pub(super) fn modpow(x: &BigUint, exponent: &BigUint, modulus: &BigUint) -> BigUint { unreachable!() 
 
-    if modulus.is_odd() {
-        // For an odd modulus, we can use Montgomery multiplication in base 2^32.
-        monty_modpow(x, exponent, modulus)
-    } else {
-        // Otherwise do basically the same as `num::pow`, but with a modulus.
-        plain_modpow(x, &exponent.data, modulus)
-    }
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn plain_modpow(base: &BigUint, exp_data: &[BigDigit], modulus: &BigUint) -> BigUint {
-    assert!(
-        !modulus.is_zero(),
-        "attempt to calculate with zero modulus!"
-    );
+fn plain_modpow(base: &BigUint, exp_data: &[BigDigit], modulus: &BigUint) -> BigUint { unreachable!() 
 
-    let i = match exp_data.iter().position(|&r| r != 0) {
-        None => return BigUint::one(),
-        Some(i) => i,
-    };
 
-    let mut base = base % modulus;
-    for _ in 0..i {
-        for _ in 0..big_digit::BITS {
-            base = &base * &base % modulus;
-        }
-    }
 
-    let mut r = exp_data[i];
-    let mut b = 0u8;
-    while r.is_even() {
-        base = &base * &base % modulus;
-        r >>= 1;
-        b += 1;
-    }
 
-    let mut exp_iter = exp_data[i + 1..].iter();
-    if exp_iter.len() == 0 && r.is_one() {
-        return base;
-    }
 
-    let mut acc = base.clone();
-    r >>= 1;
-    b += 1;
 
-    {
-        let mut unit = |exp_is_odd| {
-            base = &base * &base % modulus;
-            if exp_is_odd {
-                acc *= &base;
-                acc %= modulus;
-            }
-        };
 
-        if let Some(&last) = exp_iter.next_back() {
-            // consume exp_data[i]
-            for _ in b..big_digit::BITS {
-                unit(r.is_odd());
-                r >>= 1;
-            }
 
-            // consume all other digits before the last
-            for &r in exp_iter {
-                let mut r = r;
-                for _ in 0..big_digit::BITS {
-                    unit(r.is_odd());
-                    r >>= 1;
-                }
-            }
-            r = last;
-        }
 
-        debug_assert_ne!(r, 0);
-        while !r.is_zero() {
-            unit(r.is_odd());
-            r >>= 1;
-        }
-    }
-    acc
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[test]

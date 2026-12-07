@@ -601,18 +601,18 @@ mod debug_impls {
 
     #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]
     impl Debug for LitStr {
-        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            self.debug(formatter, "LitStr")
-        }
+        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
     }
 
     impl LitStr {
-        pub(crate) fn debug(&self, formatter: &mut fmt::Formatter, name: &str) -> fmt::Result {
-            formatter
-                .debug_struct(name)
-                .field("token", &format_args!("{}", self.repr.token))
-                .finish()
-        }
+        pub(crate) fn debug(&self, formatter: &mut fmt::Formatter, name: &str) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 
     #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]
@@ -623,12 +623,12 @@ mod debug_impls {
     }
 
     impl LitByteStr {
-        pub(crate) fn debug(&self, formatter: &mut fmt::Formatter, name: &str) -> fmt::Result {
-            formatter
-                .debug_struct(name)
-                .field("token", &format_args!("{}", self.repr.token))
-                .finish()
-        }
+        pub(crate) fn debug(&self, formatter: &mut fmt::Formatter, name: &str) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 
     #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]
@@ -639,12 +639,12 @@ mod debug_impls {
     }
 
     impl LitCStr {
-        pub(crate) fn debug(&self, formatter: &mut fmt::Formatter, name: &str) -> fmt::Result {
-            formatter
-                .debug_struct(name)
-                .field("token", &format_args!("{}", self.repr.token))
-                .finish()
-        }
+        pub(crate) fn debug(&self, formatter: &mut fmt::Formatter, name: &str) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 
     #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]
@@ -655,12 +655,12 @@ mod debug_impls {
     }
 
     impl LitByte {
-        pub(crate) fn debug(&self, formatter: &mut fmt::Formatter, name: &str) -> fmt::Result {
-            formatter
-                .debug_struct(name)
-                .field("token", &format_args!("{}", self.repr.token))
-                .finish()
-        }
+        pub(crate) fn debug(&self, formatter: &mut fmt::Formatter, name: &str) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 
     #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]
@@ -671,28 +671,28 @@ mod debug_impls {
     }
 
     impl LitChar {
-        pub(crate) fn debug(&self, formatter: &mut fmt::Formatter, name: &str) -> fmt::Result {
-            formatter
-                .debug_struct(name)
-                .field("token", &format_args!("{}", self.repr.token))
-                .finish()
-        }
+        pub(crate) fn debug(&self, formatter: &mut fmt::Formatter, name: &str) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 
     #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]
     impl Debug for LitInt {
-        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            self.debug(formatter, "LitInt")
-        }
+        fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
     }
 
     impl LitInt {
-        pub(crate) fn debug(&self, formatter: &mut fmt::Formatter, name: &str) -> fmt::Result {
-            formatter
-                .debug_struct(name)
-                .field("token", &format_args!("{}", self.repr.token))
-                .finish()
-        }
+        pub(crate) fn debug(&self, formatter: &mut fmt::Formatter, name: &str) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 
     #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]
@@ -703,12 +703,12 @@ mod debug_impls {
     }
 
     impl LitFloat {
-        pub(crate) fn debug(&self, formatter: &mut fmt::Formatter, name: &str) -> fmt::Result {
-            formatter
-                .debug_struct(name)
-                .field("token", &format_args!("{}", self.repr.token))
-                .finish()
-        }
+        pub(crate) fn debug(&self, formatter: &mut fmt::Formatter, name: &str) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 
     #[cfg_attr(docsrs, doc(cfg(feature = "extra-traits")))]
@@ -719,12 +719,12 @@ mod debug_impls {
     }
 
     impl LitBool {
-        pub(crate) fn debug(&self, formatter: &mut fmt::Formatter, name: &str) -> fmt::Result {
-            formatter
-                .debug_struct(name)
-                .field("value", &self.value)
-                .finish()
-        }
+        pub(crate) fn debug(&self, formatter: &mut fmt::Formatter, name: &str) -> fmt::Result { unreachable!() 
+
+
+
+
+}
     }
 }
 

@@ -875,9 +875,9 @@ pub(crate) mod printing {
 
     #[cfg_attr(docsrs, doc(cfg(feature = "printing")))]
     impl ToTokens for ParenthesizedGenericArguments {
-        fn to_tokens(&self, tokens: &mut TokenStream) {
-            print_parenthesized_generic_arguments(tokens, self, PathStyle::AsWritten);
-        }
+        fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+}
     }
 
     fn print_parenthesized_generic_arguments(

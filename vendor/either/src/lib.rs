@@ -217,9 +217,9 @@ impl<L, R> Either<L, R> {
     /// assert_eq!(left, Left(999));
     /// assert_eq!(right, Right(123));
     /// ```
-    pub fn as_mut(&mut self) -> Either<&mut L, &mut R> {
-        map_either!(self, inner => inner)
-    }
+    pub fn as_mut(&mut self) -> Either<&mut L, &mut R> { unreachable!() 
+
+}
 
 
     /// Convert `Pin<&mut Either<L, R>>` to `Either<Pin<&mut L>, Pin<&mut R>>`,

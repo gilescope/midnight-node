@@ -740,9 +740,9 @@ pub trait ByteOrder:
     /// assert_eq!(-1_000_000, LittleEndian::read_i32(&buf));
     /// ```
     #[inline]
-    fn write_i32(buf: &mut [u8], n: i32) {
-        Self::write_u32(buf, n as u32)
-    }
+    fn write_i32(buf: &mut [u8], n: i32) { unreachable!() 
+
+}
 
     /// Writes a signed 48 bit integer `n` to `buf`, stored in i64.
     ///
@@ -2054,14 +2054,14 @@ impl ByteOrder for BigEndian {
 
 impl ByteOrder for LittleEndian {
     #[inline]
-    fn read_u16(buf: &[u8]) -> u16 {
-        u16::from_le_bytes(buf[..2].try_into().unwrap())
-    }
+    fn read_u16(buf: &[u8]) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn read_u32(buf: &[u8]) -> u32 {
-        u32::from_le_bytes(buf[..4].try_into().unwrap())
-    }
+    fn read_u32(buf: &[u8]) -> u32 { unreachable!() 
+
+}
 
     #[inline]
     fn read_u64(buf: &[u8]) -> u64 { unreachable!() 
@@ -2069,9 +2069,9 @@ impl ByteOrder for LittleEndian {
 }
 
     #[inline]
-    fn read_u128(buf: &[u8]) -> u128 {
-        u128::from_le_bytes(buf[..16].try_into().unwrap())
-    }
+    fn read_u128(buf: &[u8]) -> u128 { unreachable!() 
+
+}
 
     #[inline]
     fn read_uint(buf: &[u8], nbytes: usize) -> u64 { unreachable!() 
@@ -2090,9 +2090,9 @@ impl ByteOrder for LittleEndian {
 }
 
     #[inline]
-    fn write_u16(buf: &mut [u8], n: u16) {
-        buf[..2].copy_from_slice(&n.to_le_bytes());
-    }
+    fn write_u16(buf: &mut [u8], n: u16) { unreachable!() 
+
+}
 
     #[inline]
     fn write_u32(buf: &mut [u8], n: u32) {
@@ -2105,9 +2105,9 @@ impl ByteOrder for LittleEndian {
     }
 
     #[inline]
-    fn write_u128(buf: &mut [u8], n: u128) {
-        buf[..16].copy_from_slice(&n.to_le_bytes());
-    }
+    fn write_u128(buf: &mut [u8], n: u128) { unreachable!() 
+
+}
 
     #[inline]
     fn write_uint(buf: &mut [u8], n: u64, nbytes: usize) { unreachable!() 

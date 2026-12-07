@@ -202,13 +202,13 @@ pub struct LifetimesMut<'a>(IterMut<'a, GenericParam>);
 impl<'a> Iterator for LifetimesMut<'a> {
     type Item = &'a mut LifetimeParam;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if let GenericParam::Lifetime(lifetime) = self.0.next()? {
-            Some(lifetime)
-        } else {
-            self.next()
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+}
 }
 
 pub struct TypeParams<'a>(Iter<'a, GenericParam>);
@@ -362,14 +362,14 @@ ast_struct! {
 }
 
 impl Default for BoundLifetimes {
-    fn default() -> Self {
-        BoundLifetimes {
-            for_token: Default::default(),
-            lt_token: Default::default(),
-            lifetimes: Punctuated::new(),
-            gt_token: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl LifetimeParam {

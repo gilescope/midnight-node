@@ -194,10 +194,10 @@ impl Sub<u64> for BigUint {
     type Output = BigUint;
 
     #[inline]
-    fn sub(mut self, other: u64) -> BigUint {
-        self -= other;
-        self
-    }
+    fn sub(mut self, other: u64) -> BigUint { unreachable!() 
+
+
+}
 }
 
 impl SubAssign<u64> for BigUint {

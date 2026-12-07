@@ -52,11 +52,11 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!(5, rdr.read_u8().unwrap());
     /// ```
     #[inline]
-    fn read_u8(&mut self) -> Result<u8> {
-        let mut buf = [0; 1];
-        self.read_exact(&mut buf)?;
-        Ok(buf[0])
-    }
+    fn read_u8(&mut self) -> Result<u8> { unreachable!() 
+
+
+
+}
 
     /// Reads a signed 8 bit integer from the underlying reader.
     ///
@@ -214,11 +214,11 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!(267, rdr.read_u32::<BigEndian>().unwrap());
     /// ```
     #[inline]
-    fn read_u32<T: ByteOrder>(&mut self) -> Result<u32> {
-        let mut buf = [0; 4];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_u32(&buf))
-    }
+    fn read_u32<T: ByteOrder>(&mut self) -> Result<u32> { unreachable!() 
+
+
+
+}
 
     /// Reads a signed 32 bit integer from the underlying reader.
     ///
@@ -240,11 +240,11 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!(-34253, rdr.read_i32::<BigEndian>().unwrap());
     /// ```
     #[inline]
-    fn read_i32<T: ByteOrder>(&mut self) -> Result<i32> {
-        let mut buf = [0; 4];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_i32(&buf))
-    }
+    fn read_i32<T: ByteOrder>(&mut self) -> Result<i32> { unreachable!() 
+
+
+
+}
 
     /// Reads an unsigned 48 bit integer from the underlying reader.
     ///
@@ -373,11 +373,11 @@ pub trait ReadBytesExt: io::Read {
     /// assert_eq!(16947640962301618749969007319746179, rdr.read_u128::<BigEndian>().unwrap());
     /// ```
     #[inline]
-    fn read_u128<T: ByteOrder>(&mut self) -> Result<u128> {
-        let mut buf = [0; 16];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_u128(&buf))
-    }
+    fn read_u128<T: ByteOrder>(&mut self) -> Result<u128> { unreachable!() 
+
+
+
+}
 
     /// Reads a signed 128 bit integer from the underlying reader.
     ///
@@ -1256,11 +1256,11 @@ pub trait WriteBytesExt: io::Write {
     /// assert_eq!(wtr, b"\x00\x00\x01\x0b\x47\xd9\x3d\x66");
     /// ```
     #[inline]
-    fn write_u32<T: ByteOrder>(&mut self, n: u32) -> Result<()> {
-        let mut buf = [0; 4];
-        T::write_u32(&mut buf, n);
-        self.write_all(&buf)
-    }
+    fn write_u32<T: ByteOrder>(&mut self, n: u32) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Writes a signed 32 bit integer to the underlying writer.
     ///
@@ -1283,11 +1283,11 @@ pub trait WriteBytesExt: io::Write {
     /// assert_eq!(wtr, b"\xff\xff\x7a\x33\x47\xd9\x3d\x66");
     /// ```
     #[inline]
-    fn write_i32<T: ByteOrder>(&mut self, n: i32) -> Result<()> {
-        let mut buf = [0; 4];
-        T::write_i32(&mut buf, n);
-        self.write_all(&buf)
-    }
+    fn write_i32<T: ByteOrder>(&mut self, n: i32) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Writes an unsigned 48 bit integer to the underlying writer.
     ///
@@ -1399,11 +1399,11 @@ pub trait WriteBytesExt: io::Write {
 
     /// Writes an unsigned 128 bit integer to the underlying writer.
     #[inline]
-    fn write_u128<T: ByteOrder>(&mut self, n: u128) -> Result<()> {
-        let mut buf = [0; 16];
-        T::write_u128(&mut buf, n);
-        self.write_all(&buf)
-    }
+    fn write_u128<T: ByteOrder>(&mut self, n: u128) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Writes a signed 128 bit integer to the underlying writer.
     #[inline]

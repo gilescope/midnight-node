@@ -123,12 +123,12 @@ impl Channel {
     /// let beta = Channel::parse("1.3.0-beta").unwrap();
     /// assert!(!beta.is_stable());
     /// ```
-    pub fn is_stable(&self) -> bool {
-        match self.0 {
-            Kind::Stable => true,
-            _ => false
-        }
-    }
+    pub fn is_stable(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for Channel {

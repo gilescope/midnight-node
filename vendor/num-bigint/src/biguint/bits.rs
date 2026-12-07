@@ -27,20 +27,20 @@ impl BitAnd<&BigUint> for BigUint {
     type Output = BigUint;
 
     #[inline]
-    fn bitand(mut self, other: &BigUint) -> BigUint {
-        self &= other;
-        self
-    }
+    fn bitand(mut self, other: &BigUint) -> BigUint { unreachable!() 
+
+
+}
 }
 impl BitAndAssign<&BigUint> for BigUint {
     #[inline]
-    fn bitand_assign(&mut self, other: &BigUint) {
-        for (ai, &bi) in self.data.iter_mut().zip(other.data.iter()) {
-            *ai &= bi;
-        }
-        self.data.truncate(other.data.len());
-        self.normalize();
-    }
+    fn bitand_assign(&mut self, other: &BigUint) { unreachable!() 
+
+
+
+
+
+}
 }
 
 forward_all_binop_to_val_ref_commutative!(impl BitOr for BigUint, bitor);

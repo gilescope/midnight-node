@@ -698,10 +698,10 @@ pub(crate) mod parsing {
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for MetaList {
-        fn parse(input: ParseStream) -> Result<Self> {
-            let path = parse_outermost_meta_path(input)?;
-            parse_meta_list_after_path(path, input)
-        }
+        fn parse(input: ParseStream) -> Result<Self> { unreachable!() 
+
+
+}
     }
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
