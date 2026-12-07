@@ -53,14 +53,6 @@ impl Default for Program {
 }
 
 impl Program {
-    /// Name of the link function for a specific linked module
-    pub fn link_function_name(&self, idx: usize) -> String { unreachable!() 
-
-
-
-
-
-}
 }
 
 /// An abstract syntax tree representing a link to a module in Rust.
@@ -537,70 +529,12 @@ pub enum LitOrExpr {
 }
 
 impl Export {
-    /// Mangles a rust -> javascript export, so that the created Ident will be unique over function
-    /// name and class name, if the function belongs to a javascript class.
-    pub(crate) fn rust_symbol(&self) -> Ident { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-    /// This is the name of the shim function that gets exported and takes the raw
-    /// ABI form of its arguments and converts them back into their normal,
-    /// "high level" form before calling the actual function.
-    pub(crate) fn export_name(&self) -> String { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 impl ImportKind {
-    /// Whether this type can be inside an `impl` block.
-    pub fn fits_on_impl(&self) -> bool { unreachable!() 
-
-
-
-
-
-
-
-}
 }
 
 impl Function {
-    /// If the rust object has a `fn xxx(&self) -> MyType` method, get the name for a getter in
-    /// javascript (in this case `xxx`, so you can write `val = obj.xxx`)
-    pub fn infer_getter_property(&self) -> &str { unreachable!() 
 
-}
-
-    /// If the rust object has a `fn set_xxx(&mut self, MyType)` style method, get the name
-    /// for a setter in javascript (in this case `xxx`, so you can write `obj.xxx = val`)
-    pub fn infer_setter_property(&self) -> Result<String, Diagnostic> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-}
 }

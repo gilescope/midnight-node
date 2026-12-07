@@ -23,104 +23,8 @@ use quote::TokenStreamExt;
 use syn::parse::{Parse, ParseStream, Result as SynResult};
 use syn::Token;
 
-/// Takes the parsed input from a `#[wasm_bindgen]` macro and returns the generated bindings
-pub fn expand(attr: TokenStream, input: TokenStream) -> Result<TokenStream, Diagnostic> { unreachable!() 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Takes the parsed input from a `wasm_bindgen::link_to` macro and returns the generated link
-pub fn expand_link_to(input: TokenStream) -> Result<TokenStream, Diagnostic> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-/// Takes the parsed input from a `#[wasm_bindgen]` macro and returns the generated bindings
-pub fn expand_class_marker(
-    attr: TokenStream,
-    input: TokenStream,
-) -> Result<TokenStream, Diagnostic> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 struct ClassMarker {
     class: syn::Ident,
@@ -187,18 +91,3 @@ impl Parse for ClassMarker {
 }
 }
 
-pub fn expand_struct_marker(item: TokenStream) -> Result<TokenStream, Diagnostic> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}

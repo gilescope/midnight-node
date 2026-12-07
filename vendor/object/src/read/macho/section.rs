@@ -82,12 +82,6 @@ where
 
 
 
-    fn bytes(&self) -> Result<&'data [u8]> { unreachable!() 
-
-
-
-
-}
 
     // Try GNU-style "ZLIB" header decompression.
 }

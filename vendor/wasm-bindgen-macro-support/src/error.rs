@@ -45,37 +45,8 @@ impl Diagnostic {
 
 }
 
-    /// Generate a `Diagnostic` from a Span and an informational message
-    pub fn span_error<T: Into<String>>(span: Span, text: T) -> Diagnostic { unreachable!() 
 
 
-
-
-
-
-}
-
-    /// Generate a `Diagnostic` from the span of any tokenizable object and a message
-    pub fn spanned_error<T: Into<String>>(node: &dyn ToTokens, text: T) -> Diagnostic { unreachable!() 
-
-
-
-
-
-
-}
-
-    /// Attempt to generate a `Diagnostic` from a vector of other `Diagnostic` instances.
-    /// If the `Vec` is empty, returns `Ok(())`, otherwise returns the new `Diagnostic`
-    pub fn from_vec(diagnostics: Vec<Diagnostic>) -> Result<(), Diagnostic> { unreachable!() 
-
-
-
-
-
-
-
-}
 
 }
 
@@ -87,14 +58,6 @@ impl From<Error> for Diagnostic {
 }
 }
 
-fn extract_spans(node: &dyn ToTokens) -> Option<(Span, Span)> { unreachable!() 
-
-
-
-
-
-
-}
 
 impl ToTokens for Diagnostic {
     fn to_tokens(&self, dst: &mut TokenStream) { unreachable!() 

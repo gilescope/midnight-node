@@ -242,19 +242,6 @@ impl Tunables {
         }
     }
 
-    /// Get the GC heap's memory type, given our configured tunables.
-    pub fn gc_heap_memory_type(&self) -> Memory { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 /// The garbage collector implementation to use.

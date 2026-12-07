@@ -468,34 +468,6 @@ impl Error {
         self.downcast_ref::<E>().is_some()
     }
 
-    /// Attempt to downcast the error object to a concrete type.
-    pub fn downcast<E>(mut self) -> Result<E, Self>
-    where
-        E: Display + Debug + Send + Sync + 'static,
-    { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Downcast this error object by reference.
     ///

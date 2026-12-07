@@ -1,36 +1,6 @@
 use alloc::string::String;
 
-/// Returns whether a character is a valid JS identifier start character.
-///
-/// This is only ever-so-slightly different from `XID_Start` in a few edge
-/// cases, so we handle those edge cases manually and delegate everything else
-/// to `unicode-ident`.
-fn is_id_start(c: char) -> bool { unreachable!() 
 
-
-
-
-
-
-
-
-}
-
-/// Returns whether a character is a valid JS identifier continue character.
-///
-/// This is only ever-so-slightly different from `XID_Continue` in a few edge
-/// cases, so we handle those edge cases manually and delegate everything else
-/// to `unicode-ident`.
-fn is_id_continue(c: char) -> bool { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 fn maybe_valid_chars(name: &str) -> impl Iterator<Item = Option<char>> + '_ {
     let mut chars = name.chars();
@@ -116,23 +86,5 @@ const VALUE_LIKE_JS_KEYWORDS: [&str; 7] = [
     "true",  // true resolves to a boolean value, so e.g. `false.toString()` is valid
 ];
 
-/// Returns whether the given string is a JS keyword.
-pub fn is_js_keyword(keyword: &str) -> bool { unreachable!() 
 
-}
-/// Returns whether the given string is a JS keyword that does NOT behave like
-/// a value.
-///
-/// Value-like keywords can be called like functions or have properties
-/// accessed, which makes it possible to use them in imports. In general,
-/// imports should use this function to check for reserved keywords.
-pub fn is_non_value_js_keyword(keyword: &str) -> bool { unreachable!() 
-
-}
-
-/// Returns whether a string is a valid JavaScript identifier.
-/// Defined at https://tc39.es/ecma262/#prod-IdentifierName.
-pub fn is_valid_ident(name: &str) -> bool { unreachable!() 
-
-}
 

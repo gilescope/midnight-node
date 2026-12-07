@@ -848,17 +848,6 @@ impl TypeTrace for WasmStorageType {
 }
 
 impl WasmStorageType {
-    /// Is this a type that is represented as a `VMGcRef` and is additionally
-    /// not an `i31`?
-    ///
-    /// That is, is this a type that actually refers to an object allocated in a
-    /// GC heap?
-    pub fn is_vmgcref_type_and_not_i31(&self) -> bool { unreachable!() 
-
-
-
-
-}
 }
 
 /// The type of a struct field or array element.
@@ -1015,13 +1004,6 @@ impl WasmCompositeInnerType {
         matches!(self, Self::Array(_))
     }
 
-    #[inline]
-    pub fn as_array(&self) -> Option<&WasmArrayType> { unreachable!() 
-
-
-
-
-}
 
     #[inline]
     pub fn unwrap_array(&self) -> &WasmArrayType { unreachable!() 
@@ -1051,13 +1033,6 @@ impl WasmCompositeInnerType {
         matches!(self, Self::Struct(_))
     }
 
-    #[inline]
-    pub fn as_struct(&self) -> Option<&WasmStructType> { unreachable!() 
-
-
-
-
-}
 
     #[inline]
     pub fn unwrap_struct(&self) -> &WasmStructType { unreachable!() 

@@ -104,37 +104,9 @@ where
 
 }
 
-    /// Get the symbol at the given index.
-    ///
-    /// This does not check if the symbol is null, but does check if the index is in bounds.
-    fn symbol_unchecked(&self, index: SymbolIndex) -> Result<&'data Xcoff::Symbol> { unreachable!() 
-
-}
-
-
-    /// Return a file auxiliary symbol.
-    pub fn aux_file(&self, index: SymbolIndex, offset: usize) -> Result<&'data Xcoff::FileAux> { unreachable!() 
 
 
 
-
-
-
-
-
-}
-
-    /// Return the csect auxiliary symbol.
-    pub fn aux_csect(&self, index: SymbolIndex, offset: usize) -> Result<&'data Xcoff::CsectAux> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
     /// Return true if the symbol table is empty.
     #[inline]

@@ -481,31 +481,8 @@ impl pe::ImageDosHeader {
 
 }
 
-    /// Return the file offset of the nt_headers.
-    #[inline]
-    pub fn nt_headers_offset(&self) -> u32 { unreachable!() 
-
-}
 }
 
-/// Find the optional header and read its `magic` field.
-///
-/// It can be useful to know this magic value before trying to
-/// fully parse the NT headers.
-pub fn optional_header_magic<'data, R: ReadRef<'data>>(data: R) -> Result<u16> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// A trait for generic access to [`pe::ImageNtHeaders32`] and [`pe::ImageNtHeaders64`].
 #[allow(missing_docs)]

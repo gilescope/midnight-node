@@ -194,12 +194,6 @@ macro_rules! shared_api {
     }; // end of mac case
 } // end of mac definition
 
-/// Compute a "qualified name" by prepending the namespace (joined with `__`) to the js_name.
-/// When there is no namespace, this returns the js_name unchanged.
-/// This is used to disambiguate internal wasm symbols when the same js_name
-/// appears in different namespaces. `__` is used as the separator because
-/// double underscores are unlikely to appear in user-defined names.
-pub fn qualified_name(js_namespace: Option<&[impl AsRef<str>]>, js_name: &str) -> String { unreachable!() 
 
 
 
@@ -207,64 +201,6 @@ pub fn qualified_name(js_namespace: Option<&[impl AsRef<str>]>, js_name: &str) -
 
 
 
-
-
-
-
-
-
-}
-
-pub fn new_function(struct_name: &str) -> String { unreachable!() 
-
-
-
-
-}
-
-pub fn free_function(struct_name: &str) -> String { unreachable!() 
-
-
-
-
-}
-
-pub fn unwrap_function(struct_name: &str) -> String { unreachable!() 
-
-
-
-
-}
-
-pub fn free_function_export_name(function_name: &str) -> String { unreachable!() 
-
-}
-
-pub fn struct_function_export_name(struct_: &str, f: &str) -> String { unreachable!() 
-
-
-
-
-
-
-
-}
-
-pub fn struct_field_get(struct_: &str, f: &str) -> String { unreachable!() 
-
-
-
-
-
-}
-
-pub fn struct_field_set(struct_: &str, f: &str) -> String { unreachable!() 
-
-
-
-
-
-}
 
 pub fn version() -> String { unreachable!() 
 

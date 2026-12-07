@@ -242,11 +242,6 @@ impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> CoffSection<'data, 'file
 
 
 
-    fn bytes(&self) -> Result<&'data [u8]> { unreachable!() 
-
-
-
-}
 }
 
 impl<'data, 'file, R: ReadRef<'data>, Coff: CoffHeader> read::private::Sealed
@@ -380,46 +375,6 @@ impl pe::ImageSectionHeader {
 }
 
 impl pe::ImageSectionHeader {
-    /// Return the string table offset of the section name.
-    ///
-    /// Returns `Ok(None)` if the name doesn't use the string table
-    /// and can be obtained with `raw_name` instead.
-    pub fn name_offset(&self) -> Result<Option<u32>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Return the section name.
     ///
@@ -437,28 +392,7 @@ impl pe::ImageSectionHeader {
 
 }
 
-    /// Return the raw section name.
-    pub fn raw_name(&self) -> &[u8] { unreachable!() 
 
-
-
-
-
-}
-
-    /// Return the offset and size of the section in a COFF file.
-    ///
-    /// Returns `None` for sections that have no data in the file.
-    pub fn coff_file_range(&self) -> Option<(u32, u32)> { unreachable!() 
-
-
-
-
-
-
-
-
-}
 
 
 

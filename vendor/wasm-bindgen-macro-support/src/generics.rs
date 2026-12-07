@@ -158,93 +158,11 @@ impl<'a, 'b> Visit<'a> for GenericNameVisitor<'a, 'b> {
 }
 }
 
-/// Obtain the generic parameters and their optional defaults
-pub(crate) fn generic_params(generics: &syn::Generics) -> Vec<(&Ident, Option<&syn::Type>)> { unreachable!() 
-
-
-
-
-}
-
-/// Returns a vector of token streams representing generic type parameters with their bounds.
-/// For example, `<T: Clone, U: Display>` returns `[quote!(T: Clone), quote!(U: Display)]`.
-/// This is useful for constructing impl blocks that need to add lifetimes while preserving bounds.
-pub(crate) fn type_params_with_bounds(generics: &syn::Generics) -> Vec<proc_macro2::TokenStream> { unreachable!() 
 
 
 
 
 
-
-
-
-
-
-
-
-}
-/// Obtain the generic bounds, both inline and where clauses together
-pub(crate) fn generic_bounds<'a>(generics: &'a syn::Generics) -> Vec<Cow<'a, syn::WherePredicate>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Replace specified lifetime parameters with 'static.
-/// This is used when generating concrete ABI types for extern blocks,
-/// which cannot have lifetime parameters from the outer scope.
-/// Only the lifetimes in `lifetimes_to_staticize` are replaced.
-pub(crate) fn staticize_lifetimes(
-    mut ty: syn::Type,
-    lifetimes_to_staticize: &[&syn::Lifetime],
-) -> syn::Type { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Obtain the generic type parameter names
-pub(crate) fn generic_param_names(generics: &syn::Generics) -> Vec<&Ident> { unreachable!() 
-
-}
-
-/// Obtain all lifetime parameters from generics
-pub(crate) fn lifetime_params(generics: &syn::Generics) -> Vec<&syn::Lifetime> { unreachable!() 
-
-}
-
-/// Obtain both lifetime and type parameter names from generics
-pub(crate) fn all_param_names(generics: &syn::Generics) -> (Vec<&syn::Lifetime>, Vec<&Ident>) { unreachable!() 
-
-}
 
 /// Helper visitor for lifetime usage detection in types
 pub struct LifetimeVisitor<'a> {
@@ -260,9 +178,6 @@ impl<'a> LifetimeVisitor<'a> {
 
 }
 
-    pub fn into_found(self) -> BTreeSet<syn::Lifetime> { unreachable!() 
-
-}
 }
 
 impl<'ast> syn::visit::Visit<'ast> for LifetimeVisitor<'_> {
@@ -273,83 +188,12 @@ impl<'ast> syn::visit::Visit<'ast> for LifetimeVisitor<'_> {
 }
 }
 
-/// Find all lifetimes from the given set that are used in a type
-pub(crate) fn used_lifetimes_in_type<'a>(
-    ty: &syn::Type,
-    lifetime_params: &'a [&'a syn::Lifetime],
-) -> BTreeSet<syn::Lifetime> { unreachable!() 
-
-
-
-}
-
-pub(crate) fn uses_generic_params(ty: &syn::Type, generic_names: &Vec<&Ident>) -> bool { unreachable!() 
-
-
-
-
-}
-
-pub(crate) fn uses_lifetime_params(ty: &syn::Type, lifetime_params: &[&syn::Lifetime]) -> bool { unreachable!() 
-
-}
-
-/// Find all lifetimes from the given set that are used in type param bounds
-pub(crate) fn used_lifetimes_in_bounds<'a>(
-    bounds: &syn::punctuated::Punctuated<syn::TypeParamBound, syn::token::Plus>,
-    lifetime_params: &'a [&'a syn::Lifetime],
-) -> BTreeSet<syn::Lifetime> { unreachable!() 
-
-
-
-
-
-}
-
-pub(crate) fn used_generic_params<'a>(
-    ty: &'a syn::Type,
-    generic_names: &'a Vec<&Ident>,
-    mut used_params: BTreeSet<Ident>,
-) -> BTreeSet<Ident> { unreachable!() 
-
-
-
-}
-
-/// Usage visitor for generic bounds
-pub(crate) fn generics_predicate_uses(
-    predicate: &syn::WherePredicate,
-    generic_names: &Vec<&Ident>,
-) -> bool { unreachable!() 
-
-
-
-
-}
-
-/// Concrete type replacement visitor application.
-/// Replaces generic type parameters with their concrete types (or JsValue if no default),
-/// and replaces specified lifetime parameters with 'static (since extern blocks cannot have
-/// lifetime parameters from the outer scope).
-pub(crate) fn generic_to_concrete<'a>(
-    mut ty: syn::Type,
-    generic_names: &BTreeMap<&'a Ident, Option<Cow<'a, syn::Type>>>,
-    lifetimes_to_staticize: &[&syn::Lifetime],
-) -> Result<syn::Type, Diagnostic> { unreachable!() 
 
 
 
 
 
 
-
-
-
-
-
-
-
-}
 
 #[cfg(test)]
 mod tests {

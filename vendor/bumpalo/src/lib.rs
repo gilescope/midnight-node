@@ -508,17 +508,7 @@ struct NewChunkMemoryDetails {
     size: usize,
 }
 
-/// Wrapper around `Layout::from_size_align` that adds debug assertions.
-#[inline]
-fn layout_from_size_align(size: usize, align: usize) -> Result<Layout, AllocErr> { unreachable!() 
 
-}
-
-#[cold]
-#[inline(never)]
-fn allocation_size_overflow<T>() -> T { unreachable!() 
-
-}
 
 // NB: We don't have constructors as methods on `impl<N> Bump<N>` that return
 // `Self` because then `rustc` can't infer the `N` if it isn't explicitly
@@ -539,40 +529,7 @@ impl Bump<1> {
 }
 
 
-    /// Construct a new arena with the specified byte capacity to bump allocate
-    /// into.
-    ///
-    /// ## Example
-    ///
-    /// ```
-    /// let bump = bumpalo::Bump::with_capacity(100);
-    /// # let _ = bump;
-    /// ```
-    ///
-    /// ## Panics
-    ///
-    /// Panics if allocating the initial capacity fails.
-    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
 
-}
-
-    /// Attempt to construct a new arena with the specified byte capacity to
-    /// bump allocate into.
-    ///
-    /// Propagates errors when allocating the initial capacity.
-    ///
-    /// ## Example
-    ///
-    /// ```
-    /// # fn _foo() -> Result<(), bumpalo::AllocErr> {
-    /// let bump = bumpalo::Bump::try_with_capacity(100)?;
-    /// # let _ = bump;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn try_with_capacity(capacity: usize) -> Result<Self, AllocErr> { unreachable!() 
-
-}
 }
 
 impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
@@ -622,40 +579,6 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
     }
 
 
-    /// Create a new `Bump` that enforces a minimum alignment and starts with
-    /// room for at least `capacity` bytes.
-    ///
-    /// The minimum alignment must be a power of two and no larger than `16`.
-    ///
-    /// Enforcing a minimum alignment can speed up allocation of objects with
-    /// alignment less than or equal to the minimum alignment. This comes at the
-    /// cost of introducing otherwise-unnecessary padding between allocations of
-    /// objects with alignment less than the minimum.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # fn _foo() -> Result<(), bumpalo::AllocErr> {
-    /// type BumpAlign8 = bumpalo::Bump<8>;
-    /// let mut bump = BumpAlign8::try_with_min_align_and_capacity(8 * 100)?;
-    /// for x in 0..100_u64 {
-    ///     let x = bump.alloc(x);
-    ///     assert_eq!((x as *mut _ as usize) % 8, 0, "x is aligned to 8");
-    /// }
-    /// assert_eq!(
-    ///     bump.iter_allocated_chunks().count(), 1,
-    ///     "initial chunk had capacity for all allocations",
-    /// );
-    /// # Ok(())
-    /// # }
-    /// ```
-    ///
-    /// # Panics
-    ///
-    /// Panics on invalid minimum alignments.
-    ///
-    /// Panics if allocating the initial capacity fails.
-    pub fn try_with_min_align_and_capacity(capacity: usize) -> Result<Self, AllocErr> { unreachable!() 
 
 
 
@@ -663,194 +586,6 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-
-    /// The allocation limit for this arena in bytes.
-    ///
-    /// ## Example
-    ///
-    /// ```
-    /// let bump = bumpalo::Bump::with_capacity(0);
-    ///
-    /// assert_eq!(bump.allocation_limit(), None);
-    ///
-    /// bump.set_allocation_limit(Some(6));
-    ///
-    /// assert_eq!(bump.allocation_limit(), Some(6));
-    ///
-    /// bump.set_allocation_limit(None);
-    ///
-    /// assert_eq!(bump.allocation_limit(), None);
-    /// ```
-    pub fn allocation_limit(&self) -> Option<usize> { unreachable!() 
-
-}
-
-
-    /// How much headroom an arena has before it hits its allocation
-    /// limit.
-    fn allocation_limit_remaining(&self) -> Option<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Whether a request to allocate a new chunk with a given size for a given
-    /// requested layout will fit under the allocation limit set on a `Bump`.
-    fn chunk_fits_under_limit(
-        allocation_limit_remaining: Option<usize>,
-        new_chunk_memory_details: NewChunkMemoryDetails,
-    ) -> bool { unreachable!() 
-
-
-
-
-
-}
-
-    /// Determine the memory details including final size, alignment and final
-    /// size without footer for a new chunk that would be allocated to fulfill
-    /// an allocation request.
-    fn new_chunk_memory_details(
-        new_size_without_footer: Option<usize>,
-        requested_layout: Layout,
-    ) -> Option<NewChunkMemoryDetails> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Allocate a new chunk and return its initialized footer.
-    ///
-    /// If given, `layouts` is a tuple of the current chunk size and the
-    /// layout of the allocation request that triggered us to fall back to
-    /// allocating a new chunk of memory.
-    unsafe fn new_chunk(
-        new_chunk_memory_details: NewChunkMemoryDetails,
-        requested_layout: Layout,
-        prev: NonNull<ChunkFooter>,
-    ) -> Option<NonNull<ChunkFooter>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
     /// Reset this bump allocator.
     ///
@@ -1962,33 +1697,6 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
 
 
 
-    /// Calculates the number of bytes currently allocated across all chunks in
-    /// this bump arena.
-    ///
-    /// If you allocate types of different alignments or types with
-    /// larger-than-typical alignment in the same arena, some padding
-    /// bytes might get allocated in the bump arena. Note that those padding
-    /// bytes will add to this method's resulting sum, so you cannot rely
-    /// on it only counting the sum of the sizes of the things
-    /// you've allocated in the arena.
-    ///
-    /// The allocated bytes do not include the size of bumpalo's metadata,
-    /// so the amount of memory requested from the Rust allocator is higher
-    /// than the returned value.
-    ///
-    /// ## Example
-    ///
-    /// ```
-    /// let bump = bumpalo::Bump::new();
-    /// let _x = bump.alloc_slice_fill_default::<u32>(5);
-    /// let bytes = bump.allocated_bytes();
-    /// assert!(bytes >= core::mem::size_of::<u32>() * 5);
-    /// ```
-    pub fn allocated_bytes(&self) -> usize { unreachable!() 
-
-
-
-}
 
 
     #[inline]

@@ -37,24 +37,6 @@ pub const VM_GC_HEADER_KIND_OFFSET: u32 = 0;
 /// The offset of the `VMSharedTypeIndex` field in the `VMGcHeader`.
 pub const VM_GC_HEADER_TYPE_INDEX_OFFSET: u32 = 4;
 
-/// Get the byte size of the given Wasm type when it is stored inside the GC
-/// heap.
-pub fn byte_size_of_wasm_ty_in_gc_heap(ty: &WasmStorageType) -> u32 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 /// Align `offset` up to `bytes`, updating `max_align` if `align` is the
 /// new maximum alignment, and returning the aligned offset.
@@ -322,26 +304,8 @@ pub struct GcArrayLayout {
 }
 
 impl GcArrayLayout {
-    /// Get the total size of this array for a given length of elements.
-    #[inline]
-    pub fn size_for_len(&self, len: u32) -> u32 { unreachable!() 
-
-}
-
-    /// Get the offset of the `i`th element in an array with this layout.
-    #[inline]
-    pub fn elem_offset(&self, i: u32) -> u32 { unreachable!() 
-
-}
-
-    /// Get a `core::alloc::Layout` for an array of this type with the given
-    /// length.
-    pub fn layout(&self, len: u32) -> Layout { unreachable!() 
 
 
-
-
-}
 }
 
 /// The layout for a GC-managed struct type.
@@ -367,12 +331,6 @@ pub struct GcStructLayout {
 }
 
 impl GcStructLayout {
-    /// Get a `core::alloc::Layout` for a struct of this type.
-    pub fn layout(&self) -> Layout { unreachable!() 
-
-
-
-}
 }
 
 /// A field in a `GcStructLayout`.
@@ -416,12 +374,6 @@ pub struct GcExceptionLayout {
 }
 
 impl GcExceptionLayout {
-    /// Get a `core::alloc::Layout` for an exception object of this type.
-    pub fn layout(&self) -> Layout { unreachable!() 
-
-
-
-}
 }
 
 /// The kind of an object in a GC heap.

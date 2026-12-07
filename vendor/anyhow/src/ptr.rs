@@ -52,12 +52,6 @@ where
         }
     }
 
-    pub fn by_mut(&mut self) -> Mut<T> { unreachable!() 
-
-
-
-
-}
 }
 
 #[repr(transparent)]
@@ -105,12 +99,6 @@ where
         }
     }
 
-    pub fn by_mut(self) -> Mut<'a, T> { unreachable!() 
-
-
-
-
-}
 
     pub fn as_ptr(self) -> *const T {
         self.ptr.as_ptr().cast_const()

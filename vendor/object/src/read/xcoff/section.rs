@@ -70,11 +70,6 @@ impl<'data, 'file, Xcoff: FileHeader, R: ReadRef<'data>> XcoffSection<'data, 'fi
 
 
 
-    fn bytes(&self) -> Result<&'data [u8]> { unreachable!() 
-
-
-
-}
 }
 
 impl<'data, 'file, Xcoff, R> read::private::Sealed for XcoffSection<'data, 'file, Xcoff, R>

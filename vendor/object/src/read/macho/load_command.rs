@@ -94,33 +94,11 @@ impl<'data, E: Endian> LoadCommandData<'data, E> {
 }
 
 
-    /// Try to parse this command as a [`macho::SegmentCommand32`].
-    ///
-    /// Returns the segment command and the data containing the sections.
-    pub fn segment_32(self) -> Result<Option<(&'data macho::SegmentCommand32<E>, &'data [u8])>> { unreachable!() 
 
 
 
 
 
-
-
-}
-
-
-
-
-
-    /// Try to parse this command as a [`macho::SegmentCommand64`].
-    pub fn segment_64(self) -> Result<Option<(&'data macho::SegmentCommand64<E>, &'data [u8])>> { unreachable!() 
-
-
-
-
-
-
-
-}
 
 
 
@@ -212,25 +190,6 @@ pub enum LoadCommandVariant<'data, E: Endian> {
 }
 
 impl<E: Endian> macho::SymtabCommand<E> {
-    /// Return the symbol table that this command references.
-    pub fn symbols<'data, Mach: MachHeader<Endian = E>, R: ReadRef<'data>>(
-        &self,
-        endian: E,
-        data: R,
-    ) -> Result<SymbolTable<'data, Mach, R>> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 }
 
 #[cfg(test)]

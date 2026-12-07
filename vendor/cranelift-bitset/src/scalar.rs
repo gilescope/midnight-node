@@ -298,32 +298,6 @@ where
 
 }
 
-    /// Remove and return the smallest value in the bitset.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use cranelift_bitset::ScalarBitSet;
-    ///
-    /// let mut bitset = ScalarBitSet::<u64>::new();
-    ///
-    /// bitset.insert(0);
-    /// bitset.insert(24);
-    /// bitset.insert(13);
-    /// bitset.insert(36);
-    ///
-    /// assert_eq!(bitset.pop_min(), Some(0));
-    /// assert_eq!(bitset.pop_min(), Some(13));
-    /// assert_eq!(bitset.pop_min(), Some(24));
-    /// assert_eq!(bitset.pop_min(), Some(36));
-    /// assert_eq!(bitset.pop_min(), None);
-    /// ```
-    #[inline]
-    pub fn pop_min(&mut self) -> Option<u8> { unreachable!() 
-
-
-
-}
 
 
     /// Return the smallest number contained in this bitset or `None` if this

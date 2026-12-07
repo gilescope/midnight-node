@@ -91,27 +91,8 @@ impl<'data, R: ReadRef<'data>, Coff: CoffHeader> SymbolTable<'data, R, Coff> {
 
 }
 
-    /// Return the symbol table entry at the given index.
-    #[inline]
-    pub fn symbol(&self, index: SymbolIndex) -> Result<&'data Coff::ImageSymbol> { unreachable!() 
 
-}
 
-    /// Return the auxiliary function symbol for the symbol table entry at the given index.
-    ///
-    /// Note that the index is of the symbol, not the first auxiliary record.
-    #[inline]
-    pub fn aux_function(&self, index: SymbolIndex) -> Result<&'data pe::ImageAuxSymbolFunction> { unreachable!() 
-
-}
-
-    /// Return the auxiliary section symbol for the symbol table entry at the given index.
-    ///
-    /// Note that the index is of the symbol, not the first auxiliary record.
-    #[inline]
-    pub fn aux_section(&self, index: SymbolIndex) -> Result<&'data pe::ImageAuxSymbolSection> { unreachable!() 
-
-}
 
 
 

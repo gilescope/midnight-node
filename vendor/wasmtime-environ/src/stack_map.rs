@@ -27,13 +27,6 @@ impl<'a> StackMapSection<'a> {
 
 }
 
-    fn lookup(&self, pc: u32) -> Option<StackMap<'a>> { unreachable!() 
-
-
-
-
-
-}
 
     fn into_iter(self) -> impl Iterator<Item = (u32, StackMap<'a>)> + 'a {
         self.pcs
@@ -69,14 +62,6 @@ pub struct StackMap<'a> {
 }
 
 impl<'a> StackMap<'a> {
-    /// Looks up a stack map for `pc` within the `section` provided.
-    ///
-    /// The `section` should be produced by `StackMapSection` in the
-    /// `compile::stack_map` module. The `pc` should be relative to the start
-    /// of the `.text` section in the final executable.
-    pub fn lookup(pc: u32, section: &'a [u8]) -> Option<StackMap<'a>> { unreachable!() 
-
-}
 
     /// Iterate over the stack maps contained in the given stack map section.
     ///
@@ -90,21 +75,7 @@ impl<'a> StackMap<'a> {
         Some(StackMapSection::parse(section)?.into_iter())
     }
 
-    /// Returns the byte size of this stack map's frame.
-    pub fn frame_size(&self) -> u32 { unreachable!() 
 
-}
-
-    /// Given a frame pointer, get the stack pointer.
-    ///
-    /// # Safety
-    ///
-    /// The `fp` must be the frame pointer at the code offset that this stack
-    /// map is associated with.
-    pub unsafe fn sp(&self, fp: *mut usize) -> *mut usize { unreachable!() 
-
-
-}
 
     /// Given the stack pointer, get a reference to each live GC reference in
     /// the stack frame.
