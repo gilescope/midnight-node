@@ -33,67 +33,6 @@ crate-type = [
     "rlib",
 ]
 
-[dependencies]
-async-trait = "0.1.79"
-cryptoxide = "0.4.4"
-futures = "0.3.31"
-hex = "0.4"
-maestro-rust-sdk = "1.1.3"
-noop_proc_macro = "0.3.0"
-pallas-primitives = "0.33.0"
-pallas-traverse = "0.33.0"
-rand_os = "0.1"
-reqwest = { version = "0.12.5", default-features = false, features = ["rustls-tls-native-roots", "http2"] }
-serde-wasm-bindgen = "0.6.5"
-serde_json = "1.0.136"
-uplc = "1.1.9"
-
-[dependencies.getrandom]
-version = "0.2"
-features = ["js"]
-
-[dependencies.pallas-codec]
-version = "0.33.0"
-features = ["num-bigint"]
-
-[dependencies.serde]
-version = "1.0"
-features = ["derive"]
-
-[dependencies.tokio]
-version = "1.38.0"
-features = [
-    "macros",
-    "rt-multi-thread",
-]
-
-[dependencies.wasm-bindgen]
-version = "0.2.103"
-features = ["serde-serialize"]
-
-[dependencies.whisky-common]
-version = "1.0.16"
-path = "../whisky-common"
-
-[dependencies.whisky-csl]
-version = "1.0.16"
-path = "../whisky-csl"
-
-[dependencies.whisky-macros]
-version = "1.0.16"
-path = "../whisky-macros"
-
-[dependencies.whisky-provider]
-version = "1.0.16"
-path = "../whisky-provider"
-
-[dependencies.whisky-wallet]
-version = "1.0.16"
-path = "../whisky-wallet"
-
-[dev-dependencies]
-dotenv = "0.15.0"
-
 [profile.release]
 opt-level = "s"
 lto = true

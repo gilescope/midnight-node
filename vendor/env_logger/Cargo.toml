@@ -82,50 +82,15 @@ replace = """
 exactly = 1
 
 [features]
-auto-color = [
-    "color",
-    "anstream/auto",
-]
-color = [
-    "dep:anstream",
-    "dep:anstyle",
-]
-default = [
-    "auto-color",
-    "humantime",
-    "regex",
-]
-humantime = ["dep:jiff"]
-kv = ["log/kv"]
-regex = ["env_filter/regex"]
-unstable-kv = ["kv"]
-
+auto-color = []
+color = []
+default = []
+humantime = []
+kv = []
+regex = []
+unstable-kv = []
 [lib]
 name = "env_logger"
-
-[dependencies.anstream]
-version = "1.0.0"
-features = ["wincon"]
-optional = true
-default-features = false
-
-[dependencies.anstyle]
-version = "1.0.13"
-optional = true
-
-[dependencies.env_filter]
-version = "1.0.0"
-default-features = false
-
-[dependencies.jiff]
-version = "0.2.22"
-features = ["std"]
-optional = true
-default-features = false
-
-[dependencies.log]
-version = "0.4.29"
-features = ["std"]
 
 [profile.dev]
 panic = "abort"

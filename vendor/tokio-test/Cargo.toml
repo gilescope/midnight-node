@@ -37,26 +37,3 @@ all-features = true
 
 [lib]
 name = "tokio_test"
-
-[dependencies.futures-core]
-version = "0.3.0"
-
-[dependencies.tokio]
-version = "1.2.0"
-features = [
-    "rt",
-    "sync",
-    "time",
-    "test-util",
-]
-
-[dependencies.tokio-stream]
-version = "0.1.1"
-
-[dev-dependencies.futures-util]
-version = "0.3.0"
-
-[dev-dependencies.tokio]
-version = "1.2.0"
-features = ["full"]
-

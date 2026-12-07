@@ -35,37 +35,15 @@ license = "MIT/Apache-2.0"
 repository = "https://gitlab.com/ijackson/rust-shellexpand"
 
 [features]
+bstr = []
+dirs = []
+os_str_bytes = []
 base-0 = []
-default = [
-    "base-0",
-    "tilde",
-]
-full = ["full-msrv-1-51"]
-full-msrv-1-31 = [
-    "base-0",
-    "tilde",
-]
-full-msrv-1-51 = [
-    "full-msrv-1-31",
-    "path",
-]
-path = [
-    "bstr",
-    "os_str_bytes",
-]
-tilde = ["dirs"]
-
+default = []
+full = []
+full-msrv-1-31 = []
+full-msrv-1-51 = []
+path = []
+tilde = []
 [lib]
 name = "shellexpand"
-
-[dependencies.bstr]
-version = "1.0.0-pre.2"
-optional = true
-
-[dependencies.dirs]
-version = ">=4, <7"
-optional = true
-
-[dependencies.os_str_bytes]
-version = ">=5, <7"
-optional = true

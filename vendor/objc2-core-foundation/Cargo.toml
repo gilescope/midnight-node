@@ -66,140 +66,51 @@ CFBitVector = []
 CFBundle = []
 CFByteOrder = []
 CFCGTypes = []
-CFCalendar = ["bitflags"]
+CFCalendar = []
 CFCharacterSet = []
-CFData = ["bitflags"]
-CFDate = ["bitflags"]
-CFDateFormatter = ["bitflags"]
+CFData = []
+CFDate = []
+CFDateFormatter = []
 CFDictionary = []
 CFError = []
 CFFileDescriptor = []
-CFFileSecurity = ["bitflags"]
+CFFileSecurity = []
 CFLocale = []
 CFMachPort = []
 CFMessagePort = []
 CFNotificationCenter = []
 CFNumber = []
-CFNumberFormatter = ["bitflags"]
+CFNumberFormatter = []
 CFPlugIn = []
 CFPlugInCOM = []
 CFPreferences = []
-CFPropertyList = ["bitflags"]
-CFRunLoop = ["bitflags"]
+CFPropertyList = []
+CFRunLoop = []
 CFSet = []
-CFSocket = ["bitflags"]
-CFStream = ["bitflags"]
-CFString = ["bitflags"]
+CFSocket = []
+CFStream = []
+CFString = []
 CFStringEncodingExt = []
-CFStringTokenizer = ["bitflags"]
+CFStringTokenizer = []
 CFTimeZone = []
 CFTree = []
-CFURL = ["bitflags"]
+CFURL = []
 CFURLAccess = []
-CFURLEnumerator = ["bitflags"]
+CFURLEnumerator = []
 CFUUID = []
 CFUserNotification = []
 CFUtilities = []
 CFXMLNode = []
-CFXMLParser = ["bitflags"]
+CFXMLParser = []
 alloc = []
-bitflags = ["dep:bitflags"]
-block2 = ["dep:block2"]
-default = [
-    "std",
-    "CFArray",
-    "CFAttributedString",
-    "CFAvailability",
-    "CFBag",
-    "CFBinaryHeap",
-    "CFBitVector",
-    "CFBundle",
-    "CFByteOrder",
-    "CFCGTypes",
-    "CFCalendar",
-    "CFCharacterSet",
-    "CFData",
-    "CFDate",
-    "CFDateFormatter",
-    "CFDictionary",
-    "CFError",
-    "CFFileDescriptor",
-    "CFFileSecurity",
-    "CFLocale",
-    "CFMachPort",
-    "CFMessagePort",
-    "CFNotificationCenter",
-    "CFNumber",
-    "CFNumberFormatter",
-    "CFPlugIn",
-    "CFPlugInCOM",
-    "CFPreferences",
-    "CFPropertyList",
-    "CFRunLoop",
-    "CFSet",
-    "CFSocket",
-    "CFStream",
-    "CFString",
-    "CFStringEncodingExt",
-    "CFStringTokenizer",
-    "CFTimeZone",
-    "CFTree",
-    "CFURL",
-    "CFURLAccess",
-    "CFURLEnumerator",
-    "CFUUID",
-    "CFUserNotification",
-    "CFUtilities",
-    "CFXMLNode",
-    "CFXMLParser",
-    "bitflags",
-    "block2",
-    "dispatch2",
-    "libc",
-    "objc2",
-]
-dispatch2 = ["dep:dispatch2"]
-libc = ["dep:libc"]
-objc2 = [
-    "dep:objc2",
-    "dispatch2?/objc2",
-]
-std = ["alloc"]
+bitflags = []
+block2 = []
+default = []
+dispatch2 = []
+libc = []
+objc2 = []
+std = []
 unstable-coerce-pointee = []
 unstable-darwin-objc = []
-
 [lib]
 name = "objc2_core_foundation"
-
-[dependencies.bitflags]
-version = "2.5.0"
-features = ["std"]
-optional = true
-default-features = false
-
-[dependencies.block2]
-version = ">=0.6.1, <0.8.0"
-features = ["alloc"]
-optional = true
-default-features = false
-
-[dependencies.dispatch2]
-version = ">=0.3.0, <0.5.0"
-features = ["alloc"]
-optional = true
-default-features = false
-
-[dependencies.libc]
-version = "0.2.80"
-optional = true
-default-features = false
-
-[dependencies.objc2]
-version = ">=0.6.2, <0.8.0"
-features = ["std"]
-optional = true
-default-features = false
-
-[dev-dependencies.static_assertions]
-version = "1.1.0"
-

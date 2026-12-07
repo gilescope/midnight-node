@@ -37,31 +37,3 @@ repository = "https://github.com/rust-lang/stacker"
 name = "stacker"
 test = false
 doctest = false
-
-[dependencies.cfg-if]
-version = "1.0.0"
-
-[dependencies.libc]
-version = "0.2.156"
-
-[dependencies.psm]
-version = "0.1.7"
-
-[build-dependencies.cc]
-version = "1.2.33"
-
-[target.arm64ec-pc-windows-msvc.dependencies.windows-sys]
-version = ">=0.60.0, <0.62.0"
-features = [
-    "Win32_System_Memory",
-    "Win32_System_Threading",
-    "Win32_Foundation",
-]
-
-[target.'cfg(all(windows, not(target_arch = "arm64ec")))'.dependencies.windows-sys]
-version = ">=0.60.0, <0.62.0"
-features = [
-    "Win32_System_Memory",
-    "Win32_System_Threading",
-    "Win32_Foundation",
-]

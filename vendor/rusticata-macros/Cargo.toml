@@ -25,10 +25,5 @@ keywords = ["parser", "nom", "serialize"]
 categories = ["parsing"]
 license = "MIT/Apache-2.0"
 repository = "https://github.com/rusticata/rusticata-macros.git"
-[dependencies.nom]
-version = "7.0"
-features = ["std"]
-default-features = false
-
 [lib]
 path = "src/lib.rs"

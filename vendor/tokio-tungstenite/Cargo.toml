@@ -52,129 +52,22 @@ repository = "https://github.com/snapview/tokio-tungstenite"
 all-features = true
 
 [features]
-__rustls-tls = [
-    "rustls",
-    "rustls-pki-types",
-    "tokio-rustls",
-    "stream",
-    "tungstenite/__rustls-tls",
-    "handshake",
-]
-connect = [
-    "stream",
-    "tokio/net",
-    "handshake",
-]
-default = [
-    "connect",
-    "handshake",
-]
-handshake = ["tungstenite/handshake"]
-native-tls = [
-    "native-tls-crate",
-    "tokio-native-tls",
-    "stream",
-    "tungstenite/native-tls",
-    "handshake",
-]
-native-tls-vendored = [
-    "native-tls",
-    "native-tls-crate/vendored",
-    "tungstenite/native-tls-vendored",
-]
-rustls-tls-native-roots = [
-    "__rustls-tls",
-    "rustls-native-certs",
-]
-rustls-tls-webpki-roots = [
-    "__rustls-tls",
-    "webpki-roots",
-]
+native-tls-crate = []
+rustls = []
+rustls-native-certs = []
+rustls-pki-types = []
+tokio-native-tls = []
+tokio-rustls = []
+webpki-roots = []
+__rustls-tls = []
+connect = []
+default = []
+handshake = []
+native-tls = []
+native-tls-vendored = []
+rustls-tls-native-roots = []
+rustls-tls-webpki-roots = []
 stream = []
-url = ["tungstenite/url"]
-
+url = []
 [lib]
 name = "tokio_tungstenite"
-
-[dependencies.futures-util]
-version = "0.3.28"
-features = [
-    "sink",
-    "std",
-]
-default-features = false
-
-[dependencies.log]
-version = "0.4.17"
-
-[dependencies.native-tls-crate]
-version = "0.2.11"
-optional = true
-package = "native-tls"
-
-[dependencies.rustls]
-version = "0.23.0"
-optional = true
-default-features = false
-
-[dependencies.rustls-native-certs]
-version = "0.8.0"
-optional = true
-
-[dependencies.rustls-pki-types]
-version = "1.0"
-optional = true
-
-[dependencies.tokio]
-version = "1.0.0"
-features = ["io-util"]
-default-features = false
-
-[dependencies.tokio-native-tls]
-version = "0.3.1"
-optional = true
-
-[dependencies.tokio-rustls]
-version = "0.26.0"
-optional = true
-default-features = false
-
-[dependencies.tungstenite]
-version = "0.29.0"
-default-features = false
-
-[dependencies.webpki-roots]
-version = "0.26.0"
-optional = true
-
-[dev-dependencies.env_logger]
-version = "0.10.0"
-
-[dev-dependencies.futures-channel]
-version = "0.3.28"
-
-[dev-dependencies.http-body-util]
-version = "0.1"
-
-[dev-dependencies.hyper]
-version = "1.0"
-features = [
-    "http1",
-    "server",
-]
-default-features = false
-
-[dev-dependencies.hyper-util]
-version = "0.1"
-features = ["tokio"]
-
-[dev-dependencies.tokio]
-version = "1.27.0"
-features = [
-    "io-std",
-    "macros",
-    "net",
-    "rt-multi-thread",
-    "time",
-]
-default-features = false

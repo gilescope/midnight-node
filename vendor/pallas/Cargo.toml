@@ -27,22 +27,5 @@ license = "Apache-2.0"
 repository = "https://github.com/txpipe/pallas"
 
 [features]
-
 [lib]
 name = "pallas"
-
-[dependencies.pallas-addresses]
-version = "=0.33.0"
-
-[dependencies.pallas-codec]
-version = "=0.33.0"
-
-[dependencies.pallas-crypto]
-version = "=0.33.0"
-
-[dependencies.pallas-primitives]
-version = "=0.33.0"
-
-[dependencies.pallas-traverse]
-version = "=0.33.0"
-

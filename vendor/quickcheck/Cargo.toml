@@ -41,29 +41,10 @@ license = "Unlicense OR MIT"
 repository = "https://github.com/BurntSushi/quickcheck"
 
 [features]
-default = [
-    "regex",
-    "use_logging",
-]
-regex = ["env_logger/regex"]
-use_logging = [
-    "log",
-    "env_logger",
-]
-
+env_logger = []
+log = []
+default = []
+regex = []
+use_logging = []
 [lib]
 name = "quickcheck"
-
-[dependencies.env_logger]
-version = "0.11"
-optional = true
-default-features = false
-
-[dependencies.log]
-version = "0.4"
-optional = true
-
-[dependencies.rand]
-version = "0.10"
-features = ["sys_rng"]
-default-features = false

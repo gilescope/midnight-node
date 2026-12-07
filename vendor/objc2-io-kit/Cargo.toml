@@ -54,128 +54,25 @@ targets = [
 [features]
 AppleUSBDefinitions = []
 IOUSBHostFamilyDefinitions = []
-IOUSBLib = [
-    "objc2-core-foundation/CFPlugInCOM",
-    "objc2-core-foundation/CFRunLoop",
-    "objc2-core-foundation/CFUUID",
-]
+IOUSBLib = []
 USB = []
 USBSpec = []
 alloc = []
-bitflags = ["dep:bitflags"]
-block2 = ["dep:block2"]
-default = [
-    "std",
-    "AppleUSBDefinitions",
-    "IOUSBHostFamilyDefinitions",
-    "IOUSBLib",
-    "USB",
-    "USBSpec",
-    "bitflags",
-    "block2",
-    "dispatch2",
-    "graphics",
-    "hid",
-    "hidsystem",
-    "libc",
-    "network",
-    "objc2",
-    "ps",
-    "pwr_mgt",
-    "serial",
-    "usb",
-]
-dispatch2 = ["dep:dispatch2"]
-graphics = [
-    "objc2-core-foundation/CFDictionary",
-    "objc2-core-foundation/CFPlugInCOM",
-    "objc2-core-foundation/CFUUID",
-]
-hid = [
-    "bitflags",
-    "objc2-core-foundation/CFArray",
-    "objc2-core-foundation/CFDate",
-    "objc2-core-foundation/CFDictionary",
-    "objc2-core-foundation/CFPlugInCOM",
-    "objc2-core-foundation/CFRunLoop",
-    "objc2-core-foundation/CFSet",
-    "objc2-core-foundation/CFUUID",
-]
-hidsystem = [
-    "objc2-core-foundation/CFArray",
-    "objc2-core-foundation/CFDictionary",
-]
-libc = ["dep:libc"]
+bitflags = []
+block2 = []
+default = []
+dispatch2 = []
+graphics = []
+hid = []
+hidsystem = []
+libc = []
 network = []
-objc2 = [
-    "dep:objc2",
-    "dispatch2?/objc2",
-    "objc2-core-foundation/objc2",
-]
-ps = [
-    "objc2-core-foundation/CFArray",
-    "objc2-core-foundation/CFDate",
-    "objc2-core-foundation/CFDictionary",
-    "objc2-core-foundation/CFPlugInCOM",
-    "objc2-core-foundation/CFRunLoop",
-    "objc2-core-foundation/CFSet",
-    "objc2-core-foundation/CFUUID",
-]
-pwr_mgt = [
-    "objc2-core-foundation/CFArray",
-    "objc2-core-foundation/CFDate",
-    "objc2-core-foundation/CFDictionary",
-]
+objc2 = []
+ps = []
+pwr_mgt = []
 serial = []
-std = ["alloc"]
+std = []
 unstable-darwin-objc = []
 usb = []
-
 [lib]
 name = "objc2_io_kit"
-
-[dependencies.bitflags]
-version = "2.5.0"
-features = ["std"]
-optional = true
-default-features = false
-
-[dependencies.block2]
-version = ">=0.6.1, <0.8.0"
-features = ["alloc"]
-optional = true
-default-features = false
-
-[dependencies.dispatch2]
-version = ">=0.3.0, <0.5.0"
-features = [
-    "alloc",
-    "block2",
-]
-optional = true
-default-features = false
-
-[dependencies.libc]
-version = "0.2.80"
-optional = true
-default-features = false
-
-[dependencies.objc2]
-version = ">=0.6.2, <0.8.0"
-features = ["std"]
-optional = true
-default-features = false
-
-[dependencies.objc2-core-foundation]
-version = "0.3.2"
-features = [
-    "CFArray",
-    "CFData",
-    "CFDictionary",
-    "CFPlugInCOM",
-    "CFRunLoop",
-    "CFURL",
-    "CFUUID",
-]
-default-features = false
-

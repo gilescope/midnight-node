@@ -41,14 +41,8 @@ all-features = true
 [lib]
 name = "pretty_assertions"
 
-[dependencies.diff]
-version = "0.1.12"
-
-[dependencies.yansi]
-version = "1.0.1"
-
 [features]
 alloc = []
-default = ["std"]
+default = []
 std = []
 unstable = []

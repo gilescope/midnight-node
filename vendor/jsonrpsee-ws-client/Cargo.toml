@@ -49,53 +49,8 @@ rustdoc-args = [
 all-features = true
 
 [features]
-default = ["tls-rustls-platform-verifier"]
-tls = ["jsonrpsee-client-transport/tls"]
-tls-rustls-platform-verifier = [
-    "jsonrpsee-client-transport/tls-rustls-platform-verifier",
-    "tls",
-]
-
+default = []
+tls = []
+tls-rustls-platform-verifier = []
 [lib]
 name = "jsonrpsee_ws_client"
-
-[dependencies.http]
-version = "1"
-
-[dependencies.jsonrpsee-client-transport]
-version = "0.24.11"
-features = ["ws"]
-
-[dependencies.jsonrpsee-core]
-version = "0.24.11"
-features = ["async-client"]
-
-[dependencies.jsonrpsee-types]
-version = "0.24.11"
-
-[dependencies.url]
-version = "2.4.0"
-
-[dev-dependencies.rustls]
-version = "0.23.7"
-features = [
-    "logging",
-    "std",
-    "tls12",
-    "ring",
-]
-default-features = false
-
-[dev-dependencies.serde]
-version = "1"
-
-[dev-dependencies.serde_json]
-version = "1"
-
-[dev-dependencies.tokio]
-version = "1.23.1"
-features = ["macros"]
-
-[dev-dependencies.tracing-subscriber]
-version = "0.3.3"
-features = ["env-filter"]

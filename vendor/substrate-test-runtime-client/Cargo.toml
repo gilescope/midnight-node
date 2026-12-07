@@ -29,49 +29,6 @@ repository = "https://github.com/paritytech/polkadot-sdk.git"
 targets = ["x86_64-unknown-linux-gnu"]
 
 [features]
-bls-experimental = ["substrate-test-runtime/bls-experimental"]
-
+bls-experimental = []
 [lib]
 name = "substrate_test_runtime_client"
-
-[dependencies.futures]
-version = "0.3.31"
-
-[dependencies.sc-block-builder]
-path = "../sc-block-builder"
-default-features = true
-
-[dependencies.sc-client-api]
-path = "../sc-client-api"
-default-features = true
-
-[dependencies.sc-consensus]
-path = "../sc-consensus"
-default-features = true
-
-[dependencies.sp-api]
-path = "../sp-api"
-default-features = true
-
-[dependencies.sp-blockchain]
-path = "../sp-blockchain"
-default-features = true
-
-[dependencies.sp-consensus]
-path = "../sp-consensus"
-default-features = true
-
-[dependencies.sp-core]
-path = "../sp-core"
-default-features = true
-
-[dependencies.sp-runtime]
-path = "../sp-runtime"
-default-features = true
-
-[dependencies.substrate-test-client]
-path = "../substrate-test-client"
-
-[dependencies.substrate-test-runtime]
-path = "../substrate-test-runtime"
-

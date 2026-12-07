@@ -29,36 +29,8 @@ repository = "https://github.com/paritytech/polkadot-sdk.git"
 targets = ["x86_64-unknown-linux-gnu"]
 
 [features]
-default = ["std"]
-std = [
-    "codec/std",
-    "frame-support/std",
-    "sp-api/std",
-    "sp-runtime/std",
-]
-try-runtime = [
-    "frame-support/try-runtime",
-    "sp-runtime/try-runtime",
-]
-
+default = []
+std = []
+try-runtime = []
 [lib]
 name = "frame_try_runtime"
-
-[dependencies.codec]
-version = "3.7.5"
-features = ["derive"]
-default-features = false
-package = "parity-scale-codec"
-
-[dependencies.frame-support]
-path = "../frame-support"
-default-features = false
-
-[dependencies.sp-api]
-path = "../sp-api"
-default-features = false
-
-[dependencies.sp-runtime]
-path = "../sp-runtime"
-default-features = false
-

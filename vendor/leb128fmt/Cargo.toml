@@ -55,7 +55,6 @@ rustdoc-args = [
 
 [features]
 alloc = []
-default = ["std"]
+default = []
 std = []
-
 [lib]

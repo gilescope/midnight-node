@@ -41,29 +41,11 @@ features = [
     "std",
 ]
 
-[dependencies.bit-vec]
-version = "0.6.1"
-features = ["std"]
-optional = true
-default-features = false
-
-[dependencies.num-bigint]
-version = "0.4"
-optional = true
-
-[dependencies.time]
-version = "0.3.1"
-features = ["std"]
-optional = true
-default-features = false
-
-[dev-dependencies.num-traits]
-version = "0.2"
-default-features = false
-
 [features]
+bit-vec = []
+num-bigint = []
+time = []
 default = []
 std = []
-
 [lib]
 path = "src/lib.rs"

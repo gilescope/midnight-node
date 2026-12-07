@@ -49,102 +49,24 @@ rustdoc-args = [
 ]
 
 [features]
+proptest-macro = []
+regex-syntax = []
+rusty-fork = []
+tempfile = []
+x86 = []
 alloc = []
 atomic64bit = []
-attr-macro = ["proptest-macro"]
-bit-set = [
-    "dep:bit-set",
-    "dep:bit-vec",
-]
-default = [
-    "std",
-    "fork",
-    "timeout",
-    "bit-set",
-]
-default-code-coverage = [
-    "std",
-    "fork",
-    "timeout",
-    "bit-set",
-]
+attr-macro = []
+bit-set = []
+default = []
+default-code-coverage = []
 f16 = []
-fork = [
-    "std",
-    "rusty-fork",
-    "tempfile",
-]
-handle-panics = ["std"]
-hardware-rng = ["x86"]
-no_std = ["num-traits/libm"]
-std = [
-    "rand/std",
-    "rand/os_rng",
-    "regex-syntax",
-    "num-traits/std",
-]
-timeout = [
-    "fork",
-    "rusty-fork/timeout",
-]
-unstable = ["f16"]
-
+fork = []
+handle-panics = []
+hardware-rng = []
+no_std = []
+std = []
+timeout = []
+unstable = []
 [lib]
 name = "proptest"
-
-[dependencies.bit-set]
-version = "0.8.0"
-optional = true
-
-[dependencies.bit-vec]
-version = "0.8.0"
-optional = true
-
-[dependencies.bitflags]
-version = "2.10"
-
-[dependencies.num-traits]
-version = "0.2.15"
-default-features = false
-
-[dependencies.proptest-macro]
-version = "0.5.0"
-optional = true
-
-[dependencies.rand]
-version = "0.9"
-features = ["alloc"]
-default-features = false
-
-[dependencies.rand_chacha]
-version = "0.9"
-default-features = false
-
-[dependencies.rand_xorshift]
-version = "0.4"
-
-[dependencies.regex-syntax]
-version = "0.8"
-optional = true
-
-[dependencies.rusty-fork]
-version = "0.3.0"
-optional = true
-default-features = false
-
-[dependencies.tempfile]
-version = "3.0"
-optional = true
-
-[dependencies.unarray]
-version = "0.1.4"
-
-[dependencies.x86]
-version = "0.52.0"
-optional = true
-
-[dev-dependencies.regex]
-version = "1.0"
-
-[dev-dependencies.trybuild]
-version = "=1.0.115"

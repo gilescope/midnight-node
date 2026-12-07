@@ -36,61 +36,14 @@ repository = "https://github.com/maciejhirsz/tiny-bip39/"
 [lib]
 name = "bip39"
 
-[dependencies.once_cell]
-version = "1.12.0"
-
-[dependencies.pbkdf2]
-version = "0.12.0"
-features = ["hmac"]
-default-features = false
-
-[dependencies.rand]
-version = "0.8.5"
-optional = true
-
-[dependencies.rustc-hash]
-version = "1.1.0"
-
-[dependencies.sha2]
-version = "0.10.2"
-
-[dependencies.thiserror]
-version = "1.0.31"
-
-[dependencies.unicode-normalization]
-version = "0.1.19"
-
-[dependencies.zeroize]
-version = "1.5.5"
-features = ["zeroize_derive"]
-
-[dev-dependencies.hex]
-version = "0.4.3"
-
 [features]
+rand = []
 chinese-simplified = []
 chinese-traditional = []
-default = [
-    "default-langs",
-    "rand",
-]
-default-langs = [
-    "chinese-simplified",
-    "chinese-traditional",
-    "french",
-    "italian",
-    "japanese",
-    "korean",
-    "spanish",
-]
+default = []
+default-langs = []
 french = []
 italian = []
 japanese = []
 korean = []
 spanish = []
-
-[target."cfg(target_arch = \"wasm32\")".dependencies.wasm-bindgen]
-version = "0.2"
-
-[target."cfg(target_arch = \"wasm32\")".dev-dependencies.wasm-bindgen-test]
-version = "0.3"

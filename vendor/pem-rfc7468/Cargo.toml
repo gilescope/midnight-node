@@ -51,15 +51,8 @@ rustdoc-args = [
     "docsrs",
 ]
 
-[dependencies.base64ct]
-version = "1.4"
-
 [features]
-alloc = ["base64ct/alloc"]
-std = [
-    "alloc",
-    "base64ct/std",
-]
-
+alloc = []
+std = []
 [lib]
 path = "src/lib.rs"

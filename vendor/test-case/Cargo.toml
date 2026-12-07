@@ -44,28 +44,8 @@ repository = "https://github.com/frondeus/test-case"
 [lib]
 doctest = false
 
-[dependencies.regex]
-version = "1.5"
-optional = true
-
-[dependencies.test-case-macros]
-version = "3.2.1"
-default-features = false
-
-[dev-dependencies.insta]
-version = "1.12"
-
-[dev-dependencies.itertools]
-version = "0.11"
-
-[dev-dependencies.regex]
-version = "1.5"
-
 [features]
-with-regex = [
-    "regex",
-    "test-case-macros/with-regex",
-]
-
+regex = []
+with-regex = []
 [badges.maintenance]
 status = "actively-developed"

@@ -40,27 +40,3 @@ targets = ["x86_64-unknown-linux-gnu"]
 
 [lib]
 doc-scrape-examples = false
-
-[dependencies.indexmap]
-version = "2.2.1"
-
-[dependencies.itoa]
-version = "1.0"
-
-[dependencies.ryu]
-version = "1.0"
-
-[dependencies.serde]
-version = "1.0.195"
-
-[dependencies.unsafe-libyaml]
-version = "0.2.11"
-
-[dev-dependencies.anyhow]
-version = "1.0.79"
-
-[dev-dependencies.indoc]
-version = "2.0"
-
-[dev-dependencies.serde_derive]
-version = "1.0.195"

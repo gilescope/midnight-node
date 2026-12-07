@@ -29,65 +29,8 @@ repository = "https://github.com/paritytech/polkadot-sdk.git"
 targets = ["x86_64-unknown-linux-gnu"]
 
 [features]
-default = ["std"]
-runtime-benchmarks = [
-    "frame-benchmarking/runtime-benchmarks",
-    "frame-support/runtime-benchmarks",
-    "frame-system/runtime-benchmarks",
-    "sp-runtime/runtime-benchmarks",
-]
-std = [
-    "codec/std",
-    "frame-benchmarking/std",
-    "frame-support/std",
-    "frame-system/std",
-    "scale-info/std",
-    "sp-core/std",
-    "sp-runtime/std",
-]
-
+default = []
+runtime-benchmarks = []
+std = []
 [lib]
 name = "frame_system_benchmarking"
-
-[dependencies.codec]
-version = "3.7.5"
-default-features = false
-package = "parity-scale-codec"
-
-[dependencies.frame-benchmarking]
-path = "../frame-benchmarking"
-default-features = false
-
-[dependencies.frame-support]
-path = "../frame-support"
-default-features = false
-
-[dependencies.frame-system]
-path = "../frame-system"
-default-features = false
-
-[dependencies.scale-info]
-version = "2.11.6"
-features = ["derive"]
-default-features = false
-
-[dependencies.sp-core]
-path = "../sp-core"
-default-features = false
-
-[dependencies.sp-runtime]
-path = "../sp-runtime"
-default-features = false
-
-[dev-dependencies.sp-externalities]
-path = "../sp-externalities"
-default-features = true
-
-[dev-dependencies.sp-io]
-path = "../sp-io"
-default-features = true
-
-[dev-dependencies.sp-version]
-path = "../sp-version"
-default-features = true
-

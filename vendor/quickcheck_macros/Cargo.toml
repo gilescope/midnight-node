@@ -37,16 +37,3 @@ repository = "https://github.com/BurntSushi/quickcheck"
 [lib]
 name = "quickcheck_macros"
 proc-macro = true
-
-[dependencies.proc-macro2]
-version = "1.0"
-
-[dependencies.quote]
-version = "1.0"
-
-[dependencies.syn]
-version = "2.0"
-features = ["full"]
-
-[dev-dependencies.quickcheck]
-version = "1.0.0"

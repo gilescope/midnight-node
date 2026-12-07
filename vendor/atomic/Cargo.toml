@@ -29,31 +29,10 @@ license = "Apache-2.0/MIT"
 repository = "https://github.com/Amanieu/atomic-rs"
 
 [features]
-default = ["fallback"]
+default = []
 fallback = []
 nightly = []
-serde = ["dep:serde"]
+serde = []
 std = []
-
 [lib]
 name = "atomic"
-
-[dependencies.bytemuck]
-version = "1.13.1"
-
-[dependencies.serde]
-version = "1.0.219"
-optional = true
-default-features = false
-
-[dev-dependencies.bytemuck]
-version = "1.13.1"
-features = ["derive"]
-
-[dev-dependencies.serde]
-version = "1.0.219"
-features = ["derive"]
-default-features = false
-
-[dev-dependencies.serde_json]
-version = "1.0.140"

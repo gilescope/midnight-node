@@ -49,63 +49,10 @@ license = "Apache-2.0 OR MIT"
 repository = "https://github.com/d-e-s-o/test-log.git"
 
 [features]
-color = [
-    "env_logger?/auto-color",
-    "tracing-subscriber?/ansi",
-]
-default = [
-    "log",
-    "color",
-]
-log = [
-    "dep:env_logger",
-    "test-log-macros/log",
-    "tracing-subscriber?/tracing-log",
-]
-trace = [
-    "dep:tracing-subscriber",
-    "test-log-macros/trace",
-]
-unstable = ["test-log-macros/unstable"]
-
+color = []
+default = []
+log = []
+trace = []
+unstable = []
 [lib]
 name = "test_log"
-
-[dependencies.env_logger]
-version = "0.11"
-optional = true
-default-features = false
-
-[dependencies.test-log-macros]
-version = "0.2.18"
-
-[dependencies.tracing-subscriber]
-version = "0.3.17"
-features = [
-    "env-filter",
-    "fmt",
-]
-optional = true
-default-features = false
-
-[dev-dependencies.logging]
-version = "0.4.8"
-package = "log"
-
-[dev-dependencies.rstest]
-version = "0.25.0"
-
-[dev-dependencies.test-case]
-version = "3.1"
-
-[dev-dependencies.tokio]
-version = "1.38"
-features = [
-    "rt-multi-thread",
-    "macros",
-]
-default-features = false
-
-[dev-dependencies.tracing]
-version = "0.1.20"
-

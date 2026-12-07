@@ -46,48 +46,19 @@ features = [
 ]
 
 [features]
-alloc = [
-    "value-bag-sval2?/alloc",
-    "value-bag-serde1?/alloc",
-]
-error = ["std"]
+value-bag-serde1 = []
+value-bag-sval2 = []
+alloc = []
+error = []
 inline-i128 = []
 inline-str = []
-owned = [
-    "alloc",
-    "value-bag-serde1?/owned",
-]
+owned = []
 seq = []
-serde = ["serde1"]
-serde1 = [
-    "alloc",
-    "value-bag-serde1",
-    "value-bag-sval2?/serde1",
-]
-std = [
-    "alloc",
-    "value-bag-sval2?/std",
-    "value-bag-serde1?/std",
-]
-sval = ["sval2"]
-sval2 = ["value-bag-sval2"]
-test = ["std"]
-
+serde = []
+serde1 = []
+std = []
+sval = []
+sval2 = []
+test = []
 [lib]
 name = "value_bag"
-
-[dependencies.value-bag-serde1]
-version = "1.12.0"
-optional = true
-
-[dependencies.value-bag-sval2]
-version = "1.12.0"
-optional = true
-
-[dev-dependencies]
-
-[target.'cfg(target_arch = "wasm32")'.dev-dependencies.wasm-bindgen]
-version = "0.2"
-
-[target.'cfg(target_arch = "wasm32")'.dev-dependencies.wasm-bindgen-test]
-version = "0.3"

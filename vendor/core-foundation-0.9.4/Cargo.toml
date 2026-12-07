@@ -33,28 +33,14 @@ repository = "https://github.com/servo/core-foundation-rs"
 all-features = true
 default-target = "x86_64-apple-darwin"
 
-[dependencies.chrono]
-version = "0.4"
-optional = true
-
-[dependencies.core-foundation-sys]
-version = "0.8.6"
-default-features = false
-
-[dependencies.libc]
-version = "0.2"
-
-[dependencies.uuid]
-version = "0.5"
-optional = true
-
 [features]
-default = ["link"]
-link = ["core-foundation-sys/link"]
-mac_os_10_7_support = ["core-foundation-sys/mac_os_10_7_support"]
-mac_os_10_8_features = ["core-foundation-sys/mac_os_10_8_features"]
-with-chrono = ["chrono"]
-with-uuid = ["uuid"]
-
+chrono = []
+uuid = []
+default = []
+link = []
+mac_os_10_7_support = []
+mac_os_10_8_features = []
+with-chrono = []
+with-uuid = []
 [lib]
 path = "src/lib.rs"

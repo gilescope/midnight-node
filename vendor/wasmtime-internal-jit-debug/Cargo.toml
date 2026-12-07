@@ -32,42 +32,10 @@ repository = "https://github.com/bytecodealliance/wasmtime"
 resolver = "2"
 
 [features]
+object = []
+rustix = []
 gdb_jit_int = []
-perf_jitdump = [
-    "rustix",
-    "object",
-    "std",
-]
+perf_jitdump = []
 std = []
-
 [lib]
 name = "wasmtime_internal_jit_debug"
-
-[dependencies.object]
-version = "0.37.0"
-features = [
-    "read_core",
-    "elf",
-]
-optional = true
-default-features = false
-
-[dependencies.wasmtime-versioned-export-macros]
-version = "=36.0.19"
-package = "wasmtime-internal-versioned-export-macros"
-
-[build-dependencies.cc]
-version = "1.0"
-
-[build-dependencies.wasmtime-versioned-export-macros]
-version = "=36.0.19"
-package = "wasmtime-internal-versioned-export-macros"
-
-[target.'cfg(target_os = "linux")'.dependencies.rustix]
-version = "1.0.3"
-features = [
-    "mm",
-    "time",
-]
-optional = true
-

@@ -42,26 +42,9 @@ repository = "https://github.com/rust-num/num-iter"
 [package.metadata.docs.rs]
 features = ["std"]
 
-[dependencies.num-integer]
-version = "0.1.46"
-features = ["i128"]
-default-features = false
-
-[dependencies.num-traits]
-version = "0.2.11"
-features = ["i128"]
-default-features = false
-
-[build-dependencies.autocfg]
-version = "1"
-
 [features]
-default = ["std"]
+default = []
 i128 = []
-std = [
-    "num-integer/std",
-    "num-traits/std",
-]
-
+std = []
 [lib]
 path = "src/lib.rs"

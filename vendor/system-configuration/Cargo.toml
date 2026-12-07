@@ -37,12 +37,3 @@ repository = "https://github.com/mullvad/system-configuration-rs"
 
 [lib]
 name = "system_configuration"
-
-[dependencies.bitflags]
-version = "2"
-
-[dependencies.core-foundation]
-version = "0.9"
-
-[dependencies.system-configuration-sys]
-version = "0.6"

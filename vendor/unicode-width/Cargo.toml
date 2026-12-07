@@ -45,23 +45,11 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/unicode-rs/unicode-width"
 
 [features]
+core = []
+std = []
 cjk = []
-default = ["cjk"]
+default = []
 no_std = []
-rustc-dep-of-std = [
-    "std",
-    "core",
-]
-
+rustc-dep-of-std = []
 [lib]
 name = "unicode_width"
-
-[dependencies.core]
-version = "1.0"
-optional = true
-package = "rustc-std-workspace-core"
-
-[dependencies.std]
-version = "1.0"
-optional = true
-package = "rustc-std-workspace-std"

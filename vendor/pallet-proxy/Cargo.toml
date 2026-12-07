@@ -29,48 +29,9 @@ repository = "https://github.com/paritytech/polkadot-sdk.git"
 targets = ["x86_64-unknown-linux-gnu"]
 
 [features]
-default = ["std"]
-runtime-benchmarks = [
-    "frame/runtime-benchmarks",
-    "pallet-balances/runtime-benchmarks",
-    "pallet-utility/runtime-benchmarks",
-]
-std = [
-    "codec/std",
-    "frame/std",
-    "scale-info/std",
-]
-try-runtime = [
-    "frame/try-runtime",
-    "pallet-balances/try-runtime",
-    "pallet-utility/try-runtime",
-]
-
+default = []
+runtime-benchmarks = []
+std = []
+try-runtime = []
 [lib]
 name = "pallet_proxy"
-
-[dependencies.codec]
-version = "3.7.5"
-features = ["max-encoded-len"]
-default-features = false
-package = "parity-scale-codec"
-
-[dependencies.frame]
-path = "../polkadot-sdk-frame"
-features = ["runtime"]
-default-features = false
-package = "polkadot-sdk-frame"
-
-[dependencies.scale-info]
-version = "2.11.6"
-features = ["derive"]
-default-features = false
-
-[dev-dependencies.pallet-balances]
-path = "../pallet-balances"
-default-features = true
-
-[dev-dependencies.pallet-utility]
-path = "../pallet-utility"
-default-features = true
-

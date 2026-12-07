@@ -31,10 +31,8 @@ default-target = "x86_64-apple-darwin"
 [lib]
 name = "core_foundation_sys"
 
-[dependencies]
-
 [features]
-default = ["link"]
+default = []
 link = []
 mac_os_10_7_support = []
 mac_os_10_8_features = []

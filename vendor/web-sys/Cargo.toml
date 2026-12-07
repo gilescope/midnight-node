@@ -39,7 +39,7 @@ rustdoc-args = ["--cfg=web_sys_unstable_apis"]
 
 [features]
 AbortController = []
-AbortSignal = ["EventTarget"]
+AbortSignal = []
 AbstractRange = []
 AddEventListenerOptions = []
 AesCbcParams = []
@@ -53,86 +53,61 @@ AlignSetting = []
 AllowedBluetoothDevice = []
 AllowedUsbDevice = []
 AlphaOption = []
-AnalyserNode = [
-    "AudioNode",
-    "EventTarget",
-]
+AnalyserNode = []
 AnalyserOptions = []
 AngleInstancedArrays = []
-Animation = ["EventTarget"]
+Animation = []
 AnimationEffect = []
-AnimationEvent = ["Event"]
+AnimationEvent = []
 AnimationEventInit = []
 AnimationPlayState = []
-AnimationPlaybackEvent = ["Event"]
+AnimationPlaybackEvent = []
 AnimationPlaybackEventInit = []
 AnimationPropertyDetails = []
 AnimationPropertyValueDetails = []
 AnimationTimeline = []
 AssignedNodesOptions = []
 AttestationConveyancePreference = []
-Attr = [
-    "EventTarget",
-    "Node",
-]
+Attr = []
 AttributeNameValue = []
 AudioBuffer = []
 AudioBufferOptions = []
-AudioBufferSourceNode = [
-    "AudioNode",
-    "AudioScheduledSourceNode",
-    "EventTarget",
-]
+AudioBufferSourceNode = []
 AudioBufferSourceOptions = []
 AudioConfiguration = []
-AudioContext = [
-    "BaseAudioContext",
-    "EventTarget",
-]
+AudioContext = []
 AudioContextLatencyCategory = []
 AudioContextOptions = []
 AudioContextState = []
 AudioData = []
 AudioDataCopyToOptions = []
 AudioDataInit = []
-AudioDecoder = ["EventTarget"]
+AudioDecoder = []
 AudioDecoderConfig = []
 AudioDecoderInit = []
 AudioDecoderSupport = []
-AudioDestinationNode = [
-    "AudioNode",
-    "EventTarget",
-]
-AudioEncoder = ["EventTarget"]
+AudioDestinationNode = []
+AudioEncoder = []
 AudioEncoderConfig = []
 AudioEncoderInit = []
 AudioEncoderSupport = []
 AudioListener = []
-AudioNode = ["EventTarget"]
+AudioNode = []
 AudioNodeOptions = []
 AudioParam = []
 AudioParamMap = []
-AudioProcessingEvent = ["Event"]
+AudioProcessingEvent = []
 AudioSampleFormat = []
-AudioScheduledSourceNode = [
-    "AudioNode",
-    "EventTarget",
-]
+AudioScheduledSourceNode = []
 AudioSinkInfo = []
 AudioSinkOptions = []
 AudioSinkType = []
-AudioStreamTrack = [
-    "EventTarget",
-    "MediaStreamTrack",
-]
+AudioStreamTrack = []
 AudioTrack = []
-AudioTrackList = ["EventTarget"]
-AudioWorklet = ["Worklet"]
-AudioWorkletGlobalScope = ["WorkletGlobalScope"]
-AudioWorkletNode = [
-    "AudioNode",
-    "EventTarget",
-]
+AudioTrackList = []
+AudioWorklet = []
+AudioWorkletGlobalScope = []
+AudioWorkletNode = []
 AudioWorkletNodeOptions = []
 AudioWorkletProcessor = []
 AuthenticationExtensionsClientInputs = []
@@ -147,10 +122,10 @@ AuthenticationExtensionsPrfInputs = []
 AuthenticationExtensionsPrfOutputs = []
 AuthenticationExtensionsPrfValues = []
 AuthenticationResponseJson = []
-AuthenticatorAssertionResponse = ["AuthenticatorResponse"]
+AuthenticatorAssertionResponse = []
 AuthenticatorAssertionResponseJson = []
 AuthenticatorAttachment = []
-AuthenticatorAttestationResponse = ["AuthenticatorResponse"]
+AuthenticatorAttestationResponse = []
 AuthenticatorAttestationResponseJson = []
 AuthenticatorResponse = []
 AuthenticatorSelectionCriteria = []
@@ -158,50 +133,44 @@ AuthenticatorTransport = []
 AutoKeyword = []
 AutocompleteInfo = []
 BarProp = []
-BaseAudioContext = ["EventTarget"]
+BaseAudioContext = []
 BaseComputedKeyframe = []
 BaseKeyframe = []
 BasePropertyIndexedKeyframe = []
 BasicCardRequest = []
 BasicCardResponse = []
 BasicCardType = []
-BatteryManager = ["EventTarget"]
-BeforeUnloadEvent = ["Event"]
+BatteryManager = []
+BeforeUnloadEvent = []
 BinaryType = []
-BiquadFilterNode = [
-    "AudioNode",
-    "EventTarget",
-]
+BiquadFilterNode = []
 BiquadFilterOptions = []
 BiquadFilterType = []
 BitrateMode = []
 Blob = []
-BlobEvent = ["Event"]
+BlobEvent = []
 BlobEventInit = []
 BlobPropertyBag = []
 BlockParsingOptions = []
-Bluetooth = ["EventTarget"]
-BluetoothAdvertisingEvent = ["Event"]
+Bluetooth = []
+BluetoothAdvertisingEvent = []
 BluetoothAdvertisingEventInit = []
 BluetoothCharacteristicProperties = []
 BluetoothDataFilterInit = []
-BluetoothDevice = ["EventTarget"]
+BluetoothDevice = []
 BluetoothLeScanFilterInit = []
 BluetoothManufacturerDataMap = []
 BluetoothPermissionDescriptor = []
-BluetoothPermissionResult = [
-    "EventTarget",
-    "PermissionStatus",
-]
+BluetoothPermissionResult = []
 BluetoothPermissionStorage = []
-BluetoothRemoteGattCharacteristic = ["EventTarget"]
+BluetoothRemoteGattCharacteristic = []
 BluetoothRemoteGattDescriptor = []
 BluetoothRemoteGattServer = []
-BluetoothRemoteGattService = ["EventTarget"]
+BluetoothRemoteGattService = []
 BluetoothServiceDataMap = []
 BluetoothUuid = []
 BoxQuadOptions = []
-BroadcastChannel = ["EventTarget"]
+BroadcastChannel = []
 BrowserElementDownloadOptions = []
 BrowserElementExecuteScriptOptions = []
 BrowserFeedWriter = []
@@ -213,14 +182,8 @@ CacheBatchOperation = []
 CacheQueryOptions = []
 CacheStorage = []
 CacheStorageNamespace = []
-CanvasCaptureMediaStream = [
-    "EventTarget",
-    "MediaStream",
-]
-CanvasCaptureMediaStreamTrack = [
-    "EventTarget",
-    "MediaStreamTrack",
-]
+CanvasCaptureMediaStream = []
+CanvasCaptureMediaStreamTrack = []
 CanvasGradient = []
 CanvasPattern = []
 CanvasRenderingContext2d = []
@@ -228,65 +191,41 @@ CanvasWindingRule = []
 CaretChangedReason = []
 CaretPosition = []
 CaretStateChangedEventInit = []
-CdataSection = [
-    "CharacterData",
-    "EventTarget",
-    "Node",
-    "Text",
-]
+CdataSection = []
 ChannelCountMode = []
 ChannelInterpretation = []
-ChannelMergerNode = [
-    "AudioNode",
-    "EventTarget",
-]
+ChannelMergerNode = []
 ChannelMergerOptions = []
-ChannelSplitterNode = [
-    "AudioNode",
-    "EventTarget",
-]
+ChannelSplitterNode = []
 ChannelSplitterOptions = []
-CharacterData = [
-    "EventTarget",
-    "Node",
-]
+CharacterData = []
 CheckerboardReason = []
 CheckerboardReport = []
 CheckerboardReportService = []
 ChromeFilePropertyBag = []
-ChromeWorker = [
-    "EventTarget",
-    "Worker",
-]
+ChromeWorker = []
 Client = []
 ClientQueryOptions = []
 ClientRectsAndTexts = []
 ClientType = []
 Clients = []
-Clipboard = ["EventTarget"]
-ClipboardEvent = ["Event"]
+Clipboard = []
+ClipboardEvent = []
 ClipboardEventInit = []
 ClipboardItem = []
 ClipboardItemOptions = []
 ClipboardPermissionDescriptor = []
 ClipboardUnsanitizedFormats = []
-CloseEvent = ["Event"]
+CloseEvent = []
 CloseEventInit = []
 CodecState = []
 CollectedClientData = []
 ColorSpaceConversion = []
-CommandEvent = ["Event"]
+CommandEvent = []
 CommandEventInit = []
-Comment = [
-    "CharacterData",
-    "EventTarget",
-    "Node",
-]
+Comment = []
 CompositeOperation = []
-CompositionEvent = [
-    "Event",
-    "UiEvent",
-]
+CompositionEvent = []
 CompositionEventInit = []
 CompressionFormat = []
 CompressionStream = []
@@ -305,11 +244,7 @@ ConsoleStackEntry = []
 ConsoleTimerError = []
 ConsoleTimerLogOrEnd = []
 ConsoleTimerStart = []
-ConstantSourceNode = [
-    "AudioNode",
-    "AudioScheduledSourceNode",
-    "EventTarget",
-]
+ConstantSourceNode = []
 ConstantSourceOptions = []
 ConstrainBooleanParameters = []
 ConstrainDomStringParameters = []
@@ -317,17 +252,14 @@ ConstrainDoubleRange = []
 ConstrainLongRange = []
 ContextAttributes2d = []
 ConvertCoordinateOptions = []
-ConvolverNode = [
-    "AudioNode",
-    "EventTarget",
-]
+ConvolverNode = []
 ConvolverOptions = []
-CookieChangeEvent = ["Event"]
+CookieChangeEvent = []
 CookieChangeEventInit = []
 CookieInit = []
 CookieListItem = []
 CookieSameSite = []
-CookieStore = ["EventTarget"]
+CookieStore = []
 CookieStoreDeleteOptions = []
 CookieStoreGetOptions = []
 CookieStoreManager = []
@@ -341,47 +273,30 @@ CredentialsContainer = []
 Crypto = []
 CryptoKey = []
 CryptoKeyPair = []
-CssAnimation = [
-    "Animation",
-    "EventTarget",
-]
+CssAnimation = []
 CssBoxType = []
-CssConditionRule = [
-    "CssGroupingRule",
-    "CssRule",
-]
-CssCounterStyleRule = ["CssRule"]
-CssFontFaceRule = ["CssRule"]
-CssFontFeatureValuesRule = ["CssRule"]
-CssGroupingRule = ["CssRule"]
-CssImportRule = ["CssRule"]
-CssKeyframeRule = ["CssRule"]
-CssKeyframesRule = ["CssRule"]
-CssMediaRule = [
-    "CssConditionRule",
-    "CssGroupingRule",
-    "CssRule",
-]
-CssNamespaceRule = ["CssRule"]
-CssPageRule = ["CssRule"]
+CssConditionRule = []
+CssCounterStyleRule = []
+CssFontFaceRule = []
+CssFontFeatureValuesRule = []
+CssGroupingRule = []
+CssImportRule = []
+CssKeyframeRule = []
+CssKeyframesRule = []
+CssMediaRule = []
+CssNamespaceRule = []
+CssPageRule = []
 CssPseudoElement = []
 CssRule = []
 CssRuleList = []
 CssStyleDeclaration = []
-CssStyleRule = ["CssRule"]
-CssStyleSheet = ["StyleSheet"]
+CssStyleRule = []
+CssStyleSheet = []
 CssStyleSheetParsingMode = []
-CssSupportsRule = [
-    "CssConditionRule",
-    "CssGroupingRule",
-    "CssRule",
-]
-CssTransition = [
-    "Animation",
-    "EventTarget",
-]
+CssSupportsRule = []
+CssTransition = []
 CustomElementRegistry = []
-CustomEvent = ["Event"]
+CustomEvent = []
 CustomEventInit = []
 DataTransfer = []
 DataTransferItem = []
@@ -390,24 +305,18 @@ DateTimeValue = []
 DecoderDoctorNotification = []
 DecoderDoctorNotificationType = []
 DecompressionStream = []
-DedicatedWorkerGlobalScope = [
-    "EventTarget",
-    "WorkerGlobalScope",
-]
-DelayNode = [
-    "AudioNode",
-    "EventTarget",
-]
+DedicatedWorkerGlobalScope = []
+DelayNode = []
 DelayOptions = []
 DeviceAcceleration = []
 DeviceAccelerationInit = []
-DeviceLightEvent = ["Event"]
+DeviceLightEvent = []
 DeviceLightEventInit = []
-DeviceMotionEvent = ["Event"]
+DeviceMotionEvent = []
 DeviceMotionEventInit = []
-DeviceOrientationEvent = ["Event"]
+DeviceOrientationEvent = []
 DeviceOrientationEventInit = []
-DeviceProximityEvent = ["Event"]
+DeviceProximityEvent = []
 DeviceProximityEventInit = []
 DeviceRotationRate = []
 DeviceRotationRateInit = []
@@ -422,55 +331,39 @@ DistanceModelType = []
 DnsCacheDict = []
 DnsCacheEntry = []
 DnsLookupDict = []
-Document = [
-    "EventTarget",
-    "Node",
-]
-DocumentFragment = [
-    "EventTarget",
-    "Node",
-]
-DocumentTimeline = ["AnimationTimeline"]
+Document = []
+DocumentFragment = []
+DocumentTimeline = []
 DocumentTimelineOptions = []
-DocumentType = [
-    "EventTarget",
-    "Node",
-]
+DocumentType = []
 DomError = []
 DomException = []
 DomImplementation = []
-DomMatrix = ["DomMatrixReadOnly"]
+DomMatrix = []
 DomMatrix2dInit = []
 DomMatrixInit = []
 DomMatrixReadOnly = []
 DomParser = []
-DomPoint = ["DomPointReadOnly"]
+DomPoint = []
 DomPointInit = []
 DomPointReadOnly = []
 DomQuad = []
 DomQuadInit = []
 DomQuadJson = []
-DomRect = ["DomRectReadOnly"]
+DomRect = []
 DomRectInit = []
 DomRectList = []
 DomRectReadOnly = []
-DomRequest = ["EventTarget"]
+DomRequest = []
 DomRequestReadyState = []
 DomStringList = []
 DomStringMap = []
 DomTokenList = []
 DomWindowResizeEventDetail = []
 DoubleRange = []
-DragEvent = [
-    "Event",
-    "MouseEvent",
-    "UiEvent",
-]
+DragEvent = []
 DragEventInit = []
-DynamicsCompressorNode = [
-    "AudioNode",
-    "EventTarget",
-]
+DynamicsCompressorNode = []
 DynamicsCompressorOptions = []
 EcKeyAlgorithm = []
 EcKeyGenParams = []
@@ -478,10 +371,7 @@ EcKeyImportParams = []
 EcdhKeyDeriveParams = []
 EcdsaParams = []
 EffectTiming = []
-Element = [
-    "EventTarget",
-    "Node",
-]
+Element = []
 ElementCreationOptions = []
 ElementDefinitionOptions = []
 EncodedAudioChunk = []
@@ -494,14 +384,14 @@ EncodedVideoChunkMetadata = []
 EncodedVideoChunkType = []
 EndingTypes = []
 ErrorCallback = []
-ErrorEvent = ["Event"]
+ErrorEvent = []
 ErrorEventInit = []
 Event = []
 EventInit = []
 EventListener = []
 EventListenerOptions = []
 EventModifierInit = []
-EventSource = ["EventTarget"]
+EventSource = []
 EventSourceInit = []
 EventTarget = []
 Exception = []
@@ -514,48 +404,39 @@ ExtSRgb = []
 ExtShaderTextureLod = []
 ExtTextureFilterAnisotropic = []
 ExtTextureNorm16 = []
-ExtendableCookieChangeEvent = [
-    "Event",
-    "ExtendableEvent",
-]
+ExtendableCookieChangeEvent = []
 ExtendableCookieChangeEventInit = []
-ExtendableEvent = ["Event"]
+ExtendableEvent = []
 ExtendableEventInit = []
-ExtendableMessageEvent = [
-    "Event",
-    "ExtendableEvent",
-]
+ExtendableMessageEvent = []
 ExtendableMessageEventInit = []
 External = []
 FakePluginMimeEntry = []
 FakePluginTagInit = []
-FetchEvent = [
-    "Event",
-    "ExtendableEvent",
-]
+FetchEvent = []
 FetchEventInit = []
-FetchObserver = ["EventTarget"]
+FetchObserver = []
 FetchReadableStreamReadDataArray = []
 FetchReadableStreamReadDataDone = []
 FetchState = []
-File = ["Blob"]
+File = []
 FileCallback = []
 FileList = []
 FilePickerAcceptType = []
 FilePickerOptions = []
 FilePropertyBag = []
-FileReader = ["EventTarget"]
+FileReader = []
 FileReaderSync = []
 FileSystem = []
 FileSystemCreateWritableOptions = []
-FileSystemDirectoryEntry = ["FileSystemEntry"]
-FileSystemDirectoryHandle = ["FileSystemHandle"]
+FileSystemDirectoryEntry = []
+FileSystemDirectoryHandle = []
 FileSystemDirectoryReader = []
 FileSystemEntriesCallback = []
 FileSystemEntry = []
 FileSystemEntryCallback = []
-FileSystemFileEntry = ["FileSystemEntry"]
-FileSystemFileHandle = ["FileSystemHandle"]
+FileSystemFileEntry = []
+FileSystemFileHandle = []
 FileSystemFlags = []
 FileSystemGetDirectoryOptions = []
 FileSystemGetFileOptions = []
@@ -569,39 +450,33 @@ FileSystemRemoveOptions = []
 FileSystemSyncAccessHandle = []
 FileSystemSyncAccessHandleMode = []
 FileSystemSyncAccessHandleOptions = []
-FileSystemWritableFileStream = ["WritableStream"]
+FileSystemWritableFileStream = []
 FillLightMode = []
 FillMode = []
 FlashClassification = []
 FlowControlType = []
-FocusEvent = [
-    "Event",
-    "UiEvent",
-]
+FocusEvent = []
 FocusEventInit = []
 FocusOptions = []
 FontData = []
 FontFace = []
 FontFaceDescriptors = []
 FontFaceLoadStatus = []
-FontFaceSet = ["EventTarget"]
+FontFaceSet = []
 FontFaceSetIterator = []
 FontFaceSetIteratorResult = []
-FontFaceSetLoadEvent = ["Event"]
+FontFaceSetLoadEvent = []
 FontFaceSetLoadEventInit = []
 FontFaceSetLoadStatus = []
 FormData = []
 FrameType = []
 FuzzingFunctions = []
-GainNode = [
-    "AudioNode",
-    "EventTarget",
-]
+GainNode = []
 GainOptions = []
 Gamepad = []
 GamepadButton = []
 GamepadEffectParameters = []
-GamepadEvent = ["Event"]
+GamepadEvent = []
 GamepadEventInit = []
 GamepadHand = []
 GamepadHapticActuator = []
@@ -615,10 +490,7 @@ Geolocation = []
 GeolocationCoordinates = []
 GeolocationPosition = []
 GeolocationPositionError = []
-GestureEvent = [
-    "Event",
-    "UiEvent",
-]
+GestureEvent = []
 GetAnimationsOptions = []
 GetRootNodeOptions = []
 GetUserMediaRequest = []
@@ -667,7 +539,7 @@ GpuCopyExternalImageDestInfo = []
 GpuCopyExternalImageSourceInfo = []
 GpuCullMode = []
 GpuDepthStencilState = []
-GpuDevice = ["EventTarget"]
+GpuDevice = []
 GpuDeviceDescriptor = []
 GpuDeviceLostInfo = []
 GpuDeviceLostReason = []
@@ -682,16 +554,16 @@ GpuFilterMode = []
 GpuFragmentState = []
 GpuFrontFace = []
 GpuIndexFormat = []
-GpuInternalError = ["GpuError"]
+GpuInternalError = []
 GpuLoadOp = []
 GpuMipmapFilterMode = []
 GpuMultisampleState = []
 GpuObjectDescriptorBase = []
 GpuOrigin2dDict = []
 GpuOrigin3dDict = []
-GpuOutOfMemoryError = ["GpuError"]
+GpuOutOfMemoryError = []
 GpuPipelineDescriptorBase = []
-GpuPipelineError = ["DomException"]
+GpuPipelineError = []
 GpuPipelineErrorInit = []
 GpuPipelineErrorReason = []
 GpuPipelineLayout = []
@@ -745,9 +617,9 @@ GpuTextureSampleType = []
 GpuTextureView = []
 GpuTextureViewDescriptor = []
 GpuTextureViewDimension = []
-GpuUncapturedErrorEvent = ["Event"]
+GpuUncapturedErrorEvent = []
 GpuUncapturedErrorEventInit = []
-GpuValidationError = ["GpuError"]
+GpuValidationError = []
 GpuVertexAttribute = []
 GpuVertexBufferLayout = []
 GpuVertexFormat = []
@@ -756,18 +628,18 @@ GpuVertexStepMode = []
 GroupedHistoryEventInit = []
 HalfOpenInfoDict = []
 HardwareAcceleration = []
-HashChangeEvent = ["Event"]
+HashChangeEvent = []
 HashChangeEventInit = []
 Headers = []
 HeadersGuardEnum = []
-Hid = ["EventTarget"]
+Hid = []
 HidCollectionInfo = []
-HidConnectionEvent = ["Event"]
+HidConnectionEvent = []
 HidConnectionEventInit = []
-HidDevice = ["EventTarget"]
+HidDevice = []
 HidDeviceFilter = []
 HidDeviceRequestOptions = []
-HidInputReportEvent = ["Event"]
+HidInputReportEvent = []
 HidInputReportEventInit = []
 HidReportInfo = []
 HidReportItem = []
@@ -786,488 +658,119 @@ HmacImportParams = []
 HmacKeyAlgorithm = []
 HmacKeyGenParams = []
 HtmlAllCollection = []
-HtmlAnchorElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlAreaElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlAudioElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "HtmlMediaElement",
-    "Node",
-]
-HtmlBaseElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlBodyElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlBrElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlButtonElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlCanvasElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
+HtmlAnchorElement = []
+HtmlAreaElement = []
+HtmlAudioElement = []
+HtmlBaseElement = []
+HtmlBodyElement = []
+HtmlBrElement = []
+HtmlButtonElement = []
+HtmlCanvasElement = []
 HtmlCollection = []
-HtmlDListElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlDataElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlDataListElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlDetailsElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlDialogElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlDirectoryElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlDivElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlDocument = [
-    "Document",
-    "EventTarget",
-    "Node",
-]
-HtmlElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-]
-HtmlEmbedElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlFieldSetElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlFontElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlFormControlsCollection = ["HtmlCollection"]
-HtmlFormElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlFrameElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlFrameSetElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlHeadElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlHeadingElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlHrElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlHtmlElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlIFrameElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlImageElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlInputElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlLabelElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlLegendElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlLiElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlLinkElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlMapElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlMediaElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlMenuElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlMenuItemElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlMetaElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlMeterElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlModElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlOListElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlObjectElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlOptGroupElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlOptionElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlOptionsCollection = ["HtmlCollection"]
-HtmlOutputElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlParagraphElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlParamElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlPictureElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlPreElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlProgressElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlQuoteElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlScriptElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlSelectElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlSlotElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlSourceElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlSpanElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlStyleElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlTableCaptionElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlTableCellElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlTableColElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlTableElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlTableRowElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlTableSectionElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlTemplateElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlTextAreaElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlTimeElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlTitleElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlTrackElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlUListElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlUnknownElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-]
-HtmlVideoElement = [
-    "Element",
-    "EventTarget",
-    "HtmlElement",
-    "HtmlMediaElement",
-    "Node",
-]
+HtmlDListElement = []
+HtmlDataElement = []
+HtmlDataListElement = []
+HtmlDetailsElement = []
+HtmlDialogElement = []
+HtmlDirectoryElement = []
+HtmlDivElement = []
+HtmlDocument = []
+HtmlElement = []
+HtmlEmbedElement = []
+HtmlFieldSetElement = []
+HtmlFontElement = []
+HtmlFormControlsCollection = []
+HtmlFormElement = []
+HtmlFrameElement = []
+HtmlFrameSetElement = []
+HtmlHeadElement = []
+HtmlHeadingElement = []
+HtmlHrElement = []
+HtmlHtmlElement = []
+HtmlIFrameElement = []
+HtmlImageElement = []
+HtmlInputElement = []
+HtmlLabelElement = []
+HtmlLegendElement = []
+HtmlLiElement = []
+HtmlLinkElement = []
+HtmlMapElement = []
+HtmlMediaElement = []
+HtmlMenuElement = []
+HtmlMenuItemElement = []
+HtmlMetaElement = []
+HtmlMeterElement = []
+HtmlModElement = []
+HtmlOListElement = []
+HtmlObjectElement = []
+HtmlOptGroupElement = []
+HtmlOptionElement = []
+HtmlOptionsCollection = []
+HtmlOutputElement = []
+HtmlParagraphElement = []
+HtmlParamElement = []
+HtmlPictureElement = []
+HtmlPreElement = []
+HtmlProgressElement = []
+HtmlQuoteElement = []
+HtmlScriptElement = []
+HtmlSelectElement = []
+HtmlSlotElement = []
+HtmlSourceElement = []
+HtmlSpanElement = []
+HtmlStyleElement = []
+HtmlTableCaptionElement = []
+HtmlTableCellElement = []
+HtmlTableColElement = []
+HtmlTableElement = []
+HtmlTableRowElement = []
+HtmlTableSectionElement = []
+HtmlTemplateElement = []
+HtmlTextAreaElement = []
+HtmlTimeElement = []
+HtmlTitleElement = []
+HtmlTrackElement = []
+HtmlUListElement = []
+HtmlUnknownElement = []
+HtmlVideoElement = []
 HttpConnDict = []
 HttpConnInfo = []
 HttpConnectionElement = []
 IdbCursor = []
 IdbCursorDirection = []
-IdbCursorWithValue = ["IdbCursor"]
-IdbDatabase = ["EventTarget"]
+IdbCursorWithValue = []
+IdbDatabase = []
 IdbFactory = []
-IdbFileHandle = ["EventTarget"]
+IdbFileHandle = []
 IdbFileMetadataParameters = []
-IdbFileRequest = [
-    "DomRequest",
-    "EventTarget",
-]
+IdbFileRequest = []
 IdbIndex = []
 IdbIndexParameters = []
 IdbKeyRange = []
-IdbLocaleAwareKeyRange = ["IdbKeyRange"]
-IdbMutableFile = ["EventTarget"]
+IdbLocaleAwareKeyRange = []
+IdbMutableFile = []
 IdbObjectStore = []
 IdbObjectStoreParameters = []
 IdbOpenDbOptions = []
-IdbOpenDbRequest = [
-    "EventTarget",
-    "IdbRequest",
-]
-IdbRequest = ["EventTarget"]
+IdbOpenDbRequest = []
+IdbRequest = []
 IdbRequestReadyState = []
-IdbTransaction = ["EventTarget"]
+IdbTransaction = []
 IdbTransactionDurability = []
 IdbTransactionMode = []
 IdbTransactionOptions = []
-IdbVersionChangeEvent = ["Event"]
+IdbVersionChangeEvent = []
 IdbVersionChangeEventInit = []
 IdleDeadline = []
 IdleRequestOptions = []
-IirFilterNode = [
-    "AudioNode",
-    "EventTarget",
-]
+IirFilterNode = []
 IirFilterOptions = []
 ImageBitmap = []
 ImageBitmapOptions = []
 ImageBitmapRenderingContext = []
 ImageCapture = []
 ImageCaptureError = []
-ImageCaptureErrorEvent = ["Event"]
+ImageCaptureErrorEvent = []
 ImageCaptureErrorEventInit = []
 ImageData = []
 ImageDecodeOptions = []
@@ -1278,11 +781,8 @@ ImageEncodeOptions = []
 ImageOrientation = []
 ImageTrack = []
 ImageTrackList = []
-InputDeviceInfo = ["MediaDeviceInfo"]
-InputEvent = [
-    "Event",
-    "UiEvent",
-]
+InputDeviceInfo = []
+InputEvent = []
 InputEventInit = []
 IntersectionObserver = []
 IntersectionObserverEntry = []
@@ -1296,15 +796,12 @@ IterationCompositeOperation = []
 JsonWebKey = []
 KeyAlgorithm = []
 KeyEvent = []
-KeyFrameRequestEvent = ["Event"]
+KeyFrameRequestEvent = []
 KeyIdsInitData = []
-KeyboardEvent = [
-    "Event",
-    "UiEvent",
-]
+KeyboardEvent = []
 KeyboardEventInit = []
 KeyframeAnimationOptions = []
-KeyframeEffect = ["AnimationEffect"]
+KeyframeEffect = []
 KeyframeEffectOptions = []
 L10nElement = []
 L10nValue = []
@@ -1313,10 +810,7 @@ LatencyMode = []
 LifecycleCallbacks = []
 LineAlignSetting = []
 ListBoxObject = []
-LocalMediaStream = [
-    "EventTarget",
-    "MediaStream",
-]
+LocalMediaStream = []
 LocaleInfo = []
 Location = []
 Lock = []
@@ -1325,11 +819,7 @@ LockManager = []
 LockManagerSnapshot = []
 LockMode = []
 LockOptions = []
-MathMlElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-]
+MathMlElement = []
 MediaCapabilities = []
 MediaCapabilitiesInfo = []
 MediaConfiguration = []
@@ -1337,23 +827,20 @@ MediaDecodingConfiguration = []
 MediaDecodingType = []
 MediaDeviceInfo = []
 MediaDeviceKind = []
-MediaDevices = ["EventTarget"]
-MediaElementAudioSourceNode = [
-    "AudioNode",
-    "EventTarget",
-]
+MediaDevices = []
+MediaElementAudioSourceNode = []
 MediaElementAudioSourceOptions = []
 MediaEncodingConfiguration = []
 MediaEncodingType = []
-MediaEncryptedEvent = ["Event"]
+MediaEncryptedEvent = []
 MediaError = []
 MediaImage = []
-MediaKeyError = ["Event"]
-MediaKeyMessageEvent = ["Event"]
+MediaKeyError = []
+MediaKeyMessageEvent = []
 MediaKeyMessageEventInit = []
 MediaKeyMessageType = []
 MediaKeyNeededEventInit = []
-MediaKeySession = ["EventTarget"]
+MediaKeySession = []
 MediaKeySessionType = []
 MediaKeyStatus = []
 MediaKeyStatusMap = []
@@ -1368,11 +855,11 @@ MediaList = []
 MediaMetadata = []
 MediaMetadataInit = []
 MediaPositionState = []
-MediaQueryList = ["EventTarget"]
-MediaQueryListEvent = ["Event"]
+MediaQueryList = []
+MediaQueryListEvent = []
 MediaQueryListEventInit = []
-MediaRecorder = ["EventTarget"]
-MediaRecorderErrorEvent = ["Event"]
+MediaRecorder = []
+MediaRecorderErrorEvent = []
 MediaRecorderErrorEventInit = []
 MediaRecorderOptions = []
 MediaSession = []
@@ -1380,31 +867,22 @@ MediaSessionAction = []
 MediaSessionActionDetails = []
 MediaSessionPlaybackState = []
 MediaSettingsRange = []
-MediaSource = ["EventTarget"]
+MediaSource = []
 MediaSourceEndOfStreamError = []
 MediaSourceEnum = []
 MediaSourceReadyState = []
-MediaStream = ["EventTarget"]
-MediaStreamAudioDestinationNode = [
-    "AudioNode",
-    "EventTarget",
-]
-MediaStreamAudioSourceNode = [
-    "AudioNode",
-    "EventTarget",
-]
+MediaStream = []
+MediaStreamAudioDestinationNode = []
+MediaStreamAudioSourceNode = []
 MediaStreamAudioSourceOptions = []
 MediaStreamConstraints = []
 MediaStreamError = []
-MediaStreamEvent = ["Event"]
+MediaStreamEvent = []
 MediaStreamEventInit = []
-MediaStreamTrack = ["EventTarget"]
-MediaStreamTrackEvent = ["Event"]
+MediaStreamTrack = []
+MediaStreamTrackEvent = []
 MediaStreamTrackEventInit = []
-MediaStreamTrackGenerator = [
-    "EventTarget",
-    "MediaStreamTrack",
-]
+MediaStreamTrackGenerator = []
 MediaStreamTrackGeneratorInit = []
 MediaStreamTrackProcessor = []
 MediaStreamTrackProcessorInit = []
@@ -1419,44 +897,31 @@ MemoryAttributionContainer = []
 MemoryBreakdownEntry = []
 MemoryMeasurement = []
 MessageChannel = []
-MessageEvent = ["Event"]
+MessageEvent = []
 MessageEventInit = []
-MessagePort = ["EventTarget"]
+MessagePort = []
 MeteringMode = []
-MidiAccess = ["EventTarget"]
-MidiConnectionEvent = ["Event"]
+MidiAccess = []
+MidiConnectionEvent = []
 MidiConnectionEventInit = []
-MidiInput = [
-    "EventTarget",
-    "MidiPort",
-]
+MidiInput = []
 MidiInputMap = []
-MidiMessageEvent = ["Event"]
+MidiMessageEvent = []
 MidiMessageEventInit = []
 MidiOptions = []
-MidiOutput = [
-    "EventTarget",
-    "MidiPort",
-]
+MidiOutput = []
 MidiOutputMap = []
-MidiPort = ["EventTarget"]
+MidiPort = []
 MidiPortConnectionState = []
 MidiPortDeviceState = []
 MidiPortType = []
 MimeType = []
 MimeTypeArray = []
-MouseEvent = [
-    "Event",
-    "UiEvent",
-]
+MouseEvent = []
 MouseEventInit = []
-MouseScrollEvent = [
-    "Event",
-    "MouseEvent",
-    "UiEvent",
-]
+MouseScrollEvent = []
 MozDebug = []
-MutationEvent = ["Event"]
+MutationEvent = []
 MutationObserver = []
 MutationObserverInit = []
 MutationObservingInfo = []
@@ -1470,19 +935,16 @@ NavigatorAutomationInformation = []
 NavigatorUaBrandVersion = []
 NavigatorUaData = []
 NetworkCommandOptions = []
-NetworkInformation = ["EventTarget"]
+NetworkInformation = []
 NetworkResultOptions = []
-Node = ["EventTarget"]
+Node = []
 NodeFilter = []
 NodeIterator = []
 NodeList = []
-Notification = ["EventTarget"]
+Notification = []
 NotificationAction = []
 NotificationDirection = []
-NotificationEvent = [
-    "Event",
-    "ExtendableEvent",
-]
+NotificationEvent = []
 NotificationEventInit = []
 NotificationOptions = []
 NotificationPermission = []
@@ -1494,51 +956,38 @@ OesTextureFloatLinear = []
 OesTextureHalfFloat = []
 OesTextureHalfFloatLinear = []
 OesVertexArrayObject = []
-OfflineAudioCompletionEvent = ["Event"]
+OfflineAudioCompletionEvent = []
 OfflineAudioCompletionEventInit = []
-OfflineAudioContext = [
-    "BaseAudioContext",
-    "EventTarget",
-]
+OfflineAudioContext = []
 OfflineAudioContextOptions = []
-OfflineResourceList = ["EventTarget"]
-OffscreenCanvas = ["EventTarget"]
+OfflineResourceList = []
+OffscreenCanvas = []
 OffscreenCanvasRenderingContext2d = []
 OpenFilePickerOptions = []
 OpenWindowEventDetail = []
 OptionalEffectTiming = []
 OrientationLockType = []
 OrientationType = []
-OscillatorNode = [
-    "AudioNode",
-    "AudioScheduledSourceNode",
-    "EventTarget",
-]
+OscillatorNode = []
 OscillatorOptions = []
 OscillatorType = []
 OverSampleType = []
 OvrMultiview2 = []
-PageTransitionEvent = ["Event"]
+PageTransitionEvent = []
 PageTransitionEventInit = []
 PaintRequest = []
 PaintRequestList = []
-PaintWorkletGlobalScope = ["WorkletGlobalScope"]
-PannerNode = [
-    "AudioNode",
-    "EventTarget",
-]
+PaintWorkletGlobalScope = []
+PannerNode = []
 PannerOptions = []
 PanningModelType = []
 ParityType = []
 Path2d = []
 PaymentAddress = []
 PaymentComplete = []
-PaymentMethodChangeEvent = [
-    "Event",
-    "PaymentRequestUpdateEvent",
-]
+PaymentMethodChangeEvent = []
 PaymentMethodChangeEventInit = []
-PaymentRequestUpdateEvent = ["Event"]
+PaymentRequestUpdateEvent = []
 PaymentRequestUpdateEventInit = []
 PaymentResponse = []
 Pbkdf2Params = []
@@ -1546,23 +995,20 @@ PcImplIceConnectionState = []
 PcImplIceGatheringState = []
 PcImplSignalingState = []
 PcObserverStateType = []
-Performance = ["EventTarget"]
+Performance = []
 PerformanceEntry = []
 PerformanceEntryEventInit = []
 PerformanceEntryFilterOptions = []
-PerformanceMark = ["PerformanceEntry"]
+PerformanceMark = []
 PerformanceMarkOptions = []
-PerformanceMeasure = ["PerformanceEntry"]
+PerformanceMeasure = []
 PerformanceMeasureOptions = []
 PerformanceNavigation = []
-PerformanceNavigationTiming = [
-    "PerformanceEntry",
-    "PerformanceResourceTiming",
-]
+PerformanceNavigationTiming = []
 PerformanceObserver = []
 PerformanceObserverEntryList = []
 PerformanceObserverInit = []
-PerformanceResourceTiming = ["PerformanceEntry"]
+PerformanceResourceTiming = []
 PerformanceServerTiming = []
 PerformanceTiming = []
 PeriodicWave = []
@@ -1571,28 +1017,24 @@ PeriodicWaveOptions = []
 PermissionDescriptor = []
 PermissionName = []
 PermissionState = []
-PermissionStatus = ["EventTarget"]
+PermissionStatus = []
 Permissions = []
 PhotoCapabilities = []
 PhotoSettings = []
-PictureInPictureEvent = ["Event"]
+PictureInPictureEvent = []
 PictureInPictureEventInit = []
-PictureInPictureWindow = ["EventTarget"]
+PictureInPictureWindow = []
 PlaneLayout = []
 PlaybackDirection = []
 Plugin = []
 PluginArray = []
 PluginCrashedEventInit = []
 Point2d = []
-PointerEvent = [
-    "Event",
-    "MouseEvent",
-    "UiEvent",
-]
+PointerEvent = []
 PointerEventInit = []
-PopStateEvent = ["Event"]
+PopStateEvent = []
 PopStateEventInit = []
-PopupBlockedEvent = ["Event"]
+PopupBlockedEvent = []
 PopupBlockedEventInit = []
 Position = []
 PositionAlignSetting = []
@@ -1600,35 +1042,31 @@ PositionError = []
 PositionOptions = []
 PremultiplyAlpha = []
 Presentation = []
-PresentationAvailability = ["EventTarget"]
-PresentationConnection = ["EventTarget"]
-PresentationConnectionAvailableEvent = ["Event"]
+PresentationAvailability = []
+PresentationConnection = []
+PresentationConnectionAvailableEvent = []
 PresentationConnectionAvailableEventInit = []
 PresentationConnectionBinaryType = []
-PresentationConnectionCloseEvent = ["Event"]
+PresentationConnectionCloseEvent = []
 PresentationConnectionCloseEventInit = []
 PresentationConnectionClosedReason = []
-PresentationConnectionList = ["EventTarget"]
+PresentationConnectionList = []
 PresentationConnectionState = []
 PresentationReceiver = []
-PresentationRequest = ["EventTarget"]
+PresentationRequest = []
 PresentationStyle = []
-ProcessingInstruction = [
-    "CharacterData",
-    "EventTarget",
-    "Node",
-]
+ProcessingInstruction = []
 ProfileTimelineLayerRect = []
 ProfileTimelineMarker = []
 ProfileTimelineMessagePortOperationType = []
 ProfileTimelineStackFrame = []
 ProfileTimelineWorkerOperationType = []
-ProgressEvent = ["Event"]
+ProgressEvent = []
 ProgressEventInit = []
 PromiseNativeHandler = []
-PromiseRejectionEvent = ["Event"]
+PromiseRejectionEvent = []
 PromiseRejectionEventInit = []
-PublicKeyCredential = ["Credential"]
+PublicKeyCredential = []
 PublicKeyCredentialCreationOptions = []
 PublicKeyCredentialCreationOptionsJson = []
 PublicKeyCredentialDescriptor = []
@@ -1643,10 +1081,7 @@ PublicKeyCredentialType = []
 PublicKeyCredentialUserEntity = []
 PublicKeyCredentialUserEntityJson = []
 PushEncryptionKeyName = []
-PushEvent = [
-    "Event",
-    "ExtendableEvent",
-]
+PushEvent = []
 PushEventInit = []
 PushManager = []
 PushMessageData = []
@@ -1660,8 +1095,8 @@ PushSubscriptionOptionsInit = []
 QueryOptions = []
 QueuingStrategy = []
 QueuingStrategyInit = []
-RadioNodeList = ["NodeList"]
-Range = ["AbstractRange"]
+RadioNodeList = []
+Range = []
 RcwnPerfStats = []
 RcwnStatus = []
 ReadableByteStreamController = []
@@ -1713,8 +1148,8 @@ RtcCertificate = []
 RtcCertificateExpiration = []
 RtcCodecStats = []
 RtcConfiguration = []
-RtcDataChannel = ["EventTarget"]
-RtcDataChannelEvent = ["Event"]
+RtcDataChannel = []
+RtcDataChannelEvent = []
 RtcDataChannelEventInit = []
 RtcDataChannelInit = []
 RtcDataChannelState = []
@@ -1751,9 +1186,9 @@ RtcMediaStreamTrackStats = []
 RtcOfferAnswerOptions = []
 RtcOfferOptions = []
 RtcOutboundRtpStreamStats = []
-RtcPeerConnection = ["EventTarget"]
-RtcPeerConnectionIceErrorEvent = ["Event"]
-RtcPeerConnectionIceEvent = ["Event"]
+RtcPeerConnection = []
+RtcPeerConnectionIceErrorEvent = []
+RtcPeerConnectionIceEvent = []
 RtcPeerConnectionIceEventInit = []
 RtcPeerConnectionState = []
 RtcPriorityType = []
@@ -1768,7 +1203,7 @@ RtcRtpHeaderExtensionParameters = []
 RtcRtpParameters = []
 RtcRtpReceiver = []
 RtcRtpScriptTransform = []
-RtcRtpScriptTransformer = ["EventTarget"]
+RtcRtpScriptTransformer = []
 RtcRtpSender = []
 RtcRtpSourceEntry = []
 RtcRtpSourceEntryType = []
@@ -1787,17 +1222,17 @@ RtcStatsIceCandidateType = []
 RtcStatsReport = []
 RtcStatsReportInternal = []
 RtcStatsType = []
-RtcTrackEvent = ["Event"]
+RtcTrackEvent = []
 RtcTrackEventInit = []
-RtcTransformEvent = ["Event"]
+RtcTransformEvent = []
 RtcTransportStats = []
-RtcdtmfSender = ["EventTarget"]
-RtcdtmfToneChangeEvent = ["Event"]
+RtcdtmfSender = []
+RtcdtmfToneChangeEvent = []
 RtcdtmfToneChangeEventInit = []
 RtcrtpContributingSourceStats = []
 RtcrtpStreamStats = []
-SFrameTransform = ["EventTarget"]
-SFrameTransformErrorEvent = ["Event"]
+SFrameTransform = []
+SFrameTransformErrorEvent = []
 SFrameTransformErrorEventInit = []
 SFrameTransformErrorEventType = []
 SFrameTransformOptions = []
@@ -1806,23 +1241,14 @@ SaveFilePickerOptions = []
 Scheduler = []
 SchedulerPostTaskOptions = []
 Scheduling = []
-Screen = ["EventTarget"]
+Screen = []
 ScreenColorGamut = []
-ScreenDetailed = [
-    "EventTarget",
-    "Screen",
-]
-ScreenDetails = ["EventTarget"]
+ScreenDetailed = []
+ScreenDetails = []
 ScreenLuminance = []
-ScreenOrientation = ["EventTarget"]
-ScriptProcessorNode = [
-    "AudioNode",
-    "EventTarget",
-]
-ScrollAreaEvent = [
-    "Event",
-    "UiEvent",
-]
+ScreenOrientation = []
+ScriptProcessorNode = []
+ScrollAreaEvent = []
 ScrollBehavior = []
 ScrollBoxObject = []
 ScrollIntoViewContainer = []
@@ -1834,83 +1260,67 @@ ScrollSetting = []
 ScrollState = []
 ScrollToOptions = []
 ScrollViewChangeEventInit = []
-SecurityPolicyViolationEvent = ["Event"]
+SecurityPolicyViolationEvent = []
 SecurityPolicyViolationEventDisposition = []
 SecurityPolicyViolationEventInit = []
 Selection = []
 SelectionMode = []
-Serial = ["EventTarget"]
+Serial = []
 SerialInputSignals = []
 SerialOptions = []
 SerialOutputSignals = []
-SerialPort = ["EventTarget"]
+SerialPort = []
 SerialPortFilter = []
 SerialPortInfo = []
 SerialPortRequestOptions = []
 ServerSocketOptions = []
-ServiceWorker = ["EventTarget"]
-ServiceWorkerContainer = ["EventTarget"]
-ServiceWorkerGlobalScope = [
-    "EventTarget",
-    "WorkerGlobalScope",
-]
-ServiceWorkerRegistration = ["EventTarget"]
+ServiceWorker = []
+ServiceWorkerContainer = []
+ServiceWorkerGlobalScope = []
+ServiceWorkerRegistration = []
 ServiceWorkerState = []
 ServiceWorkerUpdateViaCache = []
-ShadowRoot = [
-    "DocumentFragment",
-    "EventTarget",
-    "Node",
-]
+ShadowRoot = []
 ShadowRootInit = []
 ShadowRootMode = []
 ShareData = []
-SharedWorker = ["EventTarget"]
-SharedWorkerGlobalScope = [
-    "EventTarget",
-    "WorkerGlobalScope",
-]
+SharedWorker = []
+SharedWorkerGlobalScope = []
 ShowPopoverOptions = []
 SignResponse = []
 SocketElement = []
 SocketOptions = []
 SocketReadyState = []
 SocketsDict = []
-SourceBuffer = ["EventTarget"]
+SourceBuffer = []
 SourceBufferAppendMode = []
-SourceBufferList = ["EventTarget"]
+SourceBufferList = []
 SpeechGrammar = []
 SpeechGrammarList = []
-SpeechRecognition = ["EventTarget"]
+SpeechRecognition = []
 SpeechRecognitionAlternative = []
-SpeechRecognitionError = ["Event"]
+SpeechRecognitionError = []
 SpeechRecognitionErrorCode = []
 SpeechRecognitionErrorInit = []
-SpeechRecognitionEvent = ["Event"]
+SpeechRecognitionEvent = []
 SpeechRecognitionEventInit = []
 SpeechRecognitionResult = []
 SpeechRecognitionResultList = []
-SpeechSynthesis = ["EventTarget"]
+SpeechSynthesis = []
 SpeechSynthesisErrorCode = []
-SpeechSynthesisErrorEvent = [
-    "Event",
-    "SpeechSynthesisEvent",
-]
+SpeechSynthesisErrorEvent = []
 SpeechSynthesisErrorEventInit = []
-SpeechSynthesisEvent = ["Event"]
+SpeechSynthesisEvent = []
 SpeechSynthesisEventInit = []
-SpeechSynthesisUtterance = ["EventTarget"]
+SpeechSynthesisUtterance = []
 SpeechSynthesisVoice = []
-StaticRange = ["AbstractRange"]
+StaticRange = []
 StaticRangeInit = []
-StereoPannerNode = [
-    "AudioNode",
-    "EventTarget",
-]
+StereoPannerNode = []
 StereoPannerOptions = []
 Storage = []
 StorageEstimate = []
-StorageEvent = ["Event"]
+StorageEvent = []
 StorageEventInit = []
 StorageManager = []
 StorageType = []
@@ -1920,33 +1330,15 @@ StyleSheet = []
 StyleSheetApplicableStateChangeEventInit = []
 StyleSheetChangeEventInit = []
 StyleSheetList = []
-SubmitEvent = ["Event"]
+SubmitEvent = []
 SubmitEventInit = []
 SubtleCrypto = []
 SupportedType = []
 SvcOutputMetadata = []
 SvgAngle = []
-SvgAnimateElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgAnimationElement",
-    "SvgElement",
-]
-SvgAnimateMotionElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgAnimationElement",
-    "SvgElement",
-]
-SvgAnimateTransformElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgAnimationElement",
-    "SvgElement",
-]
+SvgAnimateElement = []
+SvgAnimateMotionElement = []
+SvgAnimateTransformElement = []
 SvgAnimatedAngle = []
 SvgAnimatedBoolean = []
 SvgAnimatedEnumeration = []
@@ -1959,547 +1351,157 @@ SvgAnimatedPreserveAspectRatio = []
 SvgAnimatedRect = []
 SvgAnimatedString = []
 SvgAnimatedTransformList = []
-SvgAnimationElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
+SvgAnimationElement = []
 SvgBoundingBoxOptions = []
-SvgCircleElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGeometryElement",
-    "SvgGraphicsElement",
-]
-SvgClipPathElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgComponentTransferFunctionElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgDefsElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGraphicsElement",
-]
-SvgDescElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-]
-SvgEllipseElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGeometryElement",
-    "SvgGraphicsElement",
-]
-SvgFilterElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgForeignObjectElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGraphicsElement",
-]
-SvgGeometryElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGraphicsElement",
-]
-SvgGradientElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgGraphicsElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgImageElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGraphicsElement",
-]
+SvgCircleElement = []
+SvgClipPathElement = []
+SvgComponentTransferFunctionElement = []
+SvgDefsElement = []
+SvgDescElement = []
+SvgElement = []
+SvgEllipseElement = []
+SvgFilterElement = []
+SvgForeignObjectElement = []
+SvgGeometryElement = []
+SvgGradientElement = []
+SvgGraphicsElement = []
+SvgImageElement = []
 SvgLength = []
 SvgLengthList = []
-SvgLineElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGeometryElement",
-    "SvgGraphicsElement",
-]
-SvgLinearGradientElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGradientElement",
-]
-SvgMarkerElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgMaskElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
+SvgLineElement = []
+SvgLinearGradientElement = []
+SvgMarkerElement = []
+SvgMaskElement = []
 SvgMatrix = []
-SvgMetadataElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
+SvgMetadataElement = []
 SvgNumber = []
 SvgNumberList = []
-SvgPathElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGeometryElement",
-    "SvgGraphicsElement",
-]
+SvgPathElement = []
 SvgPathSeg = []
-SvgPathSegArcAbs = ["SvgPathSeg"]
-SvgPathSegArcRel = ["SvgPathSeg"]
-SvgPathSegClosePath = ["SvgPathSeg"]
-SvgPathSegCurvetoCubicAbs = ["SvgPathSeg"]
-SvgPathSegCurvetoCubicRel = ["SvgPathSeg"]
-SvgPathSegCurvetoCubicSmoothAbs = ["SvgPathSeg"]
-SvgPathSegCurvetoCubicSmoothRel = ["SvgPathSeg"]
-SvgPathSegCurvetoQuadraticAbs = ["SvgPathSeg"]
-SvgPathSegCurvetoQuadraticRel = ["SvgPathSeg"]
-SvgPathSegCurvetoQuadraticSmoothAbs = ["SvgPathSeg"]
-SvgPathSegCurvetoQuadraticSmoothRel = ["SvgPathSeg"]
-SvgPathSegLinetoAbs = ["SvgPathSeg"]
-SvgPathSegLinetoHorizontalAbs = ["SvgPathSeg"]
-SvgPathSegLinetoHorizontalRel = ["SvgPathSeg"]
-SvgPathSegLinetoRel = ["SvgPathSeg"]
-SvgPathSegLinetoVerticalAbs = ["SvgPathSeg"]
-SvgPathSegLinetoVerticalRel = ["SvgPathSeg"]
+SvgPathSegArcAbs = []
+SvgPathSegArcRel = []
+SvgPathSegClosePath = []
+SvgPathSegCurvetoCubicAbs = []
+SvgPathSegCurvetoCubicRel = []
+SvgPathSegCurvetoCubicSmoothAbs = []
+SvgPathSegCurvetoCubicSmoothRel = []
+SvgPathSegCurvetoQuadraticAbs = []
+SvgPathSegCurvetoQuadraticRel = []
+SvgPathSegCurvetoQuadraticSmoothAbs = []
+SvgPathSegCurvetoQuadraticSmoothRel = []
+SvgPathSegLinetoAbs = []
+SvgPathSegLinetoHorizontalAbs = []
+SvgPathSegLinetoHorizontalRel = []
+SvgPathSegLinetoRel = []
+SvgPathSegLinetoVerticalAbs = []
+SvgPathSegLinetoVerticalRel = []
 SvgPathSegList = []
-SvgPathSegMovetoAbs = ["SvgPathSeg"]
-SvgPathSegMovetoRel = ["SvgPathSeg"]
-SvgPatternElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
+SvgPathSegMovetoAbs = []
+SvgPathSegMovetoRel = []
+SvgPatternElement = []
 SvgPoint = []
 SvgPointList = []
-SvgPolygonElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGeometryElement",
-    "SvgGraphicsElement",
-]
-SvgPolylineElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGeometryElement",
-    "SvgGraphicsElement",
-]
+SvgPolygonElement = []
+SvgPolylineElement = []
 SvgPreserveAspectRatio = []
-SvgRadialGradientElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGradientElement",
-]
+SvgRadialGradientElement = []
 SvgRect = []
-SvgRectElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGeometryElement",
-    "SvgGraphicsElement",
-]
-SvgScriptElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgSetElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgAnimationElement",
-    "SvgElement",
-]
-SvgStopElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
+SvgRectElement = []
+SvgScriptElement = []
+SvgSetElement = []
+SvgStopElement = []
 SvgStringList = []
-SvgStyleElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgSwitchElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGraphicsElement",
-]
-SvgSymbolElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgTextContentElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGraphicsElement",
-]
-SvgTextElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGraphicsElement",
-    "SvgTextContentElement",
-    "SvgTextPositioningElement",
-]
-SvgTextPathElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGraphicsElement",
-    "SvgTextContentElement",
-]
-SvgTextPositioningElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGraphicsElement",
-    "SvgTextContentElement",
-]
-SvgTitleElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
+SvgStyleElement = []
+SvgSwitchElement = []
+SvgSymbolElement = []
+SvgTextContentElement = []
+SvgTextElement = []
+SvgTextPathElement = []
+SvgTextPositioningElement = []
+SvgTitleElement = []
 SvgTransform = []
 SvgTransformList = []
 SvgUnitTypes = []
-SvgUseElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGraphicsElement",
-]
-SvgViewElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
+SvgUseElement = []
+SvgViewElement = []
 SvgZoomAndPan = []
-SvgaElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGraphicsElement",
-]
-SvgfeBlendElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeColorMatrixElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeComponentTransferElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeCompositeElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeConvolveMatrixElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeDiffuseLightingElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeDisplacementMapElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeDistantLightElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeDropShadowElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeFloodElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeFuncAElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgComponentTransferFunctionElement",
-    "SvgElement",
-]
-SvgfeFuncBElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgComponentTransferFunctionElement",
-    "SvgElement",
-]
-SvgfeFuncGElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgComponentTransferFunctionElement",
-    "SvgElement",
-]
-SvgfeFuncRElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgComponentTransferFunctionElement",
-    "SvgElement",
-]
-SvgfeGaussianBlurElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeImageElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeMergeElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeMergeNodeElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeMorphologyElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeOffsetElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfePointLightElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeSpecularLightingElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeSpotLightElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeTileElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgfeTurbulenceElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvggElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGraphicsElement",
-]
-SvgmPathElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-]
-SvgsvgElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGraphicsElement",
-]
-SvgtSpanElement = [
-    "Element",
-    "EventTarget",
-    "Node",
-    "SvgElement",
-    "SvgGraphicsElement",
-    "SvgTextContentElement",
-    "SvgTextPositioningElement",
-]
-TaskController = ["AbortController"]
+SvgaElement = []
+SvgfeBlendElement = []
+SvgfeColorMatrixElement = []
+SvgfeComponentTransferElement = []
+SvgfeCompositeElement = []
+SvgfeConvolveMatrixElement = []
+SvgfeDiffuseLightingElement = []
+SvgfeDisplacementMapElement = []
+SvgfeDistantLightElement = []
+SvgfeDropShadowElement = []
+SvgfeFloodElement = []
+SvgfeFuncAElement = []
+SvgfeFuncBElement = []
+SvgfeFuncGElement = []
+SvgfeFuncRElement = []
+SvgfeGaussianBlurElement = []
+SvgfeImageElement = []
+SvgfeMergeElement = []
+SvgfeMergeNodeElement = []
+SvgfeMorphologyElement = []
+SvgfeOffsetElement = []
+SvgfePointLightElement = []
+SvgfeSpecularLightingElement = []
+SvgfeSpotLightElement = []
+SvgfeTileElement = []
+SvgfeTurbulenceElement = []
+SvggElement = []
+SvgmPathElement = []
+SvgsvgElement = []
+SvgtSpanElement = []
+TaskController = []
 TaskControllerInit = []
 TaskPriority = []
-TaskPriorityChangeEvent = ["Event"]
+TaskPriorityChangeEvent = []
 TaskPriorityChangeEventInit = []
-TaskSignal = [
-    "AbortSignal",
-    "EventTarget",
-]
+TaskSignal = []
 TaskSignalAnyInit = []
 TcpReadyState = []
-TcpServerSocket = ["EventTarget"]
-TcpServerSocketEvent = ["Event"]
+TcpServerSocket = []
+TcpServerSocketEvent = []
 TcpServerSocketEventInit = []
-TcpSocket = ["EventTarget"]
+TcpSocket = []
 TcpSocketBinaryType = []
-TcpSocketErrorEvent = ["Event"]
+TcpSocketErrorEvent = []
 TcpSocketErrorEventInit = []
-TcpSocketEvent = ["Event"]
+TcpSocketEvent = []
 TcpSocketEventInit = []
-Text = [
-    "CharacterData",
-    "EventTarget",
-    "Node",
-]
+Text = []
 TextDecodeOptions = []
 TextDecoder = []
 TextDecoderOptions = []
 TextEncoder = []
 TextMetrics = []
-TextTrack = ["EventTarget"]
-TextTrackCue = ["EventTarget"]
+TextTrack = []
+TextTrackCue = []
 TextTrackCueList = []
 TextTrackKind = []
-TextTrackList = ["EventTarget"]
+TextTrackList = []
 TextTrackMode = []
-TimeEvent = ["Event"]
+TimeEvent = []
 TimeRanges = []
-ToggleEvent = ["Event"]
+ToggleEvent = []
 ToggleEventInit = []
 TogglePopoverOptions = []
 TokenBinding = []
 TokenBindingStatus = []
 Touch = []
-TouchEvent = [
-    "Event",
-    "UiEvent",
-]
+TouchEvent = []
 TouchEventInit = []
 TouchInit = []
 TouchList = []
-TrackEvent = ["Event"]
+TrackEvent = []
 TrackEventInit = []
 TransformStream = []
 TransformStreamDefaultController = []
 Transformer = []
-TransitionEvent = ["Event"]
+TransitionEvent = []
 TransitionEventInit = []
 Transport = []
 TreeBoxObject = []
@@ -2513,16 +1515,16 @@ UaDataValues = []
 UaLowEntropyJson = []
 UdpMessageEventInit = []
 UdpOptions = []
-UiEvent = ["Event"]
+UiEvent = []
 UiEventInit = []
 UnderlyingSink = []
 UnderlyingSource = []
 Url = []
 UrlSearchParams = []
-Usb = ["EventTarget"]
+Usb = []
 UsbAlternateInterface = []
 UsbConfiguration = []
-UsbConnectionEvent = ["Event"]
+UsbConnectionEvent = []
 UsbConnectionEventInit = []
 UsbControlTransferParameters = []
 UsbDevice = []
@@ -2539,30 +1541,27 @@ UsbIsochronousOutTransferPacket = []
 UsbIsochronousOutTransferResult = []
 UsbOutTransferResult = []
 UsbPermissionDescriptor = []
-UsbPermissionResult = [
-    "EventTarget",
-    "PermissionStatus",
-]
+UsbPermissionResult = []
 UsbPermissionStorage = []
 UsbRecipient = []
 UsbRequestType = []
 UsbTransferStatus = []
 UserActivation = []
-UserProximityEvent = ["Event"]
+UserProximityEvent = []
 UserProximityEventInit = []
 UserVerificationRequirement = []
 ValidityState = []
-ValueEvent = ["Event"]
+ValueEvent = []
 ValueEventInit = []
 VideoColorPrimaries = []
 VideoColorSpace = []
 VideoColorSpaceInit = []
 VideoConfiguration = []
-VideoDecoder = ["EventTarget"]
+VideoDecoder = []
 VideoDecoderConfig = []
 VideoDecoderInit = []
 VideoDecoderSupport = []
-VideoEncoder = ["EventTarget"]
+VideoEncoder = []
 VideoEncoderBitrateMode = []
 VideoEncoderConfig = []
 VideoEncoderEncodeOptions = []
@@ -2577,18 +1576,15 @@ VideoFrameMetadata = []
 VideoMatrixCoefficients = []
 VideoPixelFormat = []
 VideoPlaybackQuality = []
-VideoStreamTrack = [
-    "EventTarget",
-    "MediaStreamTrack",
-]
+VideoStreamTrack = []
 VideoTrack = []
-VideoTrackList = ["EventTarget"]
+VideoTrackList = []
 VideoTransferCharacteristics = []
 ViewTransition = []
 VisibilityState = []
-VisualViewport = ["EventTarget"]
+VisualViewport = []
 VoidCallback = []
-VrDisplay = ["EventTarget"]
+VrDisplay = []
 VrDisplayCapabilities = []
 VrEye = []
 VrEyeParameters = []
@@ -2601,25 +1597,19 @@ VrPose = []
 VrServiceTest = []
 VrStageParameters = []
 VrSubmitFrameResult = []
-VttCue = [
-    "EventTarget",
-    "TextTrackCue",
-]
+VttCue = []
 VttRegion = []
 WakeLock = []
-WakeLockSentinel = ["EventTarget"]
+WakeLockSentinel = []
 WakeLockType = []
 WatchAdvertisementsOptions = []
-WaveShaperNode = [
-    "AudioNode",
-    "EventTarget",
-]
+WaveShaperNode = []
 WaveShaperOptions = []
 WebGl2RenderingContext = []
 WebGlActiveInfo = []
 WebGlBuffer = []
 WebGlContextAttributes = []
-WebGlContextEvent = ["Event"]
+WebGlContextEvent = []
 WebGlContextEventInit = []
 WebGlFramebuffer = []
 WebGlPowerPreference = []
@@ -2635,11 +1625,8 @@ WebGlTexture = []
 WebGlTransformFeedback = []
 WebGlUniformLocation = []
 WebGlVertexArrayObject = []
-WebKitCssMatrix = [
-    "DomMatrix",
-    "DomMatrixReadOnly",
-]
-WebSocket = ["EventTarget"]
+WebKitCssMatrix = []
+WebSocket = []
 WebSocketDict = []
 WebSocketElement = []
 WebTransport = []
@@ -2648,15 +1635,15 @@ WebTransportCloseInfo = []
 WebTransportCongestionControl = []
 WebTransportDatagramDuplexStream = []
 WebTransportDatagramStats = []
-WebTransportError = ["DomException"]
+WebTransportError = []
 WebTransportErrorOptions = []
 WebTransportErrorSource = []
 WebTransportHash = []
 WebTransportOptions = []
-WebTransportReceiveStream = ["ReadableStream"]
+WebTransportReceiveStream = []
 WebTransportReceiveStreamStats = []
 WebTransportReliabilityMode = []
-WebTransportSendStream = ["WritableStream"]
+WebTransportSendStream = []
 WebTransportSendStreamOptions = []
 WebTransportSendStreamStats = []
 WebTransportStats = []
@@ -2676,18 +1663,14 @@ WebglLoseContext = []
 WebglMultiDraw = []
 WellKnownDirectory = []
 WgslLanguageFeatures = []
-WheelEvent = [
-    "Event",
-    "MouseEvent",
-    "UiEvent",
-]
+WheelEvent = []
 WheelEventInit = []
 WidevineCdmManifest = []
-Window = ["EventTarget"]
-WindowClient = ["Client"]
-Worker = ["EventTarget"]
-WorkerDebuggerGlobalScope = ["EventTarget"]
-WorkerGlobalScope = ["EventTarget"]
+Window = []
+WindowClient = []
+Worker = []
+WorkerDebuggerGlobalScope = []
+WorkerGlobalScope = []
 WorkerLocation = []
 WorkerNavigator = []
 WorkerOptions = []
@@ -2703,27 +1686,13 @@ WriteParams = []
 XPathExpression = []
 XPathNsResolver = []
 XPathResult = []
-XmlDocument = [
-    "Document",
-    "EventTarget",
-    "Node",
-]
-XmlHttpRequest = [
-    "EventTarget",
-    "XmlHttpRequestEventTarget",
-]
-XmlHttpRequestEventTarget = ["EventTarget"]
+XmlDocument = []
+XmlHttpRequest = []
+XmlHttpRequestEventTarget = []
 XmlHttpRequestResponseType = []
-XmlHttpRequestUpload = [
-    "EventTarget",
-    "XmlHttpRequestEventTarget",
-]
+XmlHttpRequestUpload = []
 XmlSerializer = []
-XrBoundedReferenceSpace = [
-    "EventTarget",
-    "XrReferenceSpace",
-    "XrSpace",
-]
+XrBoundedReferenceSpace = []
 XrEye = []
 XrFrame = []
 XrHand = []
@@ -2731,77 +1700,49 @@ XrHandJoint = []
 XrHandedness = []
 XrInputSource = []
 XrInputSourceArray = []
-XrInputSourceEvent = ["Event"]
+XrInputSourceEvent = []
 XrInputSourceEventInit = []
-XrInputSourcesChangeEvent = ["Event"]
+XrInputSourcesChangeEvent = []
 XrInputSourcesChangeEventInit = []
-XrJointPose = ["XrPose"]
-XrJointSpace = [
-    "EventTarget",
-    "XrSpace",
-]
-XrLayer = ["EventTarget"]
+XrJointPose = []
+XrJointSpace = []
+XrLayer = []
 XrPermissionDescriptor = []
-XrPermissionStatus = [
-    "EventTarget",
-    "PermissionStatus",
-]
+XrPermissionStatus = []
 XrPose = []
-XrReferenceSpace = [
-    "EventTarget",
-    "XrSpace",
-]
-XrReferenceSpaceEvent = ["Event"]
+XrReferenceSpace = []
+XrReferenceSpaceEvent = []
 XrReferenceSpaceEventInit = []
 XrReferenceSpaceType = []
 XrRenderState = []
 XrRenderStateInit = []
 XrRigidTransform = []
-XrSession = ["EventTarget"]
-XrSessionEvent = ["Event"]
+XrSession = []
+XrSessionEvent = []
 XrSessionEventInit = []
 XrSessionInit = []
 XrSessionMode = []
 XrSessionSupportedPermissionDescriptor = []
-XrSpace = ["EventTarget"]
-XrSystem = ["EventTarget"]
+XrSpace = []
+XrSystem = []
 XrTargetRayMode = []
 XrView = []
-XrViewerPose = ["XrPose"]
+XrViewerPose = []
 XrViewport = []
 XrVisibilityState = []
-XrWebGlLayer = [
-    "EventTarget",
-    "XrLayer",
-]
+XrWebGlLayer = []
 XrWebGlLayerInit = []
 XsltProcessor = []
 console = []
 css = []
-default = ["std"]
+default = []
 gpu_buffer_usage = []
 gpu_color_write = []
 gpu_map_mode = []
 gpu_shader_stage = []
 gpu_texture_usage = []
-std = [
-    "wasm-bindgen/std",
-    "js-sys/std",
-]
-
+std = []
 [lib]
 name = "web_sys"
 test = false
 doctest = false
-
-[dependencies.js-sys]
-version = "=0.3.94"
-default-features = false
-
-[dependencies.wasm-bindgen]
-version = "=0.2.117"
-default-features = false
-
-[target.'cfg(target_arch = "wasm32")'.dev-dependencies.futures]
-version = "0.3"
-

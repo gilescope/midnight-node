@@ -43,6 +43,5 @@ repository = "https://github.com/katharostech/cfg_aliases"
 [badges.maintenance]
 status = "passively-maintained"
 
-
 [lib]
 path = "src/lib.rs"

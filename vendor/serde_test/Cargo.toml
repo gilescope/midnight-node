@@ -42,13 +42,3 @@ targets = ["x86_64-unknown-linux-gnu"]
 [lib]
 name = "serde_test"
 doc-scrape-examples = false
-
-[dependencies.serde]
-version = "1.0.69"
-
-[dev-dependencies.serde]
-version = "1"
-features = ["rc"]
-
-[dev-dependencies.serde_derive]
-version = "1"
