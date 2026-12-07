@@ -16,9 +16,9 @@ use super::{
 	CError, DBValue, Query, Result, Trie, TrieDB, TrieDBIterator, TrieDBKeyIterator, TrieHash,
 	TrieItem, TrieIterator, TrieKeyItem, TrieLayout,
 };
-use hash_db::{HashDBRef, Hasher};
+use hash_db::HashDBRef;
 
-use crate::{rstd::boxed::Box, triedb::TrieDBDoubleEndedIterator, MerkleValue, TrieDBBuilder};
+use crate::{rstd::boxed::Box, triedb::TrieDBDoubleEndedIterator, MerkleValue};
 
 /// A `Trie` implementation which hashes keys and uses a generic `HashDB` backing database.
 /// Additionaly it stores inserted hash-key mappings for later retrieval.

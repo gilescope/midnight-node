@@ -2,7 +2,7 @@ use std::fs::{File, OpenOptions};
 use std::hash::{Hash, Hasher};
 use std::io;
 use std::os::unix::fs::MetadataExt;
-use std::os::unix::io::{AsRawFd, FromRawFd, IntoRawFd, RawFd};
+use std::os::unix::io::{AsRawFd, IntoRawFd, RawFd};
 use std::path::Path;
 
 #[derive(Debug)]
@@ -64,12 +64,12 @@ impl Handle {
         })
     }
 
-    pub fn from_std(file: File) -> io::Result<Handle> { unreachable!() 
+    
 
 
 
 
-}
+
 
 
 

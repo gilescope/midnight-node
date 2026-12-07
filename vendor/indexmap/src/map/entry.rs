@@ -1,6 +1,6 @@
 use crate::inner::{Core, OccupiedEntry, VacantEntry};
 use crate::Bucket;
-use core::{fmt, mem};
+use core::fmt;
 
 /// Entry for an existing key-value pair in an [`IndexMap`][crate::IndexMap]
 /// or a vacant location to insert one.

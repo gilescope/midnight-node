@@ -34,8 +34,8 @@ use serde_json::value::RawValue;
 mod params_builder {
 	use serde::Serialize;
 
-	/// Initial number of bytes for a parameter length.
-	const PARAM_BYTES_CAPACITY: usize = 128;
+	
+
 
 	/// Generic parameter builder that serializes parameters to bytes.
 	/// This produces a JSON compatible String.
@@ -176,8 +176,8 @@ impl ToRpcParams for ArrayParams {
 }
 }
 
-/// Initial number of parameters in a batch request.
-const BATCH_PARAMS_NUM_CAPACITY: usize = 4;
+
+
 
 /// Error representing an empty batch request.
 #[derive(Debug, Clone, Copy, thiserror::Error)]

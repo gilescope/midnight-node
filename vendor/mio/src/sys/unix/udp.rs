@@ -2,7 +2,7 @@ use std::io;
 use std::mem;
 use std::net::{self, SocketAddr};
 #[cfg(not(target_os = "hermit"))]
-use std::os::fd::{AsRawFd, FromRawFd};
+use std::os::fd::FromRawFd;
 // TODO: once <https://github.com/rust-lang/rust/issues/126198> is fixed this
 // can use `std::os::fd` and be merged with the above.
 #[cfg(target_os = "hermit")]

@@ -1,10 +1,10 @@
 //! SHA-256
-use crate::consts::{H224, H256, STATE_LEN};
+use crate::consts::STATE_LEN;
 use block_buffer::BlockBuffer;
 use core::slice::from_ref;
-use digest::consts::{U28, U32, U64};
+use digest::consts::U64;
 use digest::generic_array::GenericArray;
-use digest::{BlockInput, FixedOutputDirty, Reset, Update};
+use digest::{BlockInput, Reset, Update};
 
 type BlockSize = U64;
 
@@ -33,12 +33,12 @@ impl Engine256 {
 
 }
 
-    fn finish(&mut self) { unreachable!() 
+    
 
 
 
 
-}
+
 
     fn reset(&mut self, h: &[u32; STATE_LEN]) { unreachable!() 
 

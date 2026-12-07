@@ -1,21 +1,21 @@
 //! Taproot Schnorr signing key.
 
-use super::{AUX_TAG, CHALLENGE_TAG, NONCE_TAG, Signature, VerifyingKey, tagged_hash};
+use super::VerifyingKey;
 use crate::{
-    AffinePoint, FieldBytes, NonZeroScalar, ProjectivePoint, PublicKey, Scalar, SecretKey,
+    FieldBytes, NonZeroScalar, SecretKey,
 };
 use core::fmt;
-use elliptic_curve::{
-    Generate,
-    ops::Reduce,
-    rand_core::{CryptoRng, TryCryptoRng},
-    subtle::ConditionallySelectable,
-    zeroize::{Zeroize, ZeroizeOnDrop},
-};
+use elliptic_curve::
+
+
+
+
+zeroize::ZeroizeOnDrop
+;
 use sha2::{Digest, Sha256};
 use signature::{
-    DigestSigner, Error, KeypairRef, MultipartSigner, RandomizedDigestSigner,
-    RandomizedMultipartSigner, RandomizedSigner, Result, Signer,
+    Error, KeypairRef
+, Result, Signer,
     digest::{Update, consts::U32},
     hazmat::{PrehashSigner, RandomizedPrehashSigner},
 };

@@ -1,12 +1,12 @@
 //! Autodetection for CPU intrinsics, with fallback to the "soft" backend when
 //! they are unavailable.
 
-use crate::{backend::soft, Key, Tag};
+use crate::{backend::soft, Key};
 use core::mem::ManuallyDrop;
 use universal_hash::{
     consts::U16,
     crypto_common::{BlockSizeUser, KeySizeUser},
-    KeyInit, Reset, UniversalHash,
+    KeyInit, Reset,
 };
 
 #[cfg(all(target_arch = "aarch64", polyval_armv8))]

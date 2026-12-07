@@ -1106,27 +1106,7 @@ impl ArgMatches {
         Ok(())
     }
 
-    #[inline]
-    #[cfg_attr(debug_assertions, track_caller)]
-    fn get_arg<'s>(&'s self, arg: &str) -> Option<&'s MatchedArg> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    #[inline]
-    #[cfg_attr(debug_assertions, track_caller)]
-    fn get_subcommand(&self, name: &str) -> Option<&SubCommand> { unreachable!() 
+    
 
 
 
@@ -1142,7 +1122,27 @@ impl ArgMatches {
 
 
 
-}
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

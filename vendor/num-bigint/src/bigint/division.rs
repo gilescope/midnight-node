@@ -1,12 +1,12 @@
 use super::CheckedUnsignedAbs::{Negative, Positive};
 use super::Sign::NoSign;
-use super::{BigInt, UnsignedAbs};
+use super::BigInt;
 
 use crate::{IsizePromotion, UsizePromotion};
 
 use core::ops::{Div, DivAssign, Rem, RemAssign};
 use num_integer::Integer;
-use num_traits::{CheckedDiv, CheckedEuclid, Euclid, Signed, ToPrimitive, Zero};
+use num_traits::{CheckedDiv, CheckedEuclid, Euclid, ToPrimitive};
 
 forward_all_binop_to_ref_ref!(impl Div for BigInt, div);
 

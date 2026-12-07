@@ -23,7 +23,7 @@ use sc_client_api::{BlockBackend, BlockchainEvents, FinalityNotifications};
 use sp_core::H256;
 use sp_runtime::traits::{BlakeTwo256, Block, Hash, Header, NumberFor, Saturating, Zero};
 use std::{
-	collections::{hash_map::Entry, HashMap, VecDeque},
+	collections::{HashMap, VecDeque},
 	pin::Pin,
 	sync::Arc,
 	task::{Context, Poll},

@@ -3,7 +3,7 @@ use bytes::{Bytes, BytesMut};
 use std::convert::TryFrom;
 use std::error::Error;
 use std::fmt::Write;
-use std::hash::{Hash, Hasher};
+use std::hash::Hasher;
 use std::str::FromStr;
 use std::{cmp, fmt, str};
 

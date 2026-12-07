@@ -81,7 +81,7 @@ pub trait ToHex {
 }
 
 const HEX_CHARS_LOWER: &[u8; 16] = b"0123456789abcdef";
-const HEX_CHARS_UPPER: &[u8; 16] = b"0123456789ABCDEF";
+
 
 struct BytesToHexChars<'a> {
     inner: ::core::slice::Iter<'a, u8>,

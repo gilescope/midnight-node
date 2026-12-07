@@ -1,7 +1,7 @@
 // Std
 use std::{
     ffi::{OsStr, OsString},
-    iter::{Cloned, Flatten},
+    iter::Flatten,
     slice::Iter,
 };
 

@@ -266,7 +266,7 @@ impl std::fmt::Display for Value {
 // `key1 = value1`
 pub(crate) const DEFAULT_VALUE_DECOR: (&str, &str) = (" ", "");
 // `{ key = value }`
-pub(crate) const DEFAULT_TRAILING_VALUE_DECOR: (&str, &str) = (" ", " ");
+
 // `[value1, value2]`
 pub(crate) const DEFAULT_LEADING_VALUE_DECOR: (&str, &str) = ("", "");
 

@@ -17,14 +17,14 @@
 
 //! Implementation of `fungible` traits for Balances pallet.
 use super::*;
-use frame_support::traits::{
-	tokens::{
+use frame_support::traits::
+tokens::{
 		Fortitude,
-		Preservation::{self, Preserve, Protect},
-		Provenance::{self, Minted},
-	},
-	AccountTouch,
-};
+		Preservation::{self},
+		Provenance::{self},
+	}
+
+;
 
 impl<T: Config<I>, I: 'static> fungible::Inspect<T::AccountId> for Pallet<T, I> {
 	type Balance = T::Balance;

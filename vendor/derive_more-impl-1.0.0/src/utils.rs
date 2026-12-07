@@ -8,8 +8,8 @@ use quote::{format_ident, quote, ToTokens};
 use syn::{
     parse_quote, punctuated::Punctuated, spanned::Spanned, Attribute, Data,
     DeriveInput, Error, Field, Fields, FieldsNamed, FieldsUnnamed, GenericParam,
-    Generics, Ident, ImplGenerics, Index, Result, Token, Type, TypeGenerics,
-    TypeParamBound, Variant, WhereClause,
+    Generics, Ident, ImplGenerics, Result, Token, Type, TypeGenerics
+, Variant, WhereClause,
 };
 
 #[cfg(any(
@@ -39,7 +39,7 @@ pub(crate) use self::spanning::Spanning;
 pub struct DeterministicState;
 
 
-pub type HashMap<K, V> = std::collections::HashMap<K, V, DeterministicState>;
+
 pub type HashSet<K> = std::collections::HashSet<K, DeterministicState>;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
@@ -354,7 +354,7 @@ impl FullMetaInfo {
 mod either {
     use proc_macro2::TokenStream;
     use quote::ToTokens;
-    use syn::parse::{discouraged::Speculative as _, Parse, ParseStream};
+    use syn::parse::{Parse, ParseStream};
 
     /// Either [`Left`] or [`Right`].
     ///

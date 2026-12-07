@@ -4,7 +4,7 @@ use quote::ToTokens;
 use std::mem;
 use syn::punctuated::Punctuated;
 use syn::{
-    DeriveInput, Macro
+    DeriveInput
 , TypePath,
 };
 

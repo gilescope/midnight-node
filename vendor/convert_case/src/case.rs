@@ -1,4 +1,4 @@
-use crate::boundary::{self, Boundary};
+use crate::boundary::Boundary;
 use crate::pattern::Pattern;
 
 use alloc::string::String;

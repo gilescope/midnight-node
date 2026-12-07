@@ -1,7 +1,7 @@
 //! Collectors collect and record trace data.
 use crate::{span, Dispatch, Event, LevelFilter, Metadata};
 
-use alloc::{boxed::Box, sync::Arc};
+use alloc::boxed::Box;
 use core::any::{Any, TypeId};
 
 /// Trait representing the functions required to collect trace data.

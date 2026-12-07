@@ -20,26 +20,26 @@ use mutagen::mutate;
 
 use crate::error::write_err;
 
-/// Logarithm table of each bech32 element, as a power of alpha = Z.
-///
-/// Includes Q as 0 but this is false; you need to exclude Q because it has no discrete log. If we
-/// could have a 1-indexed array that would panic on a 0 index that would be better.
-#[rustfmt::skip]
-const LOG: [isize; 32] = [
-     0,  0,  1, 14,  2, 28, 15, 22,
-     3,  5, 29, 26, 16,  7, 23, 11,
-     4, 25,  6, 10, 30, 13, 27, 21,
-    17, 18,  8, 19, 24,  9, 12, 20,
-];
 
-/// Mapping of powers of 2 to the numeric value of the element.
-#[rustfmt::skip]
-const LOG_INV: [u8; 31] = [
-     1,  2,  4,  8, 16,  9, 18, 13,
-    26, 29, 19, 15, 30, 21,  3,  6,
-    12, 24, 25, 27, 31, 23,  7, 14,
-    28, 17, 11, 22,  5, 10, 20,
-];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Mapping from numeric value to bech32 character.
 #[rustfmt::skip]

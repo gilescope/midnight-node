@@ -1519,4 +1519,4 @@ fn seek(stream: &mut Stream<'_>, offset: isize) {
     }
 }
 
-const UNQUOTED_STRING: &str = "unquoted string";
+

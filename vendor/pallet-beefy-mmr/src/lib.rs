@@ -36,8 +36,8 @@
 extern crate alloc;
 
 use sp_runtime::{
-	generic::OpaqueDigestItemId,
-	traits::{Convert, Header, Member},
+	
+traits::{Convert, Header, Member},
 	SaturatedConversion,
 };
 
@@ -45,15 +45,15 @@ use alloc::vec::Vec;
 use codec::Decode;
 use pallet_mmr::{primitives::AncestryProof, LeafDataProvider, NodesUtils, ParentNumberAndHash};
 use sp_consensus_beefy::{
-	known_payloads,
-	mmr::{BeefyAuthoritySet, BeefyDataProvider, BeefyNextAuthoritySet, MmrLeaf, MmrLeafVersion},
+	
+mmr::{BeefyAuthoritySet, BeefyDataProvider, BeefyNextAuthoritySet, MmrLeaf, MmrLeafVersion},
 	AncestryHelper, AncestryHelperWeightInfo, Commitment, ConsensusLog,
 	ValidatorSet as BeefyValidatorSet,
 };
 
 #[cfg(any(feature = "try-runtime", test))]
 use frame_support::ensure;
-use frame_support::{crypto::ecdsa::ECDSAExt, pallet_prelude::Weight, traits::Get};
+use frame_support::{pallet_prelude::Weight, traits::Get};
 use frame_system::pallet_prelude::{BlockNumberFor, HeaderFor};
 
 pub use pallet::*;

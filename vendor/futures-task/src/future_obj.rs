@@ -1,10 +1,10 @@
 use core::{
     fmt,
     future::Future,
-    marker::PhantomData,
-    mem,
-    pin::Pin,
-    task::{Context, Poll},
+    marker::PhantomData
+,
+    pin::Pin
+,
 };
 
 /// A custom trait object for polling futures, roughly akin to

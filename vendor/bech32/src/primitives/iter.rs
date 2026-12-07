@@ -30,7 +30,7 @@
 //! # assert!(data.iter().copied().eq(byte_iter));
 //! ```
 
-use crate::primitives::checksum::{self, Checksum, PackedFe32};
+use crate::primitives::checksum::{self, Checksum};
 use crate::primitives::encode::Encoder;
 use crate::primitives::gf32::Fe32;
 use crate::primitives::hrp::Hrp;

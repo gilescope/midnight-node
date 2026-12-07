@@ -1,6 +1,6 @@
 use std::convert::TryFrom;
 use std::str::FromStr;
-use std::{cmp, fmt, hash, str};
+use std::{cmp, fmt, str};
 
 use bytes::Bytes;
 

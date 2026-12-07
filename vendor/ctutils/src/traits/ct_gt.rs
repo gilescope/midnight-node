@@ -1,8 +1,8 @@
 use crate::{Choice, CtLt};
-use core::{
-    cmp,
-    num::{NonZeroU8, NonZeroU16, NonZeroU32, NonZeroU64, NonZeroU128, NonZeroUsize},
-};
+use core::
+
+num::{NonZeroU8, NonZeroU16, NonZeroU32, NonZeroU64, NonZeroU128, NonZeroUsize}
+;
 
 /// Constant time greater than.
 pub trait CtGt {

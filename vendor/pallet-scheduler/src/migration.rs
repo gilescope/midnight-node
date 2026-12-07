@@ -23,8 +23,8 @@ use frame_support::traits::OnRuntimeUpgrade;
 #[cfg(feature = "try-runtime")]
 use sp_runtime::TryRuntimeError;
 
-/// The log target.
-const TARGET: &'static str = "runtime::scheduler::migration";
+
+
 
 pub mod v1 {
 	use super::*;

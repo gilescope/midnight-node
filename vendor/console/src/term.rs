@@ -1,5 +1,5 @@
 use alloc::sync::Arc;
-use core::fmt::{Debug, Display};
+use core::fmt::Debug;
 use std::io::{self, Read, Write};
 #[cfg(any(unix, all(target_os = "wasi", target_env = "p1")))]
 use std::os::fd::{AsRawFd, RawFd};
@@ -7,7 +7,7 @@ use std::os::fd::{AsRawFd, RawFd};
 use std::os::windows::io::{AsRawHandle, RawHandle};
 use std::sync::{Mutex, RwLock};
 
-use crate::{kb::Key, utils::Style};
+use crate::utils::Style;
 
 #[cfg(unix)]
 trait TermWrite: Write + Debug + AsRawFd + Send {}

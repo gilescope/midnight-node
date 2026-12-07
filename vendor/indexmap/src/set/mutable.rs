@@ -1,4 +1,4 @@
-use core::hash::{BuildHasher, Hash};
+use core::hash::Hash;
 
 use super::{Equivalent, IndexSet};
 use crate::map::MutableKeys;

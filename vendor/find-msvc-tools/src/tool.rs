@@ -1,7 +1,7 @@
 use std::{
     ffi::OsString,
-    path::{Path, PathBuf},
-    process::Command,
+    path::{Path, PathBuf}
+,
 };
 
 /// `Tool` found by `find-msvc-tools`

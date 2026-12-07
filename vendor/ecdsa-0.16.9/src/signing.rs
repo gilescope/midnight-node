@@ -1,9 +1,9 @@
 //! ECDSA signing: producing signatures using a [`SigningKey`].
 
 use crate::{
-    ecdsa_oid_for_digest,
-    hazmat::{bits2field, DigestPrimitive, SignPrimitive},
-    Error, Result, Signature, SignatureSize, SignatureWithOid,
+    
+hazmat::{DigestPrimitive, SignPrimitive},
+    Error, Result, Signature, SignatureSize,
 };
 use core::fmt::{self, Debug};
 use digest::{const_oid::AssociatedOid, Digest, FixedOutput};
@@ -43,7 +43,7 @@ use crate::elliptic_curve::{
 };
 
 #[cfg(feature = "verifying")]
-use {crate::VerifyingKey, elliptic_curve::PublicKey, signature::KeypairRef};
+use {crate::VerifyingKey, signature::KeypairRef};
 
 /// ECDSA secret key used for signing. Generic over prime order elliptic curves
 /// (e.g. NIST P-curves)

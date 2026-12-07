@@ -20,7 +20,7 @@
 //! assert_eq!("e69c7d2c42a5ac14948772231c68c552", &hash.to_hex());
 //! ```
 
-use crate::guts::{Finalize, Implementation, Job, LastNode, Stride};
+use crate::guts::Implementation;
 use crate::many;
 use crate::Count;
 use crate::Hash;

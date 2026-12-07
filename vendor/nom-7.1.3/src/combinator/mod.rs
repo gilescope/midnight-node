@@ -12,9 +12,9 @@ use crate::lib::std::convert::Into;
 #[cfg(feature = "std")]
 use crate::lib::std::fmt::Debug;
 use crate::lib::std::mem::transmute;
-use crate::lib::std::ops::{Range, RangeFrom, RangeTo};
+use crate::lib::std::ops::RangeTo;
 use crate::traits::{AsChar, InputIter, InputLength, InputTakeAtPosition, ParseTo};
-use crate::traits::{Compare, CompareResult, Offset, Slice};
+use crate::traits::{Compare, Offset, Slice};
 
 #[cfg(test)]
 mod tests;

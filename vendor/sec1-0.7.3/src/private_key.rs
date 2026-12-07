@@ -8,8 +8,8 @@
 use crate::{EcParameters, Error, Result};
 use core::fmt;
 use der::{
-    asn1::{BitStringRef, ContextSpecific, ContextSpecificRef, OctetStringRef},
-    Decode, DecodeValue, Encode, EncodeValue, Header, Length, Reader, Sequence, Tag, TagMode,
+    
+DecodeValue, EncodeValue, Header, Length, Reader, Sequence,
     TagNumber, Writer,
 };
 
@@ -19,22 +19,22 @@ use der::SecretDocument;
 #[cfg(feature = "pem")]
 use der::pem::PemLabel;
 
-/// `ECPrivateKey` version.
-///
-/// From [RFC5913 Section 3]:
-/// > version specifies the syntax version number of the elliptic curve
-/// > private key structure.  For this version of the document, it SHALL
-/// > be set to ecPrivkeyVer1, which is of type INTEGER and whose value
-/// > is one (1).
-///
-/// [RFC5915 Section 3]: https://datatracker.ietf.org/doc/html/rfc5915#section-3
-const VERSION: u8 = 1;
 
-/// Context-specific tag number for the elliptic curve parameters.
-const EC_PARAMETERS_TAG: TagNumber = TagNumber::new(0);
 
-/// Context-specific tag number for the public key.
-const PUBLIC_KEY_TAG: TagNumber = TagNumber::new(1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// SEC1 elliptic curve private key.
 ///

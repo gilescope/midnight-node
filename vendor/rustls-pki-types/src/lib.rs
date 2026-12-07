@@ -272,7 +272,7 @@ impl<'a> TryFrom<&'a [u8]> for PrivateKeyDer<'a> {
 }
 }
 
-static INVALID_KEY_DER_ERR: &str = "unknown or invalid key format";
+
 
 #[cfg(feature = "alloc")]
 impl TryFrom<Vec<u8>> for PrivateKeyDer<'_> {

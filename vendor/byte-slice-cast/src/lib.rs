@@ -138,11 +138,6 @@ impl StdError for Error {
 }
 }
 
-fn check_alignment<T, U>(data: &T) -> Result<usize, Error>
-where
-    U: TypeName,
-    T: AsRef<[u8]> + ?Sized,
-{ unreachable!() 
 
 
 
@@ -153,7 +148,12 @@ where
 
 
 
-}
+
+
+
+
+
+
 
 
 fn check_constraints<U>(data: &[u8]) -> Result<usize, Error>

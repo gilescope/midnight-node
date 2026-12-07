@@ -18,9 +18,9 @@
 use codec::{Compact, Decode, Encode};
 use derive_where::derive_where;
 use scale_info::{
-	form::{Form, MetaForm, PortableForm},
+	form::{Form, MetaForm},
 	prelude::{collections::BTreeMap, vec::Vec},
-	IntoPortable, Registry,
+	IntoPortable,
 };
 
 /// The intermediate representation for the runtime metadata.

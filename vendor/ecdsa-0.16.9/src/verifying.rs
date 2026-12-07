@@ -1,7 +1,7 @@
 //! ECDSA verifying: checking signatures are authentic using a [`VerifyingKey`].
 
 use crate::{
-    hazmat::{bits2field, DigestPrimitive, VerifyPrimitive},
+    hazmat::{DigestPrimitive, VerifyPrimitive},
     Error, Result, Signature, SignatureSize,
 };
 use core::{cmp::Ordering, fmt::Debug};

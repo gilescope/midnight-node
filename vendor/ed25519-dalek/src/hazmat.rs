@@ -15,7 +15,7 @@
 
 use core::fmt::Debug;
 
-use crate::{InternalError, SignatureError};
+use crate::SignatureError;
 
 use curve25519_dalek::scalar::{clamp_integer, Scalar};
 

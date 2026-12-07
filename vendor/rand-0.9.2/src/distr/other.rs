@@ -16,7 +16,7 @@ use core::num::Wrapping;
 
 #[cfg(feature = "alloc")]
 use crate::distr::SampleString;
-use crate::distr::{Distribution, StandardUniform, Uniform};
+use crate::distr::{Distribution, StandardUniform};
 use crate::Rng;
 
 #[cfg(feature = "simd_support")]

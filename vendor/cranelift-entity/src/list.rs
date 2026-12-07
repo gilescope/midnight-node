@@ -105,9 +105,9 @@ impl<T: EntityRef + ReservedValue> Default for ListPool<T> {
 }
 }
 
-/// Lists are allocated in sizes that are powers of two, starting from 4.
-/// Each power of two is assigned a size class number, so the size is `4 << SizeClass`.
-type SizeClass = u8;
+
+
+
 
 
 

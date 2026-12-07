@@ -28,16 +28,16 @@
 
 use super::helpers::MethodSink;
 use super::{MethodResponse, MethodsError, ResponsePayload};
-use crate::server::error::{DisconnectError, PendingSubscriptionAcceptError, SendTimeoutError, TrySendError};
+use crate::server::error::{DisconnectError, PendingSubscriptionAcceptError};
 use crate::server::rpc_module::ConnectionId;
 use crate::server::LOG_TARGET;
 use crate::{error::StringError, traits::IdProvider};
 use jsonrpsee_types::SubscriptionPayload;
-use jsonrpsee_types::{response::SubscriptionError, ErrorObjectOwned, Id, SubscriptionId, SubscriptionResponse};
+use jsonrpsee_types::{ErrorObjectOwned, Id, SubscriptionId, SubscriptionResponse};
 use parking_lot::Mutex;
 use rustc_hash::FxHashMap;
 use serde::{de::DeserializeOwned, Serialize};
-use std::{sync::Arc, time::Duration};
+use std::sync::Arc;
 use tokio::sync::{mpsc, oneshot, OwnedSemaphorePermit, Semaphore};
 
 /// Type-alias for subscribers.

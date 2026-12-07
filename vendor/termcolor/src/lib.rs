@@ -123,7 +123,7 @@ use std::error;
 use std::fmt;
 use std::io::{self, Write};
 use std::str::FromStr;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::AtomicBool;
 #[cfg(windows)]
 use std::sync::{Mutex, MutexGuard};
 

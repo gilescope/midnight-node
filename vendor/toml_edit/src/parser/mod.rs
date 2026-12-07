@@ -35,10 +35,6 @@ pub(crate) fn parse_document<'s>(
     doc
 }
 
-pub(crate) fn parse_key(
-    source: toml_parser::Source<'_>,
-    errors: &mut dyn prelude::ErrorSink,
-) -> crate::Key { unreachable!() 
 
 
 
@@ -62,13 +58,6 @@ pub(crate) fn parse_key(
 
 
 
-}
-
-
-pub(crate) fn parse_value(
-    source: toml_parser::Source<'_>,
-    errors: &mut dyn prelude::ErrorSink,
-) -> crate::Value { unreachable!() 
 
 
 
@@ -84,7 +73,18 @@ pub(crate) fn parse_value(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(not(feature = "unbounded"))]
 const LIMIT: u32 = 80;

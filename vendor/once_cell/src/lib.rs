@@ -393,7 +393,7 @@ mod imp;
 pub mod unsync {
     use core::{
         cell::{Cell, UnsafeCell},
-        fmt, mem,
+        fmt,
         ops::{Deref, DerefMut},
         panic::{RefUnwindSafe, UnwindSafe},
     };
@@ -689,7 +689,7 @@ pub mod unsync {
 pub mod sync {
     use core::{
         cell::Cell,
-        fmt, mem,
+        fmt,
         ops::{Deref, DerefMut},
         panic::RefUnwindSafe,
     };

@@ -1,10 +1,10 @@
 //! SHA-512
-use crate::consts::{H384, H512, H512_TRUNC_224, H512_TRUNC_256, STATE_LEN};
+use crate::consts::STATE_LEN;
 use block_buffer::BlockBuffer;
 use core::slice::from_ref;
-use digest::consts::{U128, U28, U32, U48, U64};
+use digest::consts::U128;
 use digest::generic_array::GenericArray;
-use digest::{BlockInput, FixedOutputDirty, Reset, Update};
+use digest::{BlockInput, Reset, Update};
 
 type BlockSize = U128;
 
@@ -32,11 +32,11 @@ impl Engine512 {
 
 }
 
-    fn finish(&mut self) { unreachable!() 
+    
 
 
 
-}
+
 
     fn reset(&mut self, h: &[u64; STATE_LEN]) { unreachable!() 
 

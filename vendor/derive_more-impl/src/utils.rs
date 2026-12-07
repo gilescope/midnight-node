@@ -8,8 +8,8 @@ use quote::{format_ident, quote, ToTokens};
 use syn::{
     parse_quote, punctuated::Punctuated, spanned::Spanned, Attribute, Data,
     DeriveInput, Error, Field, Fields, FieldsNamed, FieldsUnnamed, GenericParam,
-    Generics, Ident, Index, Result, Token, Type, TypeGenerics, TypeParamBound, Variant,
-    WhereClause,
+    Generics, Ident, Result, Token, Type, TypeGenerics, Variant
+,
 };
 
 #[cfg(any(

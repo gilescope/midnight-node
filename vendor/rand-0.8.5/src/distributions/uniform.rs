@@ -733,10 +733,10 @@ pub struct UniformChar {
     sampler: UniformInt<u32>,
 }
 
-/// UTF-16 surrogate range start
-const CHAR_SURROGATE_START: u32 = 0xD800;
-/// UTF-16 surrogate range size
-const CHAR_SURROGATE_LEN: u32 = 0xE000 - CHAR_SURROGATE_START;
+
+
+
+
 
 
 impl UniformSampler for UniformChar {

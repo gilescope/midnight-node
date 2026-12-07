@@ -4,7 +4,7 @@ use futures_sink::Sink;
 use std::io;
 use std::pin::Pin;
 use std::task::{Context, Poll};
-use tokio::io::{AsyncBufRead, AsyncRead, ReadBuf};
+use tokio::io::{AsyncBufRead, AsyncRead};
 
 /// Convert a [`Stream`] of byte chunks into an [`AsyncRead`].
 ///

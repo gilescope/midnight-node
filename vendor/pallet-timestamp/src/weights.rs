@@ -67,7 +67,7 @@
 #![allow(missing_docs)]
 #![allow(dead_code)]
 
-use frame_support::{traits::Get, weights::{Weight, constants::RocksDbWeight}};
+use frame_support::weights::Weight;
 use core::marker::PhantomData;
 
 /// Weight functions needed for `pallet_timestamp`.

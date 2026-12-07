@@ -921,10 +921,10 @@ enum IndicesIter<'a> {
 
 
 
-#[inline(always)]
-fn strip_pos((_, w): (usize, &str)) -> &str {
-    w
-}
+
+
+
+
 
 
 

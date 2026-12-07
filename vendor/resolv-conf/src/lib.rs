@@ -831,8 +831,8 @@ enum LastSearch {
     Search,
 }
 
-const NAMESERVER_LIMIT: usize = 3;
-const SEARCH_LIMIT: usize = 6;
+
+
 
 #[cfg(test)]
 mod test {

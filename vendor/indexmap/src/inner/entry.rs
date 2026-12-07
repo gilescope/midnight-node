@@ -1,4 +1,4 @@
-use super::{equivalent, get_hash, Bucket, Core};
+use super::{equivalent, Bucket, Core};
 use crate::map::{Entry, IndexedEntry};
 use crate::HashValue;
 use core::cmp::Ordering;

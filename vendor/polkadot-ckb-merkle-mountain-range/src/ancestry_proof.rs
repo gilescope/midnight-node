@@ -6,7 +6,7 @@ use crate::helper::{
 pub use crate::mmr::bagging_peaks_hashes;
 use crate::mmr::take_while_vec;
 use crate::vec::Vec;
-use crate::{Error, Merge, Result};
+use crate::Merge;
 use core::fmt::Debug;
 use core::marker::PhantomData;
 use itertools::Itertools;

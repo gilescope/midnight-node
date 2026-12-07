@@ -2,10 +2,10 @@ use crate::codec::decoder::Decoder;
 use crate::codec::encoder::Encoder;
 
 use bytes::{Buf, BufMut, Bytes, BytesMut};
-use std::{cmp, fmt, io, str};
+use std::{fmt, io, str};
 
-const DEFAULT_SEEK_DELIMITERS: &[u8] = b",;\n\r";
-const DEFAULT_SEQUENCE_WRITER: &[u8] = b",";
+
+
 /// A simple [`Decoder`] and [`Encoder`] implementation that splits up data into chunks based on any character in the given delimiter string.
 ///
 /// [`Decoder`]: crate::codec::Decoder

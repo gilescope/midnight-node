@@ -1,6 +1,6 @@
 #![allow(unsafe_code)]
 
-use super::{Bucket, Core};
+use super::Core;
 use crate::util::simplify_range;
 
 use core::ops::RangeBounds;

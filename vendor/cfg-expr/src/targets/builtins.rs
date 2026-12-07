@@ -10,7 +10,7 @@
 
 use super::*;
 
-pub(crate) const RUSTC_VERSION: &str = "1.77.2";
+
 
 pub const ALL_BUILTINS: &[TargetInfo] = &[
     TargetInfo {

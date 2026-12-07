@@ -13,19 +13,19 @@ use {
 use {
     crate::{hazmat::VerifyPrimitive, VerifyingKey},
     elliptic_curve::{
-        bigint::CheckedAdd,
-        ops::{LinearCombination, Reduce},
-        point::DecompressPoint,
+        
+
+point::DecompressPoint,
         sec1::{self, FromEncodedPoint, ToEncodedPoint},
-        AffinePoint, FieldBytesEncoding, FieldBytesSize, Group, PrimeField, ProjectivePoint,
-    },
-    signature::hazmat::PrehashVerifier,
+        AffinePoint, FieldBytesSize,
+    }
+,
 };
 
 #[cfg(any(feature = "signing", feature = "verifying"))]
 use {
     crate::{
-        hazmat::{bits2field, DigestPrimitive},
+        hazmat::DigestPrimitive,
         Signature, SignatureSize,
     },
     elliptic_curve::{

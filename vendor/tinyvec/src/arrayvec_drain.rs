@@ -1,7 +1,7 @@
 use super::*;
 
 use core::{
-  ops::{Bound, RangeBounds},
+  ops::RangeBounds,
   slice,
 };
 

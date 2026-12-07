@@ -35,8 +35,8 @@ use crate::id_providers::RandomIntegerIdProvider;
 use crate::server::helpers::MethodSink;
 use crate::server::method_response::MethodResponse;
 use crate::server::subscription::{
-	sub_message_to_json, BoundedSubscriptions, IntoSubscriptionCloseResponse, PendingSubscriptionSink,
-	SubNotifResultOrError, Subscribers, Subscription, SubscriptionCloseResponse, SubscriptionKey, SubscriptionPermit,
+	sub_message_to_json, IntoSubscriptionCloseResponse, PendingSubscriptionSink,
+	SubNotifResultOrError, Subscribers, Subscription, SubscriptionCloseResponse, SubscriptionKey,
 	SubscriptionState,
 };
 use crate::server::{ResponsePayload, LOG_TARGET};
@@ -45,7 +45,7 @@ use futures_util::{future::BoxFuture, FutureExt};
 use http::Extensions;
 use jsonrpsee_types::error::{ErrorCode, ErrorObject};
 use jsonrpsee_types::{
-	ErrorObjectOwned, Id, Params, Request, Response, ResponseSuccess, SubscriptionId as RpcSubscriptionId,
+	ErrorObjectOwned, Id, Params, SubscriptionId as RpcSubscriptionId,
 };
 use rustc_hash::FxHashMap;
 use serde::de::DeserializeOwned;

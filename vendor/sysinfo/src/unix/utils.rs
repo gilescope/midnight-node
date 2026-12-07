@@ -5,12 +5,6 @@ pub(crate) fn cstr_to_rust(c: *const libc::c_char) -> Option<String> { unreachab
 
 }
 
-#[cfg(any(feature = "disk", feature = "system", feature = "user"))]
-#[allow(dead_code)]
-pub(crate) fn cstr_to_rust_with_size(
-    c: *const libc::c_char,
-    size: Option<usize>,
-) -> Option<String> { unreachable!() 
 
 
 
@@ -33,7 +27,13 @@ pub(crate) fn cstr_to_rust_with_size(
 
 
 
-}
+
+
+
+
+
+
+
 
 
 

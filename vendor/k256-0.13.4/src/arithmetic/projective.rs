@@ -2,8 +2,8 @@
 
 #![allow(clippy::op_ref)]
 
-use super::{AffinePoint, FieldElement, Scalar, CURVE_EQUATION_B_SINGLE};
-use crate::{CompressedPoint, EncodedPoint, PublicKey, Secp256k1};
+use super::{AffinePoint, FieldElement, Scalar};
+use crate::{CompressedPoint, PublicKey};
 use core::{
     iter::Sum,
     ops::{Add, AddAssign, Neg, Sub, SubAssign},
@@ -12,11 +12,11 @@ use elliptic_curve::ops::BatchInvert;
 use elliptic_curve::{
     group::{
         ff::Field,
-        prime::{PrimeCurve, PrimeCurveAffine, PrimeGroup},
+        prime::{PrimeCurve, PrimeGroup},
         Curve, Group, GroupEncoding,
     },
-    rand_core::RngCore,
-    sec1::{FromEncodedPoint, ToEncodedPoint},
+    rand_core::RngCore
+,
     subtle::{Choice, ConditionallySelectable, ConstantTimeEq, CtOption},
     zeroize::DefaultIsZeroes,
     BatchNormalize, Error, Result,

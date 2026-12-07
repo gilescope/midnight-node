@@ -1,7 +1,7 @@
 #![allow(clippy::unusual_byte_groupings)]
 
 use crate::{ARRAY, BREAK, BYTES, MAP, SIMPLE, TAGGED, TEXT, SIGNED, UNSIGNED};
-use crate::data::{Int, Tag, Type};
+use crate::data::{Tag, Type};
 use crate::decode::{Decode, Error};
 use core::{marker, str};
 
@@ -473,21 +473,21 @@ impl<'b> Decoder<'b> {
 
 }
 
-    /// Consume and return the byte at the current position.
-    fn read(&mut self) -> Result<u8, Error> { unreachable!() 
+    
 
 
 
 
 
-}
-
-    /// Peek to the next byte.
-    fn peek(&self) -> Result<u8, Error> { unreachable!() 
 
 
 
-}
+    
+
+
+
+
+
 
 
 

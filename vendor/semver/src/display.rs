@@ -1,4 +1,4 @@
-use crate::{BuildMetadata, Comparator, Op, Prerelease, Version, VersionReq};
+use crate::{BuildMetadata, Comparator, Prerelease, Version, VersionReq};
 use core::fmt::{self, Alignment, Debug, Display, Write};
 
 impl Display for Version {

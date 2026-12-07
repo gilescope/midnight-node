@@ -36,9 +36,9 @@ impl<'a> HexToBytesIter<HexDigitsIter<'a>> {
 
 }
 
-    pub(crate) fn new_unchecked(s: &'a str) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl<T: Iterator<Item = [u8; 2]>> HexToBytesIter<T> {
@@ -118,8 +118,8 @@ pub struct HexDigitsIter<'a> {
 }
 
 impl<'a> HexDigitsIter<'a> {
-    #[inline]
-    fn new_unchecked(digits: &'a [u8]) -> Self { Self { iter: digits.chunks_exact(2) } }
+    
+
 }
 
 impl<'a> Iterator for HexDigitsIter<'a> {

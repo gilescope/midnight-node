@@ -15,12 +15,12 @@ pub struct Str {
 }
 
 impl Str {
-    #[cfg(feature = "string")]
-    pub(crate) fn from_string(name: String) -> Self { unreachable!() 
+    
 
 
 
-}
+
+
 
     #[cfg(feature = "string")]
     pub(crate) fn from_ref(name: &str) -> Self { unreachable!() 
@@ -243,9 +243,9 @@ pub(crate) mod inner {
     }
 
     impl Inner {
-        pub(crate) fn from_string(name: String) -> Self { unreachable!() 
+        
 
-}
+
 
         pub(crate) fn from_ref(name: &str) -> Self { unreachable!() 
 

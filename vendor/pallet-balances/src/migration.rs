@@ -15,11 +15,11 @@
 // limitations under the License.
 
 use super::*;
-use frame_support::{
-	pallet_prelude::*,
-	traits::{OnRuntimeUpgrade, PalletInfoAccess},
-	weights::Weight,
-};
+use frame_support::
+pallet_prelude::*
+
+
+;
 
 
 // NOTE: This must be used alongside the account whose balance is expected to be inactive.

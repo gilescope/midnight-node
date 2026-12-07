@@ -1,12 +1,12 @@
 //! Traits for encoding/decoding SPKI public keys.
 
-use crate::{AlgorithmIdentifier, Error, Result, SubjectPublicKeyInfoRef};
+use crate::{AlgorithmIdentifier, Result};
 use der::{EncodeValue, Tagged};
 
 #[cfg(feature = "alloc")]
 use {
     crate::AlgorithmIdentifierOwned,
-    der::{asn1::BitString, Any, Document},
+    der::{asn1::BitString, Document},
 };
 
 #[cfg(feature = "pem")]

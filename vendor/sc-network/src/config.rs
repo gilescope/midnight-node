@@ -42,7 +42,7 @@ use sc_network_types::{
 };
 
 use crate::{
-	service::{ensure_addresses_consistent_with_transport, traits::NetworkBackend},
+	service::traits::NetworkBackend,
 	webrtc,
 };
 use codec::Encode;

@@ -1,6 +1,6 @@
 use super::CheckedUnsignedAbs::{Negative, Positive};
 use super::Sign::{Minus, NoSign, Plus};
-use super::{BigInt, UnsignedAbs};
+use super::BigInt;
 
 use crate::{IsizePromotion, UsizePromotion};
 

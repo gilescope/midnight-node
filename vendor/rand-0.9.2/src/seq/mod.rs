@@ -45,7 +45,7 @@ pub use slice::{IndexedMutRandom, IndexedRandom, SliceRandom};
 
 /// Low-level API for sampling indices
 pub mod index {
-    use crate::Rng;
+    
 
     #[cfg(feature = "alloc")]
     #[doc(inline)]

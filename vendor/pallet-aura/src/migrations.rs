@@ -17,11 +17,11 @@
 
 //! Migrations for the AURA pallet.
 
-use frame_support::{pallet_prelude::*, traits::Get, weights::Weight};
+use frame_support::{pallet_prelude::*, traits::Get};
 
 struct __LastTimestamp<T>(core::marker::PhantomData<T>);
 
-type LastTimestamp<T> = StorageValue<__LastTimestamp<T>, (), ValueQuery>;
+
 
 pub trait RemoveLastTimestamp: super::Config {
 	type PalletPrefix: Get<&'static str>;

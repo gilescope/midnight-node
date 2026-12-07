@@ -350,10 +350,10 @@ impl Error {
         Error::new_user(User::NoUpgrade)
     }
 
-    #[cfg(all(any(feature = "client", feature = "server"), feature = "http1"))]
-    pub(super) fn new_user_manual_upgrade() -> Error { unreachable!() 
+    
 
-}
+
+
 
     #[cfg(any(
         all(any(feature = "client", feature = "server"), feature = "http1"),

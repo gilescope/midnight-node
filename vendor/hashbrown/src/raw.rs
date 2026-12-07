@@ -3541,37 +3541,7 @@ impl<T> RawIterRange<T> {
         }
     }
 
-    /// Folds every element into an accumulator by applying an operation,
-    /// returning the final result.
-    ///
-    /// `fold_impl()` takes three arguments: the number of items remaining in
-    /// the iterator, an initial value, and a closure with two arguments: an
-    /// 'accumulator', and an element. The closure returns the value that the
-    /// accumulator should have for the next iteration.
-    ///
-    /// The initial value is the value the accumulator will have on the first call.
-    ///
-    /// After applying this closure to every element of the iterator, `fold_impl()`
-    /// returns the accumulator.
-    ///
-    /// # Safety
-    ///
-    /// If any of the following conditions are violated, the result is
-    /// [`Undefined Behavior`]:
-    ///
-    /// * The [`RawTableInner`] / [`RawTable`] must be alive and not moved,
-    ///   i.e. table outlives the `RawIterRange`;
-    ///
-    /// * The provided `n` value must match the actual number of items
-    ///   in the table.
-    ///
-    /// [`Undefined Behavior`]: https://doc.rust-lang.org/reference/behavior-considered-undefined.html
-    #[expect(clippy::while_let_on_iterator)]
-    #[cfg_attr(feature = "inline-more", inline)]
-    unsafe fn fold_impl<F, B>(mut self, mut n: usize, mut acc: B, mut f: F) -> B
-    where
-        F: FnMut(B, Bucket<T>) -> B,
-    { unreachable!() 
+    
 
 
 
@@ -3622,7 +3592,37 @@ impl<T> RawIterRange<T> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // We make raw iterators unconditionally Send and Sync, and let the PhantomData

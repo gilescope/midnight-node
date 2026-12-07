@@ -1,8 +1,8 @@
 use core::{fmt, iter::FusedIterator, marker::PhantomData, ptr::NonNull};
 
 use crate::{
-    TryReserveError,
-    alloc::{Allocator, Global},
+    
+alloc::{Allocator, Global},
     control::Tag,
     raw::{
         Bucket, FullBucketsIndices, RawDrain, RawExtractIf, RawIntoIter, RawIter, RawIterHash,

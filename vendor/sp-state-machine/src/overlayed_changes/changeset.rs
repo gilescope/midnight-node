@@ -27,7 +27,7 @@ use std::collections::HashSet as Set;
 
 use crate::{ext::StorageAppend, warn};
 use alloc::{
-	collections::{btree_map::BTreeMap, btree_set::BTreeSet},
+	collections::btree_map::BTreeMap,
 	vec::Vec,
 };
 use core::hash::Hash;

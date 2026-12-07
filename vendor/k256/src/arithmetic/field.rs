@@ -29,7 +29,7 @@ use core::{
 use elliptic_curve::{
     Generate,
     bigint::{Odd, U256, modular::Retrieve},
-    ff::{self, Field, PrimeField},
+    ff::{Field, PrimeField},
     ops::{BatchInvert, Invert},
     rand_core::{TryCryptoRng, TryRng},
     subtle::{Choice, ConditionallySelectable, ConstantTimeEq, CtOption},

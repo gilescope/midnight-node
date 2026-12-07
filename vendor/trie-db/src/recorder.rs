@@ -16,7 +16,7 @@
 
 use crate::{
 	rstd::{vec::Vec, BTreeMap},
-	RecordedForKey, TrieAccess, TrieHash, TrieLayout, TrieRecorder,
+	RecordedForKey, TrieHash, TrieLayout,
 };
 
 /// The record of a visited node.

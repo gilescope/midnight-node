@@ -153,37 +153,37 @@ pub mod weights;
 extern crate alloc;
 
 use alloc::{
-	format,
-	string::{String, ToString},
+	
+string::{String, ToString},
 	vec::Vec,
 };
 use codec::{Codec, MaxEncodedLen};
-use core::{cmp, fmt::Debug, mem, result};
+use core::{fmt::Debug, mem, result};
 use frame_support::{
 	ensure,
 	pallet_prelude::DispatchResult,
 	traits::{
 		tokens::{
 			fungible, BalanceStatus as Status, DepositConsequence,
-			Fortitude::{self, Force, Polite},
+			Fortitude::{self, Polite},
 			IdAmount,
-			Preservation::{Expendable, Preserve, Protect},
+			Preservation::{Expendable, Preserve},
 			WithdrawConsequence,
 		},
 		Currency, Defensive, Get, OnUnbalanced, ReservableCurrency, StoredMap,
-	},
-	BoundedSlice, WeakBoundedVec,
+	}
+, WeakBoundedVec,
 };
 use frame_system as system;
 pub use impl_currency::{NegativeImbalance, PositiveImbalance};
 use scale_info::TypeInfo;
-use sp_core::{sr25519::Pair as SrPair, Pair};
+use sp_core::Pair;
 use sp_runtime::{
 	traits::{
 		AtLeast32BitUnsigned, CheckedAdd, CheckedSub, MaybeSerializeDeserialize, Saturating,
 		StaticLookup, Zero,
-	},
-	ArithmeticError, DispatchError, FixedPointOperand, Perbill, TokenError,
+	}
+, DispatchError, FixedPointOperand, Perbill,
 };
 
 pub use types::{

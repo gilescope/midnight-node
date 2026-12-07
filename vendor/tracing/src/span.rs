@@ -327,8 +327,8 @@ use crate::{
 use core::{
     cmp, fmt,
     hash::{Hash, Hasher},
-    marker::PhantomData,
-    mem,
+    marker::PhantomData
+,
     ops::Deref,
 };
 

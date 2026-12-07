@@ -33,13 +33,13 @@ impl<R: Read> Read for CapturingReader<R> {
 }
 
 impl<R: Read> CapturingReader<R> {
-    #[allow(unused)]
-    pub(crate) fn with_data(reader: R, data: Vec<u8>) -> Self {
-        CapturingReader {
-            inner: reader,
-            data,
-        }
-    }
+    
+
+
+
+
+
+
 }
 
 pub(crate) trait SortedIter {

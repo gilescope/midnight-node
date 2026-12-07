@@ -140,10 +140,10 @@ struct ProofCollection<T> {
 }
 
 impl<T> ProofCollection<T> {
-	fn new(position: u32, number_of_leaves: u32) -> Self { unreachable!() 
+	
 
 
-}
+
 }
 
 impl<T: Copy> Visitor<T> for ProofCollection<T> {

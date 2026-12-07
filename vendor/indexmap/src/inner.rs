@@ -16,7 +16,7 @@ use core::ops::RangeBounds;
 use hashbrown::hash_table;
 
 use crate::util::simplify_range;
-use crate::{Bucket, Equivalent, HashValue, TryReserveError};
+use crate::{Bucket, Equivalent, HashValue};
 
 type Indices = hash_table::HashTable<usize>;
 type Entries<K, V> = Vec<Bucket<K, V>>;

@@ -119,7 +119,7 @@ use core::cmp;
 use core::fmt;
 use core::hash::{Hash, Hasher};
 use core::hint::unreachable_unchecked;
-use core::iter::{repeat, FromIterator, FusedIterator, IntoIterator};
+use core::iter::{FromIterator, FusedIterator, IntoIterator};
 use core::mem;
 use core::mem::MaybeUninit;
 use core::ops::{self, Range, RangeBounds};

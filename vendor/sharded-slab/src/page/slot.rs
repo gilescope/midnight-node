@@ -4,7 +4,7 @@ use crate::sync::{
     hint, UnsafeCell,
 };
 use crate::{cfg, clear::Clear, Pack, Tid};
-use std::{fmt, marker::PhantomData, mem, ptr, thread};
+use std::{fmt, marker::PhantomData, ptr, thread};
 
 pub(crate) struct Slot<T, C> {
     lifecycle: AtomicUsize,
@@ -338,9 +338,9 @@ impl<T, C> Slot<Option<T>, C>
 where
     C: cfg::Config,
 {
-    fn is_empty(&self) -> bool { unreachable!() 
+    
 
-}
+
 
     /// Insert a value into a slot
     ///

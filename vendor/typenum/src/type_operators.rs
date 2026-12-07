@@ -1,7 +1,7 @@
 //! Useful **type operators** that are not defined in `core::ops`.
 
 use crate::{
-    private::{Internal, InternalMarker},
+    private::InternalMarker,
     Bit, NInt, NonZero, PInt, UInt, UTerm, Unsigned, Z0,
 };
 

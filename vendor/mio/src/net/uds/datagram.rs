@@ -5,7 +5,7 @@ use std::path::Path;
 use std::{fmt, io};
 
 use crate::io_source::IoSource;
-use crate::{event, sys, Interest, Registry, Token};
+use crate::{event, Interest, Registry, Token};
 
 /// A Unix datagram socket.
 pub struct UnixDatagram {

@@ -10,7 +10,7 @@
 //! `IndexMap` without such an opt-in trait.
 
 use super::{Core, OccupiedEntry};
-use crate::{Equivalent, HashValue, IndexMap};
+use crate::{Equivalent, IndexMap};
 use core::fmt;
 use core::hash::{BuildHasher, Hash};
 use core::marker::PhantomData;

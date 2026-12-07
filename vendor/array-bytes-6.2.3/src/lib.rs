@@ -12,7 +12,7 @@ extern crate alloc;
 #[cfg(test)] mod test;
 
 // core
-use core::{cmp::Ordering, convert::TryInto, result::Result as CoreResult, str};
+use core::{result::Result as CoreResult, str};
 // alloc
 use alloc::{format, string::String, vec::Vec};
 // crates.io

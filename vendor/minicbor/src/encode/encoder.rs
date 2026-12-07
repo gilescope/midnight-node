@@ -1,5 +1,5 @@
-use crate::{SIGNED, BYTES, TEXT, ARRAY, MAP, TAGGED, SIMPLE};
-use crate::data::{Int, Tag};
+use crate::{SIGNED, BYTES, ARRAY, MAP, TAGGED};
+use crate::data::Tag;
 use crate::encode::{Encode, Error, Write};
 
 /// A non-allocating CBOR encoder writing encoded bytes to the given [`Write`] sink.

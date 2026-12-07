@@ -1,5 +1,5 @@
 use crate::UnalignedBuffer;
-use core::{cmp, hash::Hasher};
+use core::hash::Hasher;
 
 #[cfg(feature = "serialize")]
 use serde::{Deserialize, Serialize};

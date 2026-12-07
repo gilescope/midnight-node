@@ -2,13 +2,13 @@
 
 #![allow(clippy::op_ref)]
 
-use super::{FieldElement, ProjectivePoint, CURVE_EQUATION_B};
+use super::{FieldElement, ProjectivePoint};
 use crate::{CompressedPoint, EncodedPoint, FieldBytes, PublicKey, Scalar, Secp256k1};
 use core::ops::{Mul, Neg};
 use elliptic_curve::{
     group::{prime::PrimeCurveAffine, GroupEncoding},
-    point::{AffineCoordinates, DecompactPoint, DecompressPoint},
-    sec1::{self, FromEncodedPoint, ToEncodedPoint},
+    point::AffineCoordinates,
+    sec1::{FromEncodedPoint, ToEncodedPoint},
     subtle::{Choice, ConditionallySelectable, ConstantTimeEq, CtOption},
     zeroize::DefaultIsZeroes,
     Error, Result,

@@ -1,5 +1,5 @@
 use crate::{
-    dispatcher::{self, Dispatch},
+    dispatcher::Dispatch,
     span::Span,
 };
 use core::{

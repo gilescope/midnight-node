@@ -8,7 +8,7 @@
 
 //! Mock random number generator
 
-use rand_core::{impls, Error, RngCore};
+use rand_core::{Error, RngCore};
 
 #[cfg(feature = "serde1")]
 use serde::{Serialize, Deserialize};

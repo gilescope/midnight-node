@@ -777,7 +777,7 @@ impl<T: GetRuntimeVersionAt<Block>, Block: BlockT> GetRuntimeVersionAt<Block>
 #[cfg(feature = "serde")]
 mod apis_serialize {
 	use super::*;
-	use alloc::vec::Vec;
+	
 	use impl_serde::serialize as bytes;
 	use serde::{de, ser::SerializeTuple, Serializer};
 

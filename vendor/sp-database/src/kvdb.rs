@@ -16,12 +16,12 @@
 // limitations under the License.
 
 /// A wrapper around `kvdb::Database` that implements `sp_database::Database` trait
-use ::kvdb::{DBTransaction, KeyValueDB};
+use ::kvdb::KeyValueDB;
 use std::collections::HashMap;
 #[cfg(debug_assertions)]
 use std::collections::HashSet;
 
-use crate::{error, Change, ColumnId, Database, Transaction};
+use crate::{error, ColumnId, Database, Transaction};
 
 struct DbAdapter<D: KeyValueDB + 'static>(D);
 

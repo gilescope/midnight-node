@@ -30,7 +30,7 @@ use sp_runtime::{
 };
 use sp_session::MembershipProof;
 
-use super::{shared, Config, IdentificationTuple, ProvingTrie};
+use super::{Config, IdentificationTuple, ProvingTrie};
 use crate::{Pallet as SessionModule, SessionIndex};
 
 /// A set of validators, which was used for a fixed session index.

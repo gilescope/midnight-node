@@ -30,7 +30,7 @@ use std::time::Duration;
 use jsonrpsee_types::{ErrorCode, ErrorObject, Id, InvalidRequest, Response, ResponsePayload};
 use tokio::sync::mpsc;
 
-use super::{DisconnectError, SendTimeoutError, SubscriptionMessage, TrySendError};
+use super::DisconnectError;
 
 /// Bounded writer that allows writing at most `max_len` bytes.
 ///

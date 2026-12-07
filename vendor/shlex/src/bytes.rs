@@ -205,73 +205,11 @@ enum QuotingStrategy {
     // TODO: add $'xxx' and "$(printf 'xxx')" styles
 }
 
-/// Is this ASCII byte okay to emit unquoted?
-const fn unquoted_ok(c: u8) -> bool {
-    match c as char {
-        // Allowed characters:
-        '+' | '-' | '.' | '/' | ':' | '@' | ']' | '_' |
-        '0'..='9' | 'A'..='Z' | 'a'..='z'
-        => true,
 
-        // Non-allowed characters:
-        // From POSIX https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html
-        // "The application shall quote the following characters if they are to represent themselves:"
-        '|' | '&' | ';' | '<' | '>' | '(' | ')' | '$' | '`' | '\\' | '"' | '\'' | ' ' | '\t' | '\n' |
-        // "and the following may need to be quoted under certain circumstances[..]:"
-        '*' | '?' | '[' | '#' | '~' | '=' | '%' |
-        // Brace expansion.  These ought to be in the POSIX list but aren't yet;
-        // see: https://www.austingroupbugs.net/view.php?id=1193
-        '{' | '}' |
-        // Also quote comma, just to be safe in the extremely odd case that the user of this crate
-        // is intentionally placing a quoted string inside a brace expansion, e.g.:
-        //     format!("echo foo{{a,b,{}}}" | shlex::quote(some_str))
-        ',' |
-        // '\r' is allowed in a word by all real shells I tested, but is treated as a word
-        // separator by Python `shlex` | and might be translated to '\n' in interactive mode.
-        '\r' |
-        // '!' and '^' are treated specially in interactive mode; see quoting_warning.
-        '!' | '^' |
-        // Nul bytes and control characters.
-        '\x00' ..= '\x1f' | '\x7f'
-        => false,
-        '\u{80}' ..= '\u{10ffff}' => {
-            // This is unreachable since `unquoted_ok` is only called for 0..128.
-            // Non-ASCII bytes are handled separately in `quoting_strategy`.
-            // Can't call unreachable!() from `const fn` on old Rust, so...
-            unquoted_ok(c)
-        },
-    }
-    // Note: The logic cited above for quoting comma might suggest that `..` should also be quoted,
-    // it as a special case of brace expansion).  But it's not necessary.  There are three cases:
-    //
-    // 1. The user wants comma-based brace expansion, but the untrusted string being `quote`d
-    //    contains `..`, so they get something like `{foo,bar,3..5}`.
-    //  => That's safe; both Bash and Zsh expand this to `foo bar 3..5` rather than
-    //     `foo bar 3 4 5`.  The presence of commas disables sequence expression expansion.
-    //
-    // 2. The user wants comma-based brace expansion where the contents of the braces are a
-    //    variable number of `quote`d strings and nothing else.  There happens to be exactly
-    //    one string and it contains `..`, so they get something like `{3..5}`.
-    //  => Then this will expand as a sequence expression, which is unintended.  But I don't mind,
-    //     because any such code is already buggy.  Suppose the untrusted string *didn't* contain
-    //     `,` or `..`, resulting in shell input like `{foo}`.  Then the shell would interpret it
-    //     as the literal string `{foo}` rather than brace-expanding it into `foo`.
-    //
-    // 3. The user wants a sequence expression and wants to supply an untrusted string as one of
-    //    the endpoints or the increment.
-    //  => Well, that's just silly, since the endpoints can only be numbers or single letters.
-}
 
 
 
 
-/// Given an input, return a quoting strategy that can cover some prefix of the string, along with
-/// the size of that prefix.
-///
-/// Precondition: input size is nonzero.  (Empty strings are handled by the caller.)
-/// Postcondition: returned size is nonzero.
-#[cfg_attr(manual_codegen_check, inline(never))]
-fn quoting_strategy(in_bytes: &[u8]) -> (usize, QuotingStrategy) { unreachable!() 
 
 
 
@@ -331,7 +269,69 @@ fn quoting_strategy(in_bytes: &[u8]) -> (usize, QuotingStrategy) { unreachable!(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// Convenience function that consumes an iterable of words and turns it into a single byte string,

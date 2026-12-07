@@ -45,7 +45,7 @@ use hmac::{
     digest::{
         core_api::BlockSizeUser,
         generic_array::{ArrayLength, GenericArray},
-        Digest, FixedOutput, FixedOutputReset, Mac,
+        Digest, FixedOutputReset,
     },
     SimpleHmac,
 };

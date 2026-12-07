@@ -8,10 +8,10 @@ use core::{
     fmt::{self, Debug},
     ops::{Add, Range},
 };
-use der::{asn1::UintRef, Decode, Encode, FixedTag, Length, Reader, Tag, Writer};
+use der::{Decode, Encode, FixedTag, Length, Reader, Tag, Writer};
 use elliptic_curve::{
     consts::U9,
-    generic_array::{typenum::Unsigned, ArrayLength, GenericArray},
+    generic_array::{ArrayLength, GenericArray},
     FieldBytesSize, PrimeCurve,
 };
 

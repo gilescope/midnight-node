@@ -1,9 +1,9 @@
 use super::{
-    AlgorithmName, Buffer, BufferKindUser, ExtendableOutputCore, FixedOutputCore, OutputSizeUser,
+    AlgorithmName, BufferKindUser, ExtendableOutputCore, FixedOutputCore, OutputSizeUser,
     Reset, UpdateCore, XofReaderCoreWrapper,
 };
 use crate::{
-    ExtendableOutput, ExtendableOutputReset, FixedOutput, FixedOutputReset, HashMarker, Update,
+    ExtendableOutput, FixedOutput, FixedOutputReset, HashMarker, Update,
 };
 use block_buffer::BlockBuffer;
 use core::fmt;

@@ -2,7 +2,7 @@
 //!
 //! It is not very featureful right now, and should be considered a work in progress.
 
-use core::ops::{Add, Div, Mul, Sub};
+use core::ops::{Add, Mul};
 
 use super::*;
 

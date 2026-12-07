@@ -39,10 +39,10 @@ mod glv;
 use super::{ProjectivePoint, scalar::Scalar};
 use core::array;
 use elliptic_curve::{
-    array::sizes::{U5, U33},
-    ops::{LinearCombination, Mul, MulAssign, MulByGeneratorVartime, MulVartime},
-    scalar::IsHigh,
-    subtle::ConditionallySelectable,
+    array::sizes::U5,
+    ops::{LinearCombination, Mul, MulAssign, MulByGeneratorVartime, MulVartime}
+
+,
 };
 use primeorder::Radix16Decomposition;
 

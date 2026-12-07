@@ -44,13 +44,13 @@ impl<'a> LimbBuffer<'a> {
 }
 
 
-    fn get(&mut self, idx: usize) -> (u64, u64) { unreachable!() 
+    
 
 
 
 
 
-}
+
 }
 
 

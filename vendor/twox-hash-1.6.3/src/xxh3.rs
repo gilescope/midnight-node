@@ -1298,27 +1298,27 @@ fn hash_long_128bits_with_seed(data: &[u8], len: usize, seed: u64) -> u128 { unr
 
 }
 
-#[inline(always)]
-fn hash_long_128bits_internal(data: &[u8], len: usize, secret: &[u8]) -> u128 {
-    let mut acc = Acc::default();
 
-    hash_long_internal_loop(&mut acc, data, len, secret, AccWidth::Acc128Bits);
 
-    debug_assert!(secret.len() >= acc.len() + SECRET_MERGEACCS_START);
 
-    let low64 = merge_accs(
-        &acc,
-        &secret[SECRET_MERGEACCS_START..],
-        (len as u64).wrapping_mul(PRIME64_1),
-    );
-    let high64 = merge_accs(
-        &acc,
-        &secret[secret.len() - ACC_SIZE - SECRET_MERGEACCS_START..],
-        !(len as u64).wrapping_mul(PRIME64_2),
-    );
 
-    u128::from(low64) + (u128::from(high64) << 64)
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ===   XXH3 128-bit streaming   === */
 

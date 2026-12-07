@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 use crate::compat::ABI;
-use crate::{uapi, BitFlags};
+use crate::BitFlags;
 use enumflags2::bitflags;
 
 /// Fixed kernel issues for the running Landlock implementation.

@@ -1,8 +1,8 @@
 // These constants may end up unused depending on platform support.
 #[allow(unused)]
-use crate::{ARBITRARY1, ARBITRARY9};
+use crate::ARBITRARY9;
 
-use super::{folded_multiply, ARBITRARY2, ARBITRARY4, ARBITRARY5, ARBITRARY6, ARBITRARY7};
+use super::{folded_multiply, ARBITRARY4, ARBITRARY5, ARBITRARY6, ARBITRARY7};
 
 /// Used for FixedState, and RandomState if atomics for dynamic init are unavailable.
 const FIXED_GLOBAL_SEED: SharedSeed = SharedSeed {

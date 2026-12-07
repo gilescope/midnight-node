@@ -1,4 +1,4 @@
-use crate::{Digit, WindowSize, WnafSize, le_repr, wnaf_form};
+use crate::{Digit, WindowSize, WnafSize, wnaf_form};
 use array::{Array, typenum::Unsigned};
 use core::marker::PhantomData;
 use ff::PrimeField;

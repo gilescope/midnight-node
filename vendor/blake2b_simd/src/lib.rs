@@ -498,7 +498,7 @@ impl Default for State {
 }
 }
 
-type HexString = arrayvec::ArrayString<{ 2 * OUTBYTES }>;
+
 
 /// A finalized BLAKE2 hash, with constant-time equality.
 #[derive(Clone, Copy)]
@@ -587,7 +587,7 @@ fn paint_test_input(buf: &mut [u8]) {
 // This module is pub for internal benchmarks only. Please don't use it.
 #[doc(hidden)]
 pub mod benchmarks {
-    use super::*;
+    
 
 
 }

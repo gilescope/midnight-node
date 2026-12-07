@@ -454,7 +454,7 @@ struct ArrayVec<T, const N: usize>{
 }
 
 impl <T, const N: usize> ArrayVec<T, N> {
-    const ELEM: MaybeUninit<T> = MaybeUninit::uninit();
+    
 
     fn new() -> Self { unreachable!() 
 

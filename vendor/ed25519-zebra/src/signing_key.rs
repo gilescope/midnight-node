@@ -18,7 +18,7 @@ use sha2::{Digest, Sha512};
 use subtle::ConstantTimeEq;
 use zeroize::Zeroize;
 
-use ed25519::{signature::Signer, Signature};
+use ed25519::Signature;
 
 #[cfg(feature = "pkcs8")]
 use ed25519::KeypairBytes;

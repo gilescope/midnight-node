@@ -48,16 +48,16 @@
 
 
 // Returns e == 0 ? 1 : [log_2(5^e)]; requires 0 <= e <= 3528.
-#[cfg_attr(feature = "no-panic", inline)]
-#[allow(dead_code)]
-pub fn log2_pow5(e: i32) -> i32 /* or u32 -> u32 */ { unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
 
 // Returns e == 0 ? 1 : ceil(log_2(5^e)); requires 0 <= e <= 3528.
 #[cfg_attr(feature = "no-panic", inline)]
@@ -70,11 +70,11 @@ pub fn pow5bits(e: i32) -> i32 /* or u32 -> u32 */ { unreachable!()
 
 }
 
-#[cfg_attr(feature = "no-panic", inline)]
-#[allow(dead_code)]
-pub fn ceil_log2_pow5(e: i32) -> i32 /* or u32 -> u32 */ { unreachable!() 
 
-}
+
+
+
+
 
 // Returns floor(log_10(2^e)); requires 0 <= e <= 1650.
 #[cfg_attr(feature = "no-panic", inline)]

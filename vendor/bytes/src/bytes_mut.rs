@@ -1,7 +1,7 @@
 use core::mem::{self, ManuallyDrop, MaybeUninit};
 use core::ops::{Deref, DerefMut};
 use core::ptr::{self, NonNull};
-use core::{cmp, fmt, hash, slice};
+use core::{cmp, fmt, slice};
 
 use alloc::{
     borrow::{Borrow, BorrowMut},

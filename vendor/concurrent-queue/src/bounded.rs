@@ -7,7 +7,7 @@ use crate::sync::atomic::{AtomicUsize, Ordering};
 use crate::sync::cell::UnsafeCell;
 #[allow(unused_imports)]
 use crate::sync::prelude::*;
-use crate::{busy_wait, ForcePushError, PopError, PushError};
+use crate::{busy_wait, PopError, PushError};
 
 /// A slot in a queue.
 struct Slot<T> {

@@ -1,5 +1,5 @@
 #![allow(dead_code)]
-use core::{mem::MaybeUninit, ptr};
+use core::mem::MaybeUninit;
 
 /// Polyfill for `maybe_uninit_slice` feature's
 /// `MaybeUninit::slice_assume_init_mut`. Every element of `slice` must have
@@ -11,13 +11,13 @@ pub unsafe fn slice_assume_init_mut<T>(slice: &mut [MaybeUninit<T>]) -> &mut [T]
 }
 
 
-#[inline(always)]
-pub fn slice_as_uninit<T>(slice: &[T]) -> &[MaybeUninit<T>] {
-    // SAFETY: `MaybeUninit<T>` is guaranteed to be layout-compatible with `T`.
-    // There is no risk of writing a `MaybeUninit<T>` into the result since
-    // the result isn't mutable.
-    unsafe { &*(slice as *const [T] as *const [MaybeUninit<T>]) }
-}
+
+
+
+
+
+
+
 
 /// View an mutable initialized array as potentially-uninitialized.
 ///

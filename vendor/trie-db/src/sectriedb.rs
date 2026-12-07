@@ -13,10 +13,10 @@
 // limitations under the License.
 
 use crate::{
-	rstd::boxed::Box, triedb::TrieDB, CError, DBValue, MerkleValue, Query, Result, Trie,
-	TrieDBBuilder, TrieHash, TrieItem, TrieIterator, TrieKeyItem, TrieLayout,
+	rstd::boxed::Box, triedb::TrieDB, CError, DBValue, MerkleValue, Query, Result, Trie
+, TrieHash, TrieItem, TrieIterator, TrieKeyItem, TrieLayout,
 };
-use hash_db::{HashDBRef, Hasher};
+use hash_db::HashDBRef;
 
 /// A `Trie` implementation which hashes keys and uses a generic `HashDB` backing database.
 ///

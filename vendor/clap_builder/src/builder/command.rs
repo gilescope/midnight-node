@@ -24,7 +24,7 @@ use crate::error::ErrorKind;
 use crate::error::Result as ClapResult;
 use crate::mkeymap::MKeyMap;
 use crate::output::fmt::Stream;
-use crate::output::{Usage, fmt::Colorizer, write_help};
+use crate::output::{Usage, write_help};
 use crate::parser::{ArgMatcher, ArgMatches, Parser};
 use crate::util::ChildGraph;
 use crate::util::{Id, color::ColorChoice};

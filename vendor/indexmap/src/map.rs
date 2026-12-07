@@ -42,8 +42,8 @@ use core::ops::{Index, IndexMut, RangeBounds};
 use std::hash::RandomState;
 
 use crate::inner::Core;
-use crate::util::{third, try_simplify_range};
-use crate::{Bucket, Equivalent, GetDisjointMutError, HashValue, TryReserveError};
+use crate::util::third;
+use crate::{Bucket, Equivalent, HashValue};
 
 /// A hash table where the iteration order of the key-value pairs is independent
 /// of the hash values of the keys.

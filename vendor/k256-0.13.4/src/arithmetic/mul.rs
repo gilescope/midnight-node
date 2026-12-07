@@ -41,17 +41,17 @@
 compile_error!("`precomputed-tables` feature requires either `critical-section` or `std`");
 
 use crate::arithmetic::{
-    scalar::{Scalar, WideScalar},
+    scalar::Scalar,
     ProjectivePoint,
 };
 
 use core::ops::{Mul, MulAssign};
 use elliptic_curve::ops::LinearCombinationExt as LinearCombination;
-use elliptic_curve::{
-    ops::MulByGenerator,
-    scalar::IsHigh,
-    subtle::{Choice, ConditionallySelectable, ConstantTimeEq},
-};
+use elliptic_curve::
+ops::MulByGenerator
+
+
+;
 
 #[cfg(feature = "precomputed-tables")]
 use once_cell::sync::Lazy;

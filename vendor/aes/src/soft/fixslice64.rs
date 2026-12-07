@@ -735,14 +735,14 @@ fn shift_rows_1(state: &mut [u64]) { unreachable!()
 
 }
 
-/// Applies ShiftRows twice on an AES state (or key).
-#[inline]
-fn shift_rows_2(state: &mut [u64]) { unreachable!() 
 
 
 
 
-}
+
+
+
+
 
 /// Applies ShiftRows three times on an AES state (or key).
 #[inline]
@@ -759,26 +759,26 @@ fn inv_shift_rows_1(state: &mut [u64]) {
     shift_rows_3(state);
 }
 
-#[inline(always)]
-fn inv_shift_rows_2(state: &mut [u64]) {
-    shift_rows_2(state);
-}
-
-#[cfg(not(aes_compact))]
-#[inline(always)]
-fn inv_shift_rows_3(state: &mut [u64]) {
-    shift_rows_1(state);
-}
 
 
 
 
 
 
-#[inline(always)]
-fn add_round_constant_bit(state: &mut [u64], bit: usize) {
-    state[bit] ^= 0x00000000f0000000;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[inline(always)]
 fn ror(x: u64, y: u32) -> u64 {

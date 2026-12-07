@@ -11,11 +11,11 @@ use std::io::IoSlice;
 use std::pin::Pin;
 use std::sync::{Arc, Mutex};
 use std::task::{Context, Poll, Waker};
-use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
+use tokio::io::{AsyncRead, AsyncWrite};
 
 type IoResult<T> = Result<T, IoError>;
 
-const CLOSED_ERROR_MSG: &str = "simplex has been closed";
+
 
 #[derive(Debug)]
 struct Inner {

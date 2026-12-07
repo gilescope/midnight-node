@@ -1,4 +1,4 @@
-use super::Sign::{self, Minus, NoSign, Plus};
+use super::Sign::{Minus, NoSign, Plus};
 use super::{BigInt, ToBigInt};
 
 use crate::TryFromBigIntError;
@@ -8,7 +8,7 @@ use alloc::vec::Vec;
 use core::cmp::Ordering::{Equal, Greater, Less};
 use core::convert::TryFrom;
 use core::str::{self, FromStr};
-use num_traits::{FromPrimitive, Num, One, ToPrimitive, Zero};
+use num_traits::{FromPrimitive, Num, ToPrimitive, Zero};
 
 impl FromStr for BigInt {
     type Err = ParseBigIntError;

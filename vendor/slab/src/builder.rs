@@ -1,4 +1,4 @@
-use crate::{Entry, Slab};
+use crate::Slab;
 
 // Building `Slab` from pairs (usize, T).
 pub(crate) struct Builder<T> {
@@ -8,7 +8,7 @@ pub(crate) struct Builder<T> {
 }
 
 impl<T> Builder<T> {
-    pub(crate) fn pair(&mut self, key: usize, value: T) { unreachable!() 
+    
 
 
 
@@ -33,11 +33,9 @@ impl<T> Builder<T> {
 
 
 
-}
-
-    pub(crate) fn build(self) -> Slab<T> { unreachable!() 
 
 
+    
 
 
 
@@ -52,5 +50,7 @@ impl<T> Builder<T> {
 
 
 
-}
+
+
+
 }

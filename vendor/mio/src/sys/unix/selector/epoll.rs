@@ -145,7 +145,7 @@ pub type Event = libc::epoll_event;
 pub type Events = Vec<Event>;
 
 pub mod event {
-    use std::fmt;
+    
 
     use crate::sys::Event;
     use crate::Token;

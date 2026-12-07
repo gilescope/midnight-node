@@ -18,7 +18,7 @@
 //! Generic byte array which can be specialized with a marker type.
 
 use crate::{
-	crypto::{CryptoType, Derive, FromEntropy, Public, Signature, UncheckedFrom},
+	crypto::{CryptoType, Derive, Public, Signature},
 	hash::{H256, H512},
 };
 

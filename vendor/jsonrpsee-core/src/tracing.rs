@@ -1,12 +1,12 @@
 use serde::Serialize;
 use tracing::Level;
 
-const CLIENT: &str = "jsonrpsee-client";
+
 const SERVER: &str = "jsonrpsee-server";
 
 /// Logging with jsonrpsee client target.
 pub mod client {
-	use super::*;
+	
 
 
 

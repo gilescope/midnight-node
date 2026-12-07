@@ -6,7 +6,7 @@
 // option. This file may not be copied, modified, or distributed
 // except according to those terms.
 
-use crate::{Rng, RngCore};
+use crate::RngCore;
 
 /// Similar to a Uniform distribution,
 /// but after returning a number in the range [0,n], n is increased by 1.

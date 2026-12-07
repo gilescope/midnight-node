@@ -17,10 +17,10 @@
 
 //! Types used in the pallet.
 
-use crate::{Config, CreditOf, Event, Pallet};
+use crate::{Config, CreditOf};
 use codec::{Decode, DecodeWithMemTracking, Encode, MaxEncodedLen};
 use core::ops::BitOr;
-use frame_support::traits::{Imbalance, LockIdentifier, OnUnbalanced, WithdrawReasons};
+use frame_support::traits::{LockIdentifier, WithdrawReasons};
 use scale_info::TypeInfo;
 use sp_runtime::Saturating;
 
@@ -125,7 +125,7 @@ pub struct AccountData<Balance> {
 	pub flags: ExtraFlags,
 }
 
-const IS_NEW_LOGIC: u128 = 0x80000000_00000000_00000000_00000000u128;
+
 
 #[derive(
 	Encode, Decode, DecodeWithMemTracking, Clone, PartialEq, Eq, Debug, MaxEncodedLen, TypeInfo,

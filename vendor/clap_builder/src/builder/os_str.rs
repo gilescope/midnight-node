@@ -16,12 +16,12 @@ pub struct OsStr {
 }
 
 impl OsStr {
-    #[cfg(feature = "string")]
-    pub(crate) fn from_string(name: std::ffi::OsString) -> Self { unreachable!() 
+    
 
 
 
-}
+
+
 
     #[cfg(feature = "string")]
     pub(crate) fn from_ref(name: &std::ffi::OsStr) -> Self {
@@ -261,9 +261,9 @@ pub(crate) mod inner {
     }
 
     impl Inner {
-        pub(crate) fn from_string(name: std::ffi::OsString) -> Self { unreachable!() 
+        
 
-}
+
 
         pub(crate) fn from_ref(name: &std::ffi::OsStr) -> Self {
             Self::Owned(Box::from(name))

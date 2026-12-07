@@ -15,7 +15,7 @@
 
 //! Generic multi block migrations not specific to any pallet.
 
-use crate::{weights::WeightInfo, Config};
+use crate::Config;
 use codec::Encode;
 use core::marker::PhantomData;
 use frame_support::{

@@ -20,15 +20,6 @@ use super::level::Level;
 use super::prepare::IsolatingRunSequence;
 use super::{BidiDataSource, TextSource};
 
-/// 3.3.4 Resolving Weak Types
-///
-/// <http://www.unicode.org/reports/tr9/#Resolving_Weak_Types>
-#[cfg_attr(feature = "flame_it", flamer::flame)]
-pub fn resolve_weak<'a, T: TextSource<'a> + ?Sized>(
-    text: &'a T,
-    sequence: &IsolatingRunSequence,
-    processing_classes: &mut [BidiClass],
-) { unreachable!() 
 
 
 
@@ -249,7 +240,16 @@ pub fn resolve_weak<'a, T: TextSource<'a> + ?Sized>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(feature = "smallvec")]
 type BracketPairVec = SmallVec<[BracketPair; 8]>;

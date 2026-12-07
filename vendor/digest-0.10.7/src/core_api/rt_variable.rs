@@ -1,8 +1,8 @@
-use super::{AlgorithmName, TruncSide, UpdateCore, VariableOutputCore};
+use super::{AlgorithmName, UpdateCore, VariableOutputCore};
 #[cfg(feature = "mac")]
 use crate::MacMarker;
 use crate::{HashMarker, InvalidBufferSize};
-use crate::{InvalidOutputSize, Reset, Update, VariableOutput, VariableOutputReset};
+use crate::{InvalidOutputSize, Reset, Update, VariableOutput};
 use block_buffer::BlockBuffer;
 use core::fmt;
 use crypto_common::typenum::{IsLess, Le, NonZero, Unsigned, U256};

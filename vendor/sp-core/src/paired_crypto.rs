@@ -20,8 +20,8 @@
 use core::marker::PhantomData;
 
 use crate::crypto::{
-	ByteArray, CryptoType, DeriveError, DeriveJunction, Pair as PairT, Public as PublicT,
-	PublicBytes, SecretStringError, Signature as SignatureT, SignatureBytes, UncheckedFrom,
+	CryptoType, DeriveError, DeriveJunction, Pair as PairT, Public as PublicT,
+	PublicBytes, SecretStringError, Signature as SignatureT, SignatureBytes,
 };
 
 use crate::proof_of_possession::{ProofOfPossessionGenerator, ProofOfPossessionVerifier};

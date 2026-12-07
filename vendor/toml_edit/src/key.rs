@@ -137,21 +137,7 @@ impl Key {
         self.dotted_decor.clear();
     }
 
-    #[cfg(feature = "parse")]
-    fn try_parse_simple(s: &str) -> Result<Self, crate::TomlError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    #[cfg(feature = "parse")]
-    fn try_parse_path(s: &str) -> Result<Vec<Self>, crate::TomlError> { unreachable!() 
+    
 
 
 
@@ -163,7 +149,21 @@ impl Key {
 
 
 
-}
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl Clone for Key {

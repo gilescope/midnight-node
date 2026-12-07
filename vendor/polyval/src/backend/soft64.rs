@@ -5,21 +5,21 @@
 //!
 //! Copyright (c) 2016 Thomas Pornin <pornin@bolet.org>
 
-use core::{
-    num::Wrapping,
-    ops::{Add, Mul},
-};
+use core::
+
+ops::Add
+;
 
 use universal_hash::{
     consts::{U1, U16},
     crypto_common::{BlockSizeUser, KeySizeUser, ParBlocksSizeUser},
-    KeyInit, Reset, UhfBackend, UniversalHash,
+    KeyInit, Reset,
 };
 
 #[cfg(feature = "zeroize")]
 use zeroize::Zeroize;
 
-use crate::{Block, Key, Tag};
+use crate::{Block, Key};
 
 /// **POLYVAL**: GHASH-like universal hash over GF(2^128).
 #[derive(Clone)]

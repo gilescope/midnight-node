@@ -20,7 +20,7 @@
 use crate::{counter_prefix, pallet::parse::helper};
 use frame_support_procedural_tools::generate_access_from_frame_or_crate;
 use proc_macro2::{Span, TokenStream};
-use quote::{quote, ToTokens};
+use quote::quote;
 use syn::{
 	parenthesized,
 	parse::{Parse, ParseStream},

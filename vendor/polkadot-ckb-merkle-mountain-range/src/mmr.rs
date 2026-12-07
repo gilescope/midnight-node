@@ -8,7 +8,7 @@ use crate::ancestry_proof::{AncestryProof, NodeMerkleProof};
 use crate::borrow::Cow;
 use crate::collections::VecDeque;
 use crate::helper::{
-    get_peak_map, get_peaks, is_valid_mmr_size, leaf_index_to_mmr_size, leaf_index_to_pos,
+    get_peak_map, get_peaks, is_valid_mmr_size,
     parent_offset, pos_height_in_tree, sibling_offset,
 };
 use crate::mmr_store::{MMRBatch, MMRStoreReadOps, MMRStoreWriteOps};

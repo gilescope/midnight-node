@@ -6,7 +6,7 @@ use elliptic_curve::{
     Curve, Error, Generate, ScalarValue,
     bigint::{ArrayEncoding, Limb, U256, U512, Word, cpubits, modular::Retrieve},
     ctutils,
-    ff::{self, Field, FromUniformBytes, PrimeField},
+    ff::{Field, FromUniformBytes, PrimeField},
     ops::{
         Add, AddAssign, Invert, Mul, MulAssign, Neg, Reduce, ReduceNonZero, Shr, ShrAssign, Sub,
         SubAssign,

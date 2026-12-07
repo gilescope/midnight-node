@@ -14,7 +14,7 @@ use core::{hash::Hash, ops::AddAssign};
 #[cfg(feature = "std")]
 use super::WeightError;
 use crate::distr::uniform::SampleUniform;
-use crate::distr::{Distribution, Uniform};
+use crate::distr::Distribution;
 use crate::Rng;
 #[cfg(not(feature = "std"))]
 use alloc::collections::BTreeSet;

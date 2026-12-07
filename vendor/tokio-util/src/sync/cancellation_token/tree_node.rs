@@ -38,7 +38,7 @@
 //! Specifically, through invariant #2, we know that we always have to lock a parent
 //! before its child.
 //!
-use crate::loom::sync::{Arc, Mutex, MutexGuard};
+use crate::loom::sync::{Arc, Mutex};
 
 /// A node of the cancellation tree structure
 ///
@@ -61,9 +61,9 @@ impl TreeNode {
 
 }
 
-    pub(crate) fn notified(&self) -> tokio::sync::futures::Notified<'_> { unreachable!() 
+    
 
-}
+
 }
 
 /// The data contained inside a `TreeNode`.

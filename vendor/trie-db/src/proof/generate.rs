@@ -14,17 +14,17 @@
 
 //! Generation of compact proofs for Merkle-Patricia tries.
 
-use crate::rstd::{boxed::Box, convert::TryInto, marker::PhantomData, vec, vec::Vec};
+use crate::rstd::{marker::PhantomData, vec::Vec};
 
-use hash_db::{HashDBRef, Hasher};
+use hash_db::HashDBRef;
 
 use crate::{
 	nibble::LeftNibbleSlice,
 	nibble_ops::NIBBLE_LENGTH,
-	node::{NodeHandle, NodeHandlePlan, NodePlan, OwnedNode, Value, ValuePlan},
-	recorder::Record,
-	CError, ChildReference, DBValue, NibbleSlice, NodeCodec, Recorder, Result as TrieResult, Trie,
-	TrieDBBuilder, TrieError, TrieHash, TrieLayout,
+	node::{NodeHandle, OwnedNode}
+,
+	CError, ChildReference, DBValue, NodeCodec, Result as TrieResult
+, TrieHash, TrieLayout,
 };
 
 struct StackEntry<'a, C: NodeCodec> {

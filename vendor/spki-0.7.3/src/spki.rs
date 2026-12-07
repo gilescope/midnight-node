@@ -4,8 +4,8 @@ use crate::{AlgorithmIdentifier, Error, Result};
 use core::cmp::Ordering;
 use der::{
     asn1::{AnyRef, BitStringRef},
-    Choice, Decode, DecodeValue, DerOrd, Encode, EncodeValue, FixedTag, Header, Length, Reader,
-    Sequence, ValueOrd, Writer,
+    Choice, Decode, DecodeValue, Encode, EncodeValue, FixedTag, Header, Length, Reader,
+    Sequence, Writer,
 };
 
 #[cfg(feature = "alloc")]

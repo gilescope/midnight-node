@@ -29,7 +29,7 @@ use bytes::Bytes;
 
 use std::error::Error;
 use std::fmt;
-use std::hash::{Hash, Hasher};
+use std::hash::Hasher;
 use std::str::{self, FromStr};
 
 use self::scheme::Scheme2;

@@ -29,8 +29,8 @@ use frame_support::ensure;
 #[cfg(feature = "try-runtime")]
 use sp_runtime::TryRuntimeError;
 
-/// The log target.
-const TARGET: &'static str = "runtime::preimage::migration::v1";
+
+
 
 /// The original data layout of the preimage pallet without a specific version number.
 mod v0 {

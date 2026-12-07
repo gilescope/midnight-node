@@ -18,14 +18,14 @@
 //! See `trie_visit` function.
 
 use crate::{
-	nibble::{nibble_ops, NibbleSlice},
+	nibble::NibbleSlice,
 	node::Value,
 	node_codec::NodeCodec,
-	rstd::{cmp::max, marker::PhantomData, vec::Vec},
-	triedbmut::ChildReference,
-	DBValue, TrieHash, TrieLayout,
+	rstd::{marker::PhantomData, vec::Vec},
+	triedbmut::ChildReference
+, TrieHash, TrieLayout,
 };
-use hash_db::{HashDB, Hasher, Prefix};
+use hash_db::Prefix;
 
 macro_rules! exponential_out {
 	(@3, [$($inpp:expr),*]) => { exponential_out!(@2, [$($inpp,)* $($inpp),*]) };

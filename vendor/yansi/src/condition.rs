@@ -210,7 +210,7 @@ impl AtomicCondition {
 impl CachedBool {
     const TRUE: u8 = 1;
     const UNINIT: u8 = 2;
-    const INITING: u8 = 3;
+    
 
     pub const fn new() -> Self {
         CachedBool(AtomicU8::new(Self::UNINIT))

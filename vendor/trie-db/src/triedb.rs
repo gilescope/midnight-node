@@ -13,8 +13,8 @@
 // limitations under the License.
 
 use crate::{
-	fatdb::FatDBDoubleEndedIterator,
-	iterator::{TrieDBNodeDoubleEndedIterator, TrieDBRawIterator},
+	
+iterator::TrieDBRawIterator,
 	lookup::Lookup,
 	nibble::NibbleSlice,
 	node::{decode_hash, NodeHandle, OwnedNode},

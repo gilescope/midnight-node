@@ -12,14 +12,14 @@ const SECP256K1_N_C_2: u32 = !SECP256K1_N[2];
 const SECP256K1_N_C_3: u32 = !SECP256K1_N[3];
 const SECP256K1_N_C_4: u32 = 1;
 
-const SECP256K1_N_H_0: u32 = 0x681B20A0;
-const SECP256K1_N_H_1: u32 = 0xDFE92F46;
-const SECP256K1_N_H_2: u32 = 0x57A4501D;
-const SECP256K1_N_H_3: u32 = 0x5D576E73;
-const SECP256K1_N_H_4: u32 = 0xFFFFFFFF;
-const SECP256K1_N_H_5: u32 = 0xFFFFFFFF;
-const SECP256K1_N_H_6: u32 = 0xFFFFFFFF;
-const SECP256K1_N_H_7: u32 = 0x7FFFFFFF;
+
+
+
+
+
+
+
+
 
 #[derive(Debug, Clone, Copy, Eq, PartialEq)]
 /// A 256-bit scalar value.

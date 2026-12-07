@@ -26,8 +26,8 @@ cfg_server! {
     pub(crate) use self::server::Server;
 }
 
-/// Default initial stream window size defined in HTTP2 spec.
-pub(crate) const SPEC_WINDOW_SIZE: u32 = 65_535;
+
+
 
 // List of connection headers from RFC 9110 Section 7.6.1
 //

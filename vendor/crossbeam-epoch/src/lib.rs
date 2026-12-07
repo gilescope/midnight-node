@@ -121,7 +121,7 @@ mod primitive {
     pub(crate) mod sync {
         pub(crate) mod atomic {
             pub(crate) use core::sync::atomic::{
-                compiler_fence, fence, AtomicPtr, AtomicUsize, Ordering,
+                compiler_fence, fence, AtomicUsize, Ordering,
             };
         }
         #[cfg(feature = "alloc")]

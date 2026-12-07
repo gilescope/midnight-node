@@ -1,4 +1,4 @@
-use super::{Bucket, HashValue, IndexMap, Slice};
+use super::{Bucket, IndexMap, Slice};
 use crate::inner::{Core, ExtractCore};
 
 use alloc::vec::{self, Vec};

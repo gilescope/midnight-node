@@ -78,7 +78,7 @@ use core::{
   },
   hash::{Hash, Hasher},
   iter::{Extend, FromIterator, FusedIterator, IntoIterator, Iterator},
-  mem::{needs_drop, replace},
+  mem::needs_drop,
   ops::{Deref, DerefMut, Index, IndexMut, RangeBounds},
   slice::SliceIndex,
 };

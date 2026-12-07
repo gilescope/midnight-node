@@ -4,7 +4,7 @@ use super::BigUint;
 use crate::big_digit::{self, BigDigit};
 
 use num_integer::Integer;
-use num_traits::{One, Pow, ToPrimitive, Zero};
+use num_traits::{One, Pow, Zero};
 
 impl Pow<&BigUint> for BigUint {
     type Output = BigUint;

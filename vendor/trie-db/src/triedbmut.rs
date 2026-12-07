@@ -15,8 +15,8 @@
 //! In-memory trie representation.
 
 use crate::{
-	lookup::Lookup,
-	nibble::{nibble_ops, BackingByteVec, NibbleSlice, NibbleVec},
+	
+nibble::{nibble_ops, BackingByteVec, NibbleSlice, NibbleVec},
 	node::{
 		decode_hash, Node as EncodedNode, NodeHandle as EncodedNodeHandle, NodeHandleOwned,
 		NodeKey, NodeOwned, Value as EncodedValue, ValueOwned,

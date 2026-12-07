@@ -52,18 +52,18 @@ decl_simd! {
                          pub T, pub T, pub T, pub T);
 }
 
-pub type u64x2 = Simd2<u64>;
+
 
 pub type u32x4 = Simd4<u32>;
 pub type u64x4 = Simd4<u64>;
 
-pub type u16x8 = Simd8<u16>;
-pub type u32x8 = Simd8<u32>;
 
-pub type u8x16 = Simd16<u8>;
-pub type u16x16 = Simd16<u16>;
 
-pub type u8x32 = Simd32<u8>;
+
+
+
+
+
 
 #[cfg_attr(feature = "clippy", allow(inline_always))]
 impl<T> Simd4<T> {

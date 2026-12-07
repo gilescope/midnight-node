@@ -14,7 +14,7 @@ use core::iter::Filter;
 // All of the logic for forward iteration over sentences
 mod fwd {
     use crate::tables::sentence::SentenceCat;
-    use core::cmp;
+    
 
     // Describe a parsed part of source string as described in this table:
     // https://unicode.org/reports/tr29/#Default_Sentence_Boundaries
@@ -36,12 +36,12 @@ mod fwd {
     #[derive(Debug, Clone, PartialEq, Eq)]
     struct SentenceBreaksState(pub [StatePart; 4]);
 
-    const INITIAL_STATE: SentenceBreaksState = SentenceBreaksState([
-        StatePart::Sot,
-        StatePart::Sot,
-        StatePart::Sot,
-        StatePart::Sot,
-    ]);
+    
+
+
+
+
+
 
     #[derive(Debug, Clone)]
     pub struct SentenceBreaks<'a> {

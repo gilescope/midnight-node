@@ -193,7 +193,7 @@ where
     result
 }
 
-/// Get the little endian representation of a field, namely a scalar.
-fn le_repr<F: PrimeFieldExt>(fe: &F) -> F::Repr { unreachable!() 
 
-}
+
+
+

@@ -28,9 +28,9 @@
 
 pub use crate::marker_traits::Integer;
 use crate::{
-    bit::{Bit, B0, B1},
+    bit::Bit,
     consts::{N1, P1, U0, U1},
-    private::{Internal, InternalMarker, PrivateDivInt, PrivateIntegerAdd, PrivateRem},
+    private::{Internal, PrivateDivInt, PrivateIntegerAdd, PrivateRem},
     uint::{UInt, Unsigned},
     Cmp, Equal, Greater, Less, NonZero, Pow, PowerOfTwo, ToInt, Zero,
 };

@@ -503,7 +503,7 @@ impl TableLike for InlineTable {
 }
 
 // `{ key1 = value1, ... }`
-pub(crate) const DEFAULT_INLINE_KEY_DECOR: (&str, &str) = (" ", " ");
+
 
 /// A view into a single location in an [`InlineTable`], which may be vacant or occupied.
 pub enum InlineEntry<'a> {

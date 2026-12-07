@@ -1,5 +1,5 @@
 use crate::collections::{BTreeMap, VecDeque};
-use crate::{vec::Vec, MMRStoreReadOps, MMRStoreWriteOps, Result, MMR};
+use crate::MMR;
 use core::cell::RefCell;
 
 #[derive(Clone)]

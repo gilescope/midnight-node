@@ -52,9 +52,9 @@ impl<const N: usize> ByteArray<N> {
         self.bytes
     }
 
-    fn from_ref(bytes: &[u8; N]) -> &Self { unreachable!() 
+    
 
-}
+
 }
 
 impl<const N: usize> Debug for ByteArray<N> {

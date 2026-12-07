@@ -14,7 +14,7 @@ use crate::term::Term;
 
 pub(crate) use crate::common_term::*;
 
-pub(crate) const DEFAULT_WIDTH: u16 = 80;
+
 
 #[inline]
 pub(crate) fn is_a_terminal(out: &impl AsRawFd) -> bool {

@@ -1,7 +1,7 @@
 //! Densely numbered entity references as mapping keys.
 
 use crate::EntityRef;
-use crate::iter::{Iter, IterMut};
+use crate::iter::Iter;
 use crate::keys::Keys;
 use alloc::vec::Vec;
 use core::cmp::min;
@@ -13,7 +13,7 @@ use core::slice;
 use serde::{
     Deserialize, Serialize,
     de::{Deserializer, SeqAccess, Visitor},
-    ser::{SerializeSeq, Serializer},
+    ser::Serializer,
 };
 
 /// A mapping `K -> V` for densely indexed entity references.

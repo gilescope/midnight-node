@@ -37,16 +37,16 @@ use sp_runtime::{
 	traits::{Convert, OpaqueKeys},
 	KeyTypeId,
 };
-use sp_session::{MembershipProof, ValidatorCount};
+use sp_session::ValidatorCount;
 use sp_staking::SessionIndex;
 use sp_trie::{
-	trie_types::{TrieDBBuilder, TrieDBMutBuilderV0},
-	LayoutV0, MemoryDB, RandomState, Recorder, StorageProof, Trie, TrieMut, TrieRecorder,
+	
+MemoryDB, Trie, TrieMut, TrieRecorder,
 };
 
 use frame_support::{
-	print,
-	traits::{KeyOwnerProofSystem, ValidatorSet, ValidatorSetWithIdentification},
+	
+traits::{ValidatorSet, ValidatorSetWithIdentification},
 	Parameter,
 };
 
@@ -171,13 +171,7 @@ impl<T: Config> ProvingTrie<T> {
 
 
 
-	/// Search for a key inside the proof.
-	fn query(
-		&self,
-		key_id: KeyTypeId,
-		key_data: &[u8],
-		recorder: Option<&mut dyn TrieRecorder<T::Hash>>,
-	) -> Option<IdentificationTuple<T>> { unreachable!() 
+	
 
 
 
@@ -191,7 +185,13 @@ impl<T: Config> ProvingTrie<T> {
 
 
 
-}
+
+
+
+
+
+
+
 }
 
 

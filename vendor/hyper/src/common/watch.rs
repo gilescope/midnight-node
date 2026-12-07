@@ -67,7 +67,7 @@ impl Receiver {
         self.shared.value.load(Ordering::SeqCst)
     }
 
-    pub(crate) fn peek(&self) -> Value { unreachable!() 
+    
 
-}
+
 }

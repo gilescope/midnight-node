@@ -10,17 +10,17 @@
 //! Failure to use them correctly can lead to catastrophic failures including
 //! FULL PRIVATE KEY RECOVERY!
 
-use crate::{Error, Result};
+use crate::Result;
 use core::cmp;
-use elliptic_curve::{generic_array::typenum::Unsigned, FieldBytes, PrimeCurve};
+use elliptic_curve::{FieldBytes, PrimeCurve};
 
 #[cfg(feature = "arithmetic")]
 use {
     crate::{RecoveryId, SignatureSize},
     elliptic_curve::{
-        ff::{Field, PrimeField},
-        group::{Curve as _, Group},
-        ops::{Invert, LinearCombination, MulByGenerator, Reduce},
+        ff::PrimeField
+,
+        ops::{Invert, Reduce},
         point::AffineCoordinates,
         scalar::IsHigh,
         subtle::CtOption,
@@ -38,7 +38,7 @@ use {
 };
 
 #[cfg(feature = "rfc6979")]
-use elliptic_curve::{FieldBytesEncoding, ScalarPrimitive};
+use elliptic_curve::ScalarPrimitive;
 
 #[cfg(any(feature = "arithmetic", feature = "digest"))]
 use crate::{elliptic_curve::generic_array::ArrayLength, Signature};

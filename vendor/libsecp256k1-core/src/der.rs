@@ -1,9 +1,9 @@
-use core::{
-    convert::{AsMut, AsRef},
-    mem,
-};
+use core::
+convert::{AsMut, AsRef}
 
-use crate::{error::Error, scalar::Scalar};
+;
+
+use crate::error::Error;
 
 pub struct SignatureArray([u8; 6 + 33 + 33], usize);
 

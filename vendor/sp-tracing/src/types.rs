@@ -15,7 +15,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use alloc::{vec, vec::Vec};
+use alloc::vec::Vec;
 use codec::{Decode, Encode};
 /// Types for wasm based tracing. Loosely inspired by `tracing-core` but
 /// optimised for the specific use case.

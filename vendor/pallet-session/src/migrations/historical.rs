@@ -21,8 +21,8 @@ use sp_io::hashing::twox_128;
 use frame_support::{
 	storage::{generator::StorageValue, StoragePrefixedMap},
 	traits::{
-		Get, GetStorageVersion, PalletInfoAccess, StorageVersion,
-		STORAGE_VERSION_STORAGE_KEY_POSTFIX,
+		GetStorageVersion, PalletInfoAccess
+,
 	},
 	weights::Weight,
 };
@@ -31,7 +31,7 @@ use crate::historical as pallet_session_historical;
 
 const LOG_TARGET: &str = "runtime::session_historical";
 
-const OLD_PREFIX: &str = "Session";
+
 
 /// Migrate the entire storage of this pallet to a new prefix.
 ///

@@ -38,12 +38,12 @@ impl<T: PartialEq + Eq> FlatSet<T> {
         false
     }
 
-    pub(crate) fn retain<F>(&mut self, f: F)
-    where
-        F: FnMut(&T) -> bool,
-    { unreachable!() 
+    
 
-}
+
+
+
+
 
     pub(crate) fn is_empty(&self) -> bool {
         self.inner.is_empty()

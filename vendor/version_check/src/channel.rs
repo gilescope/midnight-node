@@ -68,15 +68,15 @@ impl Channel {
         }
     }
 
-    /// Returns the name of the release channel.
-    fn as_str(&self) -> &'static str { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
 
     /// Returns `true` if this channel supports feature flags. In other words,
     /// returns `true` if the channel is either `dev` or `nightly`.

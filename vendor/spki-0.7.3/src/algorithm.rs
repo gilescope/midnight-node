@@ -3,8 +3,8 @@
 use crate::{Error, Result};
 use core::cmp::Ordering;
 use der::{
-    asn1::{AnyRef, Choice, ObjectIdentifier},
-    Decode, DecodeValue, DerOrd, Encode, EncodeValue, Header, Length, Reader, Sequence, ValueOrd,
+    asn1::{AnyRef, Choice, ObjectIdentifier}
+, DecodeValue, Encode, EncodeValue, Header, Length, Reader, Sequence,
     Writer,
 };
 

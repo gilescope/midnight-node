@@ -39,9 +39,9 @@ struct WinconCapture {
 }
 
 impl WinconCapture {
-    fn reset(&mut self) { unreachable!() 
+    
 
-}
+
 }
 
 

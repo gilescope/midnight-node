@@ -117,8 +117,8 @@ pub use convenience::*;
 
 // Arbitrary constants with high entropy. Hexadecimal digits of pi were used.
 const ARBITRARY0: u64 = 0x243f6a8885a308d3;
-const ARBITRARY1: u64 = 0x13198a2e03707344;
-const ARBITRARY2: u64 = 0xa4093822299f31d0;
+
+
 const ARBITRARY3: u64 = 0x082efa98ec4e6c89;
 const ARBITRARY4: u64 = 0x452821e638d01377;
 const ARBITRARY5: u64 = 0xbe5466cf34e90c6c;

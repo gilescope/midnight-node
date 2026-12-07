@@ -2,9 +2,9 @@
 use crate::Error;
 use core::{
     mem::MaybeUninit,
-    num::NonZeroU32,
-    ptr::NonNull,
-    sync::atomic::{fence, AtomicPtr, Ordering},
+    num::NonZeroU32
+,
+    sync::atomic::AtomicPtr,
 };
 use libc::c_void;
 

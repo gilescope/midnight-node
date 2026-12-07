@@ -42,7 +42,7 @@
 //! }
 //! ```
 
-use crate::guts::{self, Finalize, Implementation, Job, LastNode, Stride};
+use crate::guts::{self, Finalize, Implementation, Job, LastNode};
 use crate::state_words_to_bytes;
 use crate::Count;
 use crate::Hash;
