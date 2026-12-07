@@ -1,6 +1,6 @@
 use std::{
     cmp,
-    collections::{BTreeSet, HashMap}
+    collections::BTreeSet
 ,
 };
 

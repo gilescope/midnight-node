@@ -4,14 +4,14 @@ use rayon::iter::{
 };
 
 use super::Argument;
-use crate::{
-    plonk::{Any, Column},
-    poly::{
-        Coeff, EvaluationDomain, ExtendedLagrangeCoeff,
-        LagrangeCoeff, Polynomial,
-    }
-,
-};
+use crate::
+plonk::{Any, Column}
+
+
+
+
+
+;
 
 /// Struct that accumulates all the necessary data in order to construct the
 /// permutation argument.

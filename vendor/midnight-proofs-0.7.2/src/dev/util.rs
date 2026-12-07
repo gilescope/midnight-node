@@ -2,11 +2,11 @@ use std::collections::BTreeMap;
 
 use group::ff::Field;
 
-use super::{metadata, CellValue, InstanceValue, Value};
+use super::{CellValue, Value};
 use crate::{
     plonk::{
-        AdviceQuery, Any, Column, ColumnType, FixedQuery, InstanceQuery,
-        VirtualCell,
+        AdviceQuery, Any, Column, ColumnType, FixedQuery, InstanceQuery
+,
     },
     poly::Rotation,
 };

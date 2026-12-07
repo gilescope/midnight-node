@@ -84,10 +84,10 @@ impl<C> SecretKey<C>
 where
     C: Curve,
 {
-    /// Minimum allowed size of an elliptic curve secret key in bytes.
-    ///
-    /// This provides the equivalent of 96-bits of symmetric security.
-    const MIN_SIZE: usize = 24;
+    
+
+
+
 
     /// Generate a random [`SecretKey`].
     #[cfg(feature = "arithmetic")]

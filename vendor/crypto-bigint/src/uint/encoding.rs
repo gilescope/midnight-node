@@ -624,30 +624,30 @@ impl<'de> SliceDecodeByLimb<'de> {
 
 
 
-#[inline(always)]
-/// Perform basic validation and pre-processing on a digit string
-fn radix_preprocess_str(src: &str) -> Result<&[u8], DecodeError> {
-    // Treat the input as ascii bytes
-    let src_b = src.as_bytes();
-    let mut digits = src_b.strip_prefix(b"+").unwrap_or(src_b);
 
-    if digits.is_empty() {
-        // Blank string or plain "+" not allowed
-        Err(DecodeError::Empty)
-    } else if digits.starts_with(b"_") || digits.ends_with(b"_") {
-        // Leading or trailing underscore not allowed
-        Err(DecodeError::InvalidDigit)
-    } else {
-        // Strip leading zeroes to simplify parsing
-        while digits[0] == b'0' || digits[0] == b'_' {
-            digits = &digits[1..];
-            if digits.is_empty() {
-                break;
-            }
-        }
-        Ok(digits)
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

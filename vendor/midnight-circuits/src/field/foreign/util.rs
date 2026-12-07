@@ -16,8 +16,8 @@
 use std::ops::{Mul, Rem};
 
 use midnight_proofs::{
-    circuit::Value,
-    plonk::{Advice, Column, Expression, VirtualCells},
+    
+plonk::{Advice, Column, Expression, VirtualCells},
     poly::Rotation,
 };
 use num_bigint::{BigInt as BI, BigUint, ToBigInt};
