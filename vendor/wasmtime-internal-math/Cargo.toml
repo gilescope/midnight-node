@@ -38,6 +38,3 @@ std = []
 name = "wasmtime_internal_math"
 path = "src/lib.rs"
 
-[dependencies.libm]
-version = "0.2.7"
-
