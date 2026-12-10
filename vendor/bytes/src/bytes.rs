@@ -1511,25 +1511,25 @@ fn without_provenance(ptr: usize) -> *const u8 {
 
 // compile-fails
 
-/// ```compile_fail
-/// use bytes::Bytes;
-/// #[deny(unused_must_use)]
-/// {
-///     let mut b1 = Bytes::from("hello world");
-///     b1.split_to(6);
-/// }
-/// ```
-fn _split_to_must_use() {}
 
-/// ```compile_fail
-/// use bytes::Bytes;
-/// #[deny(unused_must_use)]
-/// {
-///     let mut b1 = Bytes::from("hello world");
-///     b1.split_off(6);
-/// }
-/// ```
-fn _split_off_must_use() {}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // fuzz tests
 #[cfg(all(test, loom))]

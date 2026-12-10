@@ -110,66 +110,66 @@ pub mod stress_tests {
         println!("drop(nest) returned!");
     }
 
-    /// See `thrash_the_cache_variations_inner` for details.
-    #[cfg(feature = "sqlite")]
-    pub fn thrash_the_cache_variations_sqldb(args: &[String]) {
-        use crate::db::SqlDB;
-        fn mk_open_db() -> impl Fn() -> SqlDB {
-            let path = tempfile::NamedTempFile::new().unwrap().into_temp_path();
-            move || SqlDB::exclusive_file(&path)
-        }
-        thrash_the_cache_variations(args, mk_open_db);
-    }
+    
 
-    /// See `thrash_the_cache_variations_inner` for details.
-    #[cfg(feature = "parity-db")]
-    pub fn thrash_the_cache_variations_paritydb(args: &[String]) {
-        use crate::db::ParityDb;
-        fn mk_open_db() -> impl Fn() -> ParityDb {
-            let path = tempfile::TempDir::new().unwrap().keep();
-            move || ParityDb::open(&path)
-        }
-        thrash_the_cache_variations(args, mk_open_db);
-    }
 
-    #[cfg(any(feature = "parity-db", feature = "sqlite"))]
-    fn thrash_the_cache_variations<D: DB, O: Fn() -> D>(
-        args: &[String],
-        mk_open_db: impl Fn() -> O,
-    ) {
-        let msg = "thrash_the_cache_variations(p: f64, include_cyclic: bool)";
-        if args.len() != 2 {
-            panic!("{msg}: wrong number of args");
-        }
-        let p = args[0]
-            .parse::<f64>()
-            .unwrap_or_else(|e| panic!("{msg}: couldn't parse p={}: {e}", args[0]));
-        let include_cyclic = args[1]
-            .parse()
-            .unwrap_or_else(|e| panic!("{msg}: couldn't parse include_cyclic={}: {e}", args[1]));
-        thrash_the_cache_variations_inner(p, include_cyclic, mk_open_db);
-    }
 
-    /// Run various cache thrashing combinations with fixed `p`.
-    ///
-    /// Here `mk_open_db` creates a fresh `open_db` function every time it's
-    /// called.
-    #[cfg(any(feature = "parity-db", feature = "sqlite"))]
-    fn thrash_the_cache_variations_inner<D: DB, O: Fn() -> D>(
-        p: f64,
-        include_cyclic: bool,
-        mk_open_db: impl Fn() -> O,
-    ) {
-        let num_lookups = 100_000;
-        thrash_the_cache(1000, p, num_lookups, false, mk_open_db());
-        if include_cyclic {
-            thrash_the_cache(1000, p, num_lookups, true, mk_open_db());
-        }
-        thrash_the_cache(10_000, p, num_lookups, false, mk_open_db());
-        if include_cyclic {
-            thrash_the_cache(10_000, p, num_lookups, true, mk_open_db());
-        }
-    }
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Test thrashing the cache, where the cache is smaller than the number of
     /// items actively held in memory.

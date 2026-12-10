@@ -500,11 +500,11 @@ impl Ipv4Net {
         self.prefix_len
     }
 
-    /// Returns the maximum valid prefix length.
-    #[inline]
-    pub const fn max_prefix_len(&self) -> u8 {
-        32
-    }
+    
+
+
+
+
     
 
     fn netmask_u32(&self) -> u32 {
@@ -764,11 +764,11 @@ impl Ipv6Net {
         self.prefix_len
     }
     
-    /// Returns the maximum valid prefix length.
-    #[inline]
-    pub const fn max_prefix_len(&self) -> u8 {
-        128
-    }
+    
+
+
+
+
 
 
     fn netmask_u128(&self) -> u128 {

@@ -742,10 +742,7 @@ impl PrefilterState {
 
 }
 
-    /// Return true if and only if this state indicates that a prefilter is
-    /// still effective.
-    #[inline]
-    fn is_effective(&mut self) -> bool { unreachable!() 
+    
 
 
 
@@ -759,7 +756,10 @@ impl PrefilterState {
 
 
 
-}
+
+
+
+
 
 
 }
@@ -782,10 +782,10 @@ impl<'a> Pre<'a> {
 
 }
 
-    /// Return true if and only if this prefilter should be used.
-    #[inline]
-    pub(crate) fn is_effective(&mut self) -> bool { unreachable!() 
+    
 
-}
+
+
+
 }
 

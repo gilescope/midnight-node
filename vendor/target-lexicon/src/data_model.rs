@@ -80,16 +80,16 @@ impl CDataModel {
 
 
 
-    /// The size of a C `int`. This is required to be at least 16 bits.
-    pub fn int_size(self) -> Size {
-        use CDataModel::*;
+    
 
-        match self {
-            LP32 => Size::U16,
-            ILP32 | LLP64 | LP64 => Size::U32,
-            ILP64 => Size::U64,
-        }
-    }
+
+
+
+
+
+
+
+
     
 
 

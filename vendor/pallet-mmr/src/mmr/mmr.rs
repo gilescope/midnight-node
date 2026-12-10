@@ -63,26 +63,6 @@ where
 		.map_err(|e| Error::Verify.log_debug(e))
 }
 
-pub fn is_ancestry_proof_optimal<H>(ancestry_proof: &AncestryProof<H::Output>) -> bool
-where
-	H: frame::traits::Hash,
-{ unreachable!() 
-
-
-
-
-
-
-}
-
-pub fn verify_ancestry_proof<H, L>(
-	root: H::Output,
-	ancestry_proof: AncestryProof<H::Output>,
-) -> Result<H::Output, Error>
-where
-	H: Hash,
-	L: FullLeaf,
-{ unreachable!() 
 
 
 
@@ -113,7 +93,27 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// A wrapper around an MMR library to expose limited functionality.
 ///

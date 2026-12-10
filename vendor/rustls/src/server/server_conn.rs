@@ -493,13 +493,13 @@ impl ServerConfig {
             && protocol.supports_version(v)
     }
 
-    #[cfg(feature = "std")]
-    pub(crate) fn supports_protocol(&self, proto: Protocol) -> bool { unreachable!() 
+    
 
 
 
 
-}
+
+
 
     pub(super) fn current_time(&self) -> Result<UnixTime, Error> {
         self.time_provider
@@ -620,14 +620,14 @@ mod connection {
 
 }
 
-        /// Explicitly discard early data, notifying the client
-        ///
-        /// Useful if invariants encoded in `received_resumption_data()` cannot be respected.
-        ///
-        /// Must be called while `is_handshaking` is true.
-        pub fn reject_early_data(&mut self) { unreachable!() 
+        
 
-}
+
+
+
+
+
+
 
         /// Returns an `io::Read` implementer you can read bytes from that are
         /// received from a client as TLS1.3 0RTT/"early" data, during the handshake.
@@ -657,11 +657,11 @@ mod connection {
 
 }
 
-        /// Extract secrets, so they can be used when configuring kTLS, for example.
-        /// Should be used with care as it exposes secret key material.
-        pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> { unreachable!() 
+        
 
-}
+
+
+
     }
 
     impl Debug for ServerConnection {
@@ -1086,19 +1086,19 @@ impl ConnectionCore<ServerConnectionData> {
         ))
     }
 
-    #[cfg(feature = "std")]
-    pub(crate) fn reject_early_data(&mut self) { unreachable!() 
+    
 
 
 
 
 
-}
 
-    #[cfg(feature = "std")]
-    pub(crate) fn get_sni_str(&self) -> Option<&str> { unreachable!() 
 
-}
+
+    
+
+
+
 }
 
 /// State associated with a server connection.
@@ -1111,10 +1111,10 @@ pub struct ServerConnectionData {
 }
 
 impl ServerConnectionData {
-    #[cfg(feature = "std")]
-    pub(super) fn get_sni_str(&self) -> Option<&str> { unreachable!() 
+    
 
-}
+
+
 }
 
 impl crate::conn::SideData for ServerConnectionData {}

@@ -16,8 +16,8 @@ extern crate core;
 #[cfg(feature = "alloc")]
 extern crate alloc;
 
-#[cfg(secp256k1_fuzz)]
-const THIS_UNUSED_CONSTANT_IS_YOUR_WARNING_THAT_ALL_THE_CRYPTO_IN_THIS_LIB_IS_DISABLED_FOR_FUZZING: usize = 0;
+
+
 
 mod macros;
 pub mod types;
@@ -29,8 +29,8 @@ use core::{slice, ptr};
 use core::ptr::NonNull;
 use types::*;
 
-/// Flag for context to enable no precomputation
-pub const SECP256K1_START_NONE: c_uint = 1;
+
+
 /// Flag for context to enable verification precomputation
 pub const SECP256K1_START_VERIFY: c_uint = 1 | (1 << 8);
 /// Flag for context to enable signing precomputation
@@ -159,13 +159,13 @@ impl PublicKey {
         PublicKey(data)
     }
 
-    /// Returns the underlying FFI opaque representation of the public key
-    ///
-    /// You should not use this unless you really know what you are doing. It is
-    /// essentially only useful for extending the FFI interface itself.
-    pub fn underlying_bytes(self) -> [c_uchar; 64] {
-        self.0
-    }
+    
+
+
+
+
+
+
 
     /// Serializes this public key as a byte-encoded pair of values, in compressed form.
     fn serialize(&self) -> [u8; 33] {
@@ -254,13 +254,13 @@ impl Signature {
         Signature(data)
     }
 
-    /// Returns the underlying FFI opaque representation of the signature
-    ///
-    /// You should not use this unless you really know what you are doing. It is
-    /// essentially only useful for extending the FFI interface itself.
-    pub fn underlying_bytes(self) -> [c_uchar; 64] {
-        self.0
-    }
+    
+
+
+
+
+
+
 
     /// Serializes the signature in compact format.
     fn serialize(&self) -> [u8; 64] {
@@ -343,13 +343,13 @@ impl XOnlyPublicKey {
         XOnlyPublicKey(data)
     }
 
-    /// Returns the underlying FFI opaque representation of the x-only public key
-    ///
-    /// You should not use this unless you really know what you are doing. It is
-    /// essentially only useful for extending the FFI interface itself.
-    pub fn underlying_bytes(self) -> [c_uchar; 64] {
-        self.0
-    }
+    
+
+
+
+
+
+
 
     /// Serializes this key as a byte-encoded x coordinate value (32 bytes).
     fn serialize(&self) -> [u8; 32] {
@@ -433,13 +433,13 @@ impl Keypair {
         Keypair(data)
     }
 
-    /// Returns the underlying FFI opaque representation of the x-only public key
-    ///
-    /// You should not use this unless you really know what you are doing. It is
-    /// essentially only useful for extending the FFI interface itself.
-    pub fn underlying_bytes(self) -> [c_uchar; 96] {
-        self.0
-    }
+    
+
+
+
+
+
+
 
     /// Creates a new compressed public key from this key pair.
     fn public_key(&self) -> PublicKey {

@@ -16,13 +16,13 @@
 use super::sqrt::sqrt;
 use super::support::Float;
 
-const PIO2: f64 = 1.570796326794896558e+00;
+
 
 /* coefficients for R(x^2) */
-const P_S0: f32 = 1.6666586697e-01;
-const P_S1: f32 = -4.2743422091e-02;
-const P_S2: f32 = -8.6563630030e-03;
-const Q_S1: f32 = -7.0662963390e-01;
+
+
+
+
 
 
 /// Arcsine (f32)

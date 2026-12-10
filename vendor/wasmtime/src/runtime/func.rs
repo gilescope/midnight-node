@@ -1616,16 +1616,16 @@ impl<T> Caller<'_, T> {
 
 }
 
-    /// Perform garbage collection asynchronously.
-    ///
-    /// Same as [`Store::gc_async`](crate::Store::gc_async).
-    #[cfg(all(feature = "async", feature = "gc"))]
-    pub async fn gc_async(&mut self, why: Option<&crate::GcHeapOutOfMemory<()>>) -> Result<()>
-    where
-        T: Send + 'static,
-    { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
+
 
 
 

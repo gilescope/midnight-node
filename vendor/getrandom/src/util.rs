@@ -13,12 +13,12 @@ pub unsafe fn slice_assume_init_mut<T>(slice: &mut [MaybeUninit<T>]) -> &mut [T]
 }
 
 
-#[inline(always)]
-pub fn slice_as_uninit<T>(slice: &[T]) -> &[MaybeUninit<T>] {
-    let ptr = ptr::from_ref(slice) as *const [MaybeUninit<T>];
-    // SAFETY: `MaybeUninit<T>` is guaranteed to be layout-compatible with `T`.
-    unsafe { &*ptr }
-}
+
+
+
+
+
+
 
 /// View an mutable initialized array as potentially-uninitialized.
 ///

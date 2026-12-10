@@ -112,23 +112,23 @@ impl U256 {
         }
     }
 
-    /// Converts a prefixed string slice in base 16 to an integer.
-    ///
-    /// The string is expected to be an optional `+` sign followed by the `0x`
-    /// prefix and finally the digits. Leading and trailing whitespace represent
-    /// an error.
-    ///
-    /// # Examples
-    ///
-    /// Basic usage:
-    ///
-    /// ```
-    /// # use ethnum::U256;
-    /// assert_eq!(U256::from_str_hex("0x2A"), Ok(U256::new(42)));
-    /// ```
-    pub fn from_str_hex(src: &str) -> Result<Self, ParseIntError> {
-        crate::parse::from_str_radix(src, 16, Some("0x"))
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Converts a prefixed string slice in a base determined by the prefix to
     /// an integer.
@@ -405,53 +405,53 @@ impl U256 {
         self.checked_div_rem(rhs)
     }
 
-    /// Saturating integer division. Computes `self.div_rem(rhs)`, saturating at the
-    /// numeric bounds instead of overflowing.
-    ///
-    /// # Examples
-    ///
-    /// Basic usage:
-    ///
-    /// ```
-    /// # use ethnum::U256;
-    /// assert_eq!(U256::new(5).saturating_div_rem(U256::new(2)), (U256::new(2), U256::new(1)));
-    /// ```
-    ///
-    /// ```should_panic (expected = "attempt to divide by zero")
-    /// # use ethnum::U256;
-    /// let _ = U256::new(1).saturating_div_rem(U256::ZERO);
-    /// ```
-    #[inline(always)]
-    #[must_use = "this returns the result of the operation, \
-                  without modifying the original"]
-    #[track_caller]
-    pub fn saturating_div_rem(self, rhs: Self) -> (Self, Self) {
-        self.div_rem(rhs)
-    }
+    
 
-    /// Saturating integer division. Computes `self.div_rem_euclid(rhs)`, saturating at the
-    /// numeric bounds instead of overflowing.
-    ///
-    /// # Examples
-    ///
-    /// Basic usage:
-    ///
-    /// ```
-    /// # use ethnum::U256;
-    /// assert_eq!(U256::new(5).saturating_div_rem_euclid(U256::new(2)), (U256::new(2), U256::new(1)));
-    /// ```
-    ///
-    /// ```should_panic (expected = "attempt to divide by zero")
-    /// # use ethnum::U256;
-    /// let _ = U256::new(1).saturating_div_rem_euclid(U256::ZERO);
-    /// ```
-    #[inline(always)]
-    #[must_use = "this returns the result of the operation, \
-                  without modifying the original"]
-    #[track_caller]
-    pub fn saturating_div_rem_euclid(self, rhs: Self) -> (Self, Self) {
-        self.div_rem(rhs)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Wrapping (modular) division. Computes `self.div_rem(rhs)`. Wrapped division on
     /// unsigned types is just normal division. There's no way wrapping could
@@ -504,61 +504,61 @@ impl U256 {
         self.div_rem(rhs)
     }
 
-    /// Calculates the quotient and the remainder when `self` is divided by `rhs`.
-    ///
-    /// Returns a tuple of the divisor and the remainder along with a boolean indicating whether
-    /// an arithmetic overflow would occur. Note that for unsigned integers
-    /// overflow never occurs, so the second value is always `false`.
-    ///
-    /// # Panics
-    ///
-    /// This function will panic if `rhs` is 0.
-    ///
-    /// # Examples
-    ///
-    /// Basic usage
-    ///
-    /// ```
-    /// # use ethnum::U256;
-    /// assert_eq!(U256::new(5).overflowing_div_rem(U256::new(2)), (U256::new(2), U256::new(1), false));
-    /// ```
-    #[inline(always)]
-    #[must_use = "this returns the result of the operation, \
-                  without modifying the original"]
-    #[track_caller]
-    pub fn overflowing_div_rem(self, rhs: Self) -> (Self, Self, bool) {
-        let (q, r) = self.div_rem(rhs);
-        (q, r, false)
-    }
+    
 
-    /// Calculates the quotient of Euclidean division `self.div_rem_euclid(rhs)`.
-    ///
-    /// Returns a tuple of the divisor along with a boolean indicating whether
-    /// an arithmetic overflow would occur. Note that for unsigned integers
-    /// overflow never occurs, so the second value is always `false`.  Since,
-    /// for the positive integers, all common definitions of division are equal,
-    /// this is exactly equal to `self.div_rem(rhs)`.
-    ///
-    /// # Panics
-    ///
-    /// This function will panic if `rhs` is 0.
-    ///
-    /// # Examples
-    ///
-    /// Basic usage
-    ///
-    /// ```
-    /// # use ethnum::U256;
-    /// assert_eq!(U256::new(5).overflowing_div_rem_euclid(U256::new(2)), (U256::new(2), U256::new(1), false));
-    /// ```
-    #[inline(always)]
-    #[must_use = "this returns the result of the operation, \
-                  without modifying the original"]
-    #[track_caller]
-    pub fn overflowing_div_rem_euclid(self, rhs: Self) -> (Self, Self, bool) {
-        let (q, r) = self.div_rem(rhs);
-        (q, r, false)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

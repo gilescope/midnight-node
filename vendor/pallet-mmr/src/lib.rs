@@ -295,18 +295,18 @@ where
 	}
 }
 
-/// Stateless ancestry proof verification.
-pub fn verify_ancestry_proof<H, L>(
-	root: H::Output,
-	ancestry_proof: AncestryProof<H::Output>,
-) -> Result<H::Output, Error>
-where
-	H: Hash,
-	L: FullLeaf,
-{ unreachable!() 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 
 impl<T: Config<I>, I: 'static> Pallet<T, I> {
 	/// Build offchain key from `parent_hash` of block that originally added node `pos` to MMR.
@@ -443,18 +443,18 @@ impl<T: Config<I>, I: 'static> Pallet<T, I> {
 
 }
 
-	pub fn is_ancestry_proof_optimal(
-		ancestry_proof: &primitives::AncestryProof<HashOf<T, I>>,
-	) -> bool { unreachable!() 
+	
 
-}
 
-	pub fn verify_ancestry_proof(
-		root: HashOf<T, I>,
-		ancestry_proof: AncestryProof<HashOf<T, I>>,
-	) -> Result<HashOf<T, I>, Error> { unreachable!() 
 
-}
+
+
+	
+
+
+
+
+
 
 	/// Return the on-chain MMR root hash.
 	pub fn mmr_root() -> HashOf<T, I> {

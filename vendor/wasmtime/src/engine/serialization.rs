@@ -118,8 +118,6 @@ pub fn check_compatible(engine: &Engine, mmap: &[u8], expected: ObjectKind) -> R
     postcard::from_bytes::<Metadata<'_>>(data)?.check_compatible(engine)
 }
 
-#[cfg(any(feature = "cranelift", feature = "winch"))]
-pub fn append_compiler_info(engine: &Engine, obj: &mut Object<'_>, metadata: &Metadata<'_>) { unreachable!() 
 
 
 
@@ -141,16 +139,18 @@ pub fn append_compiler_info(engine: &Engine, obj: &mut Object<'_>, metadata: &Me
 
 
 
-}
 
 
 
-#[cfg(feature = "std")]
-pub fn detect_precompiled_file(path: impl AsRef<std::path::Path>) -> Result<Option<Precompiled>> { unreachable!() 
 
 
 
-}
+
+
+
+
+
+
 
 #[derive(Serialize, Deserialize)]
 pub struct Metadata<'a> {

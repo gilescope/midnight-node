@@ -45,8 +45,8 @@ const POLLING: u8 = 0b100;
 /// Stream is being woken at the moment.
 const WAKING: u8 = 0b1000;
 
-/// The stream was waked and will be polled.
-const WOKEN: u8 = 0b10000;
+
+
 
 /// Internal polling state of the stream.
 #[derive(Clone, Debug)]
@@ -78,43 +78,7 @@ impl SharedPollState {
 
 
 
-    /// Attempts to start the waking process and performs bitwise or with the given value.
-    ///
-    /// If some waker is already in progress or stream is already woken/being polled, waking process won't start, however
-    /// state will be disjuncted with the given value.
-    fn start_waking(
-        &self,
-        to_poll: u8,
-    ) -> Option<(u8, PollStateBomb<'_, impl FnOnce(&Self) -> u8>)> {
-        let value = self
-            .state
-            .fetch_update(Ordering::SeqCst, Ordering::SeqCst, |value| {
-                let mut next_value = value | to_poll;
-                if value & (WOKEN | POLLING) == NONE {
-                    next_value |= WAKING;
-                }
-
-                if next_value != value {
-                    Some(next_value)
-                } else {
-                    None
-                }
-            })
-            .ok()?;
-
-        // Only start the waking process if we're not in the polling/waking phase and the stream isn't woken already
-        if value & (WOKEN | POLLING | WAKING) == NONE {
-            let bomb = PollStateBomb::new(self, Self::stop_waking);
-
-            Some((value, bomb))
-        } else {
-            None
-        }
-    }
-
-
-    /// Toggles state to non-waking, allowing to start polling.
-    fn stop_waking(&self) -> u8 { unreachable!() 
+    
 
 
 
@@ -130,7 +94,43 @@ impl SharedPollState {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Resets current state allowing to poll the stream and wake up wakers.
     fn reset(&self) -> u8 { unreachable!() 
@@ -173,11 +173,11 @@ unsafe impl Sync for WrappedWaker {}
 
 impl WrappedWaker {
 
-    /// Attempts to start the waking process for the waker with the given value.
-    /// If succeeded, then the stream isn't yet woken and not being polled at the moment.
-    fn start_waking(&self) -> Option<(u8, PollStateBomb<'_, impl FnOnce(&SharedPollState) -> u8>)> {
-        self.poll_state.start_waking(self.need_to_poll)
-    }
+    
+
+
+
+
 }
 
 

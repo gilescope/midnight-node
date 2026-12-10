@@ -131,17 +131,17 @@ impl TraitPair for Pair {
 
 impl Pair {
 
-	/// Exactly as `from_string` except that if no matches are found then, the the first 32
-	/// characters are taken (padded with spaces as necessary) and used as the MiniSecretKey.
-	#[cfg(feature = "std")]
-	pub fn from_legacy_string(s: &str, password_override: Option<&str>) -> Pair { unreachable!() 
+	
 
 
 
 
 
 
-}
+
+
+
+
 }
 
 impl CryptoType for Public {

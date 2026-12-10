@@ -256,16 +256,16 @@ impl BigDecimal {
 
 
 
-    /// Position of most significant digit of this decimal
-    ///
-    /// Equivalent to the exponent when written in scientific notation,
-    /// or `⌊log10(n)⌋`.
-    ///
-    /// The order of magnitude of 0 is 0.
-    ///
-    pub fn order_of_magnitude(&self) -> i64 {
-        self.to_ref().order_of_magnitude()
-    }
+    
+
+
+
+
+
+
+
+
+
 
     /// Returns the scale of the BigDecimal, the total number of
     /// digits to the right of the decimal point (including insignificant
@@ -530,40 +530,40 @@ impl BigDecimal {
         }
     }
 
-    /// Return this BigDecimal with the given precision, rounding if needed
-    #[cfg(rustc_1_46)] // Option::zip
-    #[allow(clippy::incompatible_msrv)]
-    pub fn with_precision_round(
-        &self,
-        prec: stdlib::num::NonZeroU64,
-        round: RoundingMode,
-    ) -> BigDecimal {
-        let digit_count = self.digits();
-        let new_prec = prec.get().to_i64();
-        let new_scale = new_prec
-                        .zip(digit_count.to_i64())
-                        .and_then(|(new_prec, old_prec)| new_prec.checked_sub(old_prec))
-                        .and_then(|prec_diff| self.scale.checked_add(prec_diff))
-                        .expect("precision overflow");
+    
 
-        self.with_scale_round(new_scale, round)
-    }
 
-    #[cfg(not(rustc_1_46))]
-    pub fn with_precision_round(
-        &self,
-        prec: stdlib::num::NonZeroU64,
-        round: RoundingMode,
-    ) -> BigDecimal {
-        let new_scale = self.digits().to_i64().and_then(
-                            |old_prec| {
-                                prec.get().to_i64().and_then(
-                                    |new_prec| { new_prec.checked_sub(old_prec) })})
-                            .and_then(|prec_diff| self.scale.checked_add(prec_diff))
-                            .expect("precision overflow");
 
-        self.with_scale_round(new_scale, round)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Return the sign of the `BigDecimal` as `num::bigint::Sign`.
     ///
@@ -848,10 +848,10 @@ impl BigDecimal {
         self.to_ref().inverse_with_context(ctx)
     }
 
-    /// Multiply by rhs, limiting precision using context
-    pub fn mul_with_context<'a, T: Into<BigDecimalRef<'a>>>(&'a self, rhs: T, ctx: &Context) -> BigDecimal {
-        ctx.multiply(self, rhs)
-    }
+    
+
+
+
 
     /// Return given number rounded to 'round_digits' precision after the
     /// decimal point, using default rounding mode
@@ -1329,19 +1329,19 @@ impl<'a> BigDecimalRef<'a> {
         count_decimal_digits_uint(self.digits)
     }
 
-    /// Position of most significant digit of this decimal
-    ///
-    /// Equivalent to the exponent when written in scientific notation,
-    /// or `⌊log10(n)⌋`.
-    ///
-    /// The order of magnitude of 0 is 0.
-    ///
-    pub fn order_of_magnitude(&self) -> i64 {
-        if self.is_zero() {
-            return 0;
-        }
-        self.count_digits() as i64 - self.scale - 1
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
 
     
 
@@ -1377,12 +1377,12 @@ impl<'a> BigDecimalRef<'a> {
 
 
 
-    /// Multiply another decimal-ref, limiting the precision using Context
-    pub fn mul_with_context<T: Into<BigDecimalRef<'a>>>(
-        self, rhs: T, ctx: &Context
-    ) -> BigDecimal {
-        ctx.multiply(self, rhs)
-    }
+    
+
+
+
+
+
 
     /// Compute the reciprical of the number: x<sup>-1</sup> using the Context
     pub fn inverse(&self) -> BigDecimal {

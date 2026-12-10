@@ -150,11 +150,11 @@ impl DateTime {
 
 }
 
-    /// Convert to [`SystemTime`].
-    #[cfg(feature = "std")]
-    pub fn to_system_time(&self) -> SystemTime { unreachable!() 
+    
 
-}
+
+
+
 }
 
 impl FromStr for DateTime {

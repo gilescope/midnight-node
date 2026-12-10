@@ -59,8 +59,8 @@ pub struct MerklePath<T> {
     pub path: Vec<MerklePathEntry>,
 }
 
-/// The domain separator used in leaf commitments.
-pub const LEAF_HASH_DOMAIN_SEP: &[u8] = b"mdn:lh";
+
+
 
 fn range_sub(range: (Bound<u64>, Bound<u64>), sub: u64) -> Option<(Bound<u64>, Bound<u64>)> {
     // For the start, if subtraction were to overflow, the start becomes unbounded

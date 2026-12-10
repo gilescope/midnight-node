@@ -1910,14 +1910,14 @@ impl UdpSocket {
         self.io.set_broadcast(on)
     }
 
-    /// Gets the value of the `IP_MULTICAST_LOOP` option for this socket.
-    ///
-    /// For more information about this option, see [`set_multicast_loop_v4`].
-    ///
-    /// [`set_multicast_loop_v4`]: method@Self::set_multicast_loop_v4
-    pub fn multicast_loop_v4(&self) -> io::Result<bool> {
-        self.io.multicast_loop_v4()
-    }
+    
+
+
+
+
+
+
+
 
     /// Sets the value of the `IP_MULTICAST_LOOP` option for this socket.
     ///
@@ -1930,14 +1930,14 @@ impl UdpSocket {
         self.io.set_multicast_loop_v4(on)
     }
 
-    /// Gets the value of the `IP_MULTICAST_TTL` option for this socket.
-    ///
-    /// For more information about this option, see [`set_multicast_ttl_v4`].
-    ///
-    /// [`set_multicast_ttl_v4`]: method@Self::set_multicast_ttl_v4
-    pub fn multicast_ttl_v4(&self) -> io::Result<u32> {
-        self.io.multicast_ttl_v4()
-    }
+    
+
+
+
+
+
+
+
 
     /// Sets the value of the `IP_MULTICAST_TTL` option for this socket.
     ///
@@ -1952,14 +1952,14 @@ impl UdpSocket {
         self.io.set_multicast_ttl_v4(ttl)
     }
 
-    /// Gets the value of the `IPV6_MULTICAST_LOOP` option for this socket.
-    ///
-    /// For more information about this option, see [`set_multicast_loop_v6`].
-    ///
-    /// [`set_multicast_loop_v6`]: method@Self::set_multicast_loop_v6
-    pub fn multicast_loop_v6(&self) -> io::Result<bool> {
-        self.io.multicast_loop_v6()
-    }
+    
+
+
+
+
+
+
+
 
     /// Sets the value of the `IPV6_MULTICAST_LOOP` option for this socket.
     ///
@@ -1972,78 +1972,78 @@ impl UdpSocket {
         self.io.set_multicast_loop_v6(on)
     }
 
-    /// Gets the value of the `IPV6_TCLASS` option for this socket.
-    ///
-    /// For more information about this option, see [`set_tclass_v6`].
-    ///
-    /// [`set_tclass_v6`]: Self::set_tclass_v6
-    // https://docs.rs/socket2/0.6.1/src/socket2/sys/unix.rs.html#2541
-    #[cfg(any(
-        target_os = "android",
-        target_os = "dragonfly",
-        target_os = "freebsd",
-        target_os = "fuchsia",
-        target_os = "linux",
-        target_os = "macos",
-        target_os = "netbsd",
-        target_os = "openbsd",
-        target_os = "cygwin",
-    ))]
-    #[cfg_attr(
-        docsrs,
-        doc(cfg(any(
-            target_os = "android",
-            target_os = "dragonfly",
-            target_os = "freebsd",
-            target_os = "fuchsia",
-            target_os = "linux",
-            target_os = "macos",
-            target_os = "netbsd",
-            target_os = "openbsd",
-            target_os = "cygwin",
-        )))
-    )]
-    pub fn tclass_v6(&self) -> io::Result<u32> {
-        self.as_socket().tclass_v6()
-    }
+    
 
-    /// Sets the value for the `IPV6_TCLASS` option on this socket.
-    ///
-    /// Specifies the traffic class field that is used in every packet
-    /// sent from this socket.
-    ///
-    /// # Note
-    ///
-    /// This may not have any effect on IPv4 sockets.
-    // https://docs.rs/socket2/0.6.1/src/socket2/sys/unix.rs.html#2566
-    #[cfg(any(
-        target_os = "android",
-        target_os = "dragonfly",
-        target_os = "freebsd",
-        target_os = "fuchsia",
-        target_os = "linux",
-        target_os = "macos",
-        target_os = "netbsd",
-        target_os = "openbsd",
-        target_os = "cygwin",
-    ))]
-    #[cfg_attr(
-        docsrs,
-        doc(cfg(any(
-            target_os = "android",
-            target_os = "dragonfly",
-            target_os = "freebsd",
-            target_os = "fuchsia",
-            target_os = "linux",
-            target_os = "macos",
-            target_os = "netbsd",
-            target_os = "openbsd",
-            target_os = "cygwin",
-        )))
-    )]
-    pub fn set_tclass_v6(&self, tclass: u32) -> io::Result<()> {
-        self.as_socket().set_tclass_v6(tclass)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Gets the value of the `IP_TTL` option for this socket.
     ///
@@ -2261,23 +2261,23 @@ impl UdpSocket {
         self.io.join_multicast_v6(multiaddr, interface)
     }
 
-    /// Executes an operation of the `IP_DROP_MEMBERSHIP` type.
-    ///
-    /// For more information about this option, see [`join_multicast_v4`].
-    ///
-    /// [`join_multicast_v4`]: method@Self::join_multicast_v4
-    pub fn leave_multicast_v4(&self, multiaddr: Ipv4Addr, interface: Ipv4Addr) -> io::Result<()> {
-        self.io.leave_multicast_v4(&multiaddr, &interface)
-    }
+    
 
-    /// Executes an operation of the `IPV6_DROP_MEMBERSHIP` type.
-    ///
-    /// For more information about this option, see [`join_multicast_v6`].
-    ///
-    /// [`join_multicast_v6`]: method@Self::join_multicast_v6
-    pub fn leave_multicast_v6(&self, multiaddr: &Ipv6Addr, interface: u32) -> io::Result<()> {
-        self.io.leave_multicast_v6(multiaddr, interface)
-    }
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
 
     /// Returns the value of the `SO_ERROR` option.
     ///

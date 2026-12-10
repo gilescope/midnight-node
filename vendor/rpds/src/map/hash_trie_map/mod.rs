@@ -25,7 +25,7 @@ type HashValue = u64;
 pub type Iter<'a, K, V, P> =
     iter::Map<IterPtr<'a, K, V, P>, fn(&'a SharedPointer<Entry<K, V>, P>) -> (&'a K, &'a V)>;
 pub type IterKeys<'a, K, V, P> = iter::Map<Iter<'a, K, V, P>, fn((&'a K, &V)) -> &'a K>;
-pub type IterValues<'a, K, V, P> = iter::Map<Iter<'a, K, V, P>, fn((&K, &'a V)) -> &'a V>;
+
 
 #[allow(clippy::cast_possible_truncation)]
 const DEFAULT_DEGREE: u8 = usize::BITS as u8;

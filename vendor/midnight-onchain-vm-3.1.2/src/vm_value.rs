@@ -65,17 +65,17 @@ impl<D: DB> VmValue<D> {
         self.value.as_cell_ref()
     }
 
-    /// The serialized size of this value as a cell.
-    ///
-    /// Panics if the underlying value is not a cell.
-    ///
-    /// This function is used by VM op benchmarking to calculate parameter sizes
-    /// the same way the VM does.
-    pub fn serialized_size_as_cell(&self) -> usize {
-        <AlignedValue as Serializable>::serialized_size(
-            self.value.as_cell_ref().expect("must be a cell"),
-        )
-    }
+    
+
+
+
+
+
+
+
+
+
+
 
     /// The log size of this value.
     ///

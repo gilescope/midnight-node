@@ -160,10 +160,10 @@ where
 
 
 
-    #[cfg(feature = "unstable")]
-    pub fn num_wired_streams(&self) -> usize { unreachable!() 
+    
 
-}
+
+
 
     /// Returns `Ready` when the connection is ready to receive a frame.
     ///

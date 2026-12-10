@@ -53,12 +53,12 @@ impl UtcTime {
 
 }
 
-    /// Convert to [`SystemTime`].
-    #[cfg(feature = "std")]
-    #[must_use]
-    pub fn to_system_time(&self) -> SystemTime { unreachable!() 
+    
 
-}
+
+
+
+
 }
 
 impl_any_conversions!(UtcTime);

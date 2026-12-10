@@ -12,11 +12,11 @@ use zeroize::Zeroize;
 
 
 
-/// [`HexOrBin`] serializer which uses lower case.
-pub type HexLowerOrBin<const N: usize> = HexOrBin<N, false>;
 
-/// [`HexOrBin`] serializer which uses upper case.
-pub type HexUpperOrBin<const N: usize> = HexOrBin<N, true>;
+
+
+
+
 
 /// Serializer/deserializer newtype which encodes bytes as either binary or hex.
 ///

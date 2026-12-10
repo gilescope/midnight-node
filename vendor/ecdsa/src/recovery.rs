@@ -85,61 +85,7 @@ impl RecoveryId {
 
 #[cfg(feature = "algorithm")]
 impl RecoveryId {
-    /// Given a public key, message, and signature, use trial recovery to determine if a suitable
-    /// recovery ID exists.
-    ///
-    /// # Errors
-    /// Returns an error if a suitable solution could not be found and/or the signature does not
-    /// verify.
-    pub fn trial_recovery_from_msg<C>(
-        verifying_key: &VerifyingKey<C>,
-        msg: &[u8],
-        signature: &Signature<C>,
-    ) -> Result<Self>
-    where
-        C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
-        AffinePoint<C>: DecompressPoint<C> + FromSec1Point<C> + ToSec1Point<C>,
-        FieldBytesSize<C>: sec1::ModulusSize,
-    { unreachable!() 
-
-}
-
-    /// Given a public key, message digest, and signature, use trial recovery to determine if a
-    /// suitable recovery ID exists.
-    ///
-    /// # Errors
-    /// Returns an error if a suitable solution could not be found and/or the signature does not
-    /// verify.
-    pub fn trial_recovery_from_digest<C, D>(
-        verifying_key: &VerifyingKey<C>,
-        digest: D,
-        signature: &Signature<C>,
-    ) -> Result<Self>
-    where
-        C: EcdsaCurve + CurveArithmetic,
-        D: Digest,
-        AffinePoint<C>: DecompressPoint<C> + FromSec1Point<C> + ToSec1Point<C>,
-        FieldBytesSize<C>: sec1::ModulusSize,
-    { unreachable!() 
-
-}
-
-    /// Given a public key, message digest, and signature, use trial recovery to determine if a
-    /// suitable recovery ID exists.
-    ///
-    /// # Errors
-    /// Returns an error if a suitable solution could not be found and/or the signature does not
-    /// verify.
-    pub fn trial_recovery_from_prehash<C>(
-        verifying_key: &VerifyingKey<C>,
-        prehash: &[u8],
-        signature: &Signature<C>,
-    ) -> Result<Self>
-    where
-        C: EcdsaCurve + CurveArithmetic,
-        AffinePoint<C>: DecompressPoint<C> + FromSec1Point<C> + ToSec1Point<C>,
-        FieldBytesSize<C>: sec1::ModulusSize,
-    { unreachable!() 
+    
 
 
 
@@ -158,7 +104,61 @@ impl RecoveryId {
 
 
 
-}
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl TryFrom<u8> for RecoveryId {
@@ -210,11 +210,11 @@ where
 
 }
 
-    /// Sign the given message, hashing it with the curve's default digest
-    /// function, and returning a signature and recovery ID.
-    pub fn sign_recoverable(&self, msg: &[u8]) -> (Signature<C>, RecoveryId) { unreachable!() 
+    
 
-}
+
+
+
 }
 
 #[cfg(feature = "algorithm")]
@@ -311,22 +311,22 @@ where
     AffinePoint<C>: DecompressPoint<C> + FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: sec1::ModulusSize,
 {
-    /// Recover a [`VerifyingKey`] from the given message, signature, and [`RecoveryId`].
-    ///
-    /// The message is first hashed using this curve's [`DigestAlgorithm`].
-    ///
-    /// # Errors
-    /// Returns [`Error`] if the recovered elliptic curve point is the additive identity.
-    pub fn recover_from_msg(
-        msg: &[u8],
-        signature: &Signature<C>,
-        recovery_id: RecoveryId,
-    ) -> Result<Self>
-    where
-        C: DigestAlgorithm,
-    { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Recover a [`VerifyingKey`] from the given message [`Digest`], signature, and [`RecoveryId`].
     ///
@@ -343,28 +343,7 @@ where
 
 }
 
-    /// Recover a [`VerifyingKey`] from the given `prehash` of a message, the signature over that
-    /// prehashed message, and a [`RecoveryId`].
-    ///
-    /// <div class="warning">
-    /// <b>Security Warning</b>
-    ///
-    /// The `prehash` argument must be the output of a secure digest function, e.g. Keccak256
-    /// or SHA-256.
-    ///
-    /// Failure to use such a digest algorithm to compute `prehash` allows an attacker to solve for
-    /// it in a system of linear equations that can cause the recovery function to output any public
-    /// key the attacker wants.
-    /// </div>
-    ///
-    /// # Errors
-    /// Returns [`Error`] if the recovered elliptic curve point is the additive identity.
-    #[allow(non_snake_case)]
-    pub fn recover_from_prehash(
-        prehash: &[u8],
-        signature: &Signature<C>,
-        recovery_id: RecoveryId,
-    ) -> Result<Self> { unreachable!() 
+    
 
 
 
@@ -390,7 +369,28 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

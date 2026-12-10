@@ -56,30 +56,30 @@ where
     // https://github.com/rust-lang/rust/issues/92827 is fixed
     Key: Decode<'a> + Encode + FixedTag,
 {
-    /// Calculate the SHA-256 fingerprint of this [`SubjectPublicKeyInfo`] and
-    /// encode it as a Base64 string.
-    ///
-    /// See [RFC7469 § 2.1.1] for more information.
-    ///
-    /// [RFC7469 § 2.1.1]: https://datatracker.ietf.org/doc/html/rfc7469#section-2.1.1
-    #[cfg(all(feature = "fingerprint", feature = "alloc", feature = "base64"))]
-    pub fn fingerprint_base64(&self) -> Result<alloc::string::String> { unreachable!() 
-
-
-}
-
-    /// Calculate the SHA-256 fingerprint of this [`SubjectPublicKeyInfo`] as
-    /// a raw byte array.
-    ///
-    /// See [RFC7469 § 2.1.1] for more information.
-    ///
-    /// [RFC7469 § 2.1.1]: https://datatracker.ietf.org/doc/html/rfc7469#section-2.1.1
-    #[cfg(feature = "fingerprint")]
-    pub fn fingerprint_bytes(&self) -> Result<FingerprintBytes> { unreachable!() 
+    
 
 
 
-}
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<'a: 'k, 'k, Params, Key: 'k> DecodeValue<'a> for SubjectPublicKeyInfo<Params, Key>

@@ -546,29 +546,29 @@ where
 
 }
 
-    /// Parse a signature from fixed-with bytes.
-    ///
-    /// # Errors
-    /// Returns [`Error`] if [`Signature`] fails to parse, or if `D` is not a valid digest.
-    /// See [`SignatureWithOid::new_with_digest`] documentation.
-    pub fn from_bytes_with_digest<D>(bytes: &SignatureBytes<C>) -> Result<Self>
-    where
-        D: AssociatedOid + Digest,
-    { unreachable!() 
+    
 
-}
 
-    /// Parse a signature from a byte slice.
-    ///
-    /// # Errors
-    /// Returns [`Error`] if [`Signature`] fails to parse, or if `D` is not a valid digest.
-    /// See [`SignatureWithOid::new_with_digest`] documentation.
-    pub fn from_slice_with_digest<D>(slice: &[u8]) -> Result<Self>
-    where
-        D: AssociatedOid + Digest,
-    { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
 
     
 

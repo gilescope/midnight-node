@@ -508,11 +508,11 @@ where
 
 
     // Could disappear at anytime.
-    #[doc(hidden)]
-    #[cfg(feature = "unstable")]
-    pub fn num_wired_streams(&self) -> usize { unreachable!() 
+    
 
-}
+
+
+
 }
 
 #[cfg(feature = "stream")]

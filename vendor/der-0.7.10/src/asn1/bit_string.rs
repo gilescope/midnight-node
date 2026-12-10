@@ -25,8 +25,8 @@ pub struct BitStringRef<'a> {
 }
 
 impl<'a> BitStringRef<'a> {
-    /// Maximum number of unused bits allowed.
-    pub const MAX_UNUSED_BITS: u8 = 7;
+    
+
 
     /// Create a new ASN.1 `BIT STRING` from a byte slice.
     ///
@@ -192,8 +192,8 @@ mod allocating {
     }
 
     impl BitString {
-        /// Maximum number of unused bits allowed.
-        pub const MAX_UNUSED_BITS: u8 = 7;
+        
+
 
         /// Create a new ASN.1 `BIT STRING` from a byte slice.
         ///
@@ -225,10 +225,10 @@ mod allocating {
 
 }
 
-        /// Is the number of unused bits a value other than 0?
-        pub fn has_unused_bits(&self) -> bool { unreachable!() 
+        
 
-}
+
+
 
         /// Get the length of this `BIT STRING` in bits.
         pub fn bit_len(&self) -> usize { unreachable!() 
@@ -420,24 +420,24 @@ where
 }
 }
 
-#[cfg(feature = "flagset")]
-#[allow(clippy::integer_arithmetic)]
-#[inline(always)]
-fn encode_flagset<T>(set: &flagset::FlagSet<T>) -> (usize, [u8; 16])
-where
-    T: flagset::Flags,
-    u128: From<T::Type>,
-{
-    let bits: u128 = set.bits().into();
-    let mut swap = 0u128;
 
-    for i in 0..128 {
-        let on = bits & (1 << i);
-        swap |= on >> i << (128 - i - 1);
-    }
 
-    (bits.leading_zeros() as usize, swap.to_be_bytes())
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(feature = "flagset")]
 #[allow(clippy::cast_possible_truncation, clippy::integer_arithmetic)]

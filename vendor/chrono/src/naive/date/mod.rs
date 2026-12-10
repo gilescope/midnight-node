@@ -528,41 +528,41 @@ impl NaiveDate {
         }
     }
 
-    /// Subtract a duration in [`Months`] from the date
-    ///
-    /// Uses the last day of the month if the day does not exist in the resulting month.
-    ///
-    /// # Errors
-    ///
-    /// Returns `None` if the resulting date would be out of range.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use chrono::{NaiveDate, Months};
-    /// assert_eq!(
-    ///     NaiveDate::from_ymd_opt(2022, 2, 20).unwrap().checked_sub_months(Months::new(6)),
-    ///     Some(NaiveDate::from_ymd_opt(2021, 8, 20).unwrap())
-    /// );
-    ///
-    /// assert_eq!(
-    ///     NaiveDate::from_ymd_opt(2014, 1, 1)
-    ///         .unwrap()
-    ///         .checked_sub_months(Months::new(core::i32::MAX as u32 + 1)),
-    ///     None
-    /// );
-    /// ```
-    #[must_use]
-    pub const fn checked_sub_months(self, months: Months) -> Option<Self> {
-        if months.0 == 0 {
-            return Some(self);
-        }
+    
 
-        match months.0 <= i32::MAX as u32 {
-            true => self.diff_months(-(months.0 as i32)),
-            false => None,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     const fn diff_months(self, months: i32) -> Option<Self> {
         let months = try_opt!((self.year() * 12 + self.month() as i32 - 1).checked_add(months));
@@ -613,32 +613,32 @@ impl NaiveDate {
         }
     }
 
-    /// Subtract a duration in [`Days`] from the date
-    ///
-    /// # Errors
-    ///
-    /// Returns `None` if the resulting date would be out of range.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use chrono::{NaiveDate, Days};
-    /// assert_eq!(
-    ///     NaiveDate::from_ymd_opt(2022, 2, 20).unwrap().checked_sub_days(Days::new(6)),
-    ///     Some(NaiveDate::from_ymd_opt(2022, 2, 14).unwrap())
-    /// );
-    /// assert_eq!(
-    ///     NaiveDate::from_ymd_opt(2022, 2, 20).unwrap().checked_sub_days(Days::new(1000000000000)),
-    ///     None
-    /// );
-    /// ```
-    #[must_use]
-    pub const fn checked_sub_days(self, days: Days) -> Option<Self> {
-        match days.0 <= i32::MAX as u64 {
-            true => self.add_days(-(days.0 as i32)),
-            false => None,
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Add a duration of `i32` days to the date.
     pub(crate) const fn add_days(self, days: i32) -> Option<Self> {
@@ -1236,21 +1236,21 @@ impl NaiveDate {
 
 }
 
-    /// Formats the date with the specified formatting items and locale.
-    #[cfg(all(feature = "unstable-locales", feature = "alloc"))]
-    #[inline]
-    #[must_use]
-    pub fn format_localized_with_items<'a, I, B>(
-        &self,
-        items: I,
-        locale: Locale,
-    ) -> DelayedFormat<I>
-    where
-        I: Iterator<Item = B> + Clone,
-        B: Borrow<Item<'a>>,
-    { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Formats the date with the specified format string and locale.
     ///

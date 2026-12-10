@@ -9,11 +9,11 @@
 
 pub const SELFMAG: usize = 4;
 pub const ELFMAG: [u8; SELFMAG] = [0x7f, b'E', b'L', b'F'];
-pub const EI_CLASS: usize = 4;
-pub const EI_DATA: usize = 5;
-pub const EI_VERSION: usize = 6;
-pub const EI_OSABI: usize = 7;
-pub const EI_ABIVERSION: usize = 8;
+
+
+
+
+
 pub const EV_CURRENT: u8 = 1;
 #[cfg(target_pointer_width = "32")]
 pub const ELFCLASS: u8 = 1; // ELFCLASS32
@@ -23,11 +23,11 @@ pub const ELFCLASS: u8 = 2; // ELFCLASS64
 pub const ELFDATA: u8 = 1; // ELFDATA2LSB
 #[cfg(target_endian = "big")]
 pub const ELFDATA: u8 = 2; // ELFDATA2MSB
-pub const ELFOSABI_SYSV: u8 = 0;
-pub const ELFOSABI_LINUX: u8 = 3;
+
+
 // At present all of our supported platforms use 0.
 
-pub const ET_DYN: u16 = 3;
+
 pub const EI_NIDENT: usize = 16;
 pub const SHN_UNDEF: u16 = 0;
 pub const SHN_ABS: u16 = 0xfff1;
@@ -35,58 +35,58 @@ pub const PN_XNUM: u16 = 0xffff;
 pub const PT_LOAD: u32 = 1;
 pub const PT_DYNAMIC: u32 = 2;
 pub const PT_INTERP: u32 = 3;
-pub const PT_PHDR: u32 = 6;
-pub const PT_TLS: u32 = 7;
-pub const PT_GNU_STACK: u32 = 0x6474_e551;
-pub const PT_GNU_RELRO: u32 = 0x6474_e552;
-pub const PF_X: u32 = 1;
-pub const PF_W: u32 = 2;
-pub const PF_R: u32 = 4;
-pub const DT_NULL: usize = 0;
+
+
+
+
+
+
+
+
 pub const DT_HASH: usize = 4;
-pub const DT_STRTAB: usize = 5;
+
 pub const DT_SYMTAB: usize = 6;
-pub const DT_RELA: usize = 7;
-pub const DT_RELASZ: usize = 8;
-pub const DT_RELAENT: usize = 9;
-pub const DT_REL: usize = 17;
-pub const DT_RELSZ: usize = 18;
-pub const DT_RELENT: usize = 19;
-pub const DT_SYMENT: usize = 11;
+
+
+
+
+
+
+
 pub const DT_GNU_HASH: usize = 0x6fff_fef5;
-pub const DT_VERSYM: usize = 0x6fff_fff0;
-pub const DT_VERDEF: usize = 0x6fff_fffc;
+
+
 pub const STB_WEAK: u8 = 2;
-pub const STB_GLOBAL: u8 = 1;
+
 pub const STT_NOTYPE: u8 = 0;
 pub const STT_FUNC: u8 = 2;
 
-pub const VER_FLG_BASE: u16 = 0x1;
-pub const VER_DEF_CURRENT: u16 = 1;
-pub const STV_DEFAULT: u8 = 0;
-#[cfg(target_arch = "arm")]
-pub const EM_CURRENT: u16 = 40; // EM_ARM
-#[cfg(target_arch = "x86")]
-pub const EM_CURRENT: u16 = 3; // EM_386
-#[cfg(target_arch = "powerpc")]
-pub const EM_CURRENT: u16 = 20; // EM_PPC
-#[cfg(target_arch = "powerpc64")]
-pub const EM_CURRENT: u16 = 21; // EM_PPC64
-#[cfg(target_arch = "s390x")]
-pub const EM_CURRENT: u16 = 22; // EM_S390
-#[cfg(any(
-    target_arch = "mips",
-    target_arch = "mips32r6",
-    target_arch = "mips64",
-    target_arch = "mips64r6"
-))]
-pub const EM_CURRENT: u16 = 8; // EM_MIPS
-#[cfg(target_arch = "x86_64")]
-pub const EM_CURRENT: u16 = 62; // EM_X86_64
-#[cfg(target_arch = "aarch64")]
-pub const EM_CURRENT: u16 = 183; // EM_AARCH64
-#[cfg(target_arch = "riscv64")]
-pub const EM_CURRENT: u16 = 243; // EM_RISCV
+
+
+
+
+ // EM_ARM
+
+ // EM_386
+
+ // EM_PPC
+
+ // EM_PPC64
+
+ // EM_S390
+
+
+
+
+
+
+ // EM_MIPS
+
+ // EM_X86_64
+
+ // EM_AARCH64
+
+ // EM_RISCV
 
 
 
@@ -276,16 +276,16 @@ impl Elf_Rel {
 }
 }
 
-#[cfg(target_arch = "x86_64")]
-pub const R_RELATIVE: u32 = 8; // `R_X86_64_RELATIVE`
-#[cfg(target_arch = "x86")]
-pub const R_RELATIVE: u32 = 8; // `R_386_RELATIVE`
-#[cfg(target_arch = "aarch64")]
-pub const R_RELATIVE: u32 = 1027; // `R_AARCH64_RELATIVE`
-#[cfg(target_arch = "riscv64")]
-pub const R_RELATIVE: u32 = 3; // `R_RISCV_RELATIVE`
-#[cfg(target_arch = "arm")]
-pub const R_RELATIVE: u32 = 23; // `R_ARM_RELATIVE`
+
+ // `R_X86_64_RELATIVE`
+
+ // `R_386_RELATIVE`
+
+ // `R_AARCH64_RELATIVE`
+
+ // `R_RISCV_RELATIVE`
+
+ // `R_ARM_RELATIVE`
 
 #[repr(C)]
 #[derive(Clone)]

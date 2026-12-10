@@ -585,10 +585,10 @@ mod if_alloc {
 
 }
 
-            /// Attempt to receive form the channel without waiting.
-            pub fn try_receive(&self) -> Result<T, TryReceiveError> { unreachable!() 
+            
 
-}
+
+
 
             /// Closes the channel.
             /// All pending future send attempts will fail.

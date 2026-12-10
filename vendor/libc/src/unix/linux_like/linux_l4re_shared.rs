@@ -453,7 +453,7 @@ cfg_if! {
     }
 }
 
-pub const RUSAGE_CHILDREN: c_int = -1;
+
 
 pub const L_tmpnam: c_uint = 20;
 
@@ -673,8 +673,8 @@ pub const EI_NIDENT: usize = 16;
 
 pub const SELFMAG: usize = 4;
 
-pub const EI_CLASS: usize = 4;
-pub const ELFCLASSNONE: u8 = 0;
+
+
 pub const ELFCLASS32: u8 = 1;
 pub const ELFCLASS64: u8 = 2;
 
@@ -682,133 +682,133 @@ pub const ELFCLASS64: u8 = 2;
 
 
 
-pub const EI_DATA: usize = 5;
-pub const ELFDATANONE: u8 = 0;
+
+
 pub const ELFDATA2LSB: u8 = 1;
 pub const ELFDATA2MSB: u8 = 2;
 
 
-pub const EI_VERSION: usize = 6;
 
-pub const EI_OSABI: usize = 7;
-pub const ELFOSABI_NONE: u8 = 0;
-pub const ELFOSABI_SYSV: u8 = 0;
-pub const ELFOSABI_HPUX: u8 = 1;
-pub const ELFOSABI_NETBSD: u8 = 2;
-pub const ELFOSABI_GNU: u8 = 3;
-pub const ELFOSABI_LINUX: u8 = ELFOSABI_GNU;
-pub const ELFOSABI_SOLARIS: u8 = 6;
-pub const ELFOSABI_AIX: u8 = 7;
-pub const ELFOSABI_IRIX: u8 = 8;
-pub const ELFOSABI_FREEBSD: u8 = 9;
-pub const ELFOSABI_TRU64: u8 = 10;
-pub const ELFOSABI_MODESTO: u8 = 11;
-pub const ELFOSABI_OPENBSD: u8 = 12;
-pub const ELFOSABI_ARM: u8 = 97;
-pub const ELFOSABI_STANDALONE: u8 = 255;
 
-pub const EI_ABIVERSION: usize = 8;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
 // elf.h - Legal values for e_type (object file type).
-pub const ET_NONE: u16 = 0;
-pub const ET_REL: u16 = 1;
-pub const ET_EXEC: u16 = 2;
-pub const ET_DYN: u16 = 3;
-pub const ET_CORE: u16 = 4;
 
-pub const ET_LOOS: u16 = 0xfe00;
-pub const ET_HIOS: u16 = 0xfeff;
-pub const ET_LOPROC: u16 = 0xff00;
-pub const ET_HIPROC: u16 = 0xffff;
+
+
+
+
+
+
+
+
+
 
 // elf.h - Legal values for e_machine (architecture).
-pub const EM_NONE: u16 = 0;
-pub const EM_M32: u16 = 1;
+
+
 pub const EM_SPARC: u16 = 2;
 pub const EM_386: u16 = 3;
 pub const EM_68K: u16 = 4;
-pub const EM_88K: u16 = 5;
-pub const EM_860: u16 = 7;
+
+
 pub const EM_MIPS: u16 = 8;
-pub const EM_S370: u16 = 9;
-pub const EM_MIPS_RS3_LE: u16 = 10;
+
+
 pub const EM_PARISC: u16 = 15;
-pub const EM_VPP500: u16 = 17;
+
 pub const EM_SPARC32PLUS: u16 = 18;
-pub const EM_960: u16 = 19;
+
 pub const EM_PPC: u16 = 20;
 pub const EM_PPC64: u16 = 21;
 pub const EM_S390: u16 = 22;
-pub const EM_V800: u16 = 36;
-pub const EM_FR20: u16 = 37;
-pub const EM_RH32: u16 = 38;
-pub const EM_RCE: u16 = 39;
+
+
+
+
 pub const EM_ARM: u16 = 40;
-pub const EM_FAKE_ALPHA: u16 = 41;
+
 pub const EM_SH: u16 = 42;
 pub const EM_SPARCV9: u16 = 43;
-pub const EM_TRICORE: u16 = 44;
-pub const EM_ARC: u16 = 45;
-pub const EM_H8_300: u16 = 46;
-pub const EM_H8_300H: u16 = 47;
-pub const EM_H8S: u16 = 48;
-pub const EM_H8_500: u16 = 49;
-pub const EM_IA_64: u16 = 50;
-pub const EM_MIPS_X: u16 = 51;
-pub const EM_COLDFIRE: u16 = 52;
-pub const EM_68HC12: u16 = 53;
-pub const EM_MMA: u16 = 54;
-pub const EM_PCP: u16 = 55;
-pub const EM_NCPU: u16 = 56;
-pub const EM_NDR1: u16 = 57;
-pub const EM_STARCORE: u16 = 58;
-pub const EM_ME16: u16 = 59;
-pub const EM_ST100: u16 = 60;
-pub const EM_TINYJ: u16 = 61;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const EM_X86_64: u16 = 62;
-pub const EM_PDSP: u16 = 63;
-pub const EM_FX66: u16 = 66;
-pub const EM_ST9PLUS: u16 = 67;
-pub const EM_ST7: u16 = 68;
-pub const EM_68HC16: u16 = 69;
-pub const EM_68HC11: u16 = 70;
-pub const EM_68HC08: u16 = 71;
-pub const EM_68HC05: u16 = 72;
-pub const EM_SVX: u16 = 73;
-pub const EM_ST19: u16 = 74;
-pub const EM_VAX: u16 = 75;
-pub const EM_CRIS: u16 = 76;
-pub const EM_JAVELIN: u16 = 77;
-pub const EM_FIREPATH: u16 = 78;
-pub const EM_ZSP: u16 = 79;
-pub const EM_MMIX: u16 = 80;
-pub const EM_HUANY: u16 = 81;
-pub const EM_PRISM: u16 = 82;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const EM_AVR: u16 = 83;
-pub const EM_FR30: u16 = 84;
-pub const EM_D10V: u16 = 85;
-pub const EM_D30V: u16 = 86;
-pub const EM_V850: u16 = 87;
-pub const EM_M32R: u16 = 88;
-pub const EM_MN10300: u16 = 89;
-pub const EM_MN10200: u16 = 90;
-pub const EM_PJ: u16 = 91;
-#[cfg(not(target_os = "l4re"))]
-pub const EM_OPENRISC: u16 = 92;
+
+
+
+
+
+
+
+
+
+
 
 
 
 pub const EM_XTENSA: u16 = 94;
 pub const EM_AARCH64: u16 = 183;
-pub const EM_TILEPRO: u16 = 188;
-pub const EM_TILEGX: u16 = 191;
+
+
 pub const EM_RISCV: u16 = 243;
 pub const EM_ALPHA: u16 = 0x9026;
 
 // elf.h - Legal values for e_version (version).
-pub const EV_NONE: u32 = 0;
+
 pub const EV_CURRENT: u32 = 1;
 
 
@@ -816,68 +816,68 @@ pub const EV_CURRENT: u32 = 1;
 
 
 // elf.h - Legal values for p_type (segment type).
-pub const PT_NULL: u32 = 0;
+
 pub const PT_LOAD: u32 = 1;
 pub const PT_DYNAMIC: u32 = 2;
 pub const PT_INTERP: u32 = 3;
-pub const PT_NOTE: u32 = 4;
-pub const PT_SHLIB: u32 = 5;
-pub const PT_PHDR: u32 = 6;
-pub const PT_TLS: u32 = 7;
-
-pub const PT_LOOS: u32 = 0x60000000;
-pub const PT_GNU_EH_FRAME: u32 = 0x6474e550;
-pub const PT_GNU_STACK: u32 = 0x6474e551;
-pub const PT_GNU_RELRO: u32 = 0x6474e552;
 
 
 
 
-pub const PT_HIOS: u32 = 0x6fffffff;
-pub const PT_LOPROC: u32 = 0x70000000;
-pub const PT_HIPROC: u32 = 0x7fffffff;
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Legal values for p_flags (segment flags).
-pub const PF_X: u32 = 1 << 0;
-pub const PF_W: u32 = 1 << 1;
-pub const PF_R: u32 = 1 << 2;
-pub const PF_MASKOS: u32 = 0x0ff00000;
-pub const PF_MASKPROC: u32 = 0xf0000000;
+
+
+
+
+
 
 // elf.h - Legal values for a_type (entry type).
-pub const AT_NULL: c_ulong = 0;
-pub const AT_IGNORE: c_ulong = 1;
-pub const AT_EXECFD: c_ulong = 2;
-pub const AT_PHDR: c_ulong = 3;
-pub const AT_PHENT: c_ulong = 4;
-pub const AT_PHNUM: c_ulong = 5;
-pub const AT_PAGESZ: c_ulong = 6;
-pub const AT_BASE: c_ulong = 7;
-pub const AT_FLAGS: c_ulong = 8;
-pub const AT_ENTRY: c_ulong = 9;
-pub const AT_NOTELF: c_ulong = 10;
-pub const AT_UID: c_ulong = 11;
-pub const AT_EUID: c_ulong = 12;
-pub const AT_GID: c_ulong = 13;
-pub const AT_EGID: c_ulong = 14;
-pub const AT_PLATFORM: c_ulong = 15;
-pub const AT_HWCAP: c_ulong = 16;
-pub const AT_CLKTCK: c_ulong = 17;
 
-pub const AT_SECURE: c_ulong = 23;
-pub const AT_BASE_PLATFORM: c_ulong = 24;
-pub const AT_RANDOM: c_ulong = 25;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+pub const AT_HWCAP: c_ulong = 16;
+
+
+
+
+
 pub const AT_HWCAP2: c_ulong = 26;
 
 pub const AT_HWCAP3: c_ulong = 29;
 pub const AT_HWCAP4: c_ulong = 30;
-pub const AT_EXECFN: c_ulong = 31;
+
 
 // defined in arch/<arch>/include/uapi/asm/auxvec.h but has the same value
 // wherever it is defined.
-pub const AT_SYSINFO_EHDR: c_ulong = 33;
-#[cfg(not(target_os = "l4re"))]
-pub const AT_MINSIGSTKSZ: c_ulong = 51;
+
+
+
 
 
 
@@ -1166,9 +1166,9 @@ pub const PR_GET_NO_NEW_PRIVS: c_int = 39;
 
 
 
-pub const ITIMER_REAL: c_int = 0;
-pub const ITIMER_VIRTUAL: c_int = 1;
-pub const ITIMER_PROF: c_int = 2;
+
+
+
 
 pub const _POSIX_VDISABLE: crate::cc_t = 0;
 
@@ -1203,47 +1203,47 @@ cfg_if! {
     }
 }
 
-pub const SIOCADDRT: c_ulong = 0x0000890B;
-pub const SIOCDELRT: c_ulong = 0x0000890C;
-pub const SIOCGIFNAME: c_ulong = 0x00008910;
-pub const SIOCSIFLINK: c_ulong = 0x00008911;
+
+
+
+
 pub const SIOCGIFCONF: c_ulong = 0x00008912;
-pub const SIOCGIFFLAGS: c_ulong = 0x00008913;
-pub const SIOCSIFFLAGS: c_ulong = 0x00008914;
-pub const SIOCGIFADDR: c_ulong = 0x00008915;
-pub const SIOCSIFADDR: c_ulong = 0x00008916;
-pub const SIOCGIFDSTADDR: c_ulong = 0x00008917;
-pub const SIOCSIFDSTADDR: c_ulong = 0x00008918;
-pub const SIOCGIFBRDADDR: c_ulong = 0x00008919;
-pub const SIOCSIFBRDADDR: c_ulong = 0x0000891A;
-pub const SIOCGIFNETMASK: c_ulong = 0x0000891B;
-pub const SIOCSIFNETMASK: c_ulong = 0x0000891C;
-pub const SIOCGIFMETRIC: c_ulong = 0x0000891D;
-pub const SIOCSIFMETRIC: c_ulong = 0x0000891E;
-pub const SIOCGIFMEM: c_ulong = 0x0000891F;
-pub const SIOCSIFMEM: c_ulong = 0x00008920;
-pub const SIOCGIFMTU: c_ulong = 0x00008921;
-pub const SIOCSIFMTU: c_ulong = 0x00008922;
-pub const SIOCSIFNAME: c_ulong = 0x00008923;
-pub const SIOCSIFHWADDR: c_ulong = 0x00008924;
-pub const SIOCGIFENCAP: c_ulong = 0x00008925;
-pub const SIOCSIFENCAP: c_ulong = 0x00008926;
-pub const SIOCGIFHWADDR: c_ulong = 0x00008927;
-pub const SIOCGIFSLAVE: c_ulong = 0x00008929;
-pub const SIOCSIFSLAVE: c_ulong = 0x00008930;
-pub const SIOCADDMULTI: c_ulong = 0x00008931;
-pub const SIOCDELMULTI: c_ulong = 0x00008932;
-pub const SIOCGIFINDEX: c_ulong = 0x00008933;
-pub const SIOGIFINDEX: c_ulong = SIOCGIFINDEX;
-pub const SIOCSIFPFLAGS: c_ulong = 0x00008934;
-pub const SIOCGIFPFLAGS: c_ulong = 0x00008935;
-pub const SIOCDIFADDR: c_ulong = 0x00008936;
-pub const SIOCSIFHWBROADCAST: c_ulong = 0x00008937;
-pub const SIOCGIFCOUNT: c_ulong = 0x00008938;
-pub const SIOCGIFBR: c_ulong = 0x00008940;
-pub const SIOCSIFBR: c_ulong = 0x00008941;
-pub const SIOCGIFTXQLEN: c_ulong = 0x00008942;
-pub const SIOCSIFTXQLEN: c_ulong = 0x00008943;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 cfg_if! {
     if #[cfg(not(target_os = "l4re"))] {
         pub const SIOCETHTOOL: c_ulong = 0x00008946;
@@ -1255,14 +1255,14 @@ cfg_if! {
         pub const SIOCGSKNS: c_ulong = 0x0000894C;
     }
 }
-pub const SIOCDARP: c_ulong = 0x00008953;
-pub const SIOCGARP: c_ulong = 0x00008954;
-pub const SIOCSARP: c_ulong = 0x00008955;
-pub const SIOCDRARP: c_ulong = 0x00008960;
-pub const SIOCGRARP: c_ulong = 0x00008961;
-pub const SIOCSRARP: c_ulong = 0x00008962;
-pub const SIOCGIFMAP: c_ulong = 0x00008970;
-pub const SIOCSIFMAP: c_ulong = 0x00008971;
+
+
+
+
+
+
+
+
 
 pub const IPTOS_TOS_MASK: u8 = 0x1E;
 pub const IPTOS_PREC_MASK: u8 = 0xE0;
@@ -1373,61 +1373,61 @@ pub const EAGAIN: c_int = 11;
 pub const ENOMEM: c_int = 12;
 pub const EACCES: c_int = 13;
 pub const EFAULT: c_int = 14;
-pub const ENOTBLK: c_int = 15;
+
 pub const EBUSY: c_int = 16;
-pub const EEXIST: c_int = 17;
-pub const EXDEV: c_int = 18;
+
+
 pub const ENODEV: c_int = 19;
 pub const ENOTDIR: c_int = 20;
 pub const EISDIR: c_int = 21;
 pub const EINVAL: c_int = 22;
-pub const ENFILE: c_int = 23;
-pub const EMFILE: c_int = 24;
+
+
 pub const ENOTTY: c_int = 25;
-pub const ETXTBSY: c_int = 26;
-pub const EFBIG: c_int = 27;
-pub const ENOSPC: c_int = 28;
-pub const ESPIPE: c_int = 29;
+
+
+
+
 pub const EROFS: c_int = 30;
-pub const EMLINK: c_int = 31;
+
 pub const EPIPE: c_int = 32;
 pub const EDOM: c_int = 33;
 pub const ERANGE: c_int = 34;
 pub const EWOULDBLOCK: c_int = EAGAIN;
 
-pub const CSIGNAL: c_int = 0x000000ff;
 
-#[cfg(not(target_os = "l4re"))]
-pub const SCHED_NORMAL: c_int = 0;
 
-pub const SCHED_FIFO: c_int = 1;
-pub const SCHED_RR: c_int = 2;
-pub const SCHED_BATCH: c_int = 3;
-pub const SCHED_IDLE: c_int = 5;
-pub const SCHED_DEADLINE: c_int = 6;
 
-pub const SCHED_RESET_ON_FORK: c_int = 0x40000000;
+
+
+
+
+
+
+
+
+
 
 // elf.h
-pub const NT_PRSTATUS: c_int = 1;
-#[cfg(not(target_os = "l4re"))]
-pub const NT_PRFPREG: c_int = 2;
-pub const NT_FPREGSET: c_int = 2;
-pub const NT_PRPSINFO: c_int = 3;
-#[cfg(not(target_os = "l4re"))]
-pub const NT_PRXREG: c_int = 4;
-pub const NT_TASKSTRUCT: c_int = 4;
-pub const NT_PLATFORM: c_int = 5;
-pub const NT_AUXV: c_int = 6;
-pub const NT_GWINDOWS: c_int = 7;
-pub const NT_ASRS: c_int = 8;
-pub const NT_PSTATUS: c_int = 10;
-pub const NT_PSINFO: c_int = 13;
-pub const NT_PRCRED: c_int = 14;
-pub const NT_UTSNAME: c_int = 15;
-pub const NT_LWPSTATUS: c_int = 16;
-pub const NT_LWPSINFO: c_int = 17;
-pub const NT_PRFPXREG: c_int = 20;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FIXME(1.0): C uses an unsigned int here.
 pub const MS_NOUSER: c_ulong = 1 << 31;

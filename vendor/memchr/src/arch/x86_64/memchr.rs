@@ -236,30 +236,30 @@ pub(crate) fn memchr2_raw(
     )
 }
 
-/// memrchr2, but using raw pointers to represent the haystack.
-///
-/// # Safety
-///
-/// Pointers must be valid. See `Two::rfind_raw`.
-#[inline(always)]
-pub(crate) fn memrchr2_raw(
-    n1: u8,
-    n2: u8,
-    start: *const u8,
-    end: *const u8,
-) -> Option<*const u8> {
-    // SAFETY: We provide a valid function pointer type.
-    unsafe_ifunc!(
-        Two,
-        rfind_raw,
-        unsafe fn(u8, u8, *const u8, *const u8) -> Option<*const u8>,
-        Option<*const u8>,
-        start,
-        end,
-        n1,
-        n2
-    )
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// memchr3, but using raw pointers to represent the haystack.
 ///
@@ -288,32 +288,32 @@ pub(crate) fn memchr3_raw(
     )
 }
 
-/// memrchr3, but using raw pointers to represent the haystack.
-///
-/// # Safety
-///
-/// Pointers must be valid. See `Three::rfind_raw`.
-#[inline(always)]
-pub(crate) fn memrchr3_raw(
-    n1: u8,
-    n2: u8,
-    n3: u8,
-    start: *const u8,
-    end: *const u8,
-) -> Option<*const u8> {
-    // SAFETY: We provide a valid function pointer type.
-    unsafe_ifunc!(
-        Three,
-        rfind_raw,
-        unsafe fn(u8, u8, u8, *const u8, *const u8) -> Option<*const u8>,
-        Option<*const u8>,
-        start,
-        end,
-        n1,
-        n2,
-        n3
-    )
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Count all matching bytes, but using raw pointers to represent the haystack.
 ///

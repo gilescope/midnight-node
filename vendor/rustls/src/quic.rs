@@ -49,15 +49,15 @@ mod connection {
     }
 
     impl Connection {
-        /// Return the TLS-encoded transport parameters for the session's peer.
-        ///
-        /// See [`ConnectionCommon::quic_transport_parameters()`] for more details.
-        pub fn quic_transport_parameters(&self) -> Option<&[u8]> { unreachable!() 
+        
 
 
 
 
-}
+
+
+
+
 
         /// Compute the keys for encrypting/decrypting 0-RTT packets, if available
         pub fn zero_rtt_keys(&self) -> Option<DirectionalKeys> { unreachable!() 
@@ -299,14 +299,14 @@ mod connection {
 
 }
 
-        /// Explicitly discard early data, notifying the client
-        ///
-        /// Useful if invariants encoded in `received_resumption_data()` cannot be respected.
-        ///
-        /// Must be called while `is_handshaking` is true.
-        pub fn reject_early_data(&mut self) { unreachable!() 
+        
 
-}
+
+
+
+
+
+
 
         /// Retrieves the server name, if any, used to select the certificate and
         /// private key.
@@ -363,21 +363,21 @@ mod connection {
     }
 
     impl<Data: SideData> ConnectionCommon<Data> {
-        /// Return the TLS-encoded transport parameters for the session's peer.
-        ///
-        /// While the transport parameters are technically available prior to the
-        /// completion of the handshake, they cannot be fully trusted until the
-        /// handshake completes, and reliance on them should be minimized.
-        /// However, any tampering with the parameters will cause the handshake
-        /// to fail.
-        pub fn quic_transport_parameters(&self) -> Option<&[u8]> { unreachable!() 
+        
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
 
         /// Compute the keys for encrypting/decrypting 0-RTT packets, if available
         pub fn zero_rtt_keys(&self) -> Option<DirectionalKeys> { unreachable!() 

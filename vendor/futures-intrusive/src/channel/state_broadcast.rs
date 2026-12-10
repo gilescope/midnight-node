@@ -709,16 +709,16 @@ mod if_alloc {
 
 }
 
-            /// Attempt to retrieve a value whose `StateId` is greater than the one provided.
-            ///
-            /// Returns `None` if no value is found in the channel, or if the current `StateId`
-            /// of the value is less or equal to the one provided.
-            pub fn try_receive(
-                &self,
-                state_id: StateId,
-            ) -> Option<(StateId, T)> { unreachable!() 
+            
 
-}
+
+
+
+
+
+
+
+
         }
 
         // Export parking_lot based shared channels in std mode

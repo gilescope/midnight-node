@@ -131,54 +131,22 @@ pub struct Ident {
 pub const ELFMAG: [u8; 4] = [0x7f, b'E', b'L', b'F'];
 
 // Values for `Ident::class`.
-/// Invalid class.
-pub const ELFCLASSNONE: u8 = 0;
+
+
 /// 32-bit object.
 pub const ELFCLASS32: u8 = 1;
 /// 64-bit object.
 pub const ELFCLASS64: u8 = 2;
 
 // Values for `Ident::data`.
-/// Invalid data encoding.
-pub const ELFDATANONE: u8 = 0;
+
+
 /// 2's complement, little endian.
 pub const ELFDATA2LSB: u8 = 1;
 /// 2's complement, big endian.
 pub const ELFDATA2MSB: u8 = 2;
 
 // Values for `Ident::os_abi`.
-/// UNIX System V ABI.
-pub const ELFOSABI_NONE: u8 = 0;
-/// UNIX System V ABI.
-///
-/// Alias.
-pub const ELFOSABI_SYSV: u8 = 0;
-/// HP-UX.
-pub const ELFOSABI_HPUX: u8 = 1;
-/// NetBSD.
-pub const ELFOSABI_NETBSD: u8 = 2;
-/// Object uses GNU ELF extensions.
-pub const ELFOSABI_GNU: u8 = 3;
-/// Object uses GNU ELF extensions.
-///
-/// Compatibility alias.
-pub const ELFOSABI_LINUX: u8 = ELFOSABI_GNU;
-
-
-/// Sun Solaris.
-pub const ELFOSABI_SOLARIS: u8 = 6;
-/// IBM AIX.
-pub const ELFOSABI_AIX: u8 = 7;
-/// SGI Irix.
-pub const ELFOSABI_IRIX: u8 = 8;
-/// FreeBSD.
-pub const ELFOSABI_FREEBSD: u8 = 9;
-/// Compaq TRU64 UNIX.
-pub const ELFOSABI_TRU64: u8 = 10;
-/// Novell Modesto.
-pub const ELFOSABI_MODESTO: u8 = 11;
-/// OpenBSD.
-pub const ELFOSABI_OPENBSD: u8 = 12;
 
 
 
@@ -189,64 +157,96 @@ pub const ELFOSABI_OPENBSD: u8 = 12;
 
 
 
-/// ARM EABI.
-pub const ELFOSABI_ARM_AEABI: u8 = 64;
-/// ARM.
-pub const ELFOSABI_ARM: u8 = 97;
-/// Standalone (embedded) application.
-pub const ELFOSABI_STANDALONE: u8 = 255;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Values for `FileHeader*::e_type`.
-/// No file type.
-pub const ET_NONE: u16 = 0;
-/// Relocatable file.
-pub const ET_REL: u16 = 1;
-/// Executable file.
-pub const ET_EXEC: u16 = 2;
-/// Shared object file.
-pub const ET_DYN: u16 = 3;
-/// Core file.
-pub const ET_CORE: u16 = 4;
-/// OS-specific range start.
-pub const ET_LOOS: u16 = 0xfe00;
-/// OS-specific range end.
-pub const ET_HIOS: u16 = 0xfeff;
-/// Processor-specific range start.
-pub const ET_LOPROC: u16 = 0xff00;
-/// Processor-specific range end.
-pub const ET_HIPROC: u16 = 0xffff;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Values for `FileHeader*::e_machine`.
-/// No machine
-pub const EM_NONE: u16 = 0;
-/// AT&T WE 32100
-pub const EM_M32: u16 = 1;
+
+
+
+
 /// SUN SPARC
 pub const EM_SPARC: u16 = 2;
 /// Intel 80386
 pub const EM_386: u16 = 3;
 /// Motorola m68k family
 pub const EM_68K: u16 = 4;
-/// Motorola m88k family
-pub const EM_88K: u16 = 5;
 
 
-/// Intel 80860
-pub const EM_860: u16 = 7;
+
+
+
+
 /// MIPS R3000 big-endian
 pub const EM_MIPS: u16 = 8;
-/// IBM System/370
-pub const EM_S370: u16 = 9;
-/// MIPS R3000 little-endian
-pub const EM_MIPS_RS3_LE: u16 = 10;
+
+
+
+
 /// HPPA
 pub const EM_PARISC: u16 = 15;
-/// Fujitsu VPP500
-pub const EM_VPP500: u16 = 17;
+
+
 /// Sun's "v8plus"
 pub const EM_SPARC32PLUS: u16 = 18;
-/// Intel 80960
-pub const EM_960: u16 = 19;
+
+
 /// PowerPC
 pub const EM_PPC: u16 = 20;
 /// PowerPC 64-bit
@@ -255,120 +255,120 @@ pub const EM_PPC64: u16 = 21;
 pub const EM_S390: u16 = 22;
 
 
-/// NEC V800 series
-pub const EM_V800: u16 = 36;
-/// Fujitsu FR20
-pub const EM_FR20: u16 = 37;
-/// TRW RH-32
-pub const EM_RH32: u16 = 38;
-/// Motorola RCE
-pub const EM_RCE: u16 = 39;
+
+
+
+
+
+
+
+
 /// ARM
 pub const EM_ARM: u16 = 40;
-/// Digital Alpha
-pub const EM_FAKE_ALPHA: u16 = 41;
+
+
 /// Hitachi SH
 pub const EM_SH: u16 = 42;
 /// SPARC v9 64-bit
 pub const EM_SPARCV9: u16 = 43;
-/// Siemens Tricore
-pub const EM_TRICORE: u16 = 44;
-/// Argonaut RISC Core
-pub const EM_ARC: u16 = 45;
-/// Hitachi H8/300
-pub const EM_H8_300: u16 = 46;
-/// Hitachi H8/300H
-pub const EM_H8_300H: u16 = 47;
-/// Hitachi H8S
-pub const EM_H8S: u16 = 48;
-/// Hitachi H8/500
-pub const EM_H8_500: u16 = 49;
-/// Intel Merced
-pub const EM_IA_64: u16 = 50;
-/// Stanford MIPS-X
-pub const EM_MIPS_X: u16 = 51;
-/// Motorola Coldfire
-pub const EM_COLDFIRE: u16 = 52;
-/// Motorola M68HC12
-pub const EM_68HC12: u16 = 53;
-/// Fujitsu MMA Multimedia Accelerator
-pub const EM_MMA: u16 = 54;
-/// Siemens PCP
-pub const EM_PCP: u16 = 55;
-/// Sony nCPU embeeded RISC
-pub const EM_NCPU: u16 = 56;
-/// Denso NDR1 microprocessor
-pub const EM_NDR1: u16 = 57;
-/// Motorola Start*Core processor
-pub const EM_STARCORE: u16 = 58;
-/// Toyota ME16 processor
-pub const EM_ME16: u16 = 59;
-/// STMicroelectronic ST100 processor
-pub const EM_ST100: u16 = 60;
-/// Advanced Logic Corp. Tinyj emb.fam
-pub const EM_TINYJ: u16 = 61;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /// AMD x86-64 architecture
 pub const EM_X86_64: u16 = 62;
-/// Sony DSP Processor
-pub const EM_PDSP: u16 = 63;
 
 
 
 
-/// Siemens FX66 microcontroller
-pub const EM_FX66: u16 = 66;
-/// STMicroelectronics ST9+ 8/16 mc
-pub const EM_ST9PLUS: u16 = 67;
-/// STmicroelectronics ST7 8 bit mc
-pub const EM_ST7: u16 = 68;
-/// Motorola MC68HC16 microcontroller
-pub const EM_68HC16: u16 = 69;
-/// Motorola MC68HC11 microcontroller
-pub const EM_68HC11: u16 = 70;
-/// Motorola MC68HC08 microcontroller
-pub const EM_68HC08: u16 = 71;
-/// Motorola MC68HC05 microcontroller
-pub const EM_68HC05: u16 = 72;
-/// Silicon Graphics SVx
-pub const EM_SVX: u16 = 73;
-/// STMicroelectronics ST19 8 bit mc
-pub const EM_ST19: u16 = 74;
-/// Digital VAX
-pub const EM_VAX: u16 = 75;
-/// Axis Communications 32-bit emb.proc
-pub const EM_CRIS: u16 = 76;
-/// Infineon Technologies 32-bit emb.proc
-pub const EM_JAVELIN: u16 = 77;
-/// Element 14 64-bit DSP Processor
-pub const EM_FIREPATH: u16 = 78;
-/// LSI Logic 16-bit DSP Processor
-pub const EM_ZSP: u16 = 79;
-/// Donald Knuth's educational 64-bit proc
-pub const EM_MMIX: u16 = 80;
-/// Harvard University machine-independent object files
-pub const EM_HUANY: u16 = 81;
-/// SiTera Prism
-pub const EM_PRISM: u16 = 82;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /// Atmel AVR 8-bit microcontroller
 pub const EM_AVR: u16 = 83;
-/// Fujitsu FR30
-pub const EM_FR30: u16 = 84;
-/// Mitsubishi D10V
-pub const EM_D10V: u16 = 85;
-/// Mitsubishi D30V
-pub const EM_D30V: u16 = 86;
-/// NEC v850
-pub const EM_V850: u16 = 87;
-/// Mitsubishi M32R
-pub const EM_M32R: u16 = 88;
-/// Matsushita MN10300
-pub const EM_MN10300: u16 = 89;
-/// Matsushita MN10200
-pub const EM_MN10200: u16 = 90;
-/// picoJava
-pub const EM_PJ: u16 = 91;
-/// OpenRISC 32-bit embedded processor
-pub const EM_OPENRISC: u16 = 92;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// Tensilica Xtensa Architecture
@@ -505,14 +505,14 @@ pub const EM_AARCH64: u16 = 183;
 
 
 
-/// Tilera TILEPro
-pub const EM_TILEPRO: u16 = 188;
 
 
 
 
-/// Tilera TILE-Gx
-pub const EM_TILEGX: u16 = 191;
+
+
+
+
 
 
 
@@ -583,8 +583,8 @@ pub const EM_SBF: u16 = 263;
 pub const EM_ALPHA: u16 = 0x9026;
 
 // Values for `FileHeader*::e_version` and `Ident::version`.
-/// Invalid ELF version.
-pub const EV_NONE: u8 = 0;
+
+
 /// Current ELF version.
 pub const EV_CURRENT: u8 = 1;
 
@@ -963,8 +963,8 @@ pub struct Syminfo64<E: Endian> {
 // Values for bind component of `Sym*::st_info`.
 /// Local symbol.
 pub const STB_LOCAL: u8 = 0;
-/// Global symbol.
-pub const STB_GLOBAL: u8 = 1;
+
+
 /// Weak symbol.
 pub const STB_WEAK: u8 = 2;
 
@@ -1005,8 +1005,8 @@ pub const STT_GNU_IFUNC: u8 = 10;
 
 
 // Values for visibility component of `Symbol*::st_other`.
-/// Default symbol visibility rules.
-pub const STV_DEFAULT: u8 = 0;
+
+
 
 
 
@@ -1195,52 +1195,52 @@ pub struct ProgramHeader64<E: Endian> {
 pub const PN_XNUM: u16 = 0xffff;
 
 // Values for `ProgramHeader*::p_type`.
-/// Program header table entry is unused.
-pub const PT_NULL: u32 = 0;
+
+
 /// Loadable program segment.
 pub const PT_LOAD: u32 = 1;
 /// Dynamic linking information.
 pub const PT_DYNAMIC: u32 = 2;
 /// Program interpreter.
 pub const PT_INTERP: u32 = 3;
-/// Auxiliary information.
-pub const PT_NOTE: u32 = 4;
-/// Reserved.
-pub const PT_SHLIB: u32 = 5;
-/// Segment contains the program header table.
-pub const PT_PHDR: u32 = 6;
-/// Thread-local storage segment.
-pub const PT_TLS: u32 = 7;
-/// Start of OS-specific segment types.
-pub const PT_LOOS: u32 = 0x6000_0000;
-/// GCC `.eh_frame_hdr` segment.
-pub const PT_GNU_EH_FRAME: u32 = 0x6474_e550;
-/// Indicates stack executability.
-pub const PT_GNU_STACK: u32 = 0x6474_e551;
-/// Read-only after relocation.
-pub const PT_GNU_RELRO: u32 = 0x6474_e552;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /// Segment containing `.note.gnu.property` section.
 pub const PT_GNU_PROPERTY: u32 = 0x6474_e553;
 /// GNU SFrame stack trace format.
 pub const PT_GNU_SFRAME: u32 = 0x6474_e554;
-/// End of OS-specific segment types.
-pub const PT_HIOS: u32 = 0x6fff_ffff;
-/// Start of processor-specific segment types.
-pub const PT_LOPROC: u32 = 0x7000_0000;
-/// End of processor-specific segment types.
-pub const PT_HIPROC: u32 = 0x7fff_ffff;
+
+
+
+
+
+
 
 // Values for `ProgramHeader*::p_flags`.
-/// Segment is executable.
-pub const PF_X: u32 = 1 << 0;
-/// Segment is writable.
-pub const PF_W: u32 = 1 << 1;
-/// Segment is readable.
-pub const PF_R: u32 = 1 << 2;
-/// OS-specific segment flags.
-pub const PF_MASKOS: u32 = 0x0ff0_0000;
-/// Processor-specific segment flags.
-pub const PF_MASKPROC: u32 = 0xf000_0000;
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1251,40 +1251,40 @@ pub const PF_MASKPROC: u32 = 0xf000_0000;
 
 // Values for `NoteHeader*::n_type` in core files.
 //
-/// Contains copy of prstatus struct.
-pub const NT_PRSTATUS: u32 = 1;
-/// Contains copy of fpregset struct.
-pub const NT_PRFPREG: u32 = 2;
-/// Contains copy of fpregset struct.
-pub const NT_FPREGSET: u32 = 2;
-/// Contains copy of prpsinfo struct.
-pub const NT_PRPSINFO: u32 = 3;
-/// Contains copy of prxregset struct.
-pub const NT_PRXREG: u32 = 4;
-/// Contains copy of task structure.
-pub const NT_TASKSTRUCT: u32 = 4;
-/// String from sysinfo(SI_PLATFORM).
-pub const NT_PLATFORM: u32 = 5;
-/// Contains copy of auxv array.
-pub const NT_AUXV: u32 = 6;
-/// Contains copy of gwindows struct.
-pub const NT_GWINDOWS: u32 = 7;
-/// Contains copy of asrset struct.
-pub const NT_ASRS: u32 = 8;
-/// Contains copy of pstatus struct.
-pub const NT_PSTATUS: u32 = 10;
-/// Contains copy of psinfo struct.
-pub const NT_PSINFO: u32 = 13;
-/// Contains copy of prcred struct.
-pub const NT_PRCRED: u32 = 14;
-/// Contains copy of utsname struct.
-pub const NT_UTSNAME: u32 = 15;
-/// Contains copy of lwpstatus struct.
-pub const NT_LWPSTATUS: u32 = 16;
-/// Contains copy of lwpinfo struct.
-pub const NT_LWPSINFO: u32 = 17;
-/// Contains copy of fprxregset struct.
-pub const NT_PRFPXREG: u32 = 20;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1408,8 +1408,8 @@ pub struct Dyn64<E: Endian> {
 
 // Values for `Dyn*::d_tag`.
 
-/// Marks end of dynamic section
-pub const DT_NULL: u32 = 0;
+
+
 
 
 
@@ -1418,20 +1418,10 @@ pub const DT_NULL: u32 = 0;
 
 /// Address of symbol hash table
 pub const DT_HASH: u32 = 4;
-/// Address of string table
-pub const DT_STRTAB: u32 = 5;
+
+
 /// Address of symbol table
 pub const DT_SYMTAB: u32 = 6;
-/// Address of Rela relocs
-pub const DT_RELA: u32 = 7;
-/// Total size of Rela relocs
-pub const DT_RELASZ: u32 = 8;
-/// Size of one Rela reloc
-pub const DT_RELAENT: u32 = 9;
-
-
-/// Size of one symbol table entry
-pub const DT_SYMENT: u32 = 11;
 
 
 
@@ -1442,12 +1432,22 @@ pub const DT_SYMENT: u32 = 11;
 
 
 
-/// Address of Rel relocs
-pub const DT_REL: u32 = 17;
-/// Total size of Rel relocs
-pub const DT_RELSZ: u32 = 18;
-/// Size of one Rel reloc
-pub const DT_RELENT: u32 = 19;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1538,13 +1538,13 @@ pub const DT_ADDRRNGHI: u32 = 0x6fff_feff;
 
 // The versioning entry types.  The next are defined as part of the
 // GNU extension.
-pub const DT_VERSYM: u32 = 0x6fff_fff0;
+
 
 
 /// State flags, see DF_1_* below.
 pub const DT_FLAGS_1: u32 = 0x6fff_fffb;
-/// Address of version definition table
-pub const DT_VERDEF: u32 = 0x6fff_fffc;
+
+
 
 
 
@@ -1654,12 +1654,12 @@ pub struct Verdef<E: Endian> {
 // Legal values for vd_version (version revision).
 
 
-/// Current version
-pub const VER_DEF_CURRENT: u16 = 1;
+
+
 
 // Legal values for vd_flags (version information flags).
-/// Version definition of file itself
-pub const VER_FLG_BASE: u16 = 0x1;
+
+
 // Legal values for vd_flags and vna_flags (version information flags).
 
 

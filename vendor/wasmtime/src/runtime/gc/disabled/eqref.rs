@@ -58,13 +58,13 @@ impl EqRef {
         match *self {}
     }
 
-    pub fn as_i31(&self, _store: impl AsContext) -> Result<Option<I31>> {
-        match *self {}
-    }
+    
 
-    pub fn unwrap_i31(&self, _store: impl AsContext) -> Result<I31> {
-        match *self {}
-    }
+
+
+    
+
+
 
     pub fn is_struct(&self, _store: impl AsContext) -> Result<bool> {
         match *self {}
@@ -74,9 +74,9 @@ impl EqRef {
         match *self {}
     }
 
-    pub fn as_struct(&self, _store: impl AsContext) -> Result<Option<StructRef>> {
-        match *self {}
-    }
+    
+
+
 
     pub(crate) fn _as_struct(&self, _store: &StoreOpaque) -> Result<Option<StructRef>> {
         match *self {}

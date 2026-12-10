@@ -83,10 +83,10 @@ pub type Tx<S, D> = Transaction<S, ProofMarker, PedersenRandomness, D>;
 #[cfg(not(any(feature = "proving")))]
 pub type Tx<S, D> = Transaction<S, (), Pedersen, D>;
 
-#[cfg(feature = "proving")]
-pub type TxBound<S, D> = Transaction<S, ProofMarker, PureGeneratorPedersen, D>;
-#[cfg(not(any(feature = "proving")))]
-pub type TxBound<S, D> = Transaction<S, (), Pedersen, D>;
+
+
+
+
 
 lazy_static! {
     pub static ref PUBLIC_PARAMS: ZswapResolver = ZswapResolver(

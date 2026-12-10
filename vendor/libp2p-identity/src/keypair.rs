@@ -132,10 +132,10 @@ impl Keypair {
 
 }
 
-    #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]
-    pub fn try_into_rsa(self) -> Result<rsa::Keypair, OtherVariantError> {
-        self.try_into()
-    }
+    
+
+
+
 
     #[cfg(feature = "ecdsa")]
     pub fn try_into_ecdsa(self) -> Result<ecdsa::Keypair, OtherVariantError> { unreachable!() 
@@ -415,10 +415,10 @@ impl PublicKey {
 
 }
 
-    #[cfg(all(feature = "rsa", not(target_arch = "wasm32")))]
-    pub fn try_into_rsa(self) -> Result<rsa::PublicKey, OtherVariantError> {
-        self.try_into()
-    }
+    
+
+
+
 
     #[cfg(feature = "ecdsa")]
     pub fn try_into_ecdsa(self) -> Result<ecdsa::PublicKey, OtherVariantError> { unreachable!() 

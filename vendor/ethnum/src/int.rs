@@ -114,24 +114,24 @@ impl I256 {
         }
     }
 
-    /// Converts a prefixed string slice in base 16 to an integer.
-    ///
-    /// The string is expected to be an optional `+` or `-` sign followed by
-    /// the `0x` prefix and finally the digits. Leading and trailing whitespace
-    /// represent an error.
-    ///
-    /// # Examples
-    ///
-    /// Basic usage:
-    ///
-    /// ```
-    /// # use ethnum::I256;
-    /// assert_eq!(I256::from_str_hex("0x2A"), Ok(I256::new(42)));
-    /// assert_eq!(I256::from_str_hex("-0xa"), Ok(I256::new(-10)));
-    /// ```
-    pub fn from_str_hex(src: &str) -> Result<Self, ParseIntError> {
-        crate::parse::from_str_radix(src, 16, Some("0x"))
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Converts a prefixed string slice in a base determined by the prefix to
     /// an integer.
@@ -399,61 +399,61 @@ impl I256 {
         }
     }
 
-    /// Saturating integer division. Computes `self.div_rem(rhs)`, saturating at the
-    /// numeric bounds instead of overflowing.
-    ///
-    /// # Examples
-    ///
-    /// Basic usage:
-    ///
-    /// ```
-    /// # use ethnum::I256;
-    /// assert_eq!(I256::new(5).saturating_div_rem(I256::new(2)), (I256::new(2), I256::new(1)));
-    /// assert_eq!(I256::MAX.saturating_div_rem(I256::new(-1)), (I256::MIN + 1, I256::new(0)));
-    /// assert_eq!(I256::MIN.saturating_div_rem(I256::new(-1)), (I256::MAX, I256::new(0)));
-    /// ```
-    /// ```should_panic (expected = "attempt to divide by zero")
-    /// # use ethnum::I256;
-    /// let _ = I256::new(1).saturating_div_rem(I256::ZERO);
-    /// ```
-    #[inline]
-    #[must_use = "this returns the result of the operation, \
-                  without modifying the original"]
-    #[track_caller]
-    pub fn saturating_div_rem(self, rhs: Self) -> (Self, Self) {
-        match self.overflowing_div_rem(rhs) {
-            (q, r, false) => (q, r),
-            (_q, r, true) => (Self::MAX, r), // MIN / -1 is the only possible saturating overflow
-        }
-    }
+    
 
-    /// Saturating integer division. Computes `self.div_rem_euclid(rhs)`, saturating at the
-    /// numeric bounds instead of overflowing.
-    ///
-    /// # Examples
-    ///
-    /// Basic usage:
-    ///
-    /// ```
-    /// # use ethnum::I256;
-    /// assert_eq!(I256::new(5).saturating_div_rem_euclid(I256::new(2)), (I256::new(2), I256::new(1)));
-    /// assert_eq!(I256::MAX.saturating_div_rem_euclid(I256::new(-1)), (I256::MIN + 1, I256::new(0)));
-    /// assert_eq!(I256::MIN.saturating_div_rem_euclid(I256::new(-1)), (I256::MAX, I256::new(0)));
-    /// ```
-    /// ```should_panic (expected = "attempt to divide by zero")
-    /// # use ethnum::I256;
-    /// let _ = I256::new(1).saturating_div_rem_euclid(I256::ZERO);
-    /// ```
-    #[inline]
-    #[must_use = "this returns the result of the operation, \
-                  without modifying the original"]
-    #[track_caller]
-    pub fn saturating_div_rem_euclid(self, rhs: Self) -> (Self, Self) {
-        match self.overflowing_div_rem_euclid(rhs) {
-            (q, r, false) => (q, r),
-            (_q, r, true) => (Self::MAX, r),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Performs integer and division and returns the quotient and the remainder as a tuple. This is equivelent to `(self.wrapping_div(rhs), self.wrapping_rem(rhs))`, but more effecient.
     ///
@@ -561,69 +561,69 @@ impl I256 {
         (quotient, remainder)
     }
 
-    /// Calculates the quotient and the remainder when `self` is divided by `rhs`.
-    ///
-    /// Returns a tuple of the quotient and the remainder along with a boolean indicating whether
-    /// an arithmetic overflow would occur. If an overflow would occur then
-    /// `self` is returned.
-    ///
-    /// # Panics
-    ///
-    /// This function will panic if `rhs` is 0.
-    ///
-    /// # Examples
-    ///
-    /// Basic usage:
-    ///
-    /// ```
-    /// # use ethnum::I256;
-    /// assert_eq!(I256::new(5).overflowing_div_rem(I256::new(2)), (I256::new(2), I256::new(1), false));
-    /// assert_eq!(I256::MIN.overflowing_div_rem(I256::new(-1)), (I256::MIN, I256::new(0), true));
-    /// ```
-    #[inline]
-    #[must_use = "this returns the result of the operation, \
-                  without modifying the original"]
-    #[track_caller]
-    pub fn overflowing_div_rem(self, rhs: Self) -> (Self, Self, bool) {
-        if self == Self::MIN && rhs == -1 {
-            (self, Self::ZERO, true)
-        } else {
-            let (q, r) = self.wrapping_div_rem(rhs);
-            (q, r, false)
-        }
-    }
+    
 
-    /// Calculates the quotient and remainder of Euclidean division `self.div_rem_euclid(rhs)`.
-    ///
-    /// Returns a tuple of the quotient and the remainder along with a boolean indicating whether
-    /// an arithmetic overflow would occur. If an overflow would occur then
-    /// `self` is returned.
-    ///
-    /// # Panics
-    ///
-    /// This function will panic if `rhs` is 0.
-    ///
-    /// # Examples
-    ///
-    /// Basic usage:
-    ///
-    /// ```
-    /// # use ethnum::I256;
-    /// assert_eq!(I256::new(5).overflowing_div_rem_euclid(I256::new(2)), (I256::new(2), I256::new(1), false));
-    /// assert_eq!(I256::MIN.overflowing_div_rem_euclid(I256::new(-1)), (I256::MIN, I256::new(0), true));
-    /// ```
-    #[inline]
-    #[must_use = "this returns the result of the operation, \
-                  without modifying the original"]
-    #[track_caller]
-    pub fn overflowing_div_rem_euclid(self, rhs: Self) -> (Self, Self, bool) {
-        if self == Self::MIN && rhs == -1 {
-            (self, Self::ZERO, true)
-        } else {
-            let (q, r) = self.wrapping_div_rem_euclid(rhs);
-            (q, r, false)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

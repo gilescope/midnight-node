@@ -530,24 +530,24 @@ impl VerifierKey {
 }
 
 
-    /// Mocks the checking of a sequence of proofs against a statement
-    ///
-    /// This is simulated by sequentially mocking each individual verification,
-    /// it doesn't currently benefit from any performance benefits one should associate
-    /// with batching
-    #[cfg(feature = "mock-verify")]
-    pub fn mock_batch_verify<
-        'a,
-        F: Iterator<Item = Fr>,
-        V: Iterator<Item = (&'a VerifierKey, &'a Proof, F)>,
-    >(
-        parts: V,
-    ) -> Result<(), VerifyingError> { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A hint on where keys for a circuit can be found.

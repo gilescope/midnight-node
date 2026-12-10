@@ -14,9 +14,9 @@ pub(crate) const PROC_SUPER_MAGIC: u32 = 0x0000_9fa0;
 #[cfg(all(linux_kernel, target_env = "musl"))]
 pub(crate) const NFS_SUPER_MAGIC: u32 = 0x0000_6969;
 
-#[cfg(feature = "process")]
-#[cfg(not(any(target_os = "espidf", target_os = "wasi")))]
-pub(crate) const EXIT_SIGNALED_SIGABRT: c_int = 128 + SIGABRT as c_int;
+
+
+
 
 // TODO: Upstream these.
 
@@ -550,24 +550,24 @@ extern "C" {
 // Submitted upstream in <https://github.com/rust-lang/libc/pull/4333>.
 
 // <https://code.illumos.org/plugins/gitiles/illumos-gate/+/refs/heads/master/usr/src/uts/common/sys/timerfd.h#34>
-#[cfg(all(feature = "time", target_os = "illumos"))]
-pub(crate) const TFD_CLOEXEC: i32 = 0o2000000;
-#[cfg(all(feature = "time", target_os = "illumos"))]
-pub(crate) const TFD_NONBLOCK: i32 = 0o4000;
-#[cfg(all(feature = "time", target_os = "illumos"))]
-pub(crate) const TFD_TIMER_ABSTIME: i32 = 1 << 0;
-#[cfg(all(feature = "time", target_os = "illumos"))]
-pub(crate) const TFD_TIMER_CANCEL_ON_SET: i32 = 1 << 1;
+
+
+
+
+
+
+
+
 
 // <https://nxr.netbsd.org/xref/src/sys/sys/timerfd.h#44>
-#[cfg(all(feature = "time", target_os = "netbsd"))]
-pub(crate) const TFD_CLOEXEC: i32 = O_CLOEXEC;
-#[cfg(all(feature = "time", target_os = "netbsd"))]
-pub(crate) const TFD_NONBLOCK: i32 = O_NONBLOCK;
-#[cfg(all(feature = "time", target_os = "netbsd"))]
-pub(crate) const TFD_TIMER_ABSTIME: i32 = O_WRONLY;
-#[cfg(all(feature = "time", target_os = "netbsd"))]
-pub(crate) const TFD_TIMER_CANCEL_ON_SET: i32 = O_RDWR;
+
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod tests {

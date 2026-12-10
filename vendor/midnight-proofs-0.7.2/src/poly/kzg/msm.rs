@@ -110,11 +110,11 @@ pub struct DualMSM<E: Engine> {
     pub(crate) right: MSMKZG<E>,
 }
 
-/// A [DualMSM] split into left and right vectors of `(Scalar, Point)` tuples
-pub type SplitDualMSM<'a, E> = (
-    Vec<(&'a <E as Engine>::Fr, &'a <E as Engine>::G1)>,
-    Vec<(&'a <E as Engine>::Fr, &'a <E as Engine>::G1)>,
-);
+
+
+
+
+
 
 impl<E: MultiMillerLoop + Debug> Default for DualMSM<E>
 where

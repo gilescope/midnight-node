@@ -254,13 +254,13 @@ impl<S: TrieBackendStorage<H>, H: Hasher, C, R> TrieBackendEssence<S, H, C, R> {
 	}
 
 
-	#[cfg(feature = "std")]
-	fn reset_cache(&mut self) { unreachable!() 
+	
 
-}
 
-	#[cfg(not(feature = "std"))]
-	fn reset_cache(&mut self) {}
+
+
+	
+
 
 	/// Consumes self and returns underlying storage.
 	pub fn into_storage(self) -> S {

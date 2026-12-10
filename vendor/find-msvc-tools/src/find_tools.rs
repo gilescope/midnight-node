@@ -1323,38 +1323,38 @@ mod impl_ {
         max_key
     }
 
-    #[inline(always)]
-    pub(super) fn has_msbuild_version(version: &str, env_getter: &dyn EnvGetter) -> bool {
-        match version {
-            "18.0" => {
-                find_msbuild_vs18(TargetArch::X64, env_getter).is_some()
-                    || find_msbuild_vs18(TargetArch::X86, env_getter).is_some()
-                    || find_msbuild_vs18(TargetArch::Arm64, env_getter).is_some()
-            }
-            "17.0" => {
-                find_msbuild_vs17(TargetArch::X64, env_getter).is_some()
-                    || find_msbuild_vs17(TargetArch::X86, env_getter).is_some()
-                    || find_msbuild_vs17(TargetArch::Arm64, env_getter).is_some()
-            }
-            "16.0" => {
-                find_msbuild_vs16(TargetArch::X64, env_getter).is_some()
-                    || find_msbuild_vs16(TargetArch::X86, env_getter).is_some()
-                    || find_msbuild_vs16(TargetArch::Arm64, env_getter).is_some()
-            }
-            "15.0" => {
-                find_msbuild_vs15(TargetArch::X64, env_getter).is_some()
-                    || find_msbuild_vs15(TargetArch::X86, env_getter).is_some()
-                    || find_msbuild_vs15(TargetArch::Arm64, env_getter).is_some()
-            }
-            "14.0" => LOCAL_MACHINE
-                .open(&OsString::from(format!(
-                    "SOFTWARE\\Microsoft\\MSBuild\\ToolsVersions\\{}",
-                    version
-                )))
-                .is_ok(),
-            _ => false,
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     pub(super) fn find_devenv(target: TargetArch, env_getter: &dyn EnvGetter) -> Option<Tool> {
         find_devenv_vs15(target, env_getter)
@@ -1495,10 +1495,10 @@ mod impl_ {
         None
     }
 
-    #[inline(always)]
-    pub(super) fn has_msbuild_version(_version: &str, _: &dyn EnvGetter) -> bool {
-        false
-    }
+    
+
+
+
 
     #[inline(always)]
     pub(super) fn get_ucrt_dir() -> Option<(PathBuf, String)> {

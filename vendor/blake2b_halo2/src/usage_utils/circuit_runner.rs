@@ -16,9 +16,9 @@ use midnight_proofs::circuit::Value;
 use midnight_proofs::plonk::Error;
 use crate::usage_utils::blake2b_circuit::Blake2bCircuit;
 
-/// The inputs for the Blake2bCircuit. This helps us to avoid passing multiple parameters to the
-/// methods that create circuits
-pub type Blake2bCircuitInputs = (Vec<Value<Fq>>, usize, Vec<Value<Fq>>, usize, [Fq; 64], usize);
+
+
+
 
 /// Circuit runner struct
 #[derive(Debug)]

@@ -92,177 +92,177 @@ impl<S: SignatureKind<D>, D: DB>
         res
     }
 
-    #[allow(clippy::too_many_arguments)]
-    pub fn add_calls<P>(
-        &self,
-        rng: &mut (impl Rng + CryptoRng),
-        segment: SegmentSpecifier,
-        calls: &[PrePartitionContractCall<D>],
-        params: &LedgerParameters,
-        ttl: Timestamp,
-        zswap_inputs: &[ZswapInput<ProofPreimage, D>],
-        zswap_outputs: &[ZswapOutput<ProofPreimage, D>],
-        zswap_transients: &[ZswapTransient<ProofPreimage, D>],
-    ) -> Result<Self, PartitionFailure<D>>
-    where
-        P: ContractCallExt<D>,
-    {
-        let pre_transcripts = calls
-            .iter()
-            .map(|call| PreTranscript {
-                comm_comm: Some(communication_commitment(
-                    call.input.clone(),
-                    call.output.clone(),
-                    call.communication_commitment_rand,
-                )),
-                ..call.pre_transcript.clone()
-            })
-            .collect::<Vec<_>>();
-        let partitioned = partition_transcripts(&pre_transcripts, params)?;
-        let segment = match segment {
-            SegmentSpecifier::First => 1,
-            SegmentSpecifier::GuaranteedOnly
-                if partitioned.iter().any(|(_, snd)| snd.is_some()) =>
-            {
-                return Err(PartitionFailure::GuaranteedOnlyUnsatisfied);
-            }
-            SegmentSpecifier::GuaranteedOnly | SegmentSpecifier::Random => rng.r#gen(),
-            SegmentSpecifier::Specific(0) => return Err(PartitionFailure::IllegalSegmentZero),
-            SegmentSpecifier::Specific(seg) => seg,
-        };
-        let prototypes = calls
-            .iter()
-            .zip(partitioned)
-            .map(|(call, (guaranteed, fallible))| ContractCallPrototype {
-                address: call.address,
-                entry_point: call.entry_point.clone(),
-                op: call.op.clone(),
-                guaranteed_public_transcript: guaranteed,
-                fallible_public_transcript: fallible,
-                private_transcript_outputs: call.private_transcript_outputs.clone(),
-                input: call.input.clone(),
-                output: call.output.clone(),
-                communication_commitment_rand: call.communication_commitment_rand,
-                key_location: call.key_location.clone(),
-            })
-            .collect::<Vec<_>>();
-        let zswap_input_is_fallible = zswap_inputs
-            .iter()
-            .map(|inp| {
-                prototypes.iter().any(|pt| {
-                    pt.fallible_public_transcript
-                        .as_ref()
-                        .is_some_and(|pt| pt.effects.claimed_nullifiers.member(&inp.nullifier))
-                })
-            })
-            .collect::<Vec<_>>();
-        let zswap_output_is_fallible = zswap_outputs
-            .iter()
-            .map(|out| {
-                prototypes.iter().any(|pt| {
-                    pt.fallible_public_transcript.as_ref().is_some_and(|pt| {
-                        pt.effects
-                            .claimed_shielded_spends
-                            .union(&pt.effects.claimed_shielded_receives)
-                            .member(&out.coin_com)
-                    })
-                })
-            })
-            .collect::<Vec<_>>();
-        let zswap_transient_is_fallible = zswap_transients
-            .iter()
-            .map(|trans| {
-                prototypes.iter().any(|pt| {
-                    pt.fallible_public_transcript.as_ref().is_some_and(|pt| {
-                        pt.effects
-                            .claimed_shielded_spends
-                            .union(&pt.effects.claimed_shielded_receives)
-                            .member(&trans.coin_com)
-                            || pt.effects.claimed_nullifiers.member(&trans.nullifier)
-                    })
-                })
-            })
-            .collect::<Vec<_>>();
-        let intent_before = self
-            .intents
-            .get(&segment)
-            .map(|i| (*i).clone())
-            .unwrap_or_else(|| Intent::empty(rng, ttl));
-        let intent = prototypes
-            .into_iter()
-            .fold(intent_before, |i, proto| i.add_call::<P>(proto));
-        let mut res = self.set_intent(segment, intent);
-        let guaranteed_coins = ZswapOffer::new(
-            zswap_inputs
-                .iter()
-                .zip(zswap_input_is_fallible.iter())
-                .filter(|(_, f)| !**f)
-                .map(|(i, _)| i.clone())
-                .collect(),
-            zswap_outputs
-                .iter()
-                .zip(zswap_output_is_fallible.iter())
-                .filter(|(_, f)| !**f)
-                .map(|(o, _)| o.clone())
-                .collect(),
-            zswap_transients
-                .iter()
-                .zip(zswap_transient_is_fallible.iter())
-                .filter(|(_, f)| !**f)
-                .map(|(t, _)| t.clone())
-                .collect(),
-        )
-        .map(|o| o.retarget_segment(0));
-        let fallible_coins = ZswapOffer::new(
-            zswap_inputs
-                .iter()
-                .zip(zswap_input_is_fallible.iter())
-                .filter(|(_, f)| **f)
-                .map(|(i, _)| i.clone())
-                .collect(),
-            zswap_outputs
-                .iter()
-                .zip(zswap_output_is_fallible.iter())
-                .filter(|(_, f)| **f)
-                .map(|(o, _)| o.clone())
-                .collect(),
-            zswap_transients
-                .iter()
-                .zip(zswap_transient_is_fallible.iter())
-                .filter(|(_, f)| **f)
-                .map(|(t, _)| t.clone())
-                .collect(),
-        )
-        .map(|o| o.retarget_segment(segment));
-        if let Some(offer) = guaranteed_coins {
-            res.guaranteed_coins = Some(Sp::new(if let Some(old_offer) = &res.guaranteed_coins {
-                old_offer.merge(&offer).map_err(PartitionFailure::Merge)?
-            } else {
-                offer
-            }));
-        }
-        if let Some(offer) = fallible_coins {
-            let new_offer = if let Some(old_offer) = res.fallible_coins.get(&segment) {
-                old_offer.merge(&offer).map_err(PartitionFailure::Merge)?
-            } else {
-                offer
-            };
-            res.fallible_coins = res.fallible_coins.insert(segment, new_offer);
-        }
-        res.recompute_binding_randomness();
-        Ok(res)
-    }
+    
 
-    pub fn set_intent(
-        &self,
-        segment: u16,
-        intent: Intent<S, ProofPreimageMarker, PedersenRandomness, D>,
-    ) -> Self {
-        let mut res = self.clone();
-        res.intents = self.intents.insert(segment, intent);
-        res.recompute_binding_randomness();
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
 
     pub fn recompute_binding_randomness(&mut self) {
         self.binding_randomness = self

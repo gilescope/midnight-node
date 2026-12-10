@@ -225,26 +225,26 @@ impl<'a, I: AsRef<[u8]>> EncodeBuilder<'a, I> {
     }
 
 
-    /// Include checksum calculated using the [Base58Check][] algorithm when
-    /// encoding.
-    ///
-    /// [Base58Check]: https://en.bitcoin.it/wiki/Base58Check_encoding
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// let input = [0x60, 0x65, 0xe7, 0x9b, 0xba, 0x2f, 0x78];
-    /// assert_eq!(
-    ///     "QuT57JNzzWTu7mW",
-    ///     bs58::encode(input)
-    ///         .with_check()
-    ///         .into_string());
-    /// ```
-    #[cfg(feature = "check")]
-    pub fn with_check(self) -> EncodeBuilder<'a, I> { unreachable!() 
+    
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     
 
@@ -267,26 +267,26 @@ impl<'a, I: AsRef<[u8]>> EncodeBuilder<'a, I> {
 
 
 
-    /// Include checksum calculated using the [CB58][] algorithm and
-    /// version (if specified) when encoding.
-    ///
-    /// [CB58]: https://support.avax.network/en/articles/4587395-what-is-cb58
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// let input = [0x60, 0x65, 0xe7, 0x9b, 0xba, 0x2f, 0x78];
-    /// assert_eq!(
-    ///     "oP8aA4HEEyChXhM2",
-    ///     bs58::encode(input)
-    ///         .as_cb58(Some(42))
-    ///         .into_string());
-    /// ```
-    #[cfg(feature = "cb58")]
-    pub fn as_cb58(self, expected_ver: Option<u8>) -> EncodeBuilder<'a, I> { unreachable!() 
+    
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Encode into a new owned string.
     ///

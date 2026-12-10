@@ -14,12 +14,12 @@ pub unsafe fn slice_assume_init_mut<T>(slice: &mut [MaybeUninit<T>]) -> &mut [T]
 }
 
 
-#[inline(always)]
-pub fn slice_as_uninit<T>(slice: &[T]) -> &[MaybeUninit<T>] {
-    let ptr = ptr_from_ref::<[T]>(slice) as *const [MaybeUninit<T>];
-    // SAFETY: `MaybeUninit<T>` is guaranteed to be layout-compatible with `T`.
-    unsafe { &*ptr }
-}
+
+
+
+
+
+
 
 /// View an mutable initialized array as potentially-uninitialized.
 ///
@@ -39,9 +39,9 @@ fn ptr_from_mut<T: ?Sized>(r: &mut T) -> *mut T {
 }
 
 // TODO: MSRV(1.76.0): Replace with `core::ptr::from_ref`.
-fn ptr_from_ref<T: ?Sized>(r: &T) -> *const T { unreachable!() 
 
-}
+
+
 
 /// Default implementation of `inner_u32` on top of `fill_uninit`
 #[inline]

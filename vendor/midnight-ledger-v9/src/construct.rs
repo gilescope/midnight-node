@@ -118,136 +118,136 @@ impl<S: SignatureKind<D>, D: DB>
         res
     }
 
-    #[allow(clippy::too_many_arguments)]
-    pub fn add_calls<P>(
-        &self,
-        rng: &mut (impl Rng + CryptoRng),
-        segment: SegmentSpecifier,
-        calls: &[PrePartitionContractCall<D>],
-        params: &LedgerParameters,
-        ttl: Timestamp,
-        zswap_inputs: &[ZswapInput<ProofPreimage, D>],
-        zswap_outputs: &[ZswapOutput<ProofPreimage, D>],
-        zswap_transients: &[ZswapTransient<ProofPreimage, D>],
-    ) -> Result<Self, PartitionFailure<D>>
-    where
-        P: ContractCallExt<D>,
-    {
-        let pre_transcripts = calls
-            .iter()
-            .map(|call| PreTranscript {
-                comm_comm: Some(communication_commitment(
-                    call.input.clone(),
-                    call.output.clone(),
-                    call.communication_commitment_rand,
-                )),
-                ..call.pre_transcript.clone()
-            })
-            .collect::<Vec<_>>();
-        let partitioned = partition_transcripts(&pre_transcripts, params)?;
-        let segment = match segment {
-            SegmentSpecifier::First => 1,
-            SegmentSpecifier::GuaranteedOnly
-                if partitioned.iter().any(|(_, snd)| snd.is_some()) =>
-            {
-                return Err(PartitionFailure::GuaranteedOnlyUnsatisfied);
-            }
-            SegmentSpecifier::GuaranteedOnly | SegmentSpecifier::Random => {
-                rng.gen_range(2..u16::MAX)
-            }
-            SegmentSpecifier::Specific(GUARANTEED_SEGMENT) => {
-                return Err(PartitionFailure::IllegalSegmentZero);
-            }
-            SegmentSpecifier::Specific(seg) => seg,
-        };
-        let prototypes = calls
-            .iter()
-            .zip(partitioned)
-            .map(|(call, (guaranteed, fallible))| ContractCallPrototype {
-                address: call.address,
-                entry_point: call.entry_point.clone(),
-                op: call.op.clone(),
-                guaranteed_public_transcript: guaranteed,
-                fallible_public_transcript: fallible,
-                private_transcript_outputs: call.private_transcript_outputs.clone(),
-                input: call.input.clone(),
-                output: call.output.clone(),
-                communication_commitment_rand: call.communication_commitment_rand,
-                key_location: call.key_location.clone(),
-            })
-            .collect::<Vec<_>>();
-        let fallible_effects = prototypes
-            .iter()
-            .filter_map(|proto| proto.fallible_public_transcript.as_ref())
-            .map(|transcript| &transcript.effects)
-            .collect::<Vec<_>>();
-        let zswap_input_is_fallible =
-            has_claims_in_fallible(zswap_inputs, &fallible_effects, |effects, inp| {
-                effects.claimed_nullifiers.member(&inp.nullifier)
-            });
-        let zswap_output_is_fallible =
-            has_claims_in_fallible(zswap_outputs, &fallible_effects, |effects, out| {
-                effects
-                    .claimed_shielded_spends
-                    .union(&effects.claimed_shielded_receives)
-                    .member(&out.coin_com)
-            });
-        let zswap_transient_is_fallible =
-            has_claims_in_fallible(zswap_transients, &fallible_effects, |effects, trans| {
-                effects
-                    .claimed_shielded_spends
-                    .union(&effects.claimed_shielded_receives)
-                    .member(&trans.coin_com)
-                    || effects.claimed_nullifiers.member(&trans.nullifier)
-            });
-        let intent_before = self
-            .intents
-            .get(&segment)
-            .map(|i| (*i).clone())
-            .unwrap_or_else(|| Intent::empty(rng, ttl));
-        let intent = prototypes
-            .into_iter()
-            .fold(intent_before, |i, proto| i.add_call::<P>(proto));
-        let mut res = self.set_intent(segment, intent);
-        let offer_with_fallibility = |fallible: bool| {
-            ZswapOffer::new(
-                with_fallibility(zswap_inputs, &zswap_input_is_fallible, fallible),
-                with_fallibility(zswap_outputs, &zswap_output_is_fallible, fallible),
-                with_fallibility(zswap_transients, &zswap_transient_is_fallible, fallible),
-            )
-        };
-        let guaranteed_coins =
-            offer_with_fallibility(false).map(|o| o.retarget_segment(GUARANTEED_SEGMENT));
-        let fallible_coins = offer_with_fallibility(true).map(|o| o.retarget_segment(segment));
-        let merge_into = |old: Option<&ZswapOffer<ProofPreimage, D>>,
-                          new: ZswapOffer<ProofPreimage, D>| {
-            match old {
-                Some(old) => old.merge(&new).map_err(PartitionFailure::Merge),
-                None => Ok(new),
-            }
-        };
-        if let Some(offer) = guaranteed_coins {
-            let merged = merge_into(res.guaranteed_coins.as_deref(), offer)?;
-            res.guaranteed_coins = Some(Sp::new(merged));
-        }
-        if let Some(offer) = fallible_coins {
-            let merged = merge_into(res.fallible_coins.get(&segment).as_deref(), offer)?;
-            res.fallible_coins = res.fallible_coins.insert(segment, merged);
-        }
-        res.recompute_binding_randomness();
-        Ok(res)
-    }
+    
 
-    pub fn set_intent(
-        &self,
-        segment: u16,
-        intent: Intent<S, ProofPreimageMarker, PedersenRandomness, D>,
-    ) -> Self {
-        let mut res = self.clone();
-        res.intents = self.intents.insert(segment, intent);
-        res.recompute_binding_randomness();
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
 
     pub fn recompute_binding_randomness(&mut self) {
         self.binding_randomness = self

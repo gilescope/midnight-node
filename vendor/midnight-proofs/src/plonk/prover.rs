@@ -29,24 +29,24 @@ use crate::{
     utils::{arithmetic::eval_polynomial, rational::Rational},
 };
 
-#[cfg(feature = "committed-instances")]
-/// Commit to a vector of raw instances. This function can be used to prepare
-/// the committed instances that the verifier will be provided with when this
-/// feature is enabled.
-pub fn commit_to_instances<F, CS: PolynomialCommitmentScheme<F>>(
-    params: &CS::Parameters,
-    domain: &EvaluationDomain<F>,
-    instances: &[F],
-) -> CS::Commitment
-where
-    F: WithSmallOrderMulGroup<3> + Ord + FromUniformBytes<64>,
-{ unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -724,14 +724,14 @@ pub fn write_int<W: Write>(writer: &mut W, int: u64) -> io::Result<()> {
     }
 }
 
-pub fn int_size(int: u64) -> usize {
-    match int {
-        0..=0x7F => 1,
-        0x80..=0x3FFF => 2,
-        0x4000..=0x1FFFFF => 3,
-        _ => 4,
-    }
-}
+
+
+
+
+
+
+
+
 
 pub fn read_int<R: Read>(reader: &mut R) -> io::Result<u64> {
     let mut buf = [0u8; 3];
@@ -1110,9 +1110,9 @@ impl ContractOperation {
         self.v2.as_ref()
     }
 
-    pub fn latest_mut(&mut self) -> &mut Option<VerifierKey> {
-        &mut self.v2
-    }
+    
+
+
 }
 
 #[cfg(feature = "proptest")]

@@ -56,21 +56,21 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         Self::ct_select(&Self::ZERO, &guess, self.ct_is_nonzero())
     }
 
-    /// See [`Self::wrapping_sqrt_vartime`].
-    #[deprecated(
-        since = "0.5.3",
-        note = "This functionality will be moved to `wrapping_sqrt_vartime` in a future release."
-    )]
-    pub const fn wrapping_sqrt(&self) -> Self {
-        self.wrapping_sqrt_vartime()
-    }
+    
 
-    /// Wrapped sqrt is just normal √(`self`)
-    /// There’s no way wrapping could ever happen.
-    /// This function exists, so that all operations are accounted for in the wrapping operations.
-    pub const fn wrapping_sqrt_vartime(&self) -> Self {
-        self.sqrt_vartime()
-    }
+
+
+
+
+
+
+
+    
+
+
+
+
+
 
 
 }

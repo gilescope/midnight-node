@@ -69,11 +69,11 @@ impl<T> Data<T> {
 
 }
 
-    /// Sets the value for the `PADDED` flag on this frame.
-    #[cfg(feature = "unstable")]
-    pub fn set_padded(&mut self) { unreachable!() 
+    
 
-}
+
+
+
 
     /// Returns a reference to this frame's payload.
     ///
@@ -219,10 +219,10 @@ impl DataFlags {
         self.0 & PADDED == PADDED
     }
 
-    #[cfg(feature = "unstable")]
-    fn set_padded(&mut self) { unreachable!() 
+    
 
-}
+
+
 }
 
 impl From<DataFlags> for u8 {

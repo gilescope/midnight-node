@@ -61,14 +61,14 @@ impl RistrettoBoth {
     /// Access the compressed Ristretto form
     pub fn as_compressed(&self) -> &CompressedRistretto { &self.compressed }
 
-    /// Extract the compressed Ristretto form
-    pub fn into_compressed(self) -> CompressedRistretto { self.compressed }
+    
+
 
     /// Access the point form
     pub fn as_point(&self) -> &RistrettoPoint { &self.point }
 
-    /// Extract the point form
-    pub fn into_point(self) -> RistrettoPoint { self.point }
+    
+
 
     /// Decompress into the `RistrettoBoth` format that also retains the
     /// compressed form.

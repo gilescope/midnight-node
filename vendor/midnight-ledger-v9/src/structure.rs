@@ -1625,9 +1625,9 @@ impl<
         .into_iter()
     }
 
-    pub fn has_identifier(&self, ident: &TransactionIdentifier) -> bool {
-        self.identifiers().any(|ident2| ident == &ident2)
-    }
+    
+
+
 }
 
 impl<S: SignatureKind<D>, P: ProofKind<D>, B: Storable<D>, D: DB> Transaction<S, P, B, D>
@@ -1650,18 +1650,18 @@ impl<S: SignatureKind<D>, P: ProofKind<D>, B: Storable<D>, D: DB> Intent<S, P, B
         })
     }
 
-    pub fn calls_owned(&self) -> Vec<ContractCall<P, D>>
-    where
-        ContractCall<P, D>: Clone,
-    {
-        self.actions
-            .iter_deref()
-            .filter_map(|cd| match cd {
-                ContractAction::Call(upd) => Some((**upd).clone()),
-                _ => None,
-            })
-            .collect()
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Logical segment index used in standard transactions and ledger application order.

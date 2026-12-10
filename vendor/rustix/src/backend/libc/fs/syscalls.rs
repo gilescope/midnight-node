@@ -1003,25 +1003,25 @@ pub(crate) fn fclonefileat(
 
 }
 
-#[cfg(not(any(target_os = "espidf", target_os = "redox", target_os = "wasi")))]
-pub(crate) fn chownat(
-    dirfd: BorrowedFd<'_>,
-    path: &CStr,
-    owner: Option<Uid>,
-    group: Option<Gid>,
-    flags: AtFlags,
-) -> io::Result<()> {
-    unsafe {
-        let (ow, gr) = crate::ugid::translate_fchown_args(owner, group);
-        ret(c::fchownat(
-            borrowed_fd(dirfd),
-            c_str(path),
-            ow,
-            gr,
-            bitflags_bits!(flags),
-        ))
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(not(any(
     apple,
@@ -1366,21 +1366,21 @@ pub(crate) fn fstat(fd: BorrowedFd<'_>) -> io::Result<Stat> { unreachable!()
 
 }
 
-#[cfg(all(
-    linux_kernel,
-    any(
-        target_pointer_width = "32",
-        target_arch = "mips64",
-        target_arch = "mips64r6"
-    )
-))]
-fn fstat_old(fd: BorrowedFd<'_>) -> io::Result<Stat> {
-    unsafe {
-        let mut result = MaybeUninit::<c::stat64>::uninit();
-        ret(c::fstat(borrowed_fd(fd), result.as_mut_ptr()))?;
-        stat64_to_stat(result.assume_init())
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(not(any(
     solarish,
@@ -1678,10 +1678,10 @@ pub(crate) fn openat2(
 
 
 }
-#[cfg(all(linux_kernel, target_pointer_width = "32"))]
-const SYS_OPENAT2: i32 = 437;
-#[cfg(all(linux_kernel, target_pointer_width = "64"))]
-const SYS_OPENAT2: i64 = 437;
+
+
+
+
 
 #[cfg(target_os = "linux")]
 pub(crate) fn sendfile(
@@ -1878,9 +1878,6 @@ pub(crate) fn statx(
 
 }
 
-#[cfg(all(linux_kernel, not(feature = "linux_4_11")))]
-#[inline]
-pub(crate) fn is_statx_available() -> bool { unreachable!() 
 
 
 
@@ -1889,7 +1886,10 @@ pub(crate) fn is_statx_available() -> bool { unreachable!()
 
 
 
-}
+
+
+
+
 
 #[cfg(apple)]
 pub(crate) unsafe fn fcopyfile(

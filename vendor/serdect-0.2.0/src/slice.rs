@@ -45,13 +45,13 @@ where
 
 }
 
-/// [`HexOrBin`] serializer which uses lower case.
-#[cfg(feature = "alloc")]
-pub type HexLowerOrBin = HexOrBin<false>;
 
-/// [`HexOrBin`] serializer which uses upper case.
-#[cfg(feature = "alloc")]
-pub type HexUpperOrBin = HexOrBin<true>;
+
+
+
+
+
+
 
 /// Serializer/deserializer newtype which encodes bytes as either binary or hex.
 ///

@@ -1199,12 +1199,7 @@ impl Socket {
         unsafe { setsockopt(self.as_raw(), sys::IPPROTO_IP, sys::IP_ADD_MEMBERSHIP, mreq) }
     }
 
-    /// Leave a multicast group using `IP_DROP_MEMBERSHIP` option on this socket.
-    ///
-    /// For more information about this option, see [`join_multicast_v4`].
-    ///
-    /// [`join_multicast_v4`]: Socket::join_multicast_v4
-    pub fn leave_multicast_v4(&self, multiaddr: &Ipv4Addr, interface: &Ipv4Addr) -> io::Result<()> { unreachable!() 
+    
 
 
 
@@ -1217,7 +1212,12 @@ impl Socket {
 
 
 
-}
+
+
+
+
+
+
 
     
 
@@ -1433,17 +1433,17 @@ impl Socket {
 
 
 
-    /// Get the value of the `IP_MULTICAST_LOOP` option for this socket.
-    ///
-    /// For more information about this option, see [`set_multicast_loop_v4`].
-    ///
-    /// [`set_multicast_loop_v4`]: Socket::set_multicast_loop_v4
-    pub fn multicast_loop_v4(&self) -> io::Result<bool> { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+
+
+
 
     /// Set the value of the `IP_MULTICAST_LOOP` option for this socket.
     ///
@@ -1460,17 +1460,17 @@ impl Socket {
         }
     }
 
-    /// Get the value of the `IP_MULTICAST_TTL` option for this socket.
-    ///
-    /// For more information about this option, see [`set_multicast_ttl_v4`].
-    ///
-    /// [`set_multicast_ttl_v4`]: Socket::set_multicast_ttl_v4
-    pub fn multicast_ttl_v4(&self) -> io::Result<u32> { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+
+
+
 
     /// Set the value of the `IP_MULTICAST_TTL` option for this socket.
     ///
@@ -1602,19 +1602,19 @@ impl Socket {
 
 
 
-    /// Get the value for the `SO_ORIGINAL_DST` option on this socket.
-    #[cfg(all(
-        feature = "all",
-        any(
-            target_os = "android",
-            target_os = "fuchsia",
-            target_os = "linux",
-            target_os = "windows",
-        )
-    ))]
-    pub fn original_dst_v4(&self) -> io::Result<SockAddr> {
-        sys::original_dst_v4(self.as_raw())
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Socket options for IPv6 sockets, get/set using `IPPROTO_IPV6` or `SOL_IPV6`.
@@ -1749,29 +1749,29 @@ impl Socket {
         }
     }
 
-    /// Leave a multicast group using `IPV6_DROP_MEMBERSHIP` option on this socket.
-    ///
-    /// Some OSs use `IPV6_LEAVE_GROUP` for this option.
-    ///
-    /// For more information about this option, see [`join_multicast_v6`].
-    ///
-    /// [`join_multicast_v6`]: Socket::join_multicast_v6
-    #[cfg(not(target_os = "nto"))]
-    pub fn leave_multicast_v6(&self, multiaddr: &Ipv6Addr, interface: u32) -> io::Result<()> {
-        let mreq = sys::Ipv6Mreq {
-            ipv6mr_multiaddr: sys::to_in6_addr(multiaddr),
-            // NOTE: some OSs use `c_int`, others use `c_uint`.
-            ipv6mr_interface: interface as _,
-        };
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IPV6,
-                sys::IPV6_DROP_MEMBERSHIP,
-                mreq,
-            )
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     
 
@@ -1868,17 +1868,17 @@ impl Socket {
 
 
 
-    /// Get the value of the `IPV6_MULTICAST_LOOP` option for this socket.
-    ///
-    /// For more information about this option, see [`set_multicast_loop_v6`].
-    ///
-    /// [`set_multicast_loop_v6`]: Socket::set_multicast_loop_v6
-    pub fn multicast_loop_v6(&self) -> io::Result<bool> { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+
+
+
 
     /// Set the value of the `IPV6_MULTICAST_LOOP` option for this socket.
     ///
@@ -2038,14 +2038,14 @@ impl Socket {
 
 
 
-    /// Get the value for the `IP6T_SO_ORIGINAL_DST` option on this socket.
-    #[cfg(all(
-        feature = "all",
-        any(target_os = "android", target_os = "linux", target_os = "windows")
-    ))]
-    pub fn original_dst_v6(&self) -> io::Result<SockAddr> {
-        sys::original_dst_v6(self.as_raw())
-    }
+    
+
+
+
+
+
+
+
 }
 
 /// Socket options for TCP sockets, get/set using `IPPROTO_TCP`.
@@ -2054,22 +2054,22 @@ impl Socket {
 /// * Linux: <https://man7.org/linux/man-pages/man7/tcp.7.html>
 /// * Windows: <https://docs.microsoft.com/en-us/windows/win32/winsock/ipproto-tcp-socket-options>
 impl Socket {
-    /// Get the value of the `TCP_KEEPIDLE` option on this socket.
-    ///
-    /// This returns the value of `TCP_KEEPALIVE` on macOS and iOS and `TCP_KEEPIDLE` on all other
-    /// supported Unix operating systems.
-    #[cfg(all(
-        feature = "all",
-        not(any(
-            windows,
-            target_os = "haiku",
-            target_os = "openbsd",
-            target_os = "vita"
-        ))
-    ))]
-    pub fn tcp_keepalive_time(&self) -> io::Result<Duration> {
-        sys::tcp_keepalive_time(self.as_raw())
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Get the value of the `TCP_KEEPINTVL` option on this socket.
     ///

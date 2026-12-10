@@ -910,8 +910,6 @@ impl Debug for Literal {
     }
 }
 
-#[cfg(span_locations)]
-pub(crate) fn invalidate_current_thread_spans() { unreachable!() 
 
 
 
@@ -919,4 +917,6 @@ pub(crate) fn invalidate_current_thread_spans() { unreachable!()
 
 
 
-}
+
+
+

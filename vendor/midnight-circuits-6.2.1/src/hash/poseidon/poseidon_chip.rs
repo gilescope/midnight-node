@@ -112,25 +112,25 @@ impl<F: PoseidonField> Chip<F> for PoseidonChip<F> {
 }
 
 impl<F: PoseidonField> PoseidonChip<F> {
-    /// Size of Poseidon's register.
-    pub const fn register_size() -> usize {
-        WIDTH
-    }
+    
+
+
+
 
     /// Hash rate provided by this implementation of Poseidon.
     pub const fn rate() -> usize {
         RATE
     }
 
-    /// Number of full rounds of the Poseidon permutation.
-    pub const fn nb_full_rounds() -> usize {
-        NB_FULL_ROUNDS
-    }
+    
 
-    /// Number of partial rounds of the Poseidon permutation.
-    pub const fn nb_partial_rounds() -> usize {
-        NB_PARTIAL_ROUNDS
-    }
+
+
+
+    
+
+
+
 }
 
 /// Computes the identity of the linear layer of Poseidon's rounds

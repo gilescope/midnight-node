@@ -321,17 +321,17 @@ where
 		}
 	}
 
-	/// Exactly as `from_string` except that if no matches are found then, the the first 32
-	/// characters are taken (padded with spaces as necessary) and used as the MiniSecretKey.
-	#[cfg(feature = "std")]
-	pub fn from_legacy_string(s: &str, password_override: Option<&str>) -> Self { unreachable!() 
+	
 
 
 
 
 
 
-}
+
+
+
+
 
 	/// Verify a signature on a pre-hashed message. Return `true` if the signature is valid
 	/// and thus matches the given `public` key.

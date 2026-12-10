@@ -974,21 +974,21 @@ impl<A: Array> ArrayVec<A> {
     &self.data.as_slice()[self.len as usize..]
   }
 
-  /// Obtain the mutable slice of the array _after_ the active memory.
-  ///
-  /// ## Example
-  /// ```rust
-  /// # use tinyvec::*;
-  /// let mut av = array_vec!([i32; 4]);
-  /// assert_eq!(av.grab_spare_slice_mut().len(), 4);
-  /// av.push(10);
-  /// av.push(11);
-  /// assert_eq!(av.grab_spare_slice_mut().len(), 2);
-  /// ```
-  #[inline(always)]
-  pub fn grab_spare_slice_mut(&mut self) -> &mut [A::Item] {
-    &mut self.data.as_slice_mut()[self.len as usize..]
-  }
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "nightly_slice_partition_dedup")]

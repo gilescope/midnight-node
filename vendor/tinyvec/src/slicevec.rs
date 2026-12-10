@@ -514,22 +514,22 @@ impl<'s, T> SliceVec<'s, T> {
     &self.data[self.len..]
   }
 
-  /// Obtain the mutable slice of the array _after_ the active memory.
-  ///
-  /// ## Example
-  /// ```rust
-  /// # use tinyvec::*;
-  /// let mut arr = [0; 4];
-  /// let mut sv = SliceVec::from_slice_len(&mut arr, 0);
-  /// assert_eq!(sv.grab_spare_slice_mut().len(), 4);
-  /// sv.push(10);
-  /// sv.push(11);
-  /// assert_eq!(sv.grab_spare_slice_mut().len(), 2);
-  /// ```
-  #[inline(always)]
-  pub fn grab_spare_slice_mut(&mut self) -> &mut [T] {
-    &mut self.data[self.len..]
-  }
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<'s, T> From<&'s mut [T]> for SliceVec<'s, T> {

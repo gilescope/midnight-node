@@ -56,15 +56,15 @@ impl ElementSegment {
 
 }
 
-	/// Whether or not this table segment is "passive"
-	pub fn passive_mut(&mut self) -> &mut bool { unreachable!() 
+	
 
-}
 
-	/// Set whether or not this table segment is "passive"
-	pub fn set_passive(&mut self, passive: bool) { unreachable!() 
 
-}
+
+	
+
+
+
 }
 
 impl Deserialize for ElementSegment {
@@ -182,15 +182,15 @@ impl DataSegment {
 
 }
 
-	/// Whether or not this data segment is "passive" (mutable).
-	pub fn passive_mut(&mut self) -> &mut bool { unreachable!() 
+	
 
-}
 
-	/// Set whether or not this table segment is "passive"
-	pub fn set_passive(&mut self, passive: bool) { unreachable!() 
 
-}
+
+	
+
+
+
 }
 
 impl Deserialize for DataSegment {

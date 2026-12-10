@@ -534,14 +534,14 @@ impl PublicKey {
     /// Access the compressed Ristretto form
     pub fn as_compressed(&self) -> &CompressedRistretto { self.0.as_compressed() }
 
-    /// Extract the compressed Ristretto form
-    pub fn into_compressed(self) -> CompressedRistretto { self.0.into_compressed() }
+    
+
 
     /// Access the point form
     pub fn as_point(&self) -> &RistrettoPoint { self.0.as_point() }
 
-    /// Extract the point form
-    pub fn into_point(self) -> RistrettoPoint { self.0.into_point() }
+    
+
 
     /// Decompress into the `PublicKey` format that also retains the
     /// compressed form.

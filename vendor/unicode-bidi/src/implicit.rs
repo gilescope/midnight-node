@@ -251,10 +251,10 @@ use super::{BidiDataSource, TextSource};
 
 
 
-#[cfg(feature = "smallvec")]
-type BracketPairVec = SmallVec<[BracketPair; 8]>;
-#[cfg(not(feature = "smallvec"))]
-type BracketPairVec = Vec<BracketPair>;
+
+
+
+
 
 
 

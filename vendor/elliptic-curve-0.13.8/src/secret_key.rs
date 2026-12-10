@@ -243,36 +243,36 @@ where
 
 }
 
-    /// Parse a [`JwkEcKey`] JSON Web Key (JWK) into a [`SecretKey`].
-    #[cfg(feature = "jwk")]
-    pub fn from_jwk(jwk: &JwkEcKey) -> Result<Self>
-    where
-        C: JwkParameters + ValidatePublicKey,
-        FieldBytesSize<C>: ModulusSize,
-    { unreachable!() 
+    
 
-}
 
-    /// Parse a string containing a JSON Web Key (JWK) into a [`SecretKey`].
-    #[cfg(feature = "jwk")]
-    pub fn from_jwk_str(jwk: &str) -> Result<Self>
-    where
-        C: JwkParameters + ValidatePublicKey,
-        FieldBytesSize<C>: ModulusSize,
-    { unreachable!() 
 
-}
 
-    /// Serialize this secret key as [`JwkEcKey`] JSON Web Key (JWK).
-    #[cfg(all(feature = "arithmetic", feature = "jwk"))]
-    pub fn to_jwk(&self) -> JwkEcKey
-    where
-        C: CurveArithmetic + JwkParameters,
-        AffinePoint<C>: FromEncodedPoint<C> + ToEncodedPoint<C>,
-        FieldBytesSize<C>: ModulusSize,
-    { unreachable!() 
 
-}
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
 
     /// Serialize this secret key as JSON Web Key (JWK) string.
     #[cfg(all(feature = "arithmetic", feature = "jwk"))]

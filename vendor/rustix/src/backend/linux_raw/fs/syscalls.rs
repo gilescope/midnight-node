@@ -127,14 +127,6 @@ pub(crate) fn fchmod(fd: BorrowedFd<'_>, mode: Mode) -> io::Result<()> { unreach
 
 }
 
-#[inline]
-pub(crate) fn chownat(
-    dirfd: BorrowedFd<'_>,
-    path: &CStr,
-    owner: Option<Uid>,
-    group: Option<Gid>,
-    flags: AtFlags,
-) -> io::Result<()> { unreachable!() 
 
 
 
@@ -146,7 +138,15 @@ pub(crate) fn chownat(
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
 #[inline]
 pub(crate) fn chown(path: &CStr, owner: Option<Uid>, group: Option<Gid>) -> io::Result<()> { unreachable!() 
@@ -425,26 +425,26 @@ pub(crate) fn fstat(fd: BorrowedFd<'_>) -> io::Result<Stat> { unreachable!()
 
 }
 
-#[cfg(any(
-    target_pointer_width = "32",
-    target_arch = "mips64",
-    target_arch = "mips64r6",
-))]
-fn fstat_old(fd: BorrowedFd<'_>) -> io::Result<Stat> {
-    let mut result = MaybeUninit::<linux_stat64>::uninit();
 
-    #[cfg(any(target_arch = "mips64", target_arch = "mips64r6"))]
-    unsafe {
-        ret(syscall!(__NR_fstat, fd, &mut result))?;
-        stat_to_stat(result.assume_init())
-    }
 
-    #[cfg(target_pointer_width = "32")]
-    unsafe {
-        ret(syscall!(__NR_fstat64, fd, &mut result))?;
-        stat_to_stat(result.assume_init())
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -651,9 +651,6 @@ fn stat_to_stat(s: linux_raw_sys::general::stat) -> io::Result<Stat> {
 }
 
 
-#[cfg(not(feature = "linux_4_11"))]
-#[inline]
-pub(crate) fn is_statx_available() -> bool { unreachable!() 
 
 
 
@@ -670,7 +667,10 @@ pub(crate) fn is_statx_available() -> bool { unreachable!()
 
 
 
-}
+
+
+
+
 
 #[inline]
 pub(crate) fn fstatfs(fd: BorrowedFd<'_>) -> io::Result<StatFs> { unreachable!() 

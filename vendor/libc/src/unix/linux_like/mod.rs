@@ -409,13 +409,13 @@ pub const F_GETFL: c_int = 3;
 pub const F_SETFL: c_int = 4;
 
 // Linux-specific fcntls
-pub const F_SETLEASE: c_int = 1024;
-pub const F_GETLEASE: c_int = 1025;
-pub const F_NOTIFY: c_int = 1026;
-pub const F_CANCELLK: c_int = 1029;
+
+
+
+
 pub const F_DUPFD_CLOEXEC: c_int = 1030;
-pub const F_SETPIPE_SZ: c_int = 1031;
-pub const F_GETPIPE_SZ: c_int = 1032;
+
+
 pub const F_ADD_SEALS: c_int = 1033;
 pub const F_GET_SEALS: c_int = 1034;
 
@@ -433,16 +433,16 @@ pub const CLOCK_REALTIME: crate::clockid_t = 0;
 pub const CLOCK_MONOTONIC: crate::clockid_t = 1;
 pub const CLOCK_PROCESS_CPUTIME_ID: crate::clockid_t = 2;
 pub const CLOCK_THREAD_CPUTIME_ID: crate::clockid_t = 3;
-pub const CLOCK_MONOTONIC_RAW: crate::clockid_t = 4;
-pub const CLOCK_REALTIME_COARSE: crate::clockid_t = 5;
+
+
 pub const CLOCK_MONOTONIC_COARSE: crate::clockid_t = 6;
 pub const CLOCK_BOOTTIME: crate::clockid_t = 7;
-pub const CLOCK_REALTIME_ALARM: crate::clockid_t = 8;
-pub const CLOCK_BOOTTIME_ALARM: crate::clockid_t = 9;
-pub const CLOCK_TAI: crate::clockid_t = 11;
-pub const TIMER_ABSTIME: c_int = 1;
 
-pub const RUSAGE_SELF: c_int = 0;
+
+
+
+
+
 
 pub const O_RDONLY: c_int = 0;
 pub const O_WRONLY: c_int = 1;
@@ -545,7 +545,7 @@ pub const LC_MONETARY_MASK: c_int = 1 << LC_MONETARY;
 pub const LC_MESSAGES_MASK: c_int = 1 << LC_MESSAGES;
 // LC_ALL_MASK defined per platform
 
-pub const MAP_FILE: c_int = 0x0000;
+
 pub const MAP_SHARED: c_int = 0x0001;
 pub const MAP_PRIVATE: c_int = 0x0002;
 pub const MAP_FIXED: c_int = 0x0010;
@@ -563,30 +563,30 @@ pub const MS_NOSUID: c_ulong = 0x02;
 pub const MS_NODEV: c_ulong = 0x04;
 pub const MS_NOEXEC: c_ulong = 0x08;
 pub const MS_SYNCHRONOUS: c_ulong = 0x10;
-pub const MS_REMOUNT: c_ulong = 0x20;
+
 pub const MS_MANDLOCK: c_ulong = 0x40;
-pub const MS_DIRSYNC: c_ulong = 0x80;
+
 pub const MS_NOSYMFOLLOW: c_ulong = 0x100;
 pub const MS_NOATIME: c_ulong = 0x0400;
 pub const MS_NODIRATIME: c_ulong = 0x0800;
-pub const MS_BIND: c_ulong = 0x1000;
-pub const MS_MOVE: c_ulong = 0x2000;
-pub const MS_REC: c_ulong = 0x4000;
+
+
+
 // MS_VERBOSE is deprecated
-pub const MS_SILENT: c_ulong = 0x8000;
-pub const MS_POSIXACL: c_ulong = 0x010000;
-pub const MS_UNBINDABLE: c_ulong = 0x020000;
-pub const MS_PRIVATE: c_ulong = 0x040000;
-pub const MS_SLAVE: c_ulong = 0x080000;
-pub const MS_SHARED: c_ulong = 0x100000;
+
+
+
+
+
+
 pub const MS_RELATIME: c_ulong = 0x200000;
-pub const MS_KERNMOUNT: c_ulong = 0x400000;
-pub const MS_I_VERSION: c_ulong = 0x800000;
-pub const MS_STRICTATIME: c_ulong = 0x1000000;
-pub const MS_LAZYTIME: c_ulong = 0x2000000;
-pub const MS_ACTIVE: c_ulong = 0x40000000;
-pub const MS_MGC_VAL: c_ulong = 0xc0ed0000;
-pub const MS_MGC_MSK: c_ulong = 0xffff0000;
+
+
+
+
+
+
+
 
 pub const SCM_RIGHTS: c_int = 0x01;
 pub const SCM_CREDENTIALS: c_int = 0x02;
@@ -594,7 +594,7 @@ pub const SCM_CREDENTIALS: c_int = 0x02;
 pub const PROT_GROWSDOWN: c_int = 0x1000000;
 pub const PROT_GROWSUP: c_int = 0x2000000;
 
-pub const MAP_TYPE: c_int = 0x000f;
+
 
 pub const MADV_NORMAL: c_int = 0;
 pub const MADV_RANDOM: c_int = 1;
@@ -819,20 +819,20 @@ pub const IP_PMTUDISC_OMIT: c_int = 5;
 
 
 // IPPROTO_ICMP defined in src/unix/mod.rs
-/// group mgmt protocol
-pub const IPPROTO_IGMP: c_int = 2;
-/// for compatibility
-pub const IPPROTO_IPIP: c_int = 4;
+
+
+
+
 // IPPROTO_TCP defined in src/unix/mod.rs
-/// exterior gateway protocol
-pub const IPPROTO_EGP: c_int = 8;
-/// pup
-pub const IPPROTO_PUP: c_int = 12;
+
+
+
+
 // IPPROTO_UDP defined in src/unix/mod.rs
-/// xns idp
-pub const IPPROTO_IDP: c_int = 22;
-/// tp-4 w/ class negotiation
-pub const IPPROTO_TP: c_int = 29;
+
+
+
+
 /// DCCP
 pub const IPPROTO_DCCP: c_int = 33;
 // IPPROTO_IPV6 defined in src/unix/mod.rs
@@ -840,40 +840,40 @@ pub const IPPROTO_DCCP: c_int = 33;
 pub const IPPROTO_ROUTING: c_int = 43;
 /// IP6 fragmentation header
 pub const IPPROTO_FRAGMENT: c_int = 44;
-/// resource reservation
-pub const IPPROTO_RSVP: c_int = 46;
-/// General Routing Encap.
-pub const IPPROTO_GRE: c_int = 47;
-/// IP6 Encap Sec. Payload
-pub const IPPROTO_ESP: c_int = 50;
-/// IP6 Auth Header
-pub const IPPROTO_AH: c_int = 51;
+
+
+
+
+
+
+
+
 // IPPROTO_ICMPV6 defined in src/unix/mod.rs
 
 
 
 
-pub const IPPROTO_MTP: c_int = 92;
-/// encapsulation header
-pub const IPPROTO_ENCAP: c_int = 98;
-/// Protocol indep. multicast
-pub const IPPROTO_PIM: c_int = 103;
-/// IP Payload Comp. Protocol
-pub const IPPROTO_COMP: c_int = 108;
+
+
+
+
+
+
+
 /// SCTP
 pub const IPPROTO_SCTP: c_int = 132;
 pub const IPPROTO_MH: c_int = 135;
 pub const IPPROTO_UDPLITE: c_int = 136;
-/// raw IP packet
-pub const IPPROTO_RAW: c_int = 255;
-pub const IPPROTO_BEETPH: c_int = 94;
-pub const IPPROTO_MPLS: c_int = 137;
+
+
+
+
 /// Multipath TCP
 #[cfg(not(target_os = "l4re"))]
 pub const IPPROTO_MPTCP: c_int = 262;
-/// Ethernet-within-IPv6 encapsulation.
-#[cfg(not(target_os = "l4re"))]
-pub const IPPROTO_ETHERNET: c_int = 143;
+
+
+
 
 
 
@@ -1016,7 +1016,7 @@ pub const LOCK_EX: c_int = 2;
 pub const LOCK_NB: c_int = 4;
 pub const LOCK_UN: c_int = 8;
 
-pub const SS_ONSTACK: c_int = 1;
+
 pub const SS_DISABLE: c_int = 2;
 
 /// Constants may change across releases. See the [usage guidelines](crate#usage-guidelines)
@@ -1036,25 +1036,25 @@ pub const EPOLLPRI: c_int = 0x2;
 pub const EPOLLOUT: c_int = 0x4;
 pub const EPOLLERR: c_int = 0x8;
 pub const EPOLLHUP: c_int = 0x10;
-pub const EPOLLRDNORM: c_int = 0x40;
-pub const EPOLLRDBAND: c_int = 0x80;
-pub const EPOLLWRNORM: c_int = 0x100;
-pub const EPOLLWRBAND: c_int = 0x200;
-pub const EPOLLMSG: c_int = 0x400;
+
+
+
+
+
 pub const EPOLLRDHUP: c_int = 0x2000;
-pub const EPOLLEXCLUSIVE: c_int = 0x10000000;
-pub const EPOLLWAKEUP: c_int = 0x20000000;
-pub const EPOLLONESHOT: c_int = 0x40000000;
+
+
+
 pub const EPOLLET: c_int = u32_cast_int(0x80000000);
 
 pub const EPOLL_CTL_ADD: c_int = 1;
 pub const EPOLL_CTL_MOD: c_int = 3;
 pub const EPOLL_CTL_DEL: c_int = 2;
 
-pub const MNT_FORCE: c_int = 0x1;
-pub const MNT_DETACH: c_int = 0x2;
-pub const MNT_EXPIRE: c_int = 0x4;
-pub const UMOUNT_NOFOLLOW: c_int = 0x8;
+
+
+
+
 
 cfg_if! {
     if #[cfg(not(target_os = "l4re"))] {
@@ -1120,37 +1120,37 @@ pub const ONLRET: crate::tcflag_t = 0o000040;
 pub const OFILL: crate::tcflag_t = 0o000100;
 pub const OFDEL: crate::tcflag_t = 0o000200;
 
-pub const CLONE_VM: c_int = 0x100;
-pub const CLONE_FS: c_int = 0x200;
-pub const CLONE_FILES: c_int = 0x400;
-pub const CLONE_SIGHAND: c_int = 0x800;
-pub const CLONE_PTRACE: c_int = 0x2000;
-pub const CLONE_VFORK: c_int = 0x4000;
-pub const CLONE_PARENT: c_int = 0x8000;
-pub const CLONE_THREAD: c_int = 0x10000;
-pub const CLONE_NEWNS: c_int = 0x20000;
-pub const CLONE_SYSVSEM: c_int = 0x40000;
-pub const CLONE_SETTLS: c_int = 0x80000;
-pub const CLONE_PARENT_SETTID: c_int = 0x100000;
-pub const CLONE_CHILD_CLEARTID: c_int = 0x200000;
-pub const CLONE_DETACHED: c_int = 0x400000;
-pub const CLONE_UNTRACED: c_int = 0x800000;
-pub const CLONE_CHILD_SETTID: c_int = 0x01000000;
-#[cfg(not(target_os = "l4re"))]
-pub const CLONE_NEWCGROUP: c_int = 0x02000000;
-pub const CLONE_NEWUTS: c_int = 0x04000000;
-pub const CLONE_NEWIPC: c_int = 0x08000000;
-pub const CLONE_NEWUSER: c_int = 0x10000000;
-pub const CLONE_NEWPID: c_int = 0x20000000;
-pub const CLONE_NEWNET: c_int = 0x40000000;
-pub const CLONE_IO: c_int = u32_cast_int(0x80000000);
 
-pub const WNOHANG: c_int = 0x00000001;
-pub const WUNTRACED: c_int = 0x00000002;
-pub const WSTOPPED: c_int = WUNTRACED;
-pub const WEXITED: c_int = 0x00000004;
-pub const WCONTINUED: c_int = 0x00000008;
-pub const WNOWAIT: c_int = 0x01000000;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 cfg_if! {
     if #[cfg(not(target_os = "l4re"))] {
@@ -1189,9 +1189,9 @@ cfg_if! {
     }
 }
 
-pub const __WNOTHREAD: c_int = 0x20000000;
-pub const __WALL: c_int = 0x40000000;
-pub const __WCLONE: c_int = u32_cast_int(0x80000000);
+
+
+
 
 cfg_if! {
     if #[cfg(not(target_os = "l4re"))] {
@@ -1216,7 +1216,7 @@ pub const AT_REMOVEDIR: c_int = 0x200;
 pub const AT_SYMLINK_FOLLOW: c_int = 0x400;
 pub const AT_NO_AUTOMOUNT: c_int = 0x800;
 pub const AT_EMPTY_PATH: c_int = 0x1000;
-pub const AT_RECURSIVE: c_int = 0x8000;
+
 
 
 
@@ -1229,9 +1229,9 @@ pub const PIPE_BUF: usize = 4096;
 
 
 // si_code values
-pub const SI_USER: c_int = 0;
-pub const SI_KERNEL: c_int = 0x80;
-pub const SI_QUEUE: c_int = -1;
+
+
+
 cfg_if! {
     if #[cfg(not(any(
         target_arch = "mips",
@@ -1247,29 +1247,29 @@ cfg_if! {
         pub const SI_ASYNCIO: c_int = -2;
     }
 }
-pub const SI_SIGIO: c_int = -5;
-pub const SI_TKILL: c_int = -6;
-pub const SI_ASYNCNL: c_int = -60;
+
+
+
 
 // si_code values for SIGBUS signal
-pub const BUS_ADRALN: c_int = 1;
-pub const BUS_ADRERR: c_int = 2;
-pub const BUS_OBJERR: c_int = 3;
+
+
+
 // Linux-specific si_code values for SIGBUS signal
-#[cfg(not(target_os = "l4re"))]
-pub const BUS_MCEERR_AR: c_int = 4;
-#[cfg(not(target_os = "l4re"))]
-pub const BUS_MCEERR_AO: c_int = 5;
+
+
+
+
 
 // si_code values for SIGTRAP
-pub const TRAP_BRKPT: c_int = 1;
-pub const TRAP_TRACE: c_int = 2;
-#[cfg(not(target_os = "l4re"))]
-pub const TRAP_BRANCH: c_int = 3;
-#[cfg(not(target_os = "l4re"))]
-pub const TRAP_HWBKPT: c_int = 4;
-#[cfg(not(target_os = "l4re"))]
-pub const TRAP_UNK: c_int = 5;
+
+
+
+
+
+
+
+
 
 // si_code values for SIGCHLD signal
 pub const CLD_EXITED: c_int = 1;
@@ -1279,9 +1279,9 @@ pub const CLD_TRAPPED: c_int = 4;
 pub const CLD_STOPPED: c_int = 5;
 pub const CLD_CONTINUED: c_int = 6;
 
-pub const SIGEV_SIGNAL: c_int = 0;
-pub const SIGEV_NONE: c_int = 1;
-pub const SIGEV_THREAD: c_int = 2;
+
+
+
 pub const SIGEV_THREAD_ID: c_int = 4;
 
 pub const P_ALL: idtype_t = 0;
@@ -1297,13 +1297,13 @@ pub const UTIME_OMIT: c_long = 1073741822;
 pub const UTIME_NOW: c_long = 1073741823;
 
 pub const POLLIN: c_short = 0x1;
-pub const POLLPRI: c_short = 0x2;
+
 pub const POLLOUT: c_short = 0x4;
-pub const POLLERR: c_short = 0x8;
-pub const POLLHUP: c_short = 0x10;
-pub const POLLNVAL: c_short = 0x20;
-pub const POLLRDNORM: c_short = 0x040;
-pub const POLLRDBAND: c_short = 0x080;
+
+
+
+
+
 #[cfg(not(any(target_arch = "sparc", target_arch = "sparc64")))]
 pub const POLLRDHUP: c_short = 0x2000;
 #[cfg(any(target_arch = "sparc", target_arch = "sparc64"))]

@@ -210,26 +210,24 @@ impl Term {
 
     // helpers
 
-    #[cfg(all(windows, feature = "windows-console-colors"))]
-    fn write_through(&self, bytes: &[u8]) -> io::Result<()> {
-        if self.is_msys_tty || !self.is_tty {
-            self.write_through_common(bytes)
-        } else {
-            match self.inner.target {
-                TermTarget::Stdout => console_colors(self, Console::stdout()?, bytes),
-                TermTarget::Stderr => console_colors(self, Console::stderr()?, bytes),
-            }
-        }
-    }
-
-    #[cfg(not(all(windows, feature = "windows-console-colors")))]
-    fn write_through(&self, bytes: &[u8]) -> io::Result<()> {
-        self.write_through_common(bytes)
-    }
-
-    pub(crate) fn write_through_common(&self, bytes: &[u8]) -> io::Result<()> { unreachable!() 
+    
 
 
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+    
 
 
 
@@ -245,7 +243,9 @@ impl Term {
 
 
 
-}
+
+
+
 }
 
 /// A fast way to check if the application has a user attended for stdout.

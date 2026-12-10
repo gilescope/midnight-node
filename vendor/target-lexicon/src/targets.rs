@@ -142,56 +142,56 @@ pub enum Aarch64Architecture {
 // }
 
 impl ArmArchitecture {
-    /// Test if this architecture uses the Thumb instruction set.
-    #[rustfmt::skip]
-    pub fn is_thumb(self) -> bool {
-        use ArmArchitecture::*;
+    
 
-        match self {
-            Arm
-            | Armeb
-            | Armv4
-            | Armv4t
-            | Armv5t
-            | Armv5te
-            | Armv5tej
-            | Armv6
-            | Armv6j
-            | Armv6k
-            | Armv6z
-            | Armv6kz
-            | Armv6t2
-            | Armv6m
-            | Armv7
-            | Armv7a
-            | Armv7k
-            | Armv7ve
-            | Armv7m
-            | Armv7r
-            | Armv7s
-            | Armv8
-            | Armv8a
-            | Armv8_1a
-            | Armv8_2a
-            | Armv8_3a
-            | Armv8_4a
-            | Armv8_5a
-            | Armv8mBase
-            | Armv8mMain
-            | Armv8r
-            | Armebv7r => false,
-            Thumbeb
-            | Thumbv4t
-            | Thumbv5te
-            | Thumbv6m
-            | Thumbv7a
-            | Thumbv7em
-            | Thumbv7m
-            | Thumbv7neon
-            | Thumbv8mBase
-            | Thumbv8mMain => true,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     // pub fn has_fpu(self) -> Result<&'static [ArmFpu], ()> {
 
@@ -349,12 +349,12 @@ impl ArmArchitecture {
 }
 
 impl Aarch64Architecture {
-    /// Test if this architecture uses the Thumb instruction set.
-    pub fn is_thumb(self) -> bool {
-        match self {
-            Aarch64Architecture::Aarch64 | Aarch64Architecture::Aarch64be => false,
-        }
-    }
+    
+
+
+
+
+
 
     // pub fn has_fpu(self) -> Result<&'static [ArmFpu], ()> {
 

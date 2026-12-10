@@ -1003,11 +1003,11 @@ where
 
 
 
-    #[cfg(feature = "unstable")]
-    pub fn num_active_streams(&self) -> usize { unreachable!() 
+    
 
 
-}
+
+
 
     pub fn has_streams(&self) -> bool {
         let me = self.inner.lock().unwrap();
@@ -1019,11 +1019,11 @@ where
         me.counts.has_streams() || me.refs > 1
     }
 
-    #[cfg(feature = "unstable")]
-    pub fn num_wired_streams(&self) -> usize { unreachable!() 
+    
 
 
-}
+
+
 }
 
 // no derive because we don't need B and P to be Clone.

@@ -10,8 +10,8 @@ use core::ops::RangeBounds;
 
 // TODO Use impl trait instead of this when available.
 pub type Iter<'a, T, P> = red_black_tree_map::IterKeys<'a, T, (), P>;
-pub type RangeIter<'a, T, RB, Q, P> =
-    core::iter::Map<red_black_tree_map::RangeIter<'a, T, (), RB, Q, P>, fn((&'a T, &())) -> &'a T>;
+
+
 
 /// Creates a [`RedBlackTreeSet`](crate::RedBlackTreeSet) containing the given arguments:
 ///

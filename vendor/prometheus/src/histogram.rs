@@ -556,14 +556,14 @@ impl HistogramTimer {
         }
     }
 
-    #[cfg(feature = "nightly")]
-    fn new_coarse(histogram: Histogram) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
+
 
 
 
@@ -645,18 +645,18 @@ impl Histogram {
 }
 
 
-    /// Observe execution time of a closure, in second.
-    #[cfg(feature = "nightly")]
-    pub fn observe_closure_duration_coarse<F, T>(&self, f: F) -> T
-    where
-        F: FnOnce() -> T,
-    { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
+
+
 
 
 
@@ -842,14 +842,14 @@ impl LocalHistogramTimer {
 
 }
 
-    #[cfg(feature = "nightly")]
-    fn new_coarse(histogram: LocalHistogram) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
+
 
 
 
@@ -908,18 +908,18 @@ impl LocalHistogram {
 }
 
 
-    /// Observe execution time of a closure, in second.
-    #[cfg(feature = "nightly")]
-    pub fn observe_closure_duration_coarse<F, T>(&self, f: F) -> T
-    where
-        F: FnOnce() -> T,
-    { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
+
+
 
     /// Clear the local metric.
     pub fn clear(&self) { unreachable!() 

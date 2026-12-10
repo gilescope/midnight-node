@@ -18,8 +18,8 @@ use core::cmp::Ordering;
 use super::{fabsf, scalbnf, sqrtf};
 
 const BP: [f32; 2] = [1.0, 1.5];
-const DP_H: [f32; 2] = [0.0, 5.84960938e-01]; /* 0x3f15c000 */
-const DP_L: [f32; 2] = [0.0, 1.56322085e-06]; /* 0x35d1cfdc */
+ /* 0x3f15c000 */
+ /* 0x35d1cfdc */
  /* 0x4b800000 */
 const HUGE: f32 = 1.0e30;
 const TINY: f32 = 1.0e-30;
@@ -35,15 +35,15 @@ const P3: f32 = 6.6137559770e-05; /* 0x388ab355 */
 const P4: f32 = -1.6533901999e-06; /* 0xb5ddea0e */
 const P5: f32 = 4.1381369442e-08; /* 0x3331bb4c */
 const LG2: f32 = 6.9314718246e-01; /* 0x3f317218 */
-const LG2_H: f32 = 6.93145752e-01; /* 0x3f317200 */
-const LG2_L: f32 = 1.42860654e-06; /* 0x35bfbe8c */
-const OVT: f32 = 4.2995665694e-08; /* -(128-log2(ovfl+.5ulp)) */
+ /* 0x3f317200 */
+ /* 0x35bfbe8c */
+ /* -(128-log2(ovfl+.5ulp)) */
 const CP: f32 = 9.6179670095e-01; /* 0x3f76384f =2/(3ln2) */
-const CP_H: f32 = 9.6191406250e-01; /* 0x3f764000 =12b cp */
-const CP_L: f32 = -1.1736857402e-04; /* 0xb8f623c6 =tail of cp_h */
-const IVLN2: f32 = 1.4426950216e+00;
-const IVLN2_H: f32 = 1.4426879883e+00;
-const IVLN2_L: f32 = 7.0526075433e-06;
+ /* 0x3f764000 =12b cp */
+ /* 0xb8f623c6 =tail of cp_h */
+
+
+
 
 /// Returns `x` to the power of `y` (f32).
 #[cfg_attr(assert_no_panic, no_panic::no_panic)]

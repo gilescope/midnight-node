@@ -697,41 +697,41 @@ impl NaiveDateTime {
         Some(NaiveDateTime { date, time })
     }
 
-    /// Subtracts given `Months` from the current date and time.
-    ///
-    /// Uses the last day of the month if the day does not exist in the resulting month.
-    ///
-    /// # Errors
-    ///
-    /// Returns `None` if the resulting date would be out of range.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use chrono::{Months, NaiveDate};
-    ///
-    /// assert_eq!(
-    ///     NaiveDate::from_ymd_opt(2014, 1, 1)
-    ///         .unwrap()
-    ///         .and_hms_opt(1, 0, 0)
-    ///         .unwrap()
-    ///         .checked_sub_months(Months::new(1)),
-    ///     Some(NaiveDate::from_ymd_opt(2013, 12, 1).unwrap().and_hms_opt(1, 0, 0).unwrap())
-    /// );
-    ///
-    /// assert_eq!(
-    ///     NaiveDate::from_ymd_opt(2014, 1, 1)
-    ///         .unwrap()
-    ///         .and_hms_opt(1, 0, 0)
-    ///         .unwrap()
-    ///         .checked_sub_months(Months::new(core::i32::MAX as u32 + 1)),
-    ///     None
-    /// );
-    /// ```
-    #[must_use]
-    pub const fn checked_sub_months(self, rhs: Months) -> Option<NaiveDateTime> {
-        Some(Self { date: try_opt!(self.date.checked_sub_months(rhs)), time: self.time })
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Add a duration in [`Days`] to the date part of the `NaiveDateTime`
     ///
@@ -741,13 +741,13 @@ impl NaiveDateTime {
         Some(Self { date: try_opt!(self.date.checked_add_days(days)), ..self })
     }
 
-    /// Subtract a duration in [`Days`] from the date part of the `NaiveDateTime`
-    ///
-    /// Returns `None` if the resulting date would be out of range.
-    #[must_use]
-    pub const fn checked_sub_days(self, days: Days) -> Option<Self> {
-        Some(Self { date: try_opt!(self.date.checked_sub_days(days)), ..self })
-    }
+    
+
+
+
+
+
+
 
     /// Subtracts another `NaiveDateTime` from the current date and time.
     /// This does not overflow or underflow at all.

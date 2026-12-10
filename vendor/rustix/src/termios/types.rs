@@ -75,16 +75,16 @@ pub struct Termios {
 }
 
 impl Termios {
-    /// `cfmakeraw(self)`—Set a `Termios` value to the settings for “raw” mode.
-    ///
-    /// In raw mode, input is available a byte at a time, echoing is disabled,
-    /// and special terminal input and output codes are disabled.
-    #[cfg(not(target_os = "nto"))]
-    #[doc(alias = "cfmakeraw")]
-    #[inline]
-    pub fn make_raw(&mut self) {
-        backend::termios::syscalls::cfmakeraw(self)
-    }
+    
+
+
+
+
+
+
+
+
+
 
     /// Return the input communication speed.
     ///

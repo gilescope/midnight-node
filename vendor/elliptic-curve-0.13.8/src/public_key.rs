@@ -135,38 +135,38 @@ where
 
 
 
-    /// Parse a [`JwkEcKey`] JSON Web Key (JWK) into a [`PublicKey`].
-    #[cfg(feature = "jwk")]
-    pub fn from_jwk(jwk: &JwkEcKey) -> Result<Self>
-    where
-        C: JwkParameters,
-        AffinePoint<C>: FromEncodedPoint<C> + ToEncodedPoint<C>,
-        FieldBytesSize<C>: ModulusSize,
-    { unreachable!() 
+    
 
-}
 
-    /// Parse a string containing a JSON Web Key (JWK) into a [`PublicKey`].
-    #[cfg(feature = "jwk")]
-    pub fn from_jwk_str(jwk: &str) -> Result<Self>
-    where
-        C: JwkParameters,
-        AffinePoint<C>: FromEncodedPoint<C> + ToEncodedPoint<C>,
-        FieldBytesSize<C>: ModulusSize,
-    { unreachable!() 
 
-}
 
-    /// Serialize this public key as [`JwkEcKey`] JSON Web Key (JWK).
-    #[cfg(feature = "jwk")]
-    pub fn to_jwk(&self) -> JwkEcKey
-    where
-        C: JwkParameters,
-        AffinePoint<C>: FromEncodedPoint<C> + ToEncodedPoint<C>,
-        FieldBytesSize<C>: ModulusSize,
-    { unreachable!() 
 
-}
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
 
     /// Serialize this public key as JSON Web Key (JWK) string.
     #[cfg(feature = "jwk")]

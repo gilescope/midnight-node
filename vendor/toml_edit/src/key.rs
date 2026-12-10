@@ -83,25 +83,25 @@ impl Key {
         self.repr.as_ref()
     }
 
-    /// Returns the default raw representation.
-    #[cfg(feature = "display")]
-    pub fn default_repr(&self) -> Repr { unreachable!() 
-
-
-
-
-}
-
-    /// Returns a raw representation.
-    #[cfg(feature = "display")]
-    pub fn display_repr(&self) -> Cow<'_, str> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+    
+
+
+
+
+
+
+
+
+
 
     /// Returns the surrounding whitespace for the line entry
     pub fn leaf_decor_mut(&mut self) -> &mut Decor {
@@ -298,17 +298,17 @@ impl KeyMut<'_> {
 }
 
 
-    /// Returns the default raw representation.
-    #[cfg(feature = "display")]
-    pub fn default_repr(&self) -> Repr { unreachable!() 
+    
 
-}
 
-    /// Returns a raw representation.
-    #[cfg(feature = "display")]
-    pub fn display_repr(&self) -> Cow<'_, str> { unreachable!() 
 
-}
+
+
+    
+
+
+
+
 
     /// Returns the surrounding whitespace for the line entry
     pub fn leaf_decor_mut(&mut self) -> &mut Decor {

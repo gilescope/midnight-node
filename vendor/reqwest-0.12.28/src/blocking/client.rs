@@ -271,12 +271,12 @@ impl ClientBuilder {
 
 
 
-    /// Only use HTTP/2.
-    #[cfg(feature = "http2")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
-    pub fn http2_prior_knowledge(self) -> ClientBuilder { unreachable!() 
+    
 
-}
+
+
+
+
 
     /// Sets the `SETTINGS_INITIAL_WINDOW_SIZE` option for HTTP2 stream-level flow control.
     ///
@@ -324,112 +324,112 @@ impl ClientBuilder {
 
 }
 
-    /// This requires the optional `http3` feature to be
-    /// enabled.
-    #[cfg(feature = "http3")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "http3")))]
-    pub fn http3_prior_knowledge(self) -> ClientBuilder { unreachable!() 
+    
 
-}
 
-    /// Maximum duration of inactivity to accept before timing out the QUIC connection.
-    ///
-    /// Please see docs in [`TransportConfig`] in [`quinn`].
-    ///
-    /// [`TransportConfig`]: https://docs.rs/quinn/latest/quinn/struct.TransportConfig.html
-    #[cfg(feature = "http3")]
-    #[cfg_attr(docsrs, doc(cfg(all(reqwest_unstable, feature = "http3",))))]
-    pub fn http3_max_idle_timeout(self, value: Duration) -> ClientBuilder { unreachable!() 
 
-}
 
-    /// Maximum number of bytes the peer may transmit without acknowledgement on any one stream
-    /// before becoming blocked.
-    ///
-    /// Please see docs in [`TransportConfig`] in [`quinn`].
-    ///
-    /// [`TransportConfig`]: https://docs.rs/quinn/latest/quinn/struct.TransportConfig.html
-    ///
-    /// # Panics
-    ///
-    /// Panics if the value is over 2^62.
-    #[cfg(feature = "http3")]
-    #[cfg_attr(docsrs, doc(cfg(all(reqwest_unstable, feature = "http3",))))]
-    pub fn http3_stream_receive_window(self, value: u64) -> ClientBuilder { unreachable!() 
 
-}
 
-    /// Maximum number of bytes the peer may transmit across all streams of a connection before
-    /// becoming blocked.
-    ///
-    /// Please see docs in [`TransportConfig`] in [`quinn`].
-    ///
-    /// [`TransportConfig`]: https://docs.rs/quinn/latest/quinn/struct.TransportConfig.html
-    ///
-    /// # Panics
-    ///
-    /// Panics if the value is over 2^62.
-    #[cfg(feature = "http3")]
-    #[cfg_attr(docsrs, doc(cfg(all(reqwest_unstable, feature = "http3",))))]
-    pub fn http3_conn_receive_window(self, value: u64) -> ClientBuilder { unreachable!() 
 
-}
+    
 
-    /// Maximum number of bytes to transmit to a peer without acknowledgment
-    ///
-    /// Please see docs in [`TransportConfig`] in [`quinn`].
-    ///
-    /// [`TransportConfig`]: https://docs.rs/quinn/latest/quinn/struct.TransportConfig.html
-    #[cfg(feature = "http3")]
-    #[cfg_attr(docsrs, doc(cfg(all(reqwest_unstable, feature = "http3",))))]
-    pub fn http3_send_window(self, value: u64) -> ClientBuilder { unreachable!() 
 
-}
 
-    /// Override the default congestion control algorithm to use [BBR]
-    ///
-    /// The current default congestion control algorithm is [CUBIC]. This method overrides the
-    /// default.
-    ///
-    /// [BBR]: https://datatracker.ietf.org/doc/html/draft-ietf-ccwg-bbr
-    /// [CUBIC]: https://datatracker.ietf.org/doc/html/rfc8312
-    #[cfg(feature = "http3")]
-    #[cfg_attr(docsrs, doc(cfg(all(reqwest_unstable, feature = "http3",))))]
-    pub fn http3_congestion_bbr(self) -> ClientBuilder { unreachable!() 
 
-}
 
-    /// Set the maximum HTTP/3 header size this client is willing to accept.
-    ///
-    /// See [header size constraints] section of the specification for details.
-    ///
-    /// [header size constraints]: https://www.rfc-editor.org/rfc/rfc9114.html#name-header-size-constraints
-    ///
-    /// Please see docs in [`Builder`] in [`h3`].
-    ///
-    /// [`Builder`]: https://docs.rs/h3/latest/h3/client/struct.Builder.html#method.max_field_section_size
-    #[cfg(feature = "http3")]
-    #[cfg_attr(docsrs, doc(cfg(all(reqwest_unstable, feature = "http3",))))]
-    pub fn http3_max_field_section_size(self, value: u64) -> ClientBuilder { unreachable!() 
 
-}
 
-    /// Enable whether to send HTTP/3 protocol grease on the connections.
-    ///
-    /// HTTP/3 uses the concept of "grease"
-    ///
-    /// to prevent potential interoperability issues in the future.
-    /// In HTTP/3, the concept of grease is used to ensure that the protocol can evolve
-    /// and accommodate future changes without breaking existing implementations.
-    ///
-    /// Please see docs in [`Builder`] in [`h3`].
-    ///
-    /// [`Builder`]: https://docs.rs/h3/latest/h3/client/struct.Builder.html#method.send_grease
-    #[cfg(feature = "http3")]
-    #[cfg_attr(docsrs, doc(cfg(all(reqwest_unstable, feature = "http3",))))]
-    pub fn http3_send_grease(self, enabled: bool) -> ClientBuilder { unreachable!() 
 
-}
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     // TCP options
 
@@ -504,76 +504,76 @@ impl ClientBuilder {
 
     // TLS options
 
-    /// Add a custom root certificate.
-    ///
-    /// This allows connecting to a server that has a self-signed
-    /// certificate for example. This **does not** replace the existing
-    /// trusted store.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// # use std::fs::File;
-    /// # use std::io::Read;
-    /// # fn build_client() -> Result<(), Box<dyn std::error::Error>> {
-    /// // read a local binary DER encoded certificate
-    /// let der = std::fs::read("my-cert.der")?;
-    ///
-    /// // create a certificate
-    /// let cert = reqwest::Certificate::from_der(&der)?;
-    ///
-    /// // get a client builder
-    /// let client = reqwest::blocking::Client::builder()
-    ///     .add_root_certificate(cert)
-    ///     .build()?;
-    /// # drop(client);
-    /// # Ok(())
-    /// # }
-    /// ```
-    ///
-    /// # Optional
-    ///
-    /// This requires the optional `default-tls`, `native-tls`, or `rustls-tls(-...)`
-    /// feature to be enabled.
-    #[cfg(feature = "__tls")]
-    #[cfg_attr(
-        docsrs,
-        doc(cfg(any(
-            feature = "default-tls",
-            feature = "native-tls",
-            feature = "rustls-tls"
-        )))
-    )]
-    pub fn add_root_certificate(self, cert: Certificate) -> ClientBuilder { unreachable!() 
+    
 
-}
 
-    /// Add a certificate revocation list.
-    ///
-    ///
-    /// # Optional
-    ///
-    /// This requires the `rustls-tls(-...)` Cargo feature enabled.
-    #[cfg(feature = "__rustls")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "rustls-tls")))]
-    pub fn add_crl(self, crl: CertificateRevocationList) -> ClientBuilder { unreachable!() 
 
-}
 
-    /// Add multiple certificate revocation lists.
-    ///
-    ///
-    /// # Optional
-    ///
-    /// This requires the `rustls-tls(-...)` Cargo feature enabled.
-    #[cfg(feature = "__rustls")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "rustls-tls")))]
-    pub fn add_crls(
-        self,
-        crls: impl IntoIterator<Item = CertificateRevocationList>,
-    ) -> ClientBuilder { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Controls the use of built-in system certificates during certificate validation.
     ///
@@ -596,23 +596,23 @@ impl ClientBuilder {
 
 }
 
-    /// Sets whether to load webpki root certs with rustls.
-    ///
-    /// If the feature is enabled, this value is `true` by default.
-    #[cfg(feature = "rustls-tls-webpki-roots-no-provider")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "rustls-tls-webpki-roots-no-provider")))]
-    pub fn tls_built_in_webpki_certs(self, enabled: bool) -> ClientBuilder { unreachable!() 
+    
 
-}
 
-    /// Sets whether to load native root certs with rustls.
-    ///
-    /// If the feature is enabled, this value is `true` by default.
-    #[cfg(feature = "rustls-tls-native-roots-no-provider")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "rustls-tls-native-roots-no-provider")))]
-    pub fn tls_built_in_native_certs(self, enabled: bool) -> ClientBuilder { unreachable!() 
 
-}
+
+
+
+
+
+    
+
+
+
+
+
+
+
 
     /// Sets the identity to be used for client certificate authentication.
     ///
@@ -750,19 +750,19 @@ impl ClientBuilder {
 
 }
 
-    /// Force using the native TLS backend.
-    ///
-    /// Since multiple TLS backends can be optionally enabled, this option will
-    /// force the `native-tls` backend to be used for this `Client`.
-    ///
-    /// # Optional
-    ///
-    /// This requires the optional `native-tls` feature to be enabled.
-    #[cfg(feature = "native-tls")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "native-tls")))]
-    pub fn use_native_tls(self) -> ClientBuilder { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
     /// Force using the Rustls TLS backend.
     ///
@@ -821,19 +821,19 @@ impl ClientBuilder {
 
 }
 
-    /// Enables the [hickory-dns](hickory_resolver) async resolver instead of a default threadpool using `getaddrinfo`.
-    ///
-    /// If the `hickory-dns` feature is turned on, the default option is enabled.
-    ///
-    /// # Optional
-    ///
-    /// This requires the optional `hickory-dns` feature to be enabled
-    #[cfg(feature = "hickory-dns")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "hickory-dns")))]
-    #[deprecated(note = "use `hickory_dns` instead", since = "0.12.0")]
-    pub fn trust_dns(self, enable: bool) -> ClientBuilder { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
     /// Enables the [hickory-dns](hickory_resolver) async resolver instead of a default threadpool using `getaddrinfo`.
     ///

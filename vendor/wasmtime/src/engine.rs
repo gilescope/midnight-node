@@ -216,11 +216,11 @@ impl Engine {
 }
 
 
-    /// Like [`Engine::detect_precompiled`], but performs the detection on a file.
-    #[cfg(feature = "std")]
-    pub fn detect_precompiled_file(path: impl AsRef<Path>) -> Result<Option<Precompiled>> { unreachable!() 
+    
 
-}
+
+
+
 
     /// Returns the target triple which this engine is compiling code for
     /// and/or running code for.
@@ -594,15 +594,15 @@ impl Engine {
 
 }
 
-    /// Produces a blob of bytes by serializing the `engine`'s configuration data to
-    /// be checked, perhaps in a different process, with the `check_compatible`
-    /// method below.
-    ///
-    /// The blob of bytes is inserted into the object file specified to become part
-    /// of the final compiled artifact.
-    pub(crate) fn append_compiler_info(&self, obj: &mut Object<'_>) { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
 
     
 

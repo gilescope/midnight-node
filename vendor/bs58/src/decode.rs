@@ -230,53 +230,53 @@ impl<'a, I: AsRef<[u8]>> DecodeBuilder<'a, I> {
         self
     }
 
-    /// Expect and check checksum using the [Base58Check][] algorithm when
-    /// decoding.
-    ///
-    /// Optional parameter for version byte. If provided, the version byte will
-    /// be used in verification.
-    ///
-    /// [Base58Check]: https://en.bitcoin.it/wiki/Base58Check_encoding
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// assert_eq!(
-    ///     vec![0x2d, 0x31],
-    ///     bs58::decode("PWEu9GGN")
-    ///         .with_check(None)
-    ///         .into_vec()?);
-    /// # Ok::<(), bs58::decode::Error>(())
-    /// ```
-    #[cfg(feature = "check")]
-    pub fn with_check(self, expected_ver: Option<u8>) -> DecodeBuilder<'a, I> { unreachable!() 
+    
 
 
-}
-
-    /// Expect and check checksum using the [CB58][] algorithm when
-    /// decoding.
-    ///
-    /// Optional parameter for version byte. If provided, the version byte will
-    /// be used in verification.
-    ///
-    /// [CB58]: https://support.avax.network/en/articles/4587395-what-is-cb58
-    ///
-    /// # Examples
-    ///
-    /// ```rust
-    /// assert_eq!(
-    ///     vec![0x2d, 0x31],
-    ///     bs58::decode("PWHVMzdR")
-    ///         .as_cb58(None)
-    ///         .into_vec()?);
-    /// # Ok::<(), bs58::decode::Error>(())
-    /// ```
-    #[cfg(feature = "cb58")]
-    pub fn as_cb58(self, expected_ver: Option<u8>) -> DecodeBuilder<'a, I> { unreachable!() 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     /// Decode into a new vector of bytes.
     ///
     /// See the documentation for [`bs58::decode`](crate::decode()) for an

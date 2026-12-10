@@ -1125,33 +1125,33 @@ impl<R: RawRwLockFair, T: ?Sized> ArcRwLockReadGuard<R, T> {
 
 }
 
-    /// Unlocks the `RwLock` using a fair unlock protocol and returns the `Arc` that was held by the [`ArcRwLockReadGuard`].
-    #[inline]
-    pub fn into_arc_fair(s: Self) -> Arc<RwLock<R, T>> { unreachable!() 
+    
 
 
 
 
 
 
-}
 
-    /// Temporarily unlocks the `RwLock` to execute the given function.
-    ///
-    /// This is functionally identical to the `unlocked_fair` method on [`RwLockReadGuard`].
-    #[inline]
-    #[track_caller]
-    pub fn unlocked_fair<F, U>(s: &mut Self, f: F) -> U
-    where
-        F: FnOnce() -> U,
-    { unreachable!() 
+
+
+
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
     /// Temporarily yields the `RwLock` to a waiting thread if there is one.
     ///
@@ -1450,33 +1450,33 @@ impl<R: RawRwLockFair, T: ?Sized> ArcRwLockWriteGuard<R, T> {
 
 }
 
-    /// Unlocks the `RwLock` using a fair unlock protocol and returns the `Arc` that was held by the [`ArcRwLockWriteGuard`].
-    #[inline]
-    pub fn into_arc_fair(s: Self) -> Arc<RwLock<R, T>> { unreachable!() 
+    
 
 
 
 
 
 
-}
 
-    /// Temporarily unlocks the `RwLock` to execute the given function.
-    ///
-    /// This is functionally equivalent to the `unlocked_fair` method on [`RwLockWriteGuard`].
-    #[inline]
-    #[track_caller]
-    pub fn unlocked_fair<F, U>(s: &mut Self, f: F) -> U
-    where
-        F: FnOnce() -> U,
-    { unreachable!() 
+
+
+
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
     /// Temporarily yields the `RwLock` to a waiting thread if there is one.
     ///
@@ -1727,33 +1727,33 @@ impl<R: RawRwLockUpgradeFair, T: ?Sized> ArcRwLockUpgradableReadGuard<R, T> {
 
 }
 
-    /// Unlocks the `RwLock` using a fair unlock protocol and returns the `Arc` that was held by the [`ArcRwLockUpgradableReadGuard`].
-    #[inline]
-    pub fn into_arc_fair(s: Self) -> Arc<RwLock<R, T>> { unreachable!() 
+    
 
 
 
 
 
 
-}
 
-    /// Temporarily unlocks the `RwLock` to execute the given function.
-    ///
-    /// This is functionally equivalent to the `unlocked_fair` method on [`RwLockUpgradableReadGuard`].
-    #[inline]
-    #[track_caller]
-    pub fn unlocked_fair<F, U>(s: &mut Self, f: F) -> U
-    where
-        F: FnOnce() -> U,
-    { unreachable!() 
+
+
+
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
     /// Temporarily yields the `RwLock` to a waiting thread if there is one.
     ///

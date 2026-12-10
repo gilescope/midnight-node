@@ -43,13 +43,13 @@ pub trait ProcessedSerdeObject: GroupEncoding {
     fn write<W: io::Write>(&self, writer: &mut W, format: SerdeFormat) -> io::Result<()>;
 }
 
-/// Byte length of an affine curve element according to `format`.
-pub fn byte_length<T: ProcessedSerdeObject>(format: SerdeFormat) -> usize { unreachable!() 
 
 
 
 
-}
+
+
+
 
 
 

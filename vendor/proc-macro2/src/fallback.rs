@@ -324,11 +324,11 @@ thread_local! {
     });
 }
 
-#[cfg(span_locations)]
-pub(crate) fn invalidate_current_thread_spans() { unreachable!() 
 
 
-}
+
+
+
 
 #[cfg(all(span_locations, not(fuzzing)))]
 struct FileInfo {

@@ -7,7 +7,7 @@ use super::radix::RadixPowerOfTen;
 use super::endian::LittleEndian;
 use crate::arithmetic::diff_usize;
 
-type BigDigitVec<R> = super::digitvec::DigitVec<R, LittleEndian>;
+
 
 /// The cases resulting from applying (lhs += rhs * offset)
 ///

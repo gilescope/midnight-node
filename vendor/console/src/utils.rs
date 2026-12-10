@@ -318,14 +318,14 @@ impl Style {
         self
     }
 
-    /// Specifies that style is applying to something being written on stdout.
-    ///
-    /// This is the default behaviour.
-    #[inline]
-    pub const fn for_stdout(mut self) -> Self {
-        self.for_stderr = false;
-        self
-    }
+    
+
+
+
+
+
+
+
 
     /// Sets a foreground color.
     #[inline]
@@ -384,10 +384,10 @@ impl Style {
     pub const fn color256(self, color: u8) -> Self {
         self.fg(Color::Color256(color))
     }
-    #[inline]
-    pub const fn true_color(self, r: u8, g: u8, b: u8) -> Self {
-        self.fg(Color::TrueColor(r, g, b))
-    }
+    
+
+
+
 
     #[inline]
     pub const fn bright(mut self) -> Self {
@@ -427,14 +427,14 @@ impl Style {
     pub const fn on_white(self) -> Self {
         self.bg(Color::White)
     }
-    #[inline]
-    pub const fn on_color256(self, color: u8) -> Self {
-        self.bg(Color::Color256(color))
-    }
-    #[inline]
-    pub const fn on_true_color(self, r: u8, g: u8, b: u8) -> Self {
-        self.bg(Color::TrueColor(r, g, b))
-    }
+    
+
+
+
+    
+
+
+
 
     #[inline]
     pub const fn on_bright(mut self) -> Self {
@@ -462,10 +462,10 @@ impl Style {
     pub const fn blink(self) -> Self {
         self.attr(Attribute::Blink)
     }
-    #[inline]
-    pub const fn blink_fast(self) -> Self {
-        self.attr(Attribute::BlinkFast)
-    }
+    
+
+
+
     #[inline]
     pub const fn reverse(self) -> Self {
         self.attr(Attribute::Reverse)
@@ -510,14 +510,14 @@ pub struct StyledObject<D> {
 impl<D> StyledObject<D> {
 
 
-    /// Specifies that style is applying to something being written on stdout
-    ///
-    /// This is the default
-    #[inline]
-    pub const fn for_stdout(mut self) -> StyledObject<D> {
-        self.style = self.style.for_stdout();
-        self
-    }
+    
+
+
+
+
+
+
+
 
     /// Sets a foreground color.
     #[inline]
@@ -576,10 +576,10 @@ impl<D> StyledObject<D> {
     pub const fn color256(self, color: u8) -> StyledObject<D> {
         self.fg(Color::Color256(color))
     }
-    #[inline]
-    pub const fn true_color(self, r: u8, g: u8, b: u8) -> StyledObject<D> {
-        self.fg(Color::TrueColor(r, g, b))
-    }
+    
+
+
+
 
     #[inline]
     pub const fn bright(mut self) -> StyledObject<D> {
@@ -619,14 +619,14 @@ impl<D> StyledObject<D> {
     pub const fn on_white(self) -> StyledObject<D> {
         self.bg(Color::White)
     }
-    #[inline]
-    pub const fn on_color256(self, color: u8) -> StyledObject<D> {
-        self.bg(Color::Color256(color))
-    }
-    #[inline]
-    pub const fn on_true_color(self, r: u8, g: u8, b: u8) -> StyledObject<D> {
-        self.bg(Color::TrueColor(r, g, b))
-    }
+    
+
+
+
+    
+
+
+
 
     #[inline]
     pub const fn on_bright(mut self) -> StyledObject<D> {
@@ -654,10 +654,10 @@ impl<D> StyledObject<D> {
     pub const fn blink(self) -> StyledObject<D> {
         self.attr(Attribute::Blink)
     }
-    #[inline]
-    pub const fn blink_fast(self) -> StyledObject<D> {
-        self.attr(Attribute::BlinkFast)
-    }
+    
+
+
+
     #[inline]
     pub const fn reverse(self) -> StyledObject<D> {
         self.attr(Attribute::Reverse)
@@ -766,8 +766,6 @@ impl fmt::Display for Emoji<'_, '_> {
 }
 
 
-#[cfg(feature = "ansi-parsing")]
-pub(crate) fn char_width(c: char) -> usize { unreachable!() 
 
 
 
@@ -778,12 +776,14 @@ pub(crate) fn char_width(c: char) -> usize { unreachable!()
 
 
 
-}
 
-#[cfg(not(feature = "ansi-parsing"))]
-pub(crate) fn char_width(_c: char) -> usize { unreachable!() 
 
-}
+
+
+
+
+
+
 
 /// Truncates a string to a certain number of characters.
 ///

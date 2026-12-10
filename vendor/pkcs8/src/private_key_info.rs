@@ -171,21 +171,21 @@ where
 
 
 
-    /// Encrypt this private key using a symmetric encryption key derived from the provided password
-    /// and [`pbes2::Parameters`].
-    ///
-    /// # Errors
-    /// - Propagates errors from calling [`Encode::to_der`] on `Self`.
-    /// - Returns errors in the event encryption failed.
-    #[cfg(feature = "encryption")]
-    pub fn encrypt_with_params(
-        &self,
-        pbes2_params: pbes2::Parameters,
-        password: impl AsRef<[u8]>,
-    ) -> Result<SecretDocument> { unreachable!() 
+    
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<'a, Params, Key, PubKey> PrivateKeyInfo<Params, Key, PubKey>

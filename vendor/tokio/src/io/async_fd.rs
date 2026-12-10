@@ -1103,14 +1103,14 @@ impl<'a, Inner: AsRawFd> AsyncFdReadyGuard<'a, Inner> {
         }
     }
 
-    /// This method should be invoked when you intentionally want to keep the
-    /// ready flag asserted.
-    ///
-    /// While this function is itself a no-op, it satisfies the `#[must_use]`
-    /// constraint on the [`AsyncFdReadyGuard`] type.
-    pub fn retain_ready(&mut self) {
-        // no-op
-    }
+    
+
+
+
+
+
+
+
 
     /// Get the [`Ready`] value associated with this guard.
     ///
@@ -1331,14 +1331,14 @@ impl<'a, Inner: AsRawFd> AsyncFdReadyMutGuard<'a, Inner> {
         }
     }
 
-    /// This method should be invoked when you intentionally want to keep the
-    /// ready flag asserted.
-    ///
-    /// While this function is itself a no-op, it satisfies the `#[must_use]`
-    /// constraint on the [`AsyncFdReadyGuard`] type.
-    pub fn retain_ready(&mut self) {
-        // no-op
-    }
+    
+
+
+
+
+
+
+
 
     /// Get the [`Ready`] value associated with this guard.
     ///

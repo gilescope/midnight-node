@@ -8,10 +8,10 @@ use subtle::{Choice, ConstantTimeEq, ConstantTimeGreater, ConstantTimeLess};
 impl Limb {
 
 
-    /// Performs an equality check in variable-time.
-    pub const fn eq_vartime(&self, other: &Self) -> bool {
-        self.0 == other.0
-    }
+    
+
+
+
 
     /// Return `b` if `c` is truthy, otherwise return `a`.
     #[inline]

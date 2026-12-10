@@ -905,9 +905,9 @@ impl<'a> ToTokens for InPlaceImplGenerics<'a> {
 
 #[cfg(feature = "deserialize_in_place")]
 impl<'a> DeImplGenerics<'a> {
-    fn in_place(self) -> InPlaceImplGenerics<'a> { unreachable!() 
+    
 
-}
+
 }
 
 struct DeTypeGenerics<'a>(&'a Parameters);
@@ -957,9 +957,9 @@ impl<'a> ToTokens for InPlaceTypeGenerics<'a> {
 
 #[cfg(feature = "deserialize_in_place")]
 impl<'a> DeTypeGenerics<'a> {
-    fn in_place(self) -> InPlaceTypeGenerics<'a> { unreachable!() 
+    
 
-}
+
 }
 
 #[cfg(feature = "deserialize_in_place")]

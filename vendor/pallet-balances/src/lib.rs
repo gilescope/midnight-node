@@ -945,19 +945,19 @@ pub mod pallet {
 
 
 
-		/// Returns `true` when `who` has some providers or `insecure_zero_ed` feature is disabled.
-		/// Returns `false` otherwise.
-		#[cfg(not(feature = "insecure_zero_ed"))]
-		fn have_providers_or_no_zero_ed(_: &T::AccountId) -> bool { unreachable!() 
+		
 
-}
 
-		/// Returns `true` when `who` has some providers or `insecure_zero_ed` feature is disabled.
-		/// Returns `false` otherwise.
-		#[cfg(feature = "insecure_zero_ed")]
-		fn have_providers_or_no_zero_ed(who: &T::AccountId) -> bool { unreachable!() 
 
-}
+
+
+
+		
+
+
+
+
+
 
 
 

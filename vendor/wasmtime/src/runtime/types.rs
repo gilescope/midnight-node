@@ -127,8 +127,8 @@ impl ValType {
     /// The `externref` type, aka `(ref null extern)`.
     pub const EXTERNREF: Self = ValType::Ref(RefType::EXTERNREF);
 
-    /// The `nullexternref` type, aka `(ref null noextern)`.
-    pub const NULLEXTERNREF: Self = ValType::Ref(RefType::NULLEXTERNREF);
+    
+
 
     /// The `funcref` type, aka `(ref null func)`.
     pub const FUNCREF: Self = ValType::Ref(RefType::FUNCREF);
@@ -136,32 +136,32 @@ impl ValType {
     /// The `nullfuncref` type, aka `(ref null nofunc)`.
     pub const NULLFUNCREF: Self = ValType::Ref(RefType::NULLFUNCREF);
 
-    /// The `anyref` type, aka `(ref null any)`.
-    pub const ANYREF: Self = ValType::Ref(RefType::ANYREF);
+    
 
-    /// The `eqref` type, aka `(ref null eq)`.
-    pub const EQREF: Self = ValType::Ref(RefType::EQREF);
 
-    /// The `i31ref` type, aka `(ref null i31)`.
-    pub const I31REF: Self = ValType::Ref(RefType::I31REF);
+    
 
-    /// The `arrayref` type, aka `(ref null array)`.
-    pub const ARRAYREF: Self = ValType::Ref(RefType::ARRAYREF);
 
-    /// The `structref` type, aka `(ref null struct)`.
-    pub const STRUCTREF: Self = ValType::Ref(RefType::STRUCTREF);
+    
+
+
+    
+
+
+    
+
 
     /// The `nullref` type, aka `(ref null none)`.
     pub const NULLREF: Self = ValType::Ref(RefType::NULLREF);
 
-    /// The `contref` type, aka `(ref null cont)`.
-    pub const CONTREF: Self = ValType::Ref(RefType::CONTREF);
+    
 
-    /// The `nullcontref` type, aka. `(ref null nocont)`.
-    pub const NULLCONTREF: Self = ValType::Ref(RefType::NULLCONTREF);
 
-    /// The `exnref` type, aka `(ref null exn)`.
-    pub const EXNREF: Self = ValType::Ref(RefType::EXNREF);
+    
+
+
+    
+
 
     /// The `nullexnref` type, aka `(ref null noexn)`.
     pub const NULLEXNREF: Self = ValType::Ref(RefType::NULLEXNREF);
@@ -321,11 +321,11 @@ impl RefType {
         heap_type: HeapType::Extern,
     };
 
-    /// The `nullexternref` type, aka `(ref null noextern)`.
-    pub const NULLEXTERNREF: Self = RefType {
-        is_nullable: true,
-        heap_type: HeapType::NoExtern,
-    };
+    
+
+
+
+
 
     /// The `funcref` type, aka `(ref null func)`.
     pub const FUNCREF: Self = RefType {
@@ -339,35 +339,35 @@ impl RefType {
         heap_type: HeapType::NoFunc,
     };
 
-    /// The `anyref` type, aka `(ref null any)`.
-    pub const ANYREF: Self = RefType {
-        is_nullable: true,
-        heap_type: HeapType::Any,
-    };
+    
 
-    /// The `eqref` type, aka `(ref null eq)`.
-    pub const EQREF: Self = RefType {
-        is_nullable: true,
-        heap_type: HeapType::Eq,
-    };
 
-    /// The `i31ref` type, aka `(ref null i31)`.
-    pub const I31REF: Self = RefType {
-        is_nullable: true,
-        heap_type: HeapType::I31,
-    };
 
-    /// The `arrayref` type, aka `(ref null array)`.
-    pub const ARRAYREF: Self = RefType {
-        is_nullable: true,
-        heap_type: HeapType::Array,
-    };
 
-    /// The `structref` type, aka `(ref null struct)`.
-    pub const STRUCTREF: Self = RefType {
-        is_nullable: true,
-        heap_type: HeapType::Struct,
-    };
+
+    
+
+
+
+
+
+    
+
+
+
+
+
+    
+
+
+
+
+
+    
+
+
+
+
 
     /// The `nullref` type, aka `(ref null none)`.
     pub const NULLREF: Self = RefType {
@@ -375,23 +375,23 @@ impl RefType {
         heap_type: HeapType::None,
     };
 
-    /// The `contref` type, aka `(ref null cont)`.
-    pub const CONTREF: Self = RefType {
-        is_nullable: true,
-        heap_type: HeapType::Cont,
-    };
+    
 
-    /// The `nullcontref` type, aka `(ref null nocont)`.
-    pub const NULLCONTREF: Self = RefType {
-        is_nullable: true,
-        heap_type: HeapType::NoCont,
-    };
 
-    /// The `exnref` type, aka `(ref null exn)`.
-    pub const EXNREF: Self = RefType {
-        is_nullable: true,
-        heap_type: HeapType::Exn,
-    };
+
+
+
+    
+
+
+
+
+
+    
+
+
+
+
 
     /// The `nullexnref` type, aka `(ref null noexn)`.
     pub const NULLEXNREF: Self = RefType {

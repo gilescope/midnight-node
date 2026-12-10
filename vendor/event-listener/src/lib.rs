@@ -475,49 +475,49 @@ impl<T> Event<T> {
         inner
     }
 
-    /// Get the number of listeners currently listening to this [`Event`].
-    ///
-    /// This call returns the number of [`EventListener`]s that are currently listening to
-    /// this event. It does this by acquiring the internal event lock and reading the listener
-    /// count. Therefore it is only available for `std`-enabled platforms.
-    ///
-    /// # Caveats
-    ///
-    /// This function returns just a snapshot of the number of listeners at this point in time.
-    /// Due to the nature of multi-threaded CPUs, it is possible that this number will be
-    /// inaccurate by the time that this function returns.
-    ///
-    /// It is possible for the actual number to change at any point. Therefore, the number should
-    /// only ever be used as a hint.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use event_listener::Event;
-    ///
-    /// let event = Event::new();
-    ///
-    /// assert_eq!(event.total_listeners(), 0);
-    ///
-    /// let listener1 = event.listen();
-    /// assert_eq!(event.total_listeners(), 1);
-    ///
-    /// let listener2 = event.listen();
-    /// assert_eq!(event.total_listeners(), 2);
-    ///
-    /// drop(listener1);
-    /// drop(listener2);
-    /// assert_eq!(event.total_listeners(), 0);
-    /// ```
-    #[cfg(feature = "std")]
-    #[inline]
-    pub fn total_listeners(&self) -> usize { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl Event<()> {

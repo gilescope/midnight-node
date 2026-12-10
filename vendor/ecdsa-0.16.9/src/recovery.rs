@@ -89,58 +89,7 @@ impl RecoveryId {
 
 #[cfg(feature = "verifying")]
 impl RecoveryId {
-    /// Given a public key, message, and signature, use trial recovery
-    /// to determine if a suitable recovery ID exists, or return an error
-    /// otherwise.
-    pub fn trial_recovery_from_msg<C>(
-        verifying_key: &VerifyingKey<C>,
-        msg: &[u8],
-        signature: &Signature<C>,
-    ) -> Result<Self>
-    where
-        C: DigestPrimitive + PrimeCurve + CurveArithmetic,
-        AffinePoint<C>:
-            DecompressPoint<C> + FromEncodedPoint<C> + ToEncodedPoint<C> + VerifyPrimitive<C>,
-        FieldBytesSize<C>: sec1::ModulusSize,
-        SignatureSize<C>: ArrayLength<u8>,
-    { unreachable!() 
-
-}
-
-    /// Given a public key, message digest, and signature, use trial recovery
-    /// to determine if a suitable recovery ID exists, or return an error
-    /// otherwise.
-    pub fn trial_recovery_from_digest<C, D>(
-        verifying_key: &VerifyingKey<C>,
-        digest: D,
-        signature: &Signature<C>,
-    ) -> Result<Self>
-    where
-        C: PrimeCurve + CurveArithmetic,
-        D: Digest,
-        AffinePoint<C>:
-            DecompressPoint<C> + FromEncodedPoint<C> + ToEncodedPoint<C> + VerifyPrimitive<C>,
-        FieldBytesSize<C>: sec1::ModulusSize,
-        SignatureSize<C>: ArrayLength<u8>,
-    { unreachable!() 
-
-}
-
-    /// Given a public key, message digest, and signature, use trial recovery
-    /// to determine if a suitable recovery ID exists, or return an error
-    /// otherwise.
-    pub fn trial_recovery_from_prehash<C>(
-        verifying_key: &VerifyingKey<C>,
-        prehash: &[u8],
-        signature: &Signature<C>,
-    ) -> Result<Self>
-    where
-        C: PrimeCurve + CurveArithmetic,
-        AffinePoint<C>:
-            DecompressPoint<C> + FromEncodedPoint<C> + ToEncodedPoint<C> + VerifyPrimitive<C>,
-        FieldBytesSize<C>: sec1::ModulusSize,
-        SignatureSize<C>: ArrayLength<u8>,
-    { unreachable!() 
+    
 
 
 
@@ -152,7 +101,58 @@ impl RecoveryId {
 
 
 
-}
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl TryFrom<u8> for RecoveryId {
@@ -194,11 +194,11 @@ where
 
 }
 
-    /// Sign the given message, hashing it with the curve's default digest
-    /// function, and returning a signature and recovery ID.
-    pub fn sign_recoverable(&self, msg: &[u8]) -> Result<(Signature<C>, RecoveryId)> { unreachable!() 
+    
 
-}
+
+
+
 }
 
 #[cfg(feature = "signing")]
@@ -247,20 +247,20 @@ where
     FieldBytesSize<C>: sec1::ModulusSize,
     SignatureSize<C>: ArrayLength<u8>,
 {
-    /// Recover a [`VerifyingKey`] from the given message, signature, and
-    /// [`RecoveryId`].
-    ///
-    /// The message is first hashed using this curve's [`DigestPrimitive`].
-    pub fn recover_from_msg(
-        msg: &[u8],
-        signature: &Signature<C>,
-        recovery_id: RecoveryId,
-    ) -> Result<Self>
-    where
-        C: DigestPrimitive,
-    { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Recover a [`VerifyingKey`] from the given message [`Digest`],
     /// signature, and [`RecoveryId`].
@@ -275,14 +275,7 @@ where
 
 }
 
-    /// Recover a [`VerifyingKey`] from the given `prehash` of a message, the
-    /// signature over that prehashed message, and a [`RecoveryId`].
-    #[allow(non_snake_case)]
-    pub fn recover_from_prehash(
-        prehash: &[u8],
-        signature: &Signature<C>,
-        recovery_id: RecoveryId,
-    ) -> Result<Self> { unreachable!() 
+    
 
 
 
@@ -313,7 +306,14 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

@@ -89,25 +89,25 @@ impl DirEntry {
 
 
 
-    #[cfg(windows)]
-    fn metadata_internal(&self) -> Result<fs::Metadata> {
-        if self.follow_link {
-            fs::metadata(&self.path)
-        } else {
-            Ok(self.metadata.clone())
-        }
-        .map_err(|err| Error::from_entry(self, err))
-    }
+    
 
-    #[cfg(not(windows))]
-    fn metadata_internal(&self) -> Result<fs::Metadata> {
-        if self.follow_link {
-            fs::metadata(&self.path)
-        } else {
-            fs::symlink_metadata(&self.path)
-        }
-        .map_err(|err| Error::from_entry(self, err))
-    }
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
 
     /// Return the file type for the file that this entry points to.
     ///

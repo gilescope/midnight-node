@@ -175,10 +175,10 @@ impl<F: Field> Assignment<F> for Assembly<F> {
 }
 }
 
-/// Compute the minimal `k` to compute a circuit.
-pub fn k_from_circuit<F: Ord + Field + FromUniformBytes<64>, C: Circuit<F>>(circuit: &C) -> u32 { unreachable!() 
 
-}
+
+
+
 
 /// Generates a `VerifyingKey` from a `Circuit` instance.
 ///

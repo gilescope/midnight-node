@@ -560,23 +560,23 @@ where
 
 }
 
-    /// Parse a signature from fixed-with bytes.
-    pub fn from_bytes_with_digest<D>(bytes: &SignatureBytes<C>) -> Result<Self>
-    where
-        D: AssociatedOid + Digest,
-        SignatureSize<C>: ArrayLength<u8>,
-    { unreachable!() 
+    
 
-}
 
-    /// Parse a signature from a byte slice.
-    pub fn from_slice_with_digest<D>(slice: &[u8]) -> Result<Self>
-    where
-        D: AssociatedOid + Digest,
-        SignatureSize<C>: ArrayLength<u8>,
-    { unreachable!() 
 
-}
+
+
+
+
+
+    
+
+
+
+
+
+
+
 
     /// Get the fixed-width ECDSA signature.
     pub fn signature(&self) -> &Signature<C> { unreachable!() 

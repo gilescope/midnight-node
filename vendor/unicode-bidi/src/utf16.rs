@@ -57,23 +57,23 @@ impl<'text> InitialInfo<'text> {
 
 }
 
-    /// Find the paragraphs and BidiClasses in a string of text, with a custom [`BidiDataSource`]
-    /// for Bidi data. If you just wish to use the hardcoded Bidi data, please use [`InitialInfo::new()`]
-    /// instead (enabled with tbe default `hardcoded-data` Cargo feature)
-    ///
-    /// <http://www.unicode.org/reports/tr9/#The_Paragraph_Level>
-    ///
-    /// Also sets the class for each First Strong Isolate initiator (FSI) to LRI or RLI if a strong
-    /// character is found before the matching PDI.  If no strong character is found, the class will
-    /// remain FSI, and it's up to later stages to treat these as LRI when needed.
-    #[cfg_attr(feature = "flame_it", flamer::flame)]
-    pub fn new_with_data_source<'a, D: BidiDataSource>(
-        data_source: &D,
-        text: &'a [u16],
-        default_para_level: Option<Level>,
-    ) -> InitialInfo<'a> { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Extended version of InitialInfo (not public API).
@@ -89,21 +89,7 @@ struct InitialInfoExt<'text> {
 }
 
 impl<'text> InitialInfoExt<'text> {
-    /// Find the paragraphs and BidiClasses in a string of text, with a custom [`BidiDataSource`]
-    /// for Bidi data. If you just wish to use the hardcoded Bidi data, please use [`InitialInfo::new()`]
-    /// instead (enabled with tbe default `hardcoded-data` Cargo feature)
-    ///
-    /// <http://www.unicode.org/reports/tr9/#The_Paragraph_Level>
-    ///
-    /// Also sets the class for each First Strong Isolate initiator (FSI) to LRI or RLI if a strong
-    /// character is found before the matching PDI.  If no strong character is found, the class will
-    /// remain FSI, and it's up to later stages to treat these as LRI when needed.
-    #[cfg_attr(feature = "flame_it", flamer::flame)]
-    pub fn new_with_data_source<'a, D: BidiDataSource>(
-        data_source: &D,
-        text: &'a [u16],
-        default_para_level: Option<Level>,
-    ) -> InitialInfoExt<'a> { unreachable!() 
+    
 
 
 
@@ -121,7 +107,21 @@ impl<'text> InitialInfoExt<'text> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Bidi information of the text (UTF-16 version).
@@ -165,20 +165,7 @@ impl<'text> BidiInfo<'text> {
 
 }
 
-    /// Split the text into paragraphs and determine the bidi embedding levels for each paragraph, with a custom [`BidiDataSource`]
-    /// for Bidi data. If you just wish to use the hardcoded Bidi data, please use [`BidiInfo::new()`]
-    /// instead (enabled with tbe default `hardcoded-data` Cargo feature).
-    ///
-    /// TODO: In early steps, check for special cases that allow later steps to be skipped. like
-    /// text that is entirely LTR.  See the `nsBidi` class from Gecko for comparison.
-    ///
-    /// TODO: Support auto-RTL base direction
-    #[cfg_attr(feature = "flame_it", flamer::flame)]
-    pub fn new_with_data_source<'a, D: BidiDataSource>(
-        data_source: &D,
-        text: &'a [u16],
-        default_para_level: Option<Level>,
-    ) -> BidiInfo<'a> { unreachable!() 
+    
 
 
 
@@ -207,7 +194,20 @@ impl<'text> BidiInfo<'text> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Produce the levels for this paragraph as needed for reordering, one level per *byte*
     /// in the paragraph. The returned vector includes bytes that are not included
@@ -393,18 +393,7 @@ impl<'text> ParagraphBidiInfo<'text> {
 
 }
 
-    /// Determine the bidi embedding level, with a custom [`BidiDataSource`]
-    /// for Bidi data. If you just wish to use the hardcoded Bidi data, please use [`BidiInfo::new()`]
-    /// instead (enabled with tbe default `hardcoded-data` Cargo feature).
-    ///
-    /// (This is the single-paragraph equivalent of BidiInfo::new_with_data_source,
-    /// and should be kept in sync with it.
-    #[cfg_attr(feature = "flame_it", flamer::flame)]
-    pub fn new_with_data_source<'a, D: BidiDataSource>(
-        data_source: &D,
-        text: &'a [u16],
-        default_para_level: Option<Level>,
-    ) -> ParagraphBidiInfo<'a> { unreachable!() 
+    
 
 
 
@@ -439,7 +428,18 @@ impl<'text> ParagraphBidiInfo<'text> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Produce the levels for this paragraph as needed for reordering, one level per *code unit*
     /// in the paragraph. The returned vector includes code units that are not included

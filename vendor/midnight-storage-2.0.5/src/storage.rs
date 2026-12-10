@@ -40,8 +40,8 @@ use std::sync::Arc;
 
 pub use storage_core::storage::*;
 
-/// Storage backed by an in-memory hash map, indexed by SHA256 hashes
-pub type InMemoryStorage = Storage<InMemoryDB<Sha256>>;
+
+
 
 /// A map from key hashes to values
 #[derive(Storable)]

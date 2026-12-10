@@ -73,25 +73,25 @@ impl<R: RadixType, E: Endianness> DigitVec<R, E> {
 
 
 
-    #[cfg(rustc_1_75)]
-    pub fn iter_le(&self) -> impl LeBigDigitIterator<'_, &R::Base> {
-        E::iter_slice(&self.digits[..])
-    }
+    
 
-    #[cfg(not(rustc_1_75))]
-    pub fn iter_le(&self) -> LittleEndianBigDigitIter<'_, &R::Base> { unreachable!() 
 
-}
 
-    #[cfg(rustc_1_75)]
-    pub fn iter_le_mut(&mut self) -> impl LeBigDigitIterator<'_, &mut R::Base> {
-        E::iter_slice_mut(&mut self.digits[..])
-    }
 
-    #[cfg(not(rustc_1_75))]
-    pub fn iter_le_mut(&mut self) -> LittleEndianBigDigitIter<'_, &mut R::Base> { unreachable!() 
+    
 
-}
+
+
+
+    
+
+
+
+
+    
+
+
+
 }
 
 impl<R: RadixPowerOfTen, E: Endianness> DigitVec<R, E> {
@@ -300,20 +300,20 @@ impl DigitVec<RADIX_10_u8, LittleEndian> {
 
 }
 
-#[cfg(rustc_1_50)]
-#[allow(clippy::incompatible_msrv)]
-#[allow(dead_code)]
-fn fill_slice_with_zero<D: Zero + Clone>(s: &mut [D]) { unreachable!() 
-
-}
-
-#[cfg(not(rustc_1_50))]
-#[allow(dead_code)]
-fn fill_slice_with_zero<D: Zero + Clone>(s: &mut [D]) { unreachable!() 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// Immutable slice of digits
@@ -355,15 +355,15 @@ impl<'a, R: RadixType, E: Endianness> DigitSlice<'a, R, E> {
 
 
 
-    #[cfg(rustc_1_75)]
-    pub fn iter_le(&self) -> impl LeBigDigitIterator<'_, &R::Base> {
-        E::iter_slice(self.digits)
-    }
+    
 
-    #[cfg(not(rustc_1_75))]
-    pub fn iter_le(&self) -> LittleEndianBigDigitIter<'_, &R::Base> { unreachable!() 
 
-}
+
+
+    
+
+
+
 }
 
 #[allow(dead_code)]
@@ -413,25 +413,25 @@ impl<'a, R: RadixType, E: Endianness> DigitSliceMut<'a, R, E> {
 
 
 
-    #[cfg(rustc_1_75)]
-    pub fn iter_le(&self) -> impl LeBigDigitIterator<'_, &R::Base> {
-        E::iter_slice(self.digits)
-    }
+    
 
-    #[cfg(not(rustc_1_75))]
-    pub fn iter_le(&self) -> LittleEndianBigDigitIter<'_, &R::Base> { unreachable!() 
 
-}
 
-    #[cfg(rustc_1_75)]
-    pub fn iter_le_mut(&mut self) -> impl LeBigDigitIterator<'_, &mut R::Base> {
-        E::iter_slice_mut(self.digits)
-    }
 
-    #[cfg(not(rustc_1_75))]
-    pub fn iter_le_mut(&mut self) -> LittleEndianBigDigitIter<'_, &mut R::Base> { unreachable!() 
+    
 
-}
+
+
+
+    
+
+
+
+
+    
+
+
+
 }
 
 #[allow(dead_code)]

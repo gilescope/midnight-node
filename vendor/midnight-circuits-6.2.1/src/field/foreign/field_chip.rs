@@ -232,18 +232,6 @@ where
     P::NB_LIMBS as usize + max(P::NB_LIMBS as usize, 1 + P::moduli().len())
 }
 
-/// Creates a vector of upper-bounds (one per limb), specifiying the maximum
-/// size (log2) that each limb should take for the emulated field element to be
-/// considered well-formed.
-/// All such bounds will be equal to the base, except possibly the bound for
-/// the most significant limb, which may be smaller in order to guarantee that
-/// 0 has a unique representation.
-pub fn well_formed_log2_bounds<F, K, P>() -> Vec<u32>
-where
-    F: PrimeField,
-    K: PrimeField,
-    P: FieldEmulationParams<F, K>,
-{ unreachable!() 
 
 
 
@@ -253,7 +241,19 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Foreign Field Chip configuration.
 // - q_mul is the se to enable the emulated multiplication gate.

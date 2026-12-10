@@ -342,17 +342,7 @@ impl<'a> CCtx<'a> {
 
 
 
-    /// Wraps the `ZSTD_initCStream_usingDict()` function.
-    #[cfg(feature = "experimental")]
-    #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-    #[deprecated(
-        note = "Use reset, set_parameter, and load_dictionary instead."
-    )]
-    pub fn init_using_dict(
-        &mut self,
-        dict: &[u8],
-        compression_level: CompressionLevel,
-    ) -> SafeResult { unreachable!() 
+    
 
 
 
@@ -365,7 +355,17 @@ impl<'a> CCtx<'a> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
     
 
@@ -948,11 +948,7 @@ impl<'a> DCtx<'a> {
         self.2.record(parse_code(code))
     }
 
-    /// Wraps the `ZSTD_initDStream_usingDict()` function.
-    #[cfg(feature = "experimental")]
-    #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-    #[deprecated(note = "Use reset and load_dictionary instead.")]
-    pub fn init_using_dict(&mut self, dict: &[u8]) -> SafeResult { unreachable!() 
+    
 
 
 
@@ -963,7 +959,11 @@ impl<'a> DCtx<'a> {
 
 
 
-}
+
+
+
+
+
 
     
 
@@ -1282,32 +1282,22 @@ impl CDict<'static> {
 }
 
 impl<'a> CDict<'a> {
-    /// Prepare a dictionary to compress data, referencing `dict_buffer`.
-    ///
-    /// # Panics
-    ///
-    /// If loading this dictionary failed. See [`CDict::try_create_by_reference`].
-    #[cfg(feature = "experimental")]
-    #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-    pub fn create_by_reference(
-        dict_buffer: &'a [u8],
-        compression_level: CompressionLevel,
-    ) -> Self { unreachable!() 
+    
 
 
-}
 
-    /// Prepare a dictionary to compress data, referencing `dict_buffer`.
-    ///
-    /// Returns `None` if zstd could not load the dictionary, for instance
-    /// because it starts with the dictionary magic number but its header is
-    /// corrupt.
-    #[cfg(feature = "experimental")]
-    #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-    pub fn try_create_by_reference(
-        dict_buffer: &'a [u8],
-        compression_level: CompressionLevel,
-    ) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+    
 
 
 
@@ -1325,7 +1315,17 @@ impl<'a> CDict<'a> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
 
 }
@@ -1355,28 +1355,21 @@ impl DDict<'static> {
 
 impl<'a> DDict<'a> {
 
-    /// Wraps the `ZSTD_createDDict_byReference()` function.
-    ///
-    /// The dictionary will keep referencing `dict_buffer`.
-    ///
-    /// # Panics
-    ///
-    /// If loading this dictionary failed. See [`DDict::try_create_by_reference`].
-    #[cfg(feature = "experimental")]
-    #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-    pub fn create_by_reference(dict_buffer: &'a [u8]) -> Self { unreachable!() 
+    
 
 
-}
 
-    /// Wraps the `ZSTD_createDDict_byReference()` function.
-    ///
-    /// The dictionary will keep referencing `dict_buffer`. Returns `None` if
-    /// zstd could not load the dictionary, for instance because it starts with
-    /// the dictionary magic number but its header is corrupt.
-    #[cfg(feature = "experimental")]
-    #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-    pub fn try_create_by_reference(dict_buffer: &'a [u8]) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+    
 
 
 
@@ -1392,7 +1385,14 @@ impl<'a> DDict<'a> {
 
 
 
-}
+
+
+
+
+
+
+
+
 
 }
 

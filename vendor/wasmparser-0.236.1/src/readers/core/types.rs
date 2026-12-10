@@ -132,10 +132,7 @@ impl PackedIndex {
 
 
 
-    /// Get the underlying `CoreTypeId`, if any.
-    #[inline]
-    #[cfg(feature = "validate")]
-    pub fn as_core_type_id(&self) -> Option<CoreTypeId> { unreachable!() 
+    
 
 
 
@@ -143,7 +140,10 @@ impl PackedIndex {
 
 
 
-}
+
+
+
+
 }
 
 impl fmt::Debug for PackedIndex {
@@ -197,16 +197,16 @@ impl UnpackedIndex {
 
 
 
-    /// Get the underlying `CoreTypeId`, if any.
-    #[inline]
-    #[cfg(feature = "validate")]
-    pub fn as_core_type_id(&self) -> Option<CoreTypeId> { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
 }
 
 impl fmt::Display for UnpackedIndex {
@@ -358,12 +358,7 @@ impl SubType {
 
 
 
-    /// Maps any `UnpackedIndex` via the specified closure.
-    #[cfg(feature = "validate")]
-    pub(crate) fn remap_indices(
-        &mut self,
-        f: &mut dyn FnMut(&mut PackedIndex) -> Result<()>,
-    ) -> Result<()> { unreachable!() 
+    
 
 
 
@@ -389,7 +384,12 @@ impl SubType {
 
 
 
-}
+
+
+
+
+
+
 }
 
 /// A [`CompositeType`] can contain one of these types.
@@ -561,17 +561,17 @@ impl fmt::Display for FieldType {
 }
 
 impl FieldType {
-    /// Maps any `UnpackedIndex` via the specified closure.
-    #[cfg(feature = "validate")]
-    pub(crate) fn remap_indices(
-        &mut self,
-        f: &mut dyn FnMut(&mut PackedIndex) -> Result<()>,
-    ) -> Result<()> { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+
+
+
 }
 
 /// Represents storage types introduced in the GC spec for array and struct fields.
@@ -628,15 +628,15 @@ impl fmt::Display for ContType {
 }
 
 impl ContType {
-    /// Maps any `UnpackedIndex` via the specified closure.
-    #[cfg(feature = "validate")]
-    pub(crate) fn remap_indices(
-        &mut self,
-        map: &mut dyn FnMut(&mut PackedIndex) -> Result<()>,
-    ) -> Result<()> { unreachable!() 
+    
 
 
-}
+
+
+
+
+
+
 }
 
 /// Represents the types of values in a WebAssembly module.
@@ -683,21 +683,16 @@ impl ValType {
     /// Alias for the wasm `externref` type.
     pub const EXTERNREF: ValType = ValType::Ref(RefType::EXTERNREF);
 
-    /// Alias for the wasm `exnref` type.
-    pub const EXNREF: ValType = ValType::Ref(RefType::EXNREF);
+    
 
-    /// Alias for the wasm `contref` type.
-    pub const CONTREF: ValType = ValType::Ref(RefType::CONTREF);
 
+    
 
 
 
-    /// Maps any `UnpackedIndex` via the specified closure.
-    #[cfg(feature = "validate")]
-    pub(crate) fn remap_indices(
-        &mut self,
-        map: &mut dyn FnMut(&mut PackedIndex) -> Result<()>,
-    ) -> Result<()> { unreachable!() 
+
+
+    
 
 
 
@@ -708,7 +703,12 @@ impl ValType {
 
 
 
-}
+
+
+
+
+
+
 }
 
 /// A reference type.
@@ -863,48 +863,48 @@ impl RefType {
     /// `externref`.
     pub const EXTERNREF: Self = RefType::EXTERN.nullable();
 
-    /// A nullable reference to any object aka `(ref null any)` aka `anyref`.
-    pub const ANYREF: Self = RefType::ANY.nullable();
+    
+
 
     /// A nullable reference to no object aka `(ref null none)` aka `nullref`.
     pub const NULLREF: Self = RefType::NONE.nullable();
 
-    /// A nullable reference to a noextern object aka `(ref null noextern)` aka
-    /// `nullexternref`.
-    pub const NULLEXTERNREF: Self = RefType::NOEXTERN.nullable();
+    
+
+
 
     /// A nullable reference to a nofunc object aka `(ref null nofunc)` aka
     /// `nullfuncref`.
     pub const NULLFUNCREF: Self = RefType::NOFUNC.nullable();
 
-    /// A nullable reference to an eq object aka `(ref null eq)` aka `eqref`.
-    pub const EQREF: Self = RefType::EQ.nullable();
+    
 
-    /// A nullable reference to a struct aka `(ref null struct)` aka
-    /// `structref`.
-    pub const STRUCTREF: Self = RefType::STRUCT.nullable();
 
-    /// A nullable reference to an array aka `(ref null array)` aka `arrayref`.
-    pub const ARRAYREF: Self = RefType::ARRAY.nullable();
+    
 
-    /// A nullable reference to an i31 object aka `(ref null i31)` aka `i31ref`.
-    pub const I31REF: Self = RefType::I31.nullable();
 
-    /// A nullable reference to an exception object aka `(ref null exn)` aka
-    /// `exnref`.
-    pub const EXNREF: Self = RefType::EXN.nullable();
+
+    
+
+
+    
+
+
+    
+
+
 
     /// A nullable reference to a noexn object aka `(ref null noexn)` aka
     /// `nullexnref`.
     pub const NULLEXNREF: Self = RefType::NOEXN.nullable();
 
-    /// A nullable reference to a cont object aka `(ref null cont)` aka
-    /// `contref`.
-    pub const CONTREF: Self = RefType::CONT.nullable();
+    
 
-    /// A nullable reference to a nocont object aka `(ref null nocont)` aka
-    /// `nullcontref`.
-    pub const NULLCONTREF: Self = RefType::NOCONT.nullable();
+
+
+    
+
+
 
     /// A non-nullable untyped function reference aka `(ref func)`.
     pub const FUNC: Self = RefType::from_u32(Self::FUNC_ABSTYPE);
@@ -918,8 +918,8 @@ impl RefType {
     /// A non-nullable reference to no object aka `(ref none)`.
     pub const NONE: Self = RefType::from_u32(Self::NONE_ABSTYPE);
 
-    /// A non-nullable reference to a noextern object aka `(ref noextern)`.
-    pub const NOEXTERN: Self = RefType::from_u32(Self::NOEXTERN_ABSTYPE);
+    
+
 
     /// A non-nullable reference to a nofunc object aka `(ref nofunc)`.
     pub const NOFUNC: Self = RefType::from_u32(Self::NOFUNC_ABSTYPE);
@@ -942,11 +942,11 @@ impl RefType {
     /// A non-nullable reference to a noexn object aka `(ref noexn)`.
     pub const NOEXN: Self = RefType::from_u32(Self::NOEXN_ABSTYPE);
 
-    /// A non-nullable reference to a cont object aka `(ref cont)`.
-    pub const CONT: Self = RefType::from_u32(Self::CONT_ABSTYPE);
+    
 
-    /// A non-nullable reference to a nocont object aka `(ref nocont)`.
-    pub const NOCONT: Self = RefType::from_u32(Self::NOCONT_ABSTYPE);
+
+    
+
 
     const fn can_represent_type_index(index: u32) -> bool {
         index & Self::INDEX_MASK == index
@@ -1047,11 +1047,11 @@ impl RefType {
 
 
 
-    /// Is this the abstract external reference type aka `(ref null
-    /// extern)` aka `externref`?
-    pub const fn is_extern_ref(&self) -> bool {
-        !self.is_concrete_type_ref() && self.abstype() == Self::EXTERN_ABSTYPE
-    }
+    
+
+
+
+
 
     
 

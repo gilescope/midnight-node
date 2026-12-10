@@ -474,8 +474,8 @@ impl EmbeddedGroupAffine {
     }
 
 
-    /// Whether or not this embedded curve has an infinity point in affine representation.
-    pub const HAS_INFINITY: bool = false;
+    
+
 }
 
 impl PartialOrd for EmbeddedGroupAffine {

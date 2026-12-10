@@ -64,7 +64,7 @@ impl ExnRef {
         match *self {}
     }
 
-    pub fn set_field(&self, _store: impl AsContextMut, _index: usize, _value: Val) -> Result<()> {
-        match *self {}
-    }
+    
+
+
 }

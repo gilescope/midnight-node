@@ -123,12 +123,12 @@ pub use linux_raw_sys::general::__kernel_clockid_t as clockid_t;
 #[cfg(feature = "net")]
 pub use linux_raw_sys::net::{sock_txtime, SCM_TXTIME, SO_TXTIME};
 
-#[cfg(all(feature = "net", feature = "time"))]
-pub(crate) const SOF_TXTIME_DEADLINE_MODE: u32 =
-    linux_raw_sys::net::txtime_flags::SOF_TXTIME_DEADLINE_MODE as _;
-#[cfg(all(feature = "net", feature = "time"))]
-pub(crate) const SOF_TXTIME_REPORT_ERRORS: u32 =
-    linux_raw_sys::net::txtime_flags::SOF_TXTIME_REPORT_ERRORS as _;
+
+
+
+
+
+
 
 // Cast away bindgen's `enum` type to make these consistent with the other
 // `setsockopt`/`getsockopt` level values.
@@ -136,54 +136,54 @@ pub(crate) const SOF_TXTIME_REPORT_ERRORS: u32 =
 pub(crate) const IPPROTO_IP: u32 = linux_raw_sys::net::IPPROTO_IP as _;
 #[cfg(feature = "net")]
 pub(crate) const IPPROTO_ICMP: u32 = linux_raw_sys::net::IPPROTO_ICMP as _;
-#[cfg(feature = "net")]
-pub(crate) const IPPROTO_IGMP: u32 = linux_raw_sys::net::IPPROTO_IGMP as _;
-#[cfg(feature = "net")]
-pub(crate) const IPPROTO_IPIP: u32 = linux_raw_sys::net::IPPROTO_IPIP as _;
+
+
+
+
 #[cfg(feature = "net")]
 pub(crate) const IPPROTO_TCP: u32 = linux_raw_sys::net::IPPROTO_TCP as _;
-#[cfg(feature = "net")]
-pub(crate) const IPPROTO_EGP: u32 = linux_raw_sys::net::IPPROTO_EGP as _;
-#[cfg(feature = "net")]
-pub(crate) const IPPROTO_PUP: u32 = linux_raw_sys::net::IPPROTO_PUP as _;
+
+
+
+
 #[cfg(feature = "net")]
 pub(crate) const IPPROTO_UDP: u32 = linux_raw_sys::net::IPPROTO_UDP as _;
-#[cfg(feature = "net")]
-pub(crate) const IPPROTO_IDP: u32 = linux_raw_sys::net::IPPROTO_IDP as _;
-#[cfg(feature = "net")]
-pub(crate) const IPPROTO_TP: u32 = linux_raw_sys::net::IPPROTO_TP as _;
+
+
+
+
 #[cfg(feature = "net")]
 pub(crate) const IPPROTO_DCCP: u32 = linux_raw_sys::net::IPPROTO_DCCP as _;
 #[cfg(feature = "net")]
 pub(crate) const IPPROTO_IPV6: u32 = linux_raw_sys::net::IPPROTO_IPV6 as _;
-#[cfg(feature = "net")]
-pub(crate) const IPPROTO_RSVP: u32 = linux_raw_sys::net::IPPROTO_RSVP as _;
-#[cfg(feature = "net")]
-pub(crate) const IPPROTO_GRE: u32 = linux_raw_sys::net::IPPROTO_GRE as _;
-#[cfg(feature = "net")]
-pub(crate) const IPPROTO_ESP: u32 = linux_raw_sys::net::IPPROTO_ESP as _;
-#[cfg(feature = "net")]
-pub(crate) const IPPROTO_AH: u32 = linux_raw_sys::net::IPPROTO_AH as _;
-#[cfg(feature = "net")]
-pub(crate) const IPPROTO_MTP: u32 = linux_raw_sys::net::IPPROTO_MTP as _;
-#[cfg(feature = "net")]
-pub(crate) const IPPROTO_BEETPH: u32 = linux_raw_sys::net::IPPROTO_BEETPH as _;
-#[cfg(feature = "net")]
-pub(crate) const IPPROTO_ENCAP: u32 = linux_raw_sys::net::IPPROTO_ENCAP as _;
-#[cfg(feature = "net")]
-pub(crate) const IPPROTO_PIM: u32 = linux_raw_sys::net::IPPROTO_PIM as _;
-#[cfg(feature = "net")]
-pub(crate) const IPPROTO_COMP: u32 = linux_raw_sys::net::IPPROTO_COMP as _;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #[cfg(feature = "net")]
 pub(crate) const IPPROTO_SCTP: u32 = linux_raw_sys::net::IPPROTO_SCTP as _;
 #[cfg(feature = "net")]
 pub(crate) const IPPROTO_UDPLITE: u32 = linux_raw_sys::net::IPPROTO_UDPLITE as _;
-#[cfg(feature = "net")]
-pub(crate) const IPPROTO_MPLS: u32 = linux_raw_sys::net::IPPROTO_MPLS as _;
-#[cfg(feature = "net")]
-pub(crate) const IPPROTO_ETHERNET: u32 = linux_raw_sys::net::IPPROTO_ETHERNET as _;
-#[cfg(feature = "net")]
-pub(crate) const IPPROTO_RAW: u32 = linux_raw_sys::net::IPPROTO_RAW as _;
+
+
+
+
+
+
 #[cfg(feature = "net")]
 pub(crate) const IPPROTO_MPTCP: u32 = linux_raw_sys::net::IPPROTO_MPTCP as _;
 
@@ -194,10 +194,10 @@ pub(crate) use linux_raw_sys::general::siginfo_t;
 pub(crate) const EXIT_SUCCESS: c_int = 0;
 #[cfg(any(feature = "process", feature = "runtime"))]
 pub(crate) const EXIT_FAILURE: c_int = 1;
-#[cfg(feature = "process")]
-pub(crate) const EXIT_SIGNALED_SIGABRT: c_int = 128 + linux_raw_sys::general::SIGABRT as c_int;
-#[cfg(feature = "runtime")]
-pub(crate) const CLONE_CHILD_SETTID: c_int = linux_raw_sys::general::CLONE_CHILD_SETTID as c_int;
+
+
+
+
 
 #[cfg(feature = "process")]
 pub(crate) use linux_raw_sys::{
@@ -313,44 +313,44 @@ pub(crate) const PIPE_BUF: usize = linux_raw_sys::general::PIPE_BUF as _;
 
 pub(crate) const CLOCK_MONOTONIC: c_int = linux_raw_sys::general::CLOCK_MONOTONIC as _;
 pub(crate) const CLOCK_REALTIME: c_int = linux_raw_sys::general::CLOCK_REALTIME as _;
-pub(crate) const CLOCK_MONOTONIC_RAW: c_int = linux_raw_sys::general::CLOCK_MONOTONIC_RAW as _;
+
 pub(crate) const CLOCK_MONOTONIC_COARSE: c_int =
     linux_raw_sys::general::CLOCK_MONOTONIC_COARSE as _;
-pub(crate) const CLOCK_REALTIME_COARSE: c_int = linux_raw_sys::general::CLOCK_REALTIME_COARSE as _;
+
 pub(crate) const CLOCK_THREAD_CPUTIME_ID: c_int =
     linux_raw_sys::general::CLOCK_THREAD_CPUTIME_ID as _;
 pub(crate) const CLOCK_PROCESS_CPUTIME_ID: c_int =
     linux_raw_sys::general::CLOCK_PROCESS_CPUTIME_ID as _;
 #[cfg(any(feature = "thread", feature = "time"))]
 pub(crate) const CLOCK_BOOTTIME: c_int = linux_raw_sys::general::CLOCK_BOOTTIME as _;
-#[cfg(any(feature = "thread", feature = "time"))]
-pub(crate) const CLOCK_BOOTTIME_ALARM: c_int = linux_raw_sys::general::CLOCK_BOOTTIME_ALARM as _;
-#[cfg(any(feature = "thread", feature = "time"))]
-pub(crate) const CLOCK_TAI: c_int = linux_raw_sys::general::CLOCK_TAI as _;
-#[cfg(any(feature = "thread", feature = "time"))]
-pub(crate) const CLOCK_REALTIME_ALARM: c_int = linux_raw_sys::general::CLOCK_REALTIME_ALARM as _;
+
+
+
+
+
+
 
 #[cfg(feature = "system")]
 mod reboot_symbols {
     use super::c_int;
 
-    pub(crate) const LINUX_REBOOT_MAGIC1: c_int = linux_raw_sys::general::LINUX_REBOOT_MAGIC1 as _;
-    pub(crate) const LINUX_REBOOT_MAGIC2: c_int = linux_raw_sys::general::LINUX_REBOOT_MAGIC2 as _;
+    
+    
 
-    pub(crate) const LINUX_REBOOT_CMD_RESTART: c_int =
-        linux_raw_sys::general::LINUX_REBOOT_CMD_RESTART as _;
-    pub(crate) const LINUX_REBOOT_CMD_HALT: c_int =
-        linux_raw_sys::general::LINUX_REBOOT_CMD_HALT as _;
-    pub(crate) const LINUX_REBOOT_CMD_CAD_ON: c_int =
-        linux_raw_sys::general::LINUX_REBOOT_CMD_CAD_ON as _;
-    pub(crate) const LINUX_REBOOT_CMD_CAD_OFF: c_int =
-        linux_raw_sys::general::LINUX_REBOOT_CMD_CAD_OFF as _;
-    pub(crate) const LINUX_REBOOT_CMD_POWER_OFF: c_int =
-        linux_raw_sys::general::LINUX_REBOOT_CMD_POWER_OFF as _;
-    pub(crate) const LINUX_REBOOT_CMD_SW_SUSPEND: c_int =
-        linux_raw_sys::general::LINUX_REBOOT_CMD_SW_SUSPEND as _;
-    pub(crate) const LINUX_REBOOT_CMD_KEXEC: c_int =
-        linux_raw_sys::general::LINUX_REBOOT_CMD_KEXEC as _;
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
 }
 #[cfg(feature = "system")]
 pub(crate) use reboot_symbols::*;

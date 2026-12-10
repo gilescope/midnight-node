@@ -400,15 +400,15 @@ impl UdpSocket {
 
 }
 
-    /// Gets the value of the `IP_MULTICAST_LOOP` option for this socket.
-    ///
-    /// For more information about this option, see
-    /// [`set_multicast_loop_v4`][link].
-    ///
-    /// [link]: #method.set_multicast_loop_v4
-    pub fn multicast_loop_v4(&self) -> io::Result<bool> { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
 
     /// Sets the value of the `IP_MULTICAST_TTL` option for this socket.
     ///
@@ -421,15 +421,15 @@ impl UdpSocket {
 
 }
 
-    /// Gets the value of the `IP_MULTICAST_TTL` option for this socket.
-    ///
-    /// For more information about this option, see
-    /// [`set_multicast_ttl_v4`][link].
-    ///
-    /// [link]: #method.set_multicast_ttl_v4
-    pub fn multicast_ttl_v4(&self) -> io::Result<u32> { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
 
     /// Sets the value of the `IPV6_MULTICAST_LOOP` option for this socket.
     ///
@@ -439,15 +439,15 @@ impl UdpSocket {
 
 }
 
-    /// Gets the value of the `IPV6_MULTICAST_LOOP` option for this socket.
-    ///
-    /// For more information about this option, see
-    /// [`set_multicast_loop_v6`][link].
-    ///
-    /// [link]: #method.set_multicast_loop_v6
-    pub fn multicast_loop_v6(&self) -> io::Result<bool> { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
 
     /// Sets the value for the `IP_TTL` option on this socket.
     ///
@@ -526,27 +526,27 @@ impl UdpSocket {
 
 }
 
-    /// Executes an operation of the `IP_DROP_MEMBERSHIP` type.
-    ///
-    /// For more information about this option, see
-    /// [`join_multicast_v4`][link].
-    ///
-    /// [link]: #method.join_multicast_v4
-    #[allow(clippy::trivially_copy_pass_by_ref)]
-    pub fn leave_multicast_v4(&self, multiaddr: &Ipv4Addr, interface: &Ipv4Addr) -> io::Result<()> { unreachable!() 
+    
 
-}
 
-    /// Executes an operation of the `IPV6_DROP_MEMBERSHIP` type.
-    ///
-    /// For more information about this option, see
-    /// [`join_multicast_v6`][link].
-    ///
-    /// [link]: #method.join_multicast_v6
-    #[allow(clippy::trivially_copy_pass_by_ref)]
-    pub fn leave_multicast_v6(&self, multiaddr: &Ipv6Addr, interface: u32) -> io::Result<()> { unreachable!() 
 
-}
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
 
 
     /// Get the value of the `SO_ERROR` option on this socket.

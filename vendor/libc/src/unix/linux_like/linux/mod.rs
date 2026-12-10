@@ -1139,9 +1139,9 @@ pub const F_SEAL_EXEC: c_int = 0x0020;
 pub const AT_EXECVE_CHECK: c_int = 0x10000;
 
 
-pub const AT_HANDLE_FID: c_int = 0x200;
-pub const AT_HANDLE_MNT_ID_UNIQUE: c_int = 0x001;
-pub const AT_HANDLE_CONNECTABLE: c_int = 0x002;
+
+
+
 
 // linux/fs.h
 
@@ -1208,7 +1208,6 @@ pub const RENAME_WHITEOUT: c_uint = 4;
 
 
 
-pub const EFD_SEMAPHORE: c_int = 0x1;
 
 
 
@@ -1218,21 +1217,22 @@ pub const EFD_SEMAPHORE: c_int = 0x1;
 
 
 
-pub const SYNC_FILE_RANGE_WAIT_BEFORE: c_uint = 1;
-pub const SYNC_FILE_RANGE_WRITE: c_uint = 2;
-pub const SYNC_FILE_RANGE_WAIT_AFTER: c_uint = 4;
+
+
+
+
 
 pub const MREMAP_MAYMOVE: c_int = 1;
 pub const MREMAP_FIXED: c_int = 2;
-pub const MREMAP_DONTUNMAP: c_int = 4;
+
 
 // linux/nsfs.h
-const NSIO: c_uint = 0xb7;
 
-pub const NS_GET_USERNS: Ioctl = _IO(NSIO, 0x1);
-pub const NS_GET_PARENT: Ioctl = _IO(NSIO, 0x2);
-pub const NS_GET_NSTYPE: Ioctl = _IO(NSIO, 0x3);
-pub const NS_GET_OWNER_UID: Ioctl = _IO(NSIO, 0x4);
+
+
+
+
+
 
 
 
@@ -1254,9 +1254,9 @@ pub const NS_GET_OWNER_UID: Ioctl = _IO(NSIO, 0x4);
 pub const PR_SET_MEMORY_MERGE: c_int = 67;
 pub const PR_GET_MEMORY_MERGE: c_int = 68;
 
-pub const GRND_NONBLOCK: c_uint = 0x0001;
+
 pub const GRND_RANDOM: c_uint = 0x0002;
-pub const GRND_INSECURE: c_uint = 0x0004;
+
 
 // <linux/seccomp.h>
 
@@ -1302,10 +1302,10 @@ pub const GRND_INSECURE: c_uint = 0x0004;
 
 
 
-pub const TFD_CLOEXEC: c_int = O_CLOEXEC;
-pub const TFD_NONBLOCK: c_int = O_NONBLOCK;
-pub const TFD_TIMER_ABSTIME: c_int = 1;
-pub const TFD_TIMER_CANCEL_ON_SET: c_int = 2;
+
+
+
+
 
 pub const FALLOC_FL_KEEP_SIZE: c_int = 0x01;
 pub const FALLOC_FL_PUNCH_HOLE: c_int = 0x02;
@@ -2439,8 +2439,8 @@ c_enum! {
 
 
 
-pub const SOF_TXTIME_DEADLINE_MODE: u32 = 1 << 0;
-pub const SOF_TXTIME_REPORT_ERRORS: u32 = 1 << 1;
+
+
 
 
 
@@ -2467,27 +2467,27 @@ pub const SOF_TXTIME_REPORT_ERRORS: u32 = 1 << 1;
 // linux/ptp_clock.h
 pub const PTP_MAX_SAMPLES: c_uint = 25; // Maximum allowed offset measurement samples.
 
-const PTP_CLK_MAGIC: u32 = b'=' as u32;
 
-pub const PTP_CLOCK_GETCAPS: Ioctl = _IOR::<ptp_clock_caps>(PTP_CLK_MAGIC, 1);
-pub const PTP_EXTTS_REQUEST: Ioctl = _IOW::<ptp_extts_request>(PTP_CLK_MAGIC, 2);
-pub const PTP_PEROUT_REQUEST: Ioctl = _IOW::<ptp_perout_request>(PTP_CLK_MAGIC, 3);
-pub const PTP_ENABLE_PPS: Ioctl = _IOW::<c_int>(PTP_CLK_MAGIC, 4);
-pub const PTP_SYS_OFFSET: Ioctl = _IOW::<ptp_sys_offset>(PTP_CLK_MAGIC, 5);
-pub const PTP_PIN_GETFUNC: Ioctl = _IOWR::<ptp_pin_desc>(PTP_CLK_MAGIC, 6);
-pub const PTP_PIN_SETFUNC: Ioctl = _IOW::<ptp_pin_desc>(PTP_CLK_MAGIC, 7);
-pub const PTP_SYS_OFFSET_PRECISE: Ioctl = _IOWR::<ptp_sys_offset_precise>(PTP_CLK_MAGIC, 8);
-pub const PTP_SYS_OFFSET_EXTENDED: Ioctl = _IOWR::<ptp_sys_offset_extended>(PTP_CLK_MAGIC, 9);
 
-pub const PTP_CLOCK_GETCAPS2: Ioctl = _IOR::<ptp_clock_caps>(PTP_CLK_MAGIC, 10);
-pub const PTP_EXTTS_REQUEST2: Ioctl = _IOW::<ptp_extts_request>(PTP_CLK_MAGIC, 11);
-pub const PTP_PEROUT_REQUEST2: Ioctl = _IOW::<ptp_perout_request>(PTP_CLK_MAGIC, 12);
-pub const PTP_ENABLE_PPS2: Ioctl = _IOW::<c_int>(PTP_CLK_MAGIC, 13);
-pub const PTP_SYS_OFFSET2: Ioctl = _IOW::<ptp_sys_offset>(PTP_CLK_MAGIC, 14);
-pub const PTP_PIN_GETFUNC2: Ioctl = _IOWR::<ptp_pin_desc>(PTP_CLK_MAGIC, 15);
-pub const PTP_PIN_SETFUNC2: Ioctl = _IOW::<ptp_pin_desc>(PTP_CLK_MAGIC, 16);
-pub const PTP_SYS_OFFSET_PRECISE2: Ioctl = _IOWR::<ptp_sys_offset_precise>(PTP_CLK_MAGIC, 17);
-pub const PTP_SYS_OFFSET_EXTENDED2: Ioctl = _IOWR::<ptp_sys_offset_extended>(PTP_CLK_MAGIC, 18);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // enum ptp_pin_function
 
@@ -3024,20 +3024,20 @@ pub const UINPUT_MAX_NAME_SIZE: usize = 80;
 
 
 // linux/reboot.h
-pub const LINUX_REBOOT_MAGIC1: c_int = u32_cast_int(0xfee1dead);
-pub const LINUX_REBOOT_MAGIC2: c_int = 672274793;
-pub const LINUX_REBOOT_MAGIC2A: c_int = 85072278;
-pub const LINUX_REBOOT_MAGIC2B: c_int = 369367448;
-pub const LINUX_REBOOT_MAGIC2C: c_int = 537993216;
 
-pub const LINUX_REBOOT_CMD_RESTART: c_int = 0x01234567;
-pub const LINUX_REBOOT_CMD_HALT: c_int = u32_cast_int(0xCDEF0123);
-pub const LINUX_REBOOT_CMD_CAD_ON: c_int = u32_cast_int(0x89ABCDEF);
-pub const LINUX_REBOOT_CMD_CAD_OFF: c_int = 0x00000000;
-pub const LINUX_REBOOT_CMD_POWER_OFF: c_int = 0x4321FEDC;
-pub const LINUX_REBOOT_CMD_RESTART2: c_int = u32_cast_int(0xA1B2C3D4);
-pub const LINUX_REBOOT_CMD_SW_SUSPEND: c_int = u32_cast_int(0xD000FCE2);
-pub const LINUX_REBOOT_CMD_KEXEC: c_int = 0x45584543;
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // linux/errqueue.h
 
@@ -3278,15 +3278,15 @@ pub const PF_KTHREAD: c_int = 0x00200000;
 // desired information as-is in terms of integer representation.
 
 
-pub const CLONE_PIDFD: c_int = 0x1000;
 
-pub const SCHED_FLAG_RESET_ON_FORK: c_int = 0x01;
-pub const SCHED_FLAG_RECLAIM: c_int = 0x02;
-pub const SCHED_FLAG_DL_OVERRUN: c_int = 0x04;
-pub const SCHED_FLAG_KEEP_POLICY: c_int = 0x08;
-pub const SCHED_FLAG_KEEP_PARAMS: c_int = 0x10;
-pub const SCHED_FLAG_UTIL_CLAMP_MIN: c_int = 0x20;
-pub const SCHED_FLAG_UTIL_CLAMP_MAX: c_int = 0x40;
+
+
+
+
+
+
+
+
 
 // linux/if_xdp.h
 pub const XDP_SHARED_UMEM: crate::__u16 = 1 << 0;
@@ -3330,24 +3330,24 @@ pub const XDP_PKT_CONTD: crate::__u32 = 1 << 0;
 
 pub const SOL_XDP: c_int = 283;
 
-pub const SCHED_FLAG_KEEP_ALL: c_int = SCHED_FLAG_KEEP_POLICY | SCHED_FLAG_KEEP_PARAMS;
 
-pub const SCHED_FLAG_UTIL_CLAMP: c_int = SCHED_FLAG_UTIL_CLAMP_MIN | SCHED_FLAG_UTIL_CLAMP_MAX;
 
-pub const SCHED_FLAG_ALL: c_int = SCHED_FLAG_RESET_ON_FORK
-    | SCHED_FLAG_RECLAIM
-    | SCHED_FLAG_DL_OVERRUN
-    | SCHED_FLAG_KEEP_ALL
-    | SCHED_FLAG_UTIL_CLAMP;
+
+
+
+
+
+
+
 
 // ioctl_eventpoll: added in Linux 6.9
-const EPOLL_IOC_TYPE: u32 = 0x8A;
+
 
 
 
 // siginfo.h
-pub const SI_DETHREAD: c_int = -7;
-pub const TRAP_PERF: c_int = 6;
+
+
 
 f! {
     pub unsafe fn SO_EE_OFFENDER(ee: *const crate::sock_extended_err) -> *mut crate::sockaddr {

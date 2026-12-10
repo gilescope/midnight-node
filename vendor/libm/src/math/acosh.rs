@@ -1,6 +1,6 @@
 use super::{log, log1p, sqrt};
 
-const LN2: f64 = 0.693147180559945309417232121458176568; /* 0x3fe62e42,  0xfefa39ef*/
+ /* 0x3fe62e42,  0xfefa39ef*/
 
 /// Inverse hyperbolic cosine (f64)
 ///

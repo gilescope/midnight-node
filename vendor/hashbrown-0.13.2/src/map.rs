@@ -5008,46 +5008,46 @@ impl<'a, K, V, S, A: Allocator + Clone> OccupiedEntry<'a, K, V, S, A> {
 
 }
 
-    /// Replaces the entry, returning the old key and value. The new key in the hash map will be
-    /// the key used to create this entry.
-    ///
-    /// # Panics
-    ///
-    /// Will panic if this OccupiedEntry was created through [`Entry::insert`].
-    ///
-    /// # Examples
-    ///
-    /// ```
-    ///  use hashbrown::hash_map::{Entry, HashMap};
-    ///  use std::rc::Rc;
-    ///
-    ///  let mut map: HashMap<Rc<String>, u32> = HashMap::new();
-    ///  let key_one = Rc::new("Stringthing".to_string());
-    ///  let key_two = Rc::new("Stringthing".to_string());
-    ///
-    ///  map.insert(key_one.clone(), 15);
-    ///  assert!(Rc::strong_count(&key_one) == 2 && Rc::strong_count(&key_two) == 1);
-    ///
-    ///  match map.entry(key_two.clone()) {
-    ///      Entry::Occupied(entry) => {
-    ///          let (old_key, old_value): (Rc<String>, u32) = entry.replace_entry(16);
-    ///          assert!(Rc::ptr_eq(&key_one, &old_key) && old_value == 15);
-    ///      }
-    ///      Entry::Vacant(_) => panic!(),
-    ///  }
-    ///
-    ///  assert!(Rc::strong_count(&key_one) == 1 && Rc::strong_count(&key_two) == 2);
-    ///  assert_eq!(map[&"Stringthing".to_owned()], 16);
-    /// ```
-    #[cfg_attr(feature = "inline-more", inline)]
-    pub fn replace_entry(self, value: V) -> (K, V) { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Replaces the key in the hash map with the key used to create this entry.
     ///
@@ -5732,48 +5732,48 @@ impl<'a, 'b, K, Q: ?Sized, V, S, A: Allocator + Clone> OccupiedEntryRef<'a, 'b, 
 
 }
 
-    /// Replaces the entry, returning the old key and value. The new key in the hash map will be
-    /// the key used to create this entry.
-    ///
-    /// # Panics
-    ///
-    /// Will panic if this OccupiedEntryRef was created through [`EntryRef::insert`].
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use hashbrown::hash_map::{EntryRef, HashMap};
-    /// use std::rc::Rc;
-    ///
-    /// let mut map: HashMap<Rc<str>, u32> = HashMap::new();
-    /// let key: Rc<str> = Rc::from("Stringthing");
-    ///
-    /// map.insert(key.clone(), 15);
-    /// assert_eq!(Rc::strong_count(&key), 2);
-    ///
-    /// match map.entry_ref("Stringthing") {
-    ///     EntryRef::Occupied(entry) => {
-    ///         let (old_key, old_value): (Rc<str>, u32) = entry.replace_entry(16);
-    ///         assert!(Rc::ptr_eq(&key, &old_key) && old_value == 15);
-    ///     }
-    ///     EntryRef::Vacant(_) => panic!(),
-    /// }
-    ///
-    /// assert_eq!(Rc::strong_count(&key), 1);
-    /// assert_eq!(map["Stringthing"], 16);
-    /// ```
-    #[cfg_attr(feature = "inline-more", inline)]
-    pub fn replace_entry(self, value: V) -> (K, V)
-    where
-        K: From<&'b Q>,
-    { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Replaces the key in the hash map with the key used to create this entry.
     ///

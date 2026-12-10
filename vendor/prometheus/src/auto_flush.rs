@@ -98,18 +98,18 @@ impl<T: 'static + MayFlush, D: HistogramDelegator<T>> AFLocalHistogram<T, D> {
 impl<M: 'static + MayFlush, D: HistogramDelegator<M>> AFLocalHistogram<M, D> {
 
 
-    /// Observe execution time of a closure, in second.
-    #[cfg(feature = "nightly")]
-    pub fn observe_closure_duration_coarse<F, T>(&self, f: F) -> T
-    where
-        F: FnOnce() -> T,
-    { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
+
+
 
     /// Clear the local metric.
     pub fn clear(&self) { unreachable!() 

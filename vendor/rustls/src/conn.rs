@@ -120,14 +120,14 @@ mod connection {
 
 }
 
-        /// Extract secrets, so they can be used when configuring kTLS, for example.
-        /// Should be used with care as it exposes secret key material.
-        pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> { unreachable!() 
+        
 
 
 
 
-}
+
+
+
 
         /// Sets a limit on the internal buffers
         ///

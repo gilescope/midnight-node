@@ -743,11 +743,11 @@ pub(crate) fn set_msghdr_iov(msg: &mut msghdr, ptr: *mut libc::iovec, len: usize
     msg.msg_iovlen = min(len, IovLen::MAX as usize) as IovLen;
 }
 
-#[cfg(not(any(target_os = "redox", target_os = "wasi")))]
-pub(crate) fn set_msghdr_control(msg: &mut msghdr, ptr: *mut libc::c_void, len: usize) {
-    msg.msg_control = ptr;
-    msg.msg_controllen = len as _;
-}
+
+
+
+
+
 
 
 
@@ -1198,16 +1198,16 @@ pub(crate) fn sendmsg(fd: RawSocket, msg: &MsgHdr<'_, '_, '_>, flags: c_int) -> 
 
 
 
-#[cfg(all(
-    feature = "all",
-    not(any(target_os = "haiku", target_os = "openbsd", target_os = "vita"))
-))]
-pub(crate) fn tcp_keepalive_time(fd: RawSocket) -> io::Result<Duration> {
-    unsafe {
-        getsockopt::<c_int>(fd, IPPROTO_TCP, KEEPALIVE_TIME)
-            .map(|secs| Duration::from_secs(secs as u64))
-    }
-}
+
+
+
+
+
+
+
+
+
+
 
 #[allow(unused_variables)]
 pub(crate) fn set_tcp_keepalive(fd: RawSocket, keepalive: &TcpKeepalive) -> io::Result<()> {
@@ -1390,46 +1390,46 @@ pub(crate) const fn to_in6_addr(addr: &Ipv6Addr) -> in6_addr {
 
 
 
-#[cfg(all(
-    feature = "all",
-    any(target_os = "android", target_os = "fuchsia", target_os = "linux")
-))]
-pub(crate) fn original_dst_v4(fd: RawSocket) -> io::Result<SockAddr> {
-    // Safety: `getsockopt` initialises the `SockAddr` for us.
-    unsafe {
-        SockAddr::try_init(|storage, len| {
-            syscall!(getsockopt(
-                fd,
-                libc::SOL_IP,
-                libc::SO_ORIGINAL_DST,
-                storage.cast(),
-                len
-            ))
-        })
-    }
-    .map(|(_, addr)| addr)
-}
 
-/// Get the value for the `IP6T_SO_ORIGINAL_DST` option on this socket.
-///
-/// This value contains the original destination IPv6 address of the connection
-/// redirected using `ip6tables` `REDIRECT` or `TPROXY`.
-#[cfg(all(feature = "all", any(target_os = "android", target_os = "linux")))]
-pub(crate) fn original_dst_v6(fd: RawSocket) -> io::Result<SockAddr> {
-    // Safety: `getsockopt` initialises the `SockAddr` for us.
-    unsafe {
-        SockAddr::try_init(|storage, len| {
-            syscall!(getsockopt(
-                fd,
-                libc::SOL_IPV6,
-                libc::IP6T_SO_ORIGINAL_DST,
-                storage.cast(),
-                len
-            ))
-        })
-    }
-    .map(|(_, addr)| addr)
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Unix only API.
 impl crate::Socket {
@@ -2563,60 +2563,60 @@ impl crate::Socket {
         unsafe { getsockopt::<libc::c_ulonglong>(self.as_raw(), libc::SOL_SOCKET, libc::SO_COOKIE) }
     }
 
-    /// Get the value of the `IPV6_TCLASS` option for this socket.
-    ///
-    /// For more information about this option, see [`set_tclass_v6`].
-    ///
-    /// [`set_tclass_v6`]: crate::Socket::set_tclass_v6
-    #[cfg(all(
-        feature = "all",
-        any(
-            target_os = "android",
-            target_os = "dragonfly",
-            target_os = "freebsd",
-            target_os = "fuchsia",
-            target_os = "linux",
-            target_os = "macos",
-            target_os = "netbsd",
-            target_os = "openbsd",
-            target_os = "cygwin",
-        )
-    ))]
-    pub fn tclass_v6(&self) -> io::Result<u32> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), IPPROTO_IPV6, libc::IPV6_TCLASS)
-                .map(|tclass| tclass as u32)
-        }
-    }
+    
 
-    /// Set the value of the `IPV6_TCLASS` option for this socket.
-    ///
-    /// Specifies the traffic class field that is used in every packets
-    /// sent from this socket.
-    #[cfg(all(
-        feature = "all",
-        any(
-            target_os = "android",
-            target_os = "dragonfly",
-            target_os = "freebsd",
-            target_os = "fuchsia",
-            target_os = "linux",
-            target_os = "macos",
-            target_os = "netbsd",
-            target_os = "openbsd",
-            target_os = "cygwin",
-        )
-    ))]
-    pub fn set_tclass_v6(&self, tclass: u32) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                IPPROTO_IPV6,
-                libc::IPV6_TCLASS,
-                tclass as c_int,
-            )
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     
 

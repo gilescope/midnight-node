@@ -475,16 +475,16 @@ impl JubjubAffine {
         self.v
     }
 
-    /// Returns an `ExtendedPoint` for use in arithmetic operations.
-    pub const fn to_extended(&self) -> JubjubExtended {
-        JubjubExtended {
-            u: self.u,
-            v: self.v,
-            z: Base::ONE,
-            t1: self.u,
-            t2: self.v,
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
 
 
 

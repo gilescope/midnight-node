@@ -284,7 +284,7 @@ pub const POSIX_FADV_NOREUSE: c_int = 5;
 
 pub const VEOF: usize = 4;
 pub const RTLD_DEEPBIND: c_int = 0x8;
-pub const RTLD_GLOBAL: c_int = 0x100;
+
 pub const RTLD_NOLOAD: c_int = 0x4;
 
 pub const O_APPEND: c_int = 1024;
@@ -305,114 +305,114 @@ pub const MAP_GROWSDOWN: c_int = 0x0100;
 
 pub const EDEADLK: c_int = 35;
 pub const ENAMETOOLONG: c_int = 36;
-pub const ENOLCK: c_int = 37;
+
 pub const ENOSYS: c_int = 38;
 pub const ENOTEMPTY: c_int = 39;
 pub const ELOOP: c_int = 40;
-pub const ENOMSG: c_int = 42;
-pub const EIDRM: c_int = 43;
-pub const ECHRNG: c_int = 44;
-pub const EL2NSYNC: c_int = 45;
-pub const EL3HLT: c_int = 46;
-pub const EL3RST: c_int = 47;
-pub const ELNRNG: c_int = 48;
-pub const EUNATCH: c_int = 49;
-pub const ENOCSI: c_int = 50;
-pub const EL2HLT: c_int = 51;
-pub const EBADE: c_int = 52;
-pub const EBADR: c_int = 53;
-pub const EXFULL: c_int = 54;
-pub const ENOANO: c_int = 55;
-pub const EBADRQC: c_int = 56;
-pub const EBADSLT: c_int = 57;
-pub const EMULTIHOP: c_int = 72;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const EOVERFLOW: c_int = 75;
-pub const ENOTUNIQ: c_int = 76;
-pub const EBADFD: c_int = 77;
-pub const EBADMSG: c_int = 74;
-pub const EREMCHG: c_int = 78;
-pub const ELIBACC: c_int = 79;
-pub const ELIBBAD: c_int = 80;
-pub const ELIBSCN: c_int = 81;
-pub const ELIBMAX: c_int = 82;
-pub const ELIBEXEC: c_int = 83;
-pub const EILSEQ: c_int = 84;
-pub const ERESTART: c_int = 85;
-pub const ESTRPIPE: c_int = 86;
-pub const EUSERS: c_int = 87;
-pub const ENOTSOCK: c_int = 88;
-pub const EDESTADDRREQ: c_int = 89;
-pub const EMSGSIZE: c_int = 90;
-pub const EPROTOTYPE: c_int = 91;
-pub const ENOPROTOOPT: c_int = 92;
-pub const EPROTONOSUPPORT: c_int = 93;
-pub const ESOCKTNOSUPPORT: c_int = 94;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const EOPNOTSUPP: c_int = 95;
-pub const EPFNOSUPPORT: c_int = 96;
-pub const EAFNOSUPPORT: c_int = 97;
-pub const EADDRINUSE: c_int = 98;
-pub const EADDRNOTAVAIL: c_int = 99;
-pub const ENETDOWN: c_int = 100;
-pub const ENETUNREACH: c_int = 101;
-pub const ENETRESET: c_int = 102;
-pub const ECONNABORTED: c_int = 103;
-pub const ECONNRESET: c_int = 104;
-pub const ENOBUFS: c_int = 105;
-pub const EISCONN: c_int = 106;
-pub const ENOTCONN: c_int = 107;
+
+
+
+
+
+
+
+
+
+
+
+
 pub const ESHUTDOWN: c_int = 108;
-pub const ETOOMANYREFS: c_int = 109;
+
 pub const ETIMEDOUT: c_int = 110;
-pub const ECONNREFUSED: c_int = 111;
-pub const EHOSTDOWN: c_int = 112;
-pub const EHOSTUNREACH: c_int = 113;
+
+
+
 pub const EALREADY: c_int = 114;
 pub const EINPROGRESS: c_int = 115;
-pub const ESTALE: c_int = 116;
-pub const EDQUOT: c_int = 122;
-pub const ENOMEDIUM: c_int = 123;
-pub const EMEDIUMTYPE: c_int = 124;
-pub const ECANCELED: c_int = 125;
-pub const ENOKEY: c_int = 126;
-pub const EKEYEXPIRED: c_int = 127;
-pub const EKEYREVOKED: c_int = 128;
-pub const EKEYREJECTED: c_int = 129;
-pub const EOWNERDEAD: c_int = 130;
-pub const ENOTRECOVERABLE: c_int = 131;
-pub const EHWPOISON: c_int = 133;
-pub const ERFKILL: c_int = 132;
 
-pub const POLLWRNORM: c_short = 0x100;
-pub const POLLWRBAND: c_short = 0x200;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub const O_ASYNC: c_int = 0x2000;
-pub const O_NDELAY: c_int = 0x800;
 
-pub const PTRACE_DETACH: c_uint = 17;
+
+
 
 
 pub const EFD_NONBLOCK: c_int = 0x800;
 
 pub const F_GETLK: c_int = 5;
-pub const F_GETOWN: c_int = 9;
-pub const F_SETOWN: c_int = 8;
+
+
 pub const F_SETLK: c_int = 6;
 pub const F_SETLKW: c_int = 7;
-pub const F_OFD_GETLK: c_int = 36;
-pub const F_OFD_SETLK: c_int = 37;
-pub const F_OFD_SETLKW: c_int = 38;
+
+
+
 
 pub const F_RDLCK: c_int = 0;
 pub const F_WRLCK: c_int = 1;
 pub const F_UNLCK: c_int = 2;
 
-pub const SFD_NONBLOCK: c_int = 0x0800;
+
 
 pub const TCSANOW: c_int = 0;
 pub const TCSADRAIN: c_int = 1;
 pub const TCSAFLUSH: c_int = 2;
 
-pub const SFD_CLOEXEC: c_int = 0x080000;
+
 
 pub const NCCS: usize = 32;
 
@@ -420,20 +420,20 @@ pub const O_TRUNC: c_int = 512;
 
 pub const O_CLOEXEC: c_int = 0x80000;
 
-pub const EBFONT: c_int = 59;
+
 pub const ENOSTR: c_int = 60;
 pub const ENODATA: c_int = 61;
 pub const ETIME: c_int = 62;
-pub const ENOSR: c_int = 63;
-pub const ENONET: c_int = 64;
-pub const ENOPKG: c_int = 65;
+
+
+
 pub const EREMOTE: c_int = 66;
-pub const ENOLINK: c_int = 67;
+
 pub const EADV: c_int = 68;
-pub const ESRMNT: c_int = 69;
+
 pub const ECOMM: c_int = 70;
-pub const EPROTO: c_int = 71;
-pub const EDOTDOT: c_int = 73;
+
+
 
 pub const EPOLL_CLOEXEC: c_int = 0x80000;
 
@@ -454,18 +454,18 @@ pub const MAP_32BIT: c_int = 0x0040;
 pub const MAP_ANON: c_int = 0x0020;
 pub const MAP_ANONYMOUS: c_int = 0x0020;
 pub const MAP_DENYWRITE: c_int = 0x0800;
-pub const MAP_EXECUTABLE: c_int = 0x01000;
+
 pub const MAP_POPULATE: c_int = 0x08000;
-pub const MAP_NONBLOCK: c_int = 0x010000;
+
 pub const MAP_STACK: c_int = 0x020000;
 pub const MAP_SYNC: c_int = 0x080000;
 
 pub const EDEADLOCK: c_int = 35;
-pub const EUCLEAN: c_int = 117;
-pub const ENOTNAM: c_int = 118;
-pub const ENAVAIL: c_int = 119;
-pub const EISNAM: c_int = 120;
-pub const EREMOTEIO: c_int = 121;
+
+
+
+
+
 
 
 

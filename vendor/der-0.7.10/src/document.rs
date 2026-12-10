@@ -42,11 +42,11 @@ impl Document {
 
 }
 
-    /// Convert to a [`SecretDocument`].
-    #[cfg(feature = "zeroize")]
-    pub fn into_secret(self) -> SecretDocument { unreachable!() 
+    
 
-}
+
+
+
 
     /// Convert to an ASN.1 DER-encoded byte vector.
     pub fn into_vec(self) -> Vec<u8> { unreachable!() 
@@ -81,17 +81,17 @@ impl Document {
 
 }
 
-    /// Read ASN.1 DER document from a file.
-    #[cfg(feature = "std")]
-    pub fn read_der_file(path: impl AsRef<Path>) -> Result<Self> { unreachable!() 
+    
 
-}
 
-    /// Write ASN.1 DER document to a file.
-    #[cfg(feature = "std")]
-    pub fn write_der_file(&self, path: impl AsRef<Path>) -> Result<()> { unreachable!() 
 
-}
+
+
+    
+
+
+
+
 
     /// Read PEM-encoded ASN.1 DER document from a file.
     #[cfg(all(feature = "pem", feature = "std"))]
@@ -99,17 +99,17 @@ impl Document {
 
 }
 
-    /// Write PEM-encoded ASN.1 DER document to a file.
-    #[cfg(all(feature = "pem", feature = "std"))]
-    pub fn write_pem_file(
-        &self,
-        path: impl AsRef<Path>,
-        label: &'static str,
-        line_ending: pem::LineEnding,
-    ) -> Result<()> { unreachable!() 
+    
 
 
-}
+
+
+
+
+
+
+
+
 }
 
 impl AsRef<[u8]> for Document {
@@ -207,10 +207,10 @@ impl SecretDocument {
 
 }
 
-    /// Try to decode the inner ASN.1 DER message as the given type.
-    pub fn decode_msg<'a, T: Decode<'a>>(&'a self) -> Result<T> { unreachable!() 
+    
 
-}
+
+
 
     /// Encode the provided type as ASN.1 DER.
     pub fn encode_msg<T: Encode>(msg: &T) -> Result<Self> { unreachable!() 
@@ -233,17 +233,17 @@ impl SecretDocument {
 
 }
 
-    /// Read ASN.1 DER document from a file.
-    #[cfg(feature = "std")]
-    pub fn read_der_file(path: impl AsRef<Path>) -> Result<Self> { unreachable!() 
+    
 
-}
 
-    /// Write ASN.1 DER document to a file.
-    #[cfg(feature = "std")]
-    pub fn write_der_file(&self, path: impl AsRef<Path>) -> Result<()> { unreachable!() 
 
-}
+
+
+    
+
+
+
+
 
     /// Read PEM-encoded ASN.1 DER document from a file.
     #[cfg(all(feature = "pem", feature = "std"))]
@@ -251,16 +251,16 @@ impl SecretDocument {
 
 }
 
-    /// Write PEM-encoded ASN.1 DER document to a file.
-    #[cfg(all(feature = "pem", feature = "std"))]
-    pub fn write_pem_file(
-        &self,
-        path: impl AsRef<Path>,
-        label: &'static str,
-        line_ending: pem::LineEnding,
-    ) -> Result<()> { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
+
 }
 #[cfg(feature = "zeroize")]
 impl Debug for SecretDocument {

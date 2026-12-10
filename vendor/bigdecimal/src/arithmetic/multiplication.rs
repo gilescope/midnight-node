@@ -17,7 +17,7 @@ use crate::bigdigit::{
     digitvec::{DigitVec, DigitSlice},
 };
 
-type BigDigitVec = DigitVec<RADIX_u64, LittleEndian>;
+
 
 
 

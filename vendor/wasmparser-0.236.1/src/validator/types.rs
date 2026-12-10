@@ -306,18 +306,18 @@ impl<'a> TypesRef<'a> {
 
 }
 
-    #[cfg(feature = "component-model")]
-    pub(crate) fn from_component(
-        id: ValidatorId,
-        types: &'a TypeList,
-        component: &'a ComponentState,
-    ) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
+
+
 
 
     /// Gets a type based on its type id.
@@ -406,18 +406,18 @@ impl Types {
 
 }
 
-    #[cfg(feature = "component-model")]
-    pub(crate) fn from_component(
-        id: ValidatorId,
-        types: TypeList,
-        component: ComponentState,
-    ) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
+
+
 
     /// Return a [`TypesRef`] through which types can be inspected.
     pub fn as_ref(&self) -> TypesRef<'_> { unreachable!() 

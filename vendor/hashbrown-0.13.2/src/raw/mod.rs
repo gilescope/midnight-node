@@ -786,17 +786,7 @@ impl<T, A: Allocator + Clone> RawTable<T, A> {
         bucket
     }
 
-    /// Temporary removes a bucket, applying the given function to the removed
-    /// element and optionally put back the returned value in the same bucket.
-    ///
-    /// Returns `true` if the bucket still contains an element
-    ///
-    /// This does not check if the given bucket is actually occupied.
-    #[cfg_attr(feature = "inline-more", inline)]
-    pub unsafe fn replace_bucket_with<F>(&mut self, bucket: Bucket<T>, f: F) -> bool
-    where
-        F: FnOnce(T) -> Option<T>,
-    { unreachable!() 
+    
 
 
 
@@ -811,7 +801,17 @@ impl<T, A: Allocator + Clone> RawTable<T, A> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
     /// Searches for an element in the table.
     #[inline]

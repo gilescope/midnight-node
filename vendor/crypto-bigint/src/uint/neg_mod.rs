@@ -13,12 +13,12 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         ret
     }
 
-    /// Computes `-a mod p` for the special modulus
-    /// `p = MAX+1-c` where `c` is small enough to fit in a single [`Limb`].
-    #[must_use]
-    pub const fn neg_mod_special(&self, c: Limb) -> Self {
-        Self::ZERO.sub_mod_special(self, c)
-    }
+    
+
+
+
+
+
 }
 
 impl<const LIMBS: usize> NegMod for Uint<LIMBS> {

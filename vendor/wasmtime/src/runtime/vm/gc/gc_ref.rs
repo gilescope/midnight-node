@@ -288,17 +288,17 @@ impl VMGcRef {
         ret
     }
 
-    /// Get a reference to the GC header that this GC reference is pointing to.
-    ///
-    /// Returns `None` when this is an `i31ref` and doesn't actually point to a
-    /// GC header.
-    pub fn gc_header<'a>(&self, gc_heap: &'a (impl GcHeap + ?Sized)) -> Option<&'a VMGcHeader> {
-        if self.is_i31() {
-            None
-        } else {
-            Some(gc_heap.header(self))
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
 
     /// Is this `VMGcRef` actually an unboxed 31-bit integer, and not actually a
     /// GC reference?
@@ -310,12 +310,12 @@ impl VMGcRef {
 
 
 
-    /// Is this `VMGcRef` a `VMExternRef`?
-    #[inline]
-    pub fn is_extern_ref(&self, gc_heap: &(impl GcHeap + ?Sized)) -> bool {
-        self.gc_header(gc_heap)
-            .map_or(false, |h| h.kind().matches(VMGcKind::ExternRef))
-    }
+    
+
+
+
+
+
 
     
 

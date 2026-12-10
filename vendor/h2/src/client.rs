@@ -534,22 +534,22 @@ impl<B> SendRequest<B>
 where
     B: Buf,
 {
-    /// Returns the number of active streams.
-    ///
-    /// An active stream is a stream that has not yet transitioned to a closed
-    /// state.
-    pub fn num_active_streams(&self) -> usize { unreachable!() 
+    
 
-}
 
-    /// Returns the number of streams that are held in memory.
-    ///
-    /// A wired stream is a stream that is either active or is closed but must
-    /// stay in memory for some reason. For example, there are still outstanding
-    /// userspace handles pointing to the slot.
-    pub fn num_wired_streams(&self) -> usize { unreachable!() 
 
-}
+
+
+
+
+    
+
+
+
+
+
+
+
 }
 
 // ===== impl ReadySendRequest =====

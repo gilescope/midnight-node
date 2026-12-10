@@ -214,8 +214,8 @@ mod unused_bits {
     pub(crate) struct UnusedBits(u8);
 
     impl UnusedBits {
-        /// Maximum number of unused bits allowed.
-        pub const MAX_UNUSED_BITS: u8 = 7;
+        
+
 
         /// Represents number of "unused bits" (0-7) in `BIT STRING` which are omitted
         /// from the final octet. This number is 0 if the value is octet-aligned.
@@ -276,8 +276,8 @@ mod allocating {
     }
 
     impl BitString {
-        /// Maximum number of unused bits allowed.
-        pub const MAX_UNUSED_BITS: u8 = 7;
+        
+
 
         /// Create a new ASN.1 `BIT STRING` from a byte slice.
         ///
@@ -318,11 +318,11 @@ mod allocating {
 
 }
 
-        /// Is the number of unused bits a value other than 0?
-        #[must_use]
-        pub fn has_unused_bits(&self) -> bool { unreachable!() 
+        
 
-}
+
+
+
 
         
 
@@ -611,24 +611,24 @@ where
 }
 }
 
-#[cfg(feature = "flagset")]
-#[allow(clippy::arithmetic_side_effects)]
-#[inline(always)]
-fn encode_flagset<T>(set: &flagset::FlagSet<T>) -> (usize, [u8; 16])
-where
-    T: flagset::Flags,
-    u128: From<T::Type>,
-{
-    let bits: u128 = set.bits().into();
-    let mut swap = 0u128;
 
-    for i in 0..128 {
-        let on = bits & (1 << i);
-        swap |= on >> i << (128 - i - 1);
-    }
 
-    (bits.leading_zeros() as usize, swap.to_be_bytes())
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(feature = "flagset")]
 #[allow(clippy::cast_possible_truncation, clippy::arithmetic_side_effects)]

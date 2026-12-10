@@ -406,13 +406,13 @@ impl ClientConfig {
             && protocol.supports_version(v)
     }
 
-    #[cfg(feature = "std")]
-    pub(crate) fn supports_protocol(&self, proto: Protocol) -> bool { unreachable!() 
+    
 
 
 
 
-}
+
+
 
     pub(super) fn find_cipher_suite(
         &self,
@@ -610,16 +610,16 @@ mod connection {
 
 }
 
-        /// How many bytes you may send.  Writes will become short
-        /// once this reaches zero.
-        pub fn bytes_left(&self) -> usize { unreachable!() 
+        
 
 
 
 
 
 
-}
+
+
+
     }
 
     impl io::Write for WriteEarlyData<'_> {
@@ -638,9 +638,9 @@ mod connection {
 
 
 
-        fn bytes_left(&self) -> usize { unreachable!() 
+        
 
-}
+
     }
 
     /// This represents a single TLS client connection.
@@ -719,11 +719,11 @@ mod connection {
 
 }
 
-        /// Extract secrets, so they can be used when configuring kTLS, for example.
-        /// Should be used with care as it exposes secret key material.
-        pub fn dangerous_extract_secrets(self) -> Result<ExtractedSecrets, Error> { unreachable!() 
+        
 
-}
+
+
+
 
         /// Return the connection's Encrypted Client Hello (ECH) status.
         pub fn ech_status(&self) -> EchStatus { unreachable!() 

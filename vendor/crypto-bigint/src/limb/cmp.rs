@@ -6,11 +6,11 @@ use core::cmp::Ordering;
 impl Limb {
 
 
-    /// Performs an equality check in variable-time.
-    #[must_use]
-    pub const fn eq_vartime(self, other: Self) -> bool {
-        self.0 == other.0
-    }
+    
+
+
+
+
 
     /// Returns the truthy value if `self != 0` and the falsy value otherwise.
     #[inline]

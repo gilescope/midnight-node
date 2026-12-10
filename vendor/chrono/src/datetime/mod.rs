@@ -855,19 +855,7 @@ where
 
 }
 
-    /// Formats the combined date and time with the specified formatting items and locale.
-    #[cfg(all(feature = "unstable-locales", feature = "alloc"))]
-    #[inline]
-    #[must_use]
-    pub fn format_localized_with_items<'a, I, B>(
-        &self,
-        items: I,
-        locale: Locale,
-    ) -> DelayedFormat<I>
-    where
-        I: Iterator<Item = B> + Clone,
-        B: Borrow<Item<'a>>,
-    { unreachable!() 
+    
 
 
 
@@ -876,7 +864,19 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Formats the combined date and time per the specified format string and
     /// locale.

@@ -75,12 +75,12 @@ impl GcStore {
         collection.collect();
     }
 
-    /// Asynchronously perform garbage collection within this heap.
-    #[cfg(feature = "async")]
-    pub async fn gc_async(&mut self, roots: GcRootsIter<'_>) { unreachable!() 
+    
 
 
-}
+
+
+
 
     /// Get the kind of the given GC reference.
     pub fn kind(&self, gc_ref: &VMGcRef) -> VMGcKind {

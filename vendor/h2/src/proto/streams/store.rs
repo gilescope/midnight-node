@@ -206,15 +206,15 @@ impl ops::IndexMut<Key> for Store {
 }
 
 impl Store {
-    #[cfg(feature = "unstable")]
-    pub fn num_active_streams(&self) -> usize { unreachable!() 
+    
 
-}
 
-    #[cfg(feature = "unstable")]
-    pub fn num_wired_streams(&self) -> usize { unreachable!() 
 
-}
+
+    
+
+
+
 }
 
 // While running h2 unit/integration tests, enable this debug assertion.

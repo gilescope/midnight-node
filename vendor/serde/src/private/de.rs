@@ -1069,10 +1069,7 @@ mod content {
             }
         }
 
-        fn deserialize_float<V>(self, visitor: V) -> Result<V::Value, E>
-        where
-            V: Visitor<'de>,
-        { unreachable!() 
+        
 
 
 
@@ -1086,7 +1083,10 @@ mod content {
 
 
 
-}
+
+
+
+
     }
 
     fn visit_content_seq<'de, V, E>(content: Vec<Content<'de>>, visitor: V) -> Result<V::Value, E>
@@ -2020,10 +2020,7 @@ mod content {
             }
         }
 
-        fn deserialize_float<V>(self, visitor: V) -> Result<V::Value, E>
-        where
-            V: Visitor<'de>,
-        { unreachable!() 
+        
 
 
 
@@ -2037,7 +2034,10 @@ mod content {
 
 
 
-}
+
+
+
+
     }
 
     fn visit_content_seq_ref<'a, 'de, V, E>(

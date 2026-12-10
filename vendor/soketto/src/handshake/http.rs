@@ -45,10 +45,10 @@ impl Server {
 
 
 
-	/// Get back all extensions.
-	pub fn drain_extensions(&mut self) -> impl Iterator<Item = Box<dyn Extension + Send>> + '_ {
-		self.extensions.drain(..)
-	}
+	
+
+
+
 
 	/// Attempt to interpret the provided [`http::Request`] as a WebSocket Upgrade request. If successful, this
 	/// returns an [`http::Response`] that should be returned to the client to complete the handshake.

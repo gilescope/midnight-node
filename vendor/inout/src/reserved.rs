@@ -193,18 +193,18 @@ impl<'inp, 'out, BS: ArrayLength<u8>> PaddedInOutBuf<'inp, 'out, BS> {
 
 
 
-    /// Convert buffer into output slice.
-    #[inline(always)]
-    pub fn into_out(self) -> &'out [u8] {
-        let total_blocks = if self.tail_out.is_some() {
-            self.blocks.len() + 1
-        } else {
-            self.blocks.len()
-        };
-        let res_len = BS::USIZE * total_blocks;
-        let (_, out_ptr) = self.blocks.into_raw();
-        // SAFETY: `res_len` is always valid for the output buffer since
-        // it's checked during type construction
-        unsafe { slice::from_raw_parts(out_ptr as *const u8, res_len) }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

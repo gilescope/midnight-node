@@ -26,21 +26,21 @@ const MODULUS: [u64; NUM_LIMBS] = [
     0x1a01_11ea_397f_e69a,
 ];
 
-#[cfg(not(target_pointer_width = "64"))]
-const MODULUS_32: [u32; 2 * NUM_LIMBS] = [
-    0xffff_aaab,
-    0xb9fe_ffff,
-    0xb153_ffff,
-    0x1eab_fffe,
-    0xf6b0_f624,
-    0x6730_d2a0,
-    0xf385_12bf,
-    0x6477_4b84,
-    0x434b_acd7,
-    0x4b1b_a7b6,
-    0x397f_e69a,
-    0x1a01_11ea,
-];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Little-endian non-Montgomery form.
 

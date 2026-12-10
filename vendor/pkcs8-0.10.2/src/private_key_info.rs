@@ -144,17 +144,17 @@ impl<'a> PrivateKeyInfo<'a> {
 
 }
 
-    /// Encrypt this private key using a symmetric encryption key derived
-    /// from the provided password and [`pbes2::Parameters`].
-    #[cfg(feature = "encryption")]
-    pub fn encrypt_with_params(
-        &self,
-        pbes2_params: pbes2::Parameters<'_>,
-        password: impl AsRef<[u8]>,
-    ) -> Result<SecretDocument> { unreachable!() 
+    
 
 
-}
+
+
+
+
+
+
+
+
 
 }
 

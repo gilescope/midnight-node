@@ -651,10 +651,10 @@ impl<A: Array> SmallVecData<A> {
             inline: core::mem::ManuallyDrop::new(inline),
         }
     }
-    #[inline]
-    unsafe fn into_inline(self) -> MaybeUninit<A> { unreachable!() 
+    
 
-}
+
+
     #[inline]
     unsafe fn heap(&self) -> (ConstNonNull<A::Item>, usize) {
         (ConstNonNull(self.heap.0), self.heap.1)
@@ -713,13 +713,13 @@ impl<A: Array> SmallVecData<A> {
     fn from_inline(inline: MaybeUninit<A>) -> SmallVecData<A> {
         SmallVecData::Inline(inline)
     }
-    #[inline]
-    unsafe fn into_inline(self) -> MaybeUninit<A> { unreachable!() 
+    
 
 
 
 
-}
+
+
     #[inline]
     unsafe fn heap(&self) -> (ConstNonNull<A::Item>, usize) {
         match self {

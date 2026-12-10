@@ -132,26 +132,26 @@ pub(crate) fn wants_emoji() -> bool {
 }
 
 
-#[cfg(target_os = "nto")]
-fn make_raw(termios: &mut libc::termios) {
-    // This is the manual implementation for QNX, which does not have cfmakeraw.
-    termios.c_iflag &= !(libc::IGNBRK
-        | libc::BRKINT
-        | libc::PARMRK
-        | libc::ISTRIP
-        | libc::INLCR
-        | libc::IGNCR
-        | libc::ICRNL
-        | libc::IXON);
-    termios.c_oflag &= !libc::OPOST;
-    termios.c_lflag &= !(libc::ECHO | libc::ECHONL | libc::ICANON | libc::ISIG | libc::IEXTEN);
-    termios.c_cflag &= !(libc::CSIZE | libc::PARENB);
-    termios.c_cflag |= libc::CS8;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // This version will be compiled for all targets that are NOT QNX.
-#[cfg(not(target_os = "nto"))]
-fn make_raw(termios: &mut libc::termios) {
-    // For other systems (Linux, macOS, BSD, etc.), use the standard libc call.
-    unsafe { libc::cfmakeraw(termios) };
-}
+
+
+
+
+

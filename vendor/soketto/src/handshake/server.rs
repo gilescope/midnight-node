@@ -46,10 +46,10 @@ impl<'a, T: AsyncRead + AsyncWrite + Unpin> Server<'a, T> {
 
 
 
-	/// Get back all extensions.
-	pub fn drain_extensions(&mut self) -> impl Iterator<Item = Box<dyn Extension + Send>> + '_ {
-		self.extensions.drain(..)
-	}
+	
+
+
+
 
 	/// Await an incoming client handshake request.
 	pub async fn receive_request(&mut self) -> Result<ClientRequest<'_>, Error> {

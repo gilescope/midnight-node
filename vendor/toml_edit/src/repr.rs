@@ -36,22 +36,22 @@ where
 
 
 
-    /// Returns the default raw representation.
-    #[cfg(feature = "display")]
-    pub fn default_repr(&self) -> Repr { unreachable!() 
+    
 
-}
 
-    /// Returns a raw representation.
-    #[cfg(feature = "display")]
-    pub fn display_repr(&self) -> Cow<'_, str> { unreachable!() 
+
+
+
+    
 
 
 
 
 
 
-}
+
+
+
 
     /// The location within the original document
     ///

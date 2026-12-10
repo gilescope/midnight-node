@@ -100,13 +100,13 @@ pub type U12 = UInt<UInt<UInt<UInt<UTerm, B1>, B1>, B0>, B0>;
 pub type N12 = NInt<U12>;
 pub type U13 = UInt<UInt<UInt<UInt<UTerm, B1>, B1>, B0>, B1>;
 
-pub type N13 = NInt<U13>;
+
 pub type U14 = UInt<UInt<UInt<UInt<UTerm, B1>, B1>, B1>, B0>;
 pub type P14 = PInt<U14>;
-pub type N14 = NInt<U14>;
+
 pub type U15 = UInt<UInt<UInt<UInt<UTerm, B1>, B1>, B1>, B1>;
 pub type P15 = PInt<U15>;
-pub type N15 = NInt<U15>;
+
 pub type U16 = UInt<UInt<UInt<UInt<UInt<UTerm, B1>, B0>, B0>, B0>, B0>;
 
 pub type N16 = NInt<U16>;
@@ -121,22 +121,22 @@ pub type P19 = PInt<U19>;
 pub type N19 = NInt<U19>;
 pub type U20 = UInt<UInt<UInt<UInt<UInt<UTerm, B1>, B0>, B1>, B0>, B0>;
 
-pub type N20 = NInt<U20>;
+
 pub type U21 = UInt<UInt<UInt<UInt<UInt<UTerm, B1>, B0>, B1>, B0>, B1>;
 pub type P21 = PInt<U21>;
-pub type N21 = NInt<U21>;
+
 pub type U22 = UInt<UInt<UInt<UInt<UInt<UTerm, B1>, B0>, B1>, B1>, B0>;
 
 pub type N22 = NInt<U22>;
 pub type U23 = UInt<UInt<UInt<UInt<UInt<UTerm, B1>, B0>, B1>, B1>, B1>;
 
-pub type N23 = NInt<U23>;
+
 pub type U24 = UInt<UInt<UInt<UInt<UInt<UTerm, B1>, B1>, B0>, B0>, B0>;
 
-pub type N24 = NInt<U24>;
+
 pub type U25 = UInt<UInt<UInt<UInt<UInt<UTerm, B1>, B1>, B0>, B0>, B1>;
 pub type P25 = PInt<U25>;
-pub type N25 = NInt<U25>;
+
 pub type U26 = UInt<UInt<UInt<UInt<UInt<UTerm, B1>, B1>, B0>, B1>, B0>;
 
 pub type N26 = NInt<U26>;
@@ -145,7 +145,7 @@ pub type U27 = UInt<UInt<UInt<UInt<UInt<UTerm, B1>, B1>, B0>, B1>, B1>;
 pub type N27 = NInt<U27>;
 pub type U28 = UInt<UInt<UInt<UInt<UInt<UTerm, B1>, B1>, B1>, B0>, B0>;
 
-pub type N28 = NInt<U28>;
+
 pub type U29 = UInt<UInt<UInt<UInt<UInt<UTerm, B1>, B1>, B1>, B0>, B1>;
 pub type P29 = PInt<U29>;
 pub type N29 = NInt<U29>;

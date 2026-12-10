@@ -601,16 +601,16 @@ impl Info {
         }
     }
 
-    pub fn evolve_from(&self, domain_sep: &[u8], value: u128, type_: ShieldedTokenType) -> Self {
-        Info {
-            nonce: Nonce(upgrade_from_transient(transient_hash(&[
-                Fr::from_le_bytes(domain_sep).expect("Domain sep should be in range for field"),
-                degrade_to_transient(self.nonce.0),
-            ]))),
-            value,
-            type_,
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
 
     pub fn commitment(&self, recipient: &Recipient) -> Commitment {
         let mut data = Vec::with_capacity(21 + 32 + 32 + 16 + 1 + 32);

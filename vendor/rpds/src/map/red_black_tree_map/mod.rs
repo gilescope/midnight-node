@@ -12,11 +12,11 @@ use core::ops::{Index, RangeBounds, RangeFull};
 pub type Iter<'a, K, V, P> =
     core::iter::Map<IterPtr<'a, K, V, P>, fn(&'a SharedPointer<Entry<K, V>, P>) -> (&'a K, &'a V)>;
 pub type IterKeys<'a, K, V, P> = core::iter::Map<Iter<'a, K, V, P>, fn((&'a K, &V)) -> &'a K>;
-pub type IterValues<'a, K, V, P> = core::iter::Map<Iter<'a, K, V, P>, fn((&K, &'a V)) -> &'a V>;
-pub type RangeIter<'a, K, V, RB, Q, P> = core::iter::Map<
-    RangeIterPtr<'a, K, V, RB, Q, P>,
-    fn(&'a SharedPointer<Entry<K, V>, P>) -> (&'a K, &'a V),
->;
+
+
+
+
+
 
 /// Creates a [`RedBlackTreeMap`](crate::RedBlackTreeMap) containing the given arguments:
 ///

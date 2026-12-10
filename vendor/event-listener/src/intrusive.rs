@@ -76,18 +76,18 @@ impl<T> List<T> {
 
 }
 
-    /// Get the total number of listeners with blocking.
-    #[cfg(all(feature = "std", not(feature = "critical-section")))]
-    pub(crate) fn total_listeners(&self) -> usize { unreachable!() 
+    
 
-}
 
-    /// Get the total number of listeners with blocking.
-    #[cfg(feature = "critical-section")]
-    #[allow(unused)]
-    pub(crate) fn total_listeners(&self) -> usize { unreachable!() 
 
-}
+
+
+    
+
+
+
+
+
 }
 
 impl<T> crate::Inner<T> {

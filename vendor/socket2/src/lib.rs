@@ -612,15 +612,15 @@ impl<'addr, 'bufs, 'control> MsgHdr<'addr, 'bufs, 'control> {
         self
     }
 
-    /// Set the control buffer of the message.
-    ///
-    /// Corresponds to setting `msg_control` and `msg_controllen` on Unix and
-    /// `Control` on Windows.
-    pub fn with_control(mut self, buf: &'control [u8]) -> Self {
-        let ptr = buf.as_ptr() as *mut _;
-        sys::set_msghdr_control(&mut self.inner, ptr, buf.len());
-        self
-    }
+    
+
+
+
+
+
+
+
+
 
     
 
@@ -685,14 +685,14 @@ impl<'addr, 'bufs, 'control> MsgHdrMut<'addr, 'bufs, 'control> {
         self
     }
 
-    /// Set the mutable control buffer of the message.
-    ///
-    /// Corresponds to setting `msg_control` and `msg_controllen` on Unix and
-    /// `Control` on Windows.
-    pub fn with_control(mut self, buf: &'control mut [MaybeUninit<u8>]) -> Self {
-        sys::set_msghdr_control(&mut self.inner, buf.as_mut_ptr().cast(), buf.len());
-        self
-    }
+    
+
+
+
+
+
+
+
 
     /// Returns the flags of the message.
     pub fn flags(&self) -> RecvFlags {

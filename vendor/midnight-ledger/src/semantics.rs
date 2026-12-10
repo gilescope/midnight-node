@@ -1136,69 +1136,69 @@ impl<D: DB> LedgerState<D> {
         Ok((state, events))
     }
 
-    pub fn batch_apply_independant(
-        &self,
-        txs: &[VerifiedTransaction<D>],
-        context: &TransactionContext<D>,
-    ) -> Vec<TransactionResult<D>> {
-        let st: LedgerState<D> = self.clone();
-        let mut res = Vec::new();
-        for tx in txs.iter() {
-            res.push(st.apply(tx, context).1);
-        }
-        res
-    }
+    
 
-    pub fn batch_apply_all_or_nothing(
-        &self,
-        txs: &[VerifiedTransaction<D>],
-        context: &TransactionContext<D>,
-    ) -> Result<(Self, Vec<TransactionResult<D>>), TransactionInvalid<D>> {
-        let mut state = self.clone();
-        let mut res = Vec::with_capacity(txs.len());
-        for tx in txs {
-            let (state2, txres) = state.apply(tx, context);
-            if let TransactionResult::Failure(err) = txres {
-                return Err(err);
-            } else {
-                res.push(txres);
-            }
-            state = state2;
-        }
-        Ok((state, res))
-    }
 
-    #[allow(clippy::type_complexity)]
-    pub fn batch_apply_until_first_failure<'a>(
-        &self,
-        txs: &'a [VerifiedTransaction<D>],
-        context: &TransactionContext<D>,
-    ) -> Result<
-        (Self, Vec<TransactionResult<D>>),
-        Box<(
-            // The state before the first failure
-            Self,
-            // The results up to the failure
-            Vec<TransactionResult<D>>,
-            // The failure itself
-            TransactionInvalid<D>,
-            // The remaining transactions, including the failing one
-            &'a [VerifiedTransaction<D>],
-        )>,
-    > {
-        let mut state = self.clone();
-        let mut res = Vec::with_capacity(txs.len());
-        for (i, tx) in txs.iter().enumerate() {
-            let (state2, txres) = state.apply(tx, context);
-            if let TransactionResult::Failure(err) = txres {
-                return Err(Box::new((state, res, err, &txs[i..])));
-            } else {
-                res.push(txres);
-            }
-            state = state2;
-        }
-        Ok((state, res))
-    }
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     #[instrument(skip(self, tx, context), fields(tx = ?tx.hash))]
     pub fn apply(

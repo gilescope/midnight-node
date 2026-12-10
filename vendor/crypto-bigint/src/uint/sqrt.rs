@@ -48,23 +48,23 @@ impl<const LIMBS: usize> Uint<LIMBS> {
         root
     }
 
-    /// Wrapped sqrt is just `floor(√(self))`.
-    /// There’s no way wrapping could ever happen.
-    /// This function exists so that all operations are accounted for in the wrapping operations.
-    #[must_use]
-    pub const fn wrapping_sqrt(&self) -> Self {
-        self.floor_sqrt()
-    }
+    
 
-    /// Wrapped sqrt is just `floor(√(self))`.
-    /// There’s no way wrapping could ever happen.
-    /// This function exists so that all operations are accounted for in the wrapping operations.
-    ///
-    /// Variable time with respect to `self`.
-    #[must_use]
-    pub const fn wrapping_sqrt_vartime(&self) -> Self {
-        self.floor_sqrt_vartime()
-    }
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
 
 
 
