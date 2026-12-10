@@ -574,7 +574,7 @@ impl IndexTable {
 #[cfg(test)]
 mod test {
 	use super::*;
-	use rand::{Rng, SeedableRng};
+	use rand::{RngExt, SeedableRng};
 	use std::path::PathBuf;
 	#[cfg(feature = "bench")]
 	use test::Bencher;

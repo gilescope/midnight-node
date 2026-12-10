@@ -6,7 +6,6 @@ use crate::{
 	compress::CompressionType,
 	error::{try_io, Error, Result},
 };
-use rand::Rng;
 use std::{collections::HashMap, path::Path};
 
 pub const CURRENT_VERSION: u32 = 9;
@@ -248,7 +247,11 @@ impl Options {
 			}
 			Ok(meta)
 		} else if create {
-			let s: Salt = self.salt.unwrap_or_else(|| rand::rng().random());
+			let s: Salt = self.salt.unwrap_or_else(|| {
+				let mut buf = [core::mem::MaybeUninit::uninit(); 32];
+				let bytes = getrandom::fill_uninit(&mut buf).expect("OS RNG for the database salt");
+				Salt::try_from(&*bytes).expect("32 bytes")
+			});
 			self.write_metadata(&self.path, &s)?;
 			Ok(Metadata { version: CURRENT_VERSION, columns: self.columns.clone(), salt: s })
 		} else {

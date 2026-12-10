@@ -167,7 +167,9 @@ impl MidnightClient {
     }
 
     pub fn new_seed() -> WalletSeed {
-        let seed_bytes: [u8; 32] = rand::random();
+        let mut buf = [std::mem::MaybeUninit::uninit(); 32];
+        let seed_bytes = <[u8; 32]>::try_from(&*getrandom::fill_uninit(&mut buf).expect("OS RNG"))
+            .expect("32 bytes");
         tracing::info!("Midnight seed: {}", hex::encode(seed_bytes));
         WalletSeed::from(seed_bytes)
     }

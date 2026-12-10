@@ -103,9 +103,6 @@ version = "0.1.2"
 version = "0.15.2"
 optional = true
 
-[dependencies.rand]
-version = "0.9"
-
 [dependencies.ring]
 version = "0.17"
 optional = true

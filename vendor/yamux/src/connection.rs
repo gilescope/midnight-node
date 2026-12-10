@@ -55,7 +55,7 @@ pub(crate) struct Id(u32);
 impl Id {
     /// Create a random connection ID.
     pub(crate) fn random() -> Self {
-        Id(rand::random())
+        Id(getrandom::u64().expect("OS RNG for the connection id") as u32)
     }
 }
 

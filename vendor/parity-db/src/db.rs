@@ -2179,7 +2179,7 @@ mod tests {
 		db::{DbInner, OpeningMode},
 		ColumnOptions, Value,
 	};
-	use rand::Rng;
+	use rand::RngExt;
 	use std::{
 		collections::{BTreeMap, HashMap, HashSet},
 		path::Path,
@@ -2828,7 +2828,7 @@ mod tests {
 		}
 	}
 	fn test_random_inner(size: usize, key_size: usize, seed: u64) {
-		use rand::{RngCore, SeedableRng};
+		use rand::{Rng, SeedableRng};
 		let mut rng = rand::rngs::SmallRng::seed_from_u64(seed);
 		let mut data = Vec::<(Vec<u8>, Option<Vec<u8>>)>::new();
 		for i in 0..size {

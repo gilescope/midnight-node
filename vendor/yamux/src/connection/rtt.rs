@@ -45,7 +45,7 @@ impl Rtt {
             }
         }
 
-        let nonce = rand::random();
+        let nonce = getrandom::u64().expect("OS RNG for the ping nonce") as u32;
         *state = RttState::AwaitingPong {
             sent_at: Instant::now(),
             nonce,

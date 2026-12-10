@@ -1405,7 +1405,7 @@ mod test {
 	}
 
 	fn value(size: usize) -> Value {
-		use rand::RngCore;
+		use rand::Rng;
 		let mut result = vec![0; size];
 		rand::rng().fill_bytes(&mut result);
 		result

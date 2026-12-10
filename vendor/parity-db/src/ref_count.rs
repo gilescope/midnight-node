@@ -432,7 +432,7 @@ impl RefCountTable {
 #[cfg(test)]
 mod test {
 	use super::*;
-	use rand::{Rng, SeedableRng};
+	use rand::{RngExt, SeedableRng};
 	use siphasher::sip128::Hasher128;
 
 	#[cfg(feature = "bench")]

@@ -267,7 +267,7 @@ impl FaucetManager {
                 self.faucet.address_as_bech32(),
             );
         }
-        let pick = candidates[rand::random::<u32>() as usize % candidates.len()].clone();
+        let pick = candidates[getrandom::u64().expect("OS RNG") as usize % candidates.len()].clone();
         assigned.remove(&(slot.transaction.id, slot.index));
         assigned.insert((pick.transaction.id, pick.index));
         *slot = pick;
