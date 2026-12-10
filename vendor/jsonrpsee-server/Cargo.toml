@@ -105,7 +105,7 @@ version = "0.8"
 features = ["http"]
 
 [dependencies.thiserror]
-version = "1"
+version = "2"
 
 [dependencies.tokio]
 version = "1.23.1"

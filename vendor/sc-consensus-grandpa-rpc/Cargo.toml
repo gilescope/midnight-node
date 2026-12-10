@@ -86,7 +86,7 @@ path = "../sp-runtime"
 default-features = true
 
 [dependencies.thiserror]
-version = "1.0.64"
+version = "2"
 
 [dev-dependencies.sc-block-builder]
 path = "../sc-block-builder"

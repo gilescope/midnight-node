@@ -97,7 +97,7 @@ version = "^0.9"
 optional = true
 
 [dependencies.thiserror]
-version = "^1.0"
+version = "2"
 
 [dependencies.unicode-segmentation]
 version = "^1.7"

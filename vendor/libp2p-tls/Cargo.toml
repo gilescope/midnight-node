@@ -54,7 +54,7 @@ features = [
 default-features = false
 
 [dependencies.thiserror]
-version = "1.0.61"
+version = "2"
 
 [dependencies.webpki]
 version = "0.101.4"

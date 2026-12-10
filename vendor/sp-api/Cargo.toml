@@ -120,7 +120,7 @@ path = "../sp-version"
 default-features = false
 
 [dependencies.thiserror]
-version = "1.0.64"
+version = "2"
 optional = true
 
 [dev-dependencies.sp-test-primitives]

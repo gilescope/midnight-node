@@ -116,7 +116,7 @@ pallet-cnight-observation-mock = { workspace = true, default-features = true}
 frame-try-runtime = { workspace = true, optional = true, features = ["std"] }
 tempfile = { workspace = true, optional = true }
 
-thiserror = "1.0.50"
+thiserror = "2"
 log.workspace = true
 authority-selection-inherents.workspace = true
 sp-crypto-hashing.workspace = true

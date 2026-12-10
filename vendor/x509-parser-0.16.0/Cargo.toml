@@ -93,7 +93,7 @@ optional = true
 version = "4.0"
 
 [dependencies.thiserror]
-version = "1.0.2"
+version = "2"
 
 [dependencies.time]
 version = "0.3.20"

@@ -245,7 +245,7 @@ default-features = true
 version = "3.8.1"
 
 [dependencies.thiserror]
-version = "1.0.64"
+version = "2"
 
 [dependencies.tokio]
 version = "1.45.0"

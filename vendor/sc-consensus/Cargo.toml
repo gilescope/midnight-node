@@ -91,7 +91,7 @@ path = "../sp-state-machine"
 default-features = true
 
 [dependencies.thiserror]
-version = "1.0.64"
+version = "2"
 
 [dev-dependencies.sp-test-primitives]
 path = "../../../primitives/test-primitives"

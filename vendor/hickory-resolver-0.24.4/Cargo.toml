@@ -104,7 +104,7 @@ optional = true
 version = "1.6"
 
 [dependencies.thiserror]
-version = "1.0.20"
+version = "2"
 
 [dependencies.tokio]
 version = "1.21"

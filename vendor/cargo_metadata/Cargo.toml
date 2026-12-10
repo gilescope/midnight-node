@@ -52,7 +52,7 @@ version = "1.0.79"
 features = ["unbounded_depth"]
 
 [dependencies.thiserror]
-version = "1.0.31"
+version = "2"
 
 [features]
 builder = ["derive_builder"]

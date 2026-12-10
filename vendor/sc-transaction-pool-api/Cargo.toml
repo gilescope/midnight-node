@@ -71,7 +71,7 @@ features = ["derive"]
 default-features = false
 
 [dependencies.thiserror]
-version = "1.0.64"
+version = "2"
 
 [dev-dependencies.serde_json]
 version = "1.0.132"

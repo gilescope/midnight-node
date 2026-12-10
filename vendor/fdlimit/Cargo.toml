@@ -27,4 +27,4 @@ repository = "https://github.com/paritytech/fdlimit"
 version = "0.2"
 
 [dependencies.thiserror]
-version = "1.0.50"
+version = "2"

@@ -120,7 +120,7 @@ path = "../sp-externalities"
 default-features = false
 
 [dependencies.thiserror]
-version = "1.0.64"
+version = "2"
 optional = true
 
 [dependencies.tracing]

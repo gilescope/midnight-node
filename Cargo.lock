@@ -73,7 +73,7 @@ dependencies = [
  "ogmios-client",
  "serde",
  "serde_json",
- "thiserror 2.0.18",
+ "thiserror",
  "whisky",
 ]
 
@@ -86,7 +86,7 @@ dependencies = [
  "hex",
  "ogmios-client",
  "serde_json",
- "thiserror 2.0.18",
+ "thiserror",
  "tokio",
  "whisky",
 ]
@@ -517,7 +517,7 @@ dependencies = [
  "nom",
  "num-traits",
  "rusticata-macros",
- "thiserror 1.0.69",
+ "thiserror",
  "time",
 ]
 
@@ -674,7 +674,7 @@ dependencies = [
  "sp-inherents",
  "sp-runtime",
  "sp-session-validator-management",
- "thiserror 2.0.18",
+ "thiserror",
  "tokio",
 ]
 
@@ -1071,7 +1071,7 @@ dependencies = [
  "semver 1.0.28",
  "serde",
  "serde_json",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -1226,7 +1226,7 @@ dependencies = [
  "sp-blockchain",
  "sp-runtime",
  "sp-sidechain",
- "thiserror 2.0.18",
+ "thiserror",
 ]
 
 [[package]]
@@ -1241,7 +1241,7 @@ version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0fa961b519f0b462e3a3b4a34b64d119eeaca1d59af726fe450bbba07a9fc0a1"
 dependencies = [
- "thiserror 2.0.18",
+ "thiserror",
 ]
 
 [[package]]
@@ -2210,7 +2210,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e182f7dbc2ef73d9ef67351c5fbbea084729c48362d3ce9dd44c28e32e277fe5"
 dependencies = [
  "libc",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -2363,7 +2363,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8835f84f38484cc86f110a805655697908257fb9a7af005234060891557198e9"
 dependencies = [
  "nonempty",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -2954,7 +2954,7 @@ dependencies = [
  "once_cell",
  "rand 0.8.5",
  "socket2",
- "thiserror 1.0.69",
+ "thiserror",
  "tinyvec",
  "tokio",
  "tracing",
@@ -2977,7 +2977,7 @@ dependencies = [
  "rand 0.8.5",
  "resolv-conf",
  "smallvec",
- "thiserror 1.0.69",
+ "thiserror",
  "tokio",
  "tracing",
 ]
@@ -3505,7 +3505,7 @@ dependencies = [
  "rustc-hash 2.1.2",
  "serde",
  "serde_json",
- "thiserror 1.0.69",
+ "thiserror",
  "tokio",
  "tracing",
 ]
@@ -3548,7 +3548,7 @@ dependencies = [
  "serde",
  "serde_json",
  "soketto",
- "thiserror 1.0.69",
+ "thiserror",
  "tokio",
  "tokio-stream",
  "tokio-util",
@@ -3565,7 +3565,7 @@ dependencies = [
  "http 1.4.0",
  "serde",
  "serde_json",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -3656,7 +3656,7 @@ checksum = "4cca98e95f35b29d469dade6724c6f96cec9236640f745a0e99b0334ec320ab1"
 dependencies = [
  "enumflags2",
  "libc",
- "thiserror 2.0.18",
+ "thiserror",
 ]
 
 [[package]]
@@ -3718,7 +3718,7 @@ dependencies = [
  "multiaddr",
  "pin-project",
  "rw-stream-sink",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -3766,7 +3766,7 @@ dependencies = [
  "rand 0.8.5",
  "rw-stream-sink",
  "smallvec",
- "thiserror 1.0.69",
+ "thiserror",
  "tracing",
  "unsigned-varint 0.8.0",
  "void",
@@ -3807,7 +3807,7 @@ dependencies = [
  "quick-protobuf",
  "quick-protobuf-codec",
  "smallvec",
- "thiserror 1.0.69",
+ "thiserror",
  "tracing",
  "void",
 ]
@@ -3825,7 +3825,7 @@ dependencies = [
  "quick-protobuf",
  "rand 0.8.5",
  "sha2 0.10.9",
- "thiserror 2.0.18",
+ "thiserror",
  "tracing",
  "zeroize",
 ]
@@ -3852,7 +3852,7 @@ dependencies = [
  "rand 0.8.5",
  "sha2 0.10.9",
  "smallvec",
- "thiserror 1.0.69",
+ "thiserror",
  "tracing",
  "uint",
  "void",
@@ -3918,7 +3918,7 @@ dependencies = [
  "sha2 0.10.9",
  "snow",
  "static_assertions",
- "thiserror 1.0.69",
+ "thiserror",
  "tracing",
  "x25519-dalek",
  "zeroize",
@@ -3961,7 +3961,7 @@ dependencies = [
  "ring 0.17.14",
  "rustls",
  "socket2",
- "thiserror 1.0.69",
+ "thiserror",
  "tokio",
  "tracing",
 ]
@@ -4053,7 +4053,7 @@ dependencies = [
  "ring 0.17.14",
  "rustls",
  "rustls-webpki 0.101.7",
- "thiserror 1.0.69",
+ "thiserror",
  "x509-parser",
  "yasna",
 ]
@@ -4089,7 +4089,7 @@ dependencies = [
  "pin-project-lite",
  "rw-stream-sink",
  "soketto",
- "thiserror 1.0.69",
+ "thiserror",
  "tracing",
  "url",
  "webpki-roots 1.0.6",
@@ -4103,7 +4103,7 @@ checksum = "788b61c80789dba9760d8c669a5bedb642c8267555c803fabd8396e4ca5c5882"
 dependencies = [
  "futures",
  "libp2p-core",
- "thiserror 1.0.69",
+ "thiserror",
  "tracing",
  "yamux",
 ]
@@ -4446,7 +4446,7 @@ dependencies = [
  "sp-core",
  "sp-crypto-hashing",
  "subxt",
- "thiserror 2.0.18",
+ "thiserror",
  "tokio",
 ]
 
@@ -4665,7 +4665,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.11.0",
- "thiserror 2.0.18",
+ "thiserror",
  "tokio",
  "tokio-tungstenite",
  "v8-to-v9-state-translation",
@@ -4836,7 +4836,7 @@ dependencies = [
  "substrate-prometheus-endpoint",
  "substrate-test-runtime-client",
  "tempfile",
- "thiserror 1.0.69",
+ "thiserror",
  "tikv-jemalloc-ctl",
  "tikv-jemallocator",
  "time-source",
@@ -4964,7 +4964,7 @@ dependencies = [
  "strum",
  "subxt",
  "subxt-signer",
- "thiserror 2.0.18",
+ "thiserror",
  "zeroize",
 ]
 
@@ -5125,7 +5125,7 @@ dependencies = [
  "test-case",
  "test-log",
  "testcontainers",
- "thiserror 2.0.18",
+ "thiserror",
  "tokio",
  "toml",
  "tracing",
@@ -5293,7 +5293,7 @@ dependencies = [
  "sp-api",
  "sp-inherents",
  "sqlx",
- "thiserror 2.0.18",
+ "thiserror",
 ]
 
 [[package]]
@@ -5327,7 +5327,7 @@ version = "0.1.0"
 dependencies = [
  "serde",
  "sidechain-domain",
- "thiserror 2.0.18",
+ "thiserror",
 ]
 
 [[package]]
@@ -5369,7 +5369,7 @@ dependencies = [
  "sqlx",
  "substrate-prometheus-endpoint",
  "testcontainers",
- "thiserror 2.0.18",
+ "thiserror",
  "tokio",
 ]
 
@@ -5379,7 +5379,7 @@ version = "0.1.0"
 dependencies = [
  "serde",
  "sidechain-domain",
- "thiserror 2.0.18",
+ "thiserror",
 ]
 
 [[package]]
@@ -5797,7 +5797,7 @@ dependencies = [
  "rand 0.8.5",
  "rand_chacha 0.3.1",
  "subtle 2.6.1",
- "thiserror 1.0.69",
+ "thiserror",
  "zeroize",
 ]
 
@@ -6136,7 +6136,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sidechain-domain",
- "thiserror 2.0.18",
+ "thiserror",
  "time",
  "tokio",
 ]
@@ -7003,7 +7003,7 @@ dependencies = [
  "sqlx",
  "substrate-prometheus-endpoint",
  "testcontainers",
- "thiserror 2.0.18",
+ "thiserror",
  "time-source",
  "tokio",
  "tokio-test",
@@ -7062,7 +7062,7 @@ dependencies = [
  "serde_json",
  "sidechain-domain",
  "sp-core",
- "thiserror 2.0.18",
+ "thiserror",
 ]
 
 [[package]]
@@ -7506,7 +7506,7 @@ dependencies = [
  "lazy_static",
  "memchr",
  "parking_lot",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -7579,7 +7579,7 @@ dependencies = [
  "asynchronous-codec 0.7.0",
  "bytes",
  "quick-protobuf",
- "thiserror 1.0.69",
+ "thiserror",
  "unsigned-varint 0.8.0",
 ]
 
@@ -7610,7 +7610,7 @@ dependencies = [
  "rustc-hash 2.1.2",
  "rustls",
  "socket2",
- "thiserror 2.0.18",
+ "thiserror",
  "tokio",
  "tracing",
  "web-time",
@@ -7631,7 +7631,7 @@ dependencies = [
  "rustls",
  "rustls-pki-types",
  "slab",
- "thiserror 2.0.18",
+ "thiserror",
  "tinyvec",
  "tracing",
  "web-time",
@@ -7845,7 +7845,7 @@ checksum = "ba009ff324d1fc1b900bd1fdb31564febe58a8ccc8a6fdbb93b543d33b13ca43"
 dependencies = [
  "getrandom 0.2.17",
  "libredox",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -8176,7 +8176,7 @@ dependencies = [
  "log",
  "sp-core",
  "sp-wasm-interface",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -8292,7 +8292,7 @@ dependencies = [
  "sp-panic-handler",
  "sp-runtime",
  "sp-version",
- "thiserror 1.0.69",
+ "thiserror",
  "tokio",
 ]
 
@@ -8368,7 +8368,7 @@ dependencies = [
  "sp-runtime",
  "sp-state-machine",
  "substrate-prometheus-endpoint",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -8399,7 +8399,7 @@ dependencies = [
  "sp-keystore",
  "sp-runtime",
  "substrate-prometheus-endpoint",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -8436,7 +8436,7 @@ dependencies = [
  "sp-runtime",
  "sp-timestamp",
  "substrate-prometheus-endpoint",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -8468,7 +8468,7 @@ dependencies = [
  "sp-keystore",
  "sp-runtime",
  "substrate-prometheus-endpoint",
- "thiserror 1.0.69",
+ "thiserror",
  "tokio",
  "wasm-timer",
 ]
@@ -8490,7 +8490,7 @@ dependencies = [
  "sp-consensus-beefy",
  "sp-core",
  "sp-runtime",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -8548,7 +8548,7 @@ dependencies = [
  "sp-keystore",
  "sp-runtime",
  "substrate-prometheus-endpoint",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -8568,7 +8568,7 @@ dependencies = [
  "sp-blockchain",
  "sp-core",
  "sp-runtime",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -8625,7 +8625,7 @@ dependencies = [
  "sc-allocator",
  "sp-maybe-compressed-blob",
  "sp-wasm-interface",
- "thiserror 1.0.69",
+ "thiserror",
  "wasm-instrument",
 ]
 
@@ -8672,7 +8672,7 @@ dependencies = [
  "sp-application-crypto",
  "sp-core",
  "sp-keystore",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -8700,7 +8700,7 @@ dependencies = [
  "sp-keystore",
  "sp-mixnet",
  "sp-runtime",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -8741,7 +8741,7 @@ dependencies = [
  "sp-core",
  "sp-runtime",
  "substrate-prometheus-endpoint",
- "thiserror 1.0.69",
+ "thiserror",
  "tokio",
  "tokio-stream",
  "unsigned-varint 0.7.2",
@@ -8796,7 +8796,7 @@ dependencies = [
  "sp-blockchain",
  "sp-core",
  "sp-runtime",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -8850,7 +8850,7 @@ dependencies = [
  "sp-core",
  "sp-runtime",
  "substrate-prometheus-endpoint",
- "thiserror 1.0.69",
+ "thiserror",
  "tokio",
  "tokio-stream",
 ]
@@ -8895,7 +8895,7 @@ dependencies = [
  "multihash-codetable",
  "rand 0.8.5",
  "serde",
- "thiserror 1.0.69",
+ "thiserror",
  "zeroize",
 ]
 
@@ -9030,7 +9030,7 @@ dependencies = [
  "sp-runtime",
  "sp-statement-store",
  "sp-version",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -9093,7 +9093,7 @@ dependencies = [
  "sp-statement-store",
  "sp-version",
  "substrate-prometheus-endpoint",
- "thiserror 1.0.69",
+ "thiserror",
  "tokio",
  "tokio-stream",
 ]
@@ -9155,7 +9155,7 @@ dependencies = [
  "sp-version",
  "substrate-prometheus-endpoint",
  "tempfile",
- "thiserror 1.0.69",
+ "thiserror",
  "tokio",
  "tracing",
  "tracing-futures",
@@ -9208,7 +9208,7 @@ dependencies = [
  "log",
  "rustix",
  "sp-core",
- "thiserror 1.0.69",
+ "thiserror",
  "tokio",
 ]
 
@@ -9247,7 +9247,7 @@ dependencies = [
  "sc-utils",
  "serde",
  "serde_json",
- "thiserror 1.0.69",
+ "thiserror",
  "wasm-timer",
 ]
 
@@ -9273,7 +9273,7 @@ dependencies = [
  "sp-rpc",
  "sp-runtime",
  "sp-tracing",
- "thiserror 1.0.69",
+ "thiserror",
  "tracing",
  "tracing-log",
  "tracing-subscriber",
@@ -9316,7 +9316,7 @@ dependencies = [
  "sp-transaction-pool",
  "strum",
  "substrate-prometheus-endpoint",
- "thiserror 1.0.69",
+ "thiserror",
  "tokio",
  "tokio-stream",
  "tracing",
@@ -9337,7 +9337,7 @@ dependencies = [
  "sp-core",
  "sp-runtime",
  "strum",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -9680,7 +9680,7 @@ dependencies = [
  "serde_json",
  "serde_valid_derive",
  "serde_valid_literal",
- "thiserror 1.0.69",
+ "thiserror",
  "unicode-segmentation",
 ]
 
@@ -9900,7 +9900,7 @@ dependencies = [
  "sp-core",
  "sp-io",
  "sp-std",
- "thiserror 2.0.18",
+ "thiserror",
 ]
 
 [[package]]
@@ -9918,7 +9918,7 @@ dependencies = [
  "sp-partner-chains-consensus",
  "sp-runtime",
  "sp-timestamp",
- "thiserror 2.0.18",
+ "thiserror",
  "tokio",
 ]
 
@@ -10064,7 +10064,7 @@ dependencies = [
  "sp-state-machine",
  "sp-trie",
  "sp-version",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -10133,7 +10133,7 @@ dependencies = [
  "sp-database",
  "sp-runtime",
  "sp-state-machine",
- "thiserror 1.0.69",
+ "thiserror",
  "tracing",
 ]
 
@@ -10151,7 +10151,7 @@ dependencies = [
  "sp-runtime",
  "sp-state-machine",
  "sp-trie",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -10276,7 +10276,7 @@ dependencies = [
  "sp-storage",
  "ss58-registry",
  "substrate-bip39",
- "thiserror 1.0.69",
+ "thiserror",
  "tracing",
  "w3f-bls",
  "zeroize",
@@ -10346,7 +10346,7 @@ dependencies = [
  "parity-scale-codec",
  "scale-info",
  "sp-runtime",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -10401,7 +10401,7 @@ name = "sp-maybe-compressed-blob"
 version = "11.0.0"
 source = "git+https://github.com/shieldedtech/polkadot-sdk.git?tag=midnight-polkadot-stable2609#9c7455eabd0cc2e77da867e837dfb466b11fbcf6"
 dependencies = [
- "thiserror 1.0.69",
+ "thiserror",
  "zstd",
 ]
 
@@ -10440,7 +10440,7 @@ dependencies = [
  "sp-api",
  "sp-core",
  "sp-runtime",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -10476,7 +10476,7 @@ dependencies = [
  "sp-core",
  "sp-inherents",
  "sp-runtime",
- "thiserror 2.0.18",
+ "thiserror",
 ]
 
 [[package]]
@@ -10585,7 +10585,7 @@ dependencies = [
  "sp-core",
  "sp-inherents",
  "sp-std",
- "thiserror 2.0.18",
+ "thiserror",
 ]
 
 [[package]]
@@ -10611,7 +10611,7 @@ dependencies = [
  "sp-session-validator-management",
  "sp-sidechain",
  "sp-std",
- "thiserror 2.0.18",
+ "thiserror",
  "tokio",
 ]
 
@@ -10656,7 +10656,7 @@ dependencies = [
  "sp-externalities",
  "sp-panic-handler",
  "sp-trie",
- "thiserror 1.0.69",
+ "thiserror",
  "tracing",
  "trie-db",
 ]
@@ -10683,7 +10683,7 @@ dependencies = [
  "sp-externalities",
  "sp-runtime",
  "sp-runtime-interface",
- "thiserror 1.0.69",
+ "thiserror",
  "x25519-dalek",
 ]
 
@@ -10712,7 +10712,7 @@ dependencies = [
  "parity-scale-codec",
  "sp-inherents",
  "sp-runtime",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -10771,7 +10771,7 @@ dependencies = [
  "sp-core",
  "sp-externalities",
  "substrate-prometheus-endpoint",
- "thiserror 1.0.69",
+ "thiserror",
  "tracing",
  "trie-db",
  "trie-root",
@@ -10792,7 +10792,7 @@ dependencies = [
  "sp-runtime",
  "sp-std",
  "sp-version-proc-macro",
- "thiserror 1.0.69",
+ "thiserror",
 ]
 
 [[package]]
@@ -10909,7 +10909,7 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "smallvec",
- "thiserror 2.0.18",
+ "thiserror",
  "tokio",
  "tokio-stream",
  "tracing",
@@ -10993,7 +10993,7 @@ dependencies = [
  "smallvec",
  "sqlx-core",
  "stringprep",
- "thiserror 2.0.18",
+ "thiserror",
  "tracing",
  "whoami",
 ]
@@ -11032,7 +11032,7 @@ dependencies = [
  "smallvec",
  "sqlx-core",
  "stringprep",
- "thiserror 2.0.18",
+ "thiserror",
  "tracing",
  "whoami",
 ]
@@ -11057,7 +11057,7 @@ dependencies = [
  "serde",
  "serde_urlencoded",
  "sqlx-core",
- "thiserror 2.0.18",
+ "thiserror",
  "tracing",
  "url",
 ]
@@ -11174,7 +11174,7 @@ dependencies = [
  "hyper-util",
  "log",
  "prometheus",
- "thiserror 1.0.69",
+ "thiserror",
  "tokio",
 ]
 
@@ -11347,31 +11347,11 @@ checksum = "6e2bbe381afaaa58ea610c5fc3ffb2184063a32b3e358a179f0b4865dd59934a"
 
 [[package]]
 name = "thiserror"
-version = "1.0.69"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52"
-dependencies = [
- "thiserror-impl 1.0.69",
-]
-
-[[package]]
-name = "thiserror"
 version = "2.0.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4288b5bcbc7920c07a1149a35cf9590a2aa808e0bc1eafaade0b80947865fbc4"
 dependencies = [
- "thiserror-impl 2.0.18",
-]
-
-[[package]]
-name = "thiserror-impl"
-version = "1.0.69"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.117",
+ "thiserror-impl",
 ]
 
 [[package]]
@@ -12929,7 +12909,7 @@ dependencies = [
  "nom",
  "oid-registry",
  "rusticata-macros",
- "thiserror 1.0.69",
+ "thiserror",
  "time",
 ]
 

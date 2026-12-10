@@ -63,7 +63,7 @@ version = "0.13.0"
 default-features = false
 
 [dependencies.thiserror]
-version = "1.0.64"
+version = "2"
 
 [dependencies.tokio]
 version = "1.45.0"

@@ -155,7 +155,7 @@ path = "../sp-version"
 default-features = true
 
 [dependencies.thiserror]
-version = "1.0.64"
+version = "2"
 
 [dependencies.tokio]
 version = "1.45.0"

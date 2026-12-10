@@ -182,7 +182,7 @@ path = "../sp-runtime"
 default-features = true
 
 [dependencies.thiserror]
-version = "1.0.64"
+version = "2"
 
 [dev-dependencies.assert_matches]
 version = "1.5.0"

@@ -157,7 +157,7 @@ version = "1"
 features = ["raw_value"]
 
 [dependencies.thiserror]
-version = "1"
+version = "2"
 
 [dependencies.tokio]
 version = "1.23.1"
