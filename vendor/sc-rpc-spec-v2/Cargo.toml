@@ -106,10 +106,6 @@ default-features = true
 path = "../sc-rpc"
 default-features = true
 
-[dependencies.sc-statement-store]
-path = "../sc-statement-store"
-default-features = true
-
 [dependencies.sc-transaction-pool-api]
 path = "../sc-transaction-pool-api"
 default-features = true
@@ -143,11 +139,6 @@ default-features = true
 
 [dependencies.sp-runtime]
 path = "../sp-runtime"
-default-features = true
-
-[dependencies.sp-statement-store]
-path = "../sp-statement-store"
-features = ["serde"]
 default-features = true
 
 [dependencies.sp-version]

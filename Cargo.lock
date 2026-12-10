@@ -2120,18 +2120,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "fastbloom"
-version = "0.17.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ef975e30683b2d965054bb0a836f8973857c4ebf6acf274fe46617cd285060d8"
-dependencies = [
- "foldhash 0.2.0",
- "libm",
- "portable-atomic",
- "siphasher",
-]
-
-[[package]]
 name = "fastrand"
 version = "2.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8618,30 +8606,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "sc-network-statement"
-version = "0.43.0"
-source = "git+https://github.com/shieldedtech/polkadot-sdk.git?tag=midnight-polkadot-stable2609#9c7455eabd0cc2e77da867e837dfb466b11fbcf6"
-dependencies = [
- "array-bytes",
- "async-channel 1.9.0",
- "fastbloom",
- "futures",
- "governor",
- "log",
- "parity-scale-codec",
- "rand 0.8.5",
- "sc-network",
- "sc-network-common",
- "sc-network-sync",
- "sc-network-types",
- "sp-consensus",
- "sp-runtime",
- "sp-statement-store",
- "substrate-prometheus-endpoint",
- "tokio",
-]
-
-[[package]]
 name = "sc-network-sync"
 version = "0.59.0"
 source = "git+https://github.com/shieldedtech/polkadot-sdk.git?tag=midnight-polkadot-stable2609#9c7455eabd0cc2e77da867e837dfb466b11fbcf6"
@@ -8811,7 +8775,6 @@ dependencies = [
  "sc-chain-spec",
  "sc-client-api",
  "sc-rpc-api",
- "sc-statement-store",
  "sc-tracing",
  "sc-transaction-pool-api",
  "sc-utils",
@@ -8824,7 +8787,6 @@ dependencies = [
  "sp-rpc",
  "sp-runtime",
  "sp-session",
- "sp-statement-store",
  "sp-version",
  "tokio",
 ]
@@ -8844,7 +8806,6 @@ dependencies = [
  "sp-core",
  "sp-rpc",
  "sp-runtime",
- "sp-statement-store",
  "sp-version",
  "thiserror",
 ]
@@ -8896,7 +8857,6 @@ dependencies = [
  "sc-chain-spec",
  "sc-client-api",
  "sc-rpc",
- "sc-statement-store",
  "sc-transaction-pool-api",
  "schnellru",
  "serde",
@@ -8906,7 +8866,6 @@ dependencies = [
  "sp-core",
  "sp-rpc",
  "sp-runtime",
- "sp-statement-store",
  "sp-version",
  "substrate-prometheus-endpoint",
  "thiserror",
@@ -8986,33 +8945,6 @@ dependencies = [
  "parity-scale-codec",
  "parking_lot",
  "sp-core",
-]
-
-[[package]]
-name = "sc-statement-store"
-version = "32.0.0"
-source = "git+https://github.com/shieldedtech/polkadot-sdk.git?tag=midnight-polkadot-stable2609#9c7455eabd0cc2e77da867e837dfb466b11fbcf6"
-dependencies = [
- "async-channel 1.9.0",
- "futures",
- "itertools",
- "log",
- "parity-db",
- "parity-scale-codec",
- "parking_lot",
- "sc-client-api",
- "sc-keystore",
- "sc-network-statement",
- "sc-utils",
- "schnellru",
- "sp-api",
- "sp-blockchain",
- "sp-core",
- "sp-runtime",
- "sp-statement-store",
- "sp-storage",
- "substrate-prometheus-endpoint",
- "tokio",
 ]
 
 [[package]]
@@ -10464,32 +10396,6 @@ dependencies = [
  "thiserror",
  "tracing",
  "trie-db",
-]
-
-[[package]]
-name = "sp-statement-store"
-version = "29.0.0"
-source = "git+https://github.com/shieldedtech/polkadot-sdk.git?tag=midnight-polkadot-stable2609#9c7455eabd0cc2e77da867e837dfb466b11fbcf6"
-dependencies = [
- "aes-gcm",
- "curve25519-dalek",
- "ed25519-dalek",
- "frame-support",
- "hkdf",
- "parity-scale-codec",
- "rand 0.8.5",
- "scale-info",
- "serde",
- "sha2 0.10.9",
- "sp-api",
- "sp-application-crypto",
- "sp-core",
- "sp-crypto-hashing",
- "sp-externalities",
- "sp-runtime",
- "sp-runtime-interface",
- "thiserror",
- "x25519-dalek",
 ]
 
 [[package]]

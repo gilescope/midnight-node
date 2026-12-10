@@ -75,10 +75,6 @@ default-features = true
 path = "../sc-rpc-api"
 default-features = true
 
-[dependencies.sc-statement-store]
-path = "../sc-statement-store"
-default-features = true
-
 [dependencies.sc-tracing]
 path = "../sc-tracing"
 default-features = true
@@ -125,10 +121,6 @@ default-features = true
 
 [dependencies.sp-session]
 path = "../sp-session"
-default-features = true
-
-[dependencies.sp-statement-store]
-path = "../sp-statement-store"
 default-features = true
 
 [dependencies.sp-version]

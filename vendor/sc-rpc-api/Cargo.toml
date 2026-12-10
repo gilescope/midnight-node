@@ -80,11 +80,6 @@ default-features = true
 path = "../sp-runtime"
 default-features = true
 
-[dependencies.sp-statement-store]
-path = "../sp-statement-store"
-features = ["serde"]
-default-features = true
-
 [dependencies.sp-version]
 path = "../sp-version"
 default-features = true
