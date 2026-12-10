@@ -50,10 +50,6 @@ features = [
 path = "../sc-chain-spec"
 default-features = true
 
-[dependencies.sc-mixnet]
-path = "../sc-mixnet"
-default-features = true
-
 [dependencies.sc-transaction-pool-api]
 path = "../sc-transaction-pool-api"
 default-features = true

@@ -109,10 +109,6 @@ default-features = false
 path = "../sc-keystore"
 default-features = true
 
-[dependencies.sc-mixnet]
-path = "../sc-mixnet"
-default-features = true
-
 [dependencies.sc-network]
 path = "../sc-network"
 default-features = true

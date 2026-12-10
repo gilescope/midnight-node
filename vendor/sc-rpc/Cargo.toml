@@ -71,10 +71,6 @@ default-features = true
 path = "../sc-client-api"
 default-features = true
 
-[dependencies.sc-mixnet]
-path = "../sc-mixnet"
-default-features = true
-
 [dependencies.sc-rpc-api]
 path = "../sc-rpc-api"
 default-features = true
