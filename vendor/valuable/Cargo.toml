@@ -46,15 +46,9 @@ rustdoc-args = [
 [lib]
 name = "valuable"
 
-[dependencies.valuable-derive]
-version = "=0.1.1"
-optional = true
-
-[dev-dependencies.criterion]
-version = "0.3"
-
 [features]
+valuable-derive = []
 alloc = []
-default = ["std"]
-derive = ["valuable-derive"]
-std = ["alloc"]
+default = []
+derive = []
+std = []

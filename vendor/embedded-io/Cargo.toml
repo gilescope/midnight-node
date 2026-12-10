@@ -33,15 +33,8 @@ rustdoc-args = [
     "docsrs",
 ]
 
-[dependencies.defmt-03]
-version = "0.3"
-optional = true
-package = "defmt"
-
 [features]
 alloc = []
-defmt-03 = ["dep:defmt-03"]
-std = ["alloc"]
-
+defmt-03 = []
+std = []
 [lib]
-path = "src/lib.rs"

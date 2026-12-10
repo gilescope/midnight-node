@@ -34,31 +34,11 @@ license = "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"
 repository = "https://github.com/bytecodealliance/wasi-rs"
 
 [features]
-bitflags = ["wit-bindgen/bitflags"]
-default = [
-    "std",
-    "bitflags",
-]
-rustc-dep-of-std = [
-    "core",
-    "alloc",
-    "wit-bindgen/rustc-dep-of-std",
-]
+alloc = []
+core = []
+bitflags = []
+default = []
+rustc-dep-of-std = []
 std = []
-
 [lib]
 name = "wasip2"
-
-[dependencies.alloc]
-version = "1.0"
-optional = true
-package = "rustc-std-workspace-alloc"
-
-[dependencies.core]
-version = "1.0"
-optional = true
-package = "rustc-std-workspace-core"
-
-[dependencies.wit-bindgen]
-version = "0.51.0"
-default-features = false

@@ -30,32 +30,7 @@ default-target = "x86_64-pc-windows-msvc"
 targets = []
 
 [features]
-default = ["std"]
-std = [
-    "windows-result/std",
-    "windows-strings/std",
-]
-
+default = []
+std = []
 [lib]
 name = "windows_core"
-
-[dependencies.windows-implement]
-version = "0.60.2"
-default-features = false
-
-[dependencies.windows-interface]
-version = "0.59.3"
-default-features = false
-
-[dependencies.windows-link]
-version = "0.2.1"
-default-features = false
-
-[dependencies.windows-result]
-version = "0.4.1"
-default-features = false
-
-[dependencies.windows-strings]
-version = "0.5.1"
-default-features = false
-

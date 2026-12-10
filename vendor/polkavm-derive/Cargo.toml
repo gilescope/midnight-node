@@ -31,7 +31,3 @@ repository = "https://github.com/koute/polkavm"
 
 [lib]
 name = "polkavm_derive"
-
-[dependencies.polkavm-derive-impl-macro]
-version = "0.35.0"
-

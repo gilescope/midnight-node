@@ -126,7 +126,7 @@ dde = []
 ddraw = []
 ddrawi = []
 ddrawint = []
-debug = ["impl-debug"]
+debug = []
 debugapi = []
 devguid = []
 devicetopology = []
@@ -431,10 +431,4 @@ wtsapi32 = []
 wtypes = []
 wtypesbase = []
 xinput = []
-[target.i686-pc-windows-gnu.dependencies.winapi-i686-pc-windows-gnu]
-version = "0.4"
-[target.x86_64-pc-windows-gnu.dependencies.winapi-x86_64-pc-windows-gnu]
-version = "0.4"
-
 [lib]
-path = "src/lib.rs"

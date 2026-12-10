@@ -86,20 +86,3 @@ exactly = 1
 
 [lib]
 name = "anstyle_wincon"
-
-[dependencies.anstyle]
-version = "1.0.0"
-
-[dev-dependencies.lexopt]
-version = "0.3.1"
-
-[target."cfg(windows)".dependencies.once_cell_polyfill]
-version = "1.56.1"
-
-[target."cfg(windows)".dependencies.windows-sys]
-version = ">=0.60.2, <0.62"
-features = [
-    "Win32_System_Console",
-    "Win32_Foundation",
-]
-

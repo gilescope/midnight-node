@@ -39,42 +39,12 @@ rustdoc-args = [
     "docsrs",
 ]
 
-[dependencies.defmt]
-version = "0.3"
-optional = true
-
-[dependencies.futures]
-version = "0.3.21"
-optional = true
-default-features = false
-
-[dependencies.log]
-version = "0.4.14"
-optional = true
-
-[dependencies.tokio]
-version = "1"
-features = ["net"]
-optional = true
-default-features = false
-
 [features]
+defmt = []
+log = []
 alloc = []
 async = []
-futures = [
-    "std",
-    "async",
-    "dep:futures",
-]
-std = [
-    "alloc",
-    "futures?/std",
-]
-tokio = [
-    "std",
-    "async",
-    "dep:tokio",
-]
-
+futures = []
+std = []
+tokio = []
 [lib]
-path = "src/lib.rs"

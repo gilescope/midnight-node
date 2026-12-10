@@ -32,10 +32,4 @@ categories = [
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/strawlab/iana-time-zone"
 
-[dependencies]
-
-[build-dependencies.cc]
-version = "1.0.79"
-
 [lib]
-path = "src/lib.rs"

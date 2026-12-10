@@ -39,162 +39,29 @@ repository = "https://github.com/davxy/ark-vrf"
 features = ["full"]
 
 [features]
-asm = [
-    "ark-ff/asm",
-    "w3f-ring-proof?/asm",
-    "sha2/asm",
-    "sha3?/asm",
-]
-baby-jubjub = [
-    "ark-ed-on-bn254",
-    "ark-bn254/curve",
-]
-bandersnatch = [
-    "ark-ed-on-bls12-381-bandersnatch",
-    "ark-bls12-381/curve",
-]
-default = ["std"]
-ed25519 = ["ark-ed25519"]
-full = [
-    "secp256r1",
-    "ed25519",
-    "bandersnatch",
-    "jubjub",
-    "baby-jubjub",
-    "ring",
-]
-jubjub = [
-    "ark-ed-on-bls12-381",
-    "ark-bls12-381/curve",
-]
-parallel = [
-    "ark-ec/parallel",
-    "ark-ff/parallel",
-    "ark-std/parallel",
-    "w3f-ring-proof?/parallel",
-    "rayon",
-]
-print-trace = ["ark-std/print-trace"]
-ring = ["w3f-ring-proof"]
-secp256r1 = ["ark-secp256r1"]
-secret-split = ["ark-std/getrandom"]
-shake128 = ["sha3"]
-std = [
-    "ark-std/std",
-    "ark-ec/std",
-    "w3f-ring-proof?/std",
-]
-
+ark-bls12-381 = []
+ark-bn254 = []
+ark-ed-on-bls12-381 = []
+ark-ed-on-bls12-381-bandersnatch = []
+ark-ed-on-bn254 = []
+ark-ed25519 = []
+ark-secp256r1 = []
+rayon = []
+sha3 = []
+w3f-ring-proof = []
+asm = []
+baby-jubjub = []
+bandersnatch = []
+default = []
+ed25519 = []
+full = []
+jubjub = []
+parallel = []
+print-trace = []
+ring = []
+secp256r1 = []
+secret-split = []
+shake128 = []
+std = []
 [lib]
 name = "ark_vrf"
-
-[dependencies.ark-bls12-381]
-version = "0.6"
-optional = true
-default-features = false
-
-[dependencies.ark-bn254]
-version = "0.6"
-optional = true
-default-features = false
-
-[dependencies.ark-ec]
-version = "0.6"
-default-features = false
-
-[dependencies.ark-ed-on-bls12-381]
-version = "0.6"
-optional = true
-default-features = false
-
-[dependencies.ark-ed-on-bls12-381-bandersnatch]
-version = "0.6"
-optional = true
-default-features = false
-
-[dependencies.ark-ed-on-bn254]
-version = "0.6"
-optional = true
-default-features = false
-
-[dependencies.ark-ed25519]
-version = "0.6"
-optional = true
-default-features = false
-
-[dependencies.ark-ff]
-version = "0.6"
-default-features = false
-
-[dependencies.ark-secp256r1]
-version = "0.6"
-optional = true
-default-features = false
-
-[dependencies.ark-serialize]
-version = "0.6"
-default-features = false
-
-[dependencies.ark-std]
-version = "0.6"
-default-features = false
-
-[dependencies.digest]
-version = "0.10"
-default-features = false
-
-[dependencies.generic-array]
-version = "0.14"
-default-features = false
-
-[dependencies.rayon]
-version = "1.10"
-optional = true
-default-features = false
-
-[dependencies.sha2]
-version = "0.10"
-default-features = false
-
-[dependencies.sha3]
-version = "0.10"
-optional = true
-default-features = false
-
-[dependencies.w3f-ring-proof]
-version = "0.0.10"
-optional = true
-default-features = false
-
-[dependencies.zeroize]
-version = "1.8"
-default-features = false
-
-[dev-dependencies.ark-ed25519]
-version = "0.6"
-
-[dev-dependencies.ark-std]
-version = "0.6"
-features = ["getrandom"]
-default-features = false
-
-[dev-dependencies.criterion]
-version = "0.5"
-features = ["html_reports"]
-
-[dev-dependencies.hex]
-version = "0.4"
-
-[dev-dependencies.indexmap]
-version = "2.2.6"
-features = ["serde"]
-
-[dev-dependencies.rayon]
-version = "1.10"
-
-[dev-dependencies.serde]
-version = "1.0"
-features = ["derive"]
-
-[dev-dependencies.serde_json]
-version = "1.0"

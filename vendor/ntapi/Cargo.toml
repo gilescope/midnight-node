@@ -54,24 +54,10 @@ targets = [
 ]
 
 [features]
-default = ["user"]
+default = []
 func-types = []
-impl-default = ["winapi/impl-default"]
+impl-default = []
 kernel = []
 user = []
-
 [lib]
 name = "ntapi"
-
-[dependencies.winapi]
-version = "0.3.9"
-features = [
-    "cfg",
-    "evntrace",
-    "in6addr",
-    "inaddr",
-    "minwinbase",
-    "ntsecapi",
-    "windef",
-    "winioctl",
-]

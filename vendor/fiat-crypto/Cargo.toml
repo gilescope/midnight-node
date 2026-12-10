@@ -24,11 +24,7 @@ readme = "README.md"
 license = "MIT OR Apache-2.0 OR BSD-1-Clause"
 repository = "https://github.com/mit-plv/fiat-crypto"
 
-[dependencies]
-
 [features]
-default = ["std"]
+default = []
 std = []
-
 [lib]
-path = "src/lib.rs"

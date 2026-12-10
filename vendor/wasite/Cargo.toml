@@ -29,4 +29,3 @@ license = "Apache-2.0 OR BSL-1.0 OR MIT"
 repository = "https://github.com/ardaku/wasite"
 
 [lib]
-path = "src/lib.rs"
