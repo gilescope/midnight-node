@@ -215,6 +215,34 @@ build-node-only:
 
     SAVE ARTIFACT /artifacts-$NATIVEARCH
 
+# build-wasm-compiler builds midnight-wasm-compiler, which ships beside the node binary.
+# It is a workspace of its own (cranelift must not unify into the node), so neither +build
+# nor +build-node-only produces it. Its /target is separate from the node's for the same reason.
+build-wasm-compiler:
+    FROM +build-prepare
+    ARG TARGETARCH
+    IF [ "$CI" != "true" ]
+        CACHE --sharing shared --id cargo-git /usr/local/cargo/git
+        CACHE --sharing shared --id cargo-reg /usr/local/cargo/registry
+        CACHE --id wasm-compiler-target-${CACHE_KEY}-${TARGETARCH} /wasm-compiler-target
+    END
+    # The node's Cargo.lock pins the wasmtime the compiler must match.
+    COPY Cargo.lock .
+    COPY --dir util/wasm-compiler ./util/
+    RUN util/wasm-compiler/prepare-wasmtime.sh Cargo.lock
+
+    ARG NATIVEARCH
+    RUN --secret NODE_GIT_TOKEN with-git-creds cargo build --locked --release \
+        --manifest-path util/wasm-compiler/Cargo.toml --target-dir /wasm-compiler-target
+
+    RUN mkdir -p /artifacts-$NATIVEARCH \
+        && cp /wasm-compiler-target/release/midnight-wasm-compiler /artifacts-$NATIVEARCH
+    IF [ "$STRIP_BINARIES" = "true" ]
+        RUN strip --strip-all /artifacts-$NATIVEARCH/midnight-wasm-compiler
+    END
+
+    SAVE ARTIFACT /artifacts-$NATIVEARCH
+
 # node-image-minimal creates a minimal node image for metadata extraction
 node-image-minimal:
     ARG NATIVEARCH
